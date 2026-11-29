@@ -40,7 +40,7 @@ Algorithm templates and patterns. For syntax lookups, see [CHEATSHEET.md](CHEATS
 
 ### From the Constraints
 
-`n` bounds the complexity you can afford, which usually names the technique before you have finished reading the statement. Budget roughly 10⁷ simple operations per second in Python; 10⁸ is the C++ figure.
+Use the largest input to rule out approaches. These rough bounds depend on the cost of each step and the time limit.
 
 | n | Affordable | Usually means |
 | --- | --- | --- |
@@ -50,30 +50,31 @@ Algorithm templates and patterns. For syntax lookups, see [CHEATSHEET.md](CHEATS
 | ≤ 1,000 | O(n²) | [dual-sequence DP](#dual-sequence-dp), pairwise scans |
 | ≤ 10⁵ | O(n log n) | [sorting](#sorting), [heap](#heap--top-k), [binary search](#binary-search) |
 | ≤ 10⁶ | O(n) | [two pointers](#two-pointers), [sliding window](#sliding-window), [prefix sum](#prefix-sum) |
-| ≥ 10⁹ | O(log n) | [binary search on answer](#binary-search-on-answer), math |
-
-A bound that looks *too small* is the loudest hint in the problem — `n ≤ 20` is practically an instruction to enumerate subsets.
+| search space ≥ 10⁹ | O(log n) feasibility checks | [binary search on answer](#binary-search-on-answer) when feasibility changes only once |
 
 ### From the Wording
 
-| The problem says | Reach for |
+| What you know about the problem | Reach for |
 | --- | --- |
-| "sorted array", "pair that sums to" | [Two Pointers](#two-pointers) |
-| "minimum/maximum X such that…" | [Binary Search on Answer](#binary-search-on-answer) |
-| "longest/shortest subarray or substring" | [Sliding Window](#sliding-window) |
-| "range sum", asked repeatedly | [Prefix Sum](#prefix-sum) — [Segment Tree](#segment-tree) if it mutates |
+| Find a pair with a given sum | Sorted input → [Two Pointers](#two-pointers). Unsorted input → [look up the complement in a hash map](#hashing). |
+| Find the smallest or largest feasible value, and feasibility changes only once | [Binary Search on Answer](#binary-search-on-answer) |
+| Longest window with at most k distinct values, or shortest window with sum ≥ k over nonnegative values | [Sliding Window](#sliding-window). Moving the left edge changes validity in a predictable direction. |
+| Count subarrays with sum exactly k, including when values can be negative | [Prefix Sum](#prefix-sum). Count earlier prefixes equal to the current sum minus k. |
+| Repeated range sums | Fixed array → [Prefix Sum](#prefix-sum). Interleaved point updates → [Segment Tree](#segment-tree). |
 | "next greater/smaller", "histogram" | [Monotonic Stack](#monotonic-stack) |
-| "top k", "k closest", "median of a stream" | [Heap / Top-K](#heap--top-k), [Quickselect](#quickselect) |
+| Keep the top k as values arrive, or report a running median | [Heap / Top-K](#heap--top-k). Use a size-k heap for top k or two heaps for the median. |
+| Find a kth value once in an array you can rearrange | [Quickselect](#quickselect) |
 | "overlapping", "merge", "meeting rooms" | [Intervals](#intervals), [Line Sweep](#line-sweep) |
 | "all permutations/subsets/combinations" | [Backtracking](#permutations-subsets-and-combinations) |
-| "how many ways", "min cost", "can I reach" | [Dynamic Programming](#dynamic-programming) |
-| "shortest path" — unweighted | [BFS](#bfs--shortest-path-in-an-unweighted-graph) · weighted → [Dijkstra](#dijkstra--non-negative-weights) |
-| "prerequisites", "ordering", "cycle" | [topological sort](#topological-sort--kahns-algorithm) |
+| Count or optimise over choices that lead back to the same subproblems | [Dynamic Programming](#dynamic-programming) |
+| Shortest path in hops, or all edges have equal positive cost | [BFS](#bfs--shortest-path-in-an-unweighted-graph) |
+| Shortest path with edge weights drawn from {0, 1} | [0–1 BFS](#0-1-bfs) |
+| Shortest path with general nonnegative weights | [Dijkstra](#dijkstra--non-negative-weights) |
+| Shortest paths from one source with negative edges | [Bellman–Ford](#bellman-ford--negative-weights) also detects reachable negative cycles. |
+| Order prerequisites or detect a directed cycle | [Topological sort](#topological-sort--kahns-algorithm) |
 | "connected", "groups", "merge accounts" | [Union-Find](#union-find) |
 | "prefix", "autocomplete", "dictionary" | [Trie](#trie) |
-| "cycle in a list", "find the duplicate" | [Fast & Slow Pointers](#fast--slow-pointers) |
-
-If two of them fit, write the [DP](#dynamic-programming): a correct recursion you can memoise beats a [greedy](#greedy) you cannot justify.
+| A linked-list cycle, or one repeated value in n + 1 entries all in 1…n | [Fast & Slow Pointers](#fast--slow-pointers) |
 
 ---
 
@@ -141,23 +142,10 @@ O(n log n) time, O(n) extra space, stable.
 
 ### The Quadratic Sorts
 
-Worth being able to write, mostly as talking points about stability and best-case behaviour.
+Bubble sort swaps adjacent out-of-order pairs. It is stable and can stop after one swap-free pass. Selection sort repeatedly swaps the smallest remaining item into place. It makes at most n − 1 swaps, can reorder equal items, and takes O(n²) comparisons even on sorted input.
 
 ```python
-def bubble_sort(nums):              # stable; O(n) best case if you track swaps
-    for i in range(len(nums)):
-        for j in range(len(nums) - 1 - i):
-            if nums[j] > nums[j + 1]:
-                nums[j], nums[j + 1] = nums[j + 1], nums[j]
-    return nums
-
-def selection_sort(nums):           # NOT stable; always O(n²), minimal writes
-    for i in range(len(nums)):
-        lo = min(range(i, len(nums)), key=nums.__getitem__)
-        nums[i], nums[lo] = nums[lo], nums[i]
-    return nums
-
-def insertion_sort(nums):           # stable; O(n) on nearly-sorted input
+def insertion_sort(nums):           # stable, O(n + number of inversions)
     for i in range(1, len(nums)):
         cur, j = nums[i], i - 1
         while j >= 0 and nums[j] > cur:
@@ -269,7 +257,7 @@ Or use `bisect.bisect_left` / `bisect.bisect_right` if you don't need to write i
 
 ### Search in a Rotated Sorted Array
 
-The array as a whole is not sorted, but **one side of every split always is**. Compare `nums[mid]` to `nums[left]` to learn which side that is; a plain range check then says whether the target lies inside the sorted side, and if it doesn't, it must be in the other. Pattern 1 with one extra decision.
+**Both templates assume distinct values.** At least one half is sorted. If `nums[left] <= nums[mid]`, the left half is sorted. Check whether the target falls between its endpoints to decide which half to keep.
 
 ```python
 def search_rotated(nums, target):
@@ -291,7 +279,7 @@ def search_rotated(nums, target):
     return -1
 ```
 
-**Find the minimum** is a boundary search in disguise: every value from the rotation point onward is `<= nums[-1]` and every value before it is larger, so the minimum is the first index where `nums[i] <= nums[-1]`.
+**Find the minimum.** In a nonempty rotation of a strictly increasing array, the values at or below `nums[-1]` form a suffix. Its first value is the minimum. In an unrotated array that suffix starts at index 0.
 
 ```python
 def find_min_rotated(nums):
@@ -307,7 +295,7 @@ def find_min_rotated(nums):
     return nums[result]
 ```
 
-Compare against the last element, never the first: `nums[mid] >= nums[0]` holds everywhere in an array that was never rotated, so a left-hand test walks away from a minimum sitting at index 0. `nums[-1]` has no such blind spot.
+With duplicates, every index in `[1, 1, 1, 0, 1]` passes the test against `nums[-1]`, yet the minimum is at index 3. To find it, loop while `left < right` and compare `nums[mid]` with `nums[right]`. If smaller, keep `mid` with `right = mid`. If larger, set `left = mid + 1`. On a tie, decrement `right` because `mid` holds another copy. Return `nums[left]`. Repeated ties can take O(n) time.
 
 ### Peak of a Mountain Array
 
@@ -331,10 +319,20 @@ The same comparison finds *a* local peak in a fully unsorted array (Find Peak El
 
 ### Binary Search on a 2D Matrix
 
-When each row is sorted **and** every value in a row is smaller than the first value of the next, the matrix is one sorted array that merely happens to be stored in rows. Search it as one — the only work is mapping a flat index back to a cell.
+Ask how the rows and columns of the rectangular matrix are ordered.
+
+| Ordering guarantee | Search |
+| --- | --- |
+| Each row is sorted and its last value is at most the next row's first | Binary-search the flattened order in O(log(rows · cols)). |
+| Rows and columns are sorted, but row ranges can overlap | Start at the top right. Move left if the value is too large or down if it is too small. O(rows + cols). |
+| Only the rows are sorted | For each row whose endpoints bracket the target, binary-search that row. O(rows · log(cols + 1)) worst case. |
+
+For example, `[[1, 4], [2, 3]]` has sorted rows only. A staircase search for 3 moves left from 4, then down past 1 and 2, and misses the target. With globally ordered rows, use the flat-index template below.
 
 ```python
 def search_matrix(matrix, target):
+    if not matrix or not matrix[0]:
+        return False
     rows, cols = len(matrix), len(matrix[0])
     left, right = 0, rows * cols - 1
     while left <= right:
@@ -348,8 +346,6 @@ def search_matrix(matrix, target):
             right = mid - 1
     return False
 ```
-
-O(log(rows · cols)). If the rows are individually sorted but *not* globally ordered, the flattening is invalid: binary-search the rows for the candidate row and then binary-search inside it, or start at the top-right corner and drop a row / drop a column each step in O(rows + cols).
 
 ### Binary Search on Answer
 
@@ -1183,6 +1179,8 @@ def least_interval(tasks, n):
 
 **When to reach for it:** top-K, k-closest, k-th order statistic in a stream, merging k streams, sliding-window median, scheduling.
 
+**Last Stone Weight** uses a max-heap. Pop the two heaviest stones, push their difference if positive, and repeat. Return the last weight or 0 if the heap is empty.
+
 ### Kth Largest in a Stream — the Heap *is* the State
 
 A design-class variant: keep a min-heap trimmed to exactly `k` elements, so its root is permanently the kth largest.
@@ -1252,24 +1250,6 @@ def nth_ugly_number(n):
                 seen.add(nxt)
                 heapq.heappush(heap, nxt)
     return heap[0]
-```
-
-### Last Stone Weight
-
-Straight max-heap simulation — negate on the way in, negate on the way out.
-
-```python
-import heapq
-
-def last_stone_weight(stones):
-    heap = [-s for s in stones]
-    heapq.heapify(heap)
-    while len(heap) > 1:
-        first = -heapq.heappop(heap)
-        second = -heapq.heappop(heap)
-        if first != second:
-            heapq.heappush(heap, -(first - second))
-    return -heap[0] if heap else 0
 ```
 
 ---
@@ -3434,19 +3414,42 @@ def dfs_iter(graph, start):
 ```python
 from collections import deque
 
-# The first time BFS reaches a node is along a shortest path, so record the
-# distance right then. Critical: mark visited when you ENQUEUE, not when you
-# dequeue — otherwise the same node gets pushed many times and complexity blows up.
+# BFS visits nodes in increasing distance. Mark each node when you enqueue it
+# so its first distance is final and it enters the queue only once.
 def bfs(graph, start):
     dist = {start: 0}                        # doubles as the visited set
     queue = deque([start])
     while queue:
         node = queue.popleft()
-        for n in graph[node]:
+        for n in graph.get(node, ()):
             if n not in dist:
                 dist[n] = dist[node] + 1     # mark on enqueue
                 queue.append(n)
     return dist                              # unreachable nodes are absent
+
+# Return one shortest path, including both endpoints, or [] if unreachable.
+def shortest_path(graph, start, target):
+    parent = {start: start}                  # doubles as the visited set
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        if node == target:
+            path = [target]
+            while path[-1] != start:
+                path.append(parent[path[-1]])
+            path.reverse()                   # the parent links led back to start
+            return path
+        for neighbor in graph.get(node, ()):
+            if neighbor not in parent:
+                parent[neighbor] = node      # first discovery fixes a shortest path
+                queue.append(neighbor)
+    return []
+```
+
+Both searches take O(V + E) time and O(V) auxiliary space. Keeping one parent per vertex also lets the queue store just the vertices.
+
+```python
+from collections import deque
 
 # Multi-source BFS — seed the queue with ALL sources before the main loop.
 # Common problems: Rotting Oranges, Walls and Gates, 01 Matrix.

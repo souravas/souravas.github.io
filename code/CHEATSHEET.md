@@ -661,9 +661,9 @@ heapq.heappush(pq, (priority, item))
 counter = itertools.count()
 heapq.heappush(pq, (priority, next(counter), obj))
 
-# Merge already-sorted iterables into one sorted stream — lazy, O(1) memory
-list(heapq.merge([1, 4, 7], [2, 3, 9]))   # [1, 2, 3, 4, 7, 9]
-heapq.merge(*lists, key=None, reverse=False)
+# Merge k sorted inputs lazily. The heap holds one head per active input: O(k) space.
+merged = heapq.merge([1, 4, 7], [2, 3, 9])
+list(merged)                   # [1, 2, 3, 4, 7, 9], O(N) space for all N outputs
 ```
 
 ---
@@ -994,56 +994,25 @@ def outer():
 ## Classes
 
 ```python
-class Person:
-    species = "Homo sapiens"           # class variable (shared)
+from dataclasses import dataclass
 
-    def __init__(self, name, age):
-        self.name = name               # instance variable
-        self.age = age
-        self._protected = "x"          # convention only
-        self.__private = "y"           # name-mangled to _Person__private
+class Task:
+    def __init__(self, priority, name):
+        self.priority = priority
+        self.name = name
 
-    def __str__(self):                 # used by print() and str()
-        return f"Person({self.name}, {self.age})"
+    def __lt__(self, other):           # heapq compares tasks with <
+        return self.priority < other.priority
 
-    def __repr__(self):                # used by repr() and the REPL
-        return f"Person('{self.name}', {self.age})"
+# Use immutable fields for a set element or dict key. A frozen dataclass
+# generates __init__, __eq__ and __hash__ from the same fields.
+@dataclass(frozen=True)
+class Cell:
+    row: int
+    col: int
 
-    def __lt__(self, other):           # __lt__ alone is enough for sort / heapq
-        return self.age < other.age
-
-    # __eq__ and __hash__ must compare the SAME fields. Mismatch them and two
-    # equal objects hash differently, so a set/dict silently keeps both.
-    def __eq__(self, other):
-        return (self.name, self.age) == (other.name, other.age)
-
-    def __hash__(self):                # defining __eq__ sets __hash__ to None
-        return hash((self.name, self.age))
-
-# Inheritance
-class Student(Person):
-    def __init__(self, name, age, sid):
-        super().__init__(name, age)
-        self.sid = sid
-
-# Class / static methods
-class MathUtils:
-    @staticmethod
-    def add(x, y):
-        return x + y
-
-    @classmethod
-    def from_string(cls, s):
-        return cls(int(s))
-
-# Property
-class Circle:
-    def __init__(self, r):
-        self._r = r
-
-    @property
-    def area(self):
-        return 3.14159 * self._r ** 2
+visited = {Cell(0, 1)}
+Cell(0, 1) in visited                  # True for a separately constructed equal cell
 ```
 
 ---
