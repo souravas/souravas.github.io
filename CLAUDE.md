@@ -72,7 +72,7 @@ Plugins, in order:
 
 **Analytics**: every built page (the portfolio and the personal pages; not `public/`'s 404 and stubs) loads Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js`, just before `</body>`). Its CSP allows that host in `script-src` and `https://cloudflareinsights.com`, where the beacon reports, in `connect-src`.
 
-**Tests**: `npm test` runs Node's own test runner over the `*.test.js` files, which sit beside what they test: the two Markdown renderers ([kannada/render.js](kannada/render.js), [code/render.js](code/render.js)), and /kannada's script and its progress (the review schedule, the saved copy). They cover the logic a browser check would miss, above all that a card's id stays what it was (the review keeps each card's place by it). CI runs them before the build.
+**Tests**: `npm test` runs Node's own test runner over the `*.test.js` files, which sit beside what they test: the two Markdown renderers ([kannada/render.js](kannada/render.js), [code/render.js](code/render.js)), /kannada's script and its progress (the review schedule, the saved copy), and [/start's address validation and tab retries](start/launch.test.js). They cover the logic a browser check would miss, above all that a card's id stays what it was (the review keeps each card's place by it). CI runs them before the build.
 
 **Favicons** are shared by every page and linked with a `?v=` query. When the icons change, bump it on every page, `public/404.html` included, or browsers keep showing the cached ones.
 

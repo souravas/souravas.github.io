@@ -5,6 +5,8 @@
    .name.
    ============================================================ */
 
+import { openTabs, visitCandidate } from "./launch.js";
+
 /* ---------- Quick launch ----------
    Type or paste anywhere (or press /) to fill the prompt. The links
    filter in place: matches stay lit with the typed text highlighted,
@@ -36,6 +38,8 @@
 (() => {
   const input = document.getElementById("q");
   const hint = document.getElementById("hint");
+  const blocked = document.getElementById("blocked-tabs");
+  const retry = document.getElementById("retry-tabs");
   const settings = document.getElementById("settings");
   if (!input || !hint) return;
   // Touch screens have no keyboard to type "anywhere" with.
@@ -131,10 +135,6 @@
     if (link.aliases.includes(needle)) rank = 0;
     return { rank, marks };
   };
-  const URLISH = /^(?<scheme>https?:\/\/)?(?<host>localhost|(?:\d{1,3}\.){3}\d{1,3}|(?:[\w-]+\.)+[a-z]{2,})(?<port>:\d+)?(?<path>[/?#]\S*)?$/i;
-  // "os.path" and "node.js" are URL-shaped too. Without a scheme, www.,
-  // port or path, only a familiar TLD puts "visit" ahead of the search.
-  const KNOWN_TLD = /\.(com|org|net|io|dev|app|ai|co|in|me|gg|xyz|edu|gov|info|tv|fm|to|ly|page|site|tech|cloud|uk|us|eu|de)$/i;
   let candidates = [];
   let selected = 0;
 
@@ -144,19 +144,16 @@
     hint.replaceChildren(kbd, text);
   };
 
-  // A click or keypress lets a page open one tab; browsers block the rest
-  // as pop-ups until the site is allowed to open them. window.open only
-  // reports a blocked tab (null) without noopener, so drop the opener by
-  // hand instead.
+  let pendingTabs;
   const openAll = (hrefs) => {
-    let blocked = 0;
-    for (const href of hrefs) {
-      const tab = window.open(href, "_blank");
-      if (tab) tab.opener = null;
-      else blocked += 1;
+    pendingTabs = openTabs(hrefs, pendingTabs);
+    blocked.hidden = !pendingTabs;
+    if (pendingTabs) {
+      const count = pendingTabs.blocked.length;
+      retry.textContent = `Open remaining ${count} ${count === 1 ? "tab" : "tabs"}`;
     }
-    if (blocked) say("!", "allow pop-ups to open all");
   };
+  retry.addEventListener("click", () => openAll(pendingTabs.hrefs));
 
   const groups = [...document.querySelectorAll(".group")].map((section) => {
     const heading = section.querySelector("h2");
@@ -189,41 +186,11 @@
     link.marks = marks;
   };
 
-  // Whether q is a whole address with its scheme, whatever its host:
-  // "http://nas:5000", "http://[::1]:3000/".
-  const isAddress = (q) => {
-    if (!/^https?:\/\/\S+$/i.test(q)) return false;
-    try {
-      new URL(q);
-      return true;
-    } catch {
-      return false;
-    }
-  };
-
-  // A candidate that opens q itself, or null. Addresses on the local
-  // network are rarely served over HTTPS, so those default to http. A
-  // query or fragment right after the host ("example.com?ref=x") counts
-  // only with a familiar TLD, so "node.js?" stays a search. It is marked
-  // typed: the address is the query's own, not one this page chose.
-  const visit = (q) => {
-    if (isAddress(q)) return { hrefs: [q], label: `visit ${q}`, sure: true, typed: true };
-    const url = URLISH.exec(q)?.groups;
-    if (!url) return null;
-    const local = /^(localhost|[\d.]+)$/i.test(url.host);
-    return {
-      typed: true,
-      hrefs: [url.scheme ? q : `${local ? "http" : "https"}://${q}`],
-      label: `visit ${q}`,
-      sure: Boolean(url.scheme || url.port || url.path?.startsWith("/") || local || /^www\./i.test(url.host) || KNOWN_TLD.test(url.host)),
-    };
-  };
-
   const paint = () => {
     const current = candidates[selected];
     for (const link of links) link.a.classList.toggle("is-selected", current?.link === link);
     for (const group of groups) group.section.classList.toggle("is-selected", current?.group === group);
-    if (current) say("↵", current.label);
+    if (current) say(current.hrefs.length ? "↵" : "!", current.label);
     else hint.replaceChildren();
   };
 
@@ -255,7 +222,7 @@
         candidates.push({ group, hrefs: group.hrefs, label: `open all ${group.hrefs.length} in ${group.title}` });
       }
     }
-    const address = visit(q);
+    const address = visitCandidate(q);
     if (address?.sure) candidates.push(address);
     if (q) {
       candidates.push({ hrefs: [`https://www.google.com/search?q=${encodeURIComponent(q)}`], label: "search Google" });
@@ -300,15 +267,16 @@
 
   input.addEventListener("input", update);
   input.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && candidates.length) {
       e.preventDefault();
       selected = (selected + (e.key === "ArrowDown" ? 1 : -1) + candidates.length) % candidates.length;
       paint();
-    } else if (e.key === "Enter" && !e.isComposing && candidates.length) {
+    } else if (e.key === "Enter" && candidates.length) {
       e.preventDefault();
       const { hrefs } = candidates[selected];
-      // Reset first so a pop-up warning from openAll stays on screen, and
-      // so Back returns to an empty prompt.
+      if (!hrefs.length) return;
+      // Back returns to an empty prompt.
       reset();
       // One link replaces this page, as a browser's new tab page would;
       // Ctrl/⌘+Enter opens it in a new tab instead.
@@ -328,8 +296,7 @@
   // the page to rest mid-search. A link to several places opens them all
   // in new tabs; the browser alone would open only its href. The link is
   // found before reset() redraws the names, which detaches a <mark> that
-  // was clicked, and reset() goes first so a pop-up warning from openAll
-  // stays on screen.
+  // was clicked.
   const openLink = (e) => {
     const a = e.target.closest(".links a");
     if (!a) return;
@@ -347,7 +314,7 @@
 
   // With the prompt empty, pointing at a link or tabbing to it names its
   // alias in the hint, so the short codes can be learned from the page.
-  // Moving away clears only that, never a pop-up warning.
+  // Moving away clears the alias.
   let naming = false;
   const nameAlias = (target) => {
     if (input.value) return;
