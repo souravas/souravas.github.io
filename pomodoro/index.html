@@ -116,6 +116,34 @@
       <button class="head-button" type="button" popovertarget="settings" popovertargetaction="hide">Close</button>
     </div>
 
+    <section class="group" aria-labelledby="timer-title">
+      <h3 id="timer-title">Timer</h3>
+      <fieldset class="field">
+        <legend class="field-label">Durations (1–60 minutes)</legend>
+        <div class="durations">
+          <label>Focus<input type="number" data-length="focus" min="1" max="60" step="1" inputmode="numeric" /></label>
+          <label>Break<input type="number" data-length="break" min="1" max="60" step="1" inputmode="numeric" /></label>
+          <label>Long break<input type="number" data-length="long" min="1" max="60" step="1" inputmode="numeric" /></label>
+        </div>
+        <p class="field-note" id="duration-note" hidden>Reset the active timer to change its duration.</p>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="field-label">Long break after every</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="every" value="0" /><span>Never</span></label>
+          <label class="chip"><input type="radio" name="every" value="2" /><span>2</span></label>
+          <label class="chip"><input type="radio" name="every" value="3" /><span>3</span></label>
+          <label class="chip"><input type="radio" name="every" value="4" /><span>4</span></label>
+          <label class="chip"><input type="radio" name="every" value="5" /><span>5</span></label>
+          <label class="chip"><input type="radio" name="every" value="6" /><span>6</span></label>
+        </div>
+        <p class="field-note">focus sessions</p>
+      </fieldset>
+      <label class="check"><input type="checkbox" name="autoBreak" /><span>Start breaks on their own</span></label>
+      <label class="check"><input type="checkbox" name="autoFocus" /><span>Start focus on its own after a break</span></label>
+      <label class="check" id="wake-row" hidden><input type="checkbox" name="wake" /><span>Keep the screen on while a timer runs</span></label>
+    </section>
+
     <section class="group" aria-labelledby="colours-title">
       <h3 id="colours-title">Colours</h3>
       <fieldset class="field">
@@ -178,25 +206,6 @@
         <span class="field-label">Its volume</span>
         <input type="range" name="ambientVolume" min="0" max="100" step="5" />
       </label>
-    </section>
-
-    <section class="group" aria-labelledby="timer-title">
-      <h3 id="timer-title">Timer</h3>
-      <fieldset class="field">
-        <legend class="field-label">Long break after every</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="every" value="0" /><span>Never</span></label>
-          <label class="chip"><input type="radio" name="every" value="2" /><span>2</span></label>
-          <label class="chip"><input type="radio" name="every" value="3" /><span>3</span></label>
-          <label class="chip"><input type="radio" name="every" value="4" /><span>4</span></label>
-          <label class="chip"><input type="radio" name="every" value="5" /><span>5</span></label>
-          <label class="chip"><input type="radio" name="every" value="6" /><span>6</span></label>
-        </div>
-        <p class="field-note">focus sessions</p>
-      </fieldset>
-      <label class="check"><input type="checkbox" name="autoBreak" /><span>Start breaks on their own</span></label>
-      <label class="check"><input type="checkbox" name="autoFocus" /><span>Start focus on its own after a break</span></label>
-      <label class="check" id="wake-row" hidden><input type="checkbox" name="wake" /><span>Keep the screen on while a timer runs</span></label>
     </section>
 
     <p class="keys"><kbd>Space</kbd> starts and pauses. <kbd>+</kbd> adds five minutes.</p>

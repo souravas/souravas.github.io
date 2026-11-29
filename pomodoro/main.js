@@ -1,9 +1,9 @@
 // /pomodoro: focus, break and long-break timers on one dial.
 //
-// Each mode keeps its own length, 1 to 60 minutes, set by dragging the
-// ring (or arrow keys, Page Up/Down, or the mouse wheel over it) while
-// that mode's timer has not started; once it has, +5 min adds time, up
-// to two hours left. A running timer counts down to a moment (endsAt)
+// Each mode keeps its own length, 1 to 60 minutes, set in Settings or
+// with the dial (drag, arrow keys, Page Up/Down or the mouse wheel).
+// Once that mode starts, +5 min adds time, up to two hours left.
+// A running timer counts down to a moment (endsAt)
 // rather than counting ticks, so a background tab, whose timers the
 // browser slows, still ends on time and shows the right time when it
 // comes back.
@@ -26,6 +26,7 @@
 // one timer, and one of them rings.
 
 import * as sound from './sound.js'
+import { advanceTimer, dayKey } from './timer.js'
 import { THEMES } from '../shared/themes.js'
 import { fillThemeChoices } from '../shared/theme-picker.js'
 
@@ -36,9 +37,6 @@ const MAX = 60
 // +5 min adds this much, until this much is left.
 const EXTRA = 5
 const CAP = 120
-// A timer whose end is caught later than this (the page was closed, or
-// the computer asleep) moves on to the next one without starting it.
-const LATE = 60_000
 const LABEL = { focus: 'Focus', break: 'Break', long: 'Long break' }
 
 const SETTINGS = {
@@ -86,6 +84,8 @@ const tallyText = $('tally-text')
 const sheet = $('settings')
 const themeColor = document.querySelector('meta[name="theme-color"]')
 const lengths = { focus: $('focus-len'), break: $('break-len'), long: $('long-len') }
+const durationInputs = [...sheet.querySelectorAll('input[data-length]')]
+const durationNote = $('duration-note')
 const modeButtons = [...document.querySelectorAll('.mode')]
 
 // ---------- Storage ----------
@@ -105,8 +105,6 @@ const write = (key, value) => {
 
 const clampMinutes = (n) => Math.min(MAX, Math.max(MIN, Math.round(n)))
 const num = (v) => (Number.isFinite(v) ? v : null)
-const dayKey = (d = new Date()) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
 const loadState = () => {
   const s = read(KEY)
@@ -155,15 +153,6 @@ const phase = () => (state.endsAt != null ? 'running' : state.left != null ? 'pa
 const fullLength = (mode = state.mode) => state[mode] * 60_000
 const remaining = () =>
   state.endsAt != null ? Math.max(0, state.endsAt - Date.now()) : (state.left ?? fullLength())
-
-// A new day starts the count again.
-const rollDay = () => {
-  if (state.day === dayKey()) return
-  state.day = dayKey()
-  state.done = 0
-  state.minutes = 0
-  state.round = 0
-}
 
 // ---------- Notifications ----------
 // Asked for once, on the first Start. Android has no Notification to
@@ -280,6 +269,7 @@ const syncSide = () => {
 
 let endTimer = 0
 let tickTimer = 0
+let midnightTimer = 0
 
 // One timeout for the end itself, set straight from a tap rather than
 // chained off the display's ticks, so a hidden tab still runs it within
@@ -290,7 +280,16 @@ const tick = () => (state.endsAt != null && Date.now() >= state.endsAt ? settle(
 const schedule = () => {
   clearTimeout(endTimer)
   clearInterval(tickTimer)
-  if (state.endsAt == null) return
+  clearTimeout(midnightTimer)
+  if (state.endsAt == null) {
+    // An idle or paused page has no display ticks to clear yesterday's tally.
+    if (state.day === dayKey() && (state.done || state.round)) {
+      const midnight = new Date()
+      midnight.setHours(24, 0, 0, 0)
+      midnightTimer = setTimeout(render, midnight.getTime() - Date.now())
+    }
+    return
+  }
   endTimer = setTimeout(settle, Math.max(0, state.endsAt - Date.now()) + 20)
   tickTimer = setInterval(tick, 250)
 }
@@ -300,32 +299,11 @@ const schedule = () => {
 // starts from the moment the last ended, if Settings say it starts on
 // its own and the end was caught in time. Only the last end is rung.
 const settle = () => {
-  let ended = null
-  let late = false
-  while (state.endsAt != null && Date.now() >= state.endsAt) {
-    const end = state.endsAt
-    late = Date.now() - end > LATE
-    ended = state.mode
-    let auto
-    if (state.mode === 'focus') {
-      rollDay()
-      state.done += 1
-      state.minutes += Math.round((state.total ?? fullLength()) / 60_000)
-      state.round += 1
-      state.mode = settings.every && state.round >= settings.every ? 'long' : 'break'
-      auto = settings.autoBreak
-    } else {
-      if (state.mode === 'long') state.round = 0
-      state.mode = 'focus'
-      auto = settings.autoFocus
-    }
-    state.left = null
-    state.total = fullLength()
-    state.endsAt = auto && !late ? end + fullLength() : null
-  }
-  if (ended) {
+  const completion = advanceTimer(state, settings, Date.now())
+  if (completion) {
     save()
-    if (!late) {
+    if (!completion.late) {
+      const ended = completion.mode
       const [title, body] =
         ended === 'focus'
           ? ['Focus done', `${LABEL[state.mode]} for ${state[state.mode]} min.`]
@@ -396,10 +374,10 @@ const setMode = (mode) => {
   stop()
 }
 
-const setLength = (minutes) => {
+const setLength = (minutes, mode = state.mode) => {
   const n = clampMinutes(minutes)
-  if (phase() !== 'idle' || n === state[state.mode]) return
-  state[state.mode] = n
+  if ((mode === state.mode && phase() !== 'idle') || n === state[mode]) return
+  state[mode] = n
   save()
   render()
 }
@@ -430,6 +408,19 @@ const render = () => {
     if (button.dataset.mode === 'long') button.hidden = !settings.every && mode !== 'long'
   }
   for (const m of Object.keys(lengths)) lengths[m].textContent = state[m]
+  for (const input of durationInputs) {
+    const m = input.dataset.length
+    const value = String(state[m])
+    const locked = m === mode && p !== 'idle'
+    // Preserve a partially typed number until its mode starts or another
+    // tab changes that duration.
+    if (input.defaultValue !== value || (locked && !input.disabled)) {
+      input.defaultValue = value
+      input.value = value
+    }
+    input.disabled = locked
+  }
+  durationNote.hidden = p === 'idle'
 
   // The arc is in seconds of a 3600-second face; past an hour it is full.
   arc.setAttribute('stroke-dasharray', `${Math.min(ms / 1000, 3600)} 3600`)
@@ -595,6 +586,12 @@ const change = (name, value) => {
 
 sheet.addEventListener('change', (event) => {
   const input = event.target
+  if (input.dataset.length) {
+    const mode = input.dataset.length
+    if (Number.isFinite(input.valueAsNumber)) setLength(input.valueAsNumber, mode)
+    input.value = state[mode]
+    return
+  }
   sound.unlock()
   if (input.dataset.custom) return change(input.dataset.custom, input.value.toLowerCase())
   const { name } = input
