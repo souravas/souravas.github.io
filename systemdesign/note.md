@@ -528,7 +528,9 @@ These are example strategies. The replication, consistency, and failover guarant
 | --- | --- | --- |
 | Database | PostgreSQL, MySQL, Spanner, and CockroachDB. Use a read path that provides the required consistency, with leader coordination or synchronous replication where needed | Cassandra, DynamoDB, and Riak. Designs can allow multiple writers or tune consistency per operation |
 | Cache | Bypass the cache or use coordinated write-through updates and immediate invalidation to prevent stale reads | TTL-based cache-aside, for example with 30–60 seconds of expiration. The slide also names write-behind patterns |
-| Replication | Wait for a replica acknowledgment before responding. The diagram uses 200 ms | Acknowledge at the primary and replicate in the background. The diagram uses a 10 ms acknowledgment |
+| Replication | Read from the current primary. To serve the latest value from a replica, establish the latest committed position at the start of the read and wait for that replica to apply through it. | After the primary commits, a replica can serve its local state while it catches up. |
+
+**Which node can show a customer their withdrawal?** A customer withdraws **$50** from a **$200** balance. The primary commits and the standby acknowledges that it has flushed the change to disk. A new query on the standby can still show **$200** until it applies the change. For read-your-writes, route the next balance check to the primary or wait until the chosen replica has applied the withdrawal. That guarantees the read includes this customer's write. If the screen promises the latest balance across all writers, its read must also include any later deposits or withdrawals completed before the read began. See [[#Read Scaling and Replication Lag]] and [PostgreSQL's synchronous commit modes](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT).
 
 ### Conflict Resolution
 
@@ -1768,8 +1770,11 @@ The primary access pattern is `short_code → long_url`, with no multi-record tr
 
 - **Read-through cache.** The read service calls the cache, and the caching layer loads the backing value on a miss. Use LRU so recently used codes stay hot and inactive entries are evicted. Redis or Memcached provides the shared cache across read-service instances.
 - **Working-set estimate.** Using the 80/20 traffic assumption, retain 20% of the last year's 1.2 billion codes. `240 million × 500 bytes ≈ 120 GB`. The lesson illustrates a cluster of four 64 GB Redis nodes. Capacity planning also accounts for replicas, data-structure overhead, and space for growth.
-- **Overall database load.** With a **95%** hit rate, `40,000 × 0.05 = 2,000` peak requests/s reach the database, a **20×** reduction. Recently created links and frequently clicked links are the expected sources of cache locality.
 - **Single hot key.** A viral code can overload one Redis shard because every lookup hashes to the same key. Store exceptionally hot mappings in local memory on the read-service instances. At **100,000 redirects/s** across **20 instances**, each handles about **5,000 requests/s** from local memory, assuming even load balancing.
+
+**Practice.** The service receives **40,000 redirects/s**. Normally the local and shared caches together serve **95%** of redirects. During a rollout their combined hit rate drops to **80%**. Assuming one database read per cache miss, how many reads reach storage in each case? If the database can sustain **5,000 reads/s** within the latency target, can it handle the rollout?
+
+**Worked answer.** At 95%, the database handles `40,000 × 0.05 = 2,000 reads/s`. At 80%, it handles `40,000 × 0.20 = 8,000 reads/s`. Redirect traffic stayed constant, but database load quadrupled and exceeds capacity by **3,000 reads/s**. To stay within budget, the caches must serve at least `1 − 5,000 / 40,000 = 87.5%` of redirects. Warm popular mappings before shifting traffic and stage the rollout while watching database reads and redirect latency.
 
 ### Availability, Durability, and Design Validation
 
@@ -1934,6 +1939,7 @@ sequenceDiagram
     participant Booking as Booking and payment
     participant Provider as Payment provider
     participant DB as PostgreSQL
+    participant Relay as Outbox relay
     participant Events as Kafka
     Traveler->>Seats: Hold a seat on a flight
     Seats->>Holds: Acquire an expiring hold
@@ -1942,14 +1948,16 @@ sequenceDiagram
     Booking->>Provider: Charge with an idempotency key
     alt Charge succeeds
         Provider-->>Booking: Payment succeeded
-        Booking->>DB: Attempt transactional booking confirmation
-        alt Booking is confirmed
-            DB-->>Booking: Confirmation committed
-            Booking->>Events: Publish payment outcome to Payment
-        else Seat cannot be confirmed
-            DB-->>Booking: Confirmation failed
-            Booking->>Events: Request refund or voucher via Compensations
+        Booking->>DB: Begin transaction, record charge and try to claim seat
+        alt Seat claimed by this booking
+            Booking->>DB: Commit confirmation and payment_success outbox row together
+        else Seat already taken
+            Booking->>DB: Commit refund pending and compensation outbox row together
         end
+        Relay->>DB: Read pending outbox row
+        Relay->>Events: Publish to Payment or Compensations with stable event ID
+        Events-->>Relay: Acknowledge publication
+        Relay->>DB: Mark row published
     else Charge fails
         Provider-->>Booking: Payment failed
         Booking->>Seats: Release the seat hold
@@ -1957,10 +1965,11 @@ sequenceDiagram
 ```
 
 1. **Hold a seat.** Seat Inventory acquires a short-lived lock and publishes a seat-lock event to Kafka's **Seat Reservations** topic. The example uses a `lock` event for seat `12A`, including `flight_id`, `user_id`, and `locked_until`.
-2. **Attempt payment.** Booking & Payment uses an **idempotency key** for the intended payment so a network retry does not charge twice. The provider choices shown are **Stripe** and **PayPal**. Check the first provider's outcome before falling back after an ambiguous timeout, because both providers could otherwise complete the same charge.
-3. **Record the outcome.** Apply booking changes transactionally and publish the outcome on the Kafka **Payment** topic. The lesson's `payment_success` example carries `payment_id`, `booking_id`, `amount` of **299.99**, and `timestamp`. Consumers can correlate the event with the held seat and update the reservation and downstream systems.
-4. **Compensate on failure.** The saga coordinates independent steps through events. If the charge fails, release the hold so the seat can be offered again. If the payment succeeds and the seat cannot be confirmed, use the **Compensations** topic to coordinate a refund or voucher. Retries should preserve the original operation identity so the same payment, release, or refund is applied once.
-5. **Check in.** The Check-in service invokes **AWS Lambda** and a QR-code library to generate the QR boarding pass. The diagram stores the asset in **S3** and serves it through the CDN.
+2. **Attempt payment.** Booking & Payment saves a pending payment attempt with its **idempotency key** before calling Stripe or PayPal. If the service crashes or times out, it can look up the original charge and resume. Resolve its outcome before trying another provider.
+3. **Record the outcome.** After a successful charge, begin a PostgreSQL transaction and record the payment. Claim the seat with a conditional insert that permits only one active booking per flight and seat (`ON CONFLICT DO NOTHING`). If the insert succeeds, mark the booking confirmed and insert a pending `payment_success` outbox row for the **Payment** topic before committing. Give the event a stable ID and include its `payment_id`, `booking_id`, amount, and timestamp.
+4. **Handle a lost seat.** If the insert found an existing claim, check its booking ID. A replay for the same confirmed booking returns its recorded outcome. If another booking owns the seat, mark the payment as awaiting refund and insert a refund request for the **Compensations** topic in the same transaction. The refund worker uses a stable refund key on retries. If the charge itself failed, release the hold only if it still belongs to this booking.
+5. **Publish after commit.** A separate relay reads each pending row, publishes its event, and marks it published after Kafka acknowledges it. If Booking crashes just after confirming the seat, the pending row survives. If the relay crashes after Kafka accepts the event, it may publish again. Consumers deduplicate by event ID. See [[#Transactional Outbox Protects Committed Events]].
+6. **Check in.** The Check-in service invokes **AWS Lambda** and a QR-code library to generate the QR boarding pass. The diagram stores the asset in **S3** and serves it through the CDN.
 
 ### Example Records and Consistency Decisions
 
@@ -1996,7 +2005,7 @@ Clarify whether the design covers portfolio management, fund transfers, or settl
 2. **Order Management Service.** Validate the order, use Redis for frequently needed values, and persist a new order before publishing it for execution. An idempotency key lets a client retry without creating a second order. Authoritative risk checks need current balances and any already-reserved buying power.
 3. **Queue and workers.** Publish to one Kafka topic with many partitions keyed by `customer_id`. Orders for a customer are processed in partition order while different customers can be handled in parallel. A connector worker consumes the record and sends it to the exchange, using **FIX** as the protocol example. The diagram contrasts a direct synchronous exchange call with Kafka-backed asynchronous workers, which absorb bursts and keep exchange latency off the initial request path.
 4. **Exchange.** The matching engine receives buys and sells. The broker may see **Accepted** or **Rejected**, followed by execution states such as **Pending New**, **Partially Filled**, or **Filled**. Submission or acceptance alone does not establish the final fill quantity or price.
-5. **Callback handler.** Receive the fill or rejection, start a database transaction, check the current trade state, update orders and balances, commit, and publish a notification event to the internal broker. Kafka decouples the downstream portfolio updates and user notifications from the callback.
+5. **Callback handler.** Apply a new execution to the order and balance and record its notification in the same database transaction. After commit, an outbox relay publishes the notification to Kafka for portfolio updates and user notifications.
 
 ### Trade State and Idempotent Database Updates
 
@@ -2008,19 +2017,25 @@ Clarify whether the design covers portfolio management, fund transfers, or settl
 | 104 | 1003 | DEF | 5 | `FAILED` | Insufficient funds |
 | 105 | 1004 | XYZ | 100 | `OPEN` | `NULL` |
 
-The sample table also has `updated_at`. All example rows are dated **2025-01-23**, ordered from the opening trade at 9:10 a.m. through the final row at 10:00 a.m. Read the current `trade_id`, `status`, `customer_id`, and `quantity` before updating. The executed-buy example uses these changes in one transaction.
+For a buy order filled in one execution, the broker must debit the customer exactly once even if two workers receive the same callback. In this PostgreSQL example, each trade references one existing customer balance, and `:tradeAmount` is the validated cost of the fill. The conditional update returns the customer ID only when it moves the trade from `OPEN` to `EXECUTED`.
 
 ```sql
-UPDATE trades
-SET status = 'EXECUTED', updated_at = NOW()
-WHERE trade_id = :tradeId AND status = 'OPEN';
-
-UPDATE balances
+WITH executed_trade AS (
+    UPDATE trades
+    SET status = 'EXECUTED', updated_at = NOW()
+    WHERE trade_id = :tradeId AND status = 'OPEN'
+    RETURNING customer_id
+)
+UPDATE balances AS b
 SET amount = amount - :tradeAmount, updated_at = NOW()
-WHERE customer_id = :customerId;
+FROM executed_trade AS t
+WHERE b.customer_id = t.customer_id
+RETURNING b.customer_id, b.amount;
 ```
 
-Apply the balance update only if the conditional trade transition succeeds. If the callback redelivers an already applied execution, leave the balance alone and acknowledge it. On `FAILED`, record the rejection reason and release any reservation as required. For partial fills, each **unique execution ID** must be deduplicated independently, since multiple valid executions can belong to one order. Publish after commit so downstream readers never see an event for a rolled-back change. A transactional outbox can preserve the event if the process stops between committing and publishing.
+**Replay the callback.** Customer 1001 has **$500**. The first callback reports that trade 101 filled for **$100**. The trade changes to `EXECUTED`, its customer ID feeds the debit, and the statement returns a **$400** balance. The same callback arrives again. Trade 101 is already `EXECUTED`, so the first update returns zero rows. The debit therefore matches zero balances, and the customer still has **$400**.
+
+**Partial fills** require a different condition because one order can produce several valid executions. Insert each execution under a unique exchange execution ID (scoped to the exchange). Debit the fill and advance the order's filled quantity only when that insert succeeds, all in the same transaction. Record any notification in the outbox with the new execution. For a rejection, store the reason and release the unused reservation.
 
 ### Throughput, Worker Sizing, and Integration Choices
 
