@@ -45,7 +45,7 @@ About twenty minutes a day, in this order. The order matters more than the minut
 1. **Review.** Read yesterday's lesson out loud, then the lesson from a week ago. The second read is the one that makes it stick; a lesson met once is gone in a fortnight.
 2. **Learn.** Read today's lesson with every Kannada line said out loud, never in your head. Then cover the Kannada column and say each line from the English. A table you can read but cannot say is not learned yet.
 3. **Make it yours.** Say three sentences about your own life in today's pattern. On Lesson 18 that is what you are doing right now, not what Emily is doing.
-4. **Listen.** Five minutes of real Kannada by the method in Lesson 88 — one short clip, the same clip all week. Start on day one, not day 88: you will catch almost nothing for weeks, and the catching is the slowest thing here to grow.
+4. **Listen.** Spend five minutes with the same clip each day for a week. Start with the market exchange in Lesson 88. See if you can catch the price before the shopper repeats it.
 5. **Use one line.** Say one thing from the last few lessons to a real person — an auto driver, a shopkeeper, a colleague. One line a day is 89 conversations by the end.
 
 A longer lesson, such as 12, 29 or 37, can take two days. If you miss a day, start again with the review. Mark each lesson done when you finish it.
@@ -111,7 +111,7 @@ Skip this on the first pass. Come back to it when you have an ending in your ear
 |`-dre`|if|maaDidre|40|
 |`-adidre`|if not|maaDadidre|40|
 |`-droo`, `-aadroo`|even if, even though|hELidroo|74|
-|`-i` on the first verb|and then|maaDi bande|43|
+|a chained form such as `maaDi` or `tindu`|and then|maaDi bande|43|
 |`-Odu`|the doing of it, as a noun|maaD-Odu|44|
 |`-Oke`|in order to|maaD-Oke|44|
 |`-Oke aagutte`|can, be able to|maaD-Oke aagutte|44|
@@ -191,8 +191,9 @@ Say each pair out loud, slowly and then fast, until the words in it sound differ
 > |English|Kannada|
 > |---|---|
 > |I do not know Kannada.|nanage Kannada gottilla|
+> |please say it once more.|innondu sala hELi|
 >
-> Use this when someone starts speaking to you in Kannada. Lesson 4 explains how the sentence is built.
+> Ask someone to say either `haalu` or `haaLu` from the table above. Say `innondu sala hELi`, listen again, then tell them whether you heard *milk* or *ruined*.
 
 > [!later]- For later, the full set of sounds
 > Come back to this when a word trips you up. None of it needs learning today.
@@ -280,7 +281,7 @@ Spoken and written Kannada differ mostly in the verb ending, and the two registe
 > |how much is this?|idu eshTu?|
 > |that is enough.|saaku|
 >
-> Both from the market, Lesson 58. `idu` is this and `eshTu` is how much, and there is no verb: the rule above, at a stall.
+> Try the question at a stall. Point to something and ask `idu eshTu?` If you miss the price, say `innondu sala hELi` from Lesson 1. Listen again and repeat the number back. Lesson 58 has a whole exchange to practise.
 
 ## Lesson 3 — Greetings
 
@@ -360,6 +361,7 @@ It is not an invitation and it is not really about food. Answer `aaytu` and ask 
 |okay|sari|
 |please|dayaviTTu|
 |forgive me, sorry|kshamisi|
+|please speak a little more slowly.|swalpa nidhaanavaagi maataaDi|
 |what?|Enu?|
 |how much?|eshTu?|
 |let us go|hOgONa|
@@ -388,7 +390,7 @@ The sentence starts with `nanage`, to me, and not with `naanu`. That is not a sl
 > |I do not want it.|nanage bEDa|
 > |how much in total?|eshTu aaytu?|
 >
-> Both from the market, Lesson 58. `bEDa` and `eshTu` are this lesson's, and `nanage` is the to me that Lesson 38 explains.
+> Ask `eshTu aaytu?` when someone totals your shopping. If the answer comes too fast, try `swalpa nidhaanavaagi maataaDi` and listen for the number again.
 
 ## Lesson 5 — Parts of the Day and Days Around Today
 
@@ -1887,9 +1889,9 @@ Every ending comes from Lesson 27. `koTTe` is the give exception from Lesson 26,
 
 ## Lesson 29 — All Three Tenses Side by Side
 
-This lesson is the eight lines below: two verbs through four tenses. The endings on their own, and nine verbs in all three tenses, four of them irregular and the four you use most, are folded under them for the day a form will not come.
+Say what you are doing now, what you usually do or will do, and what you did. Use the singing examples to hear the three endings. Then say *I sang* and *I did not sing* together. Both describe the past.
 
-Four tenses meet in these eight lines. Say them until they come out without thinking.
+With coffee, practise two different negatives. *I do not drink coffee* describes a habit. *I did not drink coffee* tells someone what happened on one occasion. The fold below has the endings for nine verbs.
 
 |English|Kannada|
 |---|---|
@@ -2797,7 +2799,12 @@ English joins two actions with *and*. Kannada has no *and* for verbs. The first 
 |he said it and left.|avanu hELi hOda|
 |I bathed, ate and went to the office.|naanu snaana maaDi, ooTa maaDi, office-ge hOde|
 
-For a root ending in `u`, the chained form is spelled the same as the polite imperative from Lesson 14. `maaDi` is both *please do* and *having done*. Position decides which, and it never confuses a listener.
+Compare the polite requests from Lesson 14 with the same actions in a chain. For `maaDu`, both use `maaDi`. For `tinnu`, the request uses `tinni` and the chain uses `tindu`.
+
+|English|Kannada|English|Kannada|
+|---|---|---|---|
+|please do this.|idanna maaDi|I did this and came.|idanna maaDi bande|
+|please eat.|tinni|I ate and came.|naanu tindu bande|
 
 Do not mix it up with `-taa` from Lesson 18. `maataaD-taa bande` is I came while talking. `maataaDi bande` is I talked, then came.
 
@@ -3224,7 +3231,18 @@ There is no am or pm. You put `beLigge`, `madhyaana`, `sanje` or `raatri` from L
 |do you take UPI?|UPI ideyaa?|
 |buy|khareedisu|
 
-The vegetable and fruit words are in Lesson 50 and Lesson 51, and the money words in Lesson 13.
+**Practise hearing the price.** Read the exchange with a partner, then swap roles. This time the seller chooses a new price and the shopper listens for the number.
+
+|Speaker|English|Kannada|
+|---|---|---|
+|Shopper|how much for one kilo?|ondu kilo eshTu?|
+|Seller|fifty.|aivattu|
+|Shopper|please say it once more.|innondu sala hELi|
+|Seller|fifty rupees.|aivattu rupaayi|
+|Shopper|fifty rupees, right?|aivattu rupaayi, alva?|
+|Seller|yes|houdu|
+
+On the second round, ask the seller to slow down with `swalpa nidhaanavaagi maataaDi`. Use the prices in Lesson 13 and the fruit and vegetables from Lessons 50 and 51. To hear a shopper check a price at a real stall, try the recording in Lesson 88.
 
 ## Lesson 59 — Conversation, the Saree Shop
 
@@ -3242,7 +3260,7 @@ One whole conversation in a saree shop. It teaches no new rule; everything in it
 |Shopper|it is very beautiful. how much is it?|tumbaa sundarav-aagi ide. idu eshTu?|
 |Shopkeeper|ten thousand …|hattu saavira …|
 |Shopper|you are quoting very high. please reduce it|tumbaa jaasti hEL-taa iddIra. swalpa kaDime maaDi|
-|Shopkeeper|if you buy two, I will give a 25% discount|neevu eraDu khareedisi, naanu 25% discount koDtEne|
+|Shopkeeper|buy two and I’ll give you 25% off|neevu eraDu khareedisi, naanu 25% discount koDtEne|
 |Shopper|ok, do you have this design in red?|sari, nim-hattira kempu baNNa-dalli ee design ideyaa?|
 |Shopkeeper|yes, there is madam. here you go|houdu ide madam, tagOLi|
 |Shopper|please pack both sarees. how much is it?|eraDoo seere-gaL-anna pack maaDi. eshTu aaytu?|
@@ -3838,7 +3856,7 @@ Ask permission with `-bahudaa`, the Lesson 39 ending turned into a question.
 |may I take this?|idanna tagO-bahudaa?|
 |is that all right?|aaguttaa?|
 
-And the part nobody teaches: saying no without the word no.
+These replies leave a request open. Sometimes that gives the speaker a gentle way to decline.
 
 |English|Kannada|
 |---|---|
@@ -3847,7 +3865,9 @@ And the part nobody teaches: saying no without the word no.
 |that might be a bit difficult.|swalpa kashTa aagbahudu.|
 |I will see.|nODtEne.|
 
-Every one of those means no. When somebody says `nODONa` to you, it means no.
+You invite a friend to lunch on Saturday. She says `nODONa`, checks her calendar, and asks what time you had in mind. She means *let’s see* and is working out whether she can come.
+
+You invite another friend. He says `nODONa, aamEle hELtEne` (*let’s see, I’ll tell you later*) and changes the subject. He may be letting you down gently. Leave the invitation open and let him follow up.
 
 ## Lesson 80 — Agreeing and Disagreeing
 
@@ -4023,6 +4043,8 @@ Train on auto drivers and shopkeepers first, because that is where you will actu
 
 ## Lesson 88 — Where to Listen
 
+For your first week, find the exchange about `beNDekaayi` (okra) in the market recording. Listen from the buyer’s question to the moment she repeats the price. On the next pass, pause after the seller answers and say the amount yourself. Play the buyer’s reply to check what you heard. [Kannada Kalike’s Vegetable Market video and transcript](https://kannadakalike.org/video/vegetable-market)
+
 Start with dialogue-heavy modern films for everyday speech. Try films with strong regional dialects once you can follow a conversation in the variety you’re learning.
 
 Television serials often use slower dialogue and repeat key lines, which makes them easier to follow.
@@ -4062,7 +4084,7 @@ Each line is written the way it hits the ear. Write the full form and the Englis
 > 5. avanu hOgi biTTa. — he already left.
 > 6. Enu maaDutta iddIra? — what are you doing?
 > 7. maLe bandroo bartEne. — even if it rains I will come.
-> 8. nODONa, aamEle hELtEne. — let us see, I will tell you later. It means no.
+> 8. nODONa, aamEle hELtEne. — let’s see, I’ll tell you later. The speaker may need time to decide or may be declining gently.
 
 ### Part B — Translate
 
