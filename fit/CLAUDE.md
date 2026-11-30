@@ -1,6 +1,6 @@
 # /fit
 
-- [index.html](index.html) holds the daily checklist, with three separate jump-rope sets. The warm-up label links to YouTube in a new tab and its checkbox records completion separately.
+- [index.html](index.html) holds the daily checklist, with three separate jump-rope sets. The warm-up label and play icon link to YouTube in a new tab, and its checkbox records completion separately. **Clear all** removes the saved checks for the workout.
 - [main.js](main.js) saves each checked item's local calendar date in `localStorage`, using its checkbox name after `fit-workout-`. Keep names stable so today's checks survive edits to the labels. Checks reset at local midnight and refresh when returning to the page. A check from today's original 300-skip item carries over to all three sets.
 - A closed `<details>` holds the reference videos. [style.css](style.css) shows them two across on phones and four across from 760px. The references open in the same tab and their thumbnails load lazily. Match the video ID in the link and thumbnail URL at `i.ytimg.com/vi_webp/<id>/sddefault.webp`. Keep a Short's `/shorts/` URL and preserve any intentional timestamp, such as the jump-rope reference.
 - Fit has no service worker. The videos and thumbnails are hosted by YouTube.

@@ -36,8 +36,27 @@ h1 {
 }
 
 h2 {
-  margin-bottom: 0.75rem;
   font-size: 1.125rem;
+}
+
+.workout-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.clear-checklist {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--body);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
 }
 
 @media (width >= 47.5rem) {
@@ -129,8 +148,21 @@ h2 {
 }
 
 .video-action {
-  color: var(--accent);
-  font-size: 0.875rem;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  background: var(--accent);
+}
+
+.video-action::after {
+  content: '';
+  width: 0.4375rem;
+  height: 0.5rem;
+  background: var(--bg);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
 .jump-rope {
@@ -242,6 +274,7 @@ h2 {
   margin-top: 0.5rem;
 }
 
+.clear-checklist:focus-visible,
 .checklist input:focus-visible,
 .references summary:focus-visible,
 .video:focus-visible {
@@ -250,11 +283,13 @@ h2 {
 }
 
 @media (hover: hover) {
+  .clear-checklist:hover,
   .checklist label:hover,
   .warmup-link:hover {
     background: var(--hover);
   }
 
+  .clear-checklist:hover,
   .references summary:hover,
   .video:hover {
     color: var(--text);

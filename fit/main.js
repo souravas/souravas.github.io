@@ -1,17 +1,18 @@
 const checkboxes = document.querySelectorAll('.checklist input');
+const clearButton = document.querySelector('.clear-checklist');
 const storagePrefix = 'fit-workout-';
+const legacyJumpRopeKey = storagePrefix + 'jump-rope';
 let previousDay;
 let resetTimer;
 
 function migrateJumpRope() {
-  const oldKey = storagePrefix + 'jump-rope';
   const today = new Date().toDateString();
   try {
-    if (localStorage.getItem(oldKey) !== today) return;
+    if (localStorage.getItem(legacyJumpRopeKey) !== today) return;
     for (const checkbox of document.querySelectorAll('.rope-sets input')) {
       localStorage.setItem(storagePrefix + checkbox.name, today);
     }
-    localStorage.removeItem(oldKey);
+    localStorage.removeItem(legacyJumpRopeKey);
   } catch {
     // Existing progress can only be carried over when storage is available.
   }
@@ -49,6 +50,19 @@ for (const checkbox of checkboxes) {
 
 migrateJumpRope();
 restoreChecklist();
+clearButton.addEventListener('click', () => {
+  for (const checkbox of checkboxes) checkbox.checked = false;
+  try {
+    for (const checkbox of checkboxes) {
+      localStorage.removeItem(storagePrefix + checkbox.name);
+    }
+    localStorage.removeItem(legacyJumpRopeKey);
+  } catch {
+    // The checkboxes still clear for this visit.
+  }
+});
+clearButton.hidden = false;
+
 window.addEventListener('pageshow', restoreChecklist);
 window.addEventListener('focus', restoreChecklist);
 document.addEventListener('visibilitychange', restoreChecklist);
