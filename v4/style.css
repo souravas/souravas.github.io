@@ -1,0 +1,61 @@
+@import '../shared/portfolio-print.css';
+
+:root {
+  --paper: #eff2f6; --ink: #192b44; --soft: #4c5c72; --accent: #264e9c; --rule: #b7c2d0;
+}
+.mast { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; padding-block: 1.1rem; }
+.nameplate { font: italic 440 2.65rem/1 var(--serif); }
+.cover { display: block; padding-block: 1.3rem 2.4rem; }
+.postcard { display: grid; grid-template-columns: 34% 1fr; background: #fffdf6; border: 1px solid #b1bac5; box-shadow: .38rem .45rem 0 #d3dbe4; }
+.address { background: #22499c; color: #fffdf4; padding: clamp(1.35rem, 3vw, 3.2rem); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; overflow: hidden; }
+.postage { position: relative; width: 13.2rem; max-width: 100%; height: 10.2rem; }
+.stamp {
+  position: absolute; inset: .3rem auto auto .4rem; width: 7.35rem; padding: .65rem; background: #fffaf0; transform: rotate(-6deg);
+  mask: radial-gradient(circle at .25rem .25rem, transparent .19rem, #000 .22rem) -.25rem -.25rem / .5rem .5rem,
+    linear-gradient(#000 0 0) center / calc(100% - .7rem) calc(100% - .7rem) no-repeat;
+}
+.stamp img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) sepia(.15); }
+.postseal { position: absolute; top: 4.4rem; left: 6.1rem; width: 4.75rem; height: 4.75rem; border: 3px double #ccd9fa; border-radius: 50%; display: grid; align-content: center; text-align: center; transform: rotate(-16deg); color: #fff; text-shadow: 0 1px 2px #274981; font: .81rem/1.05 var(--mono); letter-spacing: .09em; }
+.postseal span { font-size: 1.45rem; }
+.cancel-waves { position: absolute; top: 5.65rem; left: 10.7rem; width: 4.5rem; height: 1.5rem; transform: rotate(-12deg); border-block: 1px solid #c5d7fa; }
+.cancel-waves::after { content: ''; display: block; margin-top: .7rem; border-top: 1px solid #c5d7fa; }
+.return-address { display: grid; }
+.return-address strong { font: italic 440 clamp(3.4rem, 6.1vw, 6.5rem)/.96 var(--serif); letter-spacing: -.065em; margin-bottom: .65rem; }
+.return-address span { font: .8125rem/1.7 var(--mono); }
+.letter { padding: clamp(1.8rem, 4vw, 4.8rem); align-self: center; }
+.letter .kicker { margin-bottom: 1.8rem; }
+.letter h1 { font: 440 clamp(3.6rem, 6.6vw, 7rem)/.98 var(--serif); letter-spacing: -.068em; text-align: left; }
+.letter h1 em { color: var(--accent); }
+.letter-dash { white-space: nowrap; font-size: .65em; }
+.letter-intro { max-width: 54ch; text-wrap: pretty; font: 400 clamp(1.35rem, 2.03vw, 2.25rem)/1.35 var(--serif); margin: .65rem 0 1rem; }
+.letter-title { color: var(--soft); font-size: 1rem; }
+.letter .actions { margin-top: 1.8rem; }
+.actions a:first-child { background: transparent; color: var(--accent); border: 0; border-bottom: 2px solid; padding: 0; }
+.identity { border-color: var(--rule); }
+.section { max-width: 66rem; }
+.section-title { font-style: italic; }
+.about-grid { grid-template-columns: 1fr 1fr; }
+.about-grid .kv { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+
+@media (max-width: 57rem) {
+  .letter { padding: 1.8rem; }
+}
+@media (max-width: 44rem) {
+  .mast { display: grid; gap: .65rem; padding-block: .85rem .3rem; }
+  .nameplate { font-size: 2.15rem; }
+  .postcard { grid-template-columns: 1fr; }
+  .address { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: .6rem; padding: 1.2rem; }
+  .postage { width: 7.2rem; height: 6.7rem; flex: none; }
+  .stamp { width: 4.35rem; padding: .38rem; left: 0; }
+  .postseal { width: 3.25rem; height: 3.25rem; left: 3.2rem; top: 2.6rem; font-size: .62rem; }
+  .postseal span { font-size: 1rem; }
+  .cancel-waves { top: 3.5rem; left: 6.2rem; }
+  .return-address strong { font-size: clamp(2.5rem, 9vw, 3.6rem); }
+  .return-address span { font-size: .75rem; }
+  .letter { padding: 1.6rem 1.3rem; }
+  .letter .kicker { margin-bottom: 1rem; }
+  .letter h1 { font-size: 3.35rem; }
+  .letter-intro { font-size: 1.4rem; }
+  .letter .actions { margin-top: 1.25rem; }
+  .about-grid, .about-grid .kv { grid-template-columns: 1fr; }
+}

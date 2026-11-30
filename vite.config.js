@@ -12,13 +12,13 @@ const SITE_ORIGIN = 'https://souravas.com'
 // served at /<name>/. This list is the build's inputs (rolldownOptions)
 // and the routes the dev and preview servers answer (html-routes), so a
 // new page is added to this file by adding its name here.
-const PAGES = ['v1', 'v2', 'v3', 'start', 'kannada', 'code', 'systemdesign', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
+const PAGES = ['v1', 'v2', 'v3', 'v4', 'v5', 'start', 'kannada', 'code', 'systemdesign', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
 
 // public/'s redirect stubs (cv.html, resume.html), which GitHub Pages
 // also serves without the .html.
 const STUBS = ['cv', 'resume']
 
-// Only / is listed. The design versions (/v1/–/v3/) show the same
+// Only / is listed. The design versions (/v1/–/v5/) show the same
 // résumé, so each names / as its canonical rather than competing with
 // it in search. Redirect stubs (/cv, /resume) are meta-refresh pages to
 // the PDF and would just be deindexed, and the personal pages (/start/
