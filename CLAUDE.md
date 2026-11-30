@@ -23,7 +23,7 @@ npm test          # the *.test.js files beside the modules they test (node --tes
 | `/kannada` | [`kannada/`](kannada/CLAUDE.md) | *Spoken Kannada*, a course rendered from `kannada/note.md` with an Anki export at `/kannada/anki.txt` |
 | `/code` | [`code/`](code/CLAUDE.md) | Python interview references rendered from the Markdown in `code/` |
 | `/systemdesign` | [`systemdesign/`](systemdesign/CLAUDE.md) | *System Design Mastery*, a reference rendered from `systemdesign/note.md` |
-| `/fit` | [`fit/`](fit/CLAUDE.md) | warm-up and exercise videos as grids of thumbnails; `index.html` and `style.css`, no script |
+| `/fit` | [`fit/`](fit/CLAUDE.md) | daily workout checklist and warm-up video, with exercise references in a disclosure |
 | `/pomodoro` | [`pomodoro/`](pomodoro/CLAUDE.md) | focus and break timers on a dial |
 | `/cloud` | [`cloud/`](cloud/CLAUDE.md) | opens the cloud drives, all at once: the first in this tab, the rest in new ones (once souravas.com is allowed pop-ups); the list is in its `index.html` |
 | `/invest` | [`invest/`](invest/CLAUDE.md) | the same for Kite, Coin, Kite beta, the IPO trackers and the Cashflow sheet; it shares /cloud's script and styles (`shared/opener.*`) |
@@ -38,7 +38,7 @@ npm test          # the *.test.js files beside the modules they test (node --tes
 
 **Personal pages** (every page but the portfolio) are `noindex` and left out of the sitemap. What they share lives in [shared/](shared/), and each page's `style.css` imports it first:
 
-- [shared/base.css](shared/base.css), for all of them: the fonts (`public/fonts/`, Inter Tight and JetBrains Mono), pure black with its greys and lavender accent as tokens, and `.back`, the "‹ Start" link every page but /start has. /fit, /pomodoro, /cloud, /invest and /downloads set that link in a 120px gutter on wider screens (/fit only below 2:1); /kannada, /code and /systemdesign keep it above the title. **Change a shared colour or font there, not in a page.**
+- [shared/base.css](shared/base.css), for all of them: the fonts (`public/fonts/`, Inter Tight and JetBrains Mono), pure black with its greys and lavender accent as tokens, and `.back`, the "‹ Start" link every page but /start has. /fit, /pomodoro, /cloud, /invest and /downloads set that link in a 120px gutter on wider screens; /kannada, /code and /systemdesign keep it above the title. **Change a shared colour or font there, not in a page.**
 - [shared/themes.js](shared/themes.js) and [shared/theme-picker.js](shared/theme-picker.js) with [shared/theme-picker.css](shared/theme-picker.css), for /start and /pomodoro: the dark palettes and the swatch cards that pick a theme. Each page saves its own appearance choices.
 - [shared/reader.css](shared/reader.css), for /kannada, /code and /systemdesign: masthead, sticky bar, text, tables, the sheet of places to jump to, footer. It imports base.css.
 - [shared/document-reader.css](shared/document-reader.css) and [shared/document-reader.js](shared/document-reader.js), for /code and /systemdesign: the wide-screen rail, search, section tracking, and code blocks. The stylesheet imports reader.css.

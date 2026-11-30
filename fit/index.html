@@ -10,7 +10,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
   <title>Fit</title>
-  <meta name="description" content="A warm-up and seven exercises, each linked to a video of its form." />
+  <meta name="description" content="A daily exercise checklist, a full-body warm-up video, and exercise references." />
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
@@ -30,33 +30,38 @@
       <h1>Fit</h1>
     </header>
 
-    <!-- In the order done: the warm-up, then the exercises. Each opens
-         its video on YouTube in this tab, as /start's links do, so Back
-         returns here for the next one. Copy an <li> to add one and put
-         the new video's ID in both URLs (a Short keeps its /shorts/
-         link). Leave any start time (&t=) off the link, so the video
-         plays from the beginning. -->
-    <section class="group" aria-labelledby="group-warmup">
-      <h2 id="group-warmup">Warm-up</h2>
-      <ol class="steps">
-        <li><a href="https://www.youtube.com/watch?v=c0VxUFHdYzs"><span class="frame"><img src="https://i.ytimg.com/vi_webp/c0VxUFHdYzs/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Full Body</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=Q2MIet5QlqY"><span class="frame"><img src="https://i.ytimg.com/vi_webp/Q2MIet5QlqY/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Jump Rope</span></a></li>
-      </ol>
-    </section>
+    <div class="workout">
+      <section aria-labelledby="daily-workout">
+        <h2 id="daily-workout">Daily workout</h2>
+        <ul class="checklist" role="list">
+          <li><label><input type="checkbox" name="warmup" /><span>Warm-up</span></label></li>
+          <li><label><input type="checkbox" name="jump-rope" /><span>Jump rope</span><span class="target">300</span></label></li>
+          <li><label><input type="checkbox" name="band-pullups" /><span>Band pull-ups</span><span class="target">5</span></label></li>
+          <li><label><input type="checkbox" name="pushups" /><span>Push-ups</span><span class="target">10</span></label></li>
+          <li><label><input type="checkbox" name="squats" /><span>Squats</span><span class="target">15</span></label></li>
+        </ul>
+      </section>
 
-    <section class="group" aria-labelledby="group-exercises">
-      <h2 id="group-exercises">Exercises</h2>
-      <ol class="steps">
-        <li><a href="https://www.youtube.com/watch?v=eGo4IYlbE5g"><span class="frame"><img src="https://i.ytimg.com/vi_webp/eGo4IYlbE5g/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Pullups</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=IODxDxX7oi4"><span class="frame"><img src="https://i.ytimg.com/vi_webp/IODxDxX7oi4/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Pushups</span></a></li>
-        <li><a href="https://www.youtube.com/shorts/dOCQjaasbGs"><span class="frame"><img src="https://i.ytimg.com/vi_webp/dOCQjaasbGs/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Dead Hang</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=YaXPRqUwItQ"><span class="frame"><img src="https://i.ytimg.com/vi_webp/YaXPRqUwItQ/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Squats</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=pvIjsG5Svck"><span class="frame"><img src="https://i.ytimg.com/vi_webp/pvIjsG5Svck/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Plank</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=Q_Bpj91Yiis"><span class="frame"><img src="https://i.ytimg.com/vi_webp/Q_Bpj91Yiis/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Glute Bridges</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=db43OS-4ruY"><span class="frame"><img src="https://i.ytimg.com/vi_webp/db43OS-4ruY/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span><span class="name">Band Rows</span></a></li>
-      </ol>
-    </section>
+      <section aria-labelledby="warmup-video">
+        <h2 id="warmup-video">Full-body warm-up</h2>
+        <a class="video" href="https://www.youtube.com/watch?v=c0VxUFHdYzs" aria-label="Play full-body warm-up on YouTube"><span class="frame"><img src="https://i.ytimg.com/vi_webp/c0VxUFHdYzs/sddefault.webp" alt="" width="640" height="480" decoding="async" /></span></a>
+      </section>
+    </div>
+
+    <details class="references">
+      <summary>Exercise reference videos</summary>
+      <ul class="video-grid" role="list">
+        <li><a class="video" href="https://www.youtube.com/watch?v=eGo4IYlbE5g"><span class="frame"><img src="https://i.ytimg.com/vi_webp/eGo4IYlbE5g/sddefault.webp" alt="" width="640" height="480" decoding="async" loading="lazy" /></span><span class="name">Pull-ups</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/watch?v=IODxDxX7oi4"><span class="frame"><img src="https://i.ytimg.com/vi_webp/IODxDxX7oi4/sddefault.webp" alt="" width="640" height="480" decoding="async" loading="lazy" /></span><span class="name">Push-ups</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/shorts/dOCQjaasbGs"><span class="frame"><img src="https://i.ytimg.com/vi_webp/dOCQjaasbGs/sddefault.webp" alt="" width="640" height="480" decoding="async" loading="lazy" /></span><span class="name">Dead Hang</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/watch?v=YaXPRqUwItQ"><span class="frame"><img src="https://i.ytimg.com/vi_webp/YaXPRqUwItQ/sddefault.webp" alt="" width="640" height="480" decoding="async" loading="lazy" /></span><span class="name">Squats</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/watch?v=pvIjsG5Svck"><span class="frame"><img src="https://i.ytimg.com/vi_webp/pvIjsG5Svck/sddefault.webp" alt="" width="640" height="480" decoding="async" loading="lazy" /></span><span class="name">Plank</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/watch?v=Q_Bpj91Yiis"><span class="frame"><img src="https://i.ytimg.com/vi_webp/Q_Bpj91Yiis/sddefault.webp" alt="" width="640" height="480" decoding="async" loading="lazy" /></span><span class="name">Glute Bridges</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/watch?v=db43OS-4ruY"><span class="frame"><img src="https://i.ytimg.com/vi_webp/db43OS-4ruY/sddefault.webp" alt="" width="640" height="480" decoding="async" loading="lazy" /></span><span class="name">Band Rows</span></a></li>
+      </ul>
+    </details>
   </main>
+  <script type="module" src="/fit/main.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

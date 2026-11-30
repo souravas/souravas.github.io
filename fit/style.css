@@ -1,267 +1,124 @@
-/* ============================================================
-   SOURAV — /fit
-   The page behind /start's Fit link: the warm-up and the exercises
-   after it, each group a numbered grid of video thumbnails linking
-   to YouTube, on /start's pure black with its greys, lavender
-   accent and fonts. From 760px the thumbnails are sized to fill
-   the window, as /start's keys are, with the way back to /start in
-   a 120px left gutter.
-   ============================================================ */
-
 @import '../shared/base.css';
 
-/* ---------- Tokens ----------
-   --w is a thumbnail's width, fixed only on phones (see Fit for the
-   rest), --cols how many thumbnails a row of the exercises holds,
-   and --play the play mark's size. */
-:root {
-  --gutter: 120px;
-  --cols: 2;
-  --play: 40px;
-}
-
-body {
-  display: flex;
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-/* ---------- Layout ----------
-   On phones: top-aligned and scrolling, clear of a notch or home
-   indicator, each group's heading over its grid. From 760px the
-   page is fitted to the window and centred (see Fit). */
 .page {
-  width: 100%;
-  margin: 0 auto auto;
-  padding: 16px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem)
+    max(1rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
 }
 
-/* ---------- Fit ----------
-   From 760px, --w is the widest thumbnail at which the page fits
-   the window both ways, between 160px and 400px; every gap follows
-   it, as fractions of it (the --k-* below), and so do the type and
-   the play mark, within limits. The arrangement follows the
-   window's shape, each from the ratio where it starts to give the
-   larger thumbnails:
-
-     narrower than 5:6   2 across, the headings in the gutter
-     5:6 to 4:3          3 across
-     4:3 to 2:1          4 across
-     2:1 or wider        the warm-up as a column of two beside the
-                         exercises, four across in two rows, each
-                         group's heading over it; no gutter, so the
-                         way back sits over the title
-
-   So the page is --down thumbnails tall plus --down-px of text, and
-   --across wide plus --across-px of gutter. --rows is the most
-   thumbnails a column holds: in the gutter arrangements the
-   warm-up's one row and the exercises' rows, side by side the
-   exercises' two. The text is set on fixed line heights so its
-   height is known: the head 68px (28 + 15 + 1 of rule + 24 below),
-   a name 34px (10 + 24), and side by side 60px more, for a heading
-   above each group (24 + 12) and the way back above the title
-   (20 + 4). A window too small for 160px thumbnails scrolls.
-
-   The --rows count on two warm-ups and seven exercises. An eighth
-   exercise fits every arrangement as it is; any other change to
-   the groups adds a row to some of them, which then need --rows
-   raised to match, or the page stops fitting. */
-@media (width >= 760px) {
-  :root {
-    --rows: 4;
-    --cols: 3;
-    --side: 0;
-    --k-pad: 0.12;
-    --k-col: 0.07;
-    --k-row: 0.1;
-    --k-group: 0.15;
-    --down: calc(2 * var(--k-pad) + var(--rows) * 0.5625 + (var(--rows) - 2 + var(--side)) * var(--k-row) + (1 - var(--side)) * var(--k-group));
-    --down-px: calc(68px + var(--side) * 60px + var(--rows) * 34px);
-    --across: calc(2 * var(--k-pad) + var(--cols) + var(--side) + (var(--cols) - 1) * var(--k-col) + var(--side) * var(--k-group));
-    --across-px: calc((1 - var(--side)) * var(--gutter));
-    --w: min(
-      (100vw - var(--across-px)) / var(--across),
-      clamp(160px, (100dvh - var(--down-px)) / var(--down), 400px)
-    );
-    --pad: calc(var(--w) * var(--k-pad));
-    --col-gap: calc(var(--w) * var(--k-col));
-    --row-gap: calc(var(--w) * var(--k-row));
-    --group-gap: calc(var(--w) * var(--k-group));
-    --play: clamp(40px, var(--w) * 0.13, 56px);
-  }
-
-  .page {
-    max-width: calc(var(--w) * var(--across) + var(--across-px));
-    margin: auto;
-    padding: var(--pad) max(var(--pad), env(safe-area-inset-right)) var(--pad) max(var(--pad), env(safe-area-inset-left));
-  }
-}
-
-@media (width >= 760px) and (aspect-ratio < 5/6) {
-  :root {
-    --rows: 5;
-    --cols: 2;
-  }
-}
-
-@media (width >= 760px) and (aspect-ratio >= 4/3) {
-  :root {
-    --rows: 3;
-    --cols: 4;
-  }
-}
-
-@media (width >= 760px) and (aspect-ratio >= 2/1) {
-  :root {
-    --rows: 2;
-    --cols: 4;
-    --side: 1;
-  }
-}
-
-/* ---------- Head ----------
-   The way back above the title on phones; from 760px it sits in the
-   gutter on the title's line, but above the title again where the
-   groups stand side by side and there is no gutter. The rule below
-   is /start's prompt line. */
 .head {
-  margin-bottom: 12px;
-  padding-bottom: 12px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
 }
 
-@media (width >= 760px) {
-  .head {
-    display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
-    align-items: baseline;
-    margin-bottom: 24px;
-    padding-bottom: 15px;
-  }
+h1,
+h2 {
+  margin: 0;
+  color: var(--text);
+  font-weight: 550;
+  line-height: 1.25;
 }
 
 h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.workout {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
 
 @media (width >= 760px) {
-  h1 {
-    font-size: 22px;
-    line-height: 28px;
-  }
-}
-
-/* ---------- Groups ----------
-   The warm-up, then the exercises: a heading over each grid on
-   phones; from 760px the heading sits in the gutter beside its
-   grid's first row, as the way back sits beside the title, and in
-   windows 2:1 or wider the two groups stand side by side under
-   their headings. Set as /start's group headings are: the body
-   face, smaller than the names but brighter. */
-.group + .group {
-  margin-top: 28px;
-}
-
-.group h2 {
-  margin: 0 0 10px;
-  color: var(--heading);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-}
-
-@media (width >= 760px) {
-  .group {
+  .head {
     display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .workout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     align-items: start;
   }
-
-  .group + .group {
-    margin-top: var(--group-gap);
-  }
-
-  .group h2 {
-    margin: 0;
-    font-size: clamp(14px, var(--w) * 0.036, 16px);
-    line-height: 24px;
-  }
 }
 
-@media (width >= 760px) and (aspect-ratio >= 2/1) {
-  .page {
-    display: grid;
-    grid-template-columns: minmax(0, var(--w)) minmax(0, 1fr);
-    column-gap: var(--group-gap);
-  }
-
-  .head {
-    display: block;
-    grid-column: 1 / -1;
-  }
-
-  .back {
-    display: block;
-    width: fit-content;
-    margin-bottom: 4px;
-  }
-
-  .group {
-    display: block;
-  }
-
-  .group + .group {
-    margin-top: 0;
-  }
-
-  .group h2 {
-    margin-bottom: 12px;
-  }
-
-  .group:first-of-type .steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ---------- Steps ----------
-   Each group's grid of thumbnails, in the order done and numbered
-   from 1: two across on phones, from 760px as Fit arranges them.
-   Under each, its number and name; the number is /start's mono
-   grey, and the <ol> already tells screen readers each one's place,
-   so the drawn number is hidden from them. A thumbnail is dimmed
-   until hovered, so the play mark reads on any image. YouTube's
-   thumbnails are 4:3 with the video letterboxed (a Short's sides
-   are filled with a blur of it), so cover crops them to 16:9. */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: 20px 12px;
+.checklist,
+.video-grid {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: step;
 }
 
-@media (width >= 760px) {
-  .steps {
-    gap: var(--row-gap) var(--col-gap);
-  }
+.checklist {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
 }
 
-.steps li {
-  counter-increment: step;
+.checklist li + li {
+  border-top: 1px solid var(--line);
 }
 
-.steps a {
+.checklist label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.625rem 0.875rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.checklist label:has(:checked) {
+  background: var(--hover);
+  color: var(--body);
+}
+
+.checklist input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+
+.target {
+  color: var(--body);
+  font: 0.875rem var(--font-mono);
+}
+
+.references {
+  margin-top: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.references summary {
+  padding: 0.875rem 0;
+  color: var(--heading);
+  cursor: pointer;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+  padding: 0.25rem 0 1rem;
+}
+
+.video {
   display: block;
+  border-radius: var(--radius);
   color: var(--body);
   text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .frame {
@@ -274,18 +131,13 @@ h1 {
 }
 
 .frame img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   opacity: 0.75;
-  transition: opacity 0.12s ease;
 }
 
-/* The play mark: a dark disc and a triangle, nudged right of
-   centre so it looks centred, both sized from --play. The z-index
-   lifts the disc, drawn before the image, above it. */
 .frame::before,
 .frame::after {
   content: '';
@@ -296,92 +148,44 @@ h1 {
 }
 
 .frame::before {
-  width: var(--play);
-  height: var(--play);
-  margin: calc(var(--play) / -2) 0 0 calc(var(--play) / -2);
+  width: 2.5rem;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.6);
+  background: rgb(0 0 0 / 0.7);
+  transform: translate(-50%, -50%);
 }
 
 .frame::after {
-  width: calc(var(--play) * 0.3);
-  height: calc(var(--play) * 0.35);
-  margin: calc(var(--play) * -0.175) 0 0 calc(var(--play) * -0.1);
+  width: 0.75rem;
+  height: 0.875rem;
   background: var(--text);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translate(-40%, -50%);
 }
 
 .name {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding-top: 10px;
-  font-size: 15px;
-  line-height: 20px;
-  transition: color 0.12s ease;
+  display: block;
+  margin-top: 0.5rem;
 }
 
-/* One line each from 760px, which Fit counts on. */
-@media (width >= 760px) {
-  .name {
-    gap: 12px;
-    overflow: hidden;
-    font-size: clamp(16px, var(--w) * 0.042, 18px);
-    line-height: 24px;
-    white-space: nowrap;
-  }
-}
-
-.name::before {
-  content: counter(step);
-  content: counter(step) / '';
-  flex-shrink: 0;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1;
-  transition: color 0.12s ease;
-}
-
-@media (width >= 760px) {
-  .name::before {
-    font-size: 13px;
-  }
-}
-
-.steps a:active .name {
-  color: var(--text);
-}
-
-.steps a:active .frame img {
-  opacity: 1;
+.checklist input:focus-visible,
+.references summary:focus-visible,
+.video:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @media (hover: hover) {
-  .steps a:hover .name,
-  .steps a:hover .name::before {
+  .checklist label:hover {
+    background: var(--hover);
+  }
+
+  .references summary:hover,
+  .video:hover {
     color: var(--text);
   }
 
-  .steps a:hover .frame img {
+  .video:hover img {
     opacity: 1;
-  }
-}
-
-.steps a:focus-visible {
-  outline: none;
-}
-
-.steps a:focus-visible .frame {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .back,
-  .name,
-  .name::before,
-  .frame img {
-    transition: none;
   }
 }

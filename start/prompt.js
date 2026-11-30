@@ -21,7 +21,8 @@ import { openTabs, visitCandidate } from "./launch.js";
    the sites a page of this site opens ("kite" finds Invest). The
    hidden list after the groups provides Pomodoro's name and alias.
    An alias, a space and a query ("y lofi") opens that link's
-   data-search, a URL with %s where the query goes. Candidates are that
+   data-search, a URL with %s where the query goes. A data-search-<alias>
+   attribute can supply a URL for a specific alias. Candidates are that
    search, then the matching bookmarks (best match first), then
    "open all" for a group whose name
    the query starts, then "visit" when the query looks like an
@@ -82,10 +83,14 @@ import { openTabs, visitCandidate } from "./launch.js";
       if (url.origin === location.origin) return url.pathname.split("/").filter(Boolean).slice(0, 1);
       return url.hostname.split(".").slice(0, -1).filter((part) => !["www", "app", "web"].includes(part));
     });
-    const { search } = a.dataset;
-    // Named in the prompt by host: "youtube.com", "claude.ai".
-    const searchHost = search ? new URL(search.replace("%s", "")).hostname.replace(/^www\./, "") : "";
-    return { a, name, label, key: label.toLowerCase(), site, words, aliases, starts, initials, hrefs, search, searchHost, marks: [] };
+    const searches = new Map();
+    for (const alias of aliases) {
+      const template = a.getAttribute(`data-search-${alias}`) ?? a.dataset.search;
+      if (!template) continue;
+      const host = new URL(template.replace("%s", "")).hostname.replace(/^www\./, "");
+      searches.set(alias, { template, host });
+    }
+    return { a, name, label, key: label.toLowerCase(), site, words, aliases, starts, initials, hrefs, searches, marks: [] };
   });
 
   // The [from, to) ranges of a link's name where each word of a query
@@ -199,7 +204,8 @@ import { openTabs, visitCandidate } from "./launch.js";
     const needle = q.toLowerCase();
     // "y lofi": the alias of a link with a search, then the query.
     const [, word = "", query = ""] = /^(\S+)\s+(.+)$/.exec(q) ?? [];
-    const owner = query && links.find((link) => link.search && link.aliases.includes(word.toLowerCase()));
+    const alias = word.toLowerCase();
+    const owner = query && links.find((link) => link.searches.has(alias));
     const hits = [];
     for (const link of links) {
       const { rank, marks } = q ? match(link, needle) : { rank: Infinity, marks: [] };
@@ -212,8 +218,9 @@ import { openTabs, visitCandidate } from "./launch.js";
     candidates = hits.sort((x, y) => x.rank - y.rank || x.at - y.at)
       .map(({ link }) => ({ link, hrefs: link.hrefs, label: `open ${link.label}` }));
     if (owner) {
-      const href = owner.search.replace("%s", encodeURIComponent(query));
-      candidates.unshift({ link: owner, hrefs: [href], label: `search ${owner.searchHost}` });
+      const { template, host } = owner.searches.get(alias);
+      const href = template.replace("%s", encodeURIComponent(query));
+      candidates.unshift({ link: owner, hrefs: [href], label: `search ${host}` });
     }
     // A group's name is one word, so only its start counts: "mi" offers
     // Misc, "isc" nothing.
@@ -320,7 +327,9 @@ import { openTabs, visitCandidate } from "./launch.js";
     if (input.value) return;
     const link = links.find(({ a }) => a.contains(target));
     if (link?.aliases.length) {
-      say(link.aliases.join(" "), link.search ? `+ query searches ${link.searchHost}` : `opens ${link.label}`);
+      const hosts = new Set([...link.searches.values()].map(({ host }) => host));
+      const description = hosts.size ? `+ query searches ${[...hosts].join(" or ")}` : `opens ${link.label}`;
+      say(link.aliases.join(" "), description);
     } else if (naming) {
       hint.replaceChildren();
     }
