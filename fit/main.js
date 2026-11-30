@@ -3,6 +3,20 @@ const storagePrefix = 'fit-workout-';
 let previousDay;
 let resetTimer;
 
+function migrateJumpRope() {
+  const oldKey = storagePrefix + 'jump-rope';
+  const today = new Date().toDateString();
+  try {
+    if (localStorage.getItem(oldKey) !== today) return;
+    for (const checkbox of document.querySelectorAll('.rope-sets input')) {
+      localStorage.setItem(storagePrefix + checkbox.name, today);
+    }
+    localStorage.removeItem(oldKey);
+  } catch {
+    // Existing progress can only be carried over when storage is available.
+  }
+}
+
 function restoreChecklist() {
   const now = new Date();
   const today = now.toDateString();
@@ -33,8 +47,10 @@ for (const checkbox of checkboxes) {
   });
 }
 
+migrateJumpRope();
 restoreChecklist();
 window.addEventListener('pageshow', restoreChecklist);
+window.addEventListener('focus', restoreChecklist);
 document.addEventListener('visibilitychange', restoreChecklist);
 window.addEventListener('storage', ({ key }) => {
   if (key === null || key.startsWith(storagePrefix)) restoreChecklist();

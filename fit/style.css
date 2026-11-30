@@ -1,12 +1,20 @@
 @import '../shared/base.css';
 
 .page {
+  --workout-width: 36rem;
   max-width: 64rem;
   margin: 0 auto;
   padding: clamp(1rem, 4vw, 3rem)
     max(1rem, env(safe-area-inset-right))
     max(2rem, env(safe-area-inset-bottom))
     max(1rem, env(safe-area-inset-left));
+}
+
+.head,
+.workout,
+.references summary {
+  max-width: var(--workout-width);
+  margin-inline: auto;
 }
 
 .head {
@@ -32,21 +40,16 @@ h2 {
   font-size: 1.125rem;
 }
 
-.workout {
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
-}
-
-@media (width >= 760px) {
+@media (width >= 47.5rem) {
   .head {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    align-items: baseline;
+    position: relative;
   }
 
-  .workout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    align-items: start;
+  .head .back {
+    position: absolute;
+    inset-block-start: 0.3125rem;
+    inset-inline-end: calc(100% + 1rem);
+    white-space: nowrap;
   }
 }
 
@@ -63,7 +66,7 @@ h2 {
   border-radius: var(--radius);
 }
 
-.checklist li + li {
+.checklist > li + li {
   border-top: 1px solid var(--line);
 }
 
@@ -78,7 +81,8 @@ h2 {
   cursor: pointer;
 }
 
-.checklist label:has(:checked) {
+.checklist label:has(:checked),
+.warmup:has(:checked) {
   background: var(--hover);
   color: var(--body);
 }
@@ -91,6 +95,70 @@ h2 {
   cursor: inherit;
 }
 
+.warmup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.warmup .warmup-check {
+  display: flex;
+  padding-inline-end: 0.375rem;
+}
+
+.warmup-link,
+.rope-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--text);
+}
+
+.warmup-link {
+  padding: 0.625rem 0.875rem 0.625rem 0.375rem;
+  text-decoration: none;
+}
+
+.warmup:has(:checked) .warmup-link {
+  color: var(--body);
+}
+
+.warmup-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.video-action {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.jump-rope {
+  padding: 0.875rem;
+}
+
+.rope-sets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.rope-sets label {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.375rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+
+.rope-sets label:has(:checked) {
+  border-color: var(--edge);
+}
+
 .target {
   color: var(--body);
   font: 0.875rem var(--font-mono);
@@ -98,20 +166,26 @@ h2 {
 
 .references {
   margin-top: 1.5rem;
-  border-block: 1px solid var(--line);
 }
 
 .references summary {
   padding: 0.875rem 0;
+  border-block: 1px solid var(--line);
   color: var(--heading);
   cursor: pointer;
 }
 
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: 1rem;
-  padding: 0.25rem 0 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(0.75rem, 2vw, 1.25rem);
+  padding-top: 1rem;
+}
+
+@media (width >= 760px) {
+  .video-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .video {
@@ -176,7 +250,8 @@ h2 {
 }
 
 @media (hover: hover) {
-  .checklist label:hover {
+  .checklist label:hover,
+  .warmup-link:hover {
     background: var(--hover);
   }
 
