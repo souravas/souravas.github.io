@@ -422,27 +422,19 @@ Each unavailable minute or failed eligible transaction spends part of the corres
 
 ### How the Target Changes the Architecture
 
-| Design Choice | 99.9% Example | 99.99% Example |
-| --- | --- | --- |
-| Request path | Single-AZ load balancer → multiple application servers → active-passive database with a primary and standby | Multi-region DNS with global health checks → redundant load balancers per region → multi-AZ application servers → active-active database cluster |
-| Geographic redundancy | One region with a backup | Active-active regions and replicas across availability zones. Automatically route users to a healthy region and survive a data center failure |
-| Monitoring and failover | Basic health checks and manual failover procedures | Automatic failover, elimination of single points of failure, and chaos engineering to test recovery. |
-| Replication and isolation | Asynchronous replication can be acceptable | Synchronous replication for writes with a no-data-loss requirement, circuit breakers to isolate failures, and consensus protocols such as Raft or Paxos where coordination is needed |
-| Costs and deployments | Lower infrastructure and operational costs. Larger error budget permits a more aggressive deployment cadence | More infrastructure and operational overhead, more conservative canary deployments, and more demanding failover testing |
+Suppose a booking API must accept new reservations **99.99% of the time over 30 days**. Its budget is `43,200 × 0.0001 = 4.32 minutes`, about **259 seconds**. During a failover drill, all writes stop. Detection takes 30 seconds, promoting a standby takes 60 seconds, and clients take another 30 seconds to reconnect. One such outage costs **120 seconds**. Two in the same window leave about **19 seconds** for every other outage. Repeat the drill at peak load and time the first successful bookings through the public API.
 
-- If one region stops serving traffic, users can move only as quickly as routing, spare capacity, and database recovery allow. Include each delay when estimating downtime.
+Trace which dependencies can actually stop a booking. If every confirmation requires a synchronous seat check, an inventory outage counts against the booking budget. If email is sent from a durable queue after confirmation, an email outage can delay receipts while bookings continue. Give receipt delivery its own objective. Two regions can still fail together during a bad deployment or an outage at a shared dependency. [Google SRE on modeling dependencies](https://sre.google/workbook/implementing-slos/)
 
 ### Database Strategy by Availability Target
 
-| Design Choice | 99%–99.9% | 99.95%–99.99% |
+| Failure the design must survive | Candidate design | What to verify |
 | --- | --- | --- |
-| Topology | **Single primary with read replicas** | **Multi-master or active-active** database |
-| Replication | **Asynchronous replication** can be acceptable | **Synchronous replication** where zero data loss is required, with copies across regions |
-| Recovery | **Periodic backups** can leave a window of data loss. Failover can be **manual** | **Automatic failover** using consensus in designs that require it |
-| Example databases | Traditional RDBMS such as **MySQL** or **PostgreSQL** | Distributed databases such as **Cassandra**, **DynamoDB**, or **Spanner** |
-| Operational trade-offs | Simpler operation and lower overhead | Conflict resolution in designs that accept writes in multiple places, and higher operational complexity |
+| A host or availability zone fails. Every confirmed booking must survive. | Run a single writer with a standby in another zone. Acknowledge a booking after its commit is durable in both zones. Fence the old writer before promotion. | Can the standby serve peak traffic? With only two copies, what happens to new confirmations while one zone is down and the acknowledgment rule requires both? |
+| The whole region fails. The business accepts up to five minutes of lost updates. | Keep a warm standby in another region and replicate asynchronously. Track the last durable recovery point there. | Replication lag can exceed five minutes. If five minutes is a hard bound, stop acknowledgments before crossing it or require a remote acknowledgment. Time routing, recovery, and client reconnects separately. |
+| A deployment deletes valid bookings everywhere. | Restore a separate database to just before the deletion and reconcile affected records. | Can operators recover the deleted bookings while preserving legitimate later purchases? How long do users lose access? |
 
-Choose topology from the failure scope, recovery budget, and write guarantees. A single-writer system with automatic failover can also meet a high availability target. An active-active system can miss that same target through shared dependencies or operational mistakes.
+Ask two questions separately. **How long can booking be unavailable?** This sets a recovery-time objective. **Which acknowledged bookings may disappear?** This sets a recovery-point objective. Requiring a remote acknowledgment protects data if the local region is lost, and can pause confirmations when the remote region is unreachable. See [[#Recovery Objectives and Checkpoints]].
 
 ### Design Example — Instagram at 99.99%
 
@@ -1095,7 +1087,7 @@ A **Bloom filter** is a compact, probabilistic data structure for checking membe
 
 | Scenario | Fast Check | Next Step on a Possible Match |
 | --- | --- | --- |
-| URL shortener | Check whether a short code could exist before querying the database. | Look up the mapping. |
+| URL shortener | If reads for missing codes dominate, a filter that covers all visible mappings can skip expensive misses. A lagging filter must fall back to storage for an authoritative answer. | Look up the mapping. Writers enforce uniqueness at insertion. |
 | Rate limiting | Check if a caller could belong to a set of repeat offenders or active quota keys. | Check the authoritative counter or rule before rejecting. |
 | Cache system | Check whether the requested key could exist. | Read the cache or backing store as needed. A definite absence avoids an unnecessary lookup and can reduce load from repeated misses. |
 | File deduplication | Hash a file and check whether that content hash may have been seen. | Confirm in the file index and, if required, compare content before treating the upload as a duplicate. |
@@ -1337,7 +1329,7 @@ Backpressure regulates how fast work is sent. Shedding discards work when the se
 
 | Criterion | Example | Admission Decision |
 | --- | --- | --- |
-| **Priority** | **Health checks** are marked never drop, **human users** are marked protect, and **automated bots** are marked drop first. | Reserve capacity for health checks and valuable user traffic before admitting lower-priority work. |
+| **Priority** | Reserve a small amount of capacity for health probes and protect interactive requests ahead of background work. | Keep probes cheap enough to run during overload so routing can use their results. |
 | **Cost** | Suppose a **cache read takes 1 ms**. An **analytics query takes 10,000 ms**. | Dropping or postponing expensive optional work can free substantially more capacity than rejecting a cheap read. |
 | **Time already spent waiting** | Suppose one request **just arrived**, and three others have been waiting **2 s**, **15 s**, and **30 s**. The last is already timed out. | A **last-in, first-out** policy can serve fresh requests that still have time to finish during overload. Under **first-in, first-out**, stale work can sit ahead of fresh requests. Check deadlines to avoid spending capacity on work whose caller already gave up. |
 
@@ -1413,7 +1405,7 @@ A rate limiter enforces fairness at admission. A load shedder rejects excess wor
 
 | Priority | Request Class | Treatment |
 | --- | --- | --- |
-| 1 | **Health checks** | Protect first. Always pass. |
+| 1 | **Health checks** | Reserve capacity to run the probe. Its result must reflect whether the instance can serve the traffic it checks. |
 | 2 | **Human requests** | Keep the service usable for people. |
 | 3 | **Paid or SLA-backed traffic** | Honor service commitments. |
 | 4 | **Free tier** | Best effort. |
@@ -1955,7 +1947,7 @@ The closing limitations are **write scalability** and **consistency trade-offs**
 
 ### Requirements and Access Pattern
 
-A service such as Bitly or TinyURL accepts a long URL and returns a short URL. Clicking the short URL redirects the reader to the original destination. **URL writers** create mappings and **URL readers** resolve them. Clarify scope, load, and the code format before drawing the system. A code should be short, unique to a destination, hard to predict by incrementing an earlier code, and made from `a–z`, `A–Z`, and `0–9` for a total of **62 characters**.
+A service such as Bitly or TinyURL accepts a long URL and returns a short URL. Clicking the short URL redirects the reader to its destination. **URL writers** create mappings and **URL readers** resolve them. Assume each code maps to one destination at a time. Two creators may shorten the same URL and receive different codes so they can track their links separately. Use seven characters drawn from `a–z`, `A–Z`, and `0–9` for **62 possible symbols** per position. Pick them randomly to avoid visibly sequential codes.
 
 | Requirement | Design Consequence |
 | --- | --- |
@@ -1987,11 +1979,11 @@ Base62 needs about 6 bits per character because `2⁵ = 32` and `2⁶ = 64`. A U
 | Snowflake-style ID | Combine a timestamp, a machine ID, and a sequence number in a 64-bit identifier. Distinct machines generate IDs independently once their machine IDs are assigned. | Base62 takes about **11 characters**. The full ID preserves uniqueness with the generator's clock and worker-ID guarantees, and its structure can make it predictable. Hashing or truncating to seven characters reintroduces collisions. |
 | Reduced alphabet | Omit visually confusable symbols such as uppercase `O` and lowercase `l`. For example, a 55-character alphabet permits 55 choices per position. | Easier to read aloud or type manually. Recalculate the code space for the chosen alphabet. |
 
-Use a **Bloom filter** to short-circuit preliminary collision lookups. A definite miss can proceed to the database insert. A possible hit needs a database check, and an actual collision triggers a retry. If fewer than **1%** of candidates get a possible hit, the filter skips more than **99%** of preliminary lookups. The database is the authority, so a Bloom filter miss alone cannot decide whether a concurrent write already claimed the code. Snowflake-style IDs avoid the collision lookup when the complete unique ID becomes the code.
+**How often will the next insert collide?** After five years at 100 million creations per month, six billion codes are in use if all mappings are retained. With uniform random selection, the next candidate collides with probability `6B / 62⁷ ≈ 0.17%`, about one in 587. Collisions across the lifetime of the system are expected. Make `short_code` the primary key and attempt one insert. On a uniqueness conflict, generate a fresh code and retry with a bounded retry budget. A preliminary lookup adds work and a concurrent writer can still claim the code before the insert.
 
 ### Write and Read Paths
 
-Start with one service and one database. The writer sends a long URL, the service generates and persists the mapping, and the response contains the short URL. The reader sends the short code, the service fetches the long URL, and the response redirects the client. At peak, forwarding every read to the database makes the redirect path the bottleneck. Separate creation and redirect services so each can scale, deploy, and handle load independently.
+Start with one service and one database. The writer sends a long URL, the service generates and persists the mapping, and the response contains the short URL. The reader sends the short code and receives a redirect. Measure the indexed lookup at peak. Cache repeated reads when storage capacity or latency warrants it. Creation and redirect handlers can share a deployment until they need independent scaling or failure isolation.
 
 ```mermaid
 flowchart TB
@@ -2003,14 +1995,14 @@ flowchart TB
     C --> H["HTTP redirect with Location"]
 ```
 
-1. **Create.** The API gateway handles authentication where needed, rate limits requests, and routes to a stateless write-service instance. Generate the short code, check the Bloom filter and database as needed, persist the mapping, and only then return the code.
-2. **Redirect.** The gateway routes to a read-service instance. Check its local cache first, then the distributed Redis or Memcached cache. On a miss, look up the short code in the database and populate the cache. Return the destination in the `Location` header of an HTTP redirect. Use **301** for a permanent mapping where client caching is acceptable, or **302** for a mutable destination or when repeat clicks must reach the service.
+1. **Create.** Route `POST /links` to the write handler. Enforce the caller's quota, generate a code, and insert the mapping. Return the short URL after the insert commits.
+2. **Redirect.** For `GET /{code}`, look up the destination, using the cache if deployed. On a miss, read the database and populate the cache. Return the destination in the `Location` header. A **301** suits a permanent mapping that clients may cache. For an editable link whose future clicks should reach the service, send a **302** with `Cache-Control: no-store`. The service can still cache the underlying mapping internally and invalidate it on edit. [HTTP caching rules](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5)
 
 The primary access pattern is `short_code → long_url`, with no multi-record transactions or joins in the core lookup. DynamoDB and Cassandra fit the horizontally scalable key-value workload. Other options include MongoDB and SQL databases such as MySQL with Vitess or PostgreSQL with Citus. The data model matters more than the label because the latency budget depends on efficient key access.
 
 ### Cache Sizing and Viral Links
 
-- **Read-through cache.** The read service calls the cache, and the caching layer loads the backing value on a miss. Use LRU so recently used codes stay hot and inactive entries are evicted. Redis or Memcached provides the shared cache across read-service instances.
+- **Cache-aside.** The read handler checks the shared cache, fetches a missing mapping from storage, and fills the cache for the next reader. With an LRU eviction policy, inactive entries give way to recently accessed codes.
 - **Working-set estimate.** Using the 80/20 traffic assumption, retain 20% of the last year's 1.2 billion codes. `240 million × 500 bytes ≈ 120 GB`. Four 64 GB nodes offer 256 GB of aggregate raw memory. Capacity planning also accounts for replicas, data-structure overhead, and space for growth.
 - **Single hot key.** A viral code can overload one Redis shard because every lookup hashes to the same key. Store exceptionally hot mappings in local memory on the read-service instances. At **100,000 redirects/s** across **20 instances**, each handles about **5,000 requests/s** from local memory, assuming even load balancing.
 
@@ -2020,7 +2012,7 @@ The primary access pattern is `short_code → long_url`, with no multi-record tr
 
 ### Availability, Durability, and Design Validation
 
-Place redundant API gateways behind a load balancer. Run multiple stateless write instances and read instances with local caches. Shard and replicate Redis and replicate the database, with read replicas where supported. Persist the authoritative mapping in the database, keep regular backups in object storage such as S3, and consider cross-region replication for regional recovery.
+Try two failures. **A cache node disappears:** replay peak redirect traffic against the surviving cache and database, and measure misses and latency. **The database primary disappears just after a create:** check whether the acknowledged code still resolves after promotion. Decide which failures a committed mapping must survive, place durable copies accordingly, and restore a backup in a drill. The cache can be rebuilt from the mapping store.
 
 Validate the result against the workload. The write service handles about **40 writes/s on average**, the layered caches and replicas serve **40,000 redirects/s** at peak, and the database needs about **3 TB** over five years. Suppose the lookup budget is **under 1 ms** for cache hits and **under 10 ms** for misses within the service region. Network travel to the reader adds time. Redundant components serve availability, and database replication plus backups serve durability. API details, schema, and monitoring are additional interview deep dives.
 
@@ -2168,8 +2160,8 @@ Version tracking spans three layers. The **metadata store** retains history, so 
 - **Clients and seat maps.** React/Next.js serves the web client and React Native serves mobile. The CDN distributes SVG-based seat layouts. The seat inventory service sends changes over WebSocket connections so the app can update live availability while reusing the SVG layout.
 - **Elasticsearch.** The flight search service indexes searchable routes, dates, schedules, availability, and prices. Fuzzy search handles misspellings such as `Paree` for `Paris`. A horizontally scalable index handles searches independently of the booking database.
 - **Redis for searches.** Cache common routes to reduce database and index load. Use short TTLs for prices and invalidate cached results promptly when surcharges, schedules, or relevant availability changes. Recheck the current total and seat state during checkout.
-- **Redis for seat holds.** An expiring lock temporarily holds a specific seat on a specific flight. The hold has a deadline so an abandoned session releases the seat. Use a flight-and-seat identity so the same seat label on two flights remains independent. A customer who loses the race must select another seat. The booking write still needs a transactional or conditional exclusivity check because a lock can expire before a slow payment finishes.
-- **Cassandra and PostgreSQL.** Cassandra's wide-column layout supports queries for flight schedules by route and date and the seat-inventory data model. Redis supports fast volatile locks. PostgreSQL stores transactional booking and payment state. Elasticsearch and cached seat views can lag authoritative state and should be checked again when a reservation is finalized.
+- **Seat holds.** Pre-create one PostgreSQL row per seat on each flight departure. Its key is `(flight_id, seat_number)`, where `flight_id` identifies that departure. A five-minute hold promises the traveler an exclusive right to confirm until the deadline. The row records the state, a fresh hold ID, its booking ID, and the expiry. The same database decides who may acquire, confirm, or release the seat.
+- **Read models.** A route-and-date store such as Cassandra can serve schedules. Redis or a search index can serve seat maps that briefly lag. A traveler may tap a seat that looks free and receive “seat unavailable” when the authoritative hold transaction runs.
 
 ### Booking, Payment, and the Saga
 
@@ -2177,52 +2169,49 @@ Version tracking spans three layers. The **metadata store** retains history, so 
 sequenceDiagram
     actor Traveler
     participant Seats as Seat inventory
-    participant Holds as Redis
     participant Booking as Booking and payment
     participant Provider as Payment provider
     participant DB as PostgreSQL
-    participant Relay as Outbox relay
-    participant Events as Kafka
-    Traveler->>Seats: Hold a seat on a flight
-    Seats->>Holds: Acquire an expiring hold
-    Seats->>Events: Publish seat-lock event to Seat Reservations
-    Traveler->>Booking: Check out with the held seat
+    Traveler->>Seats: Request seat 12A
+    Seats->>DB: Claim an available or expired seat in a transaction
+    DB-->>Seats: Commit hold H1 for five minutes
+    Seats-->>Traveler: Return H1 and deadline
+    Traveler->>Booking: Pay for seat held by H1
+    Booking->>DB: Save pending payment attempt and key
     Booking->>Provider: Charge with an idempotency key
     alt Charge succeeds
-        Provider-->>Booking: Payment succeeded
-        Booking->>DB: Begin transaction, record charge and try to claim seat
-        alt Seat claimed by this booking
-            Booking->>DB: Commit confirmation and payment_success outbox row together
-        else Seat already taken
-            Booking->>DB: Commit refund pending and compensation outbox row together
+        Provider-->>Booking: Charge accepted
+        Booking->>DB: Lock seat and check hold owner and deadline
+        alt H1 still owns an unexpired hold
+            Booking->>DB: Commit charge, confirmed seat and confirmation event
+        else H1 expired or was replaced
+            Booking->>DB: Commit charge, refund pending and refund event
         end
-        Relay->>DB: Read pending outbox row
-        Relay->>Events: Publish to Payment or Compensations with stable event ID
-        Events-->>Relay: Acknowledge publication
-        Relay->>DB: Mark row published
-    else Charge fails
-        Provider-->>Booking: Payment failed
-        Booking->>Seats: Release the seat hold
+    else Charge outcome unknown
+        Booking-->>Traveler: Payment pending
+        Booking->>Provider: Reconcile original attempt
+    else Charge declined
+        Booking->>DB: Record decline and release only H1 if still held
     end
 ```
 
-1. **Hold a seat.** Seat Inventory acquires a short-lived lock and publishes an advisory seat-lock event to Kafka's **Seat Reservations** topic. The example uses a `lock` event for seat `12A`, including `flight_id`, `user_id`, and `locked_until`.
-2. **Attempt payment.** Booking & Payment saves a pending payment attempt with its **idempotency key** before calling Stripe or PayPal. If the service crashes or times out, it can look up the original charge and resume. Resolve its outcome before trying another provider.
-3. **Record the outcome.** After a successful charge, begin a PostgreSQL transaction and record the payment. Claim the seat with a conditional insert that permits only one active booking per flight and seat (`ON CONFLICT DO NOTHING`). If the insert succeeds, mark the booking confirmed and insert a pending `payment_success` outbox row for the **Payment** topic before committing. Give the event a stable ID and include its `payment_id`, `booking_id`, amount, and timestamp.
-4. **Handle a lost seat.** If the insert found an existing claim, check its booking ID. A replay for the same confirmed booking returns its recorded outcome. If another booking owns the seat, mark the payment as awaiting refund and insert a refund request for the **Compensations** topic in the same transaction. The refund worker uses a stable refund key on retries. If the charge itself failed, release the hold only if it still belongs to this booking.
-5. **Publish after commit.** A separate relay reads each pending row, publishes its event, and marks it published after Kafka acknowledges it. If Booking crashes just after confirming the seat, the pending row survives. If the relay crashes after Kafka accepts the event, it may publish again. Consumers deduplicate by event ID. See [[#Transactional Outbox Protects Committed Events]].
-6. **Check in.** The Check-in service invokes **AWS Lambda** and a QR-code library to generate the QR boarding pass. Store the asset in **S3** and serve it through the CDN.
+1. **Acquire.** In a short transaction, lock the seat row with `SELECT ... FOR UPDATE`. Under the lock, check state and the database's current time. An available seat or an expired hold can be claimed. Save the new hold and deadline, then commit before returning to the traveler. A retry of the same request returns its recorded hold and original deadline. Release the row lock before calling the payment provider. [PostgreSQL row locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)
+2. **Charge.** Save a pending payment attempt and its provider idempotency key before submitting the charge. After a timeout, return pending and reconcile the original attempt. A definitive decline releases the seat only if it is still held under this hold ID.
+3. **Confirm or refund.** On success, lock the payment attempt and seat in a transaction. A replay of a handled payment returns the stored outcome. For a new result, record the charge. Confirm only if the seat is held, the hold and booking IDs match, and the deadline is still in the future when checked under the lock. In PostgreSQL, use `clock_timestamp()` for this check because a transaction may have started before it waited for the lock. Otherwise leave the seat alone and mark the payment `refund_pending`. Commit the outcome and its outbox event together. [PostgreSQL time functions](https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT)
+4. **Publish and recover.** A relay publishes the committed event to Kafka. Consumers deduplicate by event ID. A refund worker retries with a stable refund key until it resolves the payment. A confirmation consumer can notify the traveler and update the seat map. See [[#Transactional Outbox Protects Committed Events]].
+
+**Trace a late charge.** Ana holds 12A until 10:05. At 10:05:01 Ben acquires a new hold. At 10:05:02 Ana's payment succeeds. Ben has yet to pay, so a check for an existing *confirmed booking* would find none. Checking the current hold ID catches the conflict. Ben keeps his hold, and Ana sees a refund pending. If Ben had never arrived, the deadline check would still prevent Ana's expired hold from confirming.
 
 ### Example Records and Consistency Decisions
 
 | Record | Fields and Example |
 | --- | --- |
-| Seat inventory | `seat_id: 12A`, `flight_id`, `class: economy`, `status: available`. This describes an available seat on one flight. |
+| Seat inventory | `flight_id`, `seat_number: 12A`, `state: HELD`, `hold_id: H2`, `booking_id: B2`, `expires_at: 10:10:01`. This is Ben's hold on one departure. |
 | Booking | `booking_id`, `user_id`, `flight_id`, `seat_number: 12A`, `booking_status: CONFIRMED`, `created_at`, `updated_at`. |
-| Seat-reservation event | `event_type: lock`, `seat_id: 12A`, `flight_id`, `user_id`, `locked_until`. The expiry lets consumers distinguish an active hold from an abandoned one. |
-| Payment event | `event_type: payment_success`, `payment_id`, `booking_id`, `amount: 299.99`, `timestamp`. The compensation path addresses a successful payment whose booking cannot finish. |
+| Refund request | `event_type: refund_requested`, `event_id`, `payment_id`, `booking_id`, `reason: hold_expired`. This describes the action owed to Ana. |
+| Confirmation event | `event_type: booking_confirmed`, `event_id`, `payment_id`, `booking_id`, `flight_id`, `seat_number`. A check-in service can later look up the confirmed booking before issuing a boarding pass. |
 
-For **seat browsing**, favor availability under a partition. Continue displaying and allowing selection while a database node is down, then resolve conflicts at checkout if two people pick the last seat. **Payments** favor consistency. Block the transaction when a safe payment outcome cannot be established and use idempotency keys so legitimate retries do not create duplicate charges. Short-lived Redis entries keep browsing and holds fast, Cassandra serves route and date queries, and PostgreSQL enforces the durable booking constraints.
+During a partition, cached seat maps can continue serving browsers. If the seat owner is unreachable, the API cannot promise a new hold or confirm a purchase. A payment already in flight can remain pending until its outcome and the authoritative seat state can both be checked.
 
 ## Stock Broker System
 
@@ -3698,7 +3687,15 @@ Cover the last column. Answer with a number or an observable outcome, then expla
 
 **One defensible design.** Raw uploads add about **1 TB/day** before replicas or transcoded variants. Playback delivers **20 TB/day**, about **231 MB/s** on average before peaks. Sign an object upload after checking the uploader's quota. Verify the completed object's identity, size, and durability before acknowledging acceptance. Commit the video metadata and a transcode job in an outbox. Workers generate bitrate variants under versioned keys, retry each (video, version, variant) idempotently, and publish a playback manifest only after its required segments exist. Serve segments from a CDN. A failed transcode leaves the upload recoverable and the UI in a processing or failed state. Track time from acceptance to playable, playback startup latency, and origin egress on misses.
 
-**Review your answer.** A listener should be able to trace one request without guessing which component owns the data. They should know what the client sees after a timeout, which number first puts the design under pressure, and how you would detect that in production. If an answer is just a product name, replace it with the guarantee you need from that product.
+### Debrief a Mock Interview
+
+After the timer rings, try these three follow-ups aloud. Use your own drawing first. Then check the worked example for the part you found hardest.
+
+| Interviewer follow-up | What a listener should be able to tell from your answer | Worked example |
+| --- | --- | --- |
+| “Two clients race, and the first client's payment arrives late. Who owns the seat?” | Name the row that decides, the condition checked at the moment of confirmation, and what each traveler sees. | [[#Booking, Payment, and the Saga]] |
+| “You have four nines. Can your team afford a second failover this month?” | Specify the indicator and window, calculate the remaining budget, and name which recovery step you would time first. | [[#How the Target Changes the Architecture]] |
+| “Remove one component from your drawing. What changes?” | Trace the simpler path. Give a measurement that would justify adding the component back. | [[#Code Generation and Collision Handling]] and [[#Cache Sizing and Viral Links]] |
 
 # Bonus
 
