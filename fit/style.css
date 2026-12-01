@@ -124,8 +124,7 @@ h2 {
   padding-inline-end: 0.375rem;
 }
 
-.warmup-link,
-.rope-heading {
+.warmup-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -163,32 +162,6 @@ h2 {
   height: 0.5rem;
   background: var(--bg);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-.jump-rope {
-  padding: 0.875rem;
-}
-
-.rope-sets {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.rope-sets label {
-  grid-template-columns: auto auto;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-  padding: 0.375rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  font-size: 0.875rem;
-}
-
-.rope-sets label:has(:checked) {
-  border-color: var(--edge);
 }
 
 .target {
