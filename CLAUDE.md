@@ -75,7 +75,7 @@ Plugins, in order:
 
 **Tests**: `npm test` runs Node's own test runner over the `*.test.js` files, which sit beside what they test: the two Markdown renderers ([kannada/render.js](kannada/render.js), [code/render.js](code/render.js)), /kannada's script and its progress (the review schedule, the saved copy), and [/start's address validation and tab retries](start/launch.test.js). They cover the logic a browser check would miss, above all that a card's id stays what it was (the review keeps each card's place by it). CI runs them before the build.
 
-**Favicons** are shared by every page and linked with a `?v=` query. When the icons change, bump it on every page, `public/404.html` included, or browsers keep showing the cached ones.
+**Favicons** use [Lantern Lotus](public/favicon.svg) across the site. [Wingbud](public/favicon-wingbud.svg) is the saved alternate. When the default changes, regenerate the PNGs, ICO and maskable icon, then bump the icon URLs' `?v=` on every page (including `public/404.html`), in the portfolio manifest and in the Pomodoro notification.
 
 ## Deployment
 

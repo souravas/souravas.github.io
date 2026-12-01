@@ -170,7 +170,7 @@ const askToNotify = () => {
 
 const notify = (title, body) => {
   if (document.hasFocus()) return
-  const options = { body, tag: 'pomodoro', icon: '/icon-192x192.png', silent: true }
+  const options = { body, tag: 'pomodoro', icon: '/icon-192x192.png?v=4', silent: true }
   try {
     if (Notification.permission !== 'granted') return
     const note = new Notification(title, options)
