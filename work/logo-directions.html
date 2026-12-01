@@ -1,0 +1,126 @@
+<div id="sourav-logo-directions" role="group" aria-label="Four logo ideas for souravas.com">
+  <figure class="relay">
+    <div class="sample">
+      <div class="tile hero-mark" role="img" aria-label="An ink-black trace splits in two. A lavender dot floats above its short branch."><i></i></div>
+      <div class="tab" aria-label="Relay at 16 pixels in a browser tab"><span class="tile tiny-mark" aria-hidden="true"><i></i></span>souravas.com</div>
+    </div>
+    <figcaption><strong>Relay</strong><span>A signal branching from one route into two.</span></figcaption>
+  </figure>
+  <figure class="star">
+    <div class="sample">
+      <div class="tile hero-mark" role="img" aria-label="A chunky six-armed printer’s asterisk tilted on a cream square."><i></i></div>
+      <div class="tab" aria-label="Margin Star at 16 pixels in a browser tab"><span class="tile tiny-mark" aria-hidden="true"><i></i></span>souravas.com</div>
+    </div>
+    <figcaption><strong>Margin Star</strong><span>A printer’s asterisk for the portfolio and notes.</span></figcaption>
+  </figure>
+  <figure class="owl">
+    <div class="sample">
+      <div class="tile hero-mark" role="img" aria-label="An owl with pointed ears, one wide eye and a wink, cut from a lavender silhouette."><i></i></div>
+      <div class="tab" aria-label="Night Owl at 16 pixels in a browser tab"><span class="tile tiny-mark" aria-hidden="true"><i></i></span>souravas.com</div>
+    </div>
+    <figcaption><strong>Night Owl</strong><span>One open eye and a wink, even in a tiny tab.</span></figcaption>
+  </figure>
+  <figure class="sun">
+    <div class="sample">
+      <div class="tile hero-mark" role="img" aria-label="An amber half-sun over two offset black postmark lines."><i></i></div>
+      <div class="tab" aria-label="Sunprint at 16 pixels in a browser tab"><span class="tile tiny-mark" aria-hidden="true"><i></i></span>souravas.com</div>
+    </div>
+    <figcaption><strong>Sunprint</strong><span>A sunrise that doubles as a postal cancellation.</span></figcaption>
+  </figure>
+</div>
+<style>
+  #sourav-logo-directions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+    --ink: #111119;
+    --paper: #f6f3ec;
+    --lavender: #b8b1ff;
+  }
+  #sourav-logo-directions figure { margin: 0; min-width: 0; }
+  #sourav-logo-directions .sample {
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    gap: 22px;
+    padding: 24px 0 0;
+    overflow: hidden;
+    background: light-dark(#eae8e2, #2b2a30);
+    border-radius: 10px;
+  }
+  #sourav-logo-directions .tile {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 22%;
+    flex: none;
+  }
+  #sourav-logo-directions .hero-mark { width: 96px; height: 96px; }
+  #sourav-logo-directions .tiny-mark { width: 16px; height: 16px; }
+  #sourav-logo-directions .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px 6px 10px;
+    border-radius: 8px 8px 0 0;
+    background: light-dark(#fcfbf9, #17171b);
+    color: light-dark(#343438, #e1dfe7);
+    font: 400 12px/16px system-ui, sans-serif;
+  }
+  #sourav-logo-directions figcaption { display: grid; gap: 2px; padding-top: 8px; }
+  #sourav-logo-directions figcaption strong { font-weight: 500; }
+  #sourav-logo-directions figcaption span { color: var(--muted-foreground); }
+  #sourav-logo-directions i,
+  #sourav-logo-directions i::before,
+  #sourav-logo-directions i::after { position: absolute; display: block; }
+  #sourav-logo-directions i::before,
+  #sourav-logo-directions i::after { content: ""; }
+  #sourav-logo-directions .relay i { inset: 0; }
+  #sourav-logo-directions .relay i::before {
+    inset: 0;
+    background: currentColor;
+    clip-path: polygon(22% 43%, 40% 43%, 40% 52%, 61% 31%, 61% 16%, 79% 16%, 79% 39%, 40% 78%, 40% 84%, 22% 84%);
+  }
+  #sourav-logo-directions .relay i::after {
+    left: 20%; top: 14%; width: 22%; height: 22%;
+    border-radius: 50%; background: #6554d7;
+  }
+  #sourav-logo-directions .star i,
+  #sourav-logo-directions .star i::before,
+  #sourav-logo-directions .star i::after { background: currentColor; }
+  #sourav-logo-directions .star i {
+    left: 41%; top: 12%; width: 18%; height: 76%; transform: rotate(12deg);
+  }
+  #sourav-logo-directions .star i::before { inset: 0; transform: rotate(60deg); }
+  #sourav-logo-directions .star i::after { inset: 0; transform: rotate(-60deg); }
+  #sourav-logo-directions .owl .tile { background: var(--ink); color: var(--lavender); }
+  #sourav-logo-directions .owl i {
+    left: 14%; top: 17%; width: 72%; height: 67%;
+    background: currentColor; border-radius: 0 0 52% 52%;
+    clip-path: polygon(0 0, 28% 18%, 72% 18%, 100% 0, 100% 100%, 0 100%);
+  }
+  #sourav-logo-directions .owl i::before {
+    left: 15%; top: 36%; width: 29%; aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 62% 49%, currentColor 0 19%, var(--ink) 22%);
+  }
+  #sourav-logo-directions .owl i::after {
+    left: 57%; top: 46%; width: 24%; height: 11%; border-radius: 20% / 50%;
+    background: var(--ink); transform: rotate(-13deg);
+  }
+  #sourav-logo-directions .sun i {
+    left: 17%; top: 16%; width: 59%; height: 32%;
+    background: #cc5b21; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  #sourav-logo-directions .sun i::before,
+  #sourav-logo-directions .sun i::after { height: 32%; background: currentColor; border-radius: 999px; }
+  #sourav-logo-directions .sun i::before { left: -4%; top: 125%; width: 124%; }
+  #sourav-logo-directions .sun i::after { left: 23%; top: 183%; width: 78%; }
+  @media (max-width: 360px) {
+    #sourav-logo-directions { gap: 14px 8px; }
+    #sourav-logo-directions .hero-mark { width: 74px; height: 74px; }
+    #sourav-logo-directions .sample { gap: 14px; padding-top: 16px; }
+  }
+</style>
