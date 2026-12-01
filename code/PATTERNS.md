@@ -95,6 +95,8 @@ def top_k_frequent(arr, k):
     return [item for item, _ in Counter(arr).most_common(k)]
 ```
 
+**When to reach for it:** any problem that says "sorted" or where order unlocks a two-pointer / greedy / binary-search approach.
+
 ### Custom Comparator with `cmp_to_key`
 
 Use when ordering depends on a relationship between two items and can't be expressed as a single key function.
@@ -139,23 +141,6 @@ def merge(left, right):
 ```
 
 O(n log n) time, O(n) extra space, stable.
-
-### The Quadratic Sorts
-
-Bubble sort swaps adjacent out-of-order pairs. It is stable and can stop after one swap-free pass. Selection sort repeatedly swaps the smallest remaining item into place. It makes at most n − 1 swaps, can reorder equal items, and takes O(n²) comparisons even on sorted input.
-
-```python
-def insertion_sort(nums):           # stable, O(n + number of inversions)
-    for i in range(1, len(nums)):
-        cur, j = nums[i], i - 1
-        while j >= 0 and nums[j] > cur:
-            nums[j + 1] = nums[j]
-            j -= 1
-        nums[j + 1] = cur
-    return nums
-```
-
-**When to reach for it:** any problem that says "sorted" or where order unlocks a two-pointer / greedy / binary-search approach.
 
 ---
 
@@ -509,35 +494,7 @@ def trap(height):
     return total
 ```
 
-### Two Pointers across Two Arrays
-
-The other half of the family: instead of both pointers walking one array, each walks its own. Always advance the pointer with the smaller value — that is what keeps the two walks aligned. This is the merge step of [merge sort](#merge-sort), and the same skeleton solves intersection of sorted arrays, merging sorted lists, and "sum between shared checkpoints" problems.
-
-```python
-# Teleporter arrays — two sorted arrays share some values. Between shared values
-# you may take either array's run, and at a shared value you may switch sides.
-# Accumulate each side's running section sum; at every meeting point commit the
-# better of the two and reset both.
-def maximum_score(arr1, arr2, mod=10**9 + 7):
-    i = j = 0
-    sum1 = sum2 = 0
-    total = 0
-
-    while i < len(arr1) and j < len(arr2):
-        if arr1[i] < arr2[j]:
-            sum1 += arr1[i]; i += 1
-        elif arr1[i] > arr2[j]:
-            sum2 += arr2[j]; j += 1
-        else:                                  # shared value — commit and switch
-            total += max(sum1, sum2) + arr1[i]
-            sum1 = sum2 = 0
-            i += 1
-            j += 1
-
-    sum1 += sum(arr1[i:])                      # drain the tails
-    sum2 += sum(arr2[j:])
-    return (total + max(sum1, sum2)) % mod
-```
+Two sorted inputs take a pointer each instead: always advance the one at the smaller value, which keeps the two walks aligned. That is the merge step of [merge sort](#merge-sort), and it also intersects two sorted arrays.
 
 ---
 
@@ -1410,38 +1367,6 @@ def min_meeting_rooms_sweep(intervals):
     return best
 ```
 
-### Union Area of Rectangles — Sweep + Coordinate Compression
-
-Cut the plane into vertical strips at every distinct x. Inside one strip the set of covering rectangles never changes, so the strip's area is `width × (covered y-length)`, and the covered y-length is a 1-D interval-merge over the y-spans of the rectangles crossing that strip.
-
-```python
-from math import inf
-
-def rectangle_area_ii(rectangles):
-    xs = sorted({x for r in rectangles for x in (r[0], r[2])})
-    total = 0
-
-    for xl, xr in zip(xs, xs[1:]):
-        width = xr - xl                          # never 0: xs holds distinct values
-        spans = sorted(
-            (y1, y2)
-            for x1, y1, x2, y2 in rectangles
-            if x1 <= xl and x2 >= xr and y1 < y2     # rectangle spans this strip
-        )
-        covered = 0
-        cur_end = -inf
-        for y1, y2 in spans:
-            y1 = max(y1, cur_end)                  # clip against what's already counted
-            if y2 > y1:
-                covered += y2 - y1
-                cur_end = y2
-        total += width * covered
-
-    return total
-```
-
-O(n² log n) as written. Replacing the per-strip merge with a segment tree over compressed y-coordinates brings it to O(n log n).
-
 ---
 
 ## Divide & Conquer
@@ -1918,15 +1843,6 @@ def climb_stairs(n):
         prev2, prev1 = prev1, prev1 + prev2
     return prev1
 
-# Tribonacci — same shape, window of 3
-def tribonacci(n):
-    if n < 3:
-        return 0 if n == 0 else 1
-    a, b, c = 0, 1, 1
-    for _ in range(3, n + 1):
-        a, b, c = b, c, a + b + c
-    return c
-
 # Min Cost Climbing Stairs — pay when you LEAVE a step
 def min_cost_climbing_stairs(cost):
     prev2 = prev1 = 0
@@ -2217,28 +2133,6 @@ def minimum_delete_sum(s1, s2):
     return dfs(0, 0)
 ```
 
-### Shortest Common Supersequence — Returning the String, Not Its Length
-
-When the answer is a reconstructed sequence, the recursion can return strings directly. It is clear but allocates heavily; the interview-grade version computes LCS lengths and walks the table backwards.
-
-```python
-from functools import cache
-
-def shortest_common_supersequence(str1, str2):
-    @cache
-    def dfs(i, j):
-        if i == len(str1):
-            return str2[j:]
-        if j == len(str2):
-            return str1[i:]
-        if str1[i] == str2[j]:
-            return str1[i] + dfs(i + 1, j + 1)      # one copy covers both
-        take1 = str1[i] + dfs(i + 1, j)
-        take2 = str2[j] + dfs(i, j + 1)
-        return take1 if len(take1) <= len(take2) else take2
-    return dfs(0, 0)
-```
-
 ### 0/1 Knapsack
 
 ```python
@@ -2347,48 +2241,6 @@ def num_squares(n):
             dp[i] = min(dp[i], dp[i - k * k] + 1)
             k += 1
     return dp[n]
-```
-
-### Bounded Knapsack
-
-Each item has a quantity limit. The direct version adds a third loop over how many copies to take — O(n · capacity · quantity):
-
-```python
-def bounded_knapsack(items, capacity):      # items: (weight, value, quantity)
-    n = len(items)
-    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
-    for i in range(1, n + 1):
-        weight, value, quantity = items[i - 1]
-        for j in range(capacity + 1):
-            best = dp[i - 1][j]                       # take 0 copies
-            for count in range(1, quantity + 1):
-                total_weight = count * weight
-                if total_weight > j:
-                    break
-                best = max(best, dp[i - 1][j - total_weight] + count * value)
-            dp[i][j] = best
-    return dp[n][capacity]
-```
-
-**Binary decomposition** removes that third loop. Split a quantity of `q` into chunks of size 1, 2, 4, 8, … plus a remainder; any count from 0 to `q` is a subset of those chunks, so the problem becomes plain 0/1 knapsack over O(log q) synthetic items.
-
-```python
-def bounded_knapsack_binary(items, capacity):
-    expanded = []
-    for weight, value, quantity in items:
-        chunk = 1
-        while chunk <= quantity:
-            expanded.append((chunk * weight, chunk * value))
-            quantity -= chunk
-            chunk *= 2
-        if quantity > 0:
-            expanded.append((quantity * weight, quantity * value))
-
-    dp = [0] * (capacity + 1)
-    for w, v in expanded:
-        for j in range(capacity, w - 1, -1):          # 0/1 → downward
-            dp[j] = max(dp[j], dp[j - w] + v)
-    return dp[capacity]
 ```
 
 ### Word Break
@@ -2665,24 +2517,24 @@ def min_cost_assignment(cost):
 
 ```python
 from functools import cache
+from math import inf
 
 def min_cost_to_visit_every_node(graph):
     n = len(graph)
     FULL = (1 << n) - 1
-    INF = 0x3F3F3F3F
 
     @cache
     def dfs(mask, cur):
         if mask == FULL:
             return 0
-        best = INF
+        best = inf
         for nxt in range(n):
             if not mask & (1 << nxt) and graph[cur][nxt]:
                 best = min(best, graph[cur][nxt] + dfs(mask | (1 << nxt), nxt))
         return best
 
     result = dfs(1, 0)                 # start at node 0, already visited
-    return -1 if result >= INF else result
+    return -1 if result == inf else result
 ```
 
 ---
@@ -2771,43 +2623,11 @@ def prime_factors(n):
         factors.append(n)
     return factors
 
-# GCD / LCM
-math.gcd(12, 18)            # 6
-math.lcm(4, 6)              # 12 (Python 3.9+)
-
 # Fast modular exponentiation — a^b mod m in O(log b)
 pow(2, 10, 1000)            # built-in 3-arg pow
-
-# Modular inverse — exponent -1 (Python 3.8+) works for ANY m coprime to a,
-# and raises ValueError when no inverse exists
-pow(3, -1, 7)               # 5, since 3 * 5 = 15 ≡ 1 (mod 7)
-
-# Fermat's little theorem gives the same answer when m is prime: a^(m-2) mod m
-def mod_inverse(a, m):
-    return pow(a, m - 2, m)
-
-# Common mod for combinatorics problems
-MOD = 10**9 + 7
 ```
 
-### Nth Prime — Sieve without Knowing the Bound
-
-The sieve needs an upper limit, but "give me the nth prime" does not supply one. Either sieve a generous fixed bound and count as you go, or use the estimate `p_n < n(ln n + ln ln n)` for `n ≥ 6`.
-
-```python
-def nth_prime(n, limit=100_001):
-    is_prime = [True] * limit
-    is_prime[0] = is_prime[1] = False
-    count = 0
-    for i in range(2, limit):
-        if is_prime[i]:
-            count += 1
-            if count == n:
-                return i
-            for j in range(i * i, limit, i):
-                is_prime[j] = False
-    return -1                       # limit was too small
-```
+GCD, LCM and the usual `MOD = 10**9 + 7` are one-liners in [CHEATSHEET.md → Math](CHEATSHEET.md#math) and [CHEATSHEET.md → Integers](CHEATSHEET.md#integers).
 
 ---
 
@@ -3644,6 +3464,8 @@ def has_cycle_directed(graph):
     return any(color[n] == WHITE and dfs(n) for n in graph)
 ```
 
+**Is the order unique?** Kahn's algorithm has a free choice only when the queue holds two or more nodes at once, so the order is unique exactly when that never happens: return early on `len(queue) > 1`. Sequence Reconstruction is that check plus comparing the order with the expected sequence.
+
 ### Topological Sort with a Tie-break
 
 Kahn's algorithm with a **heap** instead of a queue yields the lexicographically smallest valid order. Everything else is unchanged.
@@ -3679,30 +3501,6 @@ def alien_order(words):
 
     return ''.join(order) if len(order) == len(graph) else ""   # short = cycle
 ```
-
-### Is the Topological Order Unique?
-
-Kahn's algorithm has a free choice at exactly one moment: when the queue holds more than one node. So the order is unique **iff the queue never holds two** — one check inside the loop you already have, no extra pass.
-
-```python
-from collections import deque
-
-def unique_topological_order(graph, indegree):
-    queue = deque(n for n in indegree if indegree[n] == 0)
-    order = []
-    while queue:
-        if len(queue) > 1:
-            return None                  # a choice exists → more than one valid order
-        node = queue.popleft()
-        order.append(node)
-        for nxt in graph[node]:
-            indegree[nxt] -= 1
-            if indegree[nxt] == 0:
-                queue.append(nxt)
-    return order if len(order) == len(indegree) else None      # short = cycle
-```
-
-**Sequence Reconstruction** — "is `original` the only sequence consistent with these subsequences?" — is this plus one equality test: build the graph from each adjacent pair of every subsequence, then check `unique_topological_order(graph, indegree) == original`.
 
 ### DP in Topological Order
 
@@ -4127,24 +3925,6 @@ def accounts_merge(accounts):
     return [[owner[root]] + sorted(emails) for root, emails in groups.items()]
 ```
 
-### Offline / Reverse Union-Find
-
-DSU can merge but cannot split, so a problem that **removes** edges over time looks impossible. Process the queries backwards: deletions in reverse order are insertions. Answer the reversed sequence, then reverse the answers.
-
-```python
-# Connected components after each edge removal
-def components_after_removals(n, breaks):
-    uf = DictUnionFind()
-    out = []
-    for a, b in reversed(breaks):
-        out.append(n)                        # record the state BEFORE re-adding
-        if uf.find(a) != uf.find(b):
-            uf.union(a, b)
-            n -= 1                           # one merge = one fewer component
-    out.reverse()
-    return out
-```
-
 **When to reach for Union-Find:** connectivity queries, dynamic component counting, cycle detection in undirected graphs, Kruskal's MST, and any "edges only ever get added" timeline (reverse the input if they only get removed).
 
 ---
@@ -4196,24 +3976,7 @@ Call it with the full range: `tree.query(1, 0, n - 1, l, r)` and `tree.update(1,
 | min | `min(left, right)` | `inf` |
 | gcd | `math.gcd(left, right)` | `0` |
 
-For a range-max tree, exactly three lines of the class above change:
-
-```python
-from math import inf
-
-def update(self, cur, cur_left, cur_right, idx, val):
-    ...
-    # recombine after recursing
-    self.tree[cur] = max(self.tree[cur * 2], self.tree[cur * 2 + 1])
-
-def query(self, cur, cur_left, cur_right, query_left, query_right):
-    if cur_left > query_right or cur_right < query_left:
-        return -inf                                      # identity, not 0
-    ...
-    # partial overlap
-    return max(self.query(cur * 2, cur_left, mid, query_left, query_right),
-               self.query(cur * 2 + 1, mid + 1, cur_right, query_left, query_right))
-```
+For a range-max tree, that is three lines: the recombine in `update`, and the `return` of the disjoint case and of the partial overlap in `query`.
 
 **When to reach for it:** repeated range aggregate queries interleaved with updates. If the array never changes, use [prefix sums](#prefix-sum). If you only need prefix aggregates with updates, a Binary Indexed (Fenwick) tree is shorter to write. Range *updates* need lazy propagation, which is rarely expected in an interview.
 

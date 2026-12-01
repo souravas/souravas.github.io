@@ -1,6 +1,6 @@
 # 🐍 Python Interview Cheat Sheet
 
-Pure syntax and idioms for fast lookup. For algorithm templates (binary search, DP, graphs, etc.), see [PATTERNS.md](PATTERNS.md).
+Pure syntax and idioms for fast lookup. For algorithm templates (binary search, DP, graphs, etc.), see [PATTERNS.md](PATTERNS.md); LeetCode's `ListNode` and `TreeNode` open its [Linked Lists](PATTERNS.md#linked-lists) and [Trees](PATTERNS.md#trees).
 
 ## 📋 Table of Contents
 
@@ -8,31 +8,24 @@ Pure syntax and idioms for fast lookup. For algorithm templates (binary search, 
 - [Range](#range)
 - [Integers](#integers)
 - [Strings](#strings)
-- [Booleans & None](#booleans--none)
 - [Lists](#lists)
 - [Sets](#sets)
 - [Dictionaries](#dictionaries)
 - [Tuples](#tuples)
 - [Stacks](#stacks)
 - [Deques](#deques)
-- [Linked List Node](#linked-list-node)
-- [Tree Node](#tree-node)
 - [Counter](#counter)
 - [DefaultDict](#defaultdict)
 - [OrderedDict](#ordereddict)
 - [Heapq](#heapq)
 - [Math](#math)
-- [String Module](#string-module)
 - [Random](#random)
 - [Itertools](#itertools)
 - [Bisect](#bisect)
 - [SortedContainers](#sortedcontainers)
 - [Functools](#functools)
 - [Comprehensions](#comprehensions)
-- [Generators](#generators)
-- [Lambda Functions](#lambda-functions)
-- [Scope: `global` & `nonlocal`](#scope-global--nonlocal)
-- [Classes](#classes)
+- [Scope: `nonlocal`](#scope-nonlocal)
 - [Type Hints](#type-hints)
 - [Common Idioms](#common-idioms)
 - [Performance Tips](#performance-tips)
@@ -56,10 +49,6 @@ left, right = right, left
 # Check if empty
 not stack        # True if data structure is empty
 len(stack) == 0  # explicit length check
-
-# Walrus operator (Python 3.8+) — assign within expression
-while (line := input()):
-    process(line)
 
 # Loop else — runs only if the loop finished WITHOUT hitting `break`
 for x in nums:
@@ -91,16 +80,6 @@ range(5, 5)                 # empty
 range(5, 0)                 # empty (needs a negative step to count down)
 range(0, 10, -1)            # empty
 
-# Useful properties — range is lazy and O(1) to test or index
-len(range(0, 10, 3))        # 4
-x in range(0, 100, 2)       # O(1), not a scan
-range(10)[-1]               # 9
-list(range(0, 10, 3))       # [0, 3, 6, 9]
-
-# Iterating a sequence backwards by index
-for i in range(len(arr) - 1, -1, -1):
-    ...
-
 # Sliding a fixed-size window of length k
 for i in range(len(arr) - k + 1):
     ...
@@ -130,35 +109,26 @@ divmod(10, 3)    # (3, 1) — quotient and remainder
 # Negative numbers — // and % round towards NEGATIVE infinity, not towards zero
 -3 // 2          # -2 (NOT -1)
 int(-3 / 2)      # -1 (truncates towards zero)
--10 % 3          # 2    — Python's %: sign follows the DIVISOR
-import math
-math.fmod(-10, 3) # -1.0 — C-style: sign follows the DIVIDEND
+-10 % 3          # 2 — the sign follows the DIVISOR (C and Java give -1)
 
-# Bounds — same values, three spellings; `from math import inf` reads best in a
-# recurrence (`return inf`) and is what PATTERNS.md uses throughout
+# Infinity: `from math import inf` reads best in a recurrence (`return inf`) and
+# is what PATTERNS.md uses throughout. float('inf') is the same value
 from math import inf
 inf, -inf
-math.inf, -math.inf
-float('inf'), float('-inf')
 
 # Base conversions
-int("ff", 16)           # 255 — parse from base 16
-int("1010", 2)          # 10  — parse from base 2
+int("1010", 2)          # 10 — parse from base 2
 bin(10)                 # '0b1010'
-oct(10)                 # '0o12'
-hex(255)                # '0xff'
 bin(10)[2:]             # '1010' (drop the '0b' prefix)
+f"{10:08b}"             # '00001010' — zero-padded to 8 bits
 
 # Bit introspection (operators and tricks: PATTERNS.md → Bit Manipulation)
 (21).bit_length()       # 5 — bits needed to represent 21
 (21).bit_count()        # 3 — set bits (Python 3.10+); before that: bin(21).count('1')
 1 << 4                  # 16 — mask with only bit 4 set
 
-# Sentinels
-MOD = 10**9 + 7         # standard modulus for "answer may be large, return it mod ..."
-INF_INT = 0x3F3F3F3F    # int-only "infinity" — keeps a dp table all-int, and
-                        # INF_INT - INF_INT is 0 where inf - inf is nan. But unlike
-                        # inf, INF_INT + w > INF_INT: test unreachable with >= INF_INT
+# The usual modulus, for "the answer may be large, return it mod 10^9 + 7"
+MOD = 10**9 + 7
 ```
 
 ---
@@ -172,10 +142,6 @@ s.split()                   # ['python', 'is', 'good'] (splits by whitespace)
 s.split('#')                # splits by delimiter
 ''.join(my_list)            # join list elements into string
 
-s.rsplit('#', 1)            # split from the right, at most 1 split
-s.partition('#')            # ('before', '#', 'after') — always a 3-tuple
-s.splitlines()
-
 # Search and replace
 s.find('is')                # index or -1 if not found
 s.find('is', start, end)    # search in substring
@@ -185,29 +151,21 @@ s.replace('good', 'great')  # replace all occurrences
 s.strip()                   # remove whitespace from both ends
 s.strip(' #')               # remove specific characters
 s.lstrip(), s.rstrip()      # strip one side only
-s.removeprefix('py')        # Python 3.9+ — strips once, not a char set
-s.removesuffix('od')
 
-# Case operations
+# Case
 s.upper(), s.lower()
-s.title()                   # Title Case
-s.capitalize()              # Capitalize first letter
-s.swapcase()                # invert case
 
 # Checks
-s.isalpha()                 # letters, non-ASCII too: 'é' passes
-s.isdigit()                 # digits, non-ASCII too: '²' passes, but int('²') raises
-s.isascii() and s.isdigit() # strictly 0-9
+s.isalpha()                 # letters
+s.isdigit()                 # digits
 "-5".isdigit()              # False — a sign is not a digit; parse signed tokens with int()
 s.isalnum()                 # letters and digits
-s.isspace()                 # only whitespace
 s.islower(), s.isupper()
 s.startswith('py')
 s.endswith('od')
 
 # Manipulation
 "abc" * 3                   # 'abcabcabc'
-len(s)
 s[0:3]                      # substring (slicing)
 sorted(s)                   # returns sorted list of chars
 ''.join(sorted(s))          # sort chars in string
@@ -215,51 +173,17 @@ sorted(s)                   # returns sorted list of chars
 # Replace one character at index i — strings are immutable, so rebuild
 s[:i] + c + s[i + 1:]       # the workhorse of word-ladder / open-lock BFS
 
-# Padding / alignment — the width is a MINIMUM; a longer string comes back unchanged
-"12".zfill(4)               # '0012' — zero-pad on the left
-"12".rjust(4, '0')          # '0012' — same result, but any fill character
-"12".ljust(4)               # '12  '
-"12".center(4)              # ' 12 '
-
-# Bulk character mapping — one pass, faster than chained replace()
-s.translate(str.maketrans('abc', 'xyz'))        # a→x, b→y, c→z
-s.translate(str.maketrans('', '', 'aeiou'))     # third arg = delete these
-
 # ASCII
 ord('a')                    # 97
 chr(97)                     # 'a'
+import string
+string.ascii_lowercase      # 'abcdefghijklmnopqrstuvwxyz', for word-ladder moves
 
 # Character frequency array (lowercase letters)
 arr = [0] * 26
 for c in s.lower():
     if c.isalpha():
         arr[ord(c) - ord('a')] += 1
-
-# f-strings (use these, not % or .format)
-name, age = "Alice", 25
-f"Hello {name}, you are {age}"
-f"{value:>10}"              # right-align width 10
-f"{value:.2f}"              # 2 decimal places
-f"{value:08b}"              # 8-bit binary, zero-padded
-```
-
----
-
-## Booleans & None
-
-```python
-# Truthiness
-bool([])        # False — empty list
-bool([1])       # True
-bool("")        # False — empty string
-bool("a")       # True
-bool(0)         # False
-bool(42)        # True
-bool(None)      # False
-
-# None checks
-x is None       # preferred
-x is not None   # preferred
 ```
 
 ---
@@ -377,7 +301,6 @@ list(s)
 d = {}
 d = {'a': 1, 'b': 2}
 d = dict(a=1, b=2)
-d = dict([('a', 1), ('b', 2)])
 
 # Access
 d['key']                   # KeyError if missing
@@ -407,10 +330,6 @@ for key, value in d.items():
 # Membership
 'key' in d
 'key' not in d
-
-# Merging
-{**d1, **d2}               # Python 3.5+
-d1 | d2                    # Python 3.9+
 
 # Comprehension
 {k: v for k, v in pairs}
@@ -485,48 +404,12 @@ dq.popleft()               # remove from left
 # Peeking: both ends are O(1); indexing toward the middle is O(n)
 dq[0], dq[-1]
 
-# Other
 dq.rotate(n)               # rotate n steps right (negative for left)
-dq.reverse()
-dq.clear()
 
 # Common gotcha: creating from a single tuple
 deque((1, 2))              # deque([1, 2]) — flattens!
 deque([(1, 2)])            # deque([(1, 2)]) — wrap in list
 ```
-
----
-
-## Linked List Node
-
-```python
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
-
-# Traversal
-current = head
-while current:
-    print(current.val)
-    current = current.next
-```
-
-For reverse/merge/cycle templates, see [PATTERNS.md → Linked Lists](PATTERNS.md#linked-lists).
-
----
-
-## Tree Node
-
-```python
-class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
-        self.val = val
-        self.left = left
-        self.right = right
-```
-
-For traversals, BST operations, LCA, etc., see [PATTERNS.md → Trees](PATTERNS.md#trees).
 
 ---
 
@@ -562,10 +445,6 @@ c1 | c2                      # union (max counts)
 # Mutation
 c.update(other)              # add counts in-place
 c.subtract(other)            # subtract in-place (keeps signed counts)
-
-# Convert
-list(c.elements())           # list with repeats
-list(c.keys())               # unique elements
 ```
 
 ---
@@ -578,8 +457,7 @@ from collections import defaultdict
 dd = defaultdict(int)        # default 0
 dd = defaultdict(list)       # default []
 dd = defaultdict(set)        # default set()
-dd = defaultdict(str)        # default str()
-dd = defaultdict(lambda: 'x')  # custom default
+dd = defaultdict(lambda: inf)  # any default, from a function: Dijkstra's distances
 
 # Gotcha: dd[key] CREATES the key with default if missing.
 # To check membership without creating, use `key in dd` or `dd.get(key)`.
@@ -646,24 +524,22 @@ heapq.nlargest(k, items, key=lambda x: x[1])
 # Max heap — negate values (portable: works on every Python version)
 heapq.heappush(max_heap, -x)
 max_val = -heapq.heappop(max_heap)
-
-# Python 3.14+ has a real max-heap API — check the judge's version before relying on it
-heapq.heapify_max(arr)
-heapq.heappush_max(max_heap, x)
-max_val = heapq.heappop_max(max_heap)
-max_heap[0]                    # peek the max
-# also heapq.heapreplace_max and heapq.heappushpop_max
+# Python 3.14 adds heappush_max, heappop_max and heapify_max; older judges lack them
 
 # Tuples — sorts by first element, then second, etc.
 heapq.heappush(pq, (priority, item))
 
-# Tie-breaking when items aren't comparable
+# Tie-breaking when items aren't comparable: a counter as the second key...
 counter = itertools.count()
 heapq.heappush(pq, (priority, next(counter), obj))
 
-# Merge k sorted inputs lazily. The heap holds one head per active input: O(k) space.
-merged = heapq.merge([1, 4, 7], [2, 3, 9])
-list(merged)                   # [1, 2, 3, 4, 7, 9], O(N) space for all N outputs
+# ...or a __lt__ on the class, which is what heapq compares with
+class Task:
+    def __init__(self, priority, name):
+        self.priority, self.name = priority, name
+
+    def __lt__(self, other):
+        return self.priority < other.priority
 ```
 
 ---
@@ -673,64 +549,25 @@ list(merged)                   # [1, 2, 3, 4, 7, 9], O(N) space for all N output
 ```python
 import math
 
-# Rounding / roots / power
+# Rounding / roots / logs
 math.ceil(3.2)          # 4
 math.floor(3.8)         # 3
-math.pow(2, 3)          # 8.0 -> 2**3 preferred over math.pow
 math.sqrt(16)           # 4.0
 math.isqrt(16)          # 4 (integer sqrt, no float error)
-math.log(8, 2)          # 3.0
+math.log2(8)            # 3.0
 math.log(1000, 10)      # 2.9999999999999996 — float error: never int() a log to test
                         # "is n a power of k"; divide by k in a loop instead
-math.log2(8)            # 3.0
-math.log10(100)         # 2.0
 
 # Number theory
 math.gcd(12, 18)        # 6
 math.lcm(4, 6)          # 12 (Python 3.9+)
+math.prod([2, 3, 4])    # 24 — sum()'s counterpart for products
 math.factorial(5)       # 120
 math.comb(5, 2)         # 10 (n choose k)
 math.perm(5, 2)         # 20 (n permute k)
-
-# Constants
-math.pi
-math.inf, -math.inf
-math.nan
-
-# Checks
-math.isnan(x), math.isinf(x), math.isfinite(x)
 ```
 
 For Sieve of Eratosthenes, modular exponentiation, etc., see [PATTERNS.md → Math / Number Theory](PATTERNS.md#math--number-theory).
-
----
-
-## String Module
-
-```python
-import string
-
-# Pre-built character sets — useful for membership checks and alphabet iteration
-string.ascii_lowercase     # 'abcdefghijklmnopqrstuvwxyz'
-string.ascii_uppercase     # 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-string.ascii_letters       # both lower + upper
-string.digits              # '0123456789'
-string.hexdigits           # '0123456789abcdefABCDEF'
-string.octdigits           # '01234567'
-string.punctuation         # !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~
-string.whitespace          # ' \t\n\r\x0b\x0c'
-string.printable           # digits + letters + punctuation + whitespace
-
-# Common uses
-for c in string.ascii_lowercase:       # iterate alphabet
-    ...
-
-vowels = set("aeiou")
-consonants = set(string.ascii_lowercase) - vowels
-
-if c in string.digits:                 # ASCII-only, unlike c.isdigit(), which accepts '²' —
-    ...                                # but `in` is a substring test: '' and '12' pass too
-```
 
 ---
 
@@ -739,17 +576,10 @@ if c in string.digits:                 # ASCII-only, unlike c.isdigit(), which a
 ```python
 import random
 
-random.random()                  # float in [0.0, 1.0)
-random.uniform(1.0, 5.0)         # float in [1.0, 5.0]
 random.randint(1, 10)            # int in [1, 10] — both ends INCLUSIVE
-random.randrange(10)             # int in [0, 10) — like range()
-random.choice([1, 2, 3])         # one random element
-random.choices(pop, k=3)         # k elements WITH replacement
-random.choices(pop, weights=[1, 2, 3], k=1)   # weighted sample
-random.sample(pop, k=3)          # k elements WITHOUT replacement
+random.choice(arr)               # one random element
+random.random()                  # float in [0.0, 1.0)
 random.shuffle(arr)              # in-place shuffle
-
-random.seed(42)                  # reproducibility (tests, debugging)
 ```
 
 ---
@@ -763,7 +593,6 @@ import itertools
 list(itertools.permutations([1, 2, 3]))                  # all permutations
 list(itertools.permutations([1, 2, 3], 2))               # length-2 permutations
 list(itertools.combinations([1, 2, 3, 4], 2))            # choose 2
-list(itertools.combinations_with_replacement([1, 2], 2)) # with repetition
 list(itertools.product([1, 2], [3, 4]))                  # cartesian product
 list(itertools.product([0, 1], repeat=3))                # all 3-bit binary
 
@@ -783,16 +612,6 @@ for key, group in itertools.groupby(data):
 list(itertools.accumulate([1, 2, 3, 4]))                 # [1, 3, 6, 10]
 list(itertools.accumulate([3, 1, 4, 1, 5], max))         # [3, 3, 4, 4, 5]
 list(itertools.accumulate([1, 2, 3, 4], initial=0))      # [0, 1, 3, 6, 10] — prefix sums
-
-# Infinite iterators (use with break, zip, or islice)
-itertools.count(5, 2)       # 5, 7, 9, 11, ...
-itertools.cycle([1, 2, 3])  # 1, 2, 3, 1, 2, 3, ...
-itertools.repeat('A', 3)    # 'A', 'A', 'A'
-
-# islice — slice any iterable, including infinite ones (no list() first).
-# Same start/stop/step as a slice, but negative indices are NOT allowed.
-list(itertools.islice(itertools.count(5, 2), 4))    # [5, 7, 9, 11]
-list(itertools.islice(range(20), 2, 8, 2))          # [2, 4, 6]
 ```
 
 ---
@@ -859,14 +678,6 @@ def expensive(n):
 def expensive(n):
     ...
 
-expensive.cache_clear()
-expensive.cache_info()
-
-# Reduce
-from functools import reduce
-reduce(lambda x, y: x + y, [1, 2, 3, 4])     # 10
-reduce(lambda x, y: x * y, [1, 2, 3, 4], 1)  # 24 (with initial value)
-
 # cmp_to_key — convert a -1/0/1 compare function into a sort key.
 # Use when ordering depends on a relationship between two items
 # and can't be expressed as a single key function (see PATTERNS.md → Sorting).
@@ -899,120 +710,33 @@ total = sum(x**2 for x in range(1_000_000))
 # Conditional expression — value if cond else other
 result = [x if x > 0 else 0 for x in nums]
 
-# Multiple conditions
-filtered = [x for x in range(100) if x % 2 == 0 if x > 10]
-
-# Nested loops
+# Nested loops — flatten one level
 matrix = [[1, 2, 3], [4, 5, 6]]
 flat = [n for row in matrix for n in row]
 ```
 
 ---
 
-## Generators
+## Scope: `nonlocal`
 
 ```python
-# Generator function
-def fibonacci():
-    a, b = 0, 1
-    while True:
-        yield a
-        a, b = b, a + b
-
-# Generator expression
-squares_gen = (x**2 for x in range(10))
-
-# Use when you don't need all values at once (memory efficient, lazy)
-```
-
----
-
-## Lambda Functions
-
-```python
-# Basic
-add = lambda x, y: x + y
-
-# With conditional
-max_func = lambda x, y: x if x > y else y
-
-# In higher-order functions
-list(filter(lambda x: x % 2 == 0, numbers))
-list(map(lambda x: x**2, numbers))
-
-# Sorting
-students.sort(key=lambda s: s[1])
-
-# Limitation: expressions only — no statements, assignments, or returns
-```
-
----
-
-## Scope: `global` & `nonlocal`
-
-```python
-# Python scopes (LEGB): Local → Enclosing → Global → Built-in
-# READING a variable from any scope works automatically.
-# REASSIGNING requires `global` or `nonlocal`.
-
-# global — modify a module-level variable from inside a function
-count = 0
-def increment():
-    global count
-    count += 1            # without `global`, raises UnboundLocalError
-
-# nonlocal — modify an enclosing function's variable
+# READING an enclosing function's variable just works; REASSIGNING it needs nonlocal
 def outer():
     count = 0
     def inner():
         nonlocal count
-        count += 1
+        count += 1            # without `nonlocal`, raises UnboundLocalError
     inner()
 
-# Common DFS/backtracking pitfall — forgetting nonlocal on shared state
-def diameter_of_binary_tree(root):
-    diameter = 0
-    def depth(node):
-        nonlocal diameter           # required!
-        if not node: return 0
-        left = depth(node.left)
-        right = depth(node.right)
-        diameter = max(diameter, left + right)
-        return 1 + max(left, right)
-    depth(root)
-    return diameter
+# The usual case is a DFS helper keeping a running best: see diameter_of_binary_tree
+# in PATTERNS.md → Trees. On LeetCode, self.best works too. Avoid `global`: module
+# state outlives one test case
 
-# Workaround — mutating a container ≠ reassignment, no keyword needed
+# Mutating a container is not reassignment, so it needs no keyword
 def outer():
     count = [0]
     def inner():
-        count[0] += 1               # works without nonlocal
-```
-
----
-
-## Classes
-
-```python
-from dataclasses import dataclass
-
-class Task:
-    def __init__(self, priority, name):
-        self.priority = priority
-        self.name = name
-
-    def __lt__(self, other):           # heapq compares tasks with <
-        return self.priority < other.priority
-
-# Use immutable fields for a set element or dict key. A frozen dataclass
-# generates __init__, __eq__ and __hash__ from the same fields.
-@dataclass(frozen=True)
-class Cell:
-    row: int
-    col: int
-
-visited = {Cell(0, 1)}
-Cell(0, 1) in visited                  # True for a separately constructed equal cell
+        count[0] += 1
 ```
 
 ---
@@ -1024,28 +748,10 @@ Cell(0, 1) in visited                  # True for a separately constructed equal
 def two_sum(nums: list[int], target: int) -> list[int]: ...
 def rotate(nums: list[int], k: int) -> None: ...          # mutates in place, returns nothing
 
-# Built-in generics (Python 3.9+) — no import needed
-groups: dict[str, list[str]] = {}
-edges: list[tuple[int, int]] = []
-seen: set[int] = set()
-
-# LeetCode's stubs use the typing aliases — List[int] means exactly list[int]
+# LeetCode's stubs use the typing aliases: List[int] is list[int], and
+# Optional[TreeNode] is TreeNode | None
 from typing import List, Optional
-def subsets(nums: List[int]) -> List[List[int]]: ...
 def invert_tree(root: Optional[TreeNode]) -> Optional[TreeNode]: ...
-
-# Optional[X] is X | None, the modern spelling (Python 3.10+)
-def invert_tree(root: TreeNode | None) -> TreeNode | None: ...
-
-# A function that can return math.inf honestly returns int | float
-def min_cost(i: int) -> int | float: ...
-
-# A class naming itself in a hint: fine unquoted on 3.14, whose annotations are
-# lazy; earlier versions need quotes or `from __future__ import annotations`
-class ListNode:
-    def __init__(self, val: int = 0, next: "ListNode | None" = None):
-        self.val = val
-        self.next = next
 ```
 
 ---
@@ -1066,36 +772,8 @@ index_map = {val: i for i, val in enumerate(items)}
 for name, age in zip(names, ages):
     ...
 
-# Reverse iteration
-for x in reversed(items):
-    ...
-
-# Conditional assignment
-value = x if condition else y
-
-# Multiple assignment / unpacking
-a, b = b, a                            # swap
-x, y, *rest = sequence
-a, *b = [1, 2, 3, 4]                   # a=1, b=[2,3,4]
-
-# Count occurrences quickly
-from collections import Counter
-counts = Counter(items)
-
-# Flatten one level
-flat = [x for row in nested for x in row]
-
-# Group by key
-from collections import defaultdict
-groups = defaultdict(list)
-for item in items:
-    groups[get_key(item)].append(item)
-
 # Transpose a matrix
 transposed = list(zip(*matrix))        # rows ↔ columns
-
-# Rotate matrix 90° clockwise
-rotated = [list(row) for row in zip(*matrix[::-1])]
 
 # argmax / argmin — max/min with a key, returns the item (or its index)
 best = max(candidates, key=score)
@@ -1115,8 +793,9 @@ rank = {x: i for i, x in enumerate(xs)}
 ## Performance Tips
 
 ```python
-# O(1) lookup
-x in set_or_dict          # vs `x in list` which is O(n)
+# Membership is O(1) in a set or dict, O(n) in a list: convert once, before the loop
+banned_set = set(banned_list)
+[x for x in items if x not in banned_set]
 
 # Strings — never concatenate in a loop
 # Bad — O(n²)
@@ -1125,14 +804,14 @@ for w in words: result += w
 # Good — O(n)
 result = ''.join(words)
 
-# Membership tests on large collections — convert to set first
-banned_set = set(banned_list)
-[x for x in items if x not in banned_set]
+# A list is cheap only at its end: pop(0) and insert(0, x) shift every element
+queue.pop(0)              # O(n). A BFS queue is a deque, whose popleft() is O(1)
+
+# Slicing copies: O(k) time and space for k elements
+dfs(nums[1:])             # O(n) per call. Pass an index instead: dfs(i + 1)
 
 # Prefer built-ins over manual loops
 max(nums), min(nums), sum(nums), any(conds), all(conds)
-
-# Comprehensions are faster than equivalent for-loops with append
 
 # Common complexities
 # O(1)       hash ops, array access
