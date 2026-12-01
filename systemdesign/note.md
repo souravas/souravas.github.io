@@ -51,6 +51,40 @@ Treat a prompt like designing Twitter in 45 minutes as a conversation about how 
 4. **Explain trade-offs.** Name the benefit and the new work or limitation. Caching reduces database load and requires cache invalidation. Splitting the application into services requires deciding how those services communicate. A NoSQL database can offer flexibility, with consistency guarantees that depend on the database and its configuration.
 5. **Prepare to go deeper.** Be ready to go one or two levels deeper on major components if the interviewer asks how you would implement a message queue or replicate data across regions. If your design relies on a database, know its basic operation and what happens when it receives more writes than it can handle.
 
+### A Reference Architecture
+
+Most designs in this note are variations on one layout. Add each piece only when a requirement or a bottleneck calls for it, but know where it would go.
+
+```mermaid
+flowchart TB
+    U["Browser or mobile app"] -->|Look up the name| DNS["DNS"]
+    U -->|Images, scripts, video| CDN["CDN"]
+    U -->|API requests| LB["Load balancer"]
+    CDN -->|Miss| OS[("Object storage")]
+    LB --> App["Stateless app servers"]
+    App -->|Hot reads| Cache[("Cache")]
+    App -->|Writes| DB[("Database primary")]
+    App -->|Reads on a miss| RR[("Read replicas")]
+    DB -->|Replication| RR
+    DB -->|Committed events| Q["Message queue"]
+    Q --> W["Workers: receipts, search, thumbnails"]
+```
+
+**Trace a read.** A shopper opens a product page. The browser resolves the hostname through DNS, fetches images from the CDN, and sends the API request to the load balancer. Any app server can answer, because none keeps the shopper's session in its own memory. The server checks the cache and, on a miss, reads a replica and fills the cache.
+
+**Trace a write.** At checkout the app server commits the order on the primary, together with an `OrderPlaced` event in the same transaction, as in [[#Transactional Outbox Protects Committed Events]]. Workers consume the event to send the receipt and update the search index, so the shopper's request does not wait for them.
+
+| Component | Job | Where this note covers it |
+| --- | --- | --- |
+| DNS | Turn a hostname into an address, possibly the nearest one | [[#DNS]] |
+| CDN | Serve static files and media from near the user | [[#CDN]] |
+| Load balancer | Spread requests across healthy app servers | [[#Load Balancing — Intro and Techniques]] |
+| Stateless app servers | Run the business logic and keep no user state between requests, so any server can serve any request | [[#Routing Policies]] |
+| Cache | Answer repeated reads from memory | [[#Caching Advanced]] |
+| Primary and replicas | Hold the source of truth and spread the reads | [[#Replication Advanced]], then [[#Sharding]] when writes outgrow one primary |
+| Message queue and workers | Do slow or retryable work after the response | [[#Pub/Sub & Event-Driven Architectures]] |
+| Object storage | Keep photos, videos, and backups | [[#Blob Storage]] |
+
 ### How to Practice
 
 - Learn databases, caches, load balancers, and message queues individually, along with the fundamentals of scalability, reliability, and consistency. Then watch for how they fit together in a complete design.
@@ -175,31 +209,55 @@ For a small shop, a request might start with `GET /products/42 HTTP/1.1` and inc
 
 **Why the HTTP version matters.** A product page may need a description, ten thumbnails, and a price. With HTTP/1.1, browsers commonly use several connections to load resources concurrently. HTTP/2 can interleave several request and response streams on one TCP connection. A missing TCP segment can delay all streams sharing that connection. HTTP/3 maps requests to QUIC streams, so a gap in the bytes of one stream can leave unrelated streams free to progress. The store's method, status, and retry semantics still apply across versions. [HTTP/2 streams](https://www.rfc-editor.org/rfc/rfc9113#section-5) and [HTTP/3 requests](https://www.rfc-editor.org/rfc/rfc9114#section-4.1)
 
-## WebSockets & Streaming Fundamentals
+## Real-Time Updates
 
-### HTTP Polling
+A chat app, a live score, and a delivery tracker all show changes the user did not ask for. HTTP is request and response, so a server cannot start a conversation with a browser on its own. Clients get around that in four ways. When the receiver is another server, the sender can call it directly with a **webhook**.
 
-- In the standard HTTP flow, the client initiates a request and the server responds. An AJAX application that wants to show updates can poll by issuing fresh requests repeatedly.
-- A client that polls every five seconds makes 12 requests per minute, even when no one sends an update.
+### Short Polling
 
-### HTTP Long Polling
+The client sends a fresh request every few seconds and gets whatever exists at that instant. It suits a weather display, where the reading changes and the screen can lag a little.
 
-1. The client sends a GET and allows the server to hold the request open while it waits for new data.
-2. The server waits for data when no update is available. When data arrives, the server sends the full response and completes the request.
-3. The client starts the next request immediately or after a delay that fits its latency target. If the current request times out without an update, the client makes another one. The application gets updates as they appear while a request is outstanding, with each response or timeout requiring a fresh request.
+Polling trades delay against load. Poll a chat every **30 seconds**, and a message that arrives just after a poll waits almost 30 seconds. Poll every **0.1 seconds**, and each client makes **10 requests/s** even when nobody is typing. At 100,000 connected clients, polling once a second costs 100,000 requests/s while nothing happens.
+
+### Long Polling
+
+1. The client sends a GET, and the server holds it open until it has new data or a timeout such as 30 seconds passes.
+2. When data arrives, the server answers and the request completes.
+3. The client immediately sends the next request. A timeout with no data also ends in a fresh request.
+
+An update reaches the client as soon as it exists, provided a request is waiting. A message that arrives between one response and the next request must wait on the server, so the client sends the ID of the last message it received and the server returns everything after it. Each update still costs a full request. Long polling works through any proxy that allows ordinary HTTP.
+
+### Server-Sent Events
+
+The client makes one GET with `Accept: text/event-stream`. The server keeps the response open and writes each event into it as it happens.
+
+```text
+id: 1042
+event: score
+data: {"match": 77, "home": 2, "away": 1}
+```
+
+A blank line ends each event. Events flow **one way**, from server to client. The browser's `EventSource` reconnects on its own and sends `Last-Event-ID: 1042`, so the server can resume after the last event delivered. SSE suits feeds, notifications, live scores, progress bars, and streaming a model's generated text. The client sends everything else through ordinary requests. Over HTTP/1.1 a browser opens only about six connections to one host, shared by all its tabs, so serve SSE over HTTP/2, which carries many streams on one connection.
 
 ### WebSockets
 
-1. The client opens with an HTTP upgrade request. The server agrees in its response headers, completing the handshake.
-2. The client and server keep one **persistent, full-duplex TCP connection**. Each endpoint can send messages independently on the same connection. A server-side **WebSocket handler** keeps connections to active users so the server can reach them as updates arrive.
-3. Live prices on a stock-trading site, incoming messages in a chat such as Facebook Messenger, and game-state updates can all refresh the UI over the open connection. Ordinary HTTP is sufficient for fetching historical data or retrieving something once for processing.
+1. The client sends an HTTP request with `Upgrade: websocket`. The server answers `101 Switching Protocols`, and from then on the connection carries WebSocket messages instead of HTTP.
+2. Both ends keep one **persistent, full-duplex TCP connection** and can send messages independently. A server-side **WebSocket handler** keeps the connections of active users so the server can reach them as updates arrive.
+3. Chat, multiplayer games, collaborative editing, and trading screens send frequent messages in both directions over the open connection. Fetching history or loading a page once still uses ordinary HTTP.
 
-## Polling Vs Streaming
+Each open connection holds memory and a file descriptor on its server, so a gateway is sized by concurrent connections rather than requests per second. See [[#Reference Numbers for Estimates]]. Because a connection lives on one server, a message for a user must be routed to the gateway that holds that user's connection, and when a gateway dies its clients reconnect elsewhere. [[#Chat and Offline Delivery]] traces both.
 
-- **Polling pulls.** The client sends a request every fixed interval and gets a response with the data available at that instant. It works well for a weather display, where the data can change and the display does not need every change immediately.
-- The WhatsApp-style chat example calls for near-instant updates. Poll every **30 seconds** and a message arriving after a poll may wait almost another 30 seconds, plus the response time. Poll every **0.1 seconds** and each client makes **10 requests per second**, even without new messages. The load multiplies with connected clients and can overwhelm the server.
-- **Streaming pushes.** The client and server keep an open connection. A **socket** represents the endpoint the client reads from. When the server gets a new message, it pushes that message over the connection and the client can process it as soon as it arrives.
-- Compare both costs at peak. With 100,000 clients, polling once per second consumes 100,000 requests/s even when idle. Streaming keeps up to 100,000 connections open and sends data when an event arrives.
+### Choosing a Delivery Method
+
+| Method | Direction | Connection | Delay for a new event | Cost while idle | Fits |
+| --- | --- | --- | --- | --- | --- |
+| Short polling | Client asks on a timer | A new request each interval | Up to one interval | One request per client per interval | Dashboards and status pages that can lag |
+| Long polling | Client asks, server answers when it has data | A held request, reissued after each answer | Near zero while a request waits | One held request per client | Updates where SSE and WebSockets are blocked |
+| Server-sent events | Server to client | One long HTTP response | Near zero | One open connection per client | Feeds, live scores, progress, streamed text |
+| WebSockets | Both ways | One upgraded TCP connection | Near zero | One open connection per client | Chat, games, collaborative editing, trading |
+| Webhooks | Server to server | A new request per event | Near zero, plus retries | Nothing | Payment results and other events sent to a partner's server |
+
+Choose the simplest method that meets the delay the user needs. Server-to-client updates rarely need a WebSocket. A phone app often adds a **push notification** through APNs or FCM to wake a closed app, which then catches up over its own connection, as in [[#Chat and Offline Delivery]]. [[#Webhooks]] covers signing, retries, and duplicates for server-to-server calls.
 
 ## Caching
 
@@ -262,6 +320,23 @@ A **cache** keeps a copy of data or a computed result close to its consumers. A 
 - At **500 requests per second**, a server rated for **1,000 requests per second** can respond quickly. At an incoming **1,200 requests per second**, it receives work faster than it can complete it. The queue grows and users wait longer. Watch both metrics as load approaches capacity.
 - **Vertical scaling** upgrades a single server with more CPU, more RAM, or a faster disk. **Horizontal scaling** adds more servers behind a load balancer so they can handle requests in parallel.
 
+### Why Latency Rises Before a Server Is Full
+
+A server rated for 1,000 requests/s does not stay fast until request 999. Requests arrive unevenly, so some arrive while others are still being served and have to wait. The busier the server, the more often that happens.
+
+Suppose each request needs **10 ms** of work and requests arrive at random. **Utilization** is the arrival rate times the work per request, so 70 requests/s × 10 ms keeps one worker 70% busy. For a single queue with random arrivals and service times, the average time a request spends waiting plus being served is about `work per request ÷ (1 − utilization)`.
+
+| Utilization | Average time in the system | With 10 ms of work |
+| --- | --- | --- |
+| 50% | 2× the work | 20 ms |
+| 70% | 3.3× | 33 ms |
+| 80% | 5× | 50 ms |
+| 90% | 10× | 100 ms |
+| 95% | 20× | 200 ms |
+| 99% | 100× | 1 s |
+
+The last 20% of capacity costs more latency than the first 80%, and p99 climbs sooner than the average. A server with many workers can run hotter before the curve bends, but it still bends. That is why services often aim for 50–70% utilization at peak, start scaling well before full, and shed load near the top, as in [[#Autoscale Before You Shed]].
+
 ### Latency and Throughput Together
 
 | Latency | Throughput | Implication |
@@ -281,6 +356,19 @@ A **cache** keeps a copy of data or a computed result close to its consumers. A 
 - Sort the response times in ascending order. For 100 measurements, the nearest-rank positions are `100 × 0.90 = 90`, `100 × 0.95 = 95`, and `100 × 0.99 = 99`. Interpret each as a position in the sorted list. For other sample sizes use `ceil(percentile × count)`, with the percentile as a fraction.
 - The **median** is the middle value of the sorted measurements. Take `42, 36, 27, 65, 31, 28, 48, 54, 58, 40` and sort the values to get `27, 28, 31, 36, 40, 42, 48, 54, 58, 65`. With an even count, the median is `(40 + 42) / 2 = 41`. Nearest rank gives P90 of 58 and P95 and P99 of 65. Ten samples give the highest percentiles very little resolution.
 - Plot p50, p90, p99, and maximum latency for the same windows. If p99 rises while p50 stays flat, investigate which requests became slow before tuning every request path.
+
+### Tail Latency at Scale
+
+A delay that is rare on one server becomes common when a request needs many servers. Suppose a search fans out to 100 shards. Each answers within 10 ms, except for 1% of calls that take a full second because of a garbage-collection pause or a busy disk. The search waits for its slowest shard, so it is slow whenever any shard is: `1 − 0.99¹⁰⁰ ≈ 63%` of searches.
+
+| Technique | How it works | Cost |
+| --- | --- | --- |
+| Hedged request | Send the call to one replica. If no answer arrives within the 95th-percentile time, send a copy to a second replica, use whichever answers first, and cancel the other. | About 5% more calls. Only for reads and other calls that are safe to repeat. |
+| Tied request | Queue the call at two replicas at once, each told about the other. The first to start the work tells the other to drop it. | Extra messages, but little duplicated work. |
+| Partial results | Answer with the shards that replied by the deadline and mark the result incomplete. | Results can miss items. Fits search and feeds, not balances. |
+| Steadier servers | Reduce fan-out, keep background work such as compaction off serving machines, and take slow instances out of rotation. | Work on the servers rather than in the caller. |
+
+In Google's measurements, hedging after 10 ms a request that read 1,000 keys spread over 100 servers cut the 99.9th-percentile latency from 1,800 ms to 74 ms while sending just 2% more requests. [The Tail at Scale](https://research.google/pubs/the-tail-at-scale/)
 
 ## Replication
 
@@ -383,14 +471,14 @@ sequenceDiagram
     participant B as Browser and OS
     participant R as Recursive resolver
     participant Root as DNS root
-    participant T as .com nameserver
-    participant A as Authoritative server
-    B->>R: A record for www.example.com?
-    R->>Root: Where can I resolve this name?
-    Root-->>R: Ask these .com nameservers
-    R->>T: Where is example.com delegated?
-    T-->>R: Nameservers for example.com
-    R->>A: A record for www.example.com?
+    participant T as .com server
+    participant A as Authoritative
+    B->>R: www.example.com A?
+    R->>Root: Who serves .com?
+    Root-->>R: .com nameservers
+    R->>T: Who serves example.com?
+    T-->>R: Its nameservers
+    R->>A: www.example.com A?
     A-->>R: Address and TTL
     R-->>B: Address
 ```
@@ -603,11 +691,21 @@ Ask two questions separately. **How long can booking be unavailable?** This sets
 | Strong (linearizable for one item) | Each operation appears to take effect at a single instant between its invocation and response, respecting real-time order | Banking, ticket sales, flight booking, inventory, and authentication | Coordination can add latency, slow writes, and reduce availability during a partition |
 | Eventual | Replicas converge after writes stop and updates propagate. Reads can return older data while replicas catch up | Social feeds, product catalogs, view counts, profiles, and analytics | Faster local writes, more availability under some failures, and easier scaling when brief staleness is acceptable |
 
-### Network Partitions and CAP
+When a network partition cuts replicas off from each other, each operation must either wait to stay consistent or answer from local data to stay available. [[#CAP Theorem]] works through that choice.
 
-- A **network partition** can isolate two groups of servers after a cable cut, router failure, or data center outage. If a link between New York and London fails, both sides still run and receive requests but cannot exchange updates.
-- Under the **CAP theorem**, a partition forces a choice between preserving consistency and preserving availability for an affected operation. **CP** can reject a request when it cannot establish the correct result. **AP** continues to respond and may serve stale data or reconcile competing writes after the partition heals.
-- Choose **per operation**. A payment service can refuse a debit while it cannot coordinate with the account owner. A nearby feed replica can serve its last known posts during the same partition. Both decisions can coexist in one application.
+### Consistency Models Between Strong and Eventual
+
+Most products need something between the two. Suppose Priya comments on a photo and Arjun replies to her comment. Each model below rules out one surprise that eventual consistency allows.
+
+| Model | Promise | Surprise it prevents | How to provide it |
+| --- | --- | --- | --- |
+| Linearizable | Every read returns the latest completed write, as if there were one copy. | A friend has already told Arjun about Priya's comment, but his own screen still lacks it. | Read and write through one leader that confirms it still leads before answering, as consensus protocols such as Raft do. Costs a round trip to coordinate. |
+| Causal | A write that depends on another appears after it everywhere. Unrelated writes can appear in any order. | A reader sees Arjun's reply before Priya's comment. | Track which writes each write depended on, for example with version vectors, and hold back a write until those arrive. Keeping a thread in one partition gives the same order cheaply. |
+| Read-your-writes | A user always sees their own completed writes. | Priya posts, refreshes, and her comment is gone. | Read the user's own data from the leader for a short time after a write, or from a replica that has applied the user's last write. |
+| Monotonic reads | A user never sees data go backward. | Priya's comment appears, then vanishes on the next refresh, because that read hit a replica further behind. | Pin each user's reads to one replica, for example by hashing the user ID. |
+| Eventual | Replicas converge once writes stop. | None on its own. Any of the surprises above can happen for a while. | Asynchronous replication with a rule from [[#Conflict Resolution]]. |
+
+Read-your-writes and monotonic reads are **session guarantees**. They constrain only what one user sees, so routing can provide them cheaply. A social app usually needs those two plus causal order within a thread. A seat or an account balance needs linearizability for the operations that change it.
 
 ### Database, Cache, and Replication Choices
 
@@ -688,6 +786,20 @@ Ask two questions separately. **How long can booking be unavailable?** This sets
 
 - A **B-tree** provides an ordered path from the root to the target key, which supports fast random access and range reads. Inserts and updates maintain the tree and may require rearranging pages. Both PostgreSQL and MySQL support B-tree indexes.
 - An **LSM tree — log-structured merge tree** batches writes in memory, writes sorted runs sequentially, and merges those runs in background **compaction**. Reads may check more than one run. Cassandra and RocksDB use this family of structures. Budget for compaction I/O, temporary disk space, and read amplification.
+
+**Trace a write and a read in an LSM tree.** A write of `user:42` is appended to a commit log on disk, so it survives a crash, and inserted into the **memtable**, a sorted structure in memory. When the memtable reaches a set size, such as 64 MB, it is written out as a new **SSTable**, an immutable file sorted by key, and an empty memtable takes its place. An update writes a newer version, and a delete writes a marker called a **tombstone**. Older files keep the stale copies until **compaction** merges files, keeps the newest version of each key, and drops overwritten and deleted entries. A read of `user:42` checks the memtable first, then the SSTables from newest to oldest, skipping any file whose [[#Bloom Filters|Bloom filter]] says the key is absent.
+
+```mermaid
+flowchart TB
+    W["Write user:42"] --> L["Append to the commit log on disk"]
+    W --> M["Insert into the memtable in memory"]
+    M -->|When full| S["Flush as a new sorted SSTable"]
+    S --> C["Compaction merges SSTables in the background"]
+    R["Read user:42"] -->|1. Check first| M
+    R -->|2. Then newest SSTable first| S
+```
+
+No file is ever updated in place, which is why an LSM tree absorbs heavy write traffic. The cost comes later: compaction rewrites the same data several times, and a read may consult several files.
 
 ### Read-Heavy Design
 
@@ -825,18 +937,7 @@ Roll back or stop a rollout as soon as the user-facing objective deteriorates. T
 
 ## System Design Trade Offs
 
-A cached catalog trades freshness for a fast, available read. Charging a shopper against a shared balance calls for a different choice. Name the operation and its correctness requirement before choosing how to scale it.
-
-### CAP and PACELC
-
-| CAP Property | Meaning |
-| --- | --- |
-| Consistency | Reads see the latest write. |
-| Availability | Every request to a non-failing node eventually completes with a valid result for the operation. |
-| Partition tolerance | The system handles a network split between nodes. |
-
-- **CAP**, attributed to Eric Brewer in 2000, describes the choice during a network partition. A node can refuse requests for which it cannot guarantee the latest value, or continue serving and risk returning an older value. In a distributed system that must contend with network partitions, this is the practical choice between consistency and availability.
-- **PACELC**, attributed to Daniel Abadi in 2010, adds the trade-off under normal operation. If there is a **P**artition, choose between **A**vailability and **C**onsistency. **E**lse, choose between **L**atency and **C**onsistency. Coordinating with other replicas consumes network and server time even when the network works, and propagation time has a physical lower bound.
+A cached catalog trades freshness for a fast, available read. Charging a shopper against a shared balance calls for a different choice. Name the operation and its correctness requirement before choosing how to scale it. The best-known trade-off, consistency against availability during a partition and against latency the rest of the time, has its own topic in [[#CAP Theorem]].
 
 ### Six Design Dimensions
 
@@ -855,6 +956,45 @@ A cached catalog trades freshness for a fast, available read. Charging a shopper
 - **Social feed.** A stale like count is acceptable. Keep the feed available and fast, and let replicas converge. Tolerating a few seconds of staleness lets the system scale reads horizontally with less coordination.
 - Explain the choice in terms of the requirement and the concession. For example, choose eventual consistency because users tolerate brief staleness and the design needs horizontal read scaling. Naming Cassandra alone leaves the design rationale unstated.
 - Also consider **batch versus stream**, **SQL versus NoSQL**, and **scale up versus scale out**. Evaluate each against what the system has to deliver.
+
+## CAP Theorem
+
+Suppose the link between a New York and a London data center fails. Both sides keep running and receiving requests, but neither learns about the other's writes. This is a **network partition**: groups of nodes that are each reachable but cannot exchange updates. A cable cut, a router failure, or a firewall change can cause one.
+
+### The Guarantees
+
+| Guarantee | What It Means During a Network Failure |
+| --- | --- |
+| **Consistency** | Successful reads see the latest completed write, as if the system were a single up-to-date copy. This is the linearizable model in [[#Consistency Models Between Strong and Eventual]]. |
+| **Availability** | Every request to a non-failed node gets a successful response, which can reflect stale state. |
+| **Partition tolerance** | The system has defined behavior when messages between groups of nodes are delayed or lost. |
+
+**CAP**, stated by Eric Brewer in 2000, describes the choice a partition forces. A replica that keeps answering cannot know about a write just accepted on the other side. It can withhold the operation until it can establish a consistent answer, or answer from its local state. With working links, consistency and availability coexist. A distributed system cannot rule partitions out, so the practical question is what each operation does while one lasts.
+
+### CP, AP, and CA
+
+| Choice | Behavior During a Partition | Design Implication |
+| --- | --- | --- |
+| **CP** | Refuse, delay, or route away operations when the authoritative state cannot be established. | A payment service refuses a debit it cannot coordinate. A delay is preferable to independently committing conflicting payments. |
+| **AP** | Keep serving reachable clients even when data is stale or replicas diverge. | A nearby feed replica serves its last known posts. Conflicting writes are resolved with a rule from [[#Conflict Resolution]] when communication returns. |
+| **CA** | Possible only when there is nothing to partition, such as one database that every client reaches. | A single copy is consistent while it is reachable. It has no replica-to-replica partition to tolerate and can still suffer a host or network outage. |
+
+Choose **per operation**, not per system. One application can refuse a debit during a partition while its feed keeps serving from a stale replica. The actual behavior depends on the deployment, the coordination protocol, and the operation.
+
+### Offline To-Do List
+
+The app lets the user add or check off tasks such as `Eat` while a server holds the shared list. Suppose the phone loses its network connection while the user edits the task.
+
+| App Behavior | Consequence |
+| --- | --- |
+| Show **No connection, try later** | Decline to treat the local edit as committed. The app preserves the authoritative shared view but the edit is unavailable during the outage. |
+| **Save changes when connection is back** | Accept the edit locally so the user can keep working. The local and server lists can differ until the connection returns and changes are synchronized. |
+
+The first behavior is CP and the second is AP. An offline write needs a way to reconcile if another client changes the same list while the first is disconnected. Once the link returns, the replicas can exchange changes.
+
+### PACELC — The Trade-Off Without a Partition
+
+**PACELC**, stated by Daniel Abadi in 2010, adds normal operation. If there is a **P**artition, choose between **A**vailability and **C**onsistency. **E**lse, choose between **L**atency and **C**onsistency. A write that waits for a replica in another region pays that round trip on every request, even when the network is healthy, because propagation time has a physical lower bound. Cassandra at consistency level `ONE` answers from a single replica without coordinating, so it stays available under a partition and fast otherwise (PA/EL). Spanner waits for a majority of replicas on every write, so it stays consistent under a partition and pays the latency otherwise (PC/EC).
 
 ## Load Balancing — Intro and Techniques
 
@@ -960,6 +1100,18 @@ sequenceDiagram
 
 **Why clearing the key can still serve an old price.** Reader A misses and reads version 7. Writer B commits version 8 and invalidates the key. A then fills the empty cache with version 7. A TTL bounds the normal lifetime of that stale fill. For stronger freshness, maintain a version fence that survives invalidation and rejects older fills, or read the authoritative price on the operation that needs it. A cart display and a final charge can make different choices.
 
+### Cache Failure Modes
+
+Each failure below sends a burst of traffic past the cache to the database.
+
+| Failure | What happens | Example | Fix |
+| --- | --- | --- | --- |
+| Stampede | One popular key expires, and every concurrent request misses and reloads it. | 2,000 requests for product 42 start 2,000 identical database reads. | Let one request reload while the others wait for its result, refresh hot keys shortly before they expire, or serve the stale value while one request refreshes it. |
+| Penetration | Requests ask for keys that do not exist, so they miss every time. | A scraper requests random product IDs, and each one reaches the database. | Cache the "not found" answer with a short TTL, check requested keys against a Bloom filter of existing keys (see [[#Bloom Filters]]), and reject malformed IDs at the edge. |
+| Avalanche | Many keys expire at once, or the cache restarts empty. | Entries loaded together during a deploy all expire an hour later. | Add random jitter to TTLs, warm the cache before shifting traffic, replicate cache nodes, and cap concurrent database requests. |
+| Hot key | One key gets more traffic than the node that owns it can serve. | A viral short link hashes to a single Redis shard. | Keep a copy in each app server's memory, or store copies under several keys and read one at random. See [[#Cache Sizing and Viral Links]]. |
+| Stale fill | A slow reader refills the cache with an old value after a writer invalidated it. | The version 7 and version 8 race above. | Reject fills older than the stored version, or read the source of truth for operations that need the latest value. |
+
 ### Cache Eviction Policy
 
 The cache holds a subset of the database. When space is limited, the eviction policy decides which entries to discard.
@@ -970,35 +1122,6 @@ The cache holds a subset of the database. When space is limited, the eviction po
 | **LFU** — Least Frequently Used | The entry with the lowest access count under the policy's counting rules. | Frequently accessed data |
 
 Eviction manages capacity. Invalidation handles stale copies after a change, and expiration removes eligibility to serve an entry after its TTL.
-
-## Rate Limiting
-
-A **rate limit** caps the number of operations allowed in a given time. Suppose a client calls a server backed by a database. The server allows **up to two requests every five seconds**. It accepts the first two in the window and rejects excess requests until there is capacity in the next window.
-
-### What the Limit Applies To
-
-- **Server protection.** Cap total work as well as each caller's share. Many well-behaved clients can collectively exceed what the database can handle.
-- **User-based limits.** Give each user or account a quota, so one user cannot consume everyone else's budget. If the restriction is geographical or applies to a group, the counter key must reflect that scope.
-- **Server-based limits.** Protect the server or specific operations by assigning them their own budgets. For example, impose a separate quota on payment authorization. A server-wide quota can protect total capacity even when individual callers are within their budgets.
-
-### Fixed and Sliding Windows
-
-| Algorithm | How It Counts | Behavior |
-| --- | --- | --- |
-| Fixed window | Assign each request to a preset interval. Suppose the budget resets to 10 each minute. A request arriving at `12:01:45` belongs to the `12:01:00–12:02:00` window and changes its counter from 10 to 9. A zero counter means the window has no remaining allowance. | Simple to maintain. A client can consume 10 near the end of one minute and 10 just after the next starts, so up to 20 can arrive in a short span across the boundary. |
-| Sliding window | Count requests in the last interval relative to the arriving request. For a one-minute policy at `12:01:45`, look back to around `12:00:45`. As time advances, older requests fall out of the count. | The quota applies across clock-minute boundaries. Exact counting tracks request times. A sliding counter can approximate the result with less state. |
-
-### Token Bucket
-
-- Store tokens in a bucket with a maximum capacity. The refill time and refill amount set the sustained rate. Refilling three tokens every second permits a sustained three unit-cost requests per second.
-- Each accepted request takes a token. When no tokens remain, the limiter rejects or throttles new requests pending refill.
-- Tokens can accumulate up to the capacity during quiet periods. When traffic arrives in a burst, available tokens let several requests through immediately. Capacity controls the burst size, and refill controls the long-run rate.
-
-### Leaky Bucket
-
-- In a leaky-bucket queue, a gateway buffers incoming requests and releases work at a configured rate. A brief burst can wait in the buffer.
-- If input exceeds the drain rate, buffered work accumulates and waits. When the finite buffer fills, excess arrivals overflow and are dropped or rejected.
-- Use the token bucket when the downstream service can handle bounded bursts. Use a leaky-bucket queue when the downstream service needs a steadier flow and can tolerate queuing delay within the buffer's limits.
 
 ## Forward Proxy & Reverse Proxy
 
@@ -1019,6 +1142,19 @@ A proxy forwards traffic on behalf of one side of a connection. Identify whose p
 - **Load balancer.** Choose among backend servers behind a common endpoint. The client does not need to know which backend handled the request.
 - **Cache static files.** Serve eligible files at the proxy so the application does less work.
 - **Security.** Keep backend addresses behind the public entry point and apply filtering there.
+
+### Reverse Proxy, Load Balancer, API Gateway, and Service Mesh
+
+These four overlap, and one product such as NGINX or Envoy can play several of the roles. What differs is the job.
+
+| Component | Where it sits | Main job | Examples |
+| --- | --- | --- | --- |
+| Reverse proxy | In front of one application | Terminate TLS, compress and cache responses, and hide backend addresses | NGINX, HAProxy |
+| Load balancer | In front of a pool of identical instances | Spread connections or requests across healthy instances. Layer 4 sees addresses and ports, and layer 7 sees HTTP | AWS Network and Application Load Balancers, HAProxy |
+| API gateway | At the edge, in front of many services | Route `/orders` and `/users` to different services, authenticate callers, enforce rate limits and quotas, and present one public API | Kong, Amazon API Gateway, Apigee |
+| Service mesh | Beside every service instance, as a sidecar proxy | Carry service-to-service calls with mutual TLS, retries, timeouts, circuit breaking, and per-call metrics, all configured centrally | Istio with Envoy proxies, and Linkerd |
+
+A typical path uses several of them. Public traffic reaches a load balancer, which forwards it to the API gateway. The gateway authenticates the caller and routes the request to a service, and calls between services pass through the mesh's sidecars. **Service discovery**, a registry such as Consul or Kubernetes' built-in DNS, tells each of them which instances are healthy right now. A gateway can also act as a **backend for frontend (BFF)**: a mobile gateway combines three service calls into one small response for a phone screen, while the web gateway returns more.
 
 ## Scale Cube
 
@@ -1179,12 +1315,11 @@ Merge local top-K lists only when each key's full count lives in one place. If e
 | Topic | Named channel for a category of messages. It decouples where an event comes from and where it goes. |
 | Message | The payload representing an update or event. |
 
-### Polling, Streaming, and Storage
+### Retention and Asynchronous Delivery
 
-- **Polling.** The client asks for updates every X seconds. A weather display might refresh every 30 seconds. A shorter interval reduces the wait for an update but increases request traffic, even if the server has nothing new to return.
-- **Streaming.** A connection stays open so updates can be delivered promptly. A chat app can push new messages to online users and store them for disconnected users to retrieve later.
-- **Persistent storage.** A broker or associated store can retain messages even while a consumer is offline. Actual availability for replay depends on retention and the subscription or consumer position.
+- **Persistent storage.** A broker or associated store can retain messages even while a consumer is offline. A chat service pushes new messages to online users and keeps them for disconnected users to fetch later. Actual availability for replay depends on retention and the subscription or consumer position.
 - **Asynchronous operation.** A publisher can continue after the broker accepts a message. It can receive an acknowledgment of publication without waiting for each subscriber to finish processing. This decouples the publisher from subscribers' processing latency and lets subscribers progress at different rates.
+- **The last hop.** How an event finally reaches a browser or phone, by polling or over an open connection, is covered in [[#Real-Time Updates]].
 
 ### Topics, Fan-Out, and Filtering
 
@@ -1239,6 +1374,8 @@ Kafka and a work queue such as SQS or RabbitMQ both move messages between servic
 | Effectively-once | At-least-once delivery plus a deduplicated or idempotent effect, so a repeat changes nothing. | This is what “exactly once” means in practice. The deduplication record and the effect must commit together. |
 
 Kafka's **idempotent producer** tags each append with a producer ID and sequence number, so the broker drops a retried duplicate within a partition. **Transactions** let a job that reads from Kafka and writes to Kafka commit its output records and its input offsets atomically. A crash then neither loses nor double-counts records inside Kafka. Neither feature reaches outside Kafka: charging a card or sending an email still needs an idempotency key, as in the ledger example above. [Kafka message delivery semantics](https://kafka.apache.org/documentation/#semantics)
+
+**What a Kafka acknowledgment promises.** Each partition has a leader and followers on other brokers. The followers that have caught up form the **in-sync replicas**. Suppose a topic has three replicas, the producer sets `acks=all`, and the topic sets `min.insync.replicas=2`. The leader acknowledges a record only after every in-sync replica has it, and at least two brokers must be in sync, so losing one broker loses no acknowledged record. If only the leader is still in sync, producers get errors instead of writes a single failure could erase. With `acks=1` the leader acknowledges on its own, and a leader that fails before a follower copies the record loses it. An acknowledgment means the record is in those brokers' memory, not necessarily flushed to disk: Kafka relies on copies in separate failure domains rather than an fsync per record. Keep `unclean.leader.election.enable=false`, so a replica that fell behind cannot become leader and discard acknowledged records.
 
 ## Monolith Vs Microservices
 
@@ -1320,7 +1457,17 @@ A healthy server can become overloaded by ordinary users or by other services ca
 4. Each timed-out attempt can trigger another retry while the original work is still running. Even healthy callers now spend most of their capacity waiting.
 5. **The failure cascades.** Callers that need the overloaded service can become slow or fail themselves. The pattern can persist after the initial spike subsides if repeated attempts keep the server busy.
 
-The positive feedback loop is **more traffic → higher contention and slower responses → more timeouts → more retries → more traffic**. Stopping all incoming work abandons the service's purpose. Waiting for demand to fall leaves the service exposed to the feedback loop.
+The result is a positive feedback loop.
+
+```mermaid
+flowchart LR
+    T["More attempts"] --> Q["Longer queues, slower replies"]
+    Q --> O["Callers time out"]
+    O --> R["Callers retry"]
+    R --> T
+```
+
+Stopping all incoming work abandons the service's purpose. Waiting for demand to fall leaves the service exposed to the loop.
 
 **Deadlines and retry budgets.** Suppose checkout has 300 ms left from the caller's deadline. A payment attempt with a 500 ms timeout can keep consuming resources after the shopper has given up. Propagate the remaining deadline, reserve time for returning a response, and cancel abandoned work where possible. If three nested services each try three times including the initial attempt, one user request can create up to **27 calls** to the deepest dependency. Put bounded retries at the layer that knows whether the operation is safe, honor retry hints, and randomize delays. [Google SRE on cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
 
@@ -1364,6 +1511,12 @@ The three policies can work together. A schedule covers known demand patterns. P
 | Partitions | The workload needs more or less parallelism. | Split or merge partitions where the system supports it. More partitions provide more opportunities to process in parallel. |
 
 Scale the resource that constrains throughput. Extra consumers can only help to the extent that the queue, its partitions, and downstream dependencies let them work concurrently.
+
+### Database Connections Limit Scale-Out
+
+Each app instance keeps a pool of open database connections, because opening one costs a TCP and TLS handshake plus authentication. PostgreSQL also starts a server process for every connection, and throughput falls once far more queries run at once than the machine has cores. Suppose 50 instances each keep a pool of 20 connections. The database holds 1,000 connections. Autoscaling to 100 instances doubles that, though the work arriving has not changed.
+
+Size the need with Little's law from [[#Back-of-the-Envelope Estimates]]. At 5,000 queries/s and 4 ms per query, about `5,000 × 0.004 = 20` connections are busy on average. Put a pooler such as **PgBouncer** between the instances and the database. In **transaction mode** it lends a database connection to a client only for the length of one transaction, so thousands of client connections share a few dozen database connections. Session state then needs care: `SET`, session-level advisory locks, and `LISTEN` do not work in this mode, because consecutive transactions from one client can run on different database connections. [PgBouncer features](https://www.pgbouncer.org/features.html)
 
 ### The Autoscaling Pipeline
 
@@ -1434,25 +1587,82 @@ Priority rules should preserve operations the service depends on to recover. For
 
 ### Autoscale Before You Shed
 
-A service might begin scaling at **70% CPU** and shedding at **90% CPU**. The gap is a **buffer zone**. Scaling starts while the existing fleet still has headroom. If utilization keeps climbing before new instances are ready, shedding protects the fleet at the higher threshold. When those instances join, more work can be admitted within safe limits.
+A service might begin scaling at **70% CPU** and shedding at **90% CPU**. The gap is a **buffer zone**. Scaling starts while the existing fleet still has headroom. If utilization keeps climbing before new instances are ready, shedding protects the fleet at the higher threshold. When those instances join, more work can be admitted within safe limits. [[#Why Latency Rises Before a Server Is Full]] shows why 90% busy is already slow.
 
 ## Rate Limiting
 
-Rate limiting enforces a quota **per client** to stop a noisy neighbor from taking more than its share. Across multiple servers, each instance needs a consistent way to count that client's consumption.
+A **rate limit** caps how many operations a caller may make in a period, such as 100 requests per minute. Rate limiting enforces that quota **per client**, so a noisy neighbor cannot take more than its share. Across multiple servers, each instance needs a consistent way to count the client's consumption.
 
 ### The Noisy Neighbor Problem
 
 - **Client A sends 1 request/s** while **Client B sends 20 requests/s**. Suppose the service has capacity for **10 requests/s**. A general load shedder can drop work from **both** clients when B floods the service, even though A is making only one call per second.
 - The rate limiter checks each client's allowance separately. A's **1 request/s** passes untouched. Set a quota of **10 requests/s** for B, so **10 of B's 20** are rejected each second. This is the per-client admission decision. Total admitted load can still exceed fleet capacity, which is why load shedding remains a separate layer.
 
+### What the Limit Applies To
+
+- **Per caller.** Key the counter by user, account, API key, or client IP, so one caller cannot spend everyone else's budget. A limit on a tenant or a region needs a key that names that scope.
+- **Per operation.** Give expensive or sensitive endpoints their own budgets, such as **1,000/s for `/search`**, **100/s for `/checkout`**, and a few attempts per minute for login.
+- **Globally.** Cap total work as well as each caller's share. Many well-behaved clients can together exceed what the database can handle.
+
+One request can be checked against several limits at once, such as 500 requests/s for client A and 1,000 requests/s for all search traffic.
+
+### Choosing an Algorithm
+
+| Algorithm | State per key | Bursts | Accuracy | Fits |
+| --- | --- | --- | --- | --- |
+| Fixed window | One counter per window | Up to twice the limit across a window boundary | Exact inside a window, loose across boundaries | Simple quotas, such as 10,000 calls per day |
+| Sliding window log | One timestamp per accepted request | None beyond the limit | Exact | Low limits where precision matters, such as five login attempts per 15 minutes |
+| Sliding window counter | Two counters | A small error when the previous window's traffic was uneven | Close approximation | General API limits at high volume |
+| Token bucket | A token count and the last refill time | Up to the bucket's capacity, then the refill rate | Exact for its rule | APIs that should allow short bursts. The usual default |
+| Leaky bucket | A queue of waiting requests | Absorbed by the queue and released at a steady rate | Exact output rate | Feeding a downstream that needs a smooth rate, such as a payment provider |
+
+### Fixed and Sliding Windows
+
+A **fixed window** assigns each request to a preset interval. Suppose the limit is 10 per minute. A request at `12:01:45` belongs to the `12:01:00–12:02:00` window. If that window's counter already reads 10, the request is rejected, and the counter starts over at `12:02:00`. A client can send 10 requests at `12:01:59` and 10 more at `12:02:00`, so 20 arrive within about a second.
+
+A **sliding window log** stores the time of each accepted request and counts those in the last minute. In Redis, keep the times in a sorted set: remove entries older than 60 seconds, count the rest, and add the new request if the count is below the limit. It is exact, and its memory grows with the limit.
+
+A **sliding window counter** keeps only this window's count and the previous window's, and weights the previous count by how much of that window still overlaps the last 60 seconds.
+
+```text
+estimate = current_count + previous_count × (1 − elapsed_in_current_window ÷ window_length)
+```
+
+At `12:01:15`, a quarter of the current minute has passed. With 4 requests so far this minute and 8 in the previous one, the estimate is `4 + 8 × 0.75 = 10`, so a limit of 10 rejects the next request. The estimate assumes the previous minute's requests were spread evenly.
+
+### Token Bucket
+
+A bucket holds up to a maximum number of tokens and refills at a fixed rate. Each accepted request takes a token, or several for an expensive request. When too few tokens remain, the limiter rejects or delays the request. Tokens accumulate during quiet periods, so a burst can spend them at once. **The capacity sets the burst size, and the refill rate sets the long-run rate.**
+
+Store four values per key: the tokens, the capacity, the refill rate, and the last refill time. Refill lazily when a request arrives, instead of on a timer.
+
+```text
+elapsedSeconds = (now - lastRefill) / 1000
+tokens = min(maxTokens, tokens + elapsedSeconds * refillRate)
+lastRefill = now
+if tokens < cost: return false
+tokens = tokens - cost
+return true
+```
+
+**Worked example.** A 10-token bucket refills at **10 tokens/s** and starts full. A burst of six leaves **4**. After **200 ms**, refill adds **2**, and five requests leave **1**. One second later the bucket is back at its cap of **10**. Requests that keep arriving faster than the refill rate run the bucket down and receive `429` once the burst budget is spent.
+
+Make the whole **refill → check → decrement** sequence atomic. Two requests that both read one remaining token would otherwise both pass.
+
+### Leaky Bucket
+
+- A gateway puts incoming requests in a queue and releases them at a configured rate. A brief burst waits in the queue.
+- If arrivals outpace the drain rate, the queue grows. When the finite queue is full, further arrivals overflow and are rejected.
+- Use a token bucket when the downstream service can handle bounded bursts. Use a leaky bucket when the downstream needs a steady flow and callers can tolerate the queueing delay.
+
 ### Count Per Client
 
-1. Identify the client when a request arrives. In the fixed-window example, the cache key combines **client ID and window ID**.
-2. Look up the client's current counter. For example, Redis might hold **A = 1**, **B = 10**, and **C = 7** for the same window.
-3. Atomically check and increment the count if it is below the quota. With a limit of ten admitted requests per window, A and C each have room for another request.
-4. When the quota is exhausted, reject with **HTTP 429 Too Many Requests**. If B has exhausted its allowance, B's next request receives 429.
+1. Identify the client when a request arrives, from the verified token, the API key, or the IP address. For a fixed window, the counter's key combines the **client ID and the window**, such as `rl:B:12:01`.
+2. Look up the client's current count. For example, Redis might hold **A = 1**, **B = 10**, and **C = 7** for the same window.
+3. Check and increment the count atomically if it is below the quota. With a limit of 10 per window, A and C each have room for another request.
+4. When the quota is exhausted, reject with **HTTP 429 Too Many Requests**. B's next request receives 429.
 
-The shared-counter implementation must check and increment together so that simultaneous requests cannot each observe the same last available slot. Window counters can expire when they are no longer needed.
+The check and the increment must happen together, or two simultaneous requests can both see the last free slot. In Redis, `INCR` returns the new count atomically, and an expiry on the key removes old windows. A token bucket needs several steps per request, so run them as one Lua script on the Redis node that owns the key.
 
 ### Why Dividing a Quota Across Servers Fails
 
@@ -1465,26 +1675,45 @@ Suppose Client A sends requests through a load balancer to **Server 1** and **Se
 | Requests admitted under local limits | 5 | 2 | 7 |
 | Requests rejected | 3 | 0 | 3 |
 
-Client A sent exactly its global allowance but lost three requests because Server 2's unused allowance could not be used by Server 1. A shared or synchronized view of the counter lets the servers use the same global budget.
+Client A sent exactly its global allowance but lost three requests, because Server 2's unused allowance could not be used by Server 1. Giving each server the full quota of 10 fails the other way and admits up to 20. A shared or synchronized view of the counter lets the servers spend one global budget.
 
-### Distributed Counter Designs
+### Sharing the Count Across Servers
 
-| Design | Implementation | Trade-Off |
+| Design | How it works | Trade-off |
 | --- | --- | --- |
-| **Gossip protocol** | The servers exchange the counts they observed. Server 1 reports **8**, Server 2 reports **2**, and the global total becomes **10**. Once both know that total, the next request is rejected. | The serving nodes can keep local counts. Updates take time to propagate, so a server might make a decision from a stale estimate during a burst. |
-| **Centralized cache** | **S-1**, **S-2**, and **S-3** all use Redis for the shared counter. For example, partition counters into **A–F**, **G–N**, and **O–Z**. Every server routes a given client's counter to the same shard. | A shared counter can enforce one quota across the fleet when its updates are atomic. Checking it adds a remote operation. Capacity and availability of the counter store matter to admission. |
+| **Centralized store** | Every server updates the client's counter or bucket in Redis atomically. Shard the keys, for example clients **A–F**, **G–N**, and **O–Z**, so each client's counter always lives on one node. | One authority per key enforces the exact limit. Each decision adds a round trip, and the store's capacity and availability now gate admission. |
+| **Gossip** | Servers count locally and periodically share their counts. Server 1 reports **8** and Server 2 reports **2**, so both learn the total is **10** and reject the next request. Send **snapshots**, not increments: if the message at `t=1` is lost, the snapshot at `t=2` carries the current total and corrects it. | No remote call on the request path. Propagation delay lets a burst overshoot the limit briefly. |
+| **Full mesh** | Every server sends its counts to every other server. | Simple for a few servers. Messages grow with the square of the server count. |
+| **Elected leader** | Servers report to a leader elected through ZooKeeper or etcd, which computes the global totals and broadcasts them. | Leader capacity, stale reports, and elections affect accuracy and availability. |
+| **Sticky routing** | The load balancer always sends a client to the same server, which counts locally. | No coordination. A heavy client creates a hotspot, and adding or losing servers remaps clients and resets their counts. |
+
+Most designs start with the centralized store and accept the round trip, about a millisecond inside one data center. If an approximate limit is enough, each server can take a batch of tokens from the store and spend them locally, trading a little accuracy for far fewer calls.
 
 ### How a Client Should Handle HTTP 429
 
 | Strategy | Example | Why It Helps |
 | --- | --- | --- |
-| **Exponential backoff with jitter** | Wait approximately **1 s**, **2 s**, **4 s**, and **8 s** before successive attempts. Add a random offset. | Backoff reduces retry pressure. Jitter prevents many callers with identical retry policies from retrying at the same instant. |
+| **Honor `Retry-After`** | A `429` with `Retry-After: 30` means wait 30 seconds before trying again. | The server knows when capacity returns. Retrying sooner only adds rejected requests. |
+| **Exponential backoff with jitter** | Without a hint, wait approximately **1 s**, **2 s**, **4 s**, and **8 s** before successive attempts. Add a random offset. | Backoff reduces retry pressure. Jitter prevents many callers with identical retry policies from retrying at the same instant. |
 | **Fall back gracefully** | Use **cached data**, **queue the work for later**, or **degrade** to a smaller set of features. | The caller can keep doing useful work without depending on an immediate new request to the overloaded service. |
 | **Batch requests** | Replace ten separate calls such as `GET /item/1` through `GET /item/10` with one batch request, for example `GET /items?ids=1..10`. | Reduces request count and repeated per-request overhead when the endpoint supports batching. |
+
+Retry automatically only operations that are safe to repeat, as in [[#Idempotency]].
 
 ## Putting It All Together — A Layered Defense
 
 A rate limiter enforces fairness at admission. A load shedder rejects excess work quickly enough to preserve service for the rest. Autoscaling runs a separate feedback loop that changes how much work the fleet can admit.
+
+```mermaid
+flowchart TB
+    C["Clients"] --> RL["Rate limiter: per-client quotas"]
+    RL -->|Over quota: 429| C
+    RL --> LS["Load shedder: protects capacity"]
+    LS -->|Overloaded: 503| C
+    LS --> S["Service instances"]
+    S -->|CPU and queue metrics| AS["Autoscaler"]
+    AS -->|Add or remove instances| S
+```
 
 ### Three Traffic Scenarios
 
@@ -1519,7 +1748,7 @@ The previous layers protect a server against incoming work. A **circuit breaker*
 | **Half-open** | The cooldown has elapsed. The breaker lets a limited number of probe calls through. If they succeed, it closes. If one fails, it opens again for another cooldown. |
 
 ```mermaid
-flowchart LR
+flowchart TB
     C["Closed: forward calls"] -->|Failure threshold| O["Open: reject quickly"]
     O -->|Cooldown elapsed| H["Half-open: limit probes"]
     H -->|Probes succeed| C
@@ -1747,6 +1976,63 @@ Restaurants rarely move, but drivers do. Suppose **1 million** active drivers ea
 3. Write the position history to a separate store asynchronously. Trip records and analytics can lag, while matching needs only the latest positions.
 4. For a ride request, read the rider's cell and its neighbors, keep available drivers within the radius, and rank them by estimated arrival time rather than straight-line distance.
 
+## Search Indexes and Typeahead
+
+A search for “wireless headphones” cannot use a B-tree on the title column. `WHERE title LIKE '%headphones%'` has no fixed prefix, so the database scans every row, and it has no way to rank the matches. Search engines such as Elasticsearch and OpenSearch build an **inverted index** instead.
+
+### Building an Inverted Index
+
+Take three products.
+
+| ID | Title |
+| --- | --- |
+| 1 | Wireless Noise-Cancelling Headphones |
+| 2 | Wired Headphones with Mic |
+| 3 | Wireless Mouse |
+
+An **analyzer** turns each title into terms: it splits on spaces and punctuation, lowercases, and drops common words such as “with.” An English analyzer also **stems** words, so “cancelling” is stored as “cancel” and matches a search for “cancel.” The table below leaves stemming out. The index maps each term to a sorted **posting list** of the documents that contain it.
+
+| Term | Posting list |
+| --- | --- |
+| cancelling | 1 |
+| headphones | 1, 2 |
+| mic | 2 |
+| mouse | 3 |
+| noise | 1 |
+| wired | 2 |
+| wireless | 1, 3 |
+
+The query “Wireless headphones” goes through the same analyzer, giving `wireless` and `headphones`. Intersecting `[1, 3]` with `[1, 2]` returns product 1. Because posting lists are sorted by ID, the engine intersects them by walking both lists once, like the merge step of merge sort. An OR query takes the union and leaves the order to ranking.
+
+### Ranking
+
+The usual starting score is **BM25**. A term counts for more when it is rare across the collection, counts more the more often it appears in a document but with diminishing returns, and a match in a short field counts more than the same match in a long one. “Headphones,” found in two of the three titles, says less about a product than “mouse,” found in one. Production ranking adds signals such as sales, ratings, freshness, and personalization, often in a second stage that rescores only the top few hundred candidates, as in [[#YouTube Recommendation]].
+
+### Scaling and Freshness
+
+- **Shard by document.** Each shard indexes a subset of the products. A query goes to every shard, each returns its own top 10, and a coordinator merges them. Replicas of each shard add query capacity. Sharding by term would send a two-term query to just two shards, but a common term's whole posting list would sit on one busy shard, so search engines shard by document.
+- **Near-real-time.** Elasticsearch makes new documents searchable at its next **refresh**, every second by default for indices that are being searched. Feed it from the database through [[#Change Data Capture]], and recheck price, stock, and permissions against the source of truth before acting on a result. [Elasticsearch near real-time search](https://www.elastic.co/guide/en/elasticsearch/reference/current/near-real-time.html)
+- **Typos.** Fuzzy matching accepts terms within one or two edits, so “headphnes” still finds “headphones,” at the cost of checking more terms.
+
+### Typeahead
+
+As a user types “hea,” show the most popular completions within about 100 ms. Build a **trie** from recent queries, a tree with one node per prefix, and store each node's top completions on the node itself. Answering a prefix is then one walk down the tree, with no search below it.
+
+```mermaid
+flowchart TB
+    R["Root"] --> H["h"] --> HE["he"] --> HEA["hea: stores headphones, heater, health"]
+    HEA --> HEAD["head"] --> HP["headphones: 9,000 searches"]
+    HEA --> HEAT["heat"] --> HT["heater: 4,000"]
+    HEA --> HEAL["heal"] --> HL["health: 3,500"]
+```
+
+- **Build offline.** Count queries from the logs, for example hourly, build a new trie, and swap it in. Serving reads memory only.
+- **Shard by prefix.** Split by the first letters, and split busy prefixes further, because English words do not start evenly across the alphabet.
+- **Cut requests.** The client waits about 100 ms after the last keystroke before asking, and browsers and the CDN can cache popular prefixes briefly.
+- **Filter.** Remove offensive or legally sensitive completions before publishing a new trie.
+
+A rebuild every hour misses a query that started trending ten minutes ago. Count recent queries in a stream, as in [[#Top-K and Heavy Hitters]], and merge those into the suggestions.
+
 ## Consistent Hashing
 
 ### Routing to Shards
@@ -1768,51 +2054,29 @@ Simple hashing chooses a shard with `id % n`, where `n` is the shard count. With
 
 Place `X1`, `X2`, `X3`, and `X4` in that clockwise order. The four intervals end at their respective owners. When `X3` fails, the interval **`(X2, X3]`** is the portion whose owner changes. `X4`, the next shard clockwise, takes it on top of its existing interval `(X3, X4]`. The other intervals keep their owners. Conversely, inserting a shard between two existing positions takes a slice from its clockwise successor. Membership changes alter nearby boundaries while key hashes outside the affected range keep the same owner. Routing assigns an owner. Recovering records from a failed node also requires a replica or other recoverable copy.
 
-```mermaid
-flowchart LR
-    A["X1 at 10"] --> B["X2 at 35"]
-    B --> K["Key at 52"]
-    K --> C["X3 at 60"]
-    C --> D["X4 at 85"]
-    D --> A
+```text
+Positions 0-99, increasing clockwise
+
+                    0
+        X4@85 . . . | . . . X1@10
+           .                 .
+        .                       .
+   75 --.                       .-- 25
+        .                       .
+           .                 .
+        X3@60 . . . | . . . X2@35
+                  ^ 50
+              key 52
 ```
 
-The arrows run clockwise around a 100-position ring. Key 52 belongs to X3 at 60. Remove X3 and the key's next owner is X4 at 85. Add several **virtual nodes** per physical shard to spread ownership changes across machines. This balances ranges more smoothly, although a single very popular key still needs its own read or write scaling strategy.
-
-## CAP Theorem
-
-### The Guarantees
-
-A service may be up while its connection to another service or data store is down. A replicated database can split into two groups whose members are individually reachable but cannot exchange updates.
-
-| Guarantee | What It Means During a Network Failure |
-| --- | --- |
-| **Consistency** | Successful reads see the latest completed write, as if the system were a single up-to-date copy. |
-| **Availability** | Requests to a non-failed node get a successful response. The response can reflect a stale state when immediate consistency is relaxed. |
-| **Partition tolerance** | The system has defined behavior when messages between groups of nodes are delayed or lost and the groups cannot communicate. |
-
-When a partition separates replicas, a replica that continues to respond cannot guarantee that it knows about a write just accepted on the other side. It can withhold an operation until it can establish a consistent answer, or answer using its local state. With working links, consistency and availability can coexist.
-
-### Offline To-Do List
-
-The app lets the user add or check off tasks such as `Eat` while a server holds the shared list. Suppose the phone loses its network connection while the user edits the task.
-
-| App Behavior | Consequence |
-| --- | --- |
-| Show **No connection, try later** | Decline to treat the local edit as committed. The app preserves the authoritative shared view but the edit is unavailable during the outage. |
-| **Save changes when connection is back** | Accept the edit locally so the user can keep working. The local and server lists can differ until the connection returns and changes are synchronized. |
-
-An offline write needs a way to reconcile if another client changes the same list while the first is disconnected. Once the link returns, the replicas can exchange changes.
-
-### CA, CP, and AP
-
-| Choice | Behavior During a Partition | Design Implication |
+| Arc, from the previous shard to the owner | Owner | Owner after X3 leaves |
 | --- | --- | --- |
-| **CA** | One database reachable by every participating client. | A single copy can provide a consistent response while it is reachable. It has no replica-to-replica partition to tolerate and can still suffer a host or network outage. |
-| **CP** | Consistency and partition tolerance. The example is a payment system. | Refuse, delay, or route away operations when the current authoritative state cannot be established. A delay is preferable to independently committing conflicting payments. |
-| **AP** | Availability and partition tolerance. The system is expected to stay responsive during the split. | Continue serving reachable clients even when data is stale or replicas diverge. Synchronize or resolve conflicts when communication returns. |
+| `(85, 10]`, wrapping past 0 | X1 | X1 |
+| `(10, 35]` | X2 | X2 |
+| `(35, 60]`, which holds key 52 | X3 | X4 |
+| `(60, 85]` | X4 | X4 |
 
-The actual CAP trade-off depends on the deployment, coordination protocol, and operation. A system can require a consistent payment write while allowing a less critical display to read from a stale replica.
+Key 52 belongs to X3 at 60, the first shard clockwise from it. Remove X3 and the key's next owner is X4 at 85, while keys in the other three arcs stay where they are. Add several **virtual nodes** per physical shard to spread ownership changes across machines. This balances ranges more smoothly, although a single very popular key still needs its own read or write scaling strategy.
 
 ## Key-Value Stores
 
@@ -1862,6 +2126,29 @@ A **blob** is a binary large object. The examples are **photos, audio, video, la
 | **S3**, Simple Storage Service | Netflix |
 | **Azure Blob Storage** | Listed as a cloud blob-storage option |
 | **Tectonic** | Facebook's distributed storage system |
+
+### Block, File, and Object Storage
+
+| Type | What the application sees | Access | Examples | Fits |
+| --- | --- | --- | --- | --- |
+| Block | A raw disk of numbered, fixed-size blocks, attached to one machine | A file system or database reads and rewrites blocks in place, with low latency | Amazon EBS, a local NVMe SSD | Database storage and boot disks |
+| File | Directories and files, shared over the network | Open, seek, and append through a file protocol such as NFS or SMB | Amazon EFS, an NFS server | Files that several machines share, and software written for a file system |
+| Object | A flat namespace of keys, each holding a whole object and its metadata | `PUT` and `GET` over HTTP. An object is replaced as a whole, not edited in place | Amazon S3, Google Cloud Storage, Azure Blob Storage | Media, backups, logs, and data lakes, at large scale and low cost |
+
+A database keeps its files on block storage because it rewrites pages in place. Photos and videos go to object storage, which scales to billions of objects and serves them over HTTP to a CDN, while their searchable fields live in a database.
+
+### Replication or Erasure Coding
+
+Three full copies survive the loss of any two and store `3×` the data, 200% extra. **Erasure coding** gets similar protection for less space. Start with the smallest case. Store data blocks A = `0110` and B = `1010` on two disks, and their XOR, P = `1100`, on a third. If the disk holding B fails, `A XOR P = 0110 XOR 1100 = 1010` rebuilds B. Three disks hold two blocks of data and survive one loss.
+
+**Reed–Solomon** codes extend this to several parity fragments. RS(10, 4) splits an object into 10 data fragments and computes 4 parity fragments, and any 10 of the 14 rebuild the object.
+
+| Scheme | Raw storage for 1 PB of data | Losses survived | Cost |
+| --- | --- | --- | --- |
+| Three replicas | 3 PB | Any 2 copies | A read uses one copy. Repair copies one replica. |
+| RS(10, 4) | 1.4 PB | Any 4 of the 14 fragments | A read that needs a lost fragment fetches 10 others and decodes. Repair reads 10 fragments to rebuild one, and encoding costs CPU. |
+
+Spread the fragments across racks or availability zones, or one failure can take out several at once. Large, rarely changed objects suit erasure coding. Small, hot data stays replicated, and some systems replicate new objects first and erasure-code them once they cool.
 
 ### Time-Series Databases
 
@@ -1963,6 +2250,24 @@ Suppose a store splits its customers across five shards. Each shard handles a sh
 
 Consider **user IDs, account IDs, and region identifiers** as candidate keys. Pick the key that matches common queries and expected traffic. Region is useful if the application normally queries by region, but a few busy regions may require further subdivision. Storing data that is often read or written together on the same shard reduces cross-shard operations.
 
+### Hot Keys on the Write Path
+
+A good shard key spreads many keys, but one key can still be too hot. Suppose a celebrity's post gets **50,000 likes/s**, and every like runs `UPDATE posts SET likes = likes + 1 WHERE id = 42`. Each update holds the row's lock until its commit is flushed. If that takes about 1 ms, the row accepts at most about **1,000 increments/s**, however many servers send them, and the rest queue.
+
+**Split the counter.** Store the count in 64 rows keyed by `(post_id, slot)`, and have each like add 1 to a random slot. Each slot then sees about `50,000 ÷ 64 ≈ 780` updates/s. A read sums the slots, and a cache can hold the sum for a second.
+
+```sql
+-- :slot is a random number from 0 to 63
+UPDATE post_like_slots SET likes = likes + 1
+WHERE post_id = 42 AND slot = :slot;
+
+SELECT SUM(likes) FROM post_like_slots WHERE post_id = 42;
+```
+
+**Or batch the increments.** Each app server adds up likes in memory and writes `likes = likes + 312` once a second. The row then sees one update per server per second, and a crash loses up to a second of counts, so batch only counts that may be approximate. The record of who liked what is written separately.
+
+Split only the keys that need it. Most posts get a handful of likes, and summing 64 rows for every post would slow every read. The read side of the problem, one hot key overwhelming its cache shard, is in [[#Cache Sizing and Viral Links]].
+
 ### Routing, Replication, and Rebalancing
 
 1. The client sends a query to the routing layer. The shard map can live in application code or in a routing service.
@@ -1980,6 +2285,41 @@ Consider **user IDs, account IDs, and region identifiers** as candidate keys. Pi
 | **Monitoring** | Monitor each shard individually. An aggregate CPU, latency, or request-rate metric can hide a single overloaded shard, an uneven key distribution, or lagging replicas. |
 
 The design sequence is to pick a key that distributes the data, build routing around it, and plan how the cluster will handle cross-shard work, failures, and changes in shard membership.
+
+## Unique ID Generation
+
+Every order, message, and post needs an ID that no other record shares. On one database an auto-increment column is enough. Once writes spread across shards and regions, the generator must not become a bottleneck or a single point of failure, and IDs should still sort roughly by creation time, so recent records are easy to page through.
+
+### Five Ways to Generate IDs
+
+| Method | How it works | Size | Sorts by time | Coordination | Watch out for |
+| --- | --- | --- | --- | --- | --- |
+| Auto-increment | The database hands out 1, 2, 3, and so on | 64 bits | Yes | Every insert goes through one counter | One database is the bottleneck. IDs reveal volume: order 10,500 tells a competitor how many came before it |
+| Range allocation | A central service hands each server a block, such as 1,000 IDs, and the server spends it locally | 64 bits | Roughly | One call per block | A server that dies leaves a gap. Two servers' IDs interleave, so order is only approximate |
+| UUIDv4 | 122 random bits | 128 bits | No | None | Random keys land on random pages of a B-tree index, which slows inserts once the index outgrows memory |
+| UUIDv7 or ULID | A millisecond timestamp followed by random bits | 128 bits | Yes, to the millisecond | None | Twice the size of a 64-bit ID. Reveals when the record was created |
+| Snowflake | A millisecond timestamp, a machine ID, and a per-machine sequence | 64 bits | Yes, to the millisecond | Each machine gets a unique ID once | Clocks that move backward, and limits on machines and IDs per millisecond |
+
+### Snowflake Layout
+
+```text
+A 64-bit Snowflake ID
+
+| 1 bit  | 41 bits                         | 10 bits    | 12 bits  |
+| unused | milliseconds since a set epoch  | machine ID | sequence |
+```
+
+- **41 bits of milliseconds** last `2⁴¹ ms ≈ 69.7 years` from the chosen epoch.
+- **10 bits** allow 1,024 machines. Assign the numbers from configuration or a coordinator such as ZooKeeper, so no two machines share one.
+- **12 bits** allow 4,096 IDs per millisecond on each machine, about four million per second. A machine that runs out waits for the next millisecond.
+
+The timestamp is in the high bits, so sorting IDs sorts records by creation time, to the millisecond and to the extent the machines' clocks agree. If a machine's clock moves backward, for example after a time sync, it could reissue an ID it already used. Refuse to generate IDs until the clock passes the last timestamp issued. See [[#Leases, Fencing, and Clocks]].
+
+### Why Random Keys Slow Inserts
+
+A B-tree keeps its keys sorted. Time-ordered IDs always land at the right edge of the index, so inserts touch the same few pages, which stay in memory. Random UUIDv4 keys land anywhere. Once the index is larger than memory, many inserts must first read a random page from disk, and page splits happen all over the tree. Prefer UUIDv7 or Snowflake IDs for primary keys, and use random IDs where an ID must not be guessable or reveal timing. [UUID formats, RFC 9562](https://www.rfc-editor.org/rfc/rfc9562)
+
+A short public code, such as a seven-character link, is a different problem. See [[#Code Generation and Collision Handling]].
 
 ## MapReduce & Distributed Processing
 
@@ -2069,7 +2409,25 @@ A write may be acknowledged by the primary before an asynchronous replica has re
 | **Synchronous** | Wait for the required replica acknowledgment before confirming the write, at the configured durability or apply level. | Stronger guarantees for acknowledged writes on failover when the promoted copy has the confirmed data. Waiting adds write latency, and insufficient acknowledgments can block writes. Fresh reads depend on which node serves them and when it applies the write. |
 | **Asynchronous** | Confirm once the primary commits, then ship and apply the change on replicas. | Faster writes and less dependency on a remote replica in the request path. A replica may serve stale reads, and failover can lose recent writes that were still in transit. |
 
-Cross-region synchronous acknowledgments add a long-distance round trip. Asynchronous replication keeps the local write fast while accepting a freshness and recovery trade-off. Choose the acknowledgment policy and failover target according to how stale reads and lost writes affect the application.
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant P as Primary
+    participant R as Replica
+    C->>P: Withdraw $50
+    P->>P: Commit to its own log
+    alt Synchronous
+        P->>R: Ship the change
+        R-->>P: Stored durably
+        P-->>C: Success
+    else Asynchronous
+        P-->>C: Success
+        Note over P,R: Only the primary has the write
+        P->>R: Ship the change
+    end
+```
+
+The difference is where the client's acknowledgment sits. In the asynchronous branch, a failover inside the noted window promotes a replica that never received a withdrawal the client was told succeeded. Cross-region synchronous acknowledgments add a long-distance round trip. Asynchronous replication keeps the local write fast while accepting a freshness and recovery trade-off. Choose the acknowledgment policy and failover target according to how stale reads and lost writes affect the application.
 
 ### Read and Write Quorums
 
@@ -2264,24 +2622,24 @@ Web browsers and mobile applications send REST requests through an **API gateway
 ```mermaid
 flowchart TB
     Client[Web and mobile clients] -->|REST| Gateway[API gateway]
-    Client -->|Tile fetch| CDN[CDN]
-    Client -->|Location feed| Location[Location service]
-    Gateway --> Tile[Map tile service]
-    Gateway --> Search[Search and geocoding]
-    Gateway --> Nearby[Nearby places]
-    Gateway --> Route[Routing service]
-    Gateway --> Traffic[Traffic service]
+    Client -->|Tiles| CDN[CDN]
+    Client -->|Positions| Location[Location]
+    Gateway --> Tile[Tiles]
+    Gateway --> Search[Search]
+    Gateway --> Nearby[Nearby]
+    Gateway --> Route[Routing]
+    Gateway --> Traffic[Traffic]
     Gateway --> Location
-    CDN -->|Cache miss| Tile
+    CDN -->|Miss| Tile
     Tile --> Spatial[(Spatial database)]
     Search --> Spatial
     Nearby --> Spatial
-    Route -->|Road network| Spatial
-    Route -->|Segment speeds| Traffic
+    Route -->|Roads| Spatial
+    Route -->|Speeds| Traffic
     Traffic --> Cache[(Redis cache)]
     Traffic --> TrafficDB[(Traffic database)]
     Observations[Traffic observations] --> Kafka[Kafka] --> Flink[Flink] --> TrafficDB
-    Flink -->|Live traffic updates| Traffic
+    Flink -->|Live updates| Traffic
 ```
 
 | Service | Responsibilities and API Examples |
@@ -2372,7 +2730,7 @@ Version tracking spans three layers. The **metadata store** retains history, so 
 - **Storage tiers.** Use NVMe drives for hot data, HDDs for cold data, and tape archives for rarely retrieved data. Lower-cost tiers trade retrieval speed for capacity and price.
 - **Caching.** Use memory and SSD caches for frequently accessed objects. Caches absorb repeat reads, while durable storage and its redundancy retain the authoritative bytes.
 - **Load monitoring.** Observe I/O and capacity so uploads can be distributed dynamically across file servers. Balance I/O as well as the number of files, since objects differ greatly in size and popularity.
-- **Erasure coding.** Split a file into chunks and create parity blocks. With enough surviving chunks and parity, recover unavailable data without keeping a full copy on every participating server. The storage savings come with encoding and repair work and may require reading from more than one node.
+- **Erasure coding.** Split a file into chunks and create parity blocks. With enough surviving chunks and parity, recover unavailable data without keeping a full copy on every participating server. The storage savings come with encoding and repair work and may require reading from more than one node. [[#Replication or Erasure Coding]] works through the numbers.
 
 ## Airline Reservation System
 
@@ -2396,7 +2754,7 @@ Version tracking spans three layers. The **metadata store** retains history, so 
 sequenceDiagram
     actor Traveler
     participant Seats as Seat inventory
-    participant Booking as Booking and payment
+    participant Booking as Booking
     participant Provider as Payment provider
     participant DB as PostgreSQL
     Traveler->>Seats: Request seat 12A
@@ -2561,11 +2919,14 @@ Direct producer-to-consumer communication couples their timing, capacity, and fa
 - **Queue management** can expose create and delete APIs or create queues automatically on first use. Clarify the expected message volume, acceptable sender and receiver latency, retention, and whether FIFO is strict or relaxed.
 - **Nonfunctional goals** are durability through replication, scale by adding resources, low latency and high throughput through implementation and infrastructure choices, and high availability through redundancy and failover.
 
-```text
-Producer send / consumer receive
-  → Virtual IP → Load balancer → Stateless frontend
-                                  ├→ Metadata service → Metadata database
-                                  └→ Queue backend selected by metadata
+```mermaid
+flowchart TB
+    C["Producer sends or consumer receives"] --> V["Virtual IP"]
+    V --> L["Load balancer"]
+    L --> F["Stateless frontend"]
+    F -->|Where does this queue live?| M["Metadata service"]
+    M --> MD[("Metadata database")]
+    F -->|Send or receive| Q[("Queue backend chosen by metadata")]
 ```
 
 For example, DNS can map `vip.queue-system.com` to **VIP1**, **VIP2**, and **VIP3**. The VIP1 load balancer distributes to frontend hosts **1–2**, VIP2 to **3–4**, and VIP3 to **5–6**. Clients use a stable address while load balancers distribute work and healthy frontends can replace failed instances. Frontends validate producer requests, deliver messages to consumers, and look up placement before talking to the storage backend.
@@ -2667,11 +3028,13 @@ Web APIs, frontend and backend services, applications and workers, and batch job
 
 **Tier 2 — server-side aggregation.** Combine counters across instances for service-level totals, align batches that arrive at slightly different moments to the same minute, and reduce cardinality by retaining selected dimensions. The example collapses `payment-instance-01`, `payment-instance-02`, `payment-instance-03`, and the other **97** instances into a `payment-service` aggregate. Retain per-instance views where their debugging value justifies storage.
 
-```text
-Application → local monitoring client → minute batch
-  → API gateway (authentication, validation, rate limiting) → load balancer
-  → partitioner → Kafka partition → aggregator
-  → in-memory minute buckets → time-series storage
+```mermaid
+flowchart TB
+    A["Application and local client"] -->|One batch per minute| G["API gateway and load balancer"]
+    G --> P["Partitioner: service, metric, and tag hash"]
+    P --> K["Kafka partition"]
+    K --> AG["Aggregator: in-memory minute buckets"]
+    AG -->|Flush each minute| T[("Time-series storage")]
 ```
 
 The partitioner uses **service ID + metric name + hash of tags** so updates for a series land together. Replicated Kafka partitions absorb bursts, decouple reception from storage, and support replay when an aggregator crashes. Consumer workers deduplicate retried batches, maintain aligned in-memory buckets, and flush to the time-series store on minute boundaries. Keep ordering and checkpointing scoped to the partition. Duplicate detection needs enough retention to cover the relevant replay window. Add partitions and aggregators to scale the write path.
@@ -2687,29 +3050,19 @@ Users and alert systems call the **read service** with a metric and time range. 
 
 ## Distributed Rate Limiter
 
+This case study turns [[#Rate Limiting]] into a service. The algorithms, the per-client counting, the ways to share a count across servers, and how clients should handle `429` are all in that topic. This design adds where the limiter runs, how its rules change, and what happens when it fails.
+
 ### Requirements, Placement, and Policy Management
 
 A busy client, retrying job, or tenant can consume shared capacity and cause a noisy-neighbour outage. Autoscaling needs time to provision capacity. A rate limiter makes an **allow or throttle** decision on every request before expensive business work starts. A coarse load-balancer limit protects overall capacity. A policy-aware limiter applies different budgets, such as **1,000/s for `/search`**, **100/s for `/checkout`**, and **500/s for `/webhook`**.
 
-- Define the scope of each counter **per user, API key, IP, endpoint, tenant, or globally**. For example, allow **500 requests/s for client A** and **1,000 requests/s globally for search**.
 - Keep decision latency low, scale across service hosts, and state what accuracy the workload needs. The example accepts **±5%** for an approximate limit. A global limit of **100** is exhausted by **37 + 28 + 35** requests across three hosts even if each individual host sees fewer than 100.
 - Clients go through a load balancer to a service host, where the limiter gates the call to business logic. A client identifier builder extracts the user ID from the auth token, API key from a header, or IP, then uses the applicable rule. Exceeding it returns **HTTP 429 Too Many Requests**.
 - The **Rules Service** manages a **Rules Database**. A background rules retriever on each host periodically refreshes the local cache. Request handling reads cached policy rather than querying the rules database each time. In a shared-counter design, all hosts read and update the **distributed cache** for consumption state.
 
-### Token Bucket Algorithm and Object Design
+### Object Design
 
-The bucket holds current tokens, maximum capacity, a refill rate in tokens per second, and the last refill time. Start full. On a request, refill lazily using elapsed time, cap at capacity, and consume the request cost if sufficient tokens are present. The capacity controls the burst. The refill rate controls the sustained throughput. Requests with different costs can use different token amounts.
-
-```text
-elapsedSeconds = (now - lastRefill) / 1000
-tokens = min(maxTokens, tokens + elapsedSeconds * refillRate)
-lastRefill = now
-if tokens < cost: return false
-tokens = tokens - cost
-return true
-```
-
-**Worked example.** A 10-token bucket refills at **10 tokens/s**. It starts at 10. The first burst of six leaves **4**. After **200 ms**, refill adds **2** and five requests leave **1**. One second later the available tokens are capped at **10**. Continuous requests that exceed the refill rate run the bucket down and receive `429` after the burst budget is spent.
+The limiter keeps a [[#Token Bucket]] per client and rule. Requests with different costs can take different numbers of tokens.
 
 | Interface and implementation | Responsibility |
 |---|---|
@@ -2721,17 +3074,9 @@ return true
 
 At startup the scheduler triggers the retrieval task, which keeps policy current independently of the request path. The interfaces give the scheduler, cache, and algorithm single responsibilities. They also make it possible to substitute a sliding-window implementation or test the limiter with mock dependencies. Protect the whole **refill → check → decrement** operation atomically. A thread-safe map alone does not make mutations inside a bucket atomic. For shared Redis state, do the decision and counter update atomically at the owner of the key.
 
-### Enforcing a Global Limit across Service Hosts
+### Enforcing a Global Limit
 
-The numerical example sets **4 requests/s across three hosts**. Assigning each host `4 / 3` can throttle too early when requests are uneven. Giving A, B, and C four independent tokens can admit **12**. Suppose the first four requests land **one on A, two on B, one on C**, leaving local counters of **3, 2, 3**. Once each node sees remote consumption, A computes `4 − 1 − 3 = 0`, B computes `4 − 2 − 2 = 0`, and C computes `4 − 1 − 3 = 0`. The fifth request is rejected once the global consumption is reflected in the decision.
-
-| Coordination approach | Behaviour and cost |
-|---|---|
-| Full mesh | Every host shares its local consumption with every peer. The number of peer connections and updates grows quadratically with the host count. |
-| Gossip | Forward recent state to a subset of peers, who continue propagating it. It is decentralised and eventually consistent. Propagation delay and packet loss can briefly let too many requests through. A UDP design sends **snapshots**, not increments. If the snapshot at `t=1` is lost, the next snapshot at `t=2` carries the current total and corrects it. |
-| Distributed cache | All hosts use shared state in Redis. This supplies a single decision authority for each key and lets the service fleet scale independently. Atomic updates can enforce a precise limit, with a cache round trip and a critical cache dependency on the request path. |
-| Elected leader | A coordinator such as ZooKeeper elects a leader. Hosts report consumption to it, it computes global state and broadcasts results. Leader capacity, stale reports, and elections affect accuracy and availability. |
-| Sticky routing | A client always reaches the same host, so a local counter can enforce its limit. A high-volume client can create a hotspot. Adding, removing, or failing hosts remaps clients and may reset local counters. |
+If each host kept its own buckets, a client spread across three hosts would get three times its quota. This design keeps every bucket in a Redis cluster, sharded by client key, and runs refill, check, and decrement as one Lua script on the node that owns the key. The ±5% accuracy target also allows the cheaper option of letting each host take a few tokens at a time and spend them locally. [[#Sharing the Count Across Servers]] compares this with gossip, an elected leader, and sticky routing.
 
 ### Deployment, Failures, and Client Behaviour
 
@@ -2739,7 +3084,7 @@ The numerical example sets **4 requests/s across three hosts**. Assigning each h
 - **Sidecar daemon.** A separate process on the same host can serve multiple languages and deploy independently. A Java service could call a Go daemon. Memory is isolated, with about **1 ms** localhost overhead in the comparison and an extra process to operate.
 - **Memory management.** Expire inactive client buckets with a TTL and create them again on demand. Select an expiry that respects the refill window to avoid resetting a limit too early.
 - **Failure policy.** A crashed sidecar or unavailable shared cache can leave the service without visibility into consumption. **Fail open** for availability-sensitive search, content, and read APIs. **Fail closed** when the security consequences of unchecked requests outweigh availability, such as login and payment endpoints. Choose the mode per route.
-- **Client response.** Honour a server `Retry-After` header such as `Retry-After: 30` on `429`, which means wait 30 seconds. Otherwise, use exponential backoff such as **1s → 2s → 4s → 8s**, with jitter to prevent synchronised retries. Restrict automatic retries to operations that can safely be repeated.
+- **Client response.** Callers honour `Retry-After` and otherwise back off with jitter, as in [[#How a Client Should Handle HTTP 429]].
 
 ## Spotify and YouTube Music Streaming
 
@@ -2754,10 +3099,14 @@ Support on-demand playback, playlists, and a queue. Clarify how quickly audio sh
 3. The **adaptive bitrate controller** chooses each next segment's representation based on available bandwidth and buffer health. For example, choose **256 kbps** for high bandwidth, **128 kbps** for medium, and **48 kbps** for low. A falling connection can trigger a lower bitrate at the next segment boundary.
 4. A roughly **10–15 second in-memory buffer** supplies audio continuously while requests are in flight. Network loss drains that buffer. A tunnel longer than the prefetched interval stops playback until more audio arrives.
 
-```text
-Player → API server → auth and subscription check → track metadata and manifest
-Player → CDN edge → audio segments at the selected bitrate
-Audio segments → short memory buffer → continuous playback while the buffer lasts
+```mermaid
+flowchart TB
+    P["Player"] -->|Play track| A["API server: auth, subscription, metadata"]
+    A -->|Manifest of segment URLs| P
+    P -->|Next segment at the chosen bitrate| E["CDN edge"]
+    E -->|Miss| S[("Audio storage")]
+    E --> B["10–15 s memory buffer"]
+    B --> O["Continuous playback while the buffer lasts"]
 ```
 
 The client transfers little beyond what it plays, uses little persistent device storage, and can switch quality mid-track. These properties suit sampling, skipping, metered data, low-storage devices, and content that changes often, such as live radio. Frequent segment requests and the small buffer make playback dependent on continued connectivity.
@@ -2809,10 +3158,13 @@ Serve the **personalised homepage** and **Up Next autoplay** for signed-in users
 
 ### Serving Pipeline and the Two-tower Model
 
-```text
-Desktop / TV / mobile → API gateway → recommendation service
-  → user tower + precomputed video embeddings → ANN candidate search
-  → ranking model → re-ranking and policy filters → homepage or Up Next
+```mermaid
+flowchart TB
+    C["Request from desktop, TV, or mobile"] --> U["User tower: one embedding per request"]
+    U --> ANN["ANN search over precomputed video embeddings"]
+    ANN -->|About 100,000 candidates| RK["Ranking model"]
+    RK -->|About 1,000 scored| RR["Re-ranking and policy filters"]
+    RR -->|About 25 videos| H["Homepage or Up Next"]
 ```
 
 - The **user tower** produces a user embedding from current preferences and activity. Compute one user embedding for a request. The **video tower** produces comparable video embeddings. Precompute and index the **800 million** video vectors offline, so serving does not recompute the catalog for each request. Catalog vector refresh can lag by hours even when recent user features refresh in seconds or minutes.
@@ -2825,11 +3177,15 @@ Desktop / TV / mobile → API gateway → recommendation service
 
 **Explicit feedback** includes likes, dislikes, shares, saves, and subscriptions. It is valuable and relatively sparse. **Implicit feedback** includes how much of a video played, completion, rewatching a segment, and scrolling past without clicking. Watching **87% of a 20-minute video** is an example of a stronger behavioural signal than a click alone. Record impressions and feed position as well as actions. The first slot can get many more clicks than the tenth due to exposure, so a learner needs slot position to distinguish exposure from a video's relevance.
 
-```text
-Watch, click, skip, and other events → Apache Kafka at ~100K peak events/s
-  ├→ Apache Flink → online Redis feature store in seconds
-  └→ Apache Spark batch consumer → S3 / GCS data lake
-       → daily training → updated models → model serving
+```mermaid
+flowchart TB
+    E["Watch, click, and skip events"] --> K["Kafka, about 100,000 events/s at peak"]
+    K --> F["Flink"]
+    F -->|Within seconds| R[("Redis online feature store")]
+    K --> S["Spark batch consumer"]
+    S --> L[("S3 or GCS data lake")]
+    L -->|Daily training| M["Model serving"]
+    R -->|Features at request time| M
 ```
 
 The online path modifies features quickly enough to change the next session or feed request after a burst of interest in a topic. The batch path builds training datasets, learns longer-term patterns, and deploys models on its own schedule. Fast feature refresh and model retraining solve different freshness needs.
@@ -2886,12 +3242,17 @@ Assume **50 million notifications/day**, or `50M / 86,400 ≈ 580/s` on average.
 
 Sequential payment-to-email, payment-to-SMS, and payment-to-push calls make response time accumulate and tie business success to provider availability. Adding a channel means touching payment code. Having every subscriber poll the payment database avoids synchronous calls but repeatedly loads the source store, exposes its schema, and makes freshness depend on polling intervals. Pub/sub lets a producer publish one event to `order.placed` and lets email, SMS, and analytics consume it independently at their own pace. A publisher need only know the event contract and topic. A subscriber registers topic interest and owns its downstream delivery logic.
 
-```text
-Order service / payment service
-  → API gateway → stateless event validator → partitioned Kafka topic
-  → fan-out engine → subscriber registry lookup and preference checks
-  → delivery queue → channel worker → external provider
+```mermaid
+flowchart TB
+    P["Order and payment services"] --> G["API gateway and event validator"]
+    G --> K["Partitioned Kafka topic"]
+    K --> F["Fan-out: subscriber lookup and preference checks"]
+    F --> EQ["Email queue"] --> EW["Email workers"] --> SG["SendGrid"]
+    F --> SQ["SMS queue"] --> SW["SMS workers"] --> TW["Twilio"]
+    F --> PQ["Push queue"] --> PW["Push workers"] --> AP["APNs or FCM"]
 ```
+
+A separate queue and worker pool per channel keeps a slow SMS provider from delaying email or push.
 
 1. **Event sources** are upstream business services. The **API layer** receives and validates the event and passes it to the durable message store without consulting subscribers.
 2. **Kafka** supplies a durable append-only log with partitioned topics, consumer groups, configurable retention, and replay. Another option, **Pulsar**, separates storage and compute and supports tiered storage with S3 offload. Kafka is the case study's established default. Pulsar is a candidate for a new deployment requiring separate scaling of compute and storage.
@@ -3077,10 +3438,14 @@ The healthcare example has doctors updating patient records, administrators sche
 
 ### Command and Query Paths
 
-```text
-Client / Presentation → Command → Command Handler → Write Model
-Client / Presentation → Query → Query Handler → Read Model → Response
-Write change → Event → Read-model update
+```mermaid
+flowchart TB
+    C["Client"] -->|Command| CH["Command handler"]
+    CH --> W[("Write model")]
+    W -->|Event| U["Read-model updater"]
+    U --> R[("Read model")]
+    C -->|Query| QH["Query handler"]
+    QH -->|Reads| R
 ```
 
 A user or another system sends a command. The command handler applies validation and business logic, persists the change through the write model, and can emit an event to update the read model. A query handler fetches the requested data from the read model and returns a shape suitable for the client. The read model can be a projection with the fields, indexes, and layout a particular query needs.
@@ -3154,10 +3519,14 @@ Both are derived from the event log. A snapshot stores state at a known event po
 
 ### Event Sourcing with CQRS
 
-```text
-Update Product Price → Command Handler → PriceUpdated → Event Log
-Event Log → Event Bus → Event Listener → Read Model → Read Database
-Get Product Details → Query Handler → Read Database → $115
+```mermaid
+flowchart TB
+    U["Update product price"] --> CH["Command handler"]
+    CH -->|Append PriceUpdated| L[("Event log")]
+    L -->|Event bus| EL["Event listener"]
+    EL -->|Apply the event| R[("Read database")]
+    G["Get product details"] --> QH["Query handler"]
+    QH -->|Reads $115| R
 ```
 
 `Update Product Price` is the intent to change state. `PriceUpdated` is the recorded fact once the command has been accepted. The command side appends the event to the write database. The query-side listener consumes it, applies the event to the relevant state, and maintains the read model. The product-details query reads the latest applied price from that model. If a listener falls behind, the durable history provides a way to replay missed events or rebuild the projection. Track the projection's position and apply repeated deliveries idempotently so recovery produces the same result.
@@ -3211,13 +3580,51 @@ In a system design interview, identify which action needs a single coordinator, 
 
 A lease gives a worker time-limited ownership. Suppose worker A obtains lease **41**, pauses for a minute, and resumes after worker B obtained lease **42** and updated the resource. A may still believe it owns the job. Give each new owner a strictly increasing **fencing token** from the coordinator. The storage service remembers the largest accepted token and rejects writes bearing 41 after it has accepted 42. This works only where the downstream resource enforces the token. External payment providers may need an idempotency key instead.
 
-Use elapsed time from a **monotonic clock** for process-local timeouts. Wall clocks can move backward or disagree across machines. A timestamp embedded in a generated ID is useful for approximate sorting, while a per-conversation sequence or committed log position can establish order within its scope. With timestamp-based ID generators, allocate distinct worker IDs and define what to do on clock rollback or sequence exhaustion before promising uniqueness.
+```mermaid
+sequenceDiagram
+    participant A as Worker A
+    participant L as Lock service
+    participant B as Worker B
+    participant S as Storage
+    A->>L: Acquire lease
+    L-->>A: Lease with token 41
+    Note over A: Long pause. The lease expires
+    B->>L: Acquire lease
+    L-->>B: Lease with token 42
+    B->>S: Write with token 42
+    S-->>B: Accepted. Highest token is now 42
+    A->>S: Write with token 41
+    S-->>A: Rejected. 41 is older than 42
+```
+
+**A lock in Redis.** `SET lock:invoice-881 4f9c NX PX 30000` creates the key only if it is absent (`NX`) and expires it after 30 seconds (`PX`), so a crashed worker cannot hold the lock forever. The value `4f9c` is a random token for this holder. Release the lock with a short script that deletes the key only if it still holds `4f9c`, so a worker whose lock already expired cannot delete the next holder's lock. This makes duplicate work rare but not impossible: a worker that pauses past 30 seconds still believes it holds the lock, exactly as in the diagram. Where two writers would corrupt data, the resource must check a fencing token, which a Redis lock does not provide. Take the token from a coordinator that increases it on every grant, such as a ZooKeeper `zxid` or an etcd revision. [How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)
+
+Use elapsed time from a **monotonic clock** for process-local timeouts. Wall clocks can move backward or disagree across machines. A timestamp embedded in a generated ID is useful for approximate sorting, while a per-conversation sequence or committed log position can establish order within its scope. With timestamp-based ID generators, allocate distinct worker IDs and define what to do on clock rollback or sequence exhaustion before promising uniqueness, as in [[#Unique ID Generation]].
 
 **Logical clocks.** A **Lamport clock** is a counter that a node increments for each event and attaches to each message it sends. A receiver sets its counter to the larger of its own value and the received one, plus one. Suppose A sends a message stamped 5 to B, whose counter reads 3. B sets its counter to 6. If one event happened before another, its timestamp is smaller, so sorting by (counter, node ID) gives one total order that respects cause and effect. The reverse does not hold: a smaller timestamp alone does not show that one event caused the other. [[#Conflict Resolution]] uses vector clocks to detect concurrent writes. A **hybrid logical clock** pairs physical time with a logical counter, so timestamps stay close to wall-clock time while still respecting causality. CockroachDB uses one. Spanner's **TrueTime** exposes each clock reading as an uncertainty interval and waits out that uncertainty before a commit becomes visible, which lets it order transactions globally by timestamp.
 
 ### Atomic Commit Across Services
 
 In **two-phase commit (2PC)** a coordinator first asks each participant to prepare. A prepared participant records its ability to commit durably and retains the resources it needs. After all prepare successfully, the coordinator records a commit decision and sends it to each participant. If a participant votes no during preparation, the coordinator can abort. A prepared participant that loses contact before learning the decision may have to wait for recovery. This cost matters on paths with long outages or high lock contention.
+
+```mermaid
+sequenceDiagram
+    participant C as Coordinator
+    participant I as Inventory database
+    participant P as Payments database
+    C->>I: Prepare
+    C->>P: Prepare
+    I-->>C: Prepared, rows locked
+    P-->>C: Prepared, rows locked
+    Note over I,P: Neither may commit or abort alone now
+    C->>C: Write the commit decision to its log
+    C->>I: Commit
+    C->>P: Commit
+    I-->>C: Done, locks released
+    P-->>C: Done, locks released
+```
+
+The note marks the dangerous moment. If the coordinator crashes after both participants prepared, they keep their rows locked until it recovers and resends its decision, and every transaction that needs those rows waits too.
 
 A **saga** commits local steps independently and coordinates compensating actions. Suppose inventory was reserved and a charge succeeded but the booking cannot be confirmed. Record the need for a refund durably, release the inventory owned by that booking, and retry the refund under its original operation ID. Other observers can see intermediate states such as `refund_pending`. Compensation can itself fail and require reconciliation. Use a local transaction when one database can own the invariant, as in [[#Transactions and Concurrent Writes]].
 
@@ -3310,7 +3717,7 @@ Compare **REST, GraphQL, and RPC** as interface choices. Practice **pagination, 
 | **6. Deep Dives** | Work through the hard parts and revisit the design in light of the requirements. |
 
 ```mermaid
-flowchart LR
+flowchart TB
     R[Requirements] --> E[Core Entities] --> API[API Design]
     API --> F[Data Flow] --> H[High-Level Design] --> D[Deep Dives]
 ```
@@ -3421,13 +3828,13 @@ The response follows the selection within its `data` object. `author` contains `
 A single system can use **REST at the public edge and gRPC between internal services**. The consumer-facing API remains easy to integrate with and each internal dependency uses a typed procedure. If several client experiences need their own field selections and combinations, a GraphQL entry point can serve those clients while the same internal services continue using their own contracts.
 
 ```mermaid
-flowchart LR
+flowchart TB
     C[Browser, mobile app, or third party] -->|REST| A[Public API]
     A --> F[Feed service]
     F -->|gRPC getPost| P[Post service]
 ```
 
-Use **WebSockets** and **server-sent events**, or **SSE**, for features that need a live connection. WebSockets let both ends send messages over the open connection. SSE carries events from the server to the client over an HTTP response. Live updates can use this channel alongside the ordinary request-response API. See [[#WebSockets & Streaming Fundamentals]] for the connection models.
+Use **WebSockets** and **server-sent events**, or **SSE**, for features that need a live connection. WebSockets let both ends send messages over the open connection. SSE carries events from the server to the client over an HTTP response. Live updates can use this channel alongside the ordinary request-response API. See [[#Real-Time Updates]] for the connection models.
 
 #### Protocol Decision Rule
 
@@ -3694,6 +4101,31 @@ The contract makes the expected types explicit, the binary encoding reduces payl
 For an internal pipeline such as **Posts → Search Index → Ranking**, the callers are services. Each boundary still needs a request and response contract, a deadline, and a way to report failure.
 
 At each boundary, revisit **who controls both ends**, **how much flexibility the caller needs**, and **how important readability is compared with efficiency**. The module's three contract styles are **REST resources**, **GraphQL queries**, and **RPC procedures**.
+
+### Webhooks
+
+A **webhook** reverses the direction of a call. Instead of a merchant polling `GET /payments/pay_123` until the payment settles, the payments API sends the merchant's server a `POST` when it does.
+
+```http
+POST /hooks/payments HTTP/1.1
+Host: shop.example
+Content-Type: application/json
+Webhook-Id: evt_7Hq2
+Webhook-Timestamp: 1796119200
+Webhook-Signature: v1,<base64 HMAC-SHA256 of "evt_7Hq2.1796119200.<body>">
+
+{"id": "evt_7Hq2", "type": "payment.succeeded", "data": {"payment_id": "pay_123", "amount": 4999}}
+```
+
+| Concern | Sender | Receiver |
+| --- | --- | --- |
+| Authenticity | Sign the event ID, timestamp, and body with HMAC-SHA256, using a secret shared with that one endpoint. | Recompute the signature and compare in constant time. Reject timestamps more than a few minutes old, so a captured request cannot be replayed later. |
+| Delivery | Treat any response other than `2xx`, or a timeout, as a failure, and retry with exponential backoff for hours or days. Record every attempt. | Verify the event, store it, and return `2xx` within a few seconds. Do the slow work afterward from a queue. |
+| Duplicates | Deliver at least once, and keep the same event ID on every retry. | Record processed event IDs and skip repeats, as in [[#Idempotency]]. |
+| Order | Promise no order. A retry can deliver an older event after a newer one. | Use the event's timestamp or version, or fetch the current state from the API before acting. |
+| Failure | Show failed deliveries, allow a replay, and disable an endpoint after a long run of failures, telling its owner. | Alert on signature failures, and reconcile through the API's list endpoint after an outage. |
+
+Before sending to a URL a customer registered, check that it does not resolve to an internal address. Otherwise anyone could register a URL that makes the sender call private services, an attack called **server-side request forgery (SSRF)**. [Standard Webhooks](https://www.standardwebhooks.com/)
 
 ## Cross-Cutting Concerns
 
