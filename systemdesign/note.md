@@ -72,6 +72,25 @@ Start with one action. Suppose **2 million daily active users** each load a feed
 
 **Change one assumption.** A newly active publisher has two million followers. Even if only one post arrives, copying its ID to every follower requires two million writes. Average post QPS alone cannot size a fan-out worker. See [[#Home Timeline]].
 
+### Reference Numbers for Estimates
+
+An estimate becomes a decision when you compare it with what one component can handle. These are rough starting figures for an interview. State the figure you assume and say you would load-test it, since payload size, hardware, and the work per request move every one of them.
+
+| Quantity | Rough figure | Use it to |
+| --- | --- | --- |
+| Seconds in a day | `86,400 ≈ 10⁵`. One million events/day ≈ 12/s. One billion/day ≈ 11,600/s | Convert daily totals into rates quickly |
+| Powers of two | `2¹⁰ ≈ 10³` (thousand, KB), `2²⁰ ≈ 10⁶` (million, MB), `2³⁰ ≈ 10⁹` (billion, GB), `2⁴⁰ ≈ 10¹²` (trillion, TB) | Multiply a count by a record size and name the unit |
+| Network link | 1 Gbps ≈ 125 MB/s. 10 Gbps ≈ 1.25 GB/s | Check whether a server's network card limits a media or replication flow |
+| Application instance | Hundreds to a few thousand requests/s, set by the work each request does | Turn peak requests/s into an instance count, as in the estimate above |
+| Redis or Memcached node | On the order of 100,000 simple operations/s | Decide whether a cache needs more shards for throughput or only for memory |
+| Relational primary | Thousands to tens of thousands of indexed point queries or short transactions/s on one large machine | Decide when to add a cache, read replicas, or shards |
+| Kafka | Plan on about 10 MB/s per partition and hundreds of MB/s per broker | Choose partition and broker counts |
+| Persistent connections | 100,000 or more mostly idle WebSocket connections on a tuned server. Memory per connection and message rate set the real limit | Size a chat or notification gateway |
+| Disk | An NVMe SSD serves hundreds of thousands of random 4 KB reads/s. A hard disk serves about 100–200 | Explain why random-access data lives on SSDs, while hard disks hold sequential or cold data |
+| Object storage | Amazon S3 supports at least 3,500 writes/s and 5,500 reads/s per partitioned key prefix | Spread very hot objects across prefixes |
+
+**Apply them.** The [[#URL Shortener]] peaks at 40,000 redirects/s, each needing one cache read. One cache node at about 100,000 operations/s could carry that rate, so its four cache nodes are sized for the 120 GB working set and for surviving a node loss, not for throughput. An event stream of 100,000 events/s at 1 KB each is 100 MB/s, so it needs at least 10 Kafka partitions at 10 MB/s each, and more if its consumers need extra parallelism. [Amazon S3 request rates](https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html)
+
 
 ## Client-Server Architecture
 
@@ -192,14 +211,18 @@ A **cache** keeps a copy of data or a computed result close to its consumers. A 
 2. **Avoid computationally expensive repeat work.** A server can keep the result of an expensive calculation and return the same result for the same input on later requests. The cache saves the work even when no remote database call was involved.
 3. **Prevent data hotspots.** When an Instagram-style photo goes viral, many clients ask five application servers for the same popular object. If each server reads from the same backing store, traffic concentrates on the popular data. Keeping the object near each server lets them answer locally and removes repeated reads from the shared store.
 
-### Write-Through and Write-Back
+### Cache Read and Write Strategies
 
-- When someone creates a post, the database ordinarily holds the **source of truth** and the cache holds a copy. Decide when to acknowledge the write and what a reader can see if one layer fails.
+- When someone creates a post, the database ordinarily holds the **source of truth** and the cache holds a copy. Decide who loads the cache on a miss, when to acknowledge a write, and what a reader can see if one layer fails.
 
 | Strategy | Flow | Trade-Off |
 | --- | --- | --- |
+| **Cache-aside** (lazy loading) | The application reads the cache. On a miss it reads the database and fills the cache. Writes go to the database and invalidate the cached entry | Only requested data is cached, and a cache outage falls back to database reads. Each key's first read is slow, and a race can refill an old value. See [[#A Cache Miss During a Flash Sale]] |
+| **Read-through** | The application reads only the cache. On a miss, the cache layer loads the value from the database itself | Behaves like cache-aside with the loading logic in one place instead of in every caller |
 | **Write-through** | The application writes to the cache and through to the backing store synchronously before acknowledging | Readers can use the updated cache and the backing store already has the update. The client waits for the storage write |
 | **Write-back** | The application writes to the cache, acknowledges to the client, and writes to the backing store asynchronously | Lower acknowledgment latency. The backing store can temporarily be stale and a cache failure before the flush can lose pending writes |
+| **Write-around** | Writes go straight to the backing store and skip the cache. A later read loads the cache on a miss | Keeps data that is written once and rarely read, such as logs, from crowding out hot entries. A read right after a write misses |
+| **Refresh-ahead** | The cache reloads a popular entry shortly before its TTL expires | Hot keys stay warm instead of expiring in front of users. Refreshing keys nobody reads again wastes backing-store work |
 
 ## Hashing
 
@@ -229,7 +252,7 @@ A **cache** keeps a copy of data or a computed result close to its consumers. A 
 | Read 1 MB from an SSD | 1 ms |
 | Transfer 1 MB on a 1 Gbps network | 10 ms |
 | Read 1 MB from a hard disk | 20 ms |
-| Send a 1 KB packet on the California ↔ Netherlands path | 150 ms |
+| Round trip for a packet, California → Netherlands → California | 150 ms |
 
 - State the operation's deadline. A voice call is sensitive to delays between syllables. A traveler may wait longer for a confirmed seat if the booking screen acknowledges progress.
 
@@ -501,8 +524,10 @@ Ask two questions separately. **How long can booking be unavailable?** This sets
 | --- | --- |
 | RAM access | 100 ns |
 | SSD read | 100 µs |
-| Network call within a data center | 1–5 ms |
-| Database query | 10–50 ms |
+| Network round trip within one data center | About 0.5 ms or less |
+| Internal service call, including serialization and the callee's work | 1–5 ms |
+| Indexed point read from a database, such as a primary-key lookup | 1–5 ms |
+| Database query that scans, joins, or sorts many rows | 10–50 ms or more |
 | Cross-region call | 50–200 ms |
 
 - For **p99 below 100 ms**, one possible design combines **Redis or Memcached**, application-level caching, and CDN edge caching, with a cache hit rate above **95%**. For **p99 below 500 ms**, it uses less aggressive caching, allows more misses, and simplifies invalidation. Check miss latency and the actual percentile independently of the hit-rate target.
@@ -521,7 +546,7 @@ Ask two questions separately. **How long can booking be unavailable?** This sets
 
 ### Service Communication
 
-- Suppose calling another service within a data center costs **1–5 ms** in network time, plus serialization and authentication overhead. Ten sequential calls at **5 ms** each spend **50 ms** on the network alone. For **p99 below 100 ms**, minimize service hops, evaluate gRPC for low-overhead internal calls, and run independent calls in parallel.
+- Suppose a call to another service in the same data center takes **1–5 ms** once serialization, authentication, and the callee's own work are included. The network round trip itself is usually under a millisecond. Ten sequential calls at **5 ms** each spend **50 ms** waiting on other services. For **p99 below 100 ms**, minimize service hops, evaluate gRPC for low-overhead internal calls, and run independent calls in parallel.
 
 ### Trade-Offs
 
@@ -617,7 +642,7 @@ Ask two questions separately. **How long can booking be unavailable?** This sets
 
 | Storage Design | Survivability and Example Timing |
 | --- | --- |
-| In-memory only | About 1 µs, with all volatile state at risk on failure. Examples include Memcached and Redis with persistence disabled |
+| In-memory only | No disk wait. About 1 µs for memory inside the process, or roughly 0.2–1 ms for a round trip to a networked store such as Memcached or Redis with persistence disabled. All volatile state is at risk on failure |
 | Single disk | About 5 ms. Flushed writes survive process crashes, with zero replicas if the disk fails. Examples include SQLite and single-node PostgreSQL configured for durable commits |
 | Synchronous replication | About 10–20 ms and a goal of zero loss of acknowledged data for covered server or disk failures. Account for network and disk latency at the replicas required to acknowledge |
 | Asynchronous replication | About 5–10 ms. The primary responds before the replica catches up, leaving a potential loss window that depends on replication lag |
@@ -785,7 +810,16 @@ Suppose checkout misses its **p99 under 500 ms** objective while CPU stays at 40
 
 **Recover from deletion as well as hardware failure.** Suppose an accidental delete at 10:20 reaches every replica. A 10:00 snapshot and archived transaction logs through 10:19 can restore a separate copy to just before the delete. Validate row counts and business invariants, reconcile legitimate writes after the restore point, then switch traffic or restore the affected rows. Restrict backup deletion separately from production access. Rehearse the restore and measure the achieved recovery point and time, including verification and cutover.
 
-**Deploy under load.** Send a small share of traffic to a new version, compare errors and latency with the healthy version, and roll back or stop the rollout if the user-facing objective deteriorates. Ensure the old application still understands newly written records. Test at peak traffic with one failure domain unavailable, and verify that retries, queued work, and reconnects fit within surviving capacity.
+**Deploy under load.** Choose how a new version reaches users. Each strategy below runs the old and new versions against the same data for a while, so the old application must still understand newly written records. [[#Online Migration and Resharding]] describes the expand, migrate, contract sequence for schema changes.
+
+| Strategy | How the release reaches users | Rollback and cost |
+| --- | --- | --- |
+| Rolling | Replace instances a few at a time behind the load balancer. | Needs no spare fleet. Both versions serve during the rollout, and rolling back is another rolling deployment. |
+| Blue-green | Start a complete new fleet (green) beside the current one (blue), test it, then switch traffic at the load balancer. | Switching back is immediate while blue keeps running. Doubles capacity during the cutover. |
+| Canary | Send a small share of traffic, such as 1–5%, to the new version and compare its errors and latency with the old version before widening. | Limits how many users a bad release reaches. Needs per-version metrics and enough traffic to compare. |
+| Feature flag | Deploy code switched off, then enable it per user, tenant, or percentage at runtime. | Separates deploying from releasing and turns a feature off without a deployment. Stale flags need cleanup. |
+
+Roll back or stop a rollout as soon as the user-facing objective deteriorates. Test at peak traffic with one failure domain unavailable, and verify that retries, queued work, and reconnects fit within surviving capacity.
 
 # Module 3 — Core Building Blocks
 
@@ -848,8 +882,12 @@ A **Layer 4** balancer can select a backend using transport information such as 
 | --- | --- |
 | Round robin | Cycles through S1, S2, and S3 in order. Useful when the servers and request costs are similar. |
 | Weighted round robin | Gives stronger servers a bigger share by selecting them more often. With weights 2 and 1, two healthy servers receive roughly two-thirds and one-third of requests respectively. |
-| Server traffic | Uses feedback about the backends' current load to route traffic toward servers with spare capacity. Active connection count is one signal a policy can use. |
+| Least connections | Sends each new request or connection to the backend with the fewest active ones. Suits work whose duration varies, such as uploads or long-lived WebSocket connections. |
+| Least response time | Prefers backends with the lowest recent latency, often combined with their connection counts. Steers traffic away from a host that has slowed down. |
+| Power of two choices | Picks two backends at random and sends the request to the less loaded of the pair. Gets close to least-connections balance without every balancer tracking every backend's exact load. |
 | IP-based routing | Hashes the client's IP to choose a backend. Requests from the same IP can keep landing on the same server while the mapping is stable. |
+
+**Sticky sessions or stateless servers.** IP- or cookie-based affinity keeps a user on one server, so session data held in that server's memory keeps working. If that server fails, the user loses the session, and one busy client can overload its server. Keeping application servers **stateless**, with session data in a shared store such as Redis or in a signed token, lets any instance serve any request. The balancer can then use any policy, and autoscaling can add or remove instances freely. Reserve affinity for work tied to a connection or a warm local cache, such as a WebSocket. See [[#Sessions or Self-Contained Tokens]].
 
 ## CDN
 
@@ -918,7 +956,7 @@ sequenceDiagram
     C-->>A: Entry ready for later reads
 ```
 
-**Cache-aside** puts the application in charge of loading misses. If 2,000 requests miss on the same popular product at once, they can start 2,000 identical database reads. Coalesce concurrent loads for that key so followers wait for one fetch. Jitter the TTLs of different keys to spread expirations. During an outage, serve a bounded stale description if the product permits it, and cap concurrent origin requests to keep a cache failure from taking down the database.
+**Cache-aside** puts the application in charge of loading misses. If 2,000 requests miss on the same popular product at once, they can start 2,000 identical database reads. This is a **cache stampede**, also called a thundering herd. Coalesce concurrent loads for that key so followers wait for one fetch. Jitter the TTLs of different keys to spread expirations. During an outage, serve a bounded stale description if the product permits it, and cap concurrent origin requests to keep a cache failure from taking down the database.
 
 **Why clearing the key can still serve an old price.** Reader A misses and reads version 7. Writer B commits version 8 and invalidates the key. A then fills the empty cache with version 7. A TTL bounds the normal lifetime of that stale fill. For stronger freshness, maintain a version fence that survives invalidation and rejects older fills, or read the authoritative price on the operation that needs it. A cart display and a final charge can make different choices.
 
@@ -1092,6 +1130,44 @@ A **Bloom filter** is a compact, probabilistic data structure for checking membe
 | Cache system | Check whether the requested key could exist. | Read the cache or backing store as needed. A definite absence avoids an unnecessary lookup and can reduce load from repeated misses. |
 | File deduplication | Hash a file and check whether that content hash may have been seen. | Confirm in the file index and, if required, compare content before treating the upload as a duplicate. |
 
+## Approximate Counting and Top-K
+
+A Bloom filter answers whether an item might be in a set. Analytics, trending, and abuse detection ask two related questions: **how many distinct items** appeared, and **how often each item** appeared. Exact answers need memory that grows with the number of distinct items. A **sketch** answers within a known error in a fixed amount of memory.
+
+### Distinct Counts With HyperLogLog
+
+Suppose a dashboard shows unique visitors per page per day for **one million pages**, and a popular page sees **100 million** distinct visitors. An exact set of 8-byte user IDs for that one page takes `100M × 8 B = 800 MB`. A **HyperLogLog** counter uses about **12 KB** however many visitors arrive, with a standard error of about **0.81%** in Redis's implementation. A true count of 1,000,000 typically reads within about ±8,000.
+
+1. Hash each visitor ID to 64 bits. A returning visitor produces the same hash, so repeats cannot change the estimate.
+2. Use the first 14 bits to choose one of **16,384** registers. In the remaining bits, count the leading zeros.
+3. Each register keeps the longest run of zeros it has seen. A hash that begins with 20 zero bits turns up about once in 2²⁰ distinct values, so long runs indicate many distinct inputs.
+4. Combine the registers with a harmonic mean, which limits the effect of one unusually long run, and scale the result into an estimate.
+
+HyperLogLogs **merge** by taking the maximum of each register. Merge seven daily counters to get weekly unique visitors without storing a single ID. A HyperLogLog cannot remove an item, and estimating the overlap of two sets is much less accurate than estimating their union. Redis exposes `PFADD`, `PFCOUNT`, and `PFMERGE`.
+
+### Frequencies With a Count-Min Sketch
+
+Suppose a search service wants the hourly count for each of millions of distinct query strings. A **Count-Min Sketch** keeps `d` rows of `w` counters, with an independent hash function for each row.
+
+| Operation | What happens |
+| --- | --- |
+| Add a query | Hash it once per row and increment one counter in each row. |
+| Estimate its count | Read the same `d` counters and take the **minimum**. Collisions only add other queries' counts, so the estimate is never below the true count. |
+
+With `w = ⌈e / ε⌉` and `d = ⌈ln(1 / δ)⌉`, an estimate exceeds the true count by at most `ε × N` with probability at least `1 − δ`, where `N` is the total of all counts. For `ε = 0.001` and `δ = 0.01`, the sketch needs `2,719 × 5 = 13,595` counters, about **54 KB** at 4 bytes each. With **10 million** queries in the hour, the overcount stays below **10,000** with 99% probability. That margin is small next to a query asked 500,000 times and meaningless for one asked 50 times. Use a sketch to find frequent items, not to count rare ones.
+
+### Top-K and Heavy Hitters
+
+Suppose posts mention **100,000 hashtags/s** and the product shows the **top 100** over the last five minutes.
+
+| Approach | How it works | Trade-off |
+| --- | --- | --- |
+| Exact batch | Count by hashtag per window in Spark or MapReduce, then sort each window. | Exact, but the answer arrives only after the batch runs. |
+| Partitioned stream | Partition events by hashtag across **20 workers**, about 5,000 increments/s each. Each worker sums one-minute buckets for the last five minutes and keeps a min-heap of its top 100. A merger combines 20 lists of 100. | Exact for the window, because each hashtag's whole count lives on one worker. A viral hashtag concentrates on one partition, so pre-aggregate on the producers for a second or two before sending. |
+| Sketch and heap | Feed a Count-Min Sketch and keep a heap of the 100 hashtags with the highest estimates. Counter-based algorithms such as Space-Saving or Misra–Gries instead keep a fixed number of candidate counters. | Fixed memory for any number of distinct hashtags, with approximate counts. |
+
+Merge local top-K lists only when each key's full count lives in one place. If events were partitioned by user instead, a hashtag in 150th place on every worker could have the highest total and still appear on no worker's list. A common design serves an approximate live ranking from the stream and replaces it when the exact batch result for that window arrives. See [[#Batch and Stream Processing]].
+
 ## Pub/Sub & Event-Driven Architectures
 
 **Publish/subscribe** lets services exchange events asynchronously through topics. Producers can publish without knowing which consumers receive the events. Subscribers choose the streams they need and process messages independently.
@@ -1142,6 +1218,27 @@ flowchart TB
 Suppose billing commits a ledger entry for event 121, then crashes before saving its offset. The replacement worker sees 121 again. Insert the event ID under a unique constraint **in the same transaction** as the ledger change, and advance the offset after success. If the offset moves first, a crash can skip the charge. For an external payment provider, use a stable provider key and reconcile ambiguous results. A broker's delivery guarantee alone cannot make an external charge happen exactly once.
 
 Track the **age of the oldest unprocessed event** as well as the count. If arrivals are 500/s, workers process 600/s, and 30,000 events are waiting, the backlog drains at 100/s, requiring about five minutes under steady rates. A record that always fails can block a whole partition. After bounded retries, quarantine it with its ID and failure reason. Decide whether later events for that same order must wait. Replay after repair using the original ID.
+
+### Choosing a Broker and a Delivery Guarantee
+
+Kafka and a work queue such as SQS or RabbitMQ both move messages between services, but reading a message means different things in each.
+
+| Question | Log-based broker, such as Kafka, Kinesis, or Pulsar | Work queue, such as SQS or RabbitMQ |
+| --- | --- | --- |
+| What a read does | Advances the consumer group's offset. The record stays until retention removes it. | Hides the message from other consumers. An acknowledgment deletes it. |
+| Replay | Any group can rewind its offset and reprocess retained history, and a new consumer can start from the beginning. | An acknowledged message is gone. RabbitMQ streams add log-style replay. |
+| Ordering | Within a partition. | No ordering guarantee in an SQS standard queue. SQS FIFO queues order within a message group. A RabbitMQ queue is ordered, but redeliveries and competing consumers can still process messages out of order. |
+| Parallelism | At most one consumer per partition within a group. | Add consumers freely. Each message goes to one of them. |
+| A message that keeps failing | Blocks its partition until it is retried successfully or moved aside. | Redelivery counts and a dead-letter queue handle each message on its own. |
+| Fits | Event streams that several consumers read independently, replay, stream processing, and [[#Change Data Capture]]. | Task distribution such as sending an email or resizing an image, with retries per task. |
+
+| Delivery guarantee | How a consumer gets it | What can go wrong |
+| --- | --- | --- |
+| At-most-once | Acknowledge or commit the offset **before** processing. | A crash after the commit loses the message. Acceptable for a metrics sample or a presence update that the next message replaces. |
+| At-least-once | Process, **then** acknowledge. | A crash between the two redelivers the message. This is the usual default, so make handlers idempotent. |
+| Effectively-once | At-least-once delivery plus a deduplicated or idempotent effect, so a repeat changes nothing. | This is what “exactly once” means in practice. The deduplication record and the effect must commit together. |
+
+Kafka's **idempotent producer** tags each append with a producer ID and sequence number, so the broker drops a retried duplicate within a partition. **Transactions** let a job that reads from Kafka and writes to Kafka commit its output records and its input offsets atomically. A crash then neither loses nor double-counts records inside Kafka. Neither feature reaches outside Kafka: charging a card or sending an email still needs an idempotency key, as in the ledger example above. [Kafka message delivery semantics](https://kafka.apache.org/documentation/#semantics)
 
 ## Monolith Vs Microservices
 
@@ -1419,6 +1516,7 @@ The previous layers protect a server against incoming work. A **circuit breaker*
 | --- | --- |
 | **Closed** | The downstream server is healthy and the breaker passes requests. |
 | **Open** | The downstream server is failing. The breaker stops calls from reaching it, so the caller avoids repeated waits and the downstream has a chance to recover. |
+| **Half-open** | The cooldown has elapsed. The breaker lets a limited number of probe calls through. If they succeed, it closes. If one fails, it opens again for another cooldown. |
 
 ```mermaid
 flowchart LR
@@ -1452,6 +1550,8 @@ Write down the queries first. For a shop, “fetch order by ID,” “list my or
 
 **Normalization** stores a fact once, such as the current product name in the catalog. **Denormalization** copies it to accelerate a query and introduces maintenance work. A line item's price **at purchase** is a different fact from today's catalog price. Store it on the order so a later price change cannot rewrite the receipt.
 
+**Transactions and analytics.** Checkout reads and writes a few rows by key, thousands of times a second. That is **OLTP**, online transaction processing. A quarterly report scans a year of orders but needs only `region`, `order_date`, and `total`. That is **OLAP**, online analytical processing. A **row store** such as PostgreSQL keeps each order's columns together, so fetching one order reads one page. A **columnar store** such as BigQuery, Snowflake, Redshift, or ClickHouse keeps each column together and compresses runs of similar values. Suppose 100 million orders have 40 columns of about 10 bytes each. A row scan reads about `100M × 40 × 10 B = 40 GB`, while reading three columns touches about 3 GB before compression. Copy data into the warehouse with batch ETL or [[#Change Data Capture]], and keep heavy reports off the checkout database.
+
 ## Transactions and Concurrent Writes
 
 Two shoppers each see one unit in stock. If both read `1`, approve a purchase, and then write `0`, the database can end at zero with two confirmed orders. State the invariant first: **confirmed reservations for a SKU can never exceed the units supplied**.
@@ -1480,9 +1580,23 @@ sequenceDiagram
 
 | Concurrency problem | Example | Control |
 | --- | --- | --- |
+| Dirty read | A report reads a $500 debit that its transfer later rolls back. The report shows money that never moved. | Any isolation level above Read Uncommitted shows only committed data. |
+| Non-repeatable read | Checkout reads a price of $20. Another transaction commits $18, and checkout reads $18 when it looks again. | Repeatable Read or snapshot isolation keeps one snapshot for the whole transaction. |
+| Read skew (inconsistent read) | A report reads an account and then its transfers while another transaction commits between queries. | A snapshot for the transaction gives both queries the same committed view. Read Committed can give each statement a newer snapshot. |
+| Phantom | A transaction counts the bookings for room 4 between 10:00 and 11:00. Another transaction inserts one in that range and commits. A repeated count, or a decision based on the first count, no longer matches the data. | A snapshot keeps a repeated count stable. A decision based on the absence of rows needs serializable isolation or a constraint, as in the booking example below. |
 | Lost update | Two editors both start from document version 7. Saving the second draft overwrites the first. | Use **optimistic concurrency control**. Update only where version = 7 and increment it on success. On zero matches, reload and merge or report conflict. |
-| Inconsistent read | A report reads an account and then its transfers while another transaction commits between queries. | A snapshot for the transaction gives both queries the same committed view. Read Committed can give each statement a newer snapshot. |
 | Write skew | Two on-call doctors each observe that the other is available and update different rows to go off call. | Enforce the shared invariant through an explicitly locked common row or use **serializable** transactions and retry serialization failures from the start. |
+
+**Isolation levels** decide which of these problems the database prevents for you. Most databases implement them with **MVCC**, multi-version concurrency control. A writer creates a new version of a row, and each reader sees the versions committed as of its snapshot, so readers and writers do not block each other. Two writers to the same row still conflict.
+
+| Isolation level | Prevents | Still allows | Default in |
+| --- | --- | --- | --- |
+| Read Uncommitted | Almost nothing. A transaction may see another's uncommitted writes. | Every problem in the table above. | Rarely used. PostgreSQL treats it as Read Committed. |
+| Read Committed | Dirty reads. Each statement sees only data committed before it began. | Non-repeatable reads, read skew, phantoms, lost updates from an application's read-modify-write, and write skew. | PostgreSQL, Oracle, and SQL Server |
+| Repeatable Read or snapshot isolation | Non-repeatable reads and read skew. Every statement reads the snapshot taken at the transaction's first query. | Write skew. Lost updates depend on the engine: PostgreSQL aborts the second writer of a row, while MySQL's InnoDB lets an application's read-modify-write overwrite a concurrent change unless it locks the row or updates conditionally. | MySQL with InnoDB |
+| Serializable | All of them. The result matches some one-at-a-time order of the committed transactions. | Transactions that would break that order wait on locks or fail with a serialization error and must be retried from the start. | Chosen per transaction where an invariant needs it |
+
+**Two bookings for the same slot.** Suppose two clients book room 4 from 10:00 to 11:00 at the same moment. Each transaction checks for an overlapping booking, finds none, and inserts its own. Under Read Committed or snapshot isolation both commit. Neither changed a row the other read, because the conflicting row did not exist when either checked. Prevent it in one of three ways. Run the check and insert as **serializable** transactions and retry the one that fails. Let a **constraint** reject the overlap, such as a unique key on (room, slot) for fixed slots or an exclusion constraint on room and time range in PostgreSQL. Or **lock a row that always exists**, such as the room itself, with `SELECT ... FOR UPDATE` before checking. [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
 
 **Pessimistic locking** takes a lock before deciding, which works well for short operations with frequent conflicts. A slow external payment call can hold that lock for seconds. Instead, commit a time-limited reservation, submit the payment with a stable key, and confirm or release the reservation when the payment outcome is known. [[#Booking, Payment, and the Saga]] follows both failure paths.
 
@@ -1578,6 +1692,60 @@ An index on `(city, age)` groups by city first and sorts by age within each city
 | Frequently changed column | Maintaining the index on repeated writes can become a bottleneck. |
 
 Start with the most frequent queries, profile them for bottlenecks, add indexes that match the actual predicates and sort order, then monitor the effect on read performance, writes, and storage. A selective B-tree lookup replaces linear search over all rows with a logarithmic search for matching keys.
+
+## Geospatial Indexes
+
+### Why Two Coordinates Need a Different Index
+
+Suppose a user at Times Square, `40.7580, −73.9855`, asks for restaurants within **2 km**. A B-tree on latitude finds every place in a band 4 km tall that circles the whole globe. A composite index on (latitude, longitude) narrows longitude only within one exact latitude value, so it helps little more. The query needs an index that keeps places close in **both** dimensions close together.
+
+The common answer divides the map into **cells**, gives each place the ID of its cell, and indexes that ID with an ordinary index or key-value store. A search looks up the cells that cover the circle, then computes the exact distance to each candidate and drops those outside the radius.
+
+### Geohash Cells and Their Neighbors
+
+A **geohash** halves the longitude range, then the latitude range, and so on, recording one bit per split. Every 5 bits become one base-32 character, and each extra character divides a cell into 32 smaller cells. Times Square encodes as `dr5ru` at five characters and `dr5ru7` at six.
+
+| Characters | Cell width × height at the equator | At Times Square |
+| --- | --- | --- |
+| 4 | About 39 km × 19.5 km | About 30 km × 19.5 km |
+| 5 | About 4.9 km × 4.9 km | About 3.7 km × 4.9 km |
+| 6 | About 1.2 km × 0.61 km | About 0.93 km × 0.61 km |
+| 7 | About 153 m × 152 m | About 116 m × 152 m |
+
+Cells narrow away from the equator because lines of longitude converge. Places that share a longer prefix lie in the same, smaller cell, so a prefix query such as `geohash LIKE 'dr5ru%'` on a B-tree index returns one cell. Two places near each other can still fall in different cells, and cells that touch can share only a short prefix.
+
+```text
+Five-character cells around Times Square, north at the top
+
++-------+-------+-------+
+| dr725 | dr72h | dr72j |
++-------+-------+-------+
+| dr5rg | dr5ru | dr5rv |   the user is in dr5ru, 1.55 km from its west edge
++-------+-------+-------+
+| dr5re | dr5rs | dr5rt |
++-------+-------+-------+
+```
+
+The cells directly north begin with `dr72`, not `dr5r`. The user stands 1.55 km from the west edge, so a 2 km circle also covers part of `dr5rg`. Choose the longest geohash whose cell is at least as wide and as tall as the radius, here five characters. Query the user's cell **and its eight neighbors**, then filter by distance. Six-character cells are only about 0.6 km tall, so a 2 km circle would reach beyond those nine cells.
+
+### Quadtrees for Uneven Density
+
+A fixed geohash length treats Manhattan and the open ocean alike. A **quadtree** splits a square into four children only when it holds more than a set number of places, for example 100. Dense downtown areas end in deep, small leaves, and empty areas stay as one large leaf. To search, descend to the leaf that holds the user and widen to neighboring leaves until enough candidates are found.
+
+Suppose the index holds **200 million** places, each stored as an 8-byte ID and two 8-byte coordinates. The leaves hold `200M × 24 B = 4.8 GB`, and the internal nodes add comparatively little, so every search server can keep a full copy in memory. Places change slowly, so rebuild the tree periodically or apply new places in the background.
+
+### S2 and H3 Cells
+
+Google's **S2** library projects the sphere onto the faces of a cube and numbers the cells along a space-filling Hilbert curve. Each cell ID is a 64-bit integer, nearby cells usually have nearby IDs, and a circle can be covered by a few ranges of cell IDs that an ordinary index can scan. Uber's **H3** uses hexagons. Every neighbor of a hexagon is the same distance from its center, which suits rings of cells around a rider and supply and demand measured per area. PostGIS and Elasticsearch also offer geospatial indexes and radius queries directly. [H3 documentation](https://h3geo.org/docs/)
+
+### Tracking Moving Drivers
+
+Restaurants rarely move, but drivers do. Suppose **1 million** active drivers each report a position every **4 seconds**. The location service absorbs `1M ÷ 4 = 250,000 updates/s`.
+
+1. Keep only each driver's **current** position in memory. Redis's `GEOADD` and `GEOSEARCH`, for example, store positions in a sorted set ordered by geohash, so a new report overwrites the driver's previous position. Use one set per city or region, and split a busy city by cell.
+2. When a driver crosses into another set's area, remove it from the old set. Remove drivers whose reports stop, for example after three missed reports, as in [[#Heartbeat]].
+3. Write the position history to a separate store asynchronously. Trip records and analytics can lag, while matching needs only the latest positions.
+4. For a ride request, read the rider's cell and its neighbors, keep available drivers within the radius, and rank them by estimated arrival time rather than straight-line distance.
 
 ## Consistent Hashing
 
@@ -1917,6 +2085,29 @@ flowchart TB
 
 This arithmetic establishes overlap. Choosing the correct version during concurrent writes, handling partial writes, and changing replica membership require protocol rules. A **sloppy quorum** can temporarily use substitute nodes, so the fixed-set argument no longer applies. Read repair can copy a fresher value to a stale replica, and background **anti-entropy** compares replicas even for keys nobody reads. For an invariant like “one active leader may commit,” use a consensus protocol with defined election and commit rules. [Dynamo paper](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
 
+**Finding what differs with a Merkle tree.** Anti-entropy would be expensive if two replicas compared every key. Each replica instead builds a **Merkle tree** over a key range. A leaf holds the hash of the keys in one small slice of the range, and each parent holds the hash of its children. Two replicas first compare their root hashes. If the roots match, the whole range matches. If not, they compare the two children and descend only where the hashes differ. Suppose a range holds a billion keys split into about a million leaves. One differing key is found by descending about 20 levels, `log₂(1M) ≈ 20`, and only that leaf's keys are exchanged. Dynamo and Cassandra's repair work this way.
+
+### Single-Leader, Multi-Leader, and Leaderless
+
+The examples so far route every write for a record through one primary. Two other topologies accept writes in more places, at the price of conflicts.
+
+| Topology | Who accepts writes | Benefit | Cost | Examples |
+| --- | --- | --- | --- | --- |
+| Single-leader | One primary for each dataset or shard. Replicas apply its log in order. | One order of writes and no write conflicts. | Writers far from the leader pay the round trip. Failover needs detection, promotion, and fencing. | PostgreSQL, MySQL, MongoDB replica sets, and each Kafka partition |
+| Multi-leader | A leader in each region or on each device, each replicating to the others asynchronously. | Local writes everywhere. Each region keeps accepting writes while the regions are cut off from each other. | Two leaders can change the same record concurrently, so every write path needs a rule from [[#Conflict Resolution]]. | DynamoDB global tables, which resolve conflicts by last writer wins in their default mode, CouchDB, offline-first mobile apps, and collaborative editors |
+| Leaderless | Any replica. The client or a coordinator sends each write to several replicas and waits for `W` acknowledgments. | No failover step. A write succeeds while enough replicas answer. | Reads need quorums, read repair, and anti-entropy to converge, and concurrent writes still need versions. | Cassandra, Riak, and Amazon's original Dynamo design |
+
+Start with single-leader unless the requirements call for writes in several regions, edits made offline, or no failover pause when a node is lost.
+
+### Active-Passive and Active-Active Regions
+
+| Layout | How the regions share the work | What to plan for |
+| --- | --- | --- |
+| Active-passive | One region serves traffic and takes writes. A standby region receives replication and takes over when the active region fails. | Recovery time covers detection, promotion, and moving traffic, and asynchronous replication sets the data-loss window. A **warm** standby runs reduced capacity and must scale up during failover. A **hot** standby runs at full capacity and costs about as much as the active region. |
+| Active-active | Every region serves users, so reads stay local. Writes go to a home region for each record, such as the user's home region, to a multi-leader store, or to a database that orders writes globally, such as Spanner or CockroachDB. | Cross-region writes add latency or conflicts. Each surviving region needs headroom for a failed region's traffic. |
+
+**Headroom in active-active.** Suppose three regions each run at 70% of their capacity. If one fails, its traffic splits across the other two, which then need `70% + 35% = 105%` and overload. At 60% each, the survivors reach `60% + 30% = 90%`. Size each region for the loss of another, not for normal load.
+
 ### Online Migration and Resharding
 
 Suppose orders for a large tenant must move from shard A to shard B while new orders keep arriving. Pick one owner for writes at every point in the move.
@@ -1940,6 +2131,42 @@ For a schema change on one database, use the same **expand, migrate, contract** 
 | **Multi-zone database** | Keep a primary in one zone and a promotable standby in another. During failover, allow for failure detection, promotion, connection draining, and client reconnection. Backups provide a separate recovery path for accidental data loss. |
 
 The closing limitations are **write scalability** and **consistency trade-offs**. A primary–replica set gives one logical dataset more copies. Sharding spreads write load over independent datasets, which can each have their own replicas for recovery and reads.
+
+## Change Data Capture
+
+### Why Dual Writes Drift
+
+Suppose the product service updates a price in PostgreSQL, then sends the new price to Elasticsearch and invalidates Redis. If the process crashes after the database commit, search keeps the old price indefinitely. If two price changes race, $20 → $18 and then $18 → $17, their search updates can arrive in the opposite order and leave $18 in the index. Each extra write is a separate operation that can fail, retry, or reorder independently of the commit.
+
+### Reading the Database's Change Log
+
+**Change data capture (CDC)** reads the database's own record of committed changes and publishes each change as an event. PostgreSQL exposes its write-ahead log through logical decoding, MySQL through its binary log, MongoDB through change streams, and DynamoDB through DynamoDB Streams. A connector such as Debezium can publish the changes to Kafka keyed by primary key, so the changes to one product stay in commit order.
+
+```mermaid
+flowchart TB
+    A[Product service] -->|Commit price change| DB[(PostgreSQL)]
+    DB -->|Write-ahead log| CDC[CDC connector]
+    CDC -->|Keyed by product ID| K[Kafka topic]
+    K --> S[Search indexer]
+    K --> R[Cache invalidator]
+    K --> W[Warehouse loader]
+```
+
+Only committed changes reach the log, so a rolled-back transaction never appears. The application writes to the database alone, and a new consumer can subscribe without any change to the product service.
+
+### Applying Changes Safely
+
+| Concern | What to do |
+| --- | --- |
+| Duplicates and replays | Delivery is at-least-once. Store the log position or row version with each derived record and ignore anything older. Elasticsearch's external versioning rejects a document version lower than the stored one. |
+| The first copy | A new consumer needs the existing rows too. Take a consistent snapshot, record its log position, load it, then stream changes from that position. |
+| Schema changes | A renamed column changes every event. Version the event format, or publish from a stable view of the table. |
+| A stalled connector | A PostgreSQL replication slot keeps write-ahead log on the primary until the connector confirms it. A connector that is down for hours can fill the primary's disk. Alert on slot lag and cap the retained log. |
+| Lag | Search can show $18 for a few seconds after the change to $17. Monitor the time from commit to apply, and recheck the authoritative price at checkout. |
+
+### Change Data Capture and the Outbox
+
+CDC on business tables publishes row changes such as “`price` changed in `products`,” which exposes the internal schema to every consumer. The [[#Transactional Outbox Protects Committed Events]] pattern publishes a deliberate event such as `PriceChanged` instead. The two combine well. Write the outbox row in the business transaction, and let the CDC connector read the outbox table rather than polling it. [Debezium documentation](https://debezium.io/documentation/)
 
 # Module 6 — Designing Scalable Systems — Case Studies
 
@@ -2069,7 +2296,7 @@ flowchart TB
 ### Spatial Data, Traffic Data, and Caching
 
 - **Tile retrieval.** A tile covers one portion of the map at a particular zoom. A quadtree subdivides large cells into four smaller cells, giving finer detail in some areas. Fetch the tiles intersecting the viewport. Panning often reuses some existing tiles, while zooming changes the tile set. Populate the CDN from the spatial data or tile-generation path and serve cached tiles close to users. Tiles for the base map can be reused independently of live traffic and user position.
-- **Static data.** Roads, landmarks, and points of interest belong in the spatial data layer. PostGIS adds spatial types and index-backed queries to PostgreSQL, Spanner provides distributed relational storage, and H3 assigns positions to hierarchical spatial cells. A geographic index narrows candidates for a radius search, with coordinates used to apply the actual distance constraint.
+- **Static data.** Roads, landmarks, and points of interest belong in the spatial data layer. PostGIS adds spatial types and index-backed queries to PostgreSQL, Spanner provides distributed relational storage, and H3 assigns positions to hierarchical spatial cells. A geographic index narrows candidates for a radius search, with coordinates used to apply the actual distance constraint. See [[#Geospatial Indexes]].
 - **Dynamic data.** Traffic conditions and user location updates change repeatedly. Kafka decouples traffic-event producers from Flink processing. The traffic database stores observations by road and time, including representative speed and congestion. Redis can serve reusable short-lived results while the live stream continues to update traffic. Match the cache lifetime to freshness needs, since a cached tile and a congested road segment change at different rates.
 - **Route flow.** The client sends origin, destination, and travel mode, and the gateway routes the request to the routing service. The service reads the spatial road network, applies segment costs informed by current and historical traffic, and returns directions and estimates. A traffic update can change the preferred route without changing the road graph.
 
@@ -2235,7 +2462,7 @@ Clarify whether the design covers portfolio management, fund transfers, or settl
 1. **Gateway.** Web and mobile clients send orders through an API gateway for authentication, rate limiting, and request validation. A load balancer distributes requests across Order Management Service instances.
 2. **Order Management Service.** Validate the order, use Redis for frequently needed values, and record the new order plus its routing outbox entry in one transaction before returning acceptance. An idempotency key lets a client retry without creating a second order. Authoritative risk checks need current balances and any already-reserved buying power.
 3. **Queue and workers.** Publish to one Kafka topic with many partitions keyed by `customer_id`. Orders for a customer are processed in partition order while different customers can be handled in parallel. A connector worker consumes the record and sends it to the exchange, using **FIX** as the protocol example. The durable queue absorbs bursts and keeps exchange latency off the initial request path.
-4. **Exchange.** The matching engine receives buys and sells. The broker may see **Accepted** or **Rejected**, followed by execution states such as **Pending New**, **Partially Filled**, or **Filled**. Submission or acceptance alone does not establish the final fill quantity or price.
+4. **Exchange.** The matching engine receives buys and sells. Before accepting an order, the exchange can report it as **Pending New**. It then reports **New** when it accepts the order or **Rejected** when it refuses it. An accepted order can move to **Partially Filled** and **Filled**, or end as **Canceled** or **Expired**. Submission or acceptance alone does not establish the final fill quantity or price.
 5. **Callback handler.** Apply a new execution to the order and balance and record its notification in the same database transaction. After commit, an outbox relay publishes the notification to Kafka for portfolio updates and user notifications.
 
 ### Trade State and Idempotent Database Updates
@@ -2299,7 +2526,7 @@ Web, Android, and iOS clients connect through a CDN to an **API gateway** and **
 
 ### Search Index and Product Record
 
-An example product is `p1`, **Wireless Headphones**, with description "Noise-cancelling over-ear headphones.", category `electronics`, price **149.99**, and keywords `bluetooth`, `audio`, and `music`. Product changes stream to Elasticsearch so search can use a query-optimized representation. Analyzers **tokenize, lowercase, and stem** text. Fuzzy matching tolerates typos in the user's query, and Elasticsearch ranks and returns relevant matches. The results page can narrow candidates with category and attribute filters.
+An example product is `p1`, **Wireless Headphones**, with description "Noise-cancelling over-ear headphones.", category `electronics`, price **149.99**, and keywords `bluetooth`, `audio`, and `music`. Product changes stream to Elasticsearch, for example through [[#Change Data Capture]], so search can use a query-optimized representation. Analyzers **tokenize, lowercase, and stem** text. Fuzzy matching tolerates typos in the user's query, and Elasticsearch ranks and returns relevant matches. The results page can narrow candidates with category and attribute filters.
 
 The search index and CDN can lag a write. Invalidate the old price shown at the edge after a change where appropriate. For browsing, consider a **10-second TTL** and **stale-while-revalidate**, which serves a briefly stale cache entry while refreshing it in the background. A short cache lifetime keeps useful hits without allowing stock or prices to drift indefinitely. The checkout path validates price and availability against current data before attempting payment.
 
@@ -2378,9 +2605,8 @@ Scope includes skill-based matchmaking, persistent profiles and progression, lea
 | Outbound bandwidth | `50 B × 100 players × 128 Hz = 640 KB/s` per match server, or **64 GB/s** globally before optimisation. Reduce traffic with delta compression, area-of-interest filtering, and adaptive rates. Measure average recipients and bytes per tick. |
 | Profiles | `10M × 10 KB = 100 GB` of hot profile data. |
 | History | `10M × 100 historical matches × 5 KB = 5 TB`. |
-| Post-match writes | Assume **100,000 match completions per hour** and one **1 KB** write for each of **100 players**. That is about **2,800 writes/s** and **10 GB/hour**. Size for an assumed **10×** peak. |
 | Matchmaking | `100,000 / (25 × 60) ≈ 67 matches/s`, or approximately **6,700 players/s** entering queues at 100 players per match. |
-| Post-match writes — sustained concurrency | At a steady **100,000 concurrent matches** and an average match duration of **25 minutes**, about **67 matches/s** finish, or **240,000 matches/hour**. At 100 players per match and one **1 KB** write per player, that is about **6,700 writes/s** and **24 GB/hour**. |
+| Post-match writes | At a steady **100,000 concurrent matches** and an average match duration of **25 minutes**, about **67 matches/s** finish, or **240,000 matches/hour**. At 100 players per match and one **1 KB** write per player, that is about **6,700 writes/s** and **24 GB/hour**. Size for an assumed **10×** peak. |
 
 ### Client, Region, and Game Services
 
@@ -2987,11 +3213,20 @@ A lease gives a worker time-limited ownership. Suppose worker A obtains lease **
 
 Use elapsed time from a **monotonic clock** for process-local timeouts. Wall clocks can move backward or disagree across machines. A timestamp embedded in a generated ID is useful for approximate sorting, while a per-conversation sequence or committed log position can establish order within its scope. With timestamp-based ID generators, allocate distinct worker IDs and define what to do on clock rollback or sequence exhaustion before promising uniqueness.
 
+**Logical clocks.** A **Lamport clock** is a counter that a node increments for each event and attaches to each message it sends. A receiver sets its counter to the larger of its own value and the received one, plus one. Suppose A sends a message stamped 5 to B, whose counter reads 3. B sets its counter to 6. If one event happened before another, its timestamp is smaller, so sorting by (counter, node ID) gives one total order that respects cause and effect. The reverse does not hold: a smaller timestamp alone does not show that one event caused the other. [[#Conflict Resolution]] uses vector clocks to detect concurrent writes. A **hybrid logical clock** pairs physical time with a logical counter, so timestamps stay close to wall-clock time while still respecting causality. CockroachDB uses one. Spanner's **TrueTime** exposes each clock reading as an uncertainty interval and waits out that uncertainty before a commit becomes visible, which lets it order transactions globally by timestamp.
+
 ### Atomic Commit Across Services
 
 In **two-phase commit (2PC)** a coordinator first asks each participant to prepare. A prepared participant records its ability to commit durably and retains the resources it needs. After all prepare successfully, the coordinator records a commit decision and sends it to each participant. If a participant votes no during preparation, the coordinator can abort. A prepared participant that loses contact before learning the decision may have to wait for recovery. This cost matters on paths with long outages or high lock contention.
 
 A **saga** commits local steps independently and coordinates compensating actions. Suppose inventory was reserved and a charge succeeded but the booking cannot be confirmed. Record the need for a refund durably, release the inventory owned by that booking, and retry the refund under its original operation ID. Other observers can see intermediate states such as `refund_pending`. Compensation can itself fail and require reconciliation. Use a local transaction when one database can own the invariant, as in [[#Transactions and Concurrent Writes]].
+
+| Saga coordination | How the booking saga runs | Trade-off |
+| --- | --- | --- |
+| **Orchestration** | A booking coordinator records the saga's state, asks inventory to hold the seat, asks payments to charge, and starts the refund if confirmation fails. A workflow engine such as Temporal or AWS Step Functions can host the coordinator. | The flow and each saga's current step are visible in one place. The coordinator must persist its progress so it can resume after a crash. |
+| **Choreography** | Each service reacts to the previous service's event. Inventory publishes `SeatHeld`, payments charges and publishes `PaymentSucceeded`, and booking confirms. | No central coordinator. The flow is spread across services, so tracing a stuck saga or adding a step is harder. |
+
+Orchestration suits flows with many steps or compensations. Choreography suits a few loosely coupled reactions, such as sending a receipt after an order.
 
 # Module 8 — API Design
 
@@ -3257,6 +3492,24 @@ One route can use more than one location. For `GET /subreddits/{subredditId}/pos
 | **4xx** | The request cannot be fulfilled as submitted. | `400 Bad Request` for invalid input and `404 Not Found` when the requested resource cannot be found. |
 | **5xx** | The server failed to fulfill the request. | A service-side failure, such as `500 Internal Server Error`. |
 
+| Status | Use it when | Example |
+| --- | --- | --- |
+| `200 OK` | A read or update succeeds and returns a body. | `GET /posts/123` |
+| `201 Created` | A create succeeds. Return the new resource and its URL in `Location`. | `POST /posts` |
+| `202 Accepted` | The work is queued and finishes later. Return a URL the client can poll for status. | Start a video transcode |
+| `204 No Content` | The request succeeds with no body to return. | `DELETE /posts/123` |
+| `400 Bad Request` | The request is malformed, such as unparseable JSON or a missing required field. | A body that is not valid JSON |
+| `401 Unauthorized` | Credentials are missing, invalid, or expired. | An expired bearer token |
+| `403 Forbidden` | The caller is known but not allowed to do this. | Deleting someone else's post |
+| `404 Not Found` | The resource does not exist, or the caller may not learn that it does. | `GET /posts/999` for a deleted post |
+| `409 Conflict` | The request conflicts with the current state. | A username that is already taken, or an idempotency key reused with a different amount |
+| `412 Precondition Failed` | An `If-Match` version check failed. See [[#Version Checks With ETag and If-Match]]. | Saving an edit to a post someone else changed |
+| `422 Unprocessable Content` | The request is well formed but breaks a validation rule. | A title longer than the 300-character limit |
+| `429 Too Many Requests` | The caller exceeded a rate limit. Include `Retry-After`. | A client over its quota |
+| `500 Internal Server Error` | An unexpected server failure. | An unhandled exception |
+| `503 Service Unavailable` | The service is overloaded or in maintenance. Include `Retry-After` when you can estimate it. | Load shedding during a spike |
+| `504 Gateway Timeout` | A gateway or proxy gave up waiting for an upstream service. | A slow downstream dependency |
+
 Specify the return type beside each operation. The example returns a single `Post` from `GET /posts/{id}`, a `Post[]` from `GET /posts`, and the created `Post` from `POST /posts`. The shared `application/json` representation includes the post and author identifiers, the author profile fields, the post content and lifecycle fields, and a nested object for engagement counts.
 
 ```json
@@ -3280,6 +3533,10 @@ Specify the return type beside each operation. The example returns a single `Pos
   "updatedAt": "2026-06-11T09:05:11Z"
 }
 ```
+
+#### Version Checks With ETag and If-Match
+
+A response can include an **ETag**, a tag for the version it returned, such as `"v7"`. To save an edit, the client sends `PUT /posts/123` with `If-Match: "v7"`. If another edit has already produced `"v8"`, the server rejects the write with `412 Precondition Failed`, and the client reloads, merges, and retries. This is the HTTP form of the version check in [[#Transactions and Concurrent Writes]]. On reads, `If-None-Match: "v7"` lets the server answer `304 Not Modified` without resending an unchanged body. [HTTP conditional requests](https://www.rfc-editor.org/rfc/rfc9110.html#name-conditional-requests)
 
 #### Worked Endpoint — List a Subreddit's Posts
 
@@ -3568,6 +3825,52 @@ Authorization: Bearer <token>
 #### Protect the Token in Transit
 
 Use **HTTPS** between the client and server. A bearer token is a credential that accompanies the request, so the connection must protect it in transit. Token signature verification protects integrity, and HTTPS provides transport confidentiality and integrity.
+
+#### Token Lifetime, Refresh, and Revocation
+
+A server that accepts a signed JWT without a lookup also cannot see that the user logged out or that an administrator disabled the account. The token stays valid until its `exp` claim. Suppose access tokens last **10 minutes**, and an administrator disables an account at 10:02. A token issued at 10:00 keeps working until 10:10.
+
+| Mechanism | How it works | What it costs |
+| --- | --- | --- |
+| Short-lived access token | Issue access tokens that expire within minutes. | A stolen or stale token works only until it expires. The client must refresh often. |
+| Refresh token | Issue a long-lived refresh token that the auth service stores, hashed, and checks. The client exchanges it for a new access token when the old one expires. | Logout and “sign out everywhere” delete refresh tokens, so access ends within one access-token lifetime. The auth service handles every refresh. |
+| Rotation | Return a new refresh token on every refresh and invalidate the old one. | If an old refresh token is presented again, someone copied it. Revoke that whole token family. |
+| Deny-list | Record the IDs (`jti`) of revoked access tokens until they expire, in a fast store such as Redis, and check it on sensitive operations. | Immediate revocation, at the cost of the lookup a self-contained token was meant to avoid. |
+
+Sign tokens with a private key and let services verify them with the published public keys. Each token names its key in a `kid` header, so the auth service can rotate keys while services keep verifying older tokens until they expire. In a browser, keep tokens in an `HttpOnly`, `Secure` cookie so page scripts cannot read them, and protect cookie-authenticated requests from cross-site request forgery, for example with `SameSite` cookies.
+
+#### Sessions or Self-Contained Tokens
+
+| Question | Server session: an opaque ID in a cookie | Self-contained token: a signed JWT |
+| --- | --- | --- |
+| How a request is checked | Look up the session ID in a shared store such as Redis. | Verify the signature and claims locally, with no lookup. |
+| Revocation | Delete the session. The next request fails. | Wait for expiry, or check a deny-list. |
+| On every request | The session store is on the request path and needs capacity and availability planning. | Any service with the public key can verify, which suits many services. |
+| Freshness | The store always holds the current state, such as a changed role. | Claims are copied into the token and stay as issued until it expires. |
+
+Many systems combine them: a session or refresh token at the edge, and short-lived signed tokens between services.
+
+#### OAuth 2.0 and OpenID Connect
+
+**OAuth 2.0** handles **delegated authorization**. A user lets a third-party app call an API on their behalf, limited to the **scopes** they approve, without giving the app their password. **OpenID Connect (OIDC)** adds **authentication** on top. The app also receives an **ID token**, a JWT that states who signed in. “Sign in with Google” is OIDC. Web, mobile, and single-page apps use the **authorization code flow with PKCE**.
+
+```mermaid
+sequenceDiagram
+    participant U as Browser
+    participant App as Client app
+    participant Auth as Authorization server
+    participant API as Resource server
+    App->>U: Redirect with client ID, scopes, state, and code challenge
+    U->>Auth: Sign in and approve the scopes
+    Auth-->>U: Redirect back with a one-time code
+    U->>App: Deliver the code and state
+    App->>Auth: Exchange the code and code verifier
+    Auth-->>App: Access token, refresh token, and ID token with OIDC
+    App->>API: Call the API with the access token
+    API-->>App: Response if the token and scopes allow it
+```
+
+The tokens travel over the app's direct connection to the authorization server, not through the browser's address bar. **PKCE** binds the code to a random secret, the code verifier, that only the app knows, so an intercepted code cannot be redeemed by anyone else. The `state` value ties the response to the request the app started. For service-to-service calls with no user, the **client credentials** grant gives a service its own token. Mutual TLS, where both sides present certificates, can also authenticate services inside a cluster. [OAuth 2.0 authorization framework](https://www.rfc-editor.org/rfc/rfc6749) and [PKCE](https://www.rfc-editor.org/rfc/rfc7636)
 
 #### Tenant Isolation and Data Lifecycle
 
