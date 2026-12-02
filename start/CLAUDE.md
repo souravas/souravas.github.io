@@ -4,7 +4,7 @@ The browser homepage: every bookmark a key, each group a block of keys under its
 
 Keypad is the only design, and there are no `/start/vN` pages. The two it replaced in November 2026 (lists in columns, and *Shelves*) are in the git history, with the `start/bookmarks.html` the three shared.
 
-**Settings**: the gear beside Pomodoro opens an appearance sheet with the [shared dark palettes](../shared/themes.js), preset and custom accents, and a plain or tinted background. Black with a plain background uses the keypad's default surfaces. [theme.js](theme.js) derives the key faces and keeps shortcut legends, quiet text and accents readable. [settings.js](settings.js) builds the controls the first time the sheet opens, applies changes immediately, saves them under `start-settings`, and syncs them across tabs. The head's inline script applies the saved `paint` tokens before first paint.
+The gear beside Pomodoro opens the [shared Settings dialog](../shared/theme-dialog.js). Start keeps its choices under `start-settings`. The [shared appearance module](../shared/appearance.js) derives the key faces and keeps shortcut legends and accents readable. Black with a plain background uses the keypad's original surfaces.
 
 **Bookmarks**: the groups, the links and their order are in [index.html](index.html); don't copy them into this file. A bookmark is a plain `<li>` link whose icon is a `<symbol>` in the page's sprite (`si-*` Simple Icons, `logo-*` single-colour site logos, `mdi-*` Material Design Icons; 24×24, `currentColor`). Optional attributes:
 

@@ -3,7 +3,7 @@
    and without a network. Production only: in dev it would serve
    stale copies over HMR. */
 import "./prompt.js";
-import "./settings.js";
+import "../shared/theme-dialog.js";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/start" }).catch(() => {});

@@ -503,6 +503,17 @@ export default defineConfig({
   },
   plugins: [
     htmlRoutes(),
+    {
+      name: 'theme-head',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          if (!html.includes('<!--theme-head-->')) return html
+          const script = readFileSync(new URL('./shared/theme-head.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+          return html.replace('<!--theme-head-->', () => `<script>${script}</script>`)
+        },
+      },
+    },
     buildStamps(),
     kannadaNote(),
     referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),

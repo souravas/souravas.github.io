@@ -1,4 +1,12 @@
 @import '../shared/base.css';
+@import '../shared/appearance.css';
+
+.fit-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
 .page {
   --workout-width: 36rem;

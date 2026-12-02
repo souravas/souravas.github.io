@@ -1,17 +1,32 @@
-import { THEMES } from "../shared/themes.js";
+import { THEMES } from "./themes.js";
 
-export const SETTINGS_KEY = "start-settings";
+export function readSettings(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? {};
+  } catch {
+    return {};
+  }
+}
 
-export function normalizeSettings(saved) {
+// Pomodoro keeps its timer preferences in the same record as its colours.
+export function saveSettings(key, changes) {
+  try {
+    localStorage.setItem(key, JSON.stringify({ ...readSettings(key), ...changes }));
+  } catch {}
+}
+
+function color(value, fallback) {
+  return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : fallback;
+}
+
+export function normalizeAppearance(saved) {
   const theme = typeof saved?.theme === "string" && Object.hasOwn(THEMES, saved.theme)
     ? saved.theme
     : "black";
-  const accent = typeof saved?.accent === "string" && /^#[0-9a-f]{6}$/i.test(saved.accent)
-    ? saved.accent.toLowerCase()
-    : THEMES[theme].focus;
   return {
     theme,
-    accent,
+    accent: color(saved?.accent ?? saved?.focusColor, THEMES[theme].focus),
+    breakColor: color(saved?.breakColor, THEMES[theme].break),
     background: saved?.background === "tint" ? "tint" : "plain",
   };
 }
@@ -20,7 +35,7 @@ function rgb(hex) {
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 }
 
-function blend(color, base, weight) {
+export function blend(color, base, weight) {
   const channels = rgb(base);
   return "#" + rgb(color).map((value, i) => {
     const mixed = Math.round(value * weight + channels[i] * (1 - weight));
@@ -49,9 +64,24 @@ function readableColor(color, background, text) {
   return text;
 }
 
-export function themePaint(settings) {
+export function themePaint(settings, page) {
   const theme = THEMES[settings.theme];
   const { accent } = settings;
+  // The dial switches between Focus and Break without changing the saved
+  // appearance. Its stylesheet tints these base colours with the active mode.
+  if (page === "pomodoro") {
+    return {
+      "--base-bg": theme.bg,
+      "--base-line": theme.line,
+      "--base-rule": theme.rule,
+      "--base-muted": theme.muted,
+      "--edge": theme.edge,
+      "--text": theme.text,
+      "--body": theme.body,
+      "--focus": accent,
+      "--break": settings.breakColor,
+    };
+  }
   const tinted = settings.background === "tint";
   const black = settings.theme === "black" && !tinted;
   const bg = tinted ? blend(accent, theme.bg, 0.12) : theme.bg;
@@ -73,11 +103,15 @@ export function themePaint(settings) {
     "--body": readableColor(theme.body, face, text),
     "--muted": readableColor(muted, bg, text),
     "--accent": readableColor(accent, faceHover, text),
+    "--hover": black ? "#0f0f0f" : faceHover,
     "--face": face,
     "--face-hover": faceHover,
     "--face-line": black ? "#1e1e1e" : line,
     "--face-lip": black ? "#171717" : blend(line, bg, 0.76),
     "--icon": black ? "#8a8a8a" : blend(theme.body, muted, 0.24),
     "--legend": readableColor(legend, faceHover, text),
+    "--code-bg": black ? "#0a0a0a" : face,
+    "--comment": black ? "#8f8f8f" : readableColor(legend, face, text),
+    "--literal": readableColor(theme.break, face, text),
   };
 }

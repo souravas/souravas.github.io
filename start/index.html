@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html data-appearance="start" lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -21,21 +21,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
 
-  <!-- Put on the saved colours before first paint. settings.js keeps them
-       with the choices, and the build hashes this script into the CSP. -->
-  <script>
-    try {
-      const paint = JSON.parse(localStorage.getItem("start-settings"))?.paint;
-      const tokens = /^--(?:bg|line|rule|edge|text|heading|body|muted|accent|face|face-hover|face-line|face-lip|icon|legend)$/;
-      for (const [key, color] of Object.entries(paint || {})) {
-        if (tokens.test(key) && /^#[0-9a-f]{6}$/i.test(color)) {
-          document.documentElement.style.setProperty(key, color);
-        }
-      }
-      const bg = document.documentElement.style.getPropertyValue("--bg");
-      if (bg) document.querySelector('meta[name="theme-color"]').content = bg;
-    } catch {}
-  </script>
+  <!--theme-head-->
 
   <link rel="stylesheet" href="/start/style.css" />
   <script type="module" src="/start/main.js"></script>
@@ -167,29 +153,7 @@
       <li><a href="/pomodoro/" data-alias="p"><span class="name">Pomodoro</span></a></li>
     </ul>
   </main>
-  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title">
-    <header class="settings-head">
-      <h2 id="settings-title">Settings</h2>
-      <button id="close-settings" class="settings-chip" type="button" autofocus>Close</button>
-    </header>
-    <fieldset class="settings-field">
-      <legend>Theme</legend>
-      <div class="themes" id="themes"></div>
-    </fieldset>
-    <fieldset class="settings-field">
-      <legend>Accent</legend>
-      <div class="settings-swatches" id="accents"></div>
-      <label class="settings-custom"><input type="color" id="custom-accent" /> Custom color</label>
-      <p class="settings-note" id="accent-note" hidden>Accent lightened for readability.</p>
-    </fieldset>
-    <fieldset class="settings-field">
-      <legend>Background</legend>
-      <div class="settings-background">
-        <label><input type="radio" name="background" value="plain" /><span class="settings-chip">Plain</span></label>
-        <label><input type="radio" name="background" value="tint" /><span class="settings-chip">Tinted</span></label>
-      </div>
-    </fieldset>
-  </dialog>
+  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

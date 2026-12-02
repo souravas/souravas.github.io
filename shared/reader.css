@@ -13,7 +13,7 @@
    or a notch's width; --cover is the bar that hides what Cover
    covers. */
 :root {
-  --cover: #1c1c1c;
+  --cover: var(--line);
   --width: 840px;
   --bar: 48px;
   --side: max(16px, env(safe-area-inset-left));
@@ -182,7 +182,7 @@ body > .page,
 }
 
 .bar-button[aria-pressed='true'] {
-  border-color: rgb(184 177 255 / 0.45);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   color: var(--accent);
 }
 
@@ -222,7 +222,7 @@ strong {
 a {
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-color: #3d3d3d;
+  text-decoration-color: color-mix(in srgb, var(--text) 25%, var(--bg));
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   transition: color 0.12s ease, text-decoration-color 0.12s ease;

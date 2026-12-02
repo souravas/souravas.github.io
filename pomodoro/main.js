@@ -27,8 +27,8 @@
 
 import * as sound from './sound.js'
 import { advanceTimer, dayKey } from './timer.js'
-import { THEMES } from '../shared/themes.js'
-import { fillThemeChoices } from '../shared/theme-picker.js'
+import { readSettings, saveSettings } from '../shared/appearance.js'
+import { initAppearance } from '../shared/theme-picker.js'
 
 const KEY = 'pomodoro'
 const SETTINGS_KEY = 'pomodoro-settings'
@@ -40,10 +40,6 @@ const CAP = 120
 const LABEL = { focus: 'Focus', break: 'Break', long: 'Long break' }
 
 const SETTINGS = {
-  theme: 'black',
-  focusColor: THEMES.black.focus,
-  breakColor: THEMES.black.break,
-  background: 'plain',
   start: 'wind',
   alarm: 'chime',
   alarmVolume: 70,
@@ -58,14 +54,11 @@ const SETTINGS = {
   wake: matchMedia('(hover: none)').matches,
 }
 const CHOICES = {
-  theme: Object.keys(THEMES),
-  background: ['plain', 'tint'],
   start: [...sound.CUE_NAMES, 'off'],
   alarm: [...sound.ALARM_NAMES, 'off'],
   ambient: ['off', ...sound.AMBIENT_NAMES],
   every: [0, 2, 3, 4, 5, 6],
 }
-const HEX = /^#[0-9a-f]{6}$/i
 
 const $ = (id) => document.getElementById(id)
 const root = document.documentElement
@@ -82,7 +75,7 @@ const rounds = $('rounds')
 const roundText = $('round-text')
 const tallyText = $('tally-text')
 const sheet = $('settings')
-const themeColor = document.querySelector('meta[name="theme-color"]')
+const appearance = initAppearance($('appearance'))
 const lengths = { focus: $('focus-len'), break: $('break-len'), long: $('long-len') }
 const durationInputs = [...sheet.querySelectorAll('input[data-length]')]
 const durationNote = $('duration-note')
@@ -90,13 +83,6 @@ const modeButtons = [...document.querySelectorAll('.mode')]
 
 // ---------- Storage ----------
 
-const read = (key) => {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? {}
-  } catch {
-    return {}
-  }
-}
 const write = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value))
@@ -107,7 +93,7 @@ const clampMinutes = (n) => Math.min(MAX, Math.max(MIN, Math.round(n)))
 const num = (v) => (Number.isFinite(v) ? v : null)
 
 const loadState = () => {
-  const s = read(KEY)
+  const s = readSettings(KEY)
   return {
     focus: clampMinutes(num(s.focus) ?? 25),
     break: clampMinutes(num(s.break) ?? 5),
@@ -126,17 +112,13 @@ const loadState = () => {
 }
 
 const loadSettings = () => {
-  const s = read(SETTINGS_KEY)
-  // The plain background was called black before there were themes.
-  if (s.background === 'black') s.background = 'plain'
+  const s = readSettings(SETTINGS_KEY)
   const out = {}
   for (const [key, fallback] of Object.entries(SETTINGS)) {
     const v = s[key]
     const ok = CHOICES[key]
       ? CHOICES[key].includes(v)
-      : key.endsWith('Color')
-        ? HEX.test(v)
-        : typeof v === typeof fallback && (typeof v !== 'number' || (v >= 0 && v <= 100))
+      : typeof v === typeof fallback && (typeof v !== 'number' || (v >= 0 && v <= 100))
     out[key] = ok ? v : fallback
   }
   return out
@@ -145,9 +127,6 @@ const loadSettings = () => {
 const state = loadState()
 const settings = loadSettings()
 const save = () => write(KEY, state)
-// The colours go with the settings, for the head's script to put on
-// before the first paint.
-const saveSettings = () => write(SETTINGS_KEY, { ...settings, paint: paint() })
 
 const phase = () => (state.endsAt != null ? 'running' : state.left != null ? 'paused' : 'idle')
 const fullLength = (mode = state.mode) => state[mode] * 60_000
@@ -401,7 +380,10 @@ const render = () => {
   const mode = state.mode
   const set = state[mode]
 
-  root.dataset.mode = mode
+  if (root.dataset.mode !== mode) {
+    root.dataset.mode = mode
+    appearance.updateBrowserColor()
+  }
   root.dataset.phase = p
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
@@ -475,111 +457,26 @@ const render = () => {
   tallyText.textContent = `${done} session${done === 1 ? '' : 's'} · ${hours(today ? state.minutes : 0)} today`
 
   document.title = p === 'idle' ? 'Pomodoro' : `${p === 'paused' ? 'Paused' : clock(ms)} · ${LABEL[mode]}`
-  const ground = THEMES[settings.theme].bg
-  const bar =
-    settings.background === 'tint' ? tint(mode === 'focus' ? settings.focusColor : settings.breakColor, ground) : ground
-  if (themeColor.getAttribute('content') !== bar) themeColor.setAttribute('content', bar)
   syncSide()
 }
 
 // ---------- Settings ----------
 
-const themeList = $('themes')
-const swatchGroups = [...document.querySelectorAll('.swatches')]
-
-fillThemeChoices(themeList)
-
-// The theme's colours as radio buttons, then any colour, for Focus and
-// for the breaks. Made again when the theme changes.
-const buildSwatches = () => {
-  const { colors } = THEMES[settings.theme]
-  for (const group of swatchGroups) {
-    const name = group.dataset.setting
-    const who = name === 'focusColor' ? 'Focus' : 'Breaks'
-    const swatches = colors.map(([label, hex]) => {
-      const input = document.createElement('input')
-      input.type = 'radio'
-      input.className = 'swatch'
-      input.name = name
-      input.value = hex
-      input.title = label
-      input.setAttribute('aria-label', label)
-      input.style.setProperty('--swatch', hex)
-      return input
-    })
-    const custom = document.createElement('label')
-    custom.className = 'swatch swatch-custom'
-    custom.title = 'Any colour'
-    const picker = document.createElement('input')
-    picker.type = 'color'
-    picker.dataset.custom = name
-    picker.setAttribute('aria-label', `Any colour for ${who}`)
-    custom.append(picker)
-    group.replaceChildren(...swatches, custom)
-  }
-}
-
-// The theme's greys and the two colours, as the stylesheet's tokens.
-const paint = () => {
-  const t = THEMES[settings.theme]
-  return {
-    '--base-bg': t.bg,
-    '--base-line': t.line,
-    '--base-rule': t.rule,
-    '--edge': t.edge,
-    '--text': t.text,
-    '--body': t.body,
-    '--base-muted': t.muted,
-    '--focus': settings.focusColor,
-    '--break': settings.breakColor,
-  }
-}
-
-// The tinted background is the mode's colour at 12% on the theme's
-// ground, as in the stylesheet; render() gives the browser's bar the same.
-const tint = (hex, ground) =>
-  `#${[1, 3, 5]
-    .map((i) => {
-      const c = parseInt(hex.slice(i, i + 2), 16) * 0.12 + parseInt(ground.slice(i, i + 2), 16) * 0.88
-      return pad(Math.round(c).toString(16))
-    })
-    .join('')}`
-
-const applySettings = () => {
-  for (const [prop, value] of Object.entries(paint())) root.style.setProperty(prop, value)
-  if (settings.background === 'tint') root.dataset.bg = 'tint'
-  else delete root.dataset.bg
-}
-
 // Ticks what is chosen in the sheet.
 const showSettings = () => {
   for (const input of sheet.querySelectorAll('input[name]')) {
+    if (!Object.hasOwn(settings, input.name)) continue
     const v = settings[input.name]
     if (input.type === 'checkbox') input.checked = v === true
     else if (input.type === 'radio') input.checked = String(v).toLowerCase() === input.value.toLowerCase()
     else if (input.type === 'range') input.value = String(v)
   }
-  const { colors } = THEMES[settings.theme]
-  for (const picker of sheet.querySelectorAll('input[data-custom]')) {
-    const v = settings[picker.dataset.custom]
-    const preset = colors.some(([, hex]) => hex === v.toLowerCase())
-    picker.value = v
-    picker.parentElement.classList.toggle('is-on', !preset)
-    picker.parentElement.style.setProperty('--swatch', v)
-  }
   $('wake-row').hidden = !('wakeLock' in navigator)
 }
 
-// A new theme brings its own two colours.
 const change = (name, value) => {
   settings[name] = value
-  if (name === 'theme') {
-    settings.focusColor = THEMES[value].focus
-    settings.breakColor = THEMES[value].break
-    buildSwatches()
-  }
-  saveSettings()
-  applySettings()
+  saveSettings(SETTINGS_KEY, settings)
   showSettings()
   render()
 }
@@ -592,10 +489,9 @@ sheet.addEventListener('change', (event) => {
     input.value = state[mode]
     return
   }
-  sound.unlock()
-  if (input.dataset.custom) return change(input.dataset.custom, input.value.toLowerCase())
   const { name } = input
-  if (!(name in settings)) return
+  if (!Object.hasOwn(settings, name)) return
+  sound.unlock()
   if (input.type === 'checkbox') return change(name, input.checked)
   if (input.type === 'range') {
     change(name, Number(input.value))
@@ -612,15 +508,9 @@ sheet.addEventListener('change', (event) => {
   if (name === 'ambient') previewAmbient()
 })
 
-// Volumes and a custom colour follow the pointer as it moves.
+// Ambient volume follows the pointer as it moves.
 sheet.addEventListener('input', (event) => {
   const input = event.target
-  if (input.dataset.custom) {
-    settings[input.dataset.custom] = input.value.toLowerCase()
-    applySettings()
-    input.parentElement.style.setProperty('--swatch', input.value)
-    return
-  }
   if (input.name === 'ambientVolume') {
     settings.ambientVolume = Number(input.value)
     sound.setAmbientVolume(settings.ambientVolume)
@@ -628,7 +518,10 @@ sheet.addEventListener('input', (event) => {
 })
 
 sheet.addEventListener('toggle', (event) => {
-  if (event.newState === 'open') showSettings()
+  if (event.newState === 'open') {
+    appearance.showControls()
+    showSettings()
+  }
 })
 
 // ---------- Dial input ----------
@@ -776,17 +669,13 @@ addEventListener('storage', (event) => {
   }
   if (event.key === SETTINGS_KEY || event.key === null) {
     Object.assign(settings, loadSettings())
-    buildSwatches()
-    applySettings()
     showSettings()
   }
   if (event.key === KEY || event.key === SETTINGS_KEY || event.key === null) render()
 })
 
-buildSwatches()
-applySettings()
 showSettings()
-saveSettings()
+saveSettings(SETTINGS_KEY, settings)
 settle()
 
 // ---------- Offline ----------

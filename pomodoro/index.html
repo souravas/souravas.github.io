@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-mode="focus" data-phase="idle">
+<html data-appearance="pomodoro" lang="en" dir="ltr" data-mode="focus" data-phase="idle">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -24,24 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
 
-  <!-- Puts on the chosen theme and colours (main.js keeps them with the
-       settings, as `paint`), the background and the mode before the first
-       paint, so the page never flashes the defaults first. main.js does
-       the rest. Hashed into the CSP at build. -->
-  <script>
-    try {
-      var root = document.documentElement;
-      var hex = /^#[0-9a-f]{6}$/i;
-      var s = JSON.parse(localStorage.getItem("pomodoro-settings") || "{}");
-      var t = JSON.parse(localStorage.getItem("pomodoro") || "{}");
-      var paint = s.paint || {};
-      for (var k in paint) {
-        if (/^--[a-z-]+$/.test(k) && hex.test(paint[k])) root.style.setProperty(k, paint[k]);
-      }
-      if (s.background === "tint") root.dataset.bg = "tint";
-      if (t.mode === "break" || t.mode === "long") root.dataset.mode = t.mode;
-    } catch (e) {}
-  </script>
+  <!--theme-head-->
 
   <link rel="stylesheet" href="/pomodoro/style.css" />
   <script type="module" src="/pomodoro/main.js"></script>
@@ -146,25 +129,7 @@
 
     <section class="group" aria-labelledby="colours-title">
       <h3 id="colours-title">Colours</h3>
-      <fieldset class="field">
-        <legend class="field-label">Theme</legend>
-        <div class="themes" id="themes"></div>
-      </fieldset>
-      <fieldset class="field">
-        <legend class="field-label">Focus</legend>
-        <div class="swatches" data-setting="focusColor"></div>
-      </fieldset>
-      <fieldset class="field">
-        <legend class="field-label">Breaks</legend>
-        <div class="swatches" data-setting="breakColor"></div>
-      </fieldset>
-      <fieldset class="field">
-        <legend class="field-label">Background</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="background" value="plain" /><span>Plain</span></label>
-          <label class="chip"><input type="radio" name="background" value="tint" /><span>Tinted</span></label>
-        </div>
-      </fieldset>
+      <div class="appearance" id="appearance"></div>
     </section>
 
     <section class="group" aria-labelledby="sound-title">

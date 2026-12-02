@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html data-appearance="code" lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
   <title>Python Coding Interview Prep</title>
   <meta name="description" content="Algorithm patterns and a syntax cheatsheet, in Python, for reading before a round." />
@@ -21,12 +21,16 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
 
+  <!--theme-head-->
   <link rel="stylesheet" href="/code/style.css" />
   <script type="module" src="/code/main.js"></script>
 </head>
 <body>
   <header class="masthead" id="top">
-    <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <div class="masthead-nav">
+      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
+    </div>
     <h1>Python Coding Interview Prep</h1>
     <p>The <a href="https://github.com/souravas/code">solutions</a> are the practice; the references are what gets read before a round.</p>
   </header>
@@ -81,6 +85,7 @@
     <p class="find-status" id="find-status" role="status">Headings, code and text. Try lis, bisect_left or word ladder.</p>
     <ol class="find-results" id="find-results"></ol>
   </dialog>
+  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

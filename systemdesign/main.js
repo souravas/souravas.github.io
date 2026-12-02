@@ -1,3 +1,4 @@
+import "../shared/theme-dialog.js";
 import "../shared/document-reader.js";
 
 const diagramObserver = new ResizeObserver((entries) => {

@@ -7,7 +7,7 @@
    ============================================================ */
 
 @import '../shared/base.css';
-@import './settings.css';
+@import '../shared/appearance.css';
 
 /* ---------- Tokens ----------
    A key's face, its edge, the lip along its bottom that makes it
@@ -62,11 +62,6 @@ h1 {
 
 svg {
   fill: currentColor;
-}
-
-::selection {
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
-  color: var(--text);
 }
 
 /* ---------- Layout ----------

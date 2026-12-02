@@ -9,6 +9,7 @@
    ============================================================ */
 
 @import './reader.css';
+@import './appearance.css';
 
 /* ---------- Tokens ----------
    The shared greys and accent, and the code's own colours: names
@@ -17,7 +18,7 @@
    because they carry the reason for each step. */
 :root {
   --code-bg: #0a0a0a;
-  --code: #d4d4d4;
+  --code: var(--heading);
   --comment: #8f8f8f;
   --literal: #a9c9a4;
   --rail: 220px;
@@ -28,6 +29,18 @@
 }
 
 /* ---------- Masthead ---------- */
+.masthead-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.masthead-nav .back {
+  margin-bottom: 0;
+}
+
 .masthead h1 {
   text-wrap: balance;
 }
@@ -493,7 +506,7 @@ pre:focus-visible {
 
 @media (hover: hover) {
   .is-covering .py .l:not(.is-shown):hover .x {
-    background: #262626;
+    background: var(--rule);
   }
 }
 
@@ -509,7 +522,7 @@ pre:focus-visible {
 @keyframes code-found {
   0%,
   45% {
-    background-color: rgb(184 177 255 / 0.3);
+    background-color: color-mix(in srgb, var(--accent) 30%, transparent);
   }
 
   100% {
@@ -685,7 +698,7 @@ body:has(.find[open]) {
 }
 
 .find-head:focus-within {
-  border-bottom-color: rgb(184 177 255 / 0.45);
+  border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .find-input {
@@ -793,7 +806,7 @@ body:has(.find[open]) {
 
 mark {
   border-radius: 2px;
-  background: rgb(184 177 255 / 0.28);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
   color: var(--text);
 }
 
@@ -824,7 +837,7 @@ mark {
   }
 
   .is-found {
-    background-color: rgb(184 177 255 / 0.2);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
     animation: none;
   }
 }
@@ -834,22 +847,23 @@ mark {
    footer. */
 @media print {
   :root {
-    --bg: #fff;
-    --line: #ddd;
-    --rule: #bbb;
-    --text: #000;
-    --body: #222;
-    --muted: #555;
-    --accent: #3b2fb5;
-    --code-bg: #fff;
+    /* The screen theme sets these properties directly on the root. */
+    --bg: #fff !important;
+    --line: #ddd !important;
+    --rule: #bbb !important;
+    --text: #000 !important;
+    --body: #222 !important;
+    --muted: #555 !important;
+    --accent: #3b2fb5 !important;
+    --code-bg: #fff !important;
     --code: #000;
-    --comment: #555;
-    --literal: #1d6b2a;
+    --comment: #555 !important;
+    --literal: #1d6b2a !important;
 
     color-scheme: light;
   }
 
-  .back,
+  .masthead-nav,
   .bar,
   .jump,
   .foot,

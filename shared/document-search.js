@@ -262,7 +262,7 @@ export function initSearch({ onJump }) {
   // Typing anywhere starts a search, as on /start: "/" opens it empty and
   // any other key begins the query. Enter and space keep their usual jobs.
   document.addEventListener("keydown", (e) => {
-    if (dialog.open || e.defaultPrevented || e.isComposing) return;
+    if (document.querySelector("dialog[open]") || e.defaultPrevented || e.isComposing) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || e.key === " ") return;
     if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
     e.preventDefault();

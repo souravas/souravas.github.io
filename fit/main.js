@@ -1,3 +1,4 @@
+import "../shared/theme-dialog.js";
 const checkboxes = document.querySelectorAll('.checklist input');
 const clearButton = document.querySelector('.clear-checklist');
 const storagePrefix = 'fit-workout-';

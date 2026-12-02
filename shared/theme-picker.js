@@ -1,7 +1,8 @@
 import { THEMES } from "./themes.js";
+import { blend, normalizeAppearance, readSettings, saveSettings, themePaint } from "./appearance.js";
 
 // Each radio shows the theme's background and two accents in its own colours.
-export function fillThemeChoices(list) {
+function fillThemeChoices(list) {
   for (const [key, theme] of Object.entries(THEMES)) {
     const label = document.createElement("label");
     label.className = "theme";
@@ -28,4 +29,100 @@ export function fillThemeChoices(list) {
     label.append(input, face);
     list.append(label);
   }
+}
+
+function accentField(name, label) {
+  return `<fieldset class="settings-field">
+    <legend>${label}</legend>
+    <div class="settings-swatches" data-swatches="${name}"></div>
+    <label class="settings-custom"><input type="color" name="${name}" aria-label="Custom color for ${label}" /> Custom color</label>
+  </fieldset>`;
+}
+
+export function initAppearance(fields) {
+  const root = document.documentElement;
+  const page = root.dataset.appearance;
+  const key = `${page}-settings`;
+  const timer = page === "pomodoro";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  let settings;
+  let paint;
+  let controlsTheme;
+
+  function updateBrowserColor() {
+    let bg = paint["--bg"];
+    if (timer) {
+      bg = paint["--base-bg"];
+      const accent = root.dataset.mode === "focus" ? settings.accent : settings.breakColor;
+      if (settings.background === "tint") bg = blend(accent, bg, 0.12);
+    }
+    meta.content = bg;
+  }
+
+  function showControls() {
+    if (!controlsTheme) {
+      fields.innerHTML = `<fieldset class="settings-field">
+        <legend>Theme</legend><div class="themes"></div>
+      </fieldset>
+      ${accentField("accent", timer ? "Focus" : "Accent")}
+      ${timer ? accentField("breakColor", "Breaks") : '<p class="settings-note" hidden>Accent lightened for readability.</p>'}
+      <fieldset class="settings-field">
+        <legend>Background</legend>
+        <div class="settings-background">
+          <label><input type="radio" name="background" value="plain" /><span class="settings-chip">Plain</span></label>
+          <label><input type="radio" name="background" value="tint" /><span class="settings-chip">Tinted</span></label>
+        </div>
+      </fieldset>`;
+      fillThemeChoices(fields.querySelector(".themes"));
+    }
+    if (controlsTheme !== settings.theme) {
+      for (const group of fields.querySelectorAll("[data-swatches]")) {
+        group.replaceChildren(...THEMES[settings.theme].colors.map(([label, hex]) => {
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = group.dataset.swatches;
+          input.value = hex;
+          input.title = label;
+          input.setAttribute("aria-label", label);
+          input.style.setProperty("--swatch", hex);
+          return input;
+        }));
+      }
+      controlsTheme = settings.theme;
+    }
+    for (const input of fields.querySelectorAll("input")) {
+      if (input.type === "color") input.value = settings[input.name];
+      else input.checked = input.value === settings[input.name];
+    }
+    const note = fields.querySelector(".settings-note");
+    if (note) note.hidden = settings.accent === paint["--accent"];
+  }
+
+  function apply(saved) {
+    settings = normalizeAppearance(saved);
+    paint = themePaint(settings, page);
+    for (const [token, color] of Object.entries(paint)) root.style.setProperty(token, color);
+    if (timer) root.dataset.bg = settings.background;
+    updateBrowserColor();
+    if (controlsTheme) showControls();
+  }
+
+  fields.addEventListener("input", ({ target }) => {
+    const { name, value } = target;
+    if (name === "theme") {
+      const theme = THEMES[value];
+      apply({ ...settings, theme: value, accent: theme.focus, breakColor: theme.break });
+    } else {
+      apply({ ...settings, [name]: value });
+    }
+    const { theme, accent, breakColor, background } = settings;
+    const colors = timer ? { focusColor: accent, breakColor } : { accent };
+    saveSettings(key, { theme, ...colors, background, paint });
+  });
+
+  apply(readSettings(key));
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) apply(readSettings(key));
+  });
+  return { showControls, updateBrowserColor };
 }
