@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  The social card: public/assets/og-cover.jpg and og-cover.webp, the image
+  link previews show (og:image, twitter:image). Drawn from this page at
+  1200 × 630, so a change of role or headline is an edit here and a new
+  capture, which keeps the file names (they are served uncached).
+
+  Nothing on it dates: no count of years, no "available" line, no button.
+  Its text is the résumé's (shared/portfolio/resume.js) and its colours
+  and type are v1's, the design / serves.
+
+  To capture: open this file in a Chromium browser started with
+  --allow-file-access-from-files (so the fonts load from ../public), at a
+  1200 × 630 viewport and device scale 1, and save a screenshot as JPEG
+  (quality 90) and WebP (quality 88). After a deploy, LinkedIn shows the
+  new card once its Post Inspector has read the page again.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social card</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('../public/fonts/inter-tight.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: normal; src: url('../public/fonts/instrument-serif.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; src: url('../public/fonts/instrument-serif-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; src: url('../public/fonts/jetbrains-mono.woff2') format('woff2'); }
+
+html, body { margin: 0; }
+body {
+  width: 1200px;
+  height: 630px;
+  box-sizing: border-box;
+  padding: 72px 80px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  column-gap: 64px;
+  align-items: center;
+  background: #08090c;
+  color: #ecedef;
+  font-family: 'Inter Tight', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.site {
+  margin: 0 0 40px;
+  font: 400 22px/1 'JetBrains Mono', monospace;
+  color: #8b8f9b;
+}
+h1 {
+  margin: 0;
+  font: 400 80px/1.04 'Instrument Serif', serif;
+  letter-spacing: -0.02em;
+}
+h1 span { display: block; white-space: nowrap; }
+h1 em { color: #b8b1ff; }
+.who {
+  margin: 40px 0 0;
+  font-size: 26px;
+  line-height: 1.4;
+  color: #c3c6cf;
+}
+.who strong { color: #ecedef; font-weight: 600; }
+img {
+  display: block;
+  width: 340px;
+  height: 340px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 16px;
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+</style>
+</head>
+<body>
+<div>
+  <p class="site">souravas.com</p>
+  <h1><span>Senior software engineer</span><span>building <em>resilient</em></span><span>backend systems.</span></h1>
+  <p class="who"><strong>Sourav</strong> · SDE III, Tata 1mg · India</p>
+</div>
+<img src="../public/assets/profile.webp" alt="">
+</body>
+</html>

@@ -7,7 +7,7 @@ import { editorial } from './editorial.js'
 import ledger from '../../v2/render.js'
 import controlRoom from '../../v3/render.js'
 
-const SEND = '<button class="btn btn-primary magnetic" type="submit">\n<span aria-live="polite">Send message</span>\n<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>\n</button>'
+const SEND = '<button class="btn btn-primary" type="submit">\n<span aria-live="polite">Send message</span>\n<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>\n</button>'
 
 export const DESIGNS = [
   { page: 'v1', name: 'Editorial', render: editorial({ numbered: true, container: true, arrows: true, icons: true, button: SEND }) },

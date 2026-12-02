@@ -7,7 +7,7 @@ import { DOCS as CODE_DOCS, renderDocs } from './code/render.js'
 import { renderSystem } from './systemdesign/render.js'
 import { renderQuotes } from './quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
-import { renderPortfolio } from './shared/portfolio/render.js'
+import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
 
 const SITE_ORIGIN = 'https://souravas.com'
 
@@ -427,10 +427,12 @@ const quotesNote = () => {
 // shared/portfolio/resume.js. Each design's index.html marks where its
 // parts go (<!--portfolio:head-->, <!--portfolio:sections--> and the
 // rest), and shared/portfolio/render.js fills them, with the design's own
-// renderer for its sections (shared/portfolio/designs.js). Dev as well
-// as the build; a marker nothing fills, or an in-page link to no id,
-// warns in dev and fails the build. It runs before build-stamps, so the
-// résumé can count the years with their tokens.
+// renderer for its sections (shared/portfolio/designs.js). What a page
+// holds between <!--portfolio:available--> and <!--portfolio:/available-->
+// stays only while the résumé's `available` is true. Dev as well as the
+// build; a marker nothing fills, or an in-page link to no id, warns in
+// dev and fails the build. It runs before build-stamps, so the résumé can
+// count the years with their tokens.
 const portfolio = () => {
   let root = process.cwd()
   const found = problems('portfolio')
@@ -448,10 +450,8 @@ const portfolio = () => {
         const design = DESIGNS.find(({ page }) => resolve(ctx.filename) === resolve(root, page, 'index.html'))
         if (!design) return html
         const blocks = renderPortfolio(design, { designs: DESIGNS, home, origin: SITE_ORIGIN })
-        const out = html.replace(/<!--portfolio:([\w-]+)-->/g, (marker, name) => {
-          if (name in blocks) return blocks[name]
-          found.warn(`${design.page}/index.html has ${marker}, which nothing fills`)
-          return ''
+        const out = fillPage(html, blocks, {
+          missing: (marker) => found.warn(`${design.page}/index.html has ${marker}, which nothing fills`),
         })
         found.checkLinks(out)
         found.settle()

@@ -319,10 +319,16 @@ function renderCode(block, ctx, topic) {
 function renderTable(block, ctx) {
   const cell = (tag, text, attrs = '') => `<${tag}${attrs}>${inline(text, ctx)}</${tag}>`
   // The README's first table has an empty header row: it is only a layout.
-  const head = block.header.some(Boolean)
-    ? `<thead><tr>${block.header.map((h) => cell('th', h, ' scope="col"')).join('')}</tr></thead>`
+  const named = block.header.some(Boolean)
+  // A table with an empty top-left heading compares its rows by its
+  // columns ("| | Local | Chain |"): the corner stays an empty cell and
+  // each row's first cell heads that row, so every value has a heading
+  // both ways. reader.css sets such a row heading like any other cell.
+  const byRow = named && !block.header[0]
+  const head = named
+    ? `<thead><tr>${block.header.map((h, i) => (byRow && i === 0 ? '<td></td>' : cell('th', h, ' scope="col"'))).join('')}</tr></thead>`
     : ''
-  const rows = block.rows.map((row) => `<tr>${block.header.map((_, i) => cell('td', row[i] ?? '')).join('')}</tr>`).join('\n')
+  const rows = block.rows.map((row) => `<tr>${block.header.map((_, i) => (byRow && i === 0 ? cell('th', row[i] ?? '', ' scope="row"') : cell('td', row[i] ?? ''))).join('')}</tr>`).join('\n')
   return `<div class="table"><table>${head}<tbody>\n${rows}\n</tbody></table></div>`
 }
 

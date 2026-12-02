@@ -36,7 +36,7 @@ export const editorial = ({ numbered = false, container = false, arrows = false,
   const sectionClass = container ? 'section container' : 'section'
   const section = (n, id, label, title, body) => [
     `<section id="${id}" class="${sectionClass}">`,
-    numbered ? `<div class="section-head" data-num="0${n}">` : '<div class="section-head">',
+    '<div class="section-head">',
     numbered ? `<span class="mono section-num">0${n} — ${label}</span>` : `<span class="section-label">${label}</span>`,
     `<h2 class="section-title">${title}</h2>`,
     '</div>',

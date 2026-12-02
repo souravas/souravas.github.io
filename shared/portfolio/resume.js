@@ -11,7 +11,15 @@
 
 export const resume = {
   name: 'Sourav',
+  // The name on the PDF résumé, which the structured data gives as an
+  // alternate name, so a search for either finds the site.
+  fullName: 'Sourav A S',
   title: 'Senior Software Engineer',
+  // Whether the designs say Sourav is open to new roles: what each one
+  // holds between its <!--portfolio:available--> markers ("Available for
+  // new opportunities", v2's "Open to new work" stamp and the like).
+  // false takes all of it off all five.
+  available: true,
   location: 'India',
   workModes: 'Remote / Hybrid / On-site',
   email: 'hello.souravas@gmail.com',
@@ -28,7 +36,7 @@ export const resume = {
   // The hero's headline, in the lines v1 breaks it into; the other designs
   // run the lines together.
   headline: ['Senior software engineer', 'building *resilient*', 'backend systems.'],
-  lead: "I'm **Sourav** — __YEARS_WORD__ years shipping REST APIs, optimizing databases, and automating backends across monoliths and microservices. I design clean, scalable systems that move metrics, not just tickets.",
+  lead: "I'm **Sourav** — __YEARS_WORD__ years shipping REST APIs, optimizing databases, and automating backends across monoliths and microservices.",
   about: [
     '__YEARS_WORD_CAP__ years of building scalable, high-throughput systems as a backend engineer. My day-to-day lives in **REST APIs**, **database performance**, and **backend automation** across both monolithic and microservices architectures.',
     'I lean toward clean, maintainable code and measurable outcomes — shaving turnaround times, cutting manual ops, and shipping infrastructure that scales quietly. I work the full stack of the back end: design, query plans, queues, deploys, observability.',
@@ -38,7 +46,6 @@ export const resume = {
   facts: [
     ['stack', 'Python · Rails · AWS · K8s'],
     ['based', 'India · open to remote'],
-    ['superpower', 'turning bottlenecks into boring problems'],
   ],
   contactNote: 'Got a role, a problem, or just curious about my work? Drop a line — I read everything that lands in my inbox.',
 
@@ -54,7 +61,7 @@ export const resume = {
       bullets: [
         '[−1.3 h] turnaround via a QR-code SKU tracking system; [−53%] QC manpower; [₹5L/mo] savings.',
         '[−25%] errors with real-time backend QR validation that removed manual intervention.',
-        'Led the backend of a tiered **SKU audit system** — configurable scope (single SKU → category → bin), auto-corrects minor deviations and escalates high-variance mismatches; runs on weekly, biweekly, and bimonthly cadences.',
+        'Led the backend of a tiered **SKU audit system** — configurable scope (single SKU → category → bin), auto-corrects minor deviations and escalates high-variance mismatches; runs on full-warehouse, high-velocity, and high-risk-category cadences.',
         '[−40%] picker idle time through SSE-based automated order assignment.',
         'Shipped scalable Rails & Python/Sanic REST APIs with database performance optimizations.',
       ],
@@ -83,8 +90,7 @@ export const resume = {
       start: '2019-06',
       end: '2021-11',
       bullets: [
-        '[−80%] manual setup time via an internal profile-configuration tool built with Angular and Spring Boot.',
-        'REST APIs developed with TDD on Angular, Spring Boot, and PostgreSQL — improved reliability and review velocity.',
+        '[−80%] manual configuration time via an internal profile-configuration interface (Angular, Spring Boot, PostgreSQL) with TDD-built REST APIs automating field creation.',
         '[−60%] development time for a configuration-driven Core Java ETL tool enabling dynamic data transformation via flexible rule specs.',
         'Integrated Apache Kafka for real-time data processing — modular OOP architecture for scalability and maintainability.',
       ],
@@ -96,7 +102,7 @@ export const resume = {
   outcomes: [
     ['−53%', 'QC manpower'],
     ['−70%', 'DevOps tickets'],
-    ['−80%', 'Manual setup time'],
+    ['−80%', 'Manual config time'],
     ['−40%', 'Picker idle time'],
   ],
 
@@ -126,7 +132,6 @@ export const resume = {
   education: [
     { name: 'NSS College of Engineering, Palakkad', url: 'https://www.nssce.ac.in/', logo: '/assets/nss.webp', degree: 'BTech · Computer Science', when: 'Aug 2015 — Mar 2019', college: true },
     { name: 'Jawahar Navodaya Vidyalaya', schemaName: 'Jawahar Navodaya Vidyalaya (JNV)', url: 'https://www.navodaya.gov.in/', logo: '/assets/jnv.webp', degree: 'High School', when: '2008 — 2015' },
-    { name: "Bethany St.John's EHSS", url: 'https://bethanystjohns.edu.in/', logo: '/assets/bethany.webp', degree: 'Primary School', when: '2003 — 2008' },
   ],
 
   // The page's title and descriptions, for the tab, search results and

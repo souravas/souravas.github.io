@@ -101,6 +101,32 @@ import { initSearch } from "./document-search.js";
   rail.addEventListener("change", hide);
 })();
 
+/* ---------- Wide tables ----------
+   A table wider than the column scrolls sideways (.table in reader.css),
+   and a keyboard can scroll only what takes focus. So while a table
+   overflows its box, the box is a named stop in the tab order, as a
+   diagram is; a table that fits is not. A ResizeObserver hears of a table
+   once it is laid out, which for one in a skipped section is when that
+   comes on screen, so nothing off screen is laid out for this. */
+(() => {
+  const observer = new ResizeObserver((entries) => {
+    for (const { target: table } of entries) {
+      const box = table.parentElement;
+      const wide = box.scrollWidth > box.clientWidth;
+      if (wide === box.hasAttribute("tabindex")) continue;
+      if (wide) {
+        const topic = box.closest(".sec")?.querySelector("h3")?.textContent.trim();
+        box.tabIndex = 0;
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", topic ? `Table in ${topic}` : "Table");
+      } else {
+        for (const name of ["tabindex", "role", "aria-label"]) box.removeAttribute(name);
+      }
+    }
+  });
+  for (const table of document.querySelectorAll(".table > table")) observer.observe(table);
+})();
+
 /* ---------- Coming back ----------
    A reload, or a phone bringing back a tab it put away, returns to the
    offset the page was at. But the sections read so far had been laid out

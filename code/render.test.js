@@ -63,6 +63,16 @@ test("headings take GitHub's anchors as ids, so a file link works on both", () =
   assert.deepEqual(warnings, [])
 })
 
+test('a table with an empty corner heads its rows, so every cell has a heading both ways', () => {
+  const table = (rows) => render({ ...SOURCES, 'README.md': `# Code\n\n${rows}\n` }).html
+  const twoWays = table('| | Local | Chain |\n| --- | --- | --- |\n| Scale | 1 site | 50 sites |')
+  assert.match(twoWays, /<thead><tr><td><\/td><th scope="col">Local<\/th><th scope="col">Chain<\/th><\/tr><\/thead>/)
+  assert.match(twoWays, /<tr><th scope="row">Scale<\/th><td>1 site<\/td><td>50 sites<\/td><\/tr>/)
+  const plain = table('| Name | Value |\n| --- | --- |\n| a | 1 |')
+  assert.match(plain, /<tr><td>a<\/td><td>1<\/td><\/tr>/)
+  assert.doesNotMatch(plain, /scope="row"/)
+})
+
 test('a link to a heading that is not there warns, and is left as text', () => {
   const { html, warnings } = render({ ...SOURCES, 'CHEATSHEET.md': '# Cheatsheet\n\n## Sorting & Keys\n\nSee [nowhere](PATTERNS.md#gone).\n' })
   assert.deepEqual(warnings, ['CHEATSHEET.md: PATTERNS.md#gone links to nothing'])

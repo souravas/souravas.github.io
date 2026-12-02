@@ -4,19 +4,16 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { DESIGNS } from './designs.js'
-import { renderPortfolio, inline, jobDates, switcher } from './render.js'
+import { fillPage, renderPortfolio, inline, jobDates, switcher } from './render.js'
 import { resume } from './resume.js'
 
 const ORIGIN = 'https://souravas.com'
-const page = (design) => {
+// A design's page as the portfolio plugin fills it, from résumé r.
+const page = (design, r = resume) => {
   const html = readFileSync(new URL(`../../${design.page}/index.html`, import.meta.url), 'utf8')
-  const blocks = renderPortfolio(design, { designs: DESIGNS, home: 'v1', origin: ORIGIN })
+  const blocks = renderPortfolio(design, { designs: DESIGNS, home: 'v1', origin: ORIGIN, r })
   const missing = []
-  const out = html.replace(/<!--portfolio:([\w-]+)-->/g, (marker, name) => {
-    if (name in blocks) return blocks[name]
-    missing.push(marker)
-    return ''
-  })
+  const out = fillPage(html, blocks, { r, missing: (marker) => missing.push(marker) })
   return { out, missing }
 }
 // Text as a reader gets it: tags gone, entities read, spaces collapsed.
@@ -63,6 +60,18 @@ test('every design shows the whole résumé', () => {
     for (const piece of expected) {
       assert.ok(body.includes(piece), `${design.page} is missing: ${piece.slice(0, 60)}`)
     }
+  }
+})
+
+test('one switch in the résumé shows or hides every design\'s "open to new roles" line', () => {
+  for (const design of DESIGNS) {
+    const on = text(page(design, { ...resume, available: true }).out)
+    const off = page(design, { ...resume, available: false })
+    assert.match(on, /opportunities/i, `${design.page} should say it when available`)
+    // Every way a design says it: v2 also stamps its photo "Open to new work".
+    assert.doesNotMatch(text(off.out), /opportunities|new work|open to new/i, `${design.page} should not say it when not`)
+    assert.deepEqual(off.missing, [], `${design.page}/index.html`)
+    assert.doesNotMatch(off.out, /portfolio:\/?available/, `${design.page} leaves a marker behind`)
   }
 })
 

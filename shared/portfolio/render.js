@@ -101,6 +101,7 @@ export function jsonLd(url, { r = resume, origin } = {}) {
     '@type': 'Person',
     '@id': `${origin}/#person`,
     name: r.name,
+    ...(r.fullName ? { alternateName: r.fullName } : {}),
     givenName: r.name,
     url: `${origin}/`,
     image: {
@@ -233,4 +234,20 @@ export function renderPortfolio(design, { designs, home, origin, r = resume }) {
     'companies-00': String(companies).padStart(2, '0'),
     ...design.render(r),
   }
+}
+
+// A design's index.html with its markers filled: each
+// <!--portfolio:name--> with that block (renderPortfolio), and what stands
+// between <!--portfolio:available--> and <!--portfolio:/available--> (each
+// design's own way of saying Sourav is open to new roles) kept only while
+// the résumé's `available` is true. `missing` hears of a marker nothing
+// fills; the portfolio plugin in vite.config.js and the tests use this.
+export function fillPage(html, blocks, { r = resume, missing = () => {} } = {}) {
+  return html
+    .replace(/<!--portfolio:available-->([\s\S]*?)<!--portfolio:\/available-->/g, (_, part) => (r.available ? part : ''))
+    .replace(/<!--portfolio:([\w-]+)-->/g, (marker, name) => {
+      if (name in blocks) return blocks[name]
+      missing(marker)
+      return ''
+    })
 }

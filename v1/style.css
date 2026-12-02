@@ -47,8 +47,8 @@
    where neither is installed the rule matches nothing and the stack falls
    through to the plain fallbacks, as before. Each covers exactly the
    characters the font's files have (fewer than the range their @font-face
-   declares), so a sign they lack, the ∞ in the hero's stats, is still
-   drawn full size by the plain fallbacks and not at a stand-in's scale.
+   declares), so a sign they lack, such as ∞ or ₹, is still drawn full
+   size by the plain fallbacks and not at a stand-in's scale.
    The numbers were measured in the browser against the two woff2 files,
    the widths on the headline's first line: redo them if the font
    changes. */
@@ -107,7 +107,6 @@
   --accent-3: #ffd09b;      /* warm */
   --accent-ink: #08090c;
   --selection: rgba(184, 177, 255, 0.35);
-  --grad-accent: linear-gradient(110deg, var(--accent-2), var(--accent) 60%, var(--accent-3));
 
   /* Type */
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -219,39 +218,16 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.015em; }
   text-wrap: balance;
 }
 .display .line { display: block; }
+/* The accent word: italic in the accent's one colour. */
 .display em,
 .section-title em {
   font-style: italic;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.05em;
+  color: var(--accent);
 }
 
 .section-head {
   display: grid; gap: .5rem;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
-  position: relative;
-  isolation: isolate;
-}
-/* Editorial watermark: an oversized outlined numeral behind each section
-   head, sourced from data-num. The `/ ""` alt-text form keeps it silent for
-   screen readers; browsers without that syntax skip the declaration and
-   simply render no numeral. */
-.section-head::before {
-  content: attr(data-num) / "";
-  position: absolute;
-  top: 50%; right: 0;
-  transform: translateY(-50%);
-  z-index: -1;
-  font-family: var(--font-serif);
-  font-size: clamp(4.5rem, 11vw, 8.5rem);
-  line-height: 1;
-  letter-spacing: .06em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--text) 16%, transparent);
-  pointer-events: none;
 }
 .section-num { color: var(--accent); opacity: .8; }
 /* On the light paper the accent reads at this size (4.5:1) only at full
@@ -473,8 +449,6 @@ a:hover { color: var(--accent); }
   border-radius: var(--radius);
   background: color-mix(in oklab, var(--bg-elev) 80%, transparent);
   box-shadow: var(--shadow-soft);
-  transform-style: preserve-3d;
-  transition: transform .35s var(--ease);
 }
 .hero-card-frame {
   position: relative;
@@ -512,7 +486,7 @@ a:hover { color: var(--accent); }
 }
 .hero-stats {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
   gap: .25rem;
   border-top: 1px dashed var(--line);
   padding-top: .8rem;
@@ -684,16 +658,6 @@ a:hover { color: var(--accent); }
   transition: transform .35s var(--ease), border-color .25s var(--ease);
 }
 .tile:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-.tile::after {
-  content: "";
-  position: absolute; inset: -1px;
-  border-radius: inherit;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent) 14%, transparent), transparent 50%);
-  opacity: 0;
-  transition: opacity .25s var(--ease);
-  pointer-events: none;
-}
-.tile:hover::after { opacity: 1; }
 .tile header { display: grid; gap: .35rem; }
 .tile h3 {
   font-family: var(--font-serif);
@@ -1029,7 +993,10 @@ textarea:focus-visible {
   }
   .nav-links a { padding: .65rem .25rem; font-size: 1rem; }
   .nav-toggle { display: inline-grid; }
-  .nav-actions { margin-left: auto; }
+  /* The links leave the row here, so the buttons take the free space on
+     their left. Written as the wider screens' rule is, or that rule's
+     margin of 0 outranks it and the buttons sit by the name. */
+  .nav-links + .nav-actions { margin-left: auto; }
   .pill-btn span { display: none; }
   .pill-btn { padding: .5rem .7rem; }
   .bento { grid-template-columns: 1fr; }

@@ -956,9 +956,11 @@ strong { font-weight: 640; color: var(--ink); }
   transform: translate(2px, -2px);
 }
 
+/* A column for each school, however many. */
 .boot-seq {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 .edu {
@@ -1187,7 +1189,7 @@ strong { font-weight: 640; color: var(--ink); }
   .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .svc-a, .svc-b, .svc-c, .svc-d { grid-column: span 12; }
   .audits { grid-template-columns: 1fr; }
-  .boot-seq { grid-template-columns: 1fr; }
+  .boot-seq { grid-auto-flow: row; }
 }
 
 @media (max-width: 920px) {

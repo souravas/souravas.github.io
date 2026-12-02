@@ -256,6 +256,13 @@ a:focus-visible {
   overflow-x: auto;
 }
 
+/* A table that overflows takes focus, so a keyboard can scroll it
+   (shared/document-reader.js). */
+.table:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -277,6 +284,24 @@ th {
 td {
   padding: 8px 16px 8px 0;
   border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+/* A table that heads its rows (code/render.js): its empty corner sits in
+   the heading row like a heading, and each row's heading reads like the
+   cells beside it. */
+thead td {
+  padding-top: 0;
+  border-bottom-color: var(--rule);
+}
+
+tbody th {
+  padding-top: 8px;
+  border-bottom-color: var(--line);
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
   vertical-align: top;
 }
 
@@ -311,6 +336,10 @@ td:last-child {
   .table {
     margin-inline: calc(-1 * var(--side)) calc(-1 * var(--side-end));
     padding-inline: var(--side) var(--side-end);
+  }
+
+  .table:focus-visible {
+    outline-offset: -2px;
   }
 
   table {
