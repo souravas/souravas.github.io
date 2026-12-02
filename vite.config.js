@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { renderNote } from './kannada/render.js'
 import { DOCS as CODE_DOCS, renderDocs } from './code/render.js'
 import { renderSystem } from './systemdesign/render.js'
+import { renderQuotes } from './quotes/render.js'
 
 const SITE_ORIGIN = 'https://souravas.com'
 
@@ -12,7 +13,7 @@ const SITE_ORIGIN = 'https://souravas.com'
 // served at /<name>/. This list is the build's inputs (rolldownOptions)
 // and the routes the dev and preview servers answer (html-routes), so a
 // new page is added to this file by adding its name here.
-const PAGES = ['v1', 'v2', 'v3', 'v4', 'v5', 'start', 'kannada', 'code', 'systemdesign', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
+const PAGES = ['v1', 'v2', 'v3', 'v4', 'v5', 'start', 'kannada', 'code', 'systemdesign', 'quotes', 'chess', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
 
 // public/'s redirect stubs (cv.html, resume.html), which GitHub Pages
 // also serves without the .html.
@@ -242,7 +243,7 @@ const buildStamps = () => ({
 
 // What a Markdown plugin finds wrong with its page: a link the renderer
 // could not place, or one that lands on no id, as after a heading is
-// renamed. Dev only warns, so the page keeps reloading while a document
+// renamed; for /quotes, a quote out of format. Dev only warns, so the page keeps reloading while a document
 // is being edited. A build stops, or CI would deploy the dead link.
 const problems = (name) => {
   let logger = console
@@ -389,6 +390,49 @@ const referenceDocs = (page, files, render) => {
   }
 }
 
+// /quotes keeps its collection in quotes/note.md. quotes/render.js reads
+// it into a JSON block at quotes/index.html's <!--quotes--> marker, with
+// quotes/today.js inlined after it to put the day's quote on the page
+// before first paint; the section picker's choices go at <!--sections-->
+// and the number of quotes at each <!--count-->. In dev as well as the
+// build, and dev reloads the page when either file changes. A slip in
+// the note's format warns in dev and fails the build.
+const QUOTES_NOTE = 'quotes/note.md'
+const QUOTES_TODAY = 'quotes/today.js'
+
+const quotesNote = () => {
+  let root = process.cwd()
+  const found = problems('quotes-note')
+  return {
+    name: 'quotes-note',
+    configResolved(config) {
+      root = config.root
+      found.configure(config)
+    },
+    configureServer(server) {
+      const watched = new Set([QUOTES_NOTE, QUOTES_TODAY].map((file) => resolve(root, file)))
+      for (const file of watched) server.watcher.add(file)
+      server.watcher.on('change', (file) => {
+        if (watched.has(resolve(file))) server.ws.send({ type: 'full-reload' })
+      })
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        if (!html.includes('<!--quotes-->')) return html
+        const note = renderQuotes(readFileSync(resolve(root, QUOTES_NOTE), 'utf8'), { warn: found.warn })
+        const today = readFileSync(resolve(root, QUOTES_TODAY), 'utf8').replaceAll('\r\n', '\n')
+        const out = html
+          .replace('<!--sections-->', () => note.options)
+          .replaceAll('<!--count-->', () => String(note.quotes.length))
+          .replace('<!--quotes-->', () => `<script type="application/json" id="quotes-data">${note.json}</script><script>${today}</script>`)
+        found.settle()
+        return out
+      },
+    },
+  }
+}
+
 // Copy the hosts from a linked page's ol.sites onto its /start link as
 // data-opens in dev and production. This lets the prompt find Invest
 // by "kite". /downloads keeps its sites in the browser.
@@ -518,6 +562,7 @@ export default defineConfig({
     kannadaNote(),
     referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),
     referenceDocs('systemdesign', ['note.md'], renderSystem),
+    quotesNote(),
     openerSites(),
     jsonLdMinify(),
     inlineCss(),

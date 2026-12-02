@@ -76,8 +76,8 @@ body {
 
 /* ---------- The way back ----------
    "‹ Start", on every page but /start: above the title on phones.
-   Wider, the pages with a gutter (/fit, /pomodoro and the ones on
-   opener.css) set it there, on the title's line. */
+   Wider, the pages with a gutter (/fit, /pomodoro, /quotes, /chess and
+   the ones on opener.css) set it there, on the title's line. */
 .back {
   display: inline-block;
   padding: 4px 0;

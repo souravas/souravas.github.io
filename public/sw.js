@@ -1,8 +1,8 @@
 /* Service worker for the pages that should open without a network:
-   /start, the browser homepage, /pomodoro, /kannada, /code and /systemdesign. Each
-   page registers this file with its own scope, and each registration
-   is a worker of its own that keeps one page, with the script and
-   fonts it loads, in a cache named after it.
+   /start, the browser homepage, /pomodoro, /kannada, /code, /systemdesign
+   and /quotes. Each page registers this file with its own scope, and
+   each registration is a worker of its own that keeps one page, with
+   the script and fonts it loads, in a cache named after it.
 
    /start opens from that cache, so it shows instantly and still works
    when the browser starts before the network is up, then refreshes
