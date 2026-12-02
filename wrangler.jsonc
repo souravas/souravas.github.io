@@ -15,8 +15,9 @@
     "not_found_handling": "404-page"
   },
   // The apex is the Worker's Custom Domain, so Cloudflare keeps its DNS
-  // record and certificate. Deploying from CI replaces any other record
-  // on the apex. www reaches the site by a redirect rule in the dashboard.
+  // record and certificate. It attaches only while the apex has no A, AAAA
+  // or CNAME record of its own (error 100117 otherwise). www reaches the
+  // site by a redirect rule in the dashboard.
   "routes": [{ "pattern": "souravas.com", "custom_domain": true }],
   // Served at souravas.com only: no *.workers.dev copy, no preview URLs.
   "workers_dev": false,

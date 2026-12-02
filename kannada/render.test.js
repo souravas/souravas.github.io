@@ -1,5 +1,4 @@
-// The lessons note into the page, its cards and its Anki deck. Run with
-// `npm test`.
+// The lessons note into the page and its cards. Run with `npm test`.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
@@ -83,13 +82,6 @@ test("a lesson's cards are its own tables', its For later ones only drills", () 
   assert.match(html, /data-quiz="1" data-size="3"/)
   // Lesson 2's only table has no English to ask from, so no quiz.
   assert.doesNotMatch(html, /data-quiz="2"/)
-})
-
-test('the Anki deck keeps each spoken phrase and its stable id', () => {
-  const { anki } = render(NOTE)
-  const rows = anki.split('\n').filter((line) => line && !line.startsWith('#'))
-  assert.equal(rows.length, 3)
-  assert.equal(rows[0], 'hello\tnamaskaara\tSpoken Kannada::01 Greetings\tspoken-kannada lesson-01 say\tkg-37ec14b940\tBasic (and reversed card)')
 })
 
 test('the note itself renders with nothing to warn about', () => {

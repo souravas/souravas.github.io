@@ -1,5 +1,5 @@
-// The note's spelling into Kannada script, for the voice and the Anki
-// deck. Run with `npm test`.
+// The note's spelling into Kannada script, for the voice. Run with
+// `npm test`.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { scriptWord, spoken, toScript } from './script.js'
