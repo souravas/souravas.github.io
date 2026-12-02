@@ -6,6 +6,8 @@ import { renderNote } from './kannada/render.js'
 import { DOCS as CODE_DOCS, renderDocs } from './code/render.js'
 import { renderSystem } from './systemdesign/render.js'
 import { renderQuotes } from './quotes/render.js'
+import { DESIGNS } from './shared/portfolio/designs.js'
+import { renderPortfolio } from './shared/portfolio/render.js'
 
 const SITE_ORIGIN = 'https://souravas.com'
 
@@ -212,7 +214,7 @@ const securityTxt = () => ({
 // Fill in the date-dependent tokens in each page. It runs in dev too, so
 // no token ever shows on screen, and the monthly rebuild rolls the values
 // over without a push:
-//   __BUILD_DATE__         ISO timestamp, for article:modified_time
+//   __BUILD_DATE__         ISO timestamp, the portfolio's dateModified
 //   __BUILD_YEAR__         four-digit year, the footer's no-JS fallback
 //   __YEARS__              whole years since CAREER_START: 7
 //   __YEARS_00__           the same, two digits: 07
@@ -433,6 +435,44 @@ const quotesNote = () => {
   }
 }
 
+// The portfolio's designs (v1–v5) show one résumé, kept in
+// shared/portfolio/resume.js. Each design's index.html marks where its
+// parts go (<!--portfolio:head-->, <!--portfolio:sections--> and the
+// rest), and shared/portfolio/render.js fills them, with the design's own
+// renderer for its sections (shared/portfolio/designs.js). Dev as well
+// as the build; a marker nothing fills, or an in-page link to no id,
+// warns in dev and fails the build. It runs before build-stamps, so the
+// résumé can count the years with their tokens.
+const portfolio = () => {
+  let root = process.cwd()
+  const found = problems('portfolio')
+  // The design / serves, from DEFAULT_PAGES.
+  const home = DEFAULT_PAGES.find(([, to]) => to === 'index.html')?.[0].split('/')[0]
+  return {
+    name: 'portfolio',
+    configResolved(config) {
+      root = config.root
+      found.configure(config)
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const design = DESIGNS.find(({ page }) => resolve(ctx.filename) === resolve(root, page, 'index.html'))
+        if (!design) return html
+        const blocks = renderPortfolio(design, { designs: DESIGNS, home, origin: SITE_ORIGIN })
+        const out = html.replace(/<!--portfolio:([\w-]+)-->/g, (marker, name) => {
+          if (name in blocks) return blocks[name]
+          found.warn(`${design.page}/index.html has ${marker}, which nothing fills`)
+          return ''
+        })
+        found.checkLinks(out)
+        found.settle()
+        return out
+      },
+    },
+  }
+}
+
 // Copy the hosts from a linked page's ol.sites onto its /start link as
 // data-opens in dev and production. This lets the prompt find Invest
 // by "kite". /downloads keeps its sites in the browser.
@@ -558,6 +598,7 @@ export default defineConfig({
         },
       },
     },
+    portfolio(),
     buildStamps(),
     kannadaNote(),
     referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),

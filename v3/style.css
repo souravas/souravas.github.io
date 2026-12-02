@@ -240,9 +240,8 @@ strong { font-weight: 640; color: var(--ink); }
 
 .amber { color: var(--amber); }
 .ok-tag { color: var(--ok); font-weight: 560; }
-.dim { color: var(--ink-2); }
 
-/* ---------- Atmosphere: grid, scanlines, sweep ---------- */
+/* ---------- Atmosphere: grid and scanlines (both still) ---------- */
 .grid-bg {
   position: fixed;
   inset: 0;
@@ -269,21 +268,6 @@ strong { font-weight: 640; color: var(--ink); }
   opacity: 0.22;
 }
 
-.sweep {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  height: 18vh;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--ok-soft) 50%, transparent);
-  opacity: 0.5;
-  animation: sweep-down 16s linear infinite;
-}
-@keyframes sweep-down {
-  from { transform: translateY(-25vh); }
-  to { transform: translateY(115vh); }
-}
 
 /* ---------- Scroll progress ---------- */
 .progress {
@@ -337,10 +321,7 @@ strong { font-weight: 640; color: var(--ink); }
   height: 2px;
   margin-left: 3px;
   background: var(--ok);
-  animation: blink 1.1s steps(1) infinite;
 }
-
-@keyframes blink { 50% { opacity: 0; } }
 
 .nav {
   display: flex;
@@ -418,13 +399,7 @@ strong { font-weight: 640; color: var(--ink); }
   letter-spacing: 0.07em;
   color: var(--ink-2);
 }
-.boot-line .ok-tag { animation: led-pulse 2.4s ease-in-out infinite; }
 .boot-sep { margin-inline: 0.6em; }
-
-@keyframes led-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
 
 .hero-grid {
   display: grid;
@@ -434,15 +409,18 @@ strong { font-weight: 640; color: var(--ink); }
   margin-top: 1.4rem;
 }
 
+/* The hero leads with the role (the console bar carries the name). */
 .sysname {
   font-family: var(--disp);
   font-weight: 700;
-  font-size: clamp(3.4rem, 10.5vw, 7.8rem);
-  line-height: 0.95;
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  line-height: 1.05;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+  text-wrap: balance;
   text-shadow: 0 0 32px var(--glow);
 }
+.sysname em { font-style: normal; color: var(--ok); }
 .cursor-block {
   display: inline-block;
   width: 0.11em;
@@ -450,16 +428,8 @@ strong { font-weight: 640; color: var(--ink); }
   margin-left: 0.1em;
   background: var(--ok);
   box-shadow: 0 0 18px var(--glow);
-  animation: blink 1.1s steps(1) infinite;
 }
 
-.role-line {
-  margin-top: 0.9rem;
-  font-size: clamp(0.78rem, 1.6vw, 0.92rem);
-  font-weight: 560;
-  letter-spacing: 0.14em;
-  color: var(--ok);
-}
 
 .lead {
   max-width: 56ch;
@@ -606,7 +576,6 @@ strong { font-weight: 640; color: var(--ink); }
   border-radius: 50%;
   background: var(--ok);
   box-shadow: 0 0 8px var(--glow);
-  animation: led-pulse 1.6s ease-in-out infinite;
 }
 
 .feed figcaption {
@@ -642,70 +611,6 @@ strong { font-weight: 640; color: var(--ink); }
 }
 .channels a:hover { color: var(--ok); border-bottom-color: var(--ok); }
 
-/* Hero load sequence */
-@media (prefers-reduced-motion: no-preference) {
-  .boot-line, .sysname, .role-line, .hero-cta, .stats, .feed, .hero .channels {
-    animation: rise 0.65s cubic-bezier(0.22, 0.8, 0.3, 1) both;
-  }
-  .sysname { animation-delay: 80ms; }
-  .role-line { animation-delay: 160ms; }
-  .hero-cta { animation-delay: 320ms; }
-  .stats { animation-delay: 400ms; }
-  .feed { animation-delay: 260ms; }
-  .hero .channels { animation-delay: 480ms; }
-}
-@keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- Telemetry stream ---------- */
-.stream {
-  display: flex;
-  align-items: stretch;
-  border-block: 1px solid var(--line-soft);
-  background: color-mix(in srgb, var(--panel) 65%, transparent);
-}
-.stream-tag {
-  display: flex;
-  align-items: center;
-  padding: 0.55em 1.1em;
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ok);
-  border-right: 1px solid var(--line-soft);
-  white-space: nowrap;
-}
-.stream-window { flex: 1; overflow: hidden; }
-.stream-track {
-  display: flex;
-  width: max-content;
-  animation: roll 32s linear infinite;
-  animation-play-state: paused;
-}
-.stream.is-rolling .stream-track { animation-play-state: running; }
-@keyframes roll { to { transform: translateX(-50%); } }
-
-.stream-copy {
-  display: flex;
-  flex-shrink: 0;
-}
-.stream-copy li {
-  padding: 0.55em 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.stream-copy li::after {
-  content: '▮';
-  margin-inline: 1.4em;
-  color: var(--ok);
-  opacity: 0.45;
-  font-size: 0.6em;
-}
 
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(4rem, 9vh, 6.5rem); }
@@ -752,7 +657,6 @@ strong { font-weight: 640; color: var(--ink); }
 .status-led.ok {
   background: var(--ok);
   box-shadow: 0 0 8px var(--glow);
-  animation: led-pulse 2.4s ease-in-out infinite;
 }
 
 /* ---------- SYS.01 Profile ---------- */
@@ -1127,7 +1031,6 @@ strong { font-weight: 640; color: var(--ink); }
   margin-left: 0.25em;
   vertical-align: text-bottom;
   background: var(--ok);
-  animation: blink 1.1s steps(1) infinite;
 }
 
 .contact-form .row {
@@ -1232,7 +1135,7 @@ strong { font-weight: 640; color: var(--ink); }
   letter-spacing: 0.06em;
   color: var(--ink-2);
 }
-#footer-time { white-space: nowrap; }
+.foot [data-ist] { white-space: nowrap; }
 .foot-links { display: flex; gap: 1.6rem; }
 .foot a {
   color: var(--ink-2);
@@ -1241,22 +1144,6 @@ strong { font-weight: 640; color: var(--ink); }
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 .foot a:hover { color: var(--ok); border-bottom-color: var(--ok); }
-
-/* ---------- HUD (cursor telemetry) ---------- */
-.hud {
-  position: fixed;
-  left: 0.9rem;
-  bottom: 0.8rem;
-  z-index: 65;
-  display: none;
-  gap: 1.1em;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  color: color-mix(in srgb, var(--ink-2) 75%, transparent);
-  pointer-events: none;
-}
-.hud.hud-on { display: flex; }
-.hud span::first-letter { color: var(--ok); }
 
 /* ---------- Back to top ---------- */
 .back-to-top {
@@ -1279,7 +1166,7 @@ strong { font-weight: 640; color: var(--ink); }
   transform: translateY(8px);
   transition: opacity 0.25s ease, transform 0.25s ease, color 0.2s ease, border-color 0.2s ease;
 }
-.back-to-top.show {
+.back-to-top.is-visible {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -1301,7 +1188,6 @@ strong { font-weight: 640; color: var(--ink); }
   .svc-a, .svc-b, .svc-c, .svc-d { grid-column: span 12; }
   .audits { grid-template-columns: 1fr; }
   .boot-seq { grid-template-columns: 1fr; }
-  .hud { display: none !important; }
 }
 
 @media (max-width: 920px) {
@@ -1344,7 +1230,6 @@ strong { font-weight: 640; color: var(--ink); }
   .stats li { min-width: 0; padding: 0.75rem 0.8rem; }
   .stat-num { font-size: 1.5rem; }
   .stat-lbl { letter-spacing: 0.08em; }
-  .stream-tag { display: none; }
   .channels { flex-direction: column; gap: 0.65rem; }
   .back-to-top { display: none; }
 }
@@ -1357,6 +1242,4 @@ strong { font-weight: 640; color: var(--ink); }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .sweep { display: none; }
-  .stream-track { animation: none; }
 }

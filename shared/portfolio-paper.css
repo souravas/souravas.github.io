@@ -1,3 +1,7 @@
+/* What Postmark (v4) and Sunday (v5) share: the sections, the contact form,
+   the footer and the theme switch. Each design sets its colours (light,
+   and dark under [data-theme=dark]) and its cover in its own style.css,
+   which imports this first. */
 @import './portfolio-type.css';
 
 @font-face {
@@ -7,14 +11,48 @@
   font-display: swap;
 }
 
+/* Inter Tight's stand-in while it loads (font-display: swap shows it first
+   on a visit without the font cached). Plain Arial runs 5% wider, so on a
+   phone the nav and the hero's two links took another line, and the page
+   under them jumped when the font arrived (CLS 0.06 to 0.08). Arial,
+   scaled to Inter Tight's width with its ascent and descent, takes the
+   same room. The sizes were measured in the browser on the strings whose
+   wrap matters most: the nav (regular) and the hero's links (600, against
+   Arial Bold). The range is exactly what the font's file covers, so a sign
+   it lacks (∞, ₹, →) is still drawn full size by the plain fallbacks. Arial
+   is on Windows, macOS and iOS; Android, without it, falls through to its
+   own sans-serif, as before. Redo the numbers if the font changes. */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  font-weight: 100 500;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 95.3%;
+  ascent-override: 101.7%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 94.2%;
+  ascent-override: 102.9%;
+  descent-override: 25.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
 :root {
   --serif: 'Newsreader', 'Newsreader Fallback', 'Newsreader Fallback Noto', Georgia, serif;
-  --sans: 'Inter Tight', Arial, sans-serif;
+  --sans: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif;
   --mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', 'IBM Plex Mono Fallback Menlo', 'IBM Plex Mono Fallback Droid', Consolas, monospace;
   --display: var(--serif);
   --gutter: clamp(1.15rem, 5.3vw, 6rem);
   scroll-padding-top: 1rem;
+  color-scheme: light;
 }
+:root[data-theme='dark'] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
 a { color: inherit; text-underline-offset: .22em; }
@@ -40,6 +78,13 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .contents a { text-decoration: none; }
 .contents a:hover, .footer nav a:hover { text-decoration: underline; }
 .contents .resume { margin-inline-start: auto; text-decoration: underline; }
+/* The theme switch reads like the links beside it and names the theme it
+   switches to. It needs the script, so it waits for it to mark the page. */
+.theme-toggle { padding: 0; border: 0; background: none; color: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.theme-toggle:hover { color: var(--accent); }
+:root[data-theme='light'] .theme-word::after { content: attr(data-light); }
+:root[data-theme='dark'] .theme-word::after { content: attr(data-dark); }
+:root:not([data-theme]) .theme-toggle { display: none; }
 .kicker { color: var(--accent); }
 .intro { max-width: 54ch; text-wrap: pretty; }
 .actions { gap: 1.55rem; flex-wrap: wrap; }
@@ -101,6 +146,11 @@ textarea { resize: vertical; }
   .about-grid .kv { grid-column: 1/-1; }
 }
 @media (max-width: 44rem) {
+  /* The nav fills its one line on a phone, so the theme switch moves up
+     to the masthead's corner, level with the name (each design sets
+     --toggle-top). */
+  .mast { position: relative; }
+  .theme-toggle { position: absolute; top: var(--toggle-top, 1.2rem); right: 0; }
   .contents { gap: .65rem; justify-content: space-between; }
   .contents a { font-size: .875rem; }
   .contents .resume { margin-left: 0; }
@@ -115,7 +165,7 @@ textarea { resize: vertical; }
   .footer { display: grid; gap: .85rem; }
 }
 
-.design-label { font: .8125rem var(--mono); color: var(--soft); }
+.design-switch-label { font: .8125rem var(--mono); color: var(--soft); }
 .footer [aria-current="page"] { color: var(--accent); font-weight: 650; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

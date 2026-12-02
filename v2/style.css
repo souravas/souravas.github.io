@@ -30,9 +30,9 @@
 
    Big Shoulders narrows as it lightens and a local font does not, so it
    has a stand-in for each weight: Impact (Windows, macOS), else Arial
-   Bold (iOS), else Roboto (Android). The name, SOURAV, has an Impact
-   stand-in of its own (--disp-name): those six letters run wide in
-   Impact, and at the scale that fits the titles the nameplate came out
+   Bold (iOS), else Roboto (Android). The name, SOURAV, in the masthead
+   has an Impact stand-in of its own (--disp-name): those six letters
+   run wide in Impact, and at the scale that fits the titles it came out
    7% too wide. Newsreader is all but Times New Roman's width; on Android
    it is Noto Serif. Plex Mono is 0.6em a character, so Consolas (0.55em),
    Menlo and Droid Sans Mono match it exactly once scaled. A font that is
@@ -248,17 +248,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 
-/* ---------- Atmosphere: grain + margin rails ---------- */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.42;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-}
-
+/* ---------- Margin rails ---------- */
 .rails { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
 .rails::before, .rails::after {
   content: '';
@@ -381,36 +371,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   height: 7px;
   border-radius: 50%;
   background: var(--acc);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--acc) 55%, transparent);
-  animation: pulse 2.2s ease-out infinite;
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acc) 55%, transparent); }
-  70% { box-shadow: 0 0 0 9px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent);
 }
 
-.nameplate {
-  font-family: var(--disp-name);
+/* The front page leads with the role, in the section titles' display
+   caps (the masthead carries the name), over the broadsheet's
+   thick-thin Oxford rule. */
+.headline {
+  margin-top: clamp(1rem, 2.4vw, 1.75rem);
+  font-family: var(--disp);
   font-weight: 800;
-  font-size: clamp(4.6rem, 17.5vw, 14.5rem);
-  line-height: 0.92;
-  letter-spacing: 0.005em;
-  margin: 0.02em 0 0;
+  font-size: clamp(2.5rem, 5.6vw, 4.9rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
-/* Oxford rule: the classic thick-thin pair under a broadsheet nameplate */
-.nameplate::after {
+.headline em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 460;
+  font-size: 0.92em;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--acc);
+}
+.headline::after {
   content: '';
   display: block;
   height: 4px;
-  margin-top: 0.045em;
+  margin-top: clamp(0.9rem, 1.8vw, 1.4rem);
   border-top: 3px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
-.np-clip { display: block; overflow: hidden; }
-.np-line { display: block; transform: translateY(108%); animation: np-rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s forwards; }
-.np-dot { color: var(--acc); }
-@keyframes np-rise { to { transform: translateY(0); } }
 
 .hero-grid {
   display: grid;
@@ -435,8 +428,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   flex-wrap: wrap;
   gap: 0.8rem;
   margin-top: 1.8rem;
-  opacity: 0;
-  animation: fade-rise 0.7s ease 0.6s forwards;
 }
 
 .btn {
@@ -464,8 +455,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin-top: 2.2rem;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  opacity: 0;
-  animation: fade-rise 0.7s ease 0.72s forwards;
 }
 .hero-stats li {
   flex: 1;
@@ -483,8 +472,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   flex-wrap: wrap;
   gap: 0.4rem 1.4rem;
   margin-top: 1.3rem;
-  opacity: 0;
-  animation: fade-rise 0.7s ease 0.84s forwards;
 }
 .hero-socials a {
   text-decoration: none;
@@ -493,7 +480,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero-socials a:hover { color: var(--acc); }
 
-.hero-fig { margin: 0; opacity: 0; animation: fade-rise 0.8s ease 0.55s forwards; }
+.hero-fig { margin: 0; }
 .fig-frame {
   position: relative;
   border: 1px solid var(--rule);
@@ -555,43 +542,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--paper);
   mix-blend-mode: var(--stamp-blend);
   rotate: 7deg;
-  opacity: 0;
-  animation: stamp-in 0.45s cubic-bezier(0.25, 1.4, 0.45, 1) 1.15s forwards;
 }
-@keyframes stamp-in {
-  0% { opacity: 0; scale: 2; }
-  55% { opacity: 1; scale: 0.93; }
-  100% { opacity: 1; scale: 1; }
-}
-
-@keyframes fade-rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- Spec tape (marquee) ---------- */
-.tape {
-  margin-top: clamp(2.5rem, 6vh, 4rem);
-  border-block: 1px solid var(--rule);
-  overflow: hidden;
-}
-.tape-track {
-  display: flex;
-  width: max-content;
-  animation: tape-roll 30s linear infinite;
-}
-/* JS pauses the roll while the tape is off screen; no-JS keeps it rolling */
-html:not(.no-js) .tape:not(.is-rolling) .tape-track { animation-play-state: paused; }
-.tape:hover .tape-track { animation-play-state: paused; }
-.tape-copy { display: flex; }
-.tape-copy li {
-  padding: 0.85rem 0;
-  white-space: nowrap;
-  font-size: 0.76rem;
-  color: var(--ink);
-}
-.tape-copy li::after { content: '⁄'; margin-inline: 1.6rem; color: var(--acc); }
-@keyframes tape-roll { to { transform: translateX(-50%); } }
 
 /* ---------- Sections ---------- */
 .section { padding-top: clamp(4.5rem, 11vh, 7.5rem); }
@@ -872,24 +823,6 @@ html:not(.no-js) .tape:not(.is-rolling) .tape-track { animation-play-state: paus
 
 /* ---------- Colophon ---------- */
 .colophon { margin-top: clamp(5rem, 12vh, 8.5rem); }
-.foot-mark {
-  display: block;
-  text-align: center;
-  font-family: var(--disp-name);
-  font-weight: 800;
-  font-size: clamp(5rem, 21vw, 19rem);
-  line-height: 0.86;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--rule);
-  transition: color 0.45s ease, -webkit-text-stroke-color 0.45s ease;
-}
-.foot-mark:hover { color: var(--acc); -webkit-text-stroke-color: var(--acc); }
-@supports not (-webkit-text-stroke: 1px black) {
-  .foot-mark { color: var(--rule); }
-  .foot-mark:hover { color: var(--acc); }
-}
 .ds-row { padding-block: 1.1rem 0; }
 .design-switch {
   display: flex; flex-wrap: wrap; align-items: center;
@@ -1014,24 +947,16 @@ html:not(.no-js) .tape:not(.is-rolling) .tape-track { animation-play-state: paus
     --band-ink: #111;
     --band-acc: #b33513;
   }
-  .grain, .rails, .progress, .m-actions, .tape, .hero-cta, .contact-form { display: none; }
+  .rails, .progress, .m-actions, .hero-cta, .contact-form { display: none; }
   .masthead { position: static; background: none; }
   .band { border-block: 2px solid #111; }
   .band-cell + .band-cell { border-color: #ccc; }
-  .np-line { animation: none; transform: none; }
-  .hero-stats, .hero-socials, .hero-fig, .stamp { animation: none; opacity: 1; }
   .section, .entry { break-inside: avoid-page; }
-  .colophon .foot-mark { display: none; }
 }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .np-line { animation: none; transform: none; }
-  .hero-cta, .hero-stats, .hero-socials, .hero-fig { animation: none; opacity: 1; }
-  .stamp { animation: none; opacity: 1; }
-  .live-dot { animation: none; }
-  .tape-track { animation: none; }
   ::view-transition-new(root) { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

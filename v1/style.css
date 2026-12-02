@@ -109,11 +109,6 @@
   --selection: rgba(184, 177, 255, 0.35);
   --grad-accent: linear-gradient(110deg, var(--accent-2), var(--accent) 60%, var(--accent-3));
 
-  /* Aurora */
-  --aurora-a: rgba(135, 229, 255, 0.32);
-  --aurora-b: rgba(184, 177, 255, 0.32);
-  --aurora-c: rgba(255, 208, 155, 0.20);
-
   /* Type */
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Instrument Serif", "Instrument Serif Fallback", "Instrument Serif Fallback Noto", ui-serif, Georgia, "Times New Roman", serif;
@@ -142,9 +137,6 @@
   --accent-3: #b15a00;        /* burnt */
   --accent-ink: #ffffff;
   --selection: rgba(91, 72, 255, 0.20);
-  --aurora-a: rgba(91, 72, 255, 0.18);
-  --aurora-b: rgba(10, 138, 167, 0.18);
-  --aurora-c: rgba(177, 90, 0, 0.12);
   --shadow-soft: 0 1px 0 rgba(255,255,255,0.6) inset, 0 30px 60px rgba(15,15,30,0.08);
 }
 
@@ -175,62 +167,6 @@ body {
 ::selection { background: var(--selection); color: var(--text); }
 
 img, svg, video { max-width: 100%; height: auto; display: block; }
-
-/* ---------- ATMOSPHERE: aurora, grain, cursor glow ---------- */
-.aurora {
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: -2;
-  overflow: hidden;
-  opacity: .9;
-}
-/* The blobs are radial gradients rather than blur()-ed discs: the spans
-   animate continuously, and a filter on the parent would force the blur to
-   be re-evaluated every frame. Gradients keep the drift compositor-only. */
-.aurora span {
-  position: absolute;
-  width: 60vmax; height: 60vmax;
-  background: radial-gradient(closest-side, var(--blob) 30%, transparent);
-  mix-blend-mode: screen;
-  animation: drift 22s ease-in-out infinite;
-}
-[data-theme="light"] .aurora span { mix-blend-mode: multiply; }
-.aurora-a { --blob: var(--aurora-a); top: -20vmax; left: -20vmax; }
-.aurora-b { --blob: var(--aurora-b); top: -10vmax; right: -25vmax; animation-delay: -7s; animation-duration: 28s; }
-.aurora-c { --blob: var(--aurora-c); bottom: -30vmax; left: 10vmax; animation-delay: -14s; animation-duration: 34s; }
-.is-bg-paused .aurora span { animation-play-state: paused; }
-
-@keyframes drift {
-  0%, 100% { transform: translate3d(0,0,0) scale(1); }
-  50% { transform: translate3d(4vmax, -3vmax, 0) scale(1.08); }
-}
-
-.grain {
-  position: fixed; inset: 0; pointer-events: none; z-index: -1;
-  opacity: .035;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  mix-blend-mode: overlay;
-}
-
-.cursor-glow {
-  position: fixed; top: 0; left: 0;
-  width: 360px; height: 360px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 28%, transparent), transparent 70%);
-  transform: translate3d(-9999px, -9999px, 0);
-  transition: opacity .3s var(--ease);
-  opacity: 0;
-}
-@media (pointer: fine) {
-  .cursor-glow { opacity: 1; will-change: transform; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .aurora { display: none; }
-}
-@media (max-width: 600px) {
-  .aurora, .grain { display: none; }
-}
 
 /* ---------- SCROLL PROGRESS ---------- */
 .scroll-progress {
@@ -492,12 +428,6 @@ a:hover { color: var(--accent); }
   width: 8px; height: 8px; border-radius: 50%;
   background: #34d399;
   box-shadow: 0 0 0 4px rgba(52, 211, 153, .18);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-.is-bg-paused .status-dot { animation-play-state: paused; }
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(52, 211, 153, .18); }
-  50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
 }
 
 .hero .lead { margin-top: 1.6rem; max-width: 62ch; }
@@ -612,48 +542,6 @@ a:hover { color: var(--accent); }
 }
 .social-link:hover { color: var(--accent); }
 
-/* ---------- TICKER ---------- */
-/* Full-bleed marquee of craft keywords. Two identical copies and a -50%
-   translate make the loop seamless; the animation is transform-only so it
-   stays on the compositor. Decorative — the wrapper is aria-hidden. */
-.ticker {
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  padding-block: .8rem;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker-scroll 48s linear infinite;
-}
-.ticker-copy {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; align-items: center;
-}
-.ticker-copy li {
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: .78rem;
-  letter-spacing: .08em;
-  text-transform: lowercase;
-  color: var(--muted);
-}
-.ticker-copy li::after {
-  content: "·";
-  margin-inline: 2.5ch;
-  color: var(--accent);
-  opacity: .75;
-}
-@keyframes ticker-scroll {
-  to { transform: translateX(-50%); }
-}
-.is-bg-paused .ticker-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-}
-
 /* ---------- ABOUT ---------- */
 .about-grid {
   display: grid;
@@ -688,8 +576,8 @@ a:hover { color: var(--accent); }
 
 /* ---------- TIMELINE ---------- */
 /* A real spine: one continuous rail on the list, one node per role. The
-   current role's node is filled and pulses. Cards must not clip (no
-   overflow:hidden) so the nodes can sit out on the rail. */
+   current role's node is filled. Cards must not clip (no overflow:hidden)
+   so the nodes can sit out on the rail. */
 .timeline {
   --rail: clamp(1.6rem, 3.5vw, 2.4rem);
   list-style: none; margin: 0;
@@ -725,14 +613,6 @@ a:hover { color: var(--accent); }
   border: 2px solid var(--accent);
 }
 .t-item:first-child::before { background: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .t-item:first-child::before { animation: node-pulse 2.6s ease-in-out infinite; }
-  .is-bg-paused .t-item:first-child::before { animation-play-state: paused; }
-}
-@keyframes node-pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 40%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 8px transparent; }
-}
 .t-item:hover {
   border-color: var(--line-strong);
   transform: translateY(-2px);
@@ -967,45 +847,13 @@ textarea { resize: vertical; min-height: 140px; }
 /* ---------- FOOTER ---------- */
 .site-footer {
   border-top: 1px solid var(--line);
-  padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem;
+  padding-block: clamp(1.75rem, 4vw, 2.5rem) 2rem;
   margin-top: 4rem;
-}
-/* Closing wordmark: outlined serif at display scale, echoing the brand mark.
-   The gradient lives in a clipped background at 0% width so hover sweeps the
-   fill in from the left; the trailing dot stays solid accent, mirroring the
-   nav's brand-dot. */
-.foot-mark {
-  display: block;
-  width: fit-content;
-  font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 18vw, 11rem);
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--text) 30%, transparent);
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  background-size: 0% 100%;
-  background-repeat: no-repeat;
-  transition: background-size .7s var(--ease);
-  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
-}
-.foot-mark:hover,
-.foot-mark:focus-visible {
-  color: transparent;
-  background-size: 100% 100%;
-}
-.foot-mark-dot {
-  color: var(--accent);
-  -webkit-text-stroke-width: 0;
 }
 .ds-row { margin-bottom: 1.25rem; }
 .design-switch {
   display: flex; flex-wrap: wrap; align-items: center;
   gap: .6rem;
-  border-top: 1px solid var(--line);
-  padding-top: 1.25rem;
 }
 .design-switch-label {
   font-family: var(--font-mono);

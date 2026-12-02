@@ -1,0 +1,5 @@
+# Systems Ledger
+
+`/v2/` is the portfolio as a technical broadsheet: paper and ink, hairline rules, condensed display caps (Big Shoulders), Newsreader text, Plex Mono marginalia and vermillion accents. The front page leads with the role as its headline, over the thick-thin Oxford rule; the masthead carries the name.
+
+`render.js` renders the sections from the shared résumé (`shared/portfolio/resume.js`): the ledger of work, the band of outcomes (the résumé's `outcomes`), the bill of materials, the record rows and the contact form. `index.html` has the masthead, hero and colophon. `style.css` is the design, with its fonts in `fonts/` and the stand-ins measured for them; the masthead's SOURAV has a stand-in of its own. `main.js` calls the shared menu, scroll state and count-up.

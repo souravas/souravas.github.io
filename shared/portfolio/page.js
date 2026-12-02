@@ -1,0 +1,326 @@
+// What the five portfolio designs do in the browser, in one place. v4 and
+// v5 load this file as their script; v1–v3 import it from their main.js,
+// which also calls the helpers it exports for their menus, scroll state
+// and counters. Loading it runs what every design has: the theme switch,
+// the footer's year and India time, the contact form, the résumé prefetch
+// and the focus fix for links that open a new tab.
+
+const root = document.documentElement;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Theme switch ---------- */
+// The button with id themeToggle switches light and dark. The choice is
+// saved as "theme", which every design reads before it paints
+// (theme-head.js), and the browser's theme-color follows the meta tag's
+// data-light and data-dark. A design may animate the switch with view
+// transitions: --vt-x, --vt-y and --vt-r give the button's centre and the
+// distance to the farthest corner, for a wipe that grows from it.
+(() => {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const show = () => btn.setAttribute("aria-pressed", root.dataset.theme === "light" ? "true" : "false");
+  show();
+
+  btn.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    const run = () => {
+      root.dataset.theme = next;
+      root.style.colorScheme = next;
+      if (meta && meta.dataset[next]) meta.content = meta.dataset[next];
+      show();
+      // Storage can be blocked (site data off, some private modes); the
+      // theme still switches, it just isn't remembered.
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+    };
+    if (document.startViewTransition && !reduceMotion) {
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      root.style.setProperty("--vt-x", `${x}px`);
+      root.style.setProperty("--vt-y", `${y}px`);
+      root.style.setProperty("--vt-r", `${Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)))}px`);
+      document.startViewTransition(run);
+    } else {
+      run();
+    }
+    setTimeout(() => btn.blur(), 150);
+  });
+})();
+
+/* ---------- Footer year and the time in India ---------- */
+// Every element with data-ist shows the time in India (where Sourav is),
+// after the prefix its data-ist gives, and the footer's year stays current
+// past the build's.
+(() => {
+  const year = document.getElementById("footer-year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const clocks = document.querySelectorAll("[data-ist]");
+  if (!clocks.length || typeof Intl === "undefined") return;
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
+  const tick = () => {
+    const time = fmt.format(new Date());
+    for (const el of clocks) el.textContent = `${el.dataset.ist}${time} IST`;
+  };
+  tick();
+  setInterval(() => {
+    if (!document.hidden) tick();
+  }, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tick();
+  });
+})();
+
+/* ---------- Contact form (Formspree, mail app fallback) ---------- */
+// Posts to Formspree and says so on the button; if that fails, opens the
+// visitor's mail app with the message filled in, to the form's
+// data-email. A design can word the button's progress with data-sending
+// and data-sent.
+(() => {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  const button = form.querySelector('button[type="submit"]');
+  const label = button ? button.querySelector("span") : null;
+  const labelText = label ? label.textContent : "";
+  const words = { sending: "Sending…", sent: "Message sent ✓", opening: "Opening your mail app…", ...form.dataset };
+  let labelTimer = 0;
+
+  const setLabel = (text, revertAfter) => {
+    if (!label) return;
+    clearTimeout(labelTimer);
+    label.textContent = text;
+    if (revertAfter) labelTimer = setTimeout(() => (label.textContent = labelText), revertAfter);
+  };
+
+  const mailApp = (name, email, msg) => {
+    const subject = encodeURIComponent(`Website contact from ${name}`);
+    const body = encodeURIComponent(`From: ${name} <${email}>\n\n${msg}`);
+    // Through a synthetic <a>, so a device without a mail handler does
+    // what its system does with mailto: links instead of leaving the page.
+    const a = document.createElement("a");
+    a.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+    a.rel = "noopener";
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setLabel(words.opening, 2600);
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const name = (data.get("name") || "").toString().trim();
+    const email = (data.get("email") || "").toString().trim();
+    const msg = (data.get("message") || "").toString().trim();
+    data.set("_subject", `Website contact from ${name}`);
+
+    if (button) button.disabled = true;
+    setLabel(words.sending);
+    try {
+      const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      form.reset();
+      setLabel(words.sent, 4000);
+    } catch {
+      mailApp(name, email, msg);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+})();
+
+/* ---------- Résumé prefetch on intent ---------- */
+(() => {
+  const targets = document.querySelectorAll('a[href$="resume.pdf"]');
+  if (!targets.length) return;
+  let done = false;
+  const prefetch = () => {
+    if (done) return;
+    done = true;
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "document";
+    link.href = targets[0].getAttribute("href");
+    document.head.appendChild(link);
+  };
+  for (const el of targets) {
+    el.addEventListener("pointerenter", prefetch, { once: true });
+    el.addEventListener("focus", prefetch, { once: true });
+    el.addEventListener("touchstart", prefetch, { once: true, passive: true });
+  }
+})();
+
+/* ---------- Drop the focus ring after opening an external link ---------- */
+// Coming back from a link that opened a new tab, the link would still show
+// its focus ring.
+(() => {
+  const isExternal = (a) => a && (a.hasAttribute("target") || /^https?:\/\//i.test(a.getAttribute("href") || ""));
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (isExternal(link)) setTimeout(() => link.blur(), 150);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    const el = document.activeElement;
+    if (el && el.tagName === "A" && isExternal(el)) el.blur();
+  });
+})();
+
+/* ---------- Menu on narrow screens ---------- */
+// The links (a selector) fold behind the button with id navToggle while
+// `query` matches. Closed, they are inert, so Tab skips them.
+export function mobileNav({ links: selector, query }) {
+  const toggle = document.getElementById("navToggle");
+  const links = document.querySelector(selector);
+  if (!toggle || !links) return;
+
+  const narrow = window.matchMedia(query);
+  const sync = () => {
+    links.inert = narrow.matches && !links.classList.contains("open");
+  };
+  sync();
+  narrow.addEventListener("change", sync);
+
+  const close = () => {
+    if (!links.classList.contains("open")) return;
+    links.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    sync();
+  };
+
+  toggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    sync();
+    if (open) links.querySelector("a")?.focus({ preventScroll: true });
+  });
+  links.addEventListener("click", (e) => {
+    if (e.target.closest("a")) close();
+  });
+  document.addEventListener("click", (e) => {
+    if (!toggle.contains(e.target) && !links.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && links.classList.contains("open")) {
+      close();
+      toggle.focus({ preventScroll: true });
+    }
+  });
+}
+
+/* ---------- Scroll state ---------- */
+// While the page scrolls: the header gets is-scrolled past the top, the
+// progress bar (a selector) fills, the back-to-top button (#back-to-top)
+// gets is-visible past `backToTopAfter`, and the nav link (in `links`) of
+// the section being read is marked current. Anchors stop below the
+// header: its height goes to --scroll-padding.
+export function scrollState({ header: headerSel, progress: progressSel, links: linksSel, backToTopAfter = 400 }) {
+  const header = document.querySelector(headerSel);
+  const progress = progressSel ? document.querySelector(progressSel) : null;
+  const backToTop = document.getElementById("back-to-top");
+  const navLinks = Array.from(document.querySelectorAll(`${linksSel} a[href^="#"]`));
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+  let headerOffset = 0;
+  const publishOffset = () => {
+    headerOffset = (header?.offsetHeight ?? 64) + 24;
+    root.style.setProperty("--scroll-padding", `${headerOffset}px`);
+  };
+  publishOffset();
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      header?.classList.toggle("is-scrolled", y > 8);
+      backToTop?.classList.toggle("is-visible", y > backToTopAfter);
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      }
+      // The current section is the last whose top has entered the upper
+      // third of the view below the header, so a short last section
+      // (Contact) lights up once it fills the screen, even when the page
+      // can't scroll its top up to the header.
+      const threshold = headerOffset + Math.max(80, (window.innerHeight - headerOffset) / 3);
+      let current = "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= threshold) current = section.id;
+      }
+      for (const a of navLinks) {
+        const active = a.getAttribute("href") === `#${current}`;
+        a.classList.toggle("is-active", active);
+        if (active) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      publishOffset();
+      onScroll();
+    }, 100);
+  });
+  onScroll();
+}
+
+/* ---------- Count-up ---------- */
+// Each figure matching `selector` ("−53%", "₹5L/mo") counts up to its
+// value once it scrolls into view; whatever is around the number stays.
+// The element keeps its final width throughout, so no text moves.
+export function countUp(selector, { duration = 1000, delay = 0 } = {}) {
+  if (reduceMotion || typeof IntersectionObserver === "undefined") return;
+  const figures = document.querySelectorAll(selector);
+  if (!figures.length) return;
+
+  const run = (el, before, target, decimals, after) => {
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      el.textContent = before + (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals) + after;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      io.unobserve(el);
+      const m = el.textContent.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
+      if (!m) continue;
+      const decimals = (m[2].split(".")[1] || "").length;
+      el.style.minWidth = `${el.offsetWidth}px`;
+      setTimeout(() => run(el, m[1], parseFloat(m[2]), decimals, m[3]), delay);
+    }
+  }, { threshold: 0.6 });
+  figures.forEach((el) => io.observe(el));
+}
+
+/* ---------- A note for whoever opens the console ---------- */
+export function colophon(title, line, { bg, fg }) {
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
+  idle(() => {
+    console.log(
+      `%c ${title} %c ${line}\n%c source → https://github.com/souravas/souravas.github.io`,
+      `background:${bg};color:${fg};font-weight:700;padding:2px 8px;border-radius:4px;font-family:monospace`,
+      "color:inherit;font-family:monospace",
+      `color:${bg};font-family:monospace`
+    );
+  });
+}
