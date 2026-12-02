@@ -8,3 +8,4 @@
 - The checks before every move are the checklist from the vault's *Want to Be 1000 in Chess* note, which stays the full reference.
 - From 62rem the checks and the puzzle stand in a column beside the ratings, and a 1536 × 725 window shows everything but the foot of the puzzle. The rating tiles wrap and widen to fill their row, so any number of them leaves no empty cell.
 - /chess has no service worker: all it shows but the checklist comes from the two sites.
+- /start's Chess key (alias `ch`) opens this page, the user's choice in December 2026; before, it opened Lichess practice and Chess.com, which the Play links here now do. The prompt finds the key by "chess" but no longer by "lichess", as it matches only the address a key opens.
