@@ -31,9 +31,33 @@
   outline-offset: 2px;
 }
 
-.diagram-view img {
+/* render.js draws each diagram into the page, painted with these custom
+   properties, so it takes the theme as a code box does and prints black on
+   white with the page. Its text takes the theme's text colours, which stay
+   readable on this ground. Its lines, outlines and fills mix the text into
+   the ground as the renderer does. --bg is the ground behind its labels,
+   here the box's rather than the page's. These are every colour the
+   renderer names. render.js lists them too (PAINTS) and fails the build
+   for a diagram painted with any other. */
+.diagram-view svg {
+  --bg: var(--code-bg);
+  --_text: var(--code);
+  --_text-sec: var(--body);
+  --_text-muted: var(--comment);
+  --_text-faint: var(--muted);
+  --_line: color-mix(in srgb, var(--code) 50%, var(--code-bg));
+  --_arrow: var(--accent);
+  --_node-fill: color-mix(in srgb, var(--code) 3%, var(--code-bg));
+  --_node-stroke: color-mix(in srgb, var(--code) 20%, var(--code-bg));
+  --_group-fill: var(--code-bg);
+  --_group-hdr: color-mix(in srgb, var(--code) 5%, var(--code-bg));
+  --_inner-stroke: color-mix(in srgb, var(--code) 12%, var(--code-bg));
+  --_key-badge: color-mix(in srgb, var(--code) 10%, var(--code-bg));
+
   display: block;
   margin-inline: auto;
+  /* The renderer sized each label for Arial. */
+  font-family: Arial, system-ui, sans-serif;
 }
 
 .diagram-source summary {
@@ -51,8 +75,9 @@
     break-inside: avoid;
   }
 
-  .diagram-view img {
+  .diagram-view svg {
     max-width: 100%;
+    height: auto;
   }
 
   .diagram-hint,
