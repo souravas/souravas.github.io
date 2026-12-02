@@ -136,6 +136,26 @@ self.addEventListener("activate", (event) => {
   if (RETIRED) event.waitUntil(Promise.all([caches.delete(CACHE), self.registration.unregister()]));
 });
 
+// Media players can request just a few bytes to open or seek in a clip.
+// The cache holds the complete MP3, including when the device is offline.
+async function audioRange(response, range) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+  if (!match || (!match[1] && !match[2])) return response;
+  const blob = await response.blob();
+  const from = match[1] ? Number(match[1]) : Math.max(0, blob.size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]) + 1, blob.size) : blob.size;
+  if (from >= end) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${blob.size}` } });
+  return new Response(blob.slice(from, end), {
+    status: 206,
+    headers: {
+      "Accept-Ranges": "bytes",
+      "Content-Type": "audio/mpeg",
+      "Content-Range": `bytes ${from}-${end - 1}/${blob.size}`,
+      "Content-Length": String(end - from),
+    },
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   if (RETIRED) return;
   const { request } = event;
@@ -148,7 +168,13 @@ self.addEventListener("fetch", (event) => {
   // ignoreVary: the page's module script is requested with an Origin
   // header the cached copy was stored without, so a Vary: Origin
   // response would never match.
-  event.respondWith(caches.match(request, { ignoreVary: true }).then((hit) => hit ?? fetch(request)));
+  event.respondWith(caches.match(request, { ignoreVary: true }).then((hit) => {
+    if (!hit) return fetch(request);
+    if (SCOPE === "/kannada" && url.pathname.endsWith(".mp3") && request.headers.has("Range")) {
+      return audioRange(hit, request.headers.get("Range"));
+    }
+    return hit;
+  }));
 });
 
 // A notification the page asked this worker to show (/pomodoro, on

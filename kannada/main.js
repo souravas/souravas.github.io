@@ -368,7 +368,7 @@ initToday({
 
 /* ---------- Hearing ----------
    With a Kannada voice on the device, a tap on any Kannada in the note
-   (a table cell, a word in the text, Lesson 1's letters) says it, and
+   (a table cell or a word in the text) says it, and
    the word lights while it does. In Cover, a tap that shows a cell says
    it, and the tap that hides it again says nothing. Start here says
    whether this device can. */
@@ -390,8 +390,8 @@ document.addEventListener("click", (e) => {
   if (!note) return;
   onVoice((ok) => {
     note.textContent = ok
-      ? "Tap any Kannada line to hear it in this device's Kannada voice, and a quiz says each answer as you show it. It is a machine's voice: right for the sounds, stiff for the tune."
-      : "This browser has no Kannada voice, so the page cannot read lines out here. Android has one in Google's speech engine (the Kannada voice may need downloading in the text-to-speech settings), and so does Edge on Windows.";
+      ? "Alongside the course recordings, you can tap Kannada text to hear this device’s synthesized voice."
+      : "Use the audio players to hear the course recordings. Each has a transcript you can open after listening.";
   });
 })();
 

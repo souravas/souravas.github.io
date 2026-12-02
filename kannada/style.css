@@ -177,13 +177,6 @@ summary .kn {
   white-space: nowrap;
 }
 
-/* Kannada script (Lesson 1's letters) reads small at the size that
-   suits the Latin letters beside it. */
-td [lang='kn'] {
-  font-size: 1.3em;
-  line-height: 1;
-}
-
 @media (min-width: 760px) {
   .part,
   .lesson,
@@ -392,6 +385,12 @@ td [lang='kn'] {
 
 .callout-body > :last-child {
   margin-bottom: 0;
+}
+
+.callout-listen audio {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
 }
 
 /* A table in a callout scrolls inside its box, edge to edge, rather

@@ -8,7 +8,6 @@
    ============================================================ */
 
 import { createHash } from 'node:crypto'
-import { toScript } from './script.js'
 
 // "## Lesson 12 — Numbers 1 to 100" is a lesson; its id is lesson-12.
 const LESSON_HEADING = /^Lesson (\d+) — (.+)$/
@@ -245,7 +244,7 @@ function plain(text, ctx, links) {
       return all.replace(/\d+/g, (n) => (ctx.lessons.has(Number(n)) ? `<a href="#lesson-${n}">${n}</a>` : n))
     })
   }
-  // Kannada script (Lesson 1's letters) is marked so it is read as Kannada.
+  // Mark any Kannada-script text for assistive technology.
   return html.replace(/\p{Script=Kannada}+(?:\s+\p{Script=Kannada}+)*/gu, (s) => `<span lang="kn">${s}</span>`)
 }
 
@@ -444,8 +443,8 @@ function cardData(ctx) {
    lessons do. A subdeck per lesson, Spoken Kannada::01 Sounds That
    Change the Meaning, can be studied in step with the page. A lesson's
    line is Basic and reversed, both ways; a checkpoint's is Basic, its
-   prompt to its answer. The back has the Kannada in the note's letters
-   and in script. The GUID is the card's id, so the file imported again
+   prompt to its answer. The back uses the course's pronunciation cues.
+   The GUID is the card's id, so the file imported again
    after the note changes updates the cards it already has. */
 
 const ankiField = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\t\n]/g, ' ')
@@ -461,7 +460,7 @@ function ankiDeck(ctx, data, titles) {
     const en = c.pair ? c.en.join(' / ') : c.hint ? `${c.en} (${c.hint})` : c.en
     const kn = c.pair ? c.kn.join(' / ') : c.kn
     const front = ankiField(en)
-    const back = `${ankiField(kn)}<br>${ankiField(toScript(kn.split(' \u2014 ')[0]))}`
+    const back = ankiField(kn)
     const deck = `Spoken Kannada::${pad(n)} ${titles.get(n) ?? `Lesson ${n}`}`
     const tags = ['spoken-kannada', `lesson-${pad(n)}`, ctx.lessonCards.get(n)?.say.includes(id) && 'say', test && 'test'].filter(Boolean).join(' ')
     const type = test ? 'Basic' : 'Basic (and reversed card)'
@@ -495,6 +494,10 @@ function renderHeading(block, ctx) {
 }
 
 function renderParagraph(block, ctx) {
+  // A standalone link to one of the course recordings stays playable in
+  // both reader views, even with JavaScript disabled. Vite bundles the MP3.
+  const audio = /^\[([^\]]+)\]\(audio\/([a-z0-9-]+\.mp3)\)$/.exec(block.text)
+  if (audio) return `<audio controls preload="none" aria-label="${escapeHtml(audio[1])}" src="/kannada/audio/${audio[2]}"></audio>`
   const { kannada, share } = weigh(block.text, ctx.lexicon)
   return `<p${kannada >= 5 && share >= 0.7 ? ' class="kn"' : ''}>${inline(block.text, ctx)}</p>`
 }
@@ -577,7 +580,8 @@ function renderCallout(block, ctx) {
   const body = block.body.map((b) => renderBlock(b, ctx)).join('\n')
   Object.assign(ctx, outer)
   const kind = /^[a-z]+$/.test(block.kind) ? ` callout-${block.kind}` : ''
-  if (!block.fold) return `<div class="callout${kind}"><p class="callout-title">${title}</p><div class="callout-body">${body}</div></div>`
+  const id = block.kind === 'listen' && ctx.lesson ? ` id="lesson-${ctx.lesson.n}-listen"` : ''
+  if (!block.fold) return `<div class="callout${kind}"${id}><p class="callout-title">${title}</p><div class="callout-body">${body}</div></div>`
   return `<details class="callout${kind}"${block.fold === '+' ? ' open' : ''}><summary>${title}</summary><div class="callout-body">${body}</div></details>`
 }
 

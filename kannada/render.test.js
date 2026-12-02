@@ -85,15 +85,29 @@ test("a lesson's cards are its own tables', its For later ones only drills", () 
   assert.doesNotMatch(html, /data-quiz="2"/)
 })
 
-test('the Anki deck has each lesson card once, in script too, under its id', () => {
+test('the Anki deck keeps each spoken phrase and its stable id', () => {
   const { anki } = render(NOTE)
   const rows = anki.split('\n').filter((line) => line && !line.startsWith('#'))
   assert.equal(rows.length, 3)
-  assert.equal(rows[0], 'hello\tnamaskaara<br>ನಮಸ್ಕಾರ\tSpoken Kannada::01 Greetings\tspoken-kannada lesson-01 say\tkg-37ec14b940\tBasic (and reversed card)')
+  assert.equal(rows[0], 'hello\tnamaskaara\tSpoken Kannada::01 Greetings\tspoken-kannada lesson-01 say\tkg-37ec14b940\tBasic (and reversed card)')
 })
 
 test('the note itself renders with nothing to warn about', () => {
   const { cards, warnings } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
   assert.deepEqual(warnings, [])
   assert.ok(Object.keys(cards.cards).length > 1000)
+})
+
+test('listening practice opens from day one and each player has a local MP3 and a folded transcript', () => {
+  const { html } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
+  assert.match(html, /id="lesson-1-listen"/)
+  for (const lesson of html.split('<section class="lesson">').slice(1)) {
+    if (!lesson.includes('class="callout callout-listen"')) continue
+    const n = lesson.match(/^\s*<h3 id="lesson-(\d+)"/)[1]
+    assert.ok(lesson.includes(`id="lesson-${n}-listen"`))
+    const clip = lesson.match(/<audio controls preload="none" aria-label="[^"]+" src="\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/)
+    assert.ok(clip, `missing player in lesson ${n}`)
+    assert.ok(readFileSync(new URL(clip[1], import.meta.url)).length > 0)
+    assert.match(lesson.slice(clip.index), /<details[^>]*><summary>Transcript and answer<\/summary>/)
+  }
 })

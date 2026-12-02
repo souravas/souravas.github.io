@@ -10,23 +10,21 @@ created: 2026-08-19
 
 # Overview
 
-These 89 lessons cover spoken Bangalore Kannada, from pronunciation to everyday conversation and listening at full speed.
+Start with Lesson 1 to practise everyday spoken Kannada in Bengaluru. Each listening exercise gives you a question to answer aloud. Play the clip, try your answer, then check it against the model.
 
-Three blocks. **Beginner** is Lesson 1 to Lesson 33: the sounds, the pronouns, the possessives, the numbers, the three tenses and the two ways to ask a question. **Intermediate** is Lesson 34 to Lesson 69: the grammar that turns words into sentences, the vocabulary lists, and the situations you actually stand in. **Advanced** is Lesson 70 to Lesson 89: the helper verbs, the emphasis endings and the listening habits that separate a finished course from a person who lives here.
+- **Beginner, Lessons 1 to 33.** Introduce yourself, understand a price, ask for directions and talk about yesterday and tomorrow.
+- **Intermediate, Lessons 34 to 69.** Handle a purchase, a phone call or a change of plan. Practise asking for clarification when a reply comes too fast.
+- **Advanced, Lessons 70 to 89.** Follow connected speech, retell what someone said and explain an event in your own words.
 
-The goal is narrow: speak Kannada, and understand Kannada spoken at full speed. Reading the script is not a goal, so there is no alphabet lesson below. Lesson 1 covers the sounds you have to hear and say, with the Kannada letter beside each one, and Lesson 68 covers the contractions that make a full-speed sentence sound like a wall.
+The examples use English letters as pronunciation cues. When someone hands you something, you might hear `tagOLi` (here you go). Say it yourself as you pass something back.
 
-Everything is spoken Bangalore Kannada — `tagOLi` rather than the written `tegedukoLLi` — with the written form named where it differs enough to matter.
+# Pronunciation guide
 
-A native speaker will phrase some of this another way. The conjugation, case, negation and sound tables were checked against reference grammars; the situational phrases in Lessons 58 to 67 were not, so those are the ones to run past a Kannada speaker first. Treat the tables as a working default, not a rule book.
-
-# How This Note Writes Kannada
-
-Every Kannada cell starts lowercase, even a full sentence, so a capital letter always marks a sound and never the start of a sentence. Names and English words keep their usual capitals.
+The English-letter spelling keeps the same case anywhere in a sentence. A word like `Enu` (what) starts with a capital even in the middle of a line because its vowel is long. Names and English words keep their usual capitals.
 
 A capital `L`, `D`, `T` or `N` inside a word is retroflex. A capital `E`, `I` or `O` is a long vowel, and so is a doubled `aa`, `ee` or `oo` — `I` and `ee` are the same sound. So `naaLe`, `koDi`, `enTu`, `hEge` and `iddIra` are not typos. Lesson 1 has the whole set. Names keep their usual English spelling, which hides two sounds you will say every day: Kannada is said `kannaDa`, with a retroflex `D`, and Bengaluru is said `bengaLooru`, with a retroflex `L` and a long `oo`.
 
-A hyphen inside a Kannada word marks the join between a root and an ending — `maaD-taa iddEne`, `mane-ge`, `ell-inda`. It is a teaching aid and not part of the spelling. Kannada writes all of these as one word and you say them as one word. Where a vowel meets a vowel at the join, a `y` slides in to bridge it, so `mane-alli` is said and written `maneyalli`. After a final `a` the bridge is usually a `d`, and this note writes that one in — `baNNa-dalli`, said `baNNadalli` — because nothing in the sound predicts it.
+A hyphen inside a Kannada word marks the join between a root and an ending — `maaD-taa iddEne`, `mane-ge`, `ell-inda`. Say the parts together. Where a vowel meets a vowel at the join, a `y` slides in to bridge it, so `mane-alli` sounds like `maneyalli`. After a final `a` the bridge is usually a `d`, and this note writes that one in — `baNNa-dalli`, said `baNNadalli` — because nothing in the sound predicts it.
 
 Three pairs of endings mean the same thing, and you will meet both halves of each pair.
 
@@ -40,17 +38,16 @@ Three pairs of endings mean the same thing, and you will meet both halves of eac
 
 # Daily Routine
 
-About twenty minutes a day, in this order. The order matters more than the minutes: review before new, out loud before silent, and one real use before the day ends.
+Allow about twenty minutes. A short session can be one review, one listening question and one sentence of your own.
 
-1. **Review.** Read yesterday's lesson out loud, then the lesson from a week ago. The second read is the one that makes it stick; a lesson met once is gone in a fortnight.
-2. **Learn.** Read today's lesson with every Kannada line said out loud, never in your head. Then cover the Kannada column and say each line from the English. A table you can read but cannot say is not learned yet.
-3. **Make it yours.** Say three sentences about your own life in today's pattern. On Lesson 18 that is what you are doing right now, not what Emily is doing.
-4. **Listen.** Spend five minutes with the same clip each day for a week. Start with the market exchange in Lesson 88. See if you can catch the price before the shopper repeats it.
-5. **Use one line.** Say one thing from the last few lessons to a real person — an auto driver, a shopkeeper, a colleague. One line a day is 89 conversations by the end.
+1. **Review.** Try the cards due today. Cover the Kannada in yesterday’s table and say three lines from memory.
+2. **Practise.** Say the new examples aloud. Cover the Kannada and try the lesson quiz. Revisit any ending that changed the meaning of your answer.
+3. **Listen.** Play the clip in the daily plan with the transcript closed. Answer the question, open the transcript to check, then replay the part you missed. Begin with [[#Lesson 1 — Sounds That Change the Meaning|the sounds in Lesson 1]].
+4. **Speak.** Take one side of an exchange. Say your reply during a pause, then play the model. Change one detail so the reply is true for you. You can also try it with someone.
 
 A longer lesson, such as 12, 29 or 37, can take two days. If you miss a day, start again with the review. Mark each lesson done when you finish it.
 
-Once a week, ask a Kannada speaker to read that week's new lines while you record them on your phone. Play the recording on a walk or during your commute.
+At each checkpoint, try the speaking task before opening its model answer. The review links there point back to the lesson for each skill.
 
 # Lesson Index
 
@@ -81,7 +78,7 @@ Lessons run in order, one a day, and every number below is a link to its lesson,
 |[[#Lesson 76 — Echo Words and Doubling\|76]] · [[#Lesson 77 — Sound Words with Anta\|77]] · [[#Lesson 78 — The Rest of Anta\|78]]|Echo words, sound words, the rest of anta|
 |[[#Lesson 79 — Asking Without Asking\|79]] · [[#Lesson 80 — Agreeing and Disagreeing\|80]] · [[#Lesson 81 — Opinions and Guesses\|81]] · [[#Lesson 82 — Complaint and Feeling\|82]]|Asking, agreeing, opinions, complaint|
 |[[#Lesson 83 — Telling a Story in the Past\|83]] · [[#Lesson 84 — Bangalore Code-Mixing\|84]] · [[#Lesson 85 — Everyday Idioms\|85]] · [[#Lesson 86 — Proverbs You Will Hear\|86]]|Telling a story, code-mixing, idioms, proverbs|
-|[[#Lesson 87 — Registers You Will Hear\|87]] · [[#Lesson 88 — Where to Listen\|88]] · [[#Lesson 89 — Decoding Drill and Final Test\|89]]|Registers, where to listen, the final test|
+|[[#Lesson 87 — Registers You Will Hear\|87]] · [[#Lesson 88 — Listening to a Change of Plan\|88]] · [[#Lesson 89 — Decoding Drill and Final Test\|89]]|Registers, listening to a conversation, the final test|
 
 # Ending Sheet
 
@@ -167,13 +164,13 @@ Skip this on the first pass. Come back to it when you have an ending in your ear
 
 Lesson 1 to Lesson 33. The sounds, the words and the three tenses. At the end of this block you can introduce yourself, ask and answer a question, and say what you did yesterday and what you will do tomorrow.
 
-The first seven lessons each end on a Say it today, a line or two to use on a real person that day. From Lesson 2 they come forward from Lessons 58 and 60, the market and the auto, so the first week already has something to say outside. Learn them as whole phrases; the lessons that take them apart come later. Those two lessons are among the ones the Overview says to run past a Kannada speaker first.
+Each beginner lesson gives you a line to say today. Several come from the market and auto conversations in Lessons 58 and 60. Learn the whole phrase now. Later you’ll be able to change the destination, the amount or the request.
 
 ## Lesson 1 — Sounds That Change the Meaning
 
-Today is one rule and five pairs of words, about ten minutes. You do not need the script. You do need the sounds, because Kannada separates pairs that English runs together, and a wrong one turns a word into a different word. Learn this lesson before the word lists start, or you will learn half the vocabulary wrong.
+Spend about ten minutes on the pairs below. Listen to the sound clip, then say each pair slowly enough to hear what changes.
 
-**The rule.** A capital `T`, `D`, `N` or `L` inside a word is retroflex: curl the tongue back and touch the roof of the mouth, well behind the teeth. The small letter is dental: the tongue tip against the back of the top teeth. A capital vowel, `E`, `I` or `O`, or a doubled one, `aa`, `ee` or `oo`, is held about twice as long.
+**The rule.** For `T`, `D`, `N` or `L`, curl the tongue tip back towards the roof of the mouth. For `t` and `d`, bring the tongue tip forward to the upper teeth. Say plain `l` with the tongue forward too. Hold a long vowel (`E`, `I`, `O`, `aa`, `ee` or `oo`) for about twice as long as a short vowel.
 
 `L` and `l` are the pair that trips up a beginner most, because English has only one l. These are not fine distinctions. They are separate words.
 
@@ -187,29 +184,41 @@ Today is one rule and five pairs of words, about ten minutes. You do not need th
 
 Say each pair out loud, slowly and then fast, until the words in it sound different to you. Then cover the meanings and say which is which. That is the whole lesson.
 
+> [!listen] Milk or village?
+> The voice says three words. Which one means *milk*? Listen again for the difference between a plain `l` and a curled `L`.
+>
+> [Play Milk or village?](audio/sound-pairs.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `haLLi` — village
+> > - `haalu` — milk
+> > - `haaLu` — ruined
+> >
+> > Milk is the second word. Say the last two in order. Keep the vowel long in both and curl your tongue only for the last `L`.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
 > |I do not know Kannada.|nanage Kannada gottilla|
 > |please say it once more.|innondu sala hELi|
 >
-> Ask someone to say either `haalu` or `haaLu` from the table above. Say `innondu sala hELi`, listen again, then tell them whether you heard *milk* or *ruined*.
+> Before replaying the sound clip, ask for another listen in Kannada. If you heard the long `aa` but missed which `l` came next, say `innondu sala hELi`.
 
 > [!later]- For later, the full set of sounds
 > Come back to this when a word trips you up. None of it needs learning today.
 >
-> Retroflex against dental, letter by letter. This note writes the retroflex one with a capital.
+> Say each example slowly. A capital consonant cues you to curl your tongue back.
 >
-> |Letter|This note writes|Sound|Example|
-> |---|---|---|---|
-> |ಟ|T|retroflex t|ooTa — meal|
-> |ತ|t|dental t|tande — father|
-> |ಡ|D|retroflex d|koDi — give|
-> |ದ|d|dental d|dina — day|
-> |ಣ|N|retroflex n|haNNu — fruit|
-> |ನ|n|dental n|nanna — my|
-> |ಳ|L|retroflex l|haaLu — ruined|
-> |ಲ|l|plain l|haalu — milk|
+> |Sound|Example|
+> |---|---|
+> |retroflex t|ooTa — meal|
+> |dental t|tande — father|
+> |retroflex d|koDi — give|
+> |dental d|dina — day|
+> |retroflex n|haNNu — fruit|
+> |dental n|nanna — my|
+> |retroflex l|haaLu — ruined|
+> |plain l|haalu — milk|
 >
 > Eight more pairs arrive later and catch people the same way. Learn each one as a pair on the day it turns up.
 >
@@ -224,15 +233,15 @@ Say each pair out loud, slowly and then fast, until the words in it sound differ
 > |hattu / hattira|ten / near|12, 36|
 > |maga / magaLu|son / daughter|11|
 >
-> Vowel length is the other half. A long vowel is held about twice as long, and this note writes it either doubled or as a capital.
+> Say the first word in each pair, then the second. Listen to how long you hold the vowel.
 >
-> |Letter|Short|Letter|Long|
-> |---|---|---|---|
-> |ಅ|a — mane, house|ಆ|aa — maatu, word|
-> |ಇ|i — idu, this|ಈ|ee — neeru, water; also written I, as in iddIra|
-> |ಉ|u — kuDi, drink|ಊ|oo — ooTa, meal|
-> |ಎ|e — keLage, below|ಏ|E — kELu, ask|
-> |ಒ|o — hoge, smoke|ಓ|O — hOgu, go|
+> |Short vowel|Long vowel|
+> |---|---|
+> |`mane` (house)|`maatu` (word)|
+> |`idu` (this)|`neeru` (water), with the long vowel also heard in `iddIra`|
+> |`kuDi` (drink)|`ooTa` (meal)|
+> |`keLage` (below)|`kELu` (ask)|
+> |`hoge` (smoke)|`hOgu` (go)|
 >
 > Two more vowels come up often enough to name: `ai` as in `aidu`, five, and `au` as in `aushadhi`, medicine.
 >
@@ -268,12 +277,12 @@ Three rules explain almost every short sentence in this note.
 |I am a student.|naanu obba vidyaarthi|
 |there is a pen there.|alli ondu pen ide|
 
-Spoken and written Kannada differ mostly in the verb ending, and the two registers sit side by side all through this note.
+Listen for the short `maaDtEne` in conversation. In more formal speech you may hear the full `maaDuttEne`.
 
 |Register|Example|English|
 |---|---|---|
 |spoken|naanu yOga maaDtEne|I do yoga|
-|written|naanu yOga maaDuttEne|I do yoga|
+|formal|naanu yOga maaDuttEne|I do yoga|
 
 > [!say] Say it today
 > |English|Kannada|
@@ -317,7 +326,7 @@ It is not an invitation and it is not really about food. Answer `aaytu` and ask 
 >
 > The first is from this lesson. The second is the first thing to say in an auto, from Lesson 60.
 
-> [!later]- For later, the written greetings and the festival wishes
+> [!later]- For later, formal greetings and festival wishes
 > |English|Kannada|
 > |---|---|
 > |good morning|shubhOdaya|
@@ -546,6 +555,17 @@ For a third person pronoun the final `u` becomes `a`. `adu` is the odd one and b
 |you are my friend.|neenu nanna friend|
 |it is mine.|idu nannadu|
 |who are you?|neevu yaaru?|
+
+> [!listen] Whose book?
+> Two people are looking at a book. Who owns it? Pause after the question and try an answer of your own.
+>
+> [Play Whose book?](audio/whose-book.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `idu nimma pustakavaa?` — Is this your book?
+> > - `illa, idu nanna ammana pustaka.` — No, this is my mother’s book.
+> >
+> > It belongs to the second speaker’s mother. Answer again as the owner yourself with `houdu, idu nannadu` (yes, it’s mine).
 
 > [!say] Say it today
 > |English|Kannada|
@@ -956,6 +976,16 @@ The digits are grouped the Indian way above one thousand: two at a time, not thr
 
 Bangalore says prices and phone numbers in English as often as in Kannada, so both `aivattu rupaayi` and *fifty rupees* are normal. Lesson 84 has the rest of that habit.
 
+> [!listen] Catch the number
+> Listen to a Kannada speaker read a speed. What number do you hear, and what does it measure?
+>
+> [Play Catch the number](audio/road-speed.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `gaNTege nooru kilOmeeTar` — One hundred kilometres per hour.
+> >
+> > The number is 100. `gaNTege` tells you it is per hour. Say the phrase again for fifty kilometres per hour.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1039,7 +1069,7 @@ Tacking `-ri` onto a plain command softens it too: `barri`, `hELri`, `kELri`, `s
 
 ## Lesson 15 — Root Verbs
 
-The root verb is the form every other form is built from, so this is the table to come back to. The polite column is the request from Lesson 14, and the roots whose written form differs from the spoken one are listed after the table.
+Use the root to build other verb forms. Practise each pair as two requests, one to a friend and one to someone you have just met.
 
 |English|Root|Polite|
 |---|---|---|
@@ -1060,6 +1090,18 @@ Read is `Odu` and run is `ODu`, and only the retroflex `D` separates them. Drive
 
 The three rows after the first are a noun plus `maaDu`, and that is a pattern rather than three separate verbs.
 
+> [!listen] A glass of water
+> Listen for two requests. Which does the guest make? Pause after the host speaks and take the guest’s turn.
+>
+> [Play A glass of water](audio/water.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `banni, oLage banni.` — Come, come inside.
+> > - `swalpa neeru koDi.` — Please give me some water.
+> > - `tagoLLi.` — Here you go.
+> >
+> > The guest asks for water. `banni` invites someone in and `koDi` asks someone to give. Reply to the last line with `dhanyavaada` (thank you).
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1067,7 +1109,7 @@ The three rows after the first are a noun plus `maaDu`, and that is a pattern ra
 >
 > `iri` is the polite form of `iru`, the last row above, and `swalpa` is a little. The line is from Lesson 65.
 
-> [!later]- For later, the rest of the verbs and their written forms
+> [!later]- For later, more verbs and polite requests
 > |English|Root|Polite|
 > |---|---|---|
 > |sleep, lie down|malkO|malkOLi|
@@ -1104,23 +1146,10 @@ The three rows after the first are a noun plus `maaDu`, and that is a pattern ra
 > |sleep|nidde|
 > |cooking|aDige|
 > |dance|nrutya|
->
-> Eight roots have a written form that differs from the spoken one. Use the spoken column when you talk and expect the written column in print.
->
-> |Spoken|Written|English|
-> |---|---|---|
-> |bari|bare|write|
-> |naDi|naDe|walk|
-> |hoDi|hoDe|hit|
-> |esi|ese|throw|
-> |malkO|malagikO, malagu|sleep|
-> |kootukO|kuLitukoLLu|sit|
-> |maataaDu|maatanaaDu|speak|
-> |tagO|tegedukoLLu|take|
 
 ## Lesson 16 — The maaDi Trick
 
-Say an English verb and put `maaDi` after it. Bangalore Kannada accepts this for any verb you do not know, and native speakers use it as much as learners do.
+In Bengaluru you’ll hear familiar English words paired with `maaDi` to make requests. Start with the combinations in the table. A new combination is easiest to understand when the other person already uses the English word.
 
 |English|Kannada|
 |---|---|
@@ -1491,6 +1520,17 @@ The negative is `-olla`, and you will also hear and see it written `-alla`. `maa
 |I do not work.|naanu kelsa maaDolla|
 |he is not coming.|avanu barolla|
 
+> [!listen] Today or tomorrow?
+> Someone wants to arrange a visit. Which day will it happen? Listen for the negative as well as the day.
+>
+> [Play Today or tomorrow?](audio/tomorrow.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `ivattu bartIraa?` — Will you come today?
+> > - `ivattu baralla. naaLe bartEne.` — I won’t come today. I’ll come tomorrow.
+> >
+> > They will come tomorrow. Switch the two days and say when you can come.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1551,8 +1591,6 @@ The negative is `-olla`, and you will also hear and see it written `-alla`. `maa
 > |I do not drink tea.|naanu tea kuDiyolla|
 > |I will not drink tea today.|naanu ivattu tea kuDiyolla|
 > |I do not play cricket. I play badminton.|naanu cricket aaDolla. naanu badminton aaDtEne|
->
-> The written future does exist — `maaDuvenu` for I will do, `maaDuvaru` for they will do. Learn to recognise it in print and keep using this ending when you speak.
 >
 > |English|Kannada|
 > |---|---|
@@ -1903,6 +1941,17 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 |I do not drink coffee.|naanu kaafi kuDiyolla|
 |I drank coffee.|naanu kaafi kuDide|
 |I did not drink coffee.|naanu kaafi kuDililla|
+
+> [!listen] One place, two tenses
+> Listen for where the speaker went yesterday and where they are now. Which word tells you the journey is over?
+>
+> [Play One place, two tenses](audio/two-tenses.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nenne ellige hOdri?` — Where did you go yesterday?
+> > - `nenne maisoorige hOde. ivattu maneyalli iddEne.` — Yesterday I went to Mysuru. Today I’m at home.
+> >
+> > `hOde` puts the trip in the past. Answer the same question about yourself, then add where you are today.
 
 > [!say] Say it today
 > |English|Kannada|
@@ -2348,7 +2397,7 @@ Lesson 60 puts these in an auto, and Lesson 36 hangs them on a noun.
 
 ### Fill in the Blanks
 
-`biTTa jaaga tumbiri` — fill in the blanks. `biTTa` is left, `jaaga` is space, `tumbiri` is fill in.
+Say each complete sentence aloud, supplying the missing word.
 
 1. naanu ______ rupaayi koTTe. — ten, and `koTTe` is gave.
 2. ______ ondu bus nintide. — there, and `nintide` is is standing.
@@ -2412,9 +2461,26 @@ The English column is shuffled. Pair each word before you open the answers.
 > 14. neevu naaLe bartIraa?
 > 15. nanna maga shaale-ge hOda.
 
+> [!listen] Meet a new neighbour
+> Listen once for three details. What is the speaker’s name, which city is home originally, and which city is home now? Use one detail to ask a follow-up question.
+>
+> [Play Meet a new neighbour](audio/new-neighbour.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `namaskaara. nanna hesaru Geeta.` — Hello. My name is Geeta.
+> > - `nanna ooru maisooru. eega naanu bengaLooralli iddEne.` — My hometown is Mysuru. Now I’m in Bengaluru.
+> > - `naanu illi kannaDa kalistEne. nimma hesaru Enu?` — I teach Kannada here. What is your name?
+> >
+> > Geeta is from Mysuru and is now in Bengaluru. `nanna ooru` introduces a hometown. Answer her last question, then greet her again from memory. The similar verbs `kalistEne` (I teach) and `kalitEne` (I learn) give different information about you.
+
 ### Speak
 
-Write one present continuous sentence for each of `hOgu`, `baa`, `haaDu` and `aLu`, then say all four out loud. Anything you cannot say without stopping is the thing to drill before Lesson 34.
+Introduce yourself to a new neighbour. Give your name, say what you are doing now and ask where they live. Then swap roles and answer the question about your own neighbourhood.
+
+> [!example]- One possible exchange
+> `namaskaara. nanna hesaru Ravi. naanu kannaDa kali-taa iddEne. neevu elli vaasa maaDtIra?` Hello. My name is Ravi. I’m learning Kannada. Where do you live? The neighbour might reply `naanu Bengalur-alli vaasa maaDtEne` (I live in Bengaluru).
+>
+> Check that the name is yours, your current activity has an `iddEne` ending, and your question addresses the neighbour politely. Revisit Lesson 10 for introductions or Lesson 18 for ongoing actions.
 
 # Intermediate
 
@@ -2450,6 +2516,9 @@ Kannada has three separate noes, and picking the wrong one is the mistake that m
 The three tense negatives sound alike, so drill them as a set: `maaDolla` I do not, `maaDlilla` I did not, `maaD-taa illa` I am not doing.
 
 `illa` also joins other words to make their negatives. `ishTa illa` is dislike, `gottilla` is do not know, `saadhya illa` is not possible, `hushaaru illa` is not well.
+
+> [!say] Try it aloud
+> Turn down water, say there is no water, then say what you are holding is not water. Check which of `bEDa`, `illa` and `alla` you used each time.
 
 ## Lesson 35 — Noun Cases
 
@@ -2537,6 +2606,9 @@ The last sentence carries two endings at once and keeps them in the English orde
 
 A noun ending in `a` takes a `d` before `-alli`, `-inda` and `-a` — `baNNa-dalli` in the colour, `kuTumba-dalli` in the family, `pustaka-dinda` from the book.
 
+> [!say] Try it aloud
+> Choose a real place. Say you are going there, you are there, and you are coming from there. Check the three endings against the case table.
+
 ## Lesson 36 — Postpositions
 
 Three more words follow the noun the way the cases do, but stay separate words.
@@ -2584,6 +2656,20 @@ Nine more words behave the same way and follow the noun.
 |around|suttaloo|
 |until|varege, tanaka|
 
+> [!listen] Find the shop
+> Imagine standing at a school gate. Is the shop inside the school, opposite it, or behind it? Point to where you think it is.
+>
+> [Play Find the shop](audio/find-the-shop.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `angaDi ellide?` — Where is the shop?
+> > - `shaaleya eduru ide.` — It is opposite the school.
+> >
+> > `eduru` gives the position. Give a different direction using `hattira` (near) or `hinde` (behind).
+
+> [!say] Try it aloud
+> Give directions to a shop you know. Place it near one landmark and opposite another. Trace the route with your finger as you speak.
+
 ## Lesson 37 — Pronouns in Every Case
 
 Lesson 9 gave the seven pronoun endings as a formula sheet. Here they are again as one lookup table, with the postpositions of Lesson 36 beside them. The object column is written `-annu` and said `-anna`.
@@ -2611,6 +2697,15 @@ Lesson 9 gave the seven pronoun endings as a formula sheet. Here they are again 
 |adu|adara jote|adakkOskara|adara hattira|
 
 English changes `I` to `me` and stops there. Kannada changes every pronoun for every ending, so `naanu` becomes `nanage` to me, `nannanna` me, `nanninda` from me and `nannalli` in me. Two shapes to watch: `jote` and `hattira` follow the possessive, while `gOskara` follows the dative, so `avanige` gives `avani-gOskara` and `adakke` gives `adakkOskara`.
+
+|English|Kannada|
+|---|---|
+|give it to me.|adanna nanage koDi|
+|come with me.|nanna jote banni|
+|I have the book.|nanna hattira pustaka ide|
+
+> [!say] Try it aloud
+> Someone is holding your book. Ask them to give it to you, then invite them to come with you. Compare the two forms of “me” in the examples.
 
 ## Lesson 38 — Wants, Likes and Knowledge
 
@@ -2641,6 +2736,9 @@ Three words carry the pattern and each has its own negative. `bEku` is want and 
 In conversation, you can drop `nanage` and say `Kannada gottilla` when it’s clear you mean yourself.
 
 `-Odu` on a verb makes it a noun, and Lesson 44 has the rest of that ending.
+
+> [!say] Try it aloud
+> Order a drink you like. Now imagine the server offers a different drink. Say whether you like it and whether you want it.
 
 ## Lesson 39 — Can, May and Must
 
@@ -2685,6 +2783,9 @@ The root drops its final `-u` before the suffix. A root ending in `-i` keeps it,
 
 `-bahudu` only ever grants permission or allows a possibility, so it cannot say can in the sense of a skill. For that, put the person in the dative and use the verb come, as Lesson 38 does: `nanage Kannada barutte`, Kannada comes to me. And for can in the sense of able to, Lesson 44 has `-Oke aagutte`: `nanage bar-Oke aagolla`, I cannot come.
 
+> [!say] Try it aloud
+> You reach a closed door. Ask permission to come in. In your next sentence, explain something you have to do today.
+
 ## Lesson 40 — Conditionals
 
 Add `-re` to the past stem to get if.
@@ -2700,6 +2801,9 @@ Add `-re` to the past stem to get if.
 |if it rains, I will not come.|maLe bandre, naanu barolla|
 
 The negative if is `-adidre`: `neevu baradidre`, if you do not come, and `maaDadidre`, if you do not do it.
+
+> [!say] Try it aloud
+> Make two plans for tomorrow, one if it rains and one if it stays dry. Say the condition first and check the verb at the end of each plan.
 
 ## Lesson 41 — Joining Sentences
 
@@ -2755,6 +2859,9 @@ The joined question repeats `bEkaa` in both halves and drops the second `nimage`
 
 `hushaaru` was take care in Lesson 3, and its root sense is well and alert, so `hushaaru illa` is not well. And `andre` on its own is *if you say*, so it also means *means*: `gottilla andre Enu?` is what does gottilla mean.
 
+> [!say] Try it aloud
+> Give a plan and a reason. Now give the same plan and an obstacle. Listen to the difference between “so” and “but” as you say both versions.
+
 ## Lesson 42 — Reported Speech with Anta
 
 `anta` closes a quote. It comes after the words that were said, never before them, so the whole order flips: Kannada gives what was said, then `anta`, then who said it.
@@ -2771,6 +2878,9 @@ The joined question repeats `bEkaa` in both halves and drops the second `nimage`
 The rule no table can show: **the quoted part keeps the speaker's own person.** *He said he is coming* is `avanu bar-taa iddEne anta hELida`, with *I am coming* sitting inside the quote.
 
 `anta` does four more jobs beyond quoting, and Lesson 78 has them.
+
+> [!say] Try it aloud
+> Say “I’ll come tomorrow” as yourself. A moment later, report those words as something a friend said. Keep the friend’s original words before `anta`.
 
 ## Lesson 43 — Chained Verbs
 
@@ -2807,6 +2917,19 @@ Compare the polite requests from Lesson 14 with the same actions in a chain. For
 |please eat.|tinni|I ate and came.|naanu tindu bande|
 
 Do not mix it up with `-taa` from Lesson 18. `maataaD-taa bande` is I came while talking. `maataaDi bande` is I talked, then came.
+
+> [!listen] Before leaving
+> The speaker did three things. Name them in order. On a second listen, catch the one verb that tells you this happened in the past.
+>
+> [Play Before leaving](audio/before-leaving.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `beLigge eddu, tinDi tindu, kelasakke hOde.` — In the morning I got up, ate breakfast and went to work.
+> >
+> > The order is get up, eat, go. `hOde` carries the tense for the chain. Tell your own morning story, keeping the last verb in the past.
+
+> [!say] Try it aloud
+> Describe the first three things you did today in one breath. Check that the last action tells the listener when they happened.
 
 ## Lesson 44 — Verbal Nouns and the to Form
 
@@ -2858,7 +2981,8 @@ Two endings turn a verb into something a sentence can carry around.
 |can you do it?|nimage maaD-Oke aaguttaa?|
 |I cannot say.|nanage hEL-Oke aagolla|
 
-Written Kannada uses `-uvudu` and `-alu` for these two — `maaDuvudu` and `maaDalu`. You will meet them in print and nowhere in Bangalore.
+> [!say] Try it aloud
+> Name one thing you like doing. Now say you came here in order to do it. Compare the ends of the two action words.
 
 ## Lesson 45 — Describing with a Verb
 
@@ -2881,6 +3005,9 @@ English hangs a clause on a noun with *who*, *which* or *that*. Kannada has no s
 |the person who said so|haage hELidavaru|
 
 Read `naanu nODida sinima` word by word and it is *I saw film*. Nothing marks where the clause ends, so the noun at the end is always the thing being described.
+
+> [!say] Try it aloud
+> Imagine two books on a table. Ask for the one you read yesterday, then for the one you are reading now. Put each description before the noun.
 
 ## Lesson 46 — The KoLLu Ending
 
@@ -2915,6 +3042,9 @@ Now the mirror of it. Chain `koDu` instead and the action goes outward, done for
 |write it down for me.|bardu koDi|
 
 So `maaDkoLLi` is do it for yourself and `maaDi koDi` is do it for me. One chained helper flips the whole sentence. `hELi koDi`, *tell for me*, has set hard into one meaning, teach me, which is why Lesson 15 lists `hELi-koDu` as teach.
+
+> [!say] Try it aloud
+> Invite a close friend to sit down. Now offer a seat to an older visitor. Check how the fast form changes when you make it polite.
 
 ## Lesson 47 — Perfect and Past Continuous
 
@@ -2972,6 +3102,9 @@ The same past `iru` gives you *wanted* and *had to*, by sitting behind `bEku` fr
 |I wanted water.|nanage neeru bEkittu|
 |I had to go.|naanu hOg-bEkittu|
 
+> [!say] Try it aloud
+> Answer a lunch invitation twice. First say you have eaten. Then imagine the phone rang during the meal and say what you were doing.
+
 ## Lesson 48 — Comparatives
 
 Put the thing you are comparing against in the dative of Lesson 35 and add `-inta`, than: `adakke` becomes `adakkinta`, and `Mysurige` becomes `Mysuriginta`.
@@ -2986,6 +3119,9 @@ Put the thing you are comparing against in the dative of Lesson 35 and add `-int
 |a little|swalpa|
 |very, a lot|tumba, tumbaa|
 |enough|saaku|
+
+> [!say] Try it aloud
+> Pick two things in the room. Say which is bigger, then reverse the comparison and say which is smaller.
 
 ## Lesson 49 — Colours
 
@@ -3003,6 +3139,9 @@ The word for colour is `baNNa`, and the plural is `baNNagaLu`.
 |orange|kittaLe|
 
 `kittaLe` is the fruit orange as well, and Lesson 50 lists it again there. An adjective sits straight in front of its noun and never changes shape: `kempu baNNa` red colour, `neeli kaaru` a blue car.
+
+> [!say] Try it aloud
+> Pick an object without naming it. Describe its colour in Kannada, then give the name and colour together.
 
 ## Lesson 50 — Fruits
 
@@ -3022,6 +3161,21 @@ The word for fruit is `haNNu` and the plural is `haNNugaLu`. Most fruit names pu
 |coconut|tengina kaayi|
 
 Four names usually go without `haNNu` — `kittaLe`, `anaanas`, `draakshi` and `halasu` — though `kittaLe haNNu` is heard too. Coconut takes `kaayi`, the word for the unripe fruit of a plant, and Lesson 51 puts that same `kaayi` on many vegetable names.
+
+> [!listen] At the fruit stall
+> What is the price per kilo? How much fruit does the shopper actually ask for?
+>
+> [Play At the fruit stall](audio/fruit-stall.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `sEbu kilO eshTu?` — How much are apples per kilo?
+> > - `nooru roopaayi.` — One hundred rupees.
+> > - `ardha kilO koDi.` — Please give me half a kilo.
+> >
+> > One kilo costs ₹100. The shopper buys half a kilo, so the total is ₹50. Say the amount in Kannada (`aivattu roopaayi`), then order a full kilo.
+
+> [!say] Try it aloud
+> Order two different fruits. Ask the price per kilo and choose how much to buy. Repeat the order with a different quantity.
 
 ## Lesson 51 — Vegetables
 
@@ -3045,6 +3199,9 @@ The word for vegetables is `tarakaari` and the plural is `tarakaarigaLu`.
 |chilli|meNasinakaayi|
 
 Six names end in `kaayi`. It is the same `kaayi` as in `tengina kaayi`, coconut, from Lesson 50. `TomeTo` and `kaareT` are the English words taken into Kannada.
+
+> [!say] Try it aloud
+> Build a shopping list for a dish you make. Ask for each vegetable by name, then tell the seller which one you have enough of.
 
 ## Lesson 52 — Food Items
 
@@ -3070,6 +3227,9 @@ Food items are `aahaara padaartha`.
 
 Three of the four dals name the pulse first and put `bELe` after it. `bELe` on its own is the dal. `akki` is the raw grain and `anna` is the cooked rice, and the two words are never swapped.
 
+> [!say] Try it aloud
+> Describe one meal you ate today. Decide whether the rice in your sentence is `akki` or `anna`, and say what you drank.
+
 ## Lesson 53 — Animals
 
 Animals are `praaNigaLu`.
@@ -3093,6 +3253,9 @@ Animals are `praaNigaLu`.
 |fish|meenu|
 
 `hasu` and `gooLi` are two separate words rather than one word with a gender ending. `kOLi`, the chicken from Lesson 52, is the live bird as well as the meat.
+
+> [!say] Try it aloud
+> Imagine opening your door and seeing an animal. Name it, then change your sentence so there are two of them.
 
 ## Lesson 54 — Parts of the Body
 
@@ -3120,6 +3283,9 @@ The parts of the body are `dEhada bhaagagaLu`. `dEha` is the body.
 
 Lips and teeth carry the `-gaLu` plural because they come in sets. `tale` and `hoTTe` come back in Lesson 64, and half the list comes back in the idioms of Lesson 85.
 
+> [!say] Try it aloud
+> Point to your head, hand and leg in a different order each time. Then explain where something hurts using `nOvu`.
+
 ## Lesson 55 — Adjectives
 
 Adjectives are `vishEshaNagaLu`. An adjective sits straight in front of its noun and never changes shape: `doDDa mane` a big house, `hosa pustaka` a new book, `bisi kaapi` hot coffee.
@@ -3143,6 +3309,9 @@ Adjectives are `vishEshaNagaLu`. An adjective sits straight in front of its noun
 |spicy|khaara|delicious|ruchikara|
 
 Five words end in `-vaada`. `apavitravaada` is `pavitravaada` with the `a-` prefix for not, and `balavaada` and `balaheena` both hold `bala`, strength. `ruchikara` holds `ruchi`, taste, which comes back in `tumba ruchiyaagide`, it is very tasty.
+
+> [!say] Try it aloud
+> Choose two everyday objects. Describe each with an adjective so someone could tell which one you mean.
 
 ## Lesson 56 — Days, Months and Seasons
 
@@ -3189,6 +3358,9 @@ Everyday speech uses the English month names with Kannada sounds.
 |cold weather|chaLi|
 |heat|seke|
 
+> [!say] Try it aloud
+> Arrange to meet on a specific day of the week. Move the meeting to the following day and say the new day aloud.
+
 ## Lesson 57 — Clock Time
 
 |English|Kannada|
@@ -3214,6 +3386,20 @@ There is no am or pm. You put `beLigge`, `madhyaana`, `sanje` or `raatri` from L
 
 `kaalu` is a quarter here, the same word as leg in Lesson 54, and quarter to three is literally *a quarter less than three*. The `-oovare` of `eraDoovare` is and a half on any number — `ondoovare`, one and a half — and `-oo kaalu` is and a quarter the same way.
 
+> [!listen] Fix a time
+> What time do the speakers settle on? Listen carefully because two times are mentioned.
+>
+> [Play Fix a time](audio/fix-a-time.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `naalku gaNTege bartIraa?` — Will you come at four?
+> > - `naalku gaNTege aagalla. aidu gaNTege bartEne.` — Four won’t work. I’ll come at five.
+> >
+> > They settle on five. `aagalla` rules out four. Offer a new time of your own and say the whole reply.
+
+> [!say] Try it aloud
+> A friend suggests a time you cannot make. Say so and offer another. Pause after your reply and check that someone could put it in a calendar.
+
 ## Lesson 58 — Market Kannada
 
 |English|Kannada|
@@ -3231,7 +3417,7 @@ There is no am or pm. You put `beLigge`, `madhyaana`, `sanje` or `raatri` from L
 |do you take UPI?|UPI ideyaa?|
 |buy|khareedisu|
 
-**Practise hearing the price.** Read the exchange with a partner, then swap roles. This time the seller chooses a new price and the shopper listens for the number.
+**Practise hearing the price.** Take the shopper’s part. Read the seller’s line, look away and check the amount in Kannada. On the next round, take the seller’s part and change the price.
 
 |Speaker|English|Kannada|
 |---|---|---|
@@ -3242,7 +3428,10 @@ There is no am or pm. You put `beLigge`, `madhyaana`, `sanje` or `raatri` from L
 |Shopper|fifty rupees, right?|aivattu rupaayi, alva?|
 |Seller|yes|houdu|
 
-On the second round, ask the seller to slow down with `swalpa nidhaanavaagi maataaDi`. Use the prices in Lesson 13 and the fruit and vegetables from Lessons 50 and 51. To hear a shopper check a price at a real stall, try the recording in Lesson 88.
+Ask the seller to slow down with `swalpa nidhaanavaagi maataaDi`. Use the prices in Lesson 13 and the fruit and vegetables from Lessons 50 and 51. Replay [the fruit stall](#lesson-50-listen) and calculate the shopper’s total before checking the answer.
+
+> [!say] Try it aloud
+> You hear a price too quickly. Ask to hear it again, repeat it back for confirmation, then say how much you want.
 
 ## Lesson 59 — Conversation, the Saree Shop
 
@@ -3280,6 +3469,9 @@ The price adds up. One saree is `hattu saavira`, so two are twenty thousand, and
 
 Three words end a purchase and this conversation leaves them out: `koDi` give me, `saaku` that is enough, and `nanage bEDa` I do not want it.
 
+> [!say] Try it aloud
+> You like the green saree but want to see it in red. Ask to see the other colour, check the price and decide whether to buy.
+
 ## Lesson 60 — Autos and Directions
 
 This is Lesson 32 put to work.
@@ -3303,6 +3495,9 @@ This is Lesson 32 put to work.
 |slowly|nidhaanavaagi|
 
 The opening line asks whether the driver will *come*, `bartIraa`, not go, since the driver is coming with you. `meter mEle` is the Bangalore haggle — how much on top of the meter — and asking it first saves the argument at the end.
+
+> [!say] Try it aloud
+> Give a driver a destination, then two directions near the end of the trip. Finish by asking to stop at the right place.
 
 ## Lesson 61 — Conversation, a Trip to Hampi
 
@@ -3334,6 +3529,9 @@ Both kinds of question are here and they never mix. A question that already has 
 
 The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the first action, and `tirugi` closes the line with the instruction to turn.
 
+> [!say] Try it aloud
+> Take the tourist’s part at the hotel desk. Ask for a taxi and for directions. Switch roles and give a route with one turn.
+
 ## Lesson 62 — Restaurant and Food
 
 |English|Kannada|
@@ -3357,6 +3555,9 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 |spoon|chamacha|
 |hotel, restaurant|hoTel|
 
+> [!say] Try it aloud
+> Order breakfast and water. Imagine the server offers another helping. Say yes to one item and politely decline another.
+
 ## Lesson 63 — Office Kannada
 
 |English|Kannada|
@@ -3372,6 +3573,9 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 |I am on leave today.|ivattu naanu leave-alli iddEne|
 |where do you work?|neevu elli kelsa maaDtIra?|
 |I work at Avaya.|naanu Avaya-dalli kelsa maaDtEne|
+
+> [!say] Try it aloud
+> A colleague asks whether your work is finished. Give a status update, then say when you expect to finish.
 
 ## Lesson 64 — Health and the Doctor
 
@@ -3398,6 +3602,22 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 |for two days.|eraDu dina-dinda|
 |get well soon.|bEga guNa aagali|
 
+> [!listen] At the clinic
+> A patient reports a symptom. What hurts, and when did it start? Pause before the last line and answer for yourself.
+>
+> [Play At the clinic](audio/clinic.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `elli nOvu ide?` — Where does it hurt?
+> > - `nanage talenOvu ide.` — I have a headache.
+> > - `yaavaaginda?` — Since when?
+> > - `nenneyinda.` — Since yesterday.
+> >
+> > It is a headache that started yesterday. To report a stomach ache instead, say `nanage hoTTe nOvu ide`.
+
+> [!say] Try it aloud
+> Give a symptom and say how long you have had it. Switch roles and ask the two questions that would get those details.
+
 ## Lesson 65 — Phone Calls
 
 |English|Kannada|
@@ -3411,6 +3631,9 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 |wrong number|tappu number|
 |the line is not clear.|line sariyaagilla|
 
+> [!say] Try it aloud
+> Pretend a call breaks up. Tell the caller you cannot hear, ask them to repeat, then arrange to call back.
+
 ## Lesson 66 — Politeness and Registers
 
 Kannada marks respect inside the verb, so the wrong ending is heard at once.
@@ -3421,7 +3644,7 @@ Kannada marks respect inside the verb, so the wrong ending is heard at once.
 |polite, everyone else|neevu|*stem plus i*|banni, hOgi|
 |respect for one elder|ivaru, avaru|*plural form*|ivaru nanna appa|
 
-Default to `neevu` and the `-i` endings with everybody. Nobody has ever been offended by too much respect.
+With someone you have just met, `neevu` and the polite verb endings are a good starting point. With friends and family, follow the forms they use with you.
 
 |English|Kannada|
 |---|---|
@@ -3434,6 +3657,9 @@ Default to `neevu` and the `-i` endings with everybody. Nobody has ever been off
 |please sit.|kootukOLi|
 
 Tacking `-ri` onto a plain word softens it the same way: `barri`, `hELri`, `kELri`. `-avaru` after a name does the same job for a person: `Murthy-avaru`, `doctor-avaru`, and both pull the plural verb.
+
+> [!say] Try it aloud
+> Invite a close friend to come in. Give the same invitation to a visitor you have just met. Compare the verb endings.
 
 ## Lesson 67 — Small Words and Fillers
 
@@ -3470,9 +3696,12 @@ These carry ordinary conversation more than vocabulary does.
 
 `hoon` is the yes you will hear most, and `aaytu`, it happened, is the everyday okay — `aaytu, bartEne`, okay, I will come.
 
+> [!say] Try it aloud
+> Imagine someone serving food. Use a small word to ask for a little more, and a different one to tell them when to stop.
+
 ## Lesson 68 — Hearing Fast Speech
 
-The tables in this note give the full forms. Nobody says the full forms. A Kannada sentence sounds like a wall because every ending is compressed and the word boundaries disappear, and once you know the compressions the wall comes apart.
+The tables often show a full form to make the ending visible. Speakers may shorten it or run two words together. In the pairs below, say the full form slowly and then try its conversational equivalent.
 
 |Full form|What you hear|What happened|
 |---|---|---|
@@ -3510,9 +3739,12 @@ Decode these. Each is a full-speed sentence written the way it hits the ear.
 
 Two habits make this easier. Listen to the last two syllables of the verb rather than the first, because the tense and the person live at the end and the front of the word barely moves. And play any recording at 0.75 speed the first time, then at full speed again, rather than reading the transcript.
 
+> [!say] Try it aloud
+> Say a question in its full form, then in the shorter form in the table. Look away and answer it as if someone had just asked you.
+
 ## Lesson 69 — Revision and Self Test
 
-Translate these into Kannada, then open the answers below.
+Say each line in Kannada, then open the answers below.
 
 1. I am going home.
 2. she is not coming today.
@@ -3557,13 +3789,33 @@ Translate these into Kannada, then open the answers below.
 > 19. naanu office-ge hOg-bEku — or `hOg-lE bEku`, if there is no way out of it.
 > 20. Raj-hattira nanna pustaka ide.
 
+> [!listen] Choose the right bus
+> You want to go to Mysuru. Listen to the exchange and decide whether to board, where this bus goes, and when the right bus arrives.
+>
+> [Play Choose the right bus](audio/at-the-bus-stand.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `ee bassu maisoorige hOguttaa?` — Does this bus go to Mysuru?
+> > - `illa. idu manDyakke hOgutte. maisooru bassu innoo bandilla.` — No. This one goes to Mandya. The Mysuru bus hasn’t arrived yet.
+> > - `adu eshTu gaNTege barutte?` — What time does it arrive?
+> > - `hattu gaNTege. illi kaayiri.` — At ten. Wait here.
+> >
+> > Wait here. This bus goes to Mandya and the Mysuru bus arrives at ten. Ask the time back to check you heard correctly. Review Lesson 34 for `innoo bandilla` and Lesson 57 for the time.
+
+### Buy something and check the total
+
+Play [the fruit stall](#lesson-50-listen). At the quoted price, order two kilos, confirm the total in Kannada, and ask for the amount again if you miss it.
+
+> [!example]- Check the transaction
+> `eraDu kilO koDi. innooru roopaayi, alvaa?` Two kilos, please. Two hundred rupees, right? To hear it again, say `innondu sala hELi`.
+>
+> Can you change the quantity, work out the price and keep the conversation going? Review Lesson 13 for prices or Lesson 58 for buying.
+
 # Advanced
 
-Lesson 70 to Lesson 89. The Intermediate block is enough to build any sentence you need. This one is the layer on top, and it exists because a grammatically perfect sentence still marks you as somebody who finished a course rather than somebody who lives here.
+Lessons 70 to 89 cover how speakers signal that something happened suddenly, put emphasis on a word, soften a refusal and string events into a story. Listen for those choices in the examples, then try making the same point in two different ways.
 
-Four things separate the two. Helper verbs that carry attitude rather than meaning, and there are five of them. Endings that carry the emphasis English carries with stress. A set of fixed moves for agreeing, refusing, guessing and complaining, which is most of what conversation actually is. And the listening habits that turn a wall of sound into a sentence.
-
-The idioms and proverbs in Lessons 85 and 86 vary by family and district. Start by learning to recognise them when you hear them. Lesson 88 explains how to choose clips for listening practice.
+The idioms and proverbs in Lessons 85 and 86 vary by family and district. Start by recognising them. In Lesson 88 you’ll follow two people changing their plans and take a turn in their conversation.
 
 ## Lesson 70 — Compound Verbs with BiDu
 
@@ -3588,6 +3840,9 @@ In speech the helper glues onto the verb and the two become one word: `maretbiTT
 |---|---|
 |biDi, parvaagilla.|leave it, no problem.|
 |adanna biDi.|drop that.|
+
+> [!say] Try it aloud
+> Tell someone that a friend left. Say it again using `biDu` to convey that the friend has already gone.
 
 ## Lesson 71 — Two More Helper Verbs
 
@@ -3620,6 +3875,20 @@ Put the three helpers side by side on one verb and the difference is easy to hea
 
 The last two are `koLLu` and `koDu` from Lesson 46. Five helpers, one verb, five different sentences, and the verb itself never changed.
 
+> [!listen] Where are the keys?
+> Listen for what was put away and where. Which verb tells you the speaker left it there ready for later?
+>
+> [Play Where are the keys?](audio/keys.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `beegada kai ellide?` — Where is the key?
+> > - `mEjina mEle iTTiddEne.` — I’ve put it on the table.
+> >
+> > The key is on the table. `iTTiddEne` says the result of putting it there still holds. Tell someone where you have put a book.
+
+> [!say] Try it aloud
+> Ask someone to write a reminder down and keep it ready for later. Choose a helper from the lesson for each part of the request.
+
 ## Lesson 72 — Motion Verbs as Helpers
 
 `hOgu` and `baa` also ride behind a chained verb. They add direction, and with a state verb they mark a change that already finished.
@@ -3645,6 +3914,9 @@ The last two are `koLLu` and `koDu` from Lesson 46. Five helpers, one verb, five
 |kELi bande.|I asked and came back.|
 
 `tagonDu banni` and `karkonDu banni` are worth memorising whole. They are how anybody in Bangalore says bring a thing and bring a person, and neither uses a verb that means bring.
+
+> [!say] Try it aloud
+> You left a book in the next room. Ask a friend to go and have a look, then to bring it back. Use the direction of movement to choose your verbs.
 
 ## Lesson 73 — Time Clauses
 
@@ -3674,6 +3946,9 @@ Keep both apart from Lesson 40. `-dre` is if, and leaves it open. `-aaga` is whe
 
 Every ending here but one sits on a describing form from Lesson 45 — `barO`, `maaDida`, `banda`. `munche` is the exception and takes the `-Oke` of Lesson 44 instead, so before going is `hOgOke munche`.
 
+> [!say] Try it aloud
+> Describe one thing you do before breakfast and one thing you do after it. Say the time clause first each time.
+
 ## Lesson 74 — Even If and Even Though
 
 Swap the final `e` of Lesson 40's if for `-oo`, the also of Lesson 75, and if becomes even if: `bandre` if he comes, `bandroo` even if he comes. The written form is `-aroo`, `bandaroo`.
@@ -3701,6 +3976,9 @@ The same ending on `aagu`, to become — `aadroo`, even if it is — builds the 
 |tinnOke Enaadroo ideyaa?|is there anything to eat?|
 |yaaraadroo iddIraa?|is anybody there?|
 |yaavaagaadroo banni.|come some time.|
+
+> [!say] Try it aloud
+> You have promised to visit. Say what you’ll do if it rains, then make a promise that still holds even if it rains.
 
 ## Lesson 75 — Emphasis Endings
 
@@ -3735,6 +4013,9 @@ English carries emphasis with the voice. Kannada carries it with two endings, an
 
 `-oo` is also the ending inside yesterday's even if. `bandre` is if he comes and `bandroo` is even if he comes, and `Enaadroo`, anything, is *even if it is what*.
 
+> [!say] Try it aloud
+> Say you will come today. Say it again emphasising *you*, then again emphasising *today*. Move the ending to the word you mean.
+
 ## Lesson 76 — Echo Words and Doubling
 
 Two habits do more for how native you sound than any amount of vocabulary.
@@ -3768,6 +4049,9 @@ Doubling a word means more of it, repeatedly, or one at a time.
 |ondondu|one at a time|
 |dina dina|every single day|
 
+> [!say] Try it aloud
+> Use one echo expression from the table in a casual question. Answer the same question naming the exact thing you want.
+
 ## Lesson 77 — Sound Words with Anta
 
 Kannada names a sound and then puts `anta` after it, and the pair works as a description. There is no English habit like it and it is everywhere in ordinary speech.
@@ -3789,6 +4073,9 @@ Kannada names a sound and then puts `anta` after it, and the pair works as a des
 |it stopped all of a sudden.|thaTT anta nintu hOytu.|
 
 You do not have to produce these. You do have to recognise them, because a speaker who uses one is not saying a word you can look up.
+
+> [!say] Try it aloud
+> Describe something falling and something stopping suddenly. Choose a sound from the examples and connect it to the action with `anta`.
 
 ## Lesson 78 — The Rest of Anta
 
@@ -3825,6 +4112,20 @@ Reason and purpose. Put the thought in front and `anta` after it.
 |the thing called work never ends.|kelsa annOdu mugiyOdE illa.|
 |they say it will rain.|maLe barutte antaare.|
 |people say he is a good man.|avanu oLLeyavanu antaare.|
+
+> [!listen] Pass on a message
+> Someone has heard from Ravi. Who will come, and what did the original speaker actually say?
+>
+> [Play Pass on a message](audio/message.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `Ravi Enanda?` — What did Ravi say?
+> > - `naaLe bartIni anta hELida.` — He said he’d come tomorrow.
+> >
+> > Ravi said `naaLe bartIni` (I’ll come tomorrow). The words before `anta` keep Ravi’s point of view. Pass on the opposite message using `baralla`.
+
+> [!say] Try it aloud
+> Imagine you hear a new word at lunch. Ask what it means, then switch roles and explain what the dish is called.
 
 ## Lesson 79 — Asking Without Asking
 
@@ -3869,6 +4170,9 @@ You invite a friend to lunch on Saturday. She says `nODONa`, checks her calendar
 
 You invite another friend. He says `nODONa, aamEle hELtEne` (*let’s see, I’ll tell you later*) and changes the subject. He may be letting you down gently. Leave the invitation open and let him follow up.
 
+> [!say] Try it aloud
+> Ask for some water from a close friend, then from someone you have just met. Leave a pause for the other person to answer.
+
 ## Lesson 80 — Agreeing and Disagreeing
 
 |English|Kannada|
@@ -3899,6 +4203,9 @@ A flat contradiction is rude here in a way it is not in English. The soft forms 
 
 `anisutte` comes out as `ansutte` at full speed, and you will hear the short one far more often.
 
+> [!say] Try it aloud
+> Imagine someone suggests meeting at six. Agree once, then disagree gently and offer a different time.
+
 ## Lesson 81 — Opinions and Guesses
 
 The whole area runs on two words. `anisutte` is it seems, and `irabOdu` is it might be — `ira-bahudu` from Lesson 39, squeezed.
@@ -3917,6 +4224,9 @@ The whole area runs on two words. `anisutte` is it seems, and `irabOdu` is it mi
 |in my opinion|nanna prakaara|
 
 `-bahudu` was may in Lesson 39. Here the same ending does might, and only the sentence around it tells you which.
+
+> [!say] Try it aloud
+> A friend asks where someone is. Answer once as a guess and once as something you know. Choose an ending that matches your certainty.
 
 ## Lesson 82 — Complaint and Feeling
 
@@ -3944,6 +4254,9 @@ The whole area runs on two words. `anisutte` is it seems, and `irabOdu` is it mi
 
 `bEjaaru` and `bEsara` overlap, and Bangalore says `bEjaaru` for bored and fed up far more often than anything else on this list. If you learn one word from this lesson, learn that one.
 
+> [!say] Try it aloud
+> Tell a friend how you feel after a long day. Name a reason, then imagine how your reply would change after some good news.
+
 ## Lesson 83 — Telling a Story in the Past
 
 A story in Kannada is one long chain of verbs from Lesson 43, held together by time words, with a single tensed verb at the end of each stretch. Learn the time words and the chaining does the rest.
@@ -3967,15 +4280,18 @@ Yesterday morning I got up early, bathed, ate breakfast and went to the office. 
 
 Look at the first sentence. Three chained verbs — `eddu`, `maaDi`, `tindu` — and one tensed verb at the end. English needs four full verbs and an *and* to say the same thing.
 
+> [!say] Try it aloud
+> Retell yesterday in three sentences. Use a time word to start each one and see whether the order still makes sense when you hear it back.
+
 ## Lesson 84 — Bangalore Code-Mixing
 
-Nobody in Bangalore speaks pure Kannada. Trying to sounds stranger than mixing, and the mixing is not random.
+Bengaluru speakers often mix Kannada and English. How much they mix depends on the people talking and the subject.
 
-These stay English almost always: office, meeting, bus, auto, phone, time, ticket, doctor, hospital, sorry, thanks, bill, order, plan, party, weekend, school, college, computer, WiFi, charge, block, cross, signal, side, adjust.
+Listen for English words such as *office*, *meeting*, *bus*, *auto*, *phone* and *ticket* inside Kannada sentences.
 
-These stay Kannada almost always: the family words `amma`, `appa`, `akka`, `aNNa`; the food words `ooTa`, `tinDi`, `haalu`, `neeru`, `mosaru`; and every verb.
+In the same conversation you may hear family words such as `amma`, `appa`, `akka` and `aNNa`, and food words such as `ooTa`, `tinDi`, `haalu`, `neeru` and `mosaru`.
 
-That last one is the actual rule, and it is worth more than the two lists. It is the `maaDi` trick of Lesson 16 grown up. Take any English word and hang a Kannada verb on it — `maaDu` for doing it and `aagu` for it happening.
+Listen especially to the Kannada verb. As in Lesson 16, you may hear `maaDu` for doing something and `aagu` for something happening.
 
 |English|Kannada|
 |---|---|
@@ -3992,6 +4308,9 @@ That last one is the actual rule, and it is worth more than the two lists. It is
 Numbers go either way. `aivattu rupaayi` and *fifty rupees* are both normal, and most people mix them inside one sentence.
 
 One thing to expect. A shopkeeper will switch to English the moment your Kannada wobbles, because they are being helpful. Answer the next question in Kannada anyway and most of them switch back.
+
+> [!say] Try it aloud
+> Give a colleague an update about a phone call or meeting. Keep the English work term and give the surrounding sentence a Kannada verb ending.
 
 ## Lesson 85 — Everyday Idioms
 
@@ -4011,6 +4330,9 @@ Recognition first, use second. An idiom that is off by one word lands worse than
 |daari tappu|to miss the road|to go astray|
 |baayi mucchu|shut the mouth|be quiet, and it is rude|
 
+> [!say] Try it aloud
+> Someone says `hoTTe tumbitu` as you offer a second helping. Answer as the host, then use the expression yourself to finish the meal.
+
 ## Lesson 86 — Proverbs You Will Hear
 
 These come up in family conversation, not with an auto driver. Six is enough to recognise the shape when one arrives.
@@ -4024,48 +4346,80 @@ These come up in family conversation, not with an auto driver. Six is enough to 
 |koopa manDooka|a frog in a well|somebody who knows only their own corner|
 |ondu kai-alli chappaaLe aagolla|one hand cannot clap|it takes two|
 
+> [!say] Try it aloud
+> A friend wants to buy something far beyond their budget. Choose a proverb from the table that fits. Explain the same advice in your own simpler words.
+
 ## Lesson 87 — Registers You Will Hear
 
-The same language sounds like several languages depending on who is talking. Knowing which one you are hearing tells you what to expect before you have decoded a word.
+The same speaker may give a short direction on a busy road and use a fuller sentence when reading a notice aloud. Listen for the setting, the relationship and the words the speaker stresses.
 
 |Who|What changes|
 |---|---|
-|auto and bus|the fastest speech and the heaviest contraction you will meet. `-ri` on everything, most nouns in English. `elli hOgbEku saar?`|
-|shop and market|short, number-heavy, few full sentences. `eshTu`, `saaku`, `koDi`. Numbers often in English.|
-|office|the most code-mixed of all. Whole English clauses sitting inside a Kannada sentence.|
-|older family|the slowest and most complete. Full `-uttEne` endings, more Sanskrit words, the plural for respect every time.|
-|news reader|written Kannada read out loud. `maaDuttide`, `iruvudu`, `hELidaru`. Clear, easy, and almost nobody talks this way.|
-|film|written Kannada in the serious scenes and street Kannada in the comedy, often faster than real speech in both.|
-|North Karnataka|different words and a different tune. `ide` becomes `ait`, how are you is `hengadIri?`, and what are you doing is `En maaDaakattIri?`. You notice it in one sentence.|
-|coastal Karnataka|Tulu and Konkani in the mix, quicker vowels, unfamiliar words.|
+|auto and bus|A driver may open with a short destination question such as `elli hOgbEku saar?` Listen for the place name in the reply.|
+|shop and market|Quantities and prices can carry a whole exchange. Listen for `eshTu`, `saaku` and `koDi`.|
+|office|A speaker may keep a work term in English and put Kannada endings on it, as in Lesson 84.|
+|family|A change from `baa` to `banni` can signal respect or address more than one person. Follow how the people in the conversation address each other.|
+|reading aloud|A written passage may retain endings you hear shortened in conversation. Listen to the recording below for a full verb ending.|
 
-Train on auto drivers and shopkeepers first, because that is where you will actually open your mouth. News Kannada is the easiest to follow and the least useful to copy.
+Try the same invitation in two settings. Say it to a close friend, then to someone you have just met.
 
-## Lesson 88 — Where to Listen
+|English|Kannada|
+|---|---|
+|come tomorrow, to a close friend.|naaLe baa|
+|come tomorrow, politely.|naaLe banni|
+|will you come tomorrow, politely?|naaLe bartIraa?|
 
-For your first week, find the exchange about `beNDekaayi` (okra) in the market recording. Listen from the buyer’s question to the moment she repeats the price. On the next pass, pause after the seller answers and say the amount yourself. Play the buyer’s reply to check what you heard. [Kannada Kalike’s Vegetable Market video and transcript](https://kannadakalike.org/video/vegetable-market)
+> [!listen] Follow a speaker at reading pace
+> A Kannada speaker is reading about fruit growing. Listen for a length of time, something the crop needs, and what happens to the harvest.
+>
+> [Play Follow a speaker at reading pace](audio/fruit-crop.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `haNNu biDuva kaaladalli ondu vaara neeru tappidaroo phasalu kaDimeyaaguttade.` — When the tree is bearing fruit, even a week without water reduces the yield.
+> >
+> > Listen for `ondu vaara` (one week), `neeru` (water) and `kaDimeyaaguttade` (decreases). Listen again for `tappidaroo` (even if it is missed). Lesson 74 practises the shorter ending you’ll hear in conversation. Retell the cause and the result in your own words.
 
-Start with dialogue-heavy modern films for everyday speech. Try films with strong regional dialects once you can follow a conversation in the variety you’re learning.
+> [!say] Try it aloud
+> Give a direction first to a close friend, then to a stranger. Keep the destination the same and change how you address the listener.
 
-Television serials often use slower dialogue and repeat key lines, which makes them easier to follow.
+## Lesson 88 — Listening to a Change of Plan
 
-Comedy sketches are good for fast Bangalore Kannada and the code-mixing from Lesson 84. News broadcasts offer clear speech in a formal register. Interview podcasts are a good place to practise following a longer conversation.
+Take the part of the friend who suggests meeting today. First listen for the reason yesterday’s meeting fell through. On your second pass, pause just before the invitation and suggest a new plan yourself.
 
-A method that works better than watching more.
+|English|Kannada|
+|---|---|
+|shall we meet today?|ivattu sigONavaa?|
+|let’s meet near the shop.|angaDi hattira sigONa|
+|would tomorrow work?|naaLe aaguttaa?|
 
-1. Pick one clip of about two minutes.
-2. Listen once at full speed. Write down whatever you caught.
-3. Listen at 0.75 speed. Write again.
-4. Read the subtitles if there are any.
-5. Listen once more at full speed.
+> [!listen] A change of plan
+> Listen once without reading. What was the original plan? What changed it? When and where do the friends now expect to meet?
+>
+> [Play A change of plan](audio/change-of-plan.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nenne yaake baralilla?` — Why didn’t you come yesterday?
+> > - `maLe bantu. adakke maneyallE idde.` — It rained. That’s why I stayed home.
+> > - `haagaadre ivattu sigONavaa?` — In that case, shall we meet today?
+> > - `sari. aaru gaNTege angaDi hattira sigONa.` — Okay. Let’s meet near the shop at six.
+> >
+> > They meant to meet yesterday. Rain kept one friend at home. The new plan is six today near the shop. Propose a different time and place, then ask your friend to confirm both.
 
-Repeat the same clip every day for a week. A new clip every day feels like progress and teaches far less.
+**Try another situation.** Replay [the invitation](#lesson-22-listen), [the fruit stall](#lesson-50-listen) or [the clinic visit](#lesson-64-listen). Pause after the first speaker. Give a different answer, then change roles and ask a follow-up question.
+
+> [!later]- About the recordings
+> The dialogues, stories and sound drill use synthesized Kannada voices. The clips in Lessons 13 and 87 are human readings from the [OpenSLR Kannada collection](https://www.openslr.org/79/), © 2018–2019 Google, Inc., recorded by volunteer speakers. The source clips are knf_06123_00597698373 and knf_00557_00807271887, converted to MP3. These recordings are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+>
+> The other clips were generated from the lesson transcripts with the [Piper Kannada voice](https://huggingface.co/rhasspy/piper-voices/tree/main/kn/kn_IN/google/medium), trained on the same collection. The generated clips are also available under CC BY-SA 4.0.
+
+> [!say] Try it aloud
+> Answer the invitation in the recording with a new time and place. Take the other role and repeat both details to confirm.
 
 ## Lesson 89 — Decoding Drill and Final Test
 
 ### Part A — Decode
 
-Each line is written the way it hits the ear. Write the full form and the English.
+Say each short form as you might hear it in conversation. Then say the full phrase and explain what it means aloud.
 
 1. ellhOgtidIra?
 2. ooTaaytaa?
@@ -4111,6 +4465,24 @@ Each line is written the way it hits the ear. Write the full form and the Englis
 > 9. naanu barO tanaka iri.
 > 10. ee kelsa saaku anisutte.
 
+> [!listen] Follow a story about a missed bus
+> Listen once for the sequence, then again for the change of plan. Who was the speaker going to see? What had already happened at the bus station? What did the caller ask, and where did they finally meet?
+>
+> [Play Follow a story about a missed bus](audio/missed-bus.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nenne sanje naanu tangiyannu nODOke horaTe. maneyinda horaDuvaaga maLe bartaa ittu.` — Yesterday evening I set out to see my younger sister. It was raining when I left home.
+> > - `nildaaNakke talupuvashTaralli bassu horaTu hOgittu. mundina bassu barO tanaka allE kaade.` — By the time I reached the station, the bus had left. I waited there for the next one.
+> > - `ashTaralli tangi phOn maaDidaLu. naanu innoo kelasadalliddIni, manege hOgabEDa andaLu.` — Meanwhile my sister called. She said, “I’m still at work. Don’t go to the house.”
+> > - `konege avaLu nildaaNakkE bandaLu. ibbaroo allinda oTTige manege hOdvi.` — In the end she came to the station itself. The two of us went home together from there.
+> >
+> > The speaker was visiting a younger sister. The bus had already left. She called from work and asked the speaker to stay away from the house for now. They met at the station. Listen for `ashTaralli` (meanwhile) and the emphatic `-E` in `nildaaNakkE`. Retell the story from the sister’s point of view.
+
 ### Part C — Speak
 
-Record two minutes of yourself telling what you did yesterday, using the chaining and the time words from Lesson 83. Play it back. Anything you could not say is the next thing to learn, and that list is worth more than any score on Part A or Part B.
+Listen to [the change of plan](#lesson-88-listen) with the transcript closed. Tell a third person why yesterday’s meeting fell through, what the friends decided, and when and where to go. Then tell a short story of your own using a sequence word from Lesson 83. You can record it or say it twice from memory.
+
+> [!example]- Check the retelling
+> `nenne maLe bantu. adakke avaru sigalilla. ivattu aaru gaNTege angaDi hattira sigONa anta hELidru.` Yesterday it rained, so they didn’t meet. They said, “Let’s meet today at six near the shop.”
+>
+> Could a listener recover the reason, day, time and meeting place from your account? Try again in different words. Review Lesson 41 if the link between events was unclear, Lesson 42 for reporting someone’s words, or Lesson 57 for time.

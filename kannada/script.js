@@ -1,8 +1,7 @@
 /* ---------- Kannada script ----------
    The note's spelling, turned back into Kannada script: for the
    device's Kannada voice (speech.js), which reads script and not English
-   letters, and for the Anki deck (the build). The spelling is the
-   note's "How This Note Writes Kannada": a capital T, D, N or L is
+   letters. The spelling follows the note’s pronunciation guide: a capital T, D, N or L is
    retroflex, a capital E, I or O or a doubled vowel is long, a hyphen
    is only a join (where a vowel meets a vowel a y slides in, so
    mane-alli is maneyalli). Script needs one more rule the spelling
@@ -43,7 +42,7 @@ const NAMES = new Set([
   "Google", "Gopal", "Hampi", "Hebbal", "I", "IT", "India", "Indian", "It", "Jayanagara", "John",
   "Julia", "Kanchipuram", "Kumble", "MG", "Mahal", "Majestic", "Mumbai", "Murthy", "Mysore", "New",
   "Padukone", "Palace", "Peter", "Pooja", "Prakash", "Rahul", "Raj", "Ram", "Ramesh", "Ranveer",
-  "Road", "Shyam", "Singh", "Soudha", "Sourav", "Sunita", "TV", "Taj", "UPI", "University", "Vidhana",
+  "Ravi", "Road", "Shyam", "Singh", "Soudha", "Sourav", "Sunita", "TV", "Taj", "UPI", "University", "Vidhana",
   "Vittala", "Whitefield", "York",
 ]);
 

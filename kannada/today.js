@@ -55,6 +55,13 @@ const el = (tag, className, text) => {
 const heading = (n) => document.getElementById(`lesson-${n}`);
 const section = (n) => heading(n)?.closest(".lesson");
 
+// Revisit the newest listening exercise introduced by this lesson.
+const listening = Array.from(document.querySelectorAll(".callout-listen"), (box) => ({
+  lesson: Number(box.id.split("-")[1]),
+  id: box.id,
+  title: box.querySelector(".callout-title").textContent,
+}));
+
 // "Yes, No, Please and Sorry", from the lesson's heading.
 const title = (n) => heading(n)?.textContent.replace(/^Lesson \d+\s*\u2014\s*/, "").trim() ?? "";
 
@@ -149,7 +156,7 @@ function plan(n) {
 
   const first = canSpeak() ? "Tap a line to hear it first. " : "";
   list.append(
-    step(n, "read", "Read it out loud", noteOf(`${first}Every Kannada line said, never read in your head. Then Cover the Kannada and say each line from the English.`)),
+    step(n, "read", "Say the phrases aloud", noteOf(`${first}Practise the phrases, then use Cover and say them again from the English cues.`)),
   );
 
   const quizButton = section(n)?.querySelector("[data-quiz]");
@@ -157,7 +164,7 @@ function plan(n) {
   const quizNote = quizButton
     ? `${quizButton.dataset.size} cards from this lesson.`
     : isTest
-      ? "This lesson is the test: each part runs as cards, above its answers."
+      ? "Use Run as cards to practise recall aloud. Try the listening and speaking tasks before opening their answers."
       : "This lesson has no cards to quiz.";
   list.append(
     step(n, "quiz", isTest ? "Test" : "Quiz", noteOf(quizNote), {
@@ -166,9 +173,15 @@ function plan(n) {
     }),
   );
 
-  list.append(step(n, "listen", "Listen", noteOf("Five minutes of real Kannada, the same clip all week. ", lessonLink(88), " says where.")));
+  const clip = listening.findLast((item) => item.lesson <= n);
+  if (clip) {
+    const play = el("a", null, clip.title);
+    play.href = `#${clip.id}`;
+    list.append(step(n, "listen", "Listen and answer", noteOf(play, " — play the clip, give your answer, then open the transcript.")));
+  }
 
   const lines = sayLines(n);
+  const prompt = section(n)?.querySelector(".callout-say .callout-body > p");
   const sayNote = lines.length
     ? noteOf(
         ...lines.map(({ kn, en }) => {
@@ -179,8 +192,10 @@ function plan(n) {
           return line;
         }),
       )
-    : noteOf("One line from the last few lessons, to a real person.");
-  list.append(step(n, "say", "Say it to someone", sayNote));
+    : prompt
+      ? noteOf(...Array.from(prompt.childNodes, (node) => node.cloneNode(true)))
+      : noteOf("Try the checkpoint’s speaking task, then open the model answer and compare.");
+  list.append(step(n, "say", "Your turn to speak", sayNote));
   return list;
 }
 
@@ -211,9 +226,9 @@ function render() {
     nodes.push(kicker, back);
   } else if (day > LAST_LESSON) {
     kicker.textContent = `Today${runText}`;
-    nodes.push(kicker, el("h2", "today-title", "All 89 lessons done"));
-    const note = el("p", "today-note", "The review keeps going: what you know comes back before you lose it. ");
-    note.append(lessonLink(88), " has the listening, which is the rest of it.");
+    nodes.push(kicker, el("h2", "today-title", `All ${LAST_LESSON} lessons done`));
+    const note = el("p", "today-note", "Keep practising with your review cards. Revisit ");
+    note.append(lessonLink(89, "the final speaking task"), " and tell a new story using the same checks.");
     nodes.push(note);
   } else {
     kicker.textContent = `Today · Lesson ${day} of ${LAST_LESSON}${runText}`;
