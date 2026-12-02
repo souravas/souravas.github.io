@@ -1,3 +1,4 @@
+import "../shared/theme-dialog.js";
 import { initBackup } from "./backup.js";
 import { loadCards, preloadCards, shuffle } from "./cards.js";
 import { deckMessage, openDeck } from "./deck.js";

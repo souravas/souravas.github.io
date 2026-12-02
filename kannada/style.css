@@ -1,7 +1,6 @@
 /* ============================================================
    SOURAV — /kannada
-   The Spoken Kannada note as one long page, on /start's pure
-   black: the same greys, lavender accent and fonts. Kannada is set
+   The Spoken Kannada note as one long page. Kannada is set
    in JetBrains Mono, which tells the I of iddIra from an l (Inter
    Tight draws them alike), and English in Inter Tight. Wider
    screens put each lesson's number in a 120px left gutter.
@@ -9,8 +8,6 @@
 
 @import '../shared/reader.css';
 
-/* Body text is the shared grey (8.4:1 on black); Kannada and headings
-   take the near-white. */
 :root {
   --gutter: 120px;
 }
@@ -38,7 +35,7 @@
 }
 
 #review-button {
-  border-color: rgb(184 177 255 / 0.45);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   color: var(--accent);
 }
 
@@ -416,7 +413,7 @@ td [lang='kn'] {
    text column's width, as the tables do. */
 .callout-say {
   max-width: none;
-  border-color: rgb(184 177 255 / 0.3);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .callout-say .callout-title {
@@ -450,7 +447,7 @@ td [lang='kn'] {
 
 @media (hover: hover) {
   .is-covering td.c:not(.is-shown):hover {
-    background: #262626 content-box;
+    background: var(--rule) content-box;
   }
 }
 
@@ -571,7 +568,7 @@ td [lang='kn'] {
   background: none;
   color: inherit;
   font: inherit;
-  text-decoration: underline #3d3d3d 1px;
+  text-decoration: underline var(--edge) 1px;
   text-underline-offset: 0.2em;
   cursor: pointer;
   transition: color 0.12s ease, text-decoration-color 0.12s ease;
@@ -696,7 +693,7 @@ td [lang='kn'] {
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid rgb(184 177 255 / 0.45);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: var(--radius);
   background: none;
   color: var(--accent);
@@ -732,7 +729,7 @@ td [lang='kn'] {
 
 @media (hover: hover) {
   .action:not(:disabled):hover {
-    background: rgb(184 177 255 / 0.08);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
     color: var(--text);
   }
 
@@ -743,7 +740,7 @@ td [lang='kn'] {
 }
 
 .action:active {
-  background: rgb(184 177 255 / 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .action:focus-visible {
@@ -762,7 +759,7 @@ td [lang='kn'] {
 
 @media (hover: hover) {
   .can-speak .page :is(.kn, [lang='kn']):hover {
-    text-decoration: underline dotted rgb(184 177 255 / 0.6);
+    text-decoration: underline dotted color-mix(in srgb, var(--accent) 60%, transparent);
     text-underline-offset: 0.25em;
   }
 }
@@ -1119,13 +1116,13 @@ body:has(.deck[open]) {
 }
 
 .deck-option.is-right {
-  border-color: rgb(134 239 172 / 0.55);
-  color: #bbf7d0;
+  color: light-dark(#166534, #bbf7d0);
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 
 .deck-option.is-wrong {
-  border-color: rgb(252 165 165 / 0.55);
-  color: #fecaca;
+  color: light-dark(#991b1b, #fecaca);
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 
 .deck-note {
@@ -1249,19 +1246,19 @@ body:has(.deck[open]) {
 }
 
 .jump a[aria-current] {
-  border-color: rgb(184 177 255 / 0.5);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   color: var(--accent);
 }
 
 /* Lessons done are filled in; the one you are on has a dashed edge. */
 .jump a.is-done {
-  background: #141414;
+  background: var(--hover);
   color: var(--muted);
 }
 
 .jump a.is-next:not([aria-current]) {
   border-style: dashed;
-  border-color: #4a4a4a;
+  border-color: var(--edge);
   color: var(--text);
 }
 
@@ -1308,17 +1305,20 @@ body:has(.deck[open]) {
    footer. */
 @media print {
   :root {
-    --bg: #fff;
-    --line: #ddd;
-    --rule: #bbb;
-    --text: #000;
-    --body: #222;
-    --muted: #555;
+    /* The selected screen palette is applied directly to the root. */
+    --bg: #fff !important;
+    --line: #ddd !important;
+    --rule: #bbb !important;
+    --edge: #999 !important;
+    --text: #000 !important;
+    --body: #222 !important;
+    --muted: #555 !important;
+    --accent: #3b2fb5 !important;
 
     color-scheme: light;
   }
 
-  .back,
+  .masthead-nav,
   .bar,
   .jump,
   .foot,

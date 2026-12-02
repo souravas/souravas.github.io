@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html data-appearance="kannada" lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
@@ -40,12 +40,16 @@
        in vite.config.js writes it and names it here. -->
   <!--cards-->
 
+  <!--theme-head-->
   <link rel="stylesheet" href="/kannada/style.css" />
   <script type="module" src="/kannada/main.js"></script>
 </head>
 <body>
   <header class="masthead" id="top">
-    <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <div class="masthead-nav">
+      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
+    </div>
     <h1>Spoken Kannada</h1>
     <p lang="kn">ಆಡುಮಾತಿನ ಕನ್ನಡ</p>
   </header>
@@ -137,6 +141,7 @@
     <progress class="deck-progress" id="deck-progress" max="1" value="0"></progress>
     <div class="deck-body" id="deck-body"></div>
   </dialog>
+  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

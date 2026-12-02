@@ -28,8 +28,8 @@ test("existing Start and Pomodoro choices keep their colours and background", ()
 
 test("first paint restores only the current page's colours, including a Pomodoro break", () => {
   const script = readFileSync(new URL("./theme-head.js", import.meta.url), "utf8");
-  const pages = ["start", "pomodoro", "fit", "code", "systemdesign"];
-  const themes = ["nord", "paper", "glacier", "blossom", "aubergine"];
+  const pages = ["start", "pomodoro", "fit", "code", "systemdesign", "kannada"];
+  const themes = ["nord", "paper", "glacier", "blossom", "aubergine", "kanagawa"];
   const storage = new Map([["pomodoro", JSON.stringify({ mode: "break" })]]);
   const paints = pages.map((page, i) => {
     const settings = normalizeAppearance({ theme: themes[i], background: "tint" });
@@ -39,6 +39,9 @@ test("first paint restores only the current page's colours, including a Pomodoro
   });
 
   for (const [i, page] of pages.entries()) {
+    const html = readFileSync(new URL(`../${page}/index.html`, import.meta.url), "utf8");
+    assert.ok(html.includes(`data-appearance="${page}"`), page);
+    assert.match(html, /<!--theme-head-->[\s\S]*?<link rel="stylesheet"/, page);
     const applied = {};
     const root = {
       dataset: { appearance: page },

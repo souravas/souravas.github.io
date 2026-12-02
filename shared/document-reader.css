@@ -9,7 +9,6 @@
    ============================================================ */
 
 @import './reader.css';
-@import './appearance.css';
 
 /* ---------- Tokens ----------
    The shared greys and accent, and the code's own colours: names
@@ -29,18 +28,6 @@
 }
 
 /* ---------- Masthead ---------- */
-.masthead-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.masthead-nav .back {
-  margin-bottom: 0;
-}
-
 .masthead h1 {
   text-wrap: balance;
 }

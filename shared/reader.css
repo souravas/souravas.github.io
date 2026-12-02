@@ -7,6 +7,7 @@
    ============================================================ */
 
 @import './base.css';
+@import './appearance.css';
 
 /* ---------- Tokens ----------
    --side and --side-end are the page's side padding on a phone, 16px
@@ -66,10 +67,15 @@ body > .page,
   padding-bottom: 20px;
 }
 
-.masthead .back {
-  display: block;
-  width: fit-content;
+.masthead-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 8px;
+}
+
+.masthead-nav .back {
   padding: 4px 0;
 }
 
