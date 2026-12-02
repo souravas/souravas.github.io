@@ -1,0 +1,38 @@
+# Response headers for souravas.com. Cloudflare reads this file when the
+# site is deployed and never serves it. Every rule whose path matches a
+# file adds its headers to that file's response, and a header two rules
+# both set is joined with a comma, so each file below matches one
+# Cache-Control rule at most: a second would give it conflicting
+# directives. See CLAUDE.md → Cloudflare.
+
+# Every response. This is the HSTS GitHub Pages sent; the zone's managed
+# transform adds the other security headers.
+/*
+  Strict-Transport-Security: max-age=31556952
+
+# A file no rule below names gets Cloudflare's default, "public,
+# max-age=0, must-revalidate" with an ETag: the browser asks each time and
+# gets a 304 while it is unchanged, so a deploy shows at once. The pages,
+# sw.js, the manifests, og-cover and resume.pdf stay on that.
+
+# Build output, named by its content: a new version is a new name.
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.mp3
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fixed-name fonts and images, which browsers keep a year: a changed one
+# needs a new file name. og-cover keeps its name when it is redrawn, so it
+# goes back to the default, which has to be written out: removing the
+# header leaves the file with none.
+/fonts/*
+  Cache-Control: public, max-age=31536000
+/assets/*.webp
+  Cache-Control: public, max-age=31536000
+/assets/og-cover.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

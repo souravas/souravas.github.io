@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--open", "false", "--port", "5173", "--strictPort"],
       "port": 5173
+    },
+    {
+      "name": "cloudflare",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "wrangler@4.170.0", "dev", "--port", "8787"],
+      "port": 8787
     }
   ]
 }

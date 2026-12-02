@@ -11,7 +11,7 @@
    and open from the cache when it does not answer.
 
    A scope is registered without its slash (/start), so souravas.com/start
-   is answered here too, skipping GitHub Pages' redirect to /start/.
+   is answered here too, skipping the server's redirect to /start/.
    Only the page itself is answered that way; anything else in scope,
    and anything the cache doesn't hold, goes to the network as usual. */
 const SCOPE = new URL(self.registration.scope).pathname.replace(/\/$/, "");

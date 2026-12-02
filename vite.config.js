@@ -17,8 +17,8 @@ const SITE_ORIGIN = 'https://souravas.com'
 // new page is added to this file by adding its name here.
 const PAGES = ['v1', 'v2', 'v3', 'v4', 'v5', 'start', 'kannada', 'code', 'systemdesign', 'quotes', 'chess', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
 
-// public/'s redirect stubs (cv.html, resume.html), which GitHub Pages
-// also serves without the .html.
+// public/'s redirect stubs (cv.html, resume.html), which Cloudflare also
+// serves without the .html.
 const STUBS = ['cv', 'resume']
 
 // Only / is listed. The design versions (/v1/–/v5/) show the same
@@ -123,8 +123,8 @@ const cspInlineHashes = () => ({
   },
 })
 
-// Default designs: copy each built page to its section root so GitHub Pages
-// serves it there — the portfolio's v1 at /. All asset URLs in the built
+// Default designs: copy each built page to its section root so it is
+// served there too — the portfolio's v1 at /. All asset URLs in the built
 // HTML are absolute (base '/'), so a copy renders identically from either
 // path. Dev serves the same page there through the html-routes plugin,
 // which reads this list too, so a change of default is made only here.
@@ -143,7 +143,7 @@ const rootDefault = () => ({
   },
 })
 
-// Mirror production routing locally: GitHub Pages answers a page without
+// Mirror production routing locally: Cloudflare answers a page without
 // its slash (/v2, by a redirect to /v2/) and a redirect stub without its
 // .html (/cv), which the dev and preview servers would not. This is the
 // file such a path is served from, or undefined to leave the request
