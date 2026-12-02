@@ -10,12 +10,13 @@
       if (saved?.background === "tint") root.dataset.bg = "tint";
     }
     const tokens = /^--(?:bg|line|rule|edge|text|heading|body|muted|accent|hover|face|face-hover|face-line|face-lip|icon|legend|code-bg|comment|literal|base-bg|base-line|base-rule|base-muted|focus|break)$/;
-    for (const [key, color] of Object.entries(saved?.paint ?? {})) {
-      if (tokens.test(key) && typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color)) {
-        root.style.setProperty(key, color);
-      }
+    for (const [key, value] of Object.entries(saved?.paint ?? {})) {
+      const valid = key === "--scheme"
+        ? value === "light" || value === "dark"
+        : tokens.test(key) && typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
+      if (valid) root.style.setProperty(key, value);
     }
-    const bg = root.style.getPropertyValue("--bg");
+    const bg = root.style.getPropertyValue("--bg") || root.style.getPropertyValue("--base-bg");
     if (bg) document.querySelector('meta[name="theme-color"]').content = bg;
   } catch {}
 })();

@@ -2,7 +2,9 @@ import { THEMES } from "./themes.js";
 import { blend, normalizeAppearance, readSettings, saveSettings, themePaint } from "./appearance.js";
 
 // Each radio shows the theme's background and two accents in its own colours.
-function fillThemeChoices(list) {
+function fillThemeChoices(fields) {
+  const dark = fields.querySelector('[data-scheme="dark"]');
+  const light = fields.querySelector('[data-scheme="light"]');
   for (const [key, theme] of Object.entries(THEMES)) {
     const label = document.createElement("label");
     label.className = "theme";
@@ -27,6 +29,7 @@ function fillThemeChoices(list) {
 
     face.append(dots, title);
     label.append(input, face);
+    const list = theme.scheme === "light" ? light : dark;
     list.append(label);
   }
 }
@@ -62,10 +65,14 @@ export function initAppearance(fields) {
   function showControls() {
     if (!controlsTheme) {
       fields.innerHTML = `<fieldset class="settings-field">
-        <legend>Theme</legend><div class="themes"></div>
+        <legend>Theme</legend>
+        <p class="theme-scheme" id="dark-themes">Dark</p>
+        <div class="themes" data-scheme="dark" role="group" aria-labelledby="dark-themes"></div>
+        <p class="theme-scheme" id="light-themes">Light</p>
+        <div class="themes" data-scheme="light" role="group" aria-labelledby="light-themes"></div>
       </fieldset>
       ${accentField("accent", timer ? "Focus" : "Accent")}
-      ${timer ? accentField("breakColor", "Breaks") : '<p class="settings-note" hidden>Accent lightened for readability.</p>'}
+      ${timer ? accentField("breakColor", "Breaks") : '<p class="settings-note" hidden>Accent adjusted for readability.</p>'}
       <fieldset class="settings-field">
         <legend>Background</legend>
         <div class="settings-background">
@@ -73,7 +80,7 @@ export function initAppearance(fields) {
           <label><input type="radio" name="background" value="tint" /><span class="settings-chip">Tinted</span></label>
         </div>
       </fieldset>`;
-      fillThemeChoices(fields.querySelector(".themes"));
+      fillThemeChoices(fields);
     }
     if (controlsTheme !== settings.theme) {
       for (const group of fields.querySelectorAll("[data-swatches]")) {

@@ -1,5 +1,9 @@
 @import './theme-picker.css';
 
+:root {
+  color-scheme: var(--scheme, dark);
+}
+
 ::selection {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--text);
@@ -141,7 +145,7 @@
   width: 28px;
   height: 28px;
   margin: 0;
-  border: 1px solid rgb(255 255 255 / 0.16);
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
   border-radius: 50%;
   background: var(--swatch);
   cursor: pointer;

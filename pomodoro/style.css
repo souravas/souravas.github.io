@@ -32,7 +32,7 @@
   --bg: var(--base-bg);
   --line: var(--base-line);
   --rule: var(--base-rule);
-  --hover: rgb(255 255 255 / 0.04);
+  --hover: color-mix(in srgb, var(--text) 4%, transparent);
   --muted: var(--base-muted);
   --gutter: 120px;
 }

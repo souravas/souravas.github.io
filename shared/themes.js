@@ -1,17 +1,8 @@
-// The personal pages' themes: the site's own black, and the dark themes people
-// know from their editors, each in its published colours. A theme sets
-// the page's ground and greys, and offers its accents as the colours for
-// Focus and the breaks, two of them chosen to begin with.
-//
+// The personal pages' original palettes and editor themes. Black is the
+// first-visit default. Light palettes declare their native colour scheme.
 // bg is the page, line the track and quiet borders, rule the ticks and
-// stronger borders, edge a border under the pointer; text, body and
-// muted are the three greys of type. Where a theme's own grey for quiet
-// text is too faint to read at 4.5:1 on its ground, muted is lifted
-// just enough (Dracula, Nord, Tokyo Night, Kanagawa); every other
-// colour is the theme's. Each theme's two colours to begin with read at
-// 4.5:1 or better as text, on its ground and on their own tint of it
-// (Everforest's oranges and reds do not on a tint, so it starts on its
-// yellow). The stylesheet's :root holds Black's, for a first visit.
+// stronger borders, and edge the hover border. Each palette's starting
+// Focus and Break colours read at 4.5:1 on its ground and their own tints.
 
 export const THEMES = {
   black: {
@@ -214,6 +205,85 @@ export const THEMES = {
       ['Orange', '#ff9e64'],
       ['Red', '#f7768e'],
       ['Magenta', '#bb9af7'],
+    ],
+  },
+  aubergine: {
+    name: 'Aubergine',
+    bg: '#251c29',
+    line: '#382b3e',
+    rule: '#514057',
+    edge: '#6c5472',
+    text: '#f4e9f1',
+    body: '#d7c2d2',
+    muted: '#ad95aa',
+    focus: '#ffb489',
+    break: '#abd6ca',
+    colors: [
+      ['Apricot', '#ffb489'],
+      ['Rose', '#f5a5b9'],
+      ['Lilac', '#d5b2f0'],
+      ['Mint', '#abd6ca'],
+      ['Butter', '#e9d18f'],
+    ],
+  },
+  paper: {
+    name: 'Paper',
+    scheme: 'light',
+    bg: '#faf6eb',
+    line: '#e7dfcf',
+    rule: '#d0c5af',
+    edge: '#ad9e86',
+    text: '#322c25',
+    body: '#564c40',
+    muted: '#6c6154',
+    focus: '#884322',
+    break: '#4c612e',
+    colors: [
+      ['Sienna', '#884322'],
+      ['Ochre', '#785715'],
+      ['Olive', '#4c612e'],
+      ['Denim', '#375779'],
+      ['Ink', '#433a34'],
+    ],
+  },
+  glacier: {
+    name: 'Glacier',
+    scheme: 'light',
+    bg: '#eff6fb',
+    line: '#dae6ee',
+    rule: '#becfdd',
+    edge: '#90a9bb',
+    text: '#182d42',
+    body: '#3c5266',
+    muted: '#536679',
+    focus: '#245699',
+    break: '#19635d',
+    colors: [
+      ['Cobalt', '#245699'],
+      ['Teal', '#19635d'],
+      ['Indigo', '#534889'],
+      ['Cranberry', '#8e3752'],
+      ['Slate', '#425467'],
+    ],
+  },
+  blossom: {
+    name: 'Blossom',
+    scheme: 'light',
+    bg: '#fcf1f4',
+    line: '#eedde3',
+    rule: '#d9c2cc',
+    edge: '#b297a3',
+    text: '#362533',
+    body: '#584354',
+    muted: '#715b6a',
+    focus: '#93385d',
+    break: '#63468b',
+    colors: [
+      ['Berry', '#93385d'],
+      ['Violet', '#63468b'],
+      ['Juniper', '#376053'],
+      ['Brick', '#89462e'],
+      ['Mulberry', '#664056'],
     ],
   },
 }

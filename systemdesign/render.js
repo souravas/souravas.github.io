@@ -5,11 +5,11 @@ import { escapeHtml, renderNotebook } from '../code/render.js'
 // keep their styles isolated, and require no browser-side Mermaid runtime.
 function renderDiagram(source, topic, plain) {
   const svg = renderMermaidSVG(source, {
-    bg: '#0a0a0a',
-    fg: '#d4d4d4',
-    accent: '#b8b1ff',
+    bg: 'light-dark(#f7f7f7, #0a0a0a)',
+    fg: 'light-dark(#302e35, #d4d4d4)',
+    accent: 'light-dark(#55469b, #b8b1ff)',
     font: 'Arial',
-  }).replace(/^\s*@import[^\n]+\n/m, '\n')
+  }).replace(/^\s*@import[^\n]+\n/m, '\n  :root { color-scheme: light dark; }\n')
   const [, width, height] = /\bwidth="([\d.]+)" height="([\d.]+)"/.exec(svg)
   const data = Buffer.from(svg).toString('base64')
   const name = escapeHtml(topic)

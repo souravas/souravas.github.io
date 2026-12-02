@@ -51,26 +51,26 @@ function luminance(color) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-// Preserve the chosen colour when it reads clearly. Dark accents and
-// quiet text on a tinted background can need a lift toward the theme's text.
+// Move low-contrast colours toward the palette's ink, in either direction.
 function readableColor(color, background, text) {
   const ground = luminance(background) + 0.05;
-  if ((luminance(color) + 0.05) / ground >= 4.5) return color;
-
-  for (let step = 1; step < 20; step++) {
-    const lifted = blend(text, color, step / 20);
-    if ((luminance(lifted) + 0.05) / ground >= 4.5) return lifted;
+  for (let step = 0; step < 20; step++) {
+    const ink = step === 0 ? color : blend(text, color, step / 20);
+    const light = luminance(ink) + 0.05;
+    if (Math.max(light, ground) / Math.min(light, ground) >= 4.5) return ink;
   }
   return text;
 }
 
 export function themePaint(settings, page) {
   const theme = THEMES[settings.theme];
+  const scheme = theme.scheme ?? "dark";
   const { accent } = settings;
   // The dial switches between Focus and Break without changing the saved
   // appearance. Its stylesheet tints these base colours with the active mode.
   if (page === "pomodoro") {
     return {
+      "--scheme": scheme,
       "--base-bg": theme.bg,
       "--base-line": theme.line,
       "--base-rule": theme.rule,
@@ -90,10 +90,11 @@ export function themePaint(settings, page) {
   const muted = tinted ? blend(theme.body, theme.muted, 0.6) : theme.muted;
   const face = black ? "#0b0b0b" : blend(line, bg, 0.45);
   const faceHover = black ? "#121212" : blend(line, bg, 0.82);
-  const text = readableColor(theme.text, faceHover, "#ffffff");
+  const text = readableColor(theme.text, faceHover, scheme === "light" ? "#000000" : "#ffffff");
   const legend = black ? "#7d7d7d" : blend(theme.body, muted, 0.52);
 
   return {
+    "--scheme": scheme,
     "--bg": bg,
     "--line": line,
     "--rule": rule,

@@ -1,3 +1,13 @@
+.theme-scheme {
+  margin: 0 0 8px;
+  color: var(--body);
+  font-size: 13px;
+}
+
+.themes + .theme-scheme {
+  margin-top: 14px;
+}
+
 /* Themes: a sample of each, its ground with its two colours and its
    name in its own text colour, ringed when chosen. Three to a row
    where they fit, else two. The radio covers it, unseen. */

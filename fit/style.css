@@ -245,7 +245,7 @@ h2 {
 .frame::after {
   width: 0.75rem;
   height: 0.875rem;
-  background: var(--text);
+  background: white;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
   transform: translate(-40%, -50%);
 }
