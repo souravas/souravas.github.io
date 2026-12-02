@@ -24,6 +24,19 @@ export function rapidGames(archive, username) {
 // The month an archive's address names: ".../games/2026/11" is "2026/11".
 export const monthOf = (url) => /\/games\/(\d{4}\/\d{2})$/.exec(url)?.[1] ?? null
 
+// Whether a copy of a month's games read at readAt (Unix milliseconds)
+// holds all of them, so it need not be asked for again: it was read two
+// days or more after the month ended. Chess.com files a game under the
+// month it ended in, without saying in which time zone, and its answers
+// can be a day old, so a copy read sooner may still be missing the
+// month's last games.
+const SETTLED = 2 * 24 * 60 * 60 * 1000
+
+export function complete(month, readAt) {
+  const [, year, number] = /^(\d{4})\/(\d{2})$/.exec(month ?? '') ?? []
+  return Boolean(year) && Number.isFinite(readAt) && readAt >= Date.UTC(Number(year), Number(number), 1) + SETTLED
+}
+
 // /pub/player/{name}/stats: the current rating in each time control
 // played, the best rapid rating and when it was set (Unix seconds), and
 // the highest puzzle rating, which is all Chess.com gives of puzzles.

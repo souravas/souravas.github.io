@@ -7,4 +7,4 @@
 - localStorage keeps the section under `quotes`, by name so a reordered note keeps it, and the colours under `quotes-settings` (the [shared Settings dialog](../shared/theme-dialog.js)).
 - The stage keeps a height that holds all but the longest quotes, so Another stays put from one quote to the next. Check a long quote at phone width after changing the quote's type size.
 - main.js registers the shared [/sw.js](../public/sw.js) with scope `/quotes`, so the page opens without a network.
-- /start has no key for it: its entry in the prompt's hidden list gives the prompt its name and alias `q`.
+- /start opens it from the quote icon in the prompt's row, just before Pomodoro's (since December 2026). It has no key: its entry in the prompt's hidden list gives the prompt its name and alias `q`.

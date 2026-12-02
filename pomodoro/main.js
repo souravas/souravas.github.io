@@ -149,7 +149,8 @@ const askToNotify = () => {
 
 const notify = (title, body) => {
   if (document.hasFocus()) return
-  const options = { body, tag: 'pomodoro', icon: '/icon-192x192.png?v=4', silent: true }
+  // The app's own dial, as the installed app shows it (pomodoro.webmanifest).
+  const options = { body, tag: 'pomodoro', icon: '/icon-pomodoro-192.png', silent: true }
   try {
     if (Notification.permission !== 'granted') return
     const note = new Notification(title, options)

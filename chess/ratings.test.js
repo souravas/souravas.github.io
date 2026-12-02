@@ -2,7 +2,7 @@
 // `npm test`. The shapes follow real answers from both APIs.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { chartPoints, chessComStats, lichessPerfs, monthOf, outcome, rapidGames, tally } from './ratings.js'
+import { chartPoints, chessComStats, complete, lichessPerfs, monthOf, outcome, rapidGames, tally } from './ratings.js'
 
 const game = (end, white, black, extra = {}) => ({
   end_time: end, rated: true, rules: 'chess', time_class: 'rapid', white, black, ...extra,
@@ -35,6 +35,20 @@ test('counts each result code as a win, a draw or a loss', () => {
 test('names an archive by its month', () => {
   assert.equal(monthOf('https://api.chess.com/pub/player/sourav_as/games/2026/11'), '2026/11')
   assert.equal(monthOf('https://api.chess.com/pub/player/sourav_as/games/archives'), null)
+})
+
+// A copy saved on 28 November, before the month's last games, was used
+// for good once December had games, so those games never showed.
+test('takes a saved month as whole only once it was read two days after it ended', () => {
+  const day = 24 * 60 * 60 * 1000
+  const end = Date.UTC(2026, 11, 1)
+  assert.equal(complete('2026/11', Date.UTC(2026, 10, 28)), false, 'read while games were still coming')
+  assert.equal(complete('2026/11', end + day), false, 'read the day after it ended')
+  assert.equal(complete('2026/11', end + 2 * day), true)
+  assert.equal(complete('2026/12', Date.UTC(2027, 0, 2)), false, 'December ends with the year')
+  assert.equal(complete('2026/12', Date.UTC(2027, 0, 3)), true)
+  assert.equal(complete('2026/11', undefined), false, 'a copy saved without the time it was read')
+  assert.equal(complete(null, end + 9 * day), false)
 })
 
 test('keeps the current ratings, the best rapid and the best puzzle rating', () => {

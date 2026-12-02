@@ -14,7 +14,8 @@
 
    Only http and https addresses are kept, and only from the box
    or the file: nothing in the page's URL ever adds one, so no
-   souravas.com link can send a visitor elsewhere.
+   souravas.com link can send a visitor elsewhere. One typed
+   without its scheme (example.com/files) is taken as https.
    ============================================================ */
 
 const KEY = 'downloads:sites'
@@ -26,11 +27,17 @@ const box = document.getElementById('urls')
 const status = document.getElementById('status')
 const file = document.getElementById('import')
 
+// A host with no scheme, and perhaps a port and a path: dotted names
+// ending in a top-level domain of letters, so a stray word or a
+// "mailto:" line is not mistaken for one.
+const BARE = /^(?:[\p{L}\p{N}_-]+\.)+\p{L}{2,}(?::\d+)?(?:[/?#]\S*)?$/u
+
 // The web addresses among some lines, normalised; the rest are dropped.
 const clean = (lines) =>
   lines.flatMap((line) => {
+    const text = String(line).trim()
     try {
-      const url = new URL(String(line).trim())
+      const url = new URL(BARE.test(text) ? `https://${text}` : text)
       return url.protocol === 'https:' || url.protocol === 'http:' ? [url.href] : []
     } catch {
       return []
