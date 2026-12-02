@@ -768,7 +768,8 @@ body:has(.find[open]) {
   line-height: 1.4;
 }
 
-.hit-prose .hit-text {
+.hit-prose .hit-text,
+.hit-diagram .hit-text {
   color: var(--body);
 }
 

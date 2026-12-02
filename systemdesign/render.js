@@ -16,7 +16,8 @@ const PAINTS = new Set([
 // page's CSP blocks style attributes. So do the data- attributes, which
 // only the renderer's interactive mode reads. Each diagram's ids take its
 // number, so its arrowheads stay its own. A diagram the page could not
-// paint warns in dev and fails the build.
+// paint warns in dev and fails the build. Its height goes back with it,
+// for its section's estimate (code/render.js).
 function renderDiagram(source, topic, plain, n, warn) {
   const svg = renderMermaidSVG(source, { font: 'Arial' })
     .replace(/<style>[\s\S]*?<\/style>\s*/, '')
@@ -28,13 +29,14 @@ function renderDiagram(source, topic, plain, n, warn) {
   const unset = new Set([...svg.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((paint) => !PAINTS.has(paint)))
   if (unset.size) warn(`${where} is painted with ${[...unset].join(', ')}, which style.css does not set`)
   const name = escapeHtml(topic)
-  return `<figure class="diagram">
+  const html = `<figure class="diagram">
     <div class="diagram-hint" hidden>Scroll sideways to see the full diagram</div>
     <div class="diagram-view" role="group" tabindex="0" aria-label="Diagram for ${name}">
       ${svg.replace(/^<svg\b/, `<svg role="img" aria-label="${name} diagram"`)}
     </div>
     <details class="diagram-source"><summary>Mermaid source</summary>${plain}</details>
   </figure>`
+  return { html, height: Number(/^<svg\b[^>]*?\sheight="([\d.]+)"/.exec(svg)?.[1] ?? 0) }
 }
 
 export function renderSystem(sources, { warn = () => {} } = {}) {

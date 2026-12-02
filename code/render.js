@@ -297,13 +297,19 @@ function renderConsole(lines) {
 
 // A block with no language is the README's listing of the trees, which lines
 // up as columns, so it never wraps. It scrolls sideways instead, which takes a
-// tabindex to reach by keyboard. The others wrap (.wrap in style.css).
+// tabindex to reach by keyboard. The others wrap (.wrap in
+// shared/document-reader.css).
+const wraps = (block) => block.lang === 'python' || block.lang === 'console'
+
+// A diagram's drawn height goes on its block, for its section's estimate.
 function renderCode(block, ctx, topic) {
   if (block.lang === 'python') return `<div class="code py wrap"><pre><code>${renderPython(block.lines, ctx)}</code></pre></div>`
   if (block.lang === 'console') return `<div class="code wrap"><pre><code>${renderConsole(block.lines)}</code></pre></div>`
   const plain = `<div class="code plain"><pre tabindex="0"><code>${block.lines.map((raw) => `${escapeHtml(raw)}\n`).join('')}</code></pre></div>`
   if (block.lang === 'mermaid' && ctx.renderDiagram) {
-    return ctx.renderDiagram(block.lines.join('\n'), topic, plain)
+    const figure = ctx.renderDiagram(block.lines.join('\n'), topic, plain)
+    block.height = figure.height
+    return figure.html
   }
   return plain
 }
@@ -337,31 +343,49 @@ function renderBlock(block, ctx, topic) {
 }
 
 // How tall a section will be, roughly, so that the page is about the right
-// length before its sections are laid out (main.js sets it; see .sec in
-// style.css). Wide-screen pixels; main.js scales it on a phone.
-function estimate(blocks) {
-  let h = 0
+// length before its sections are laid out (shared/document-reader.js sets
+// it; see .sec in shared/document-reader.css). Two sizes, measured against
+// both pages: in the 840px column (data-h) and on a 375px phone
+// (data-h-narrow), where prose and tables wrap sooner and code wraps under
+// its indent. Text counts as it reads, without link targets or markup, and
+// a diagram by its drawn height. Each page comes within a few percent of
+// its real length at either size.
+const WIDE = { line: 27.2, chars: 88, itemChars: 84, row: 17, rowLine: 21.75, rowChars: 100, headChars: 100, code: 50, codeLine: 21, codeChars: Infinity, figure: 57, tocChars: 110 }
+const NARROW = { line: 25.6, chars: 48, itemChars: 44, row: 17, rowLine: 20.3, rowChars: 35, headChars: 30, code: 47, codeLine: 20, codeChars: 44, figure: 77, tocChars: 45 }
+
+const linesOf = (text, chars) => Math.max(1, Math.ceil(text.length / chars))
+
+function estimate(blocks, size, toc) {
+  let h = toc.length ? 20 + 26 * linesOf(toc, size.tocChars) : 0
   for (const block of blocks) {
-    if (block.type === 'heading') h += 60
-    else if (block.type === 'paragraph') h += 16 + 27 * Math.ceil(block.text.length / 80)
-    else if (block.type === 'code') h += 50 + 21 * block.lines.length
-    else if (block.type === 'table') h += 24 + 40 * (block.rows.length + 1)
-    else if (block.type === 'list') h += 16 + 30 * block.items.length
+    if (block.type === 'heading') h += block.level === 2 ? 44 : block.level === 3 ? 55 : 40
+    else if (block.type === 'paragraph') h += 16 + size.line * linesOf(stripInline(block.text), size.chars)
+    else if (block.type === 'list') {
+      h += 10 + block.items.reduce((sum, item) => sum + 6 + size.line * linesOf(stripInline(item), size.itemChars), 0)
+    } else if (block.type === 'table') {
+      const head = block.header.some(Boolean) ? 9 + 16 * linesOf(block.header.join(' '), size.headChars) : 0
+      h += 24 + head + block.rows.reduce((sum, row) => sum + size.row + size.rowLine * linesOf(row.map(stripInline).join(''), size.rowChars), 0)
+    } else if (block.type === 'code' && block.height) h += block.height + size.figure
+    else if (block.type === 'code') {
+      h += size.code + size.codeLine * block.lines.reduce((sum, line) => sum + (wraps(block) ? linesOf(line, size.codeChars) : 1), 0)
+    }
   }
-  return h
+  return Math.round(h)
 }
 
 // A long section opens on the list of what is in it. The part of a heading
-// before its dash is its name ("Min Stack — Constant-time getMin").
+// before its dash is its name ("Min Stack — Constant-time getMin"). Its
+// text comes back too, for the section's estimate.
 const SUB_TOC_MIN = 3
 function subToc(blocks, title, ctx) {
   const subs = blocks.filter((b) => b.type === 'heading' && b.level === 3)
-  if (subs.length < SUB_TOC_MIN) return ''
-  const items = subs.map((b) => {
-    const short = stripInline(ctx.rename(b.text)).split(' — ')[0]
-    return `<li><a href="#${b.id}">${escapeHtml(short)}</a></li>`
-  }).join('')
-  return `<nav class="sub-toc" aria-label="In ${escapeHtml(title)}"><ul>${items}</ul></nav>`
+  if (subs.length < SUB_TOC_MIN) return { html: '', text: '' }
+  const names = subs.map((b) => [b.id, stripInline(ctx.rename(b.text)).split(' — ')[0]])
+  const items = names.map(([id, name]) => `<li><a href="#${id}">${escapeHtml(name)}</a></li>`).join('')
+  return {
+    html: `<nav class="sub-toc" aria-label="In ${escapeHtml(title)}"><ul>${items}</ul></nav>`,
+    text: names.map(([, name]) => name).join(' · '),
+  }
 }
 
 // One document: a <section class="doc"> holding its intro, its table of
@@ -372,23 +396,28 @@ function renderDoc(doc, ctx) {
   const html = []
   const groups = []
   let current = null
+  // A section's estimate comes after its blocks, since drawing a diagram
+  // is what gives its height.
   const flush = () => {
     if (!current) return
     const [heading, ...body] = current
     const title = stripInline(ctx.rename(heading.text))
     groups.push({ id: heading.id, title })
-    html.push(`<section class="sec" data-id="${heading.id}" data-h="${estimate(current)}"><h3 id="${heading.id}">${inline(heading.text, ctx)}</h3>${subToc(body, title, ctx)}`)
+    const toc = subToc(body, title, ctx)
+    const parts = []
     let topic = title
     for (const block of body) {
       if (block.type === 'heading') {
         topic = stripInline(ctx.rename(block.text))
         const tag = `h${Math.min(block.level + 1, 6)}`
-        html.push(`<${tag} id="${block.id}">${inline(block.text, ctx)}</${tag}>`)
+        parts.push(`<${tag} id="${block.id}">${inline(block.text, ctx)}</${tag}>`)
       } else {
-        html.push(renderBlock(block, ctx, topic))
+        parts.push(renderBlock(block, ctx, topic))
       }
     }
-    html.push('</section>')
+    const h = estimate(current, WIDE, toc.text)
+    const narrow = estimate(current, NARROW, toc.text)
+    html.push(`<section class="sec" data-id="${heading.id}" data-h="${h}" data-h-narrow="${narrow}"><h3 id="${heading.id}">${inline(heading.text, ctx)}</h3>${toc.html}`, ...parts, '</section>')
     current = null
   }
   html.push(`<section class="doc" data-id="${doc.id}" data-name="${escapeHtml(doc.name)}">`)

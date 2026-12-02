@@ -9,11 +9,14 @@
    before the words together at a word's start, before the words apart, in
    page order, with a line that explains itself in a comment ahead of a line
    that only uses the same call. A heading also matches on its initials, so
-   "lis" finds Longest Increasing Subsequence. */
+   "lis" finds Longest Increasing Subsequence. A diagram is found by the
+   labels drawn in it, as one result that ranks with prose, and never by its
+   Mermaid source, whose syntax would crowd out the text that explains the
+   same names. */
 
 const LIMIT = 60;
 const MINOR = new Set(["a", "an", "and", "the", "of", "on", "in", "to", "for", "with", "from", "across", "by"]);
-const KIND = { heading: 4, name: 3, code: 2, prose: 1 };
+const KIND = { heading: 4, name: 3, code: 2, prose: 1, diagram: 1 };
 
 const normalize = (s) => s.toLowerCase().replace(/[_-]/g, " ");
 
@@ -42,11 +45,11 @@ function buildIndex(root) {
   let topic = "";
   let anchor = "";
   const add = (el, kind, text, name = null) => {
-    const path = [doc, sec, sub, topic].filter(Boolean);
+    const path = [doc, sec, sub, topic, kind === "diagram" ? "Diagram" : ""].filter(Boolean);
     entries.push({ el, kind, text, name, anchor, path, norm: normalize(text), normName: name && normalize(name), normPath: normalize(path.join(" ")) });
   };
-  for (const el of root.querySelectorAll("h2[id], h3[id], h4[id], h5[id], h6[id], p, li, tbody tr, .l, .plain code")) {
-    if (el.closest(".contents, .sub-toc")) continue;
+  for (const el of root.querySelectorAll("h2[id], h3[id], h4[id], h5[id], h6[id], p, li, tbody tr, .l, .plain code, .diagram")) {
+    if (el.closest(".contents, .sub-toc, .diagram-source")) continue;
     if (el.matches("h2, h3, h4, h5, h6")) {
       const title = el.textContent.trim();
       anchor = el.id;
@@ -76,6 +79,9 @@ function buildIndex(root) {
       entries.at(-1).explained = Boolean(el.querySelector(".t"));
     } else if (el.matches(".plain code")) {
       for (const line of el.textContent.split("\n")) if (line.trim()) add(el, "code", line.trim());
+    } else if (el.matches(".diagram")) {
+      const labels = [...el.querySelectorAll("svg text")].map((label) => label.textContent.trim()).filter(Boolean);
+      if (labels.length) add(el, "diagram", labels.join(" · "));
     } else if (el.matches("tr")) {
       add(el, "prose", [...el.cells].map((cell) => cell.textContent.trim()).join(" · "));
     } else {
@@ -223,7 +229,7 @@ export function initSearch({ onJump }) {
 
   const go = (entry) => {
     dialog.close();
-    onJump(entry.el, entry.anchor, entry.kind === "heading");
+    onJump(entry.el, entry.anchor, entry.kind === "heading" || entry.kind === "diagram");
   };
 
   const show = () => {

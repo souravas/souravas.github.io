@@ -3,12 +3,18 @@ import { initSearch } from "./document-search.js";
 /* ---------- How long the page is ----------
    A section off screen is skipped (content-visibility: auto in document-reader.css),
    and takes the height it is given until it has been laid out. code/render.js
-   estimates each, in data-h, so the scrollbar is about right from the
-   start. Code wraps on a phone, which makes it taller. */
+   estimates each, in the 840px column (data-h) and on a 375px phone
+   (data-h-narrow), so the scrollbar is about right from the start. A width
+   in between takes a height in between: lines of text go as one over the
+   measure, which is the width less the phone's 32px of sides, up to the
+   600px or so where prose stops widening. */
 (() => {
-  const scale = innerWidth < 900 ? 1.3 : 1;
+  const measure = Math.min(innerWidth - 32, 600);
+  const toWide = Math.min(1, Math.max(0, (1 / 343 - 1 / measure) / (1 / 343 - 1 / 600)));
   for (const section of document.querySelectorAll(".sec[data-h]")) {
-    section.style.containIntrinsicBlockSize = `auto ${Math.round(section.dataset.h * scale)}px`;
+    const wide = Number(section.dataset.h);
+    const narrow = Number(section.dataset.hNarrow ?? wide);
+    section.style.containIntrinsicBlockSize = `auto ${Math.round(narrow + (wide - narrow) * toWide)}px`;
   }
 })();
 
@@ -95,6 +101,86 @@ import { initSearch } from "./document-search.js";
   rail.addEventListener("change", hide);
 })();
 
+/* ---------- Coming back ----------
+   A reload, or a phone bringing back a tab it put away, returns to the
+   offset the page was at. But the sections read so far had been laid out
+   at their real heights, and the new page starts them at estimates again,
+   so the same offset can show another part of the page. So whenever
+   scrolling stops, and as the page is put away, it notes its place in its
+   history entry: the block at the top of the screen and how far into it.
+   Loaded again on that entry, it lets the browser restore the offset and
+   then goes to that block, unless the reader has already moved. Back and
+   Forward within the page are left to the browser, whose offsets are
+   right while the page stays loaded. Nothing is noted on the way out
+   (pagehide): a reload has started by then, and drops it. */
+(() => {
+  const bar = document.querySelector(".bar");
+  if (!bar) return;
+  const places = [...document.querySelectorAll(".doc, .sec")];
+
+  // The place at the top of the screen, as the section tracker finds it,
+  // and the last of its blocks to start above that line. A document's
+  // sections are places of their own. Only the place on screen is looked
+  // into, so nothing skipped is laid out. Above the first place, the
+  // browser's offset is right as it is.
+  const here = () => {
+    const top = bar.offsetHeight;
+    let place = null;
+    for (const candidate of places) {
+      if (candidate.getBoundingClientRect().top > top) break;
+      place = candidate;
+    }
+    if (!place) return null;
+    let child = -1;
+    for (const [i, el] of [...place.children].entries()) {
+      if (el.matches(".sec") || el.getBoundingClientRect().top > top) break;
+      child = i;
+    }
+    const block = child < 0 ? place : place.children[child];
+    return { place: place.dataset.id, child, offset: Math.round(top - block.getBoundingClientRect().top) };
+  };
+
+  // Safari refuses more than 100 history changes in 10 seconds; a note
+  // half a second after scrolling stops stays far below that.
+  const note = () => {
+    const reading = here();
+    const was = history.state?.reading;
+    if (reading?.place === was?.place && reading?.child === was?.child && reading?.offset === was?.offset) return;
+    try {
+      history.replaceState({ ...history.state, reading }, "");
+    } catch {}
+  };
+  let timer;
+  addEventListener("scroll", () => {
+    clearTimeout(timer);
+    timer = setTimeout(note, 500);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) return;
+    clearTimeout(timer);
+    note();
+  });
+
+  const saved = history.state?.reading;
+  if (!saved) return;
+  let moved = false;
+  for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+  }
+  const back = () => {
+    const place = places.find((candidate) => candidate.dataset.id === saved.place);
+    const block = place && (saved.child < 0 ? place : place.children[saved.child]);
+    if (block && !moved) scrollTo(0, scrollY + block.getBoundingClientRect().top - bar.offsetHeight + saved.offset);
+  };
+  // Laying out the section can move it, so look again a frame later.
+  const settle = () => {
+    back();
+    requestAnimationFrame(() => requestAnimationFrame(back));
+  };
+  if (document.readyState === "complete") settle();
+  else addEventListener("load", settle, { once: true });
+})();
+
 /* ---------- Cover ----------
    Reading a template is not knowing it. Cover hides the code and keeps
    the comments, which say what each line is for, so you can write it from
@@ -165,15 +251,16 @@ import { initSearch } from "./document-search.js";
 })();
 
 /* ---------- Search ----------
-   A result goes to its line, in the middle of the screen, and lights it
-   for a moment. Back returns to where you were. */
+   A result goes to its line, in the middle of the screen, or a heading or
+   a diagram to the top of it, and lights it for a moment. Back returns to
+   where you were. */
 const FLASH_MS = 1600;
 
-function jumpTo(el, anchor, isHeading) {
+function jumpTo(el, anchor, toTop) {
   history.pushState(null, "", `#${anchor}`);
   const details = el.closest("details");
   if (details) details.open = true;
-  const place = () => el.scrollIntoView({ block: isHeading ? "start" : "center" });
+  const place = () => el.scrollIntoView({ block: toTop ? "start" : "center" });
   place();
   // Laying out the section can move it, so look again once that is done.
   requestAnimationFrame(() => requestAnimationFrame(place));

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { DOCS, renderDocs } from './render.js'
+import { DOCS, renderDocs, renderNotebook } from './render.js'
 
 const PYTHON = [
   'def two_sum(nums, target):      # PATTERNS.md → Fast & Slow Pointers',
@@ -84,6 +84,19 @@ test("a comment's PATTERNS.md → Heading is a link to it", () => {
 test('every section is in the Sections sheet, under its document', () => {
   const { sections } = render(SOURCES)
   assert.match(sections, /<h2><a href="#patterns">Patterns<\/a><\/h2><ol><li><a href="#sorting">Sorting<\/a><\/li><li><a href="#fast--slow-pointers">Fast &amp; Slow Pointers<\/a><\/li><\/ol>/)
+})
+
+// The page's length before its sections are laid out, and where a reload
+// lands, depend on these estimates.
+test('a section estimates its height in the column and on a phone, a diagram by its drawn height', () => {
+  const note = `# Module\n\n## Topic\n\n${'Words that wrap. '.repeat(40)}\n\n\`\`\`mermaid\nflowchart TB\n  A --> B\n\`\`\`\n`
+  const heights = (drawn) => {
+    const { html } = renderNotebook(note, { file: 'note.md', renderDiagram: () => ({ html: '<figure></figure>', height: drawn }) })
+    return /data-h="(\d+)" data-h-narrow="(\d+)"/.exec(html).slice(1).map(Number)
+  }
+  const [wide, narrow] = heights(400)
+  assert.ok(narrow > wide, 'prose wraps sooner on a phone')
+  assert.deepEqual(heights(900), [wide + 500, narrow + 500])
 })
 
 test('the documents themselves render with nothing to warn about', () => {

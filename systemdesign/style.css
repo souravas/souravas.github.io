@@ -31,6 +31,49 @@
   outline-offset: 2px;
 }
 
+/* On a phone, a band from edge to edge, as a code block is, which gives a
+   wide diagram the most room and spares a narrow one its scrollbar. */
+@media (max-width: 759px) {
+  .diagram-view {
+    margin-inline: calc(-1 * var(--side)) calc(-1 * var(--side-end));
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .diagram-view:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* A diagram found by search lights its drawing for a moment, as a found
+   line lights itself (.is-found in shared/document-reader.css), and fades
+   back to the box's own ground. */
+.diagram.is-found {
+  animation: none;
+}
+
+.diagram.is-found .diagram-view {
+  animation: diagram-found 1.6s ease-out;
+}
+
+@keyframes diagram-found {
+  0%,
+  45% {
+    background-color: color-mix(in srgb, var(--accent) 30%, var(--code-bg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram.is-found {
+    background-color: transparent;
+  }
+
+  .diagram.is-found .diagram-view {
+    background-color: color-mix(in srgb, var(--accent) 20%, var(--code-bg));
+    animation: none;
+  }
+}
+
 /* render.js draws each diagram into the page, painted with these custom
    properties, so it takes the theme as a code box does and prints black on
    white with the page. Its text takes the theme's text colours, which stay
