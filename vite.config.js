@@ -92,13 +92,16 @@ const inlineCss = () => {
 //                 (the stylesheet inlined by inline-css; CSSOM mutations via
 //                 element.style.X aren't governed by style-src)
 // Dev keeps 'unsafe-inline' on both so Vite's HMR client and injected
-// style tags continue to work.
+// style tags continue to work. A built page whose CSP still allows
+// 'unsafe-inline' fails the build: a source CSP that doesn't start with
+// the exact prefix replaced below, or a page with no inline script left
+// carrying `script-src 'self' 'unsafe-inline'`, would otherwise ship it.
 const cspInlineHashes = () => ({
   name: 'csp-inline-hashes',
   apply: 'build',
   transformIndexHtml: {
     order: 'post',
-    handler(html) {
+    handler(html, ctx) {
       const hashAll = (re) => {
         const hashes = new Set()
         let m
@@ -118,6 +121,11 @@ const cspInlineHashes = () => ({
         /style-src 'self' 'unsafe-inline'/,
         styles.length > 0 ? `style-src 'self' ${styles.join(' ')}` : "style-src 'self'",
       )
+      // Only the CSP itself: a page's text may quote the keyword (/quotes does).
+      const csp = out.match(/http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i)
+      if (csp?.[1].includes("'unsafe-inline'")) {
+        throw new Error(`csp-inline-hashes: ${ctx.filename} still allows 'unsafe-inline': ${csp[1]}`)
+      }
       return out
     },
   },
