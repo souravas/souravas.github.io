@@ -207,14 +207,16 @@ const securityTxt = () => ({
 
 // Fill in the date-dependent tokens in each page. It runs in dev too, so
 // no token ever shows on screen, and the monthly rebuild rolls the values
-// over without a push:
-//   __BUILD_DATE__         ISO timestamp, the portfolio's dateModified
-//   __BUILD_YEAR__         four-digit year, the footer's no-JS fallback
-//   __YEARS__              whole years since CAREER_START: 7
-//   __YEARS_00__           the same, two digits: 07
-//   __YEARS_WORD__         seven
-//   __YEARS_WORD_CAP__     Seven
-//   __YEARS_ORDINAL_CAP__  Seventh
+// over without a push. The years count whole years; the year of service
+// is the one in progress, one more (seven years done, so the eighth):
+//   __BUILD_DATE__                 ISO timestamp, the portfolio's dateModified
+//   __BUILD_YEAR__                 four-digit year, the footer's no-JS fallback
+//   __YEARS__                      whole years since CAREER_START: 7
+//   __YEARS_00__                   the same, two digits: 07
+//   __YEARS_WORD__                 seven
+//   __YEARS_WORD_CAP__             Seven
+//   __SERVICE_YEAR_00__            the year of service in progress: 08
+//   __SERVICE_YEAR_ORDINAL_CAP__   Eighth
 const buildStamps = () => ({
   name: 'build-stamps',
   transformIndexHtml: {
@@ -224,11 +226,13 @@ const buildStamps = () => ({
       const months = (now.getUTCFullYear() - CAREER_START.year) * 12 + now.getUTCMonth() + 1 - CAREER_START.month
       const years = Math.floor(months / 12)
       const word = NUMBER_WORDS[years] ?? String(years)
-      const ordinal = ORDINAL_WORDS[years] ?? `${years}th`
+      const service = years + 1
+      const ordinal = ORDINAL_WORDS[service] ?? `${service}th`
       return html
         .replaceAll('__BUILD_DATE__', now.toISOString())
         .replaceAll('__BUILD_YEAR__', String(now.getUTCFullYear()))
-        .replaceAll('__YEARS_ORDINAL_CAP__', capitalize(ordinal))
+        .replaceAll('__SERVICE_YEAR_ORDINAL_CAP__', capitalize(ordinal))
+        .replaceAll('__SERVICE_YEAR_00__', String(service).padStart(2, '0'))
         .replaceAll('__YEARS_WORD_CAP__', capitalize(word))
         .replaceAll('__YEARS_WORD__', word)
         .replaceAll('__YEARS_00__', String(years).padStart(2, '0'))

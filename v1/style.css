@@ -997,8 +997,6 @@ textarea:focus-visible {
      their left. Written as the wider screens' rule is, or that rule's
      margin of 0 outranks it and the buttons sit by the name. */
   .nav-links + .nav-actions { margin-left: auto; }
-  .pill-btn span { display: none; }
-  .pill-btn { padding: .5rem .7rem; }
   .bento { grid-template-columns: 1fr; }
   .t-head { flex-direction: column; align-items: flex-start; }
 }
@@ -1012,4 +1010,60 @@ textarea:focus-visible {
   .cert-arrow { grid-column: 2; justify-self: end; }
   input, textarea { font-size: 16px; } /* iOS no-zoom */
   .foot { flex-direction: column; text-align: center; }
+}
+
+/* The résumé link keeps its word on phones: a bare arrow didn't say what
+   it opens. Only under 320px, where the row has no room for the word, does
+   the arrow stand alone (its aria-label still names it). */
+@media (max-width: 319px) {
+  .pill-btn span { display: none; }
+  .pill-btn { padding: .5rem .7rem; }
+}
+
+/* ---------- PRINT ---------- */
+/* On paper: the light theme's ink on white, whichever theme is on screen
+   (printed dark, the text came out near-white on white paper), and none of
+   what only works on a screen: the header, which a printout repeats on
+   every page over the content, the progress line, the buttons, the form,
+   the design switch. Browsers print without background graphics unless
+   asked, and the photo's shading, a gradient laid over it, then prints as
+   solid white and blanks the photo, so it goes; the location badge drops
+   its dark backing, so it moves under the photo in ink. */
+@media print {
+  :root, [data-theme="light"], [data-theme="dark"] {
+    --bg: #fff;
+    --bg-elev: #fff;
+    --bg-soft: #fff;
+    --line: rgba(10, 10, 20, 0.16);
+    --line-strong: rgba(10, 10, 20, 0.3);
+    --text: #131318;
+    --text-soft: #3a3a44;
+    --muted: #5e5e6a;
+    --accent: #5b48ff;
+    --accent-2: #0a8aa7;
+    --accent-3: #b15a00;
+    --accent-ink: #fff;
+    --shadow-soft: none;
+    --section-pad: 2.5rem;
+    color-scheme: light;
+  }
+  .skip-link, .scroll-progress, .site-header, .back-to-top, .hero-cta,
+  .contact-form, .ds-row, .foot-links { display: none; }
+  main { padding-top: 0; }
+  .hero-card { max-width: 240px; }
+  .hero-card-frame::after { display: none; }
+  .hero-card-badge {
+    position: static;
+    margin-top: .6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .hero-card-badge .mono { color: var(--muted); }
+  .badge-dot { display: none; }
+  .tile { min-height: 0; }
+  .section-head, .sub-title { break-after: avoid; }
+  .t-item, .tile, .cert, .edu { break-inside: avoid; }
 }

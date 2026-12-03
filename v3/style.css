@@ -73,3 +73,16 @@
   .letter .actions { margin-top: 1.25rem; }
   .about-grid, .about-grid .kv { grid-template-columns: 1fr; }
 }
+
+/* On paper the address panel's blue is a background, which browsers leave
+   out unless asked, and its near-white writing printed faint on the white
+   page. So it prints as paper and ink, ruled off from the letter, with the
+   postmark in the accent. */
+@media print {
+  .address { background: none; color: var(--ink); border-inline-end: 1px solid var(--card-line); }
+  .postseal { color: var(--accent); border-color: var(--accent); text-shadow: none; }
+  .cancel-waves, .cancel-waves::after { border-color: var(--accent); }
+}
+@media print and (max-width: 44rem) {
+  .address { border-inline-end: 0; border-bottom: 1px solid var(--card-line); }
+}

@@ -316,7 +316,11 @@ export function scrollState({ header: headerSel, progress: progressSel, links: l
 
 /* ---------- Count-up ---------- */
 // Each figure matching `selector` ("−53%", "₹5L/mo") counts up to its
-// value once it scrolls into view; whatever is around the number stays.
+// value as it scrolls into view; whatever is around the number stays.
+// It drops to 0 while still a tenth of the window's height short of the
+// window, then counts (after `delay`), so it is never seen at its value
+// and then falling to 0, as it was when the count waited until the figure
+// was mostly in view. A figure in view as the page loads counts at once.
 // The element keeps its final width throughout, so no text moves.
 export function countUp(selector, { duration = 1000, delay = 0 } = {}) {
   if (reduceMotion || typeof IntersectionObserver === "undefined") return;
@@ -342,9 +346,10 @@ export function countUp(selector, { duration = 1000, delay = 0 } = {}) {
       if (!m) continue;
       const decimals = (m[2].split(".")[1] || "").length;
       el.style.minWidth = `${el.offsetWidth}px`;
+      el.textContent = m[1] + (0).toFixed(decimals) + m[3];
       setTimeout(() => run(el, m[1], parseFloat(m[2]), decimals, m[3]), delay);
     }
-  }, { threshold: 0.6 });
+  }, { rootMargin: "10% 0px" });
   figures.forEach((el) => io.observe(el));
 }
 

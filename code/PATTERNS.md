@@ -3718,6 +3718,7 @@ class CountingTrieNode:
         self.is_end = False
 
 def insert_counting(root, word):
+    root.words_through += 1          # the root too, so an empty prefix counts every word
     node = root
     for c in word:
         node = node.children.setdefault(c, CountingTrieNode())
