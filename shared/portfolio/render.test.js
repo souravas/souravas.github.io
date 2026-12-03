@@ -11,7 +11,7 @@ const ORIGIN = 'https://souravas.com'
 // A design's page as the portfolio plugin fills it, from résumé r.
 const page = (design, r = resume) => {
   const html = readFileSync(new URL(`../../${design.page}/index.html`, import.meta.url), 'utf8')
-  const blocks = renderPortfolio(design, { designs: DESIGNS, home: 'v1', origin: ORIGIN, r })
+  const blocks = renderPortfolio(design, { designs: DESIGNS, origin: ORIGIN, r })
   const missing = []
   const out = fillPage(html, blocks, { r, missing: (marker) => missing.push(marker) })
   return { out, missing }
@@ -83,23 +83,23 @@ test('every in-page link lands on an id', () => {
   }
 })
 
-test('the switcher marks this design and links the home design as /', () => {
-  const nav = switcher('v3', DESIGNS, 'v1')
+test('the switcher marks this design and links each other at its own address', () => {
+  const nav = switcher('v3', DESIGNS)
   assert.match(nav, /<span class="ds-pill is-current" aria-current="page">Postmark<\/span>/)
-  assert.match(nav, /<a class="ds-pill" href="\/">Editorial<\/a>/)
+  assert.match(nav, /<a class="ds-pill" href="\/v1\/">Editorial<\/a>/)
   assert.match(nav, /<a class="ds-pill" href="\/v4\/">Sunday<\/a>/)
   assert.equal((nav.match(/ds-pill/g) || []).length, DESIGNS.length)
 })
 
 test('the structured data parses and names this design\'s page', () => {
   for (const design of DESIGNS) {
-    const { jsonld } = renderPortfolio(design, { designs: DESIGNS, home: 'v1', origin: ORIGIN })
+    const { jsonld } = renderPortfolio(design, { designs: DESIGNS, origin: ORIGIN })
     const json = jsonld.replace(/^<script[^>]*>|<\/script>$/g, '').trim()
     const data = JSON.parse(json)
     const [person, site, webpage] = data['@graph']
     assert.equal(person.name, resume.name)
     assert.equal(person.hasOccupation.length, resume.jobs.length)
     assert.equal(site['@id'], `${ORIGIN}/#website`)
-    assert.equal(webpage.url, design.page === 'v1' ? `${ORIGIN}/` : `${ORIGIN}/${design.page}/`)
+    assert.equal(webpage.url, `${ORIGIN}/${design.page}/`)
   }
 })

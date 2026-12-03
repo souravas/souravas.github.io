@@ -66,12 +66,13 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout the Worker's config
+      - name: Checkout the Worker's config and script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: |
             /wrangler.jsonc
+            /worker/
             /.nvmrc
             /deploy/package.json
             /deploy/package-lock.json

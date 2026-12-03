@@ -1,13 +1,14 @@
 import { defineConfig } from 'vite'
 import { createHash } from 'node:crypto'
-import { copyFileSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { renderNote } from './kannada/render.js'
 import { DOCS as CODE_DOCS, renderDocs } from './code/render.js'
 import { renderSystem } from './systemdesign/render.js'
 import { renderQuotes } from './quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
+import { designCookie, pick } from './worker/design.js'
 
 const SITE_ORIGIN = 'https://souravas.com'
 
@@ -131,58 +132,43 @@ const cspInlineHashes = () => ({
   },
 })
 
-// Default designs: copy each built page to its section root so it is
-// served there too — the portfolio's v1 at /. All asset URLs in the built
-// HTML are absolute (base '/'), so a copy renders identically from either
-// path. Dev serves the same page there through the html-routes plugin,
-// which reads this list too, so a change of default is made only here.
-const DEFAULT_PAGES = [
-  ['v1/index.html', 'index.html'],
-]
-
-const rootDefault = () => ({
-  name: 'root-default',
-  apply: 'build',
-  writeBundle(options) {
-    const outDir = options.dir ?? 'dist'
-    for (const [from, to] of DEFAULT_PAGES) {
-      copyFileSync(join(outDir, from), join(outDir, to))
-    }
-  },
-})
-
 // Mirror production routing locally: Cloudflare answers a page without
 // its slash (/v2, by a redirect to /v2/) and a redirect stub without its
 // .html (/cv), which the dev and preview servers would not. This is the
 // file such a path is served from, or undefined to leave the request
-// alone. With `defaults`, a default design's address goes to its source
-// as well (/ → /v1/index.html): dev needs that, while preview already
-// has the DEFAULT_PAGES copy in dist/.
-const fileFor = (path, { defaults = false } = {}) => {
+// alone.
+const fileFor = (path) => {
   const bare = path.replace(/\/$/, '')
-  if (defaults) {
-    const page = DEFAULT_PAGES.find(([, to]) => bare === `/${to}`.replace(/\/?index\.html$/, ''))
-    if (page) return `/${page[0]}`
-  }
   const name = bare.slice(1)
   if (PAGES.includes(name)) return `${bare}/index.html`
   if (STUBS.includes(name)) return `${bare}.html`
   return undefined
 }
 
+// / is a portfolio design picked at random and kept by a cookie, as the
+// Worker's script (worker/) answers it in production; the build has no
+// page of its own there.
 const htmlRoutes = () => {
-  const rewrite = (options) => (req, _res, next) => {
-    const file = fileFor(req.url.split('?')[0], options)
-    if (file) req.url = file
+  const rewrite = (req, res, next) => {
+    const path = req.url.split('?')[0]
+    if (path === '/') {
+      const design = pick(req.headers.cookie)
+      res.setHeader('Set-Cookie', designCookie(design))
+      res.setHeader('Cache-Control', 'no-cache')
+      req.url = `/${design}/index.html`
+    } else {
+      const file = fileFor(path)
+      if (file) req.url = file
+    }
     next()
   }
   return {
     name: 'html-routes',
     configureServer(server) {
-      server.middlewares.use(rewrite({ defaults: true }))
+      server.middlewares.use(rewrite)
     },
     configurePreviewServer(server) {
-      server.middlewares.use(rewrite())
+      server.middlewares.use(rewrite)
     },
   }
 }
@@ -444,8 +430,6 @@ const quotesNote = () => {
 const portfolio = () => {
   let root = process.cwd()
   const found = problems('portfolio')
-  // The design / serves, from DEFAULT_PAGES.
-  const home = DEFAULT_PAGES.find(([, to]) => to === 'index.html')?.[0].split('/')[0]
   return {
     name: 'portfolio',
     configResolved(config) {
@@ -457,7 +441,7 @@ const portfolio = () => {
       handler(html, ctx) {
         const design = DESIGNS.find(({ page }) => resolve(ctx.filename) === resolve(root, page, 'index.html'))
         if (!design) return html
-        const blocks = renderPortfolio(design, { designs: DESIGNS, home, origin: SITE_ORIGIN })
+        const blocks = renderPortfolio(design, { designs: DESIGNS, origin: SITE_ORIGIN })
         const out = fillPage(html, blocks, {
           missing: (marker) => found.warn(`${design.page}/index.html has ${marker}, which nothing fills`),
         })
@@ -557,7 +541,7 @@ const htmlMinify = () => ({
 export default defineConfig({
   base: '/',
   // Separate pages, one for each name in PAGES, with no SPA fallback; /
-  // is a copy of v1 (DEFAULT_PAGES).
+  // is one of the portfolio's designs, picked by worker/.
   appType: 'mpa',
   build: {
     outDir: 'dist',
@@ -607,6 +591,5 @@ export default defineConfig({
     htmlMinify(),
     sitemap(),
     securityTxt(),
-    rootDefault(),
   ],
 })

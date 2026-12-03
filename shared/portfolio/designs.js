@@ -1,7 +1,8 @@
 // The portfolio's designs, in the order the footer's switcher lists them,
 // each with the renderer that turns the résumé into its sections. A new
-// design is a line here, its folder's name in vite.config.js's PAGES, and
-// its index.html with the portfolio markers (see render.js).
+// design is a line here, its folder's name in vite.config.js's PAGES and
+// in worker/design.js's DESIGNS (the designs / picks from), and its
+// index.html with the portfolio markers (see render.js).
 
 import { editorial } from './editorial.js'
 import ledger from '../../v2/render.js'

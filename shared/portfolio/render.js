@@ -161,12 +161,12 @@ export function jsonLd(url, { r = resume, origin } = {}) {
   return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n  </script>`
 }
 
-// The footer's links to the other designs. The design / serves (`home`)
-// is linked as /, the others as /vN/.
-export function switcher(page, designs, home) {
+// The footer's links to the other designs, each at its own /vN/: / is
+// any of them, picked at random (worker/).
+export function switcher(page, designs) {
   const pills = designs.map((design) => design.page === page
     ? `<span class="ds-pill is-current" aria-current="page">${escapeHtml(design.name)}</span>`
-    : `<a class="ds-pill" href="${design.page === home ? '/' : `/${design.page}/`}">${escapeHtml(design.name)}</a>`)
+    : `<a class="ds-pill" href="/${design.page}/">${escapeHtml(design.name)}</a>`)
   return `<nav class="design-switch" aria-label="Site design">\n<span class="design-switch-label">Design</span>\n${pills.join('\n')}\n</nav>`
 }
 
@@ -211,15 +211,15 @@ export const bareUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(
 
 // Every block a design's page can mark, by name: the shared ones, then
 // the design's own (which may replace a shared one). `url` is the
-// design's address; `home` the design / serves.
-export function renderPortfolio(design, { designs, home, origin, r = resume }) {
-  const url = design.page === home ? `${origin}/` : `${origin}/${design.page}/`
+// design's own address, /vN/, though / may serve it too (worker/).
+export function renderPortfolio(design, { designs, origin, r = resume }) {
+  const url = `${origin}/${design.page}/`
   const companies = new Set(r.jobs.map((job) => job.org)).size
   return {
     head: head(url, { r, origin }),
     jsonld: jsonLd(url, { r, origin }),
     theme: `<script>\n${themeHead()}\n</script>`,
-    switcher: switcher(design.page, designs, home),
+    switcher: switcher(design.page, designs),
     // The hero's headline in one run, its last line kept whole...
     headline: r.headline.map((line, i, all) => (i === all.length - 1 ? `<span class="keep">${inline(line)}</span>` : inline(line))).join(' '),
     // ...or line by line, as v1 sets it.

@@ -1,12 +1,18 @@
-// The Cloudflare Worker that serves souravas.com. It has no code: it serves
-// the built site in dist/, which the deploy workflow uploads with
-// `wrangler deploy` (CLAUDE.md → Deployment). Response headers and cache
-// lifetimes are in public/_headers.
+// The Cloudflare Worker that serves souravas.com: the built site in dist/,
+// which the deploy workflow uploads with `wrangler deploy` (CLAUDE.md →
+// Deployment). Its one script, worker/index.js, answers / alone, with a
+// design picked at random. Response headers and cache lifetimes are in
+// public/_headers, which the script's answers don't get.
 {
   "name": "souravas",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Only / runs the script, so only / counts toward the Free plan's
+    // daily requests; every other path is a static file, free and unmetered.
+    "run_worker_first": ["/"],
     // /v2 → /v2/ and /cv → cv.html, as GitHub Pages did (with a 307 where
     // it gave a 301); /cv.html and /v2/index.html redirect to their bare
     // addresses.

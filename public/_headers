@@ -3,7 +3,9 @@
 # file adds its headers to that file's response, and a header two rules
 # both set is joined with a comma, so each file below matches one
 # Cache-Control rule at most: a second would give it conflicting
-# directives. See CLAUDE.md → Cloudflare.
+# directives. See CLAUDE.md → Cloudflare. None of this reaches /, which
+# the Worker's script answers: worker/design.js sends its headers, and
+# its test fails if its HSTS differs from the one here.
 
 # Every response: browsers use only HTTPS for a year, here and on every
 # name under souravas.com. Every web hostname in the zone is proxied by
