@@ -5,10 +5,14 @@
 # Cache-Control rule at most: a second would give it conflicting
 # directives. See CLAUDE.md → Cloudflare.
 
-# Every response. This is the HSTS GitHub Pages sent; the zone's managed
-# transform adds the other security headers.
+# Every response: browsers use only HTTPS for a year, here and on every
+# name under souravas.com. Every web hostname in the zone is proxied by
+# Cloudflare, so it has HTTPS; the DNS-only records are mail and
+# verification records no browser opens (checked 3 December 2026). A new
+# subdomain must serve HTTPS. The zone's managed transform adds the other
+# security headers.
 /*
-  Strict-Transport-Security: max-age=31556952
+  Strict-Transport-Security: max-age=31556952; includeSubDomains
 
 # A file no rule below names gets Cloudflare's default, "public,
 # max-age=0, must-revalidate" with an ETag: the browser asks each time and
