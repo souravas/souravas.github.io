@@ -152,6 +152,8 @@
 
   --w: 1180px;
   --pad: clamp(1.25rem, 4vw, 3rem);
+  /* How far the margin rails stand in from each side of the window. */
+  --rail: max(14px, calc((100vw - var(--w)) / 2 - 38px));
 }
 
 :root[data-theme='light'] {
@@ -258,8 +260,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 1px;
   background: var(--rule-soft);
 }
-.rails::before { left: max(14px, calc((100vw - var(--w)) / 2 - 38px)); }
-.rails::after { right: max(14px, calc((100vw - var(--w)) / 2 - 38px)); }
+.rails::before { left: var(--rail); }
+.rails::after { right: var(--rail); }
+/* Each note is centred on the window's height by `translate`, which
+   applies after the left note's `rotate`. A `transform` applies before
+   it, so the half-turn flipped the lift into a drop and the left note
+   hung a whole note's length low, off the foot of the window. */
 .rail-note {
   position: absolute;
   top: 50%;
@@ -270,10 +276,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--ink-2);
   opacity: 0.75;
   writing-mode: vertical-rl;
-  transform: translateY(-50%);
+  translate: 0 -50%;
 }
-.rail-note-l { left: max(14px, calc((100vw - var(--w)) / 2 - 38px)); margin-left: -0.42em; rotate: 180deg; }
-.rail-note-r { right: max(14px, calc((100vw - var(--w)) / 2 - 38px)); margin-right: -0.42em; }
+.rail-note-l { left: var(--rail); margin-left: -0.42em; rotate: 180deg; }
+.rail-note-r { right: var(--rail); margin-right: -0.42em; }
 @media (max-width: 1320px) { .rails { display: none; } }
 
 /* ---------- Scroll progress ---------- */
@@ -692,12 +698,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .m::after { content: ']'; opacity: 0.55; }
 
 /* ---------- Outcomes band ---------- */
+/* The band runs between the margin rails, as the rest of the page does:
+   run to the window's edges, it crossed them and hid them (a rail is too
+   faint to show on the band), and on a wide window it left a stripe of
+   empty colour either side of the figures. Where the rails are hidden it
+   runs edge to edge. */
 .band {
-  margin-top: clamp(4.5rem, 11vh, 7.5rem);
+  margin: clamp(4.5rem, 11vh, 7.5rem) var(--rail) 0;
   background: var(--band);
   color: var(--band-ink);
   border-block: 1px solid var(--rule);
 }
+@media (max-width: 1320px) { .band { margin-inline: 0; } }
 .band-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .band-cell {
   display: flex;
