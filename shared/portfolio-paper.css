@@ -98,10 +98,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .contents a:hover, .footer nav a:hover { text-decoration: underline; }
 /* The section being read (main.js marks it). */
 .contents a[aria-current] { color: var(--accent); }
-.contents .resume { margin-inline-start: auto; text-decoration: underline; }
+.contents .resume { text-decoration: underline; }
 /* The theme switch reads like the links beside it and names the theme it
-   switches to. It needs the script, so it waits for it to mark the page. */
-.theme-toggle { padding: 0; border: 0; background: none; color: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+   switches to. It needs the script, so it waits for it to mark the page.
+   It and the résumé after it (last, as on v1 and v2) sit at the nav's
+   far end. */
+.theme-toggle { margin-inline-start: auto; padding: 0; border: 0; background: none; color: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
 .theme-toggle:hover { color: var(--accent); }
 :root[data-theme='light'] .theme-word::after { content: attr(data-light); }
 :root[data-theme='dark'] .theme-word::after { content: attr(data-dark); }
@@ -175,7 +177,6 @@ textarea { resize: vertical; }
   .theme-toggle { position: absolute; top: var(--toggle-top, 1.2rem); right: 0; }
   .contents { gap: .65rem; justify-content: space-between; }
   .contents a { font-size: .875rem; }
-  .contents .resume { margin-left: 0; }
   .actions { gap: .8rem 1.2rem; }
   .identity { gap: .55rem; }
   .identity-stats, .socials { gap: .2rem .9rem; }
