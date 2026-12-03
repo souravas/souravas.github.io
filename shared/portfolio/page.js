@@ -15,14 +15,27 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 // data-light and data-dark. A design may animate the switch with view
 // transitions: --vt-x, --vt-y and --vt-r give the button's centre and the
 // distance to the farthest corner, for a wipe that grows from it.
+//
+// The button is named for what a press does: "Switch to dark theme", in
+// the word it shows where it shows one (a .theme-word inside it, whose
+// data-light and data-dark give the word for each theme: v2's "Night"
+// makes "Switch to night theme"), so a voice command can use the word on
+// screen. A title, where the button has one, says the same.
 (() => {
   const btn = document.getElementById("themeToggle");
   if (!btn) return;
   const meta = document.querySelector('meta[name="theme-color"]');
-  const show = () => btn.setAttribute("aria-pressed", root.dataset.theme === "light" ? "true" : "false");
+  const word = btn.querySelector(".theme-word");
+  const show = () => {
+    const theme = root.dataset.theme === "light" ? "light" : "dark";
+    const next = word?.dataset[theme] || (theme === "light" ? "dark" : "light");
+    const label = `Switch to ${next.toLowerCase()} theme`;
+    btn.setAttribute("aria-label", label);
+    if (btn.title) btn.title = label;
+  };
   show();
 
-  btn.addEventListener("click", () => {
+  btn.addEventListener("click", (event) => {
     const next = root.dataset.theme === "light" ? "dark" : "light";
     const run = () => {
       root.dataset.theme = next;
@@ -42,11 +55,16 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
       root.style.setProperty("--vt-x", `${x}px`);
       root.style.setProperty("--vt-y", `${y}px`);
       root.style.setProperty("--vt-r", `${Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)))}px`);
-      document.startViewTransition(run);
+      // A wipe cut short before it starts (another press, or the tab
+      // hidden) rejects `ready`, while the theme still switches: expected,
+      // so it stays out of the console as an uncaught error.
+      document.startViewTransition(run).ready.catch(() => {});
     } else {
       run();
     }
-    setTimeout(() => btn.blur(), 150);
+    // A click or tap lets go of the focus. Enter or Space (a click with
+    // no count) keeps it, so a keyboard carries on from the button.
+    if (event.detail > 0) setTimeout(() => btn.blur(), 150);
   });
 })();
 
@@ -158,18 +176,21 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 })();
 
 /* ---------- Drop the focus ring after opening an external link ---------- */
-// Coming back from a link that opened a new tab, the link would still show
-// its focus ring.
+// Coming back from a link a click or tap opened in a new tab, the link
+// would still show its focus ring. A link opened with Enter (a click with
+// no count) keeps its focus, then and on the way back, so a keyboard
+// carries on from it.
 (() => {
   const isExternal = (a) => a && (a.hasAttribute("target") || /^https?:\/\//i.test(a.getAttribute("href") || ""));
+  let clicked = null;
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a");
-    if (isExternal(link)) setTimeout(() => link.blur(), 150);
+    if (!isExternal(link) || e.detail === 0) return;
+    clicked = link;
+    setTimeout(() => link.blur(), 150);
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) return;
-    const el = document.activeElement;
-    if (el && el.tagName === "A" && isExternal(el)) el.blur();
+    if (!document.hidden && clicked && document.activeElement === clicked) clicked.blur();
   });
 })();
 

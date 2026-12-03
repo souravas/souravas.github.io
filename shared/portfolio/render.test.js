@@ -75,6 +75,34 @@ test('one switch in the résumé shows or hides every design\'s "open to new rol
   }
 })
 
+test('no design writes the title itself, so a new one reaches all four', () => {
+  for (const design of DESIGNS) {
+    const html = readFileSync(new URL(`../../${design.page}/index.html`, import.meta.url), 'utf8')
+    assert.ok(!html.toLowerCase().includes(resume.title.toLowerCase()), `${design.page}/index.html names the title: use <!--portfolio:title-->`)
+  }
+  const { out } = page(DESIGNS.find((design) => design.page === 'v4'), { ...resume, title: 'Staff Engineer' })
+  assert.match(out, /<span class="mast-role">Staff Engineer<\/span>/)
+})
+
+test('every link that leaves the site opens in a new tab, without an opener', () => {
+  for (const design of DESIGNS) {
+    const links = [...page(design).out.matchAll(/<a\b[^>]*\shref="https?:\/\/[^"]*"[^>]*>/g)].map(([tag]) => tag)
+    assert.ok(links.some((tag) => tag.includes(resume.github.url)), `${design.page} links GitHub`)
+    for (const tag of links) {
+      assert.match(tag, /\starget="_blank"/, `${design.page}: ${tag}`)
+      assert.match(tag, /\srel="[^"]*\bnoopener\b/, `${design.page}: ${tag}`)
+    }
+  }
+})
+
+test('every design names / as its canonical and its og:url, whichever design / serves', () => {
+  for (const design of DESIGNS) {
+    const { head } = renderPortfolio(design, { designs: DESIGNS, origin: ORIGIN })
+    assert.ok(head.includes(`<link rel="canonical" href="${ORIGIN}/" />`), design.page)
+    assert.ok(head.includes(`<meta property="og:url" content="${ORIGIN}/" />`), design.page)
+  }
+})
+
 test('every in-page link lands on an id', () => {
   for (const design of DESIGNS) {
     const { out } = page(design)

@@ -1,7 +1,7 @@
 {
   "name": "souravas-deploy",
   "private": true,
-  "description": "Wrangler for the deploy job, locked: CLAUDE.md → Deployment",
+  "description": "Wrangler for the deploy job, locked: worker/CLAUDE.md → Deployment",
   "dependencies": {
     "wrangler": "4.170.0"
   }

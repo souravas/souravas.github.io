@@ -1,6 +1,6 @@
 // The Cloudflare Worker that serves souravas.com: the built site in dist/,
-// which the deploy workflow uploads with `wrangler deploy` (CLAUDE.md →
-// Deployment). Its one script, worker/index.js, answers / alone, with a
+// which the deploy workflow uploads with `wrangler deploy`
+// (worker/CLAUDE.md). Its one script, worker/index.js, answers / alone, with a
 // design picked at random. Response headers and cache lifetimes are in
 // public/_headers, which the script's answers don't get.
 {

@@ -91,7 +91,7 @@ jobs:
 
       - name: Install Wrangler
         # Locked, because this job holds the token. Move it up now and then,
-        # after checking the site under the new version (CLAUDE.md → Deployment).
+        # after checking the site under the new version (worker/CLAUDE.md → Deployment).
         run: npm ci --prefix deploy --ignore-scripts --no-audit --no-fund
 
       - name: Deploy to Cloudflare

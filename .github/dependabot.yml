@@ -13,7 +13,7 @@ updates:
 
   # Wrangler for the deploy job (deploy/package-lock.json). A PR here is
   # built but not deployed by CI: check the site under it before merging
-  # (CLAUDE.md → Deployment).
+  # (worker/CLAUDE.md → Deployment).
   - package-ecosystem: npm
     directory: /deploy
     schedule:

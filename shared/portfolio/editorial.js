@@ -23,7 +23,8 @@ const TILES = ['tile tile-lg', 'tile', 'tile', 'tile tile-wide']
 
 export const editorial = ({ numbered = false, container = false, arrows = false, vocabulary = false, icons = false, button = '<button class="btn" type="submit">\n<span aria-live="polite">Send message</span>\n</button>' } = {}) => (r) => {
   // The hero's contact links: with icons and the full addresses (v1), or
-  // as plain names.
+  // as plain names. GitHub and LinkedIn open in a new tab, as every other
+  // link that leaves the site does.
   const socials = icons
     ? [
         `<a href="mailto:${r.email}" class="social-link">\n${ICON.mail}\n${r.email}\n</a>`,
@@ -31,7 +32,7 @@ export const editorial = ({ numbered = false, container = false, arrows = false,
         `<a ${external(r.github.url)} class="social-link">\n${ICON.github}\n${bareUrl(r.github.url)}\n</a>`,
         `<a ${external(r.linkedin.url)} class="social-link">\n${ICON.linkedin}\n${bareUrl(r.linkedin.url)}\n</a>`,
       ].join('\n')
-    : `<a href="mailto:${r.email}">${r.email}</a><a href="tel:${r.phone.tel}">${r.phone.text}</a><a href="${r.github.url}">GitHub</a><a href="${r.linkedin.url}">LinkedIn</a>`
+    : `<a href="mailto:${r.email}">${r.email}</a><a href="tel:${r.phone.tel}">${r.phone.text}</a><a ${external(r.github.url)}>GitHub</a><a ${external(r.linkedin.url)}>LinkedIn</a>`
 
   const sectionClass = container ? 'section container' : 'section'
   const section = (n, id, label, title, body) => [

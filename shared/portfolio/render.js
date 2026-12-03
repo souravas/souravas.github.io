@@ -47,9 +47,11 @@ export const LOGOS = {
 }
 
 // The head's metadata: title, description, canonical, link previews and
-// icons. Every design names / as its canonical, so search engines index
-// one copy of the résumé, while og:url stays the design's own address.
-export function head(url, { r = resume, origin } = {}) {
+// icons. Every design names / as its canonical and as its og:url, so
+// search engines index one copy of the résumé and a link preview files a
+// share under /, whichever design / served it (worker/ picks one at
+// random).
+export function head({ r = resume, origin } = {}) {
   const { meta } = r
   const image = (type) => [
     `<meta property="og:image" content="${origin}/assets/og-cover.${type === 'image/jpeg' ? 'jpg' : 'webp'}" />`,
@@ -68,7 +70,7 @@ export function head(url, { r = resume, origin } = {}) {
     '<meta property="og:locale" content="en_US" />',
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
-    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:url" content="${origin}/" />`,
     '<meta property="og:type" content="profile" />',
     `<meta property="profile:first_name" content="${escapeHtml(r.name)}" />`,
     `<meta property="profile:username" content="${escapeHtml(r.github.handle)}" />`,
@@ -216,7 +218,7 @@ export function renderPortfolio(design, { designs, origin, r = resume }) {
   const url = `${origin}/${design.page}/`
   const companies = new Set(r.jobs.map((job) => job.org)).size
   return {
-    head: head(url, { r, origin }),
+    head: head({ r, origin }),
     jsonld: jsonLd(url, { r, origin }),
     theme: `<script>\n${themeHead()}\n</script>`,
     switcher: switcher(design.page, designs),
@@ -225,7 +227,10 @@ export function renderPortfolio(design, { designs, origin, r = resume }) {
     // ...or line by line, as v1 sets it.
     'headline-lines': r.headline.map((line) => `<span class="line">${inline(line)}</span>`).join('\n'),
     lead: inline(r.lead),
+    // The plain-text blocks are escaped for an attribute as well, so they
+    // can fill an alt text (v1's and v2's photo name the title).
     name: escapeHtml(r.name),
+    title: escapeHtml(r.title),
     current: escapeHtml(currentRole(r)),
     location: escapeHtml(r.location),
     'work-modes': escapeHtml(r.workModes),
