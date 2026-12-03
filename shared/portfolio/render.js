@@ -1,4 +1,4 @@
-// What the five portfolio designs (v1–v5) share at build time: helpers for
+// What the four portfolio designs (v1–v4) share at build time: helpers for
 // turning the résumé (resume.js) into HTML, and the blocks every design
 // uses the same way: the head's metadata, the structured data, the saved
 // theme, the design switcher and the contact form.

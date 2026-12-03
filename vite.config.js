@@ -15,13 +15,13 @@ const SITE_ORIGIN = 'https://souravas.com'
 // served at /<name>/. This list is the build's inputs (rolldownOptions)
 // and the routes the dev and preview servers answer (html-routes), so a
 // new page is added to this file by adding its name here.
-const PAGES = ['v1', 'v2', 'v3', 'v4', 'v5', 'start', 'kannada', 'code', 'systemdesign', 'quotes', 'chess', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
+const PAGES = ['v1', 'v2', 'v3', 'v4', 'start', 'kannada', 'code', 'systemdesign', 'quotes', 'chess', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
 
 // public/'s redirect stubs (cv.html, resume.html), which Cloudflare also
 // serves without the .html.
 const STUBS = ['cv', 'resume']
 
-// Only / is listed. The design versions (/v1/–/v5/) show the same
+// Only / is listed. The design versions (/v1/–/v4/) show the same
 // résumé, so each names / as its canonical rather than competing with
 // it in search. Redirect stubs (/cv, /resume) are meta-refresh pages to
 // the PDF and would just be deindexed, and the personal pages (/start/
@@ -431,7 +431,7 @@ const quotesNote = () => {
   }
 }
 
-// The portfolio's designs (v1–v5) show one résumé, kept in
+// The portfolio's designs (v1–v4) show one résumé, kept in
 // shared/portfolio/resume.js. Each design's index.html marks where its
 // parts go (<!--portfolio:head-->, <!--portfolio:sections--> and the
 // rest), and shared/portfolio/render.js fills them, with the design's own

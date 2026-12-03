@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-  <meta name="theme-color" content="#050807" data-light="#edf0ea" data-dark="#050807" />
+  <meta name="theme-color" content="#eff2f6" data-light="#eff2f6" data-dark="#0e1420" />
 
   <!--portfolio:theme-->
 
@@ -14,106 +14,61 @@
   <!--portfolio:head-->
 
   <link rel="preload" as="image" href="/assets/profile.webp" fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/v3/fonts/chakra-petch-700.woff2" crossorigin fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/v3/fonts/red-hat-mono.woff2" crossorigin fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/v3/fonts/chakra-petch-600.woff2" crossorigin />
-
+  <link rel="preload" as="font" type="font/woff2" href="/v2/fonts/newsreader.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/v2/fonts/newsreader-italic.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin />
   <link rel="stylesheet" href="/v3/style.css" />
   <script type="module" src="/v3/main.js"></script>
   <!--portfolio:jsonld-->
 </head>
-<body>
-  <a class="skip-link" href="#top">Skip to content</a>
-
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="scanlines" aria-hidden="true"></div>
+<body id="top">
+  <a class="skip" href="#portfolio">Skip to content</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-
-  <header class="console-bar">
-    <div class="container bar-inner">
-      <a class="brand mono" href="#top" aria-label="sourav.sys home">sourav<span class="brand-ext">.sys</span><span class="brand-caret" aria-hidden="true"></span></a>
-
-      <nav class="nav mono" aria-label="Primary">
-        <a href="#about"><span class="n-num">01</span>Profile</a>
-        <a href="#work"><span class="n-num">02</span>Deploys</a>
-        <a href="#skills"><span class="n-num">03</span>Services</a>
-        <a href="#credentials"><span class="n-num">04</span>Audits</a>
-        <a href="#contact"><span class="n-num">05</span>Contact</a>
-      </nav>
-
-      <div class="bar-actions">
-        <span class="sys-clock mono" data-ist="" aria-hidden="true"></span>
-        <button id="themeToggle" class="bar-btn mono" aria-label="Toggle theme" title="Toggle theme">
-          <span class="toggle-led" aria-hidden="true"></span>
-          <span class="theme-word" data-light="night" data-dark="day"></span>
-        </button>
-        <a class="bar-btn mono resume-btn" href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume (opens in a new tab)">resume&nbsp;↗</a>
-        <button id="navToggle" class="bar-btn mono nav-toggle" aria-label="Open menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+  <header class="mast shell">
+    <div class="mast-id">
+      <a class="nameplate" href="#top" aria-label="Sourav home">Sourav<span>.</span></a>
     </div>
+    <nav class="contents" aria-label="Portfolio sections">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+      <a class="resume" href="/assets/resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens in a new tab)">Résumé</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme"><span class="theme-word" data-light="Dark" data-dark="Light"></span></button>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- HERO — system overview -->
-    <section class="hero container">
-      <p class="boot-line mono">
-        <span class="ok-tag">[ ok ]</span>
-        <!--portfolio:available-->status — accepting new opportunities
-        <span class="boot-sep" aria-hidden="true">·</span><!--portfolio:/available-->
-        <span class="uptime-bit">uptime <span id="uptime">__YEARS__y</span></span>
-      </p>
-
-      <div class="hero-grid">
-        <div class="hero-main">
-          <h1 class="sysname"><!--portfolio:headline--><span class="cursor-block" aria-hidden="true"></span></h1>
-
-          <p class="lead"><!--portfolio:lead--></p>
-
-          <div class="hero-cta">
-            <a class="btn btn-solid" href="#contact">Open a channel <span aria-hidden="true">→</span></a>
-            <a class="btn btn-line" href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer">resume.pdf <span aria-hidden="true">↗</span></a>
+  <main id="portfolio">
+    <section class="cover shell" aria-label="Introduction">
+      <div class="postcard">
+        <div class="address">
+          <div class="postage"><div class="stamp"><img src="/assets/profile.webp" fetchpriority="high" width="128" height="142" alt="Portrait of Sourav"></div>
+            <div class="postseal" aria-hidden="true">INDIA<br><span>✳</span></div>
+            <div class="cancel-waves" aria-hidden="true"></div>
           </div>
-
-          <ul class="stats" aria-label="Quick facts">
-            <li><span class="stat-num count">__YEARS__</span><span class="stat-lbl mono">years in prod</span></li>
-            <li><span class="stat-num count"><!--portfolio:companies--></span><span class="stat-lbl mono">companies</span></li>
-          </ul>
+          <div class="return-address"><strong><!--portfolio:location--></strong><span><!--portfolio:current--></span><span><!--portfolio:work-modes--></span></div>
         </div>
-
-        <figure class="feed">
-          <div class="feed-frame">
-            <img class="feed-photo" src="/assets/profile.webp" alt="Sourav — Senior Software Engineer, headshot" width="320" height="320" loading="eager" fetchpriority="high" decoding="async" />
-            <span class="feed-live mono" aria-hidden="true"><span class="live-dot"></span>live</span>
-          </div>
-          <figcaption class="mono">feed_01 — the engineer · <!--portfolio:whereabouts--></figcaption>
-        </figure>
+        <div class="letter">
+          <!--portfolio:available--><p class="kicker">Available for new opportunities</p><!--portfolio:/available-->
+          <h1><!--portfolio:headline--></h1>
+          <p class="letter-intro"><!--portfolio:lead--></p>
+          <div class="actions"><a href="#contact">Start a conversation</a><a href="/assets/resume.pdf" download="Sourav-resume.pdf">Download résumé</a></div>
+        </div>
       </div>
-
-      <ul class="channels mono" aria-label="Contact channels">
-        <!--portfolio:channels-->
-      </ul>
     </section>
+
+    <div class="identity shell">
+      <div class="identity-stats"><span><b>__YEARS__</b> Years</span><span><b><!--portfolio:companies--></b> Companies</span></div>
+      <div class="socials"><!--portfolio:socials--></div>
+    </div>
 
     <!--portfolio:sections-->
   </main>
 
-  <footer class="site-footer">
-    <div class="container eot mono" aria-hidden="true">── end of transmission ──</div>
-    <div class="container ds-row">
-      <!--portfolio:switcher-->
-    </div>
-    <div class="container foot mono">
-      <p>© <span id="footer-year">__BUILD_YEAR__</span> Sourav · crafted with care<span data-ist=" · "></span></p>
-      <div class="foot-links">
-        <a href="#top">back to top&nbsp;↑</a>
-      </div>
-    </div>
-
-    <a href="#top" class="back-to-top mono" id="back-to-top" aria-label="Back to top">↑</a>
+  <footer class="shell footer">
+    <a class="signature" href="#top">Sourav.</a>
+    <p>© <span id="footer-year">__BUILD_YEAR__</span> Sourav · Crafted with care<span data-ist=" · "></span></p>
+    <!--portfolio:switcher-->
+    <nav aria-label="Footer"><a href="#top">Back to top</a></nav>
   </footer>
-
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

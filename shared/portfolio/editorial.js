@@ -1,4 +1,4 @@
-// The sections Editorial (v1), Postmark (v4) and Sunday (v5) share: the
+// The sections Editorial (v1), Postmark (v3) and Sunday (v4) share: the
 // same markup and classes, which each design's stylesheet sets its own
 // way, and the hero's contact links. The options cover where they differ:
 // v1 numbers its section heads ("01 — About"), keeps each section in a

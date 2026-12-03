@@ -1,7 +1,9 @@
-/* What Postmark (v4) and Sunday (v5) share: the sections, the contact form,
-   the footer and the theme switch. Each design sets its colours (light,
-   and dark under [data-theme=dark]) and its cover in its own style.css,
-   which imports this first. */
+/* What Postmark (v3) and Sunday (v4) share: the sticky masthead, the
+   reading progress, the sections, the contact form, the footer, the theme
+   switch and its wipe, and print. Each design sets its colours (light,
+   and dark under [data-theme=dark], on screen only, so print takes the
+   light ones) and its cover in its own style.css, which imports this
+   first. */
 @import './portfolio-type.css';
 
 @font-face {
@@ -49,10 +51,13 @@
   --mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', 'IBM Plex Mono Fallback Menlo', 'IBM Plex Mono Fallback Droid', Consolas, monospace;
   --display: var(--serif);
   --gutter: clamp(1.15rem, 5.3vw, 6rem);
-  scroll-padding-top: 1rem;
+  /* Anchors stop below the sticky masthead (main.js measures it). */
+  scroll-padding-top: var(--scroll-padding, 5rem);
   color-scheme: light;
 }
-:root[data-theme='dark'] { color-scheme: dark; }
+@media screen {
+  :root[data-theme='dark'] { color-scheme: dark; }
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
 a { color: inherit; text-underline-offset: .22em; }
@@ -68,6 +73,20 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 .skip:focus { width: auto; height: auto; clip-path: none; top: .4rem; left: .4rem; z-index: 10; padding: .5rem 1rem; color: var(--ink); background: var(--paper); }
 
+/* The masthead sticks to the top. Where the nav has a line of its own
+   (Sunday, and Postmark on phones), main.js lifts it by what stands above
+   the nav (--header-lift), so the name scrolls away and the nav stays.
+   The border image carries its paper to the window's edges, so nothing
+   shows beside it in the margins. */
+.mast {
+  position: sticky; top: var(--header-lift, 0px); z-index: 5;
+  background: var(--paper);
+  border-image: conic-gradient(var(--paper) 0 0) fill 0 / / 0 100vw;
+}
+/* How far down the page is read, on a hairline over the masthead. */
+.progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 6; pointer-events: none; }
+.progress span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
 .mast-id, .contents, .actions, .identity, .identity-stats, .socials, .footer nav { display: flex; align-items: center; }
 .mast-id { justify-content: space-between; }
 .mast-role, .mast-location, .kicker, .section-label, .t-when, .tile header .mono, .small { font: .8125rem/1.5 var(--mono); }
@@ -77,6 +96,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .contents a, .socials a, .footer nav a { font-size: .94rem; }
 .contents a { text-decoration: none; }
 .contents a:hover, .footer nav a:hover { text-decoration: underline; }
+/* The section being read (main.js marks it). */
+.contents a[aria-current] { color: var(--accent); }
 .contents .resume { margin-inline-start: auto; text-decoration: underline; }
 /* The theme switch reads like the links beside it and names the theme it
    switches to. It needs the script, so it waits for it to mark the page. */
@@ -117,7 +138,9 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .t-when { display: block; margin-top: .75rem; color: var(--soft); }
 .t-bullets { padding-left: 1.15rem; max-width: 78ch; }
 .t-bullets li + li { margin-top: .65rem; }
-.metric { color: var(--accent); font-weight: 710; }
+/* Inline-block, so the width main.js holds while the figure counts up
+   applies and the line around it never moves. */
+.metric { display: inline-block; color: var(--accent); font-weight: 710; }
 .tile { display: grid; align-items: center; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.5fr); gap: 2rem; border-top: 1px solid var(--rule); padding: 1.15rem 0; }
 .tile header .mono, .muted, .small { color: var(--soft); }
 .chips, .vocabulary { line-height: 1.9; }
@@ -149,7 +172,6 @@ textarea { resize: vertical; }
   /* The nav fills its one line on a phone, so the theme switch moves up
      to the masthead's corner, level with the name (each design sets
      --toggle-top). */
-  .mast { position: relative; }
   .theme-toggle { position: absolute; top: var(--toggle-top, 1.2rem); right: 0; }
   .contents { gap: .65rem; justify-content: space-between; }
   .contents a { font-size: .875rem; }
@@ -167,6 +189,37 @@ textarea { resize: vertical; }
 
 .design-switch-label { font: .8125rem var(--mono); color: var(--soft); }
 .footer [aria-current="page"] { color: var(--accent); font-weight: 650; }
+
+/* Links and buttons ease into their hover colour. */
+.contents a, .socials a, .kv a, .footer a, .t-org h3 a, .edu h4 a, .theme-toggle { transition: color .16s ease; }
+.actions a:first-child, .btn { transition: filter .16s ease; }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+
+  /* The theme switch's wipe. page.js switches the theme inside a view
+     transition and gives the button's centre (--vt-x, --vt-y) and the
+     distance to the farthest corner (--vt-r): the new theme grows from
+     the button as a circle over the old one. Browsers without view
+     transitions, and reduced motion, switch at once. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%));
+    animation: theme-wipe .5s cubic-bezier(.2, .7, .2, 1) forwards;
+  }
+}
+@keyframes theme-wipe {
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%)); }
+}
+
+/* On paper: the light colours (the dark ones are for screens only), and
+   none of what only works on a screen. */
+@media print {
+  .skip, .progress, .contents, .actions, .contact-form, .design-switch, .footer nav { display: none; }
+  .mast { position: static; border-image-source: none; }
+  .t-item, .tile, .cert, .edu { break-inside: avoid; }
 }

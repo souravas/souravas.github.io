@@ -1,5 +1,5 @@
-// The résumé the five portfolio designs show, in one place. The portfolio
-// plugin in vite.config.js renders it into v1–v5 in dev and in the build,
+// The résumé the four portfolio designs show, in one place. The portfolio
+// plugin in vite.config.js renders it into v1–v4 in dev and in the build,
 // so a change made here reaches every design: edit it here, never in a
 // page.
 //
@@ -18,7 +18,7 @@ export const resume = {
   // Whether the designs say Sourav is open to new roles: what each one
   // holds between its <!--portfolio:available--> markers ("Available for
   // new opportunities", v2's "Open to new work" stamp and the like).
-  // false takes all of it off all five.
+  // false takes all of it off all four.
   available: true,
   location: 'India',
   workModes: 'Remote / Hybrid / On-site',

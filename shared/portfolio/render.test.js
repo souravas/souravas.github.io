@@ -85,9 +85,9 @@ test('every in-page link lands on an id', () => {
 
 test('the switcher marks this design and links the home design as /', () => {
   const nav = switcher('v3', DESIGNS, 'v1')
-  assert.match(nav, /<span class="ds-pill is-current" aria-current="page">Control Room<\/span>/)
+  assert.match(nav, /<span class="ds-pill is-current" aria-current="page">Postmark<\/span>/)
   assert.match(nav, /<a class="ds-pill" href="\/">Editorial<\/a>/)
-  assert.match(nav, /<a class="ds-pill" href="\/v5\/">Sunday<\/a>/)
+  assert.match(nav, /<a class="ds-pill" href="\/v4\/">Sunday<\/a>/)
   assert.equal((nav.match(/ds-pill/g) || []).length, DESIGNS.length)
 })
 

@@ -1,9 +1,9 @@
-// What the five portfolio designs do in the browser, in one place. v4 and
-// v5 load this file as their script; v1–v3 import it from their main.js,
-// which also calls the helpers it exports for their menus, scroll state
-// and counters. Loading it runs what every design has: the theme switch,
-// the footer's year and India time, the contact form, the résumé prefetch
-// and the focus fix for links that open a new tab.
+// What the four portfolio designs do in the browser, in one place. Each
+// design's main.js imports it and calls the helpers it exports for its
+// scroll state and counters (and, on v1 and v2, the menu). Loading it runs
+// what every design has: the theme switch, the footer's year and India
+// time, the contact form, the résumé prefetch and the focus fix for links
+// that open a new tab.
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -222,16 +222,31 @@ export function mobileNav({ links: selector, query }) {
 // gets is-visible past `backToTopAfter`, and the nav link (in `links`) of
 // the section being read is marked current. Anchors stop below the
 // header: its height goes to --scroll-padding.
-export function scrollState({ header: headerSel, progress: progressSel, links: linksSel, backToTopAfter = 400 }) {
+//
+// A sticky header can keep only part of itself in view (`keep`, a
+// selector inside it, such as the nav): when that part sits below what
+// comes before it, the header gets that height as a negative
+// --header-lift, for its sticky `top`, so the part above scrolls away.
+// Side by side, nothing is lifted.
+export function scrollState({ header: headerSel, progress: progressSel, links: linksSel, keep: keepSel, backToTopAfter = 400 }) {
   const header = document.querySelector(headerSel);
   const progress = progressSel ? document.querySelector(progressSel) : null;
   const backToTop = document.getElementById("back-to-top");
   const navLinks = Array.from(document.querySelectorAll(`${linksSel} a[href^="#"]`));
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const keep = keepSel && header ? header.querySelector(keepSel) : null;
 
   let headerOffset = 0;
   const publishOffset = () => {
-    headerOffset = (header?.offsetHeight ?? 64) + 24;
+    let lift = 0;
+    const above = keep?.previousElementSibling;
+    if (above) {
+      const top = header.getBoundingClientRect().top;
+      const bottom = above.getBoundingClientRect().bottom;
+      if (bottom <= keep.getBoundingClientRect().top + 1) lift = Math.floor(bottom - top);
+      header.style.setProperty("--header-lift", `${-lift}px`);
+    }
+    headerOffset = (header?.offsetHeight ?? 64) - lift + 24;
     root.style.setProperty("--scroll-padding", `${headerOffset}px`);
   };
   publishOffset();
