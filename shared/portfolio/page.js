@@ -317,10 +317,9 @@ export function colophon(title, line, { bg, fg }) {
   const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
   idle(() => {
     console.log(
-      `%c ${title} %c ${line}\n%c source → https://github.com/souravas/souravas.github.io`,
+      `%c ${title} %c ${line}`,
       `background:${bg};color:${fg};font-weight:700;padding:2px 8px;border-radius:4px;font-family:monospace`,
-      "color:inherit;font-family:monospace",
-      `color:${bg};font-family:monospace`
+      "color:inherit;font-family:monospace"
     );
   });
 }

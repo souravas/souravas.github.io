@@ -28,7 +28,6 @@ export const resume = {
   github: { url: 'https://github.com/souravas', handle: 'souravas' },
   linkedin: { url: 'https://www.linkedin.com/in/souravas/', handle: 'souravas' },
   resumePdf: '/assets/resume.pdf',
-  source: 'https://github.com/souravas/souravas.github.io',
   // Formspree endpoint the contact form posts to (the CSP allows it).
   form: 'https://formspree.io/f/xgoblndl',
   photo: { src: '/assets/profile.webp', width: 640, height: 640 },
