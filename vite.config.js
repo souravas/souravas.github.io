@@ -2,25 +2,37 @@ import { defineConfig } from 'vite'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { renderNote } from './kannada/render.js'
-import { DOCS as CODE_DOCS, escapeHtml, renderDocs } from './code/render.js'
-import { COURSES, renderCourseList, renderSystem } from './systemdesign/render.js'
-import { renderQuotes } from './quotes/render.js'
+import { renderNote } from './pages/apps/kannada/render.js'
+import { DOCS as CODE_DOCS, escapeHtml, renderDocs } from './pages/apps/code/render.js'
+import { COURSES, renderCourseList, renderSystem } from './pages/apps/systemdesign/render.js'
+import { renderQuotes } from './pages/apps/quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
 import { designCookie, pick } from './worker/design.js'
 
 const SITE_ORIGIN = 'https://souravas.com'
 
-// Every page the build makes: a folder of that name with an index.html,
-// served at /<name>/. This list is the build's inputs (rolldownOptions)
-// and the routes the dev and preview servers answer (html-routes), so a
-// new page is added to this file by adding its name here.
-const PAGES = [
-  'v1', 'v2', 'v3', 'v4', 'start', 'kannada', 'code', 'systemdesign',
-  ...COURSES.map(({ path }) => path),
-  'quotes', 'chess', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads',
-]
+// Public route (without slashes at the ends) to source directory. The
+// same map supplies Vite's inputs, local routing and the build output paths.
+const PAGES = new Map(Object.entries({
+  v1: 'pages/portfolio/v1',
+  v2: 'pages/portfolio/v2',
+  v3: 'pages/portfolio/v3',
+  v4: 'pages/portfolio/v4',
+  chess: 'pages/apps/chess',
+  code: 'pages/apps/code',
+  fit: 'pages/apps/fit',
+  kannada: 'pages/apps/kannada',
+  pomodoro: 'pages/apps/pomodoro',
+  quotes: 'pages/apps/quotes',
+  systemdesign: 'pages/apps/systemdesign',
+  ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/apps/${path}`])),
+  cloud: 'pages/launchers/cloud',
+  downloads: 'pages/launchers/downloads',
+  invest: 'pages/launchers/invest',
+  start: 'pages/launchers/start',
+}))
+const pageSource = (route, file = 'index.html') => `${PAGES.get(route)}/${file}`
 
 // public/'s redirect stubs (cv.html, resume.html), which Cloudflare also
 // serves without the .html.
@@ -136,43 +148,46 @@ const cspInlineHashes = () => ({
   },
 })
 
-// Mirror production routing locally: Cloudflare answers a page without
-// its slash (/v2, by a redirect to /v2/) and a redirect stub without its
-// .html (/cv), which the dev and preview servers would not. This is the
-// file such a path is served from, or undefined to leave the request
-// alone.
-const fileFor = (path) => {
-  const bare = path.replace(/\/$/, '')
-  const name = bare.slice(1)
-  if (PAGES.includes(name)) return `${bare}/index.html`
-  if (STUBS.includes(name)) return `${bare}.html`
-  return undefined
-}
-
 // / is a portfolio design picked at random and kept by a cookie, as the
 // Worker's script (worker/) answers it in production; the build has no
 // page of its own there.
 const htmlRoutes = () => {
-  const rewrite = (req, res, next) => {
-    const path = req.url.split('?')[0]
+  const rewrite = (dev) => (req, res, next) => {
+    const path = req.url.split('?', 1)[0]
+    const query = req.url.slice(path.length)
+    const bare = path.replace(/\/$/, '').slice(1)
+    let route = bare.replace(/\/index\.html$/, '')
     if (path === '/') {
-      const design = pick(req.headers.cookie)
-      res.setHeader('Set-Cookie', designCookie(design))
+      route = pick(req.headers.cookie)
+      res.setHeader('Set-Cookie', designCookie(route))
       res.setHeader('Cache-Control', 'no-cache')
-      req.url = `/${design}/index.html`
-    } else {
-      const file = fileFor(path)
-      if (file) req.url = file
     }
+    if (PAGES.has(route)) req.url = `/${dev ? pageSource(route) : `${route}/index.html`}${query}`
+    if (STUBS.includes(bare)) req.url = `/${bare}.html${query}`
     next()
   }
   return {
     name: 'html-routes',
     configureServer(server) {
-      server.middlewares.use(rewrite)
+      server.middlewares.use(rewrite(true))
     },
     configurePreviewServer(server) {
-      server.middlewares.use(rewrite)
+      server.middlewares.use(rewrite(false))
+    },
+    generateBundle: {
+      // Vite emits HTML at its source path. Move the finished HTML assets
+      // after Vite has rewritten their asset URLs and all transforms have run.
+      order: 'post',
+      handler(_options, bundle) {
+        for (const route of PAGES.keys()) {
+          const source = pageSource(route)
+          const page = bundle[source]
+          if (!page || page.type !== 'asset') throw new Error(`[html-routes] Missing built HTML for /${route}/`)
+          const fileName = `${route}/index.html`
+          this.emitFile({ type: 'asset', fileName, source: page.source })
+          delete bundle[source]
+        }
+      },
     },
   }
 }
@@ -277,12 +292,12 @@ const problems = (name) => {
   }
 }
 
-// The Kannada page's content lives in kannada/note.md. kannada/render.js turns
-// it into HTML at kannada/index.html's <!--note--> marker, and into the
+// The Kannada page's content lives in its note.md. Its renderer turns
+// it into HTML at index.html's <!--note--> marker, and into the
 // Lessons sheet's grid at <!--lessons-->, in dev as well as the build;
 // dev reloads the page when the note changes. Every in-page link has to
 // land on an id, so a renamed heading warns in dev and fails the build.
-const KANNADA_NOTE = 'kannada/note.md'
+const KANNADA_NOTE = pageSource('kannada', 'note.md')
 
 // The quizzes' cards, built from the note's tables, go in a file of their
 // own (/kannada/cards.<hash>.json, named in the page's <!--cards--> meta)
@@ -367,7 +382,7 @@ const referenceDocs = (page, files, render) => {
   const name = `${page}-docs`
   const found = problems(name)
   const { warn } = found
-  const path = (file) => resolve(root, page, file)
+  const path = (file) => resolve(root, pageSource(page, file))
   return {
     name,
     configResolved(config) {
@@ -393,7 +408,8 @@ const referenceDocs = (page, files, render) => {
 const systemdesignDocs = () => {
   const name = 'systemdesign-docs'
   const found = problems(name)
-  const template = 'systemdesign/reader.html'
+  const template = pageSource('systemdesign', 'reader.html')
+  const sourceFile = (course) => pageSource('systemdesign', course.file)
   const sourceAsset = (course) => `${course.path}/note.md`
   let root
   let build
@@ -403,48 +419,49 @@ const systemdesignDocs = () => {
     configResolved(config) {
       root = config.root
       build = config.command === 'build'
-      readers = new Map(COURSES.map((course) => [resolve(root, course.path, 'index.html'), course]))
+      readers = new Map(COURSES.map((course) => [resolve(root, pageSource(course.path)), course]))
       found.configure(config)
     },
     configureServer(server) {
-      watchReferences(server, [template, ...COURSES.map(({ file }) => file)].map((file) => resolve(root, file)))
+      watchReferences(server, [template, ...COURSES.map(sourceFile)].map((file) => resolve(root, file)))
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
         const file = resolve(ctx.filename)
-        if (file === resolve(root, 'systemdesign/index.html')) {
+        if (file === resolve(root, pageSource('systemdesign'))) {
           return html.replace('<!--courses-->', () => renderCourseList())
         }
         const course = readers.get(file)
         if (!course) return html
 
-        const source = readFileSync(resolve(root, course.file), 'utf8')
-        const sourceUrl = build ? sourceAsset(course) : course.file.split('/').map(encodeURIComponent).join('/')
+        const markdown = sourceFile(course)
+        const source = readFileSync(resolve(root, markdown), 'utf8')
+        const sourceUrl = build ? sourceAsset(course) : markdown.split('/').map(encodeURIComponent).join('/')
         const reader = readFileSync(resolve(root, template), 'utf8')
           .replaceAll('<!--course-title-->', () => escapeHtml(course.title))
           .replace('<!--course-description-->', () => escapeHtml(course.description))
           .replace('<!--course-source-->', () => `/${sourceUrl}`)
-        return fillReference(reader, renderSystem(source, { file: course.file, warn: found.warn }), found)
+        return fillReference(reader, renderSystem(source, { file: markdown, warn: found.warn }), found)
       },
     },
     generateBundle() {
       for (const course of COURSES) {
-        this.emitFile({ type: 'asset', fileName: sourceAsset(course), source: readFileSync(resolve(root, course.file)) })
+        this.emitFile({ type: 'asset', fileName: sourceAsset(course), source: readFileSync(resolve(root, sourceFile(course))) })
       }
     },
   }
 }
 
-// /quotes keeps its collection in quotes/note.md. quotes/render.js reads
-// it into a JSON block at quotes/index.html's <!--quotes--> marker, with
-// quotes/today.js inlined after it to put the day's quote on the page
+// /quotes keeps its collection in note.md. Its renderer reads
+// it into a JSON block at index.html's <!--quotes--> marker, with
+// today.js inlined after it to put the day's quote on the page
 // before first paint; the section picker's choices go at <!--sections-->
 // and the number of quotes at each <!--count-->. In dev as well as the
 // build, and dev reloads the page when either file changes. A slip in
 // the note's format warns in dev and fails the build.
-const QUOTES_NOTE = 'quotes/note.md'
-const QUOTES_TODAY = 'quotes/today.js'
+const QUOTES_NOTE = pageSource('quotes', 'note.md')
+const QUOTES_TODAY = pageSource('quotes', 'today.js')
 
 const quotesNote = () => {
   let root = process.cwd()
@@ -501,7 +518,7 @@ const portfolio = () => {
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        const design = DESIGNS.find(({ page }) => resolve(ctx.filename) === resolve(root, page, 'index.html'))
+        const design = DESIGNS.find(({ page }) => resolve(ctx.filename) === resolve(root, pageSource(page)))
         if (!design) return html
         const blocks = renderPortfolio(design, { designs: DESIGNS, origin: SITE_ORIGIN })
         const out = fillPage(html, blocks, {
@@ -523,7 +540,7 @@ const openerSites = () => {
   // The hosts in a page's ol.sites, once each, in order; none if it has
   // no such list.
   const hostsOf = (page) => {
-    const file = resolve(root, page, 'index.html')
+    const file = resolve(root, pageSource(page))
     const list = /<ol class="sites"[^>]*>([\s\S]*?)<\/ol>/.exec(readFileSync(file, 'utf8'))?.[1] ?? ''
     const hosts = [...list.matchAll(/\shref="([^"]+)"/g)].map(([, href]) => {
       try {
@@ -542,9 +559,9 @@ const openerSites = () => {
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        if (resolve(ctx.filename) !== resolve(root, 'start', 'index.html')) return html
+        if (resolve(ctx.filename) !== resolve(root, pageSource('start'))) return html
         return html.replace(/<a href="\/([\w-]+)\/"/g, (link, page) => {
-          const hosts = PAGES.includes(page) ? hostsOf(page) : []
+          const hosts = PAGES.has(page) ? hostsOf(page) : []
           return hosts.length ? `${link} data-opens="${hosts.join(' ')}"` : link
         })
       },
@@ -616,7 +633,7 @@ export default defineConfig({
     // Browsers without it can follow the imports from the entry module.
     modulePreload: { polyfill: false },
     rolldownOptions: {
-      input: Object.fromEntries(PAGES.map((page) => [page, `${page}/index.html`])),
+      input: Object.fromEntries([...PAGES.keys()].map((route) => [route, pageSource(route)])),
       output: {
         assetFileNames: 'assets/[name]-[hash][extname]',
         chunkFileNames: 'assets/[name]-[hash].js',

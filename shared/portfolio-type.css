@@ -7,28 +7,28 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/v2/fonts/ibm-plex-mono-400.woff2') format('woff2');
+  src: url('/pages/portfolio/v2/fonts/ibm-plex-mono-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
   font-weight: 500 600;
   font-display: swap;
-  src: url('/v2/fonts/ibm-plex-mono-500.woff2') format('woff2');
+  src: url('/pages/portfolio/v2/fonts/ibm-plex-mono-500.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Newsreader';
   font-style: italic;
   font-weight: 400 500;
   font-display: swap;
-  src: url('/v2/fonts/newsreader-italic.woff2') format('woff2');
+  src: url('/pages/portfolio/v2/fonts/newsreader-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url('/v2/fonts/newsreader.woff2') format('woff2');
+  src: url('/pages/portfolio/v2/fonts/newsreader.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Newsreader Fallback';

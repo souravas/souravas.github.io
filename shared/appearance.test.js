@@ -39,7 +39,8 @@ test("first paint restores only the current page's colours, including a Pomodoro
   });
 
   for (const [i, page] of pages.entries()) {
-    const html = readFileSync(new URL(`../${page}/index.html`, import.meta.url), "utf8");
+    const group = page === "start" ? "launchers" : "apps";
+    const html = readFileSync(new URL(`../pages/${group}/${page}/index.html`, import.meta.url), "utf8");
     assert.ok(html.includes(`data-appearance="${page}"`), page);
     assert.match(html, /<!--theme-head-->[\s\S]*?<link rel="stylesheet"/, page);
     const applied = {};

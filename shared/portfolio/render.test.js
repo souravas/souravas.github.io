@@ -10,7 +10,7 @@ import { resume } from './resume.js'
 const ORIGIN = 'https://souravas.com'
 // A design's page as the portfolio plugin fills it, from résumé r.
 const page = (design, r = resume) => {
-  const html = readFileSync(new URL(`../../${design.page}/index.html`, import.meta.url), 'utf8')
+  const html = readFileSync(new URL(`../../pages/portfolio/${design.page}/index.html`, import.meta.url), 'utf8')
   const blocks = renderPortfolio(design, { designs: DESIGNS, origin: ORIGIN, r })
   const missing = []
   const out = fillPage(html, blocks, { r, missing: (marker) => missing.push(marker) })
@@ -77,7 +77,7 @@ test('one switch in the résumé shows or hides every design\'s "open to new rol
 
 test('no design writes the title itself, so a new one reaches all four', () => {
   for (const design of DESIGNS) {
-    const html = readFileSync(new URL(`../../${design.page}/index.html`, import.meta.url), 'utf8')
+    const html = readFileSync(new URL(`../../pages/portfolio/${design.page}/index.html`, import.meta.url), 'utf8')
     assert.ok(!html.toLowerCase().includes(resume.title.toLowerCase()), `${design.page}/index.html names the title: use <!--portfolio:title-->`)
   }
   const { out } = page(DESIGNS.find((design) => design.page === 'v4'), { ...resume, title: 'Staff Engineer' })

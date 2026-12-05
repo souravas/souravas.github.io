@@ -1,0 +1,146 @@
+<!doctype html>
+<html data-appearance="kannada" lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark light" />
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
+
+  <title>Spoken Kannada</title>
+  <meta name="description" content="Learn to speak everyday Bengaluru Kannada in 89 lessons. Practise pronunciation, listen to conversations and answer aloud." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
+  <link rel="icon" href="/favicon-32x32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+  <!-- Installable as an app of its own, in the scope of its service
+       worker (public/kannada.webmanifest). -->
+  <link rel="manifest" href="/kannada.webmanifest" />
+
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
+
+  <!-- The Today view before first paint (today.js has the rest): the
+       page opens on one lesson unless the whole note was last open or
+       the address names another heading. The build swaps the CSP's
+       'unsafe-inline' for this script's hash. -->
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("kannada") || "{}");
+      var id = location.hash.slice(1);
+      if (saved.view !== "note" && (!id || id === "today" || /^lesson-\d/.test(id))) document.documentElement.classList.add("is-today");
+    } catch (e) {}
+  </script>
+
+  <!-- The quizzes' cards, a file of their own: the kannada-note plugin
+       in vite.config.js writes it and names it here. -->
+  <!--cards-->
+
+  <!--theme-head-->
+  <link rel="stylesheet" href="/pages/apps/kannada/style.css" />
+  <script type="module" src="/pages/apps/kannada/main.js"></script>
+</head>
+<body>
+  <header class="masthead" id="top">
+    <div class="masthead-nav">
+      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
+    </div>
+    <h1>Spoken Kannada</h1>
+    <p lang="kn">ಆಡುಮಾತಿನ ಕನ್ನಡ</p>
+  </header>
+
+  <!-- Sticks to the top once the title scrolls away. The links are the
+       note's top-level headings; the build warns if one stops matching.
+       main.js names the lesson on screen in the Lessons button, shows
+       Review when cards are due, and un-hides Cover, which hides the
+       Kannada in the tables. -->
+  <nav class="bar" aria-label="Sections">
+    <div class="bar-inner">
+      <ul class="bar-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#pronunciation-guide">Pronunciation</a></li>
+        <li><a href="#daily-routine">Routine</a></li>
+        <li><a href="#lesson-index">Index</a></li>
+        <li><a href="#ending-sheet">Endings</a></li>
+        <li><a href="#beginner">Beginner</a></li>
+        <li><a href="#intermediate">Intermediate</a></li>
+        <li><a href="#advanced">Advanced</a></li>
+      </ul>
+      <button class="bar-button" id="review-button" type="button" title="The cards due today" hidden>Review</button>
+      <button class="bar-button" id="cover" type="button" aria-pressed="false" title="Hide the Kannada in the tables; tap a cell to show it" hidden>Cover</button>
+      <button class="bar-button" id="jump-button" type="button" popovertarget="jump">Lessons</button>
+    </div>
+  </nav>
+
+  <!-- The note, kannada/note.md, rendered in at build time (and on each
+       request in dev) by the kannada-note plugin in vite.config.js. -->
+  <main class="page" id="content">
+    <!-- Start here: what a first visit needs before Lesson 1. The today
+         view shows it until you start, and Start here in the footer
+         (today.js puts it there) brings it back. backup.js shows the
+         line about saving a copy, which needs it. -->
+    <section class="start" id="start-here" aria-labelledby="start-title" hidden>
+      <p class="today-kicker">Start here</p>
+      <h2 class="today-title" id="start-title">One lesson a day, about twenty minutes</h2>
+      <p class="today-note">Start with the difference between two words, then build up to buying food, finding your way and telling a story in Kannada. Each day opens on your current lesson. The listening clips, transcripts and answers are all here.</p>
+
+      <h3 class="start-heading">Pronunciation</h3>
+      <p class="today-note">The examples use English letters to show how Kannada sounds. Listen to a line, pause, and say it back.</p>
+      <ol class="start-rules">
+        <li><strong>A capital <i class="kn">T</i>, <i class="kn">D</i>, <i class="kn">N</i> or <i class="kn">L</i></strong>: curl the tongue back to touch the roof of the mouth. <i class="kn">haaLu</i> is ruined, <i class="kn">haalu</i> is milk.</li>
+        <li><strong>A capital <i class="kn">E</i>, <i class="kn">I</i> or <i class="kn">O</i>, or a doubled <i class="kn">aa</i>, <i class="kn">ee</i> or <i class="kn">oo</i></strong>: hold the vowel twice as long, as in <i class="kn">bEku</i>, want, and <i class="kn">neeru</i>, water.</li>
+        <li><strong>A doubled consonant</strong> is held long too: <i class="kn">katte</i> is a donkey, <i class="kn">kate</i> a story.</li>
+      </ol>
+      <p class="today-note">Say the parts on either side of a hyphen together. For example, <i class="kn">maaD-taa</i> sounds like <i class="kn">maaDtaa</i>. See the <a href="#pronunciation-guide">pronunciation guide</a> for more examples.</p>
+
+      <h3 class="start-heading">How a day goes</h3>
+      <p class="today-note">Review what is due, say the new phrases aloud and try the quiz. Play the day’s clip, answer before opening the transcript, and take a speaking turn yourself. Cover hides the Kannada in the tables for recall. Choose Done at the end of the lesson to save your place.</p>
+      <p class="today-note">Your progress stays in this browser, on this device.</p>
+      <p class="today-note" id="backup-note" hidden>To keep a copy of your progress, or to carry on in another browser, <button class="inline" id="backup-save" type="button">save it as a file</button>, and <button class="inline" id="backup-open" type="button">restore it</button> from that file. <span id="backup-status" role="status"></span></p>
+      <input id="backup-file" type="file" accept=".json,application/json" aria-label="A saved copy of your progress" hidden />
+      <p class="today-note" id="voice-note"></p>
+
+      <div class="today-actions">
+        <button class="action" id="start-go" type="button">Start Lesson 1</button>
+      </div>
+    </section>
+
+    <!-- The day's plan, above the day's lesson. today.js fills it. -->
+    <section class="today" id="today" aria-label="Today" hidden></section>
+    <!--note-->
+  </main>
+
+  <footer class="foot">
+    <a href="#top">Top</a>
+  </footer>
+
+  <!-- Every lesson by number, from the Lessons button. A bottom sheet on
+       phones, a panel in the middle on wider screens. -->
+  <nav class="jump" id="jump" popover aria-label="Lessons">
+    <div class="jump-head">
+      <p class="jump-label" id="jump-label">Lessons</p>
+      <button class="bar-button" type="button" popovertarget="jump" popovertargetaction="hide">Close</button>
+    </div>
+    <!--lessons-->
+  </nav>
+
+  <!-- Quizzes and reviews, a card at a time: full screen on phones, a
+       panel in the middle on wider screens. main.js fills it. -->
+  <dialog class="deck" id="deck" aria-labelledby="deck-title">
+    <div class="deck-head">
+      <p class="deck-title" id="deck-title">Quiz</p>
+      <p class="deck-count" id="deck-count"></p>
+      <button class="bar-button" type="button" id="deck-close">Close</button>
+    </div>
+    <progress class="deck-progress" id="deck-progress" max="1" value="0"></progress>
+    <div class="deck-body" id="deck-body"></div>
+  </dialog>
+  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

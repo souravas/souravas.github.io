@@ -1,0 +1,69 @@
+<!doctype html>
+<html data-appearance="quotes" lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark light" />
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
+
+  <title>Quotes</title>
+  <meta name="description" content="A quote a day from a collection kept by section, another at a tap, and every quote below." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
+  <link rel="icon" href="/favicon-32x32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
+
+  <!--theme-head-->
+  <link rel="stylesheet" href="/pages/apps/quotes/style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+      <div class="title-row">
+        <h1>Quotes</h1>
+        <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
+      </div>
+    </header>
+
+    <!-- today.js, inlined below by the quotes-note plugin, fills the
+         stage and sets the picker before first paint; main.js takes
+         over from there. -->
+    <figure class="stage" id="stage" aria-live="polite">
+      <p class="stage-meta" id="quote-meta"></p>
+      <blockquote><p class="stage-text" id="quote-text"></p></blockquote>
+      <figcaption class="stage-who" id="quote-who"></figcaption>
+    </figure>
+
+    <div class="controls">
+      <div class="pick">
+        <select id="section" aria-label="Quotes from">
+          <option value="">All quotes (<!--count-->)</option>
+          <!--sections-->
+        </select>
+      </div>
+      <div class="actions">
+        <button class="action" id="today" type="button" disabled>Today</button>
+        <button class="action action-main" id="another" type="button" title="Space or →, and ← to go back">Another</button>
+      </div>
+    </div>
+    <!--quotes-->
+
+    <details class="all">
+      <summary>All <!--count--> quotes</summary>
+      <div class="all-list" id="all"></div>
+    </details>
+  </main>
+  <script type="module" src="/pages/apps/quotes/main.js"></script>
+  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

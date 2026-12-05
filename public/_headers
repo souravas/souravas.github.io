@@ -30,6 +30,14 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/*.mp3
   Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex
+
+# The personal pages use a robots meta tag. Their data and downloads
+# need a response header because they have no HTML head.
+/kannada/cards.*.json
+  X-Robots-Tag: noindex
+/systemdesign/*/note.md
+  X-Robots-Tag: noindex
 
 # Fixed-name fonts and images, which browsers keep a year: a changed one
 # needs a new file name. og-cover keeps its name when it is redrawn, so it

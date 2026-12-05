@@ -1,0 +1,591 @@
+/* ============================================================
+   SOURAV — /start, Keypad
+   The browser homepage: every bookmark a key, each group a block
+   of keys under its name, arranged under the prompt and sized to
+   fit the window. The
+   markup's hooks are in CLAUDE.md.
+   ============================================================ */
+
+@import '../../../shared/base.css';
+@import '../../../shared/appearance.css';
+
+/* ---------- Tokens ----------
+   A key's face, its edge, the lip along its bottom that makes it
+   read as a key, and its face under the pointer. --legend is the
+   grey of the short codes printed on the keys (4.8:1 on the face).
+   The rest is the layout's (see it below): --key is a key's
+   height, the gaps are between keys, between the groups of a row
+   and between the rows, --cols is how many columns of keys the
+   page has. --daily, --learn and --misc set those groups' widths.
+   Code and Design always use two columns. */
+:root {
+  --face: #0b0b0b;
+  --face-hover: #121212;
+  --face-line: #1e1e1e;
+  --face-lip: #171717;
+  --icon: #8a8a8a;
+  --legend: #7d7d7d;
+  --key: 84px;
+  --key-gap: 8px;
+  --group-gap: 16px;
+  --row-gap: 28px;
+  --cols: 4;
+  --daily: 4;
+  --learn: 2;
+  --misc: 2;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* The page's name, for screen readers: the keys show what it is. Out
+   of the flow, so the grid below never gives it a place. */
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+svg {
+  fill: currentColor;
+}
+
+/* ---------- Layout ----------
+   One grid, --cols columns of keys wide. The prompt spans it, and a
+   group takes as many columns as it sets keys to a row. The
+   arrangement depends on the window's shape:
+
+     under 360px            2 columns   each group a row of its own
+     phones, tall windows   4 columns   Daily / Code Design / Learn Misc
+     from 760px and 1:1     6 columns   Daily Code Design / Learn Misc
+     or wider
+     short wide windows     9 columns   all five in one row
+     (from 930px; below)
+
+   Code and Design are each two by two. Daily is one row of four
+   in the four-column layout, and Misc is one row of four in the
+   six-column layout. Learn is one row of two except in the
+   nine-column layout, where it is one by two.
+
+   Under 760px the page scrolls. From there it fits the window when
+   the keys can be sized within their limits (see Fit). The layouts
+   count on each group having four links, except Learn, which has two. */
+.page {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--row-gap) var(--group-gap);
+  align-content: start;
+  width: 100%;
+  margin: 0 auto auto;
+  padding: 16px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.prompt {
+  grid-column: 1 / -1;
+}
+
+/* Narrow phones (320px) would leave a key 64px, too narrow for
+   "Downloads": one group to a row there. */
+@media (width < 360px) {
+  :root {
+    --cols: 2;
+    --daily: 2;
+  }
+}
+
+/* ---------- Fit ----------
+   From 760px the page is centred and --key is the tallest key at
+   which the arrangement fits the window both ways, between --key-min
+   and 160px. Every other size follows it: a gap between keys is a
+   tenth of a key, between groups a quarter, between rows and around
+   the page three tenths. So with --rows rows of groups, --key-rows
+   rows of keys in all, the page is 0.6 + 0.3 × rows + 1.1 × key rows
+   keys tall, plus its text at its largest (47px of prompt, 24px a
+   heading), and --across keys wide while its narrowest keys are
+   square: its columns, the gaps between them and the page's padding,
+   0.35 + 1.175 × cols: a key of a group two columns wide is a
+   column wide and half the difference between the group and key
+   gaps (0.075 of a key). In six columns Misc spans four columns
+   and gives its keys a little more. In nine columns Learn is one
+   column wide and its keys exactly a column, the narrowest,
+   so there it is 0.35 + 1.25 × cols. A key may be a quarter
+   wider than tall and no more, or 100px wide when that is more: that
+   is the page's max-width. A window too small for the smallest keys
+   scrolls.
+
+   The smallest key is 80px, the least that holds a name on two
+   lines: nine columns start where their keys are that wide
+   (930px), and six reach it only in windows under 455px tall.
+   In four columns, used only in tall windows where keys are wide and
+   no name wraps, it is 72px. */
+@media (width >= 760px) {
+  :root {
+    --rows: 3;
+    --key-rows: 5;
+    --across: calc(0.35 + 1.175 * var(--cols));
+    --key-min: 72px;
+    --key: clamp(
+      var(--key-min),
+      min(
+        (100dvh - 47px - 24px * var(--rows)) / (0.6 + 0.3 * var(--rows) + 1.1 * var(--key-rows)),
+        100vw / var(--across)
+      ),
+      160px
+    );
+    --key-gap: calc(var(--key) * 0.1);
+    --group-gap: calc(var(--key) * 0.25);
+    --row-gap: calc(var(--key) * 0.3);
+  }
+
+  .page {
+    max-width: calc(var(--cols) * max(var(--key) * 1.25, 100px) + var(--key) * (var(--across) - var(--cols)));
+    margin: auto;
+    padding: var(--row-gap);
+  }
+}
+
+@media (width >= 760px) and (aspect-ratio >= 1/1) {
+  :root {
+    --cols: 6;
+    --daily: 2;
+    --misc: 4;
+    --rows: 2;
+    --key-rows: 3;
+    --key-min: 80px;
+  }
+}
+
+/* ---------- Nine columns ----------
+   Nine columns give a key more height in a wide window, but stretch
+   the page into a band from edge to edge with the height above and
+   below it empty, which looked wrong on an ultra-wide screen. So they
+   are kept for windows short as well as wide: under 770px tall and
+   3:1 or wider, where their keys come out at least a fifth larger in
+   area than six columns', and under 455px tall, where six columns'
+   smallest keys (80px: 4.5 keys and 95px of text) no longer fit and
+   the page would scroll. A 21:9 screen's maximised window (2560 ×
+   945) gets six columns of 200 × 160px keys, the cap, in a page that
+   fills its height instead of its width. */
+@media (width >= 930px) and (height < 455px), (width >= 930px) and (aspect-ratio >= 3) and (height < 770px) {
+  :root {
+    --cols: 9;
+    --learn: 1;
+    --misc: 2;
+    --rows: 1;
+    --key-rows: 2;
+    --across: calc(0.35 + 1.25 * var(--cols));
+  }
+}
+
+/* ---------- Prompt ----------
+   The mark, what you type, the hint and the actions. On phones the
+   hint has a line of its own so the keys stay put as the hint changes. */
+.prompt {
+  display: grid;
+  grid-template-columns: 1.75em minmax(0, 1fr) auto auto;
+  align-items: center;
+  padding-bottom: clamp(12px, calc(var(--key) * 0.11), 16px);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: clamp(16px, calc(var(--key) * 0.14), 20px);
+  transition: border-color 0.15s ease;
+}
+
+.prompt:focus-within {
+  border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.prompt-mark {
+  color: var(--accent);
+  font-size: 1.125em;
+  line-height: 1;
+}
+
+/* The prompt's 16px at the least keeps iOS from zooming the page when
+   the field takes focus. */
+.prompt-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+  caret-color: var(--accent);
+  outline: none;
+}
+
+.prompt-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.prompt-hint {
+  min-width: 0;
+  max-width: 44ch;
+  padding-left: 16px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.75em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prompt-hint:empty {
+  padding-left: 0;
+}
+
+@media (width < 760px) {
+  .prompt {
+    grid-template-columns: 1.75em minmax(0, 1fr) auto;
+  }
+
+  .prompt-hint {
+    grid-area: 2 / 2 / 3 / -1;
+    min-height: 1.5em;
+    max-width: none;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  .prompt-actions {
+    grid-area: 1 / 3;
+  }
+}
+
+.prompt-blocked {
+  grid-column: 2 / -1;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.75em;
+}
+
+.prompt-blocked button {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* The icons' vertical padding stays outside the prompt's row height. */
+.prompt-actions {
+  display: flex;
+  margin: 0 -0.35em 0 0.5em;
+}
+
+.prompt-action {
+  display: flex;
+  margin: -0.35em 0;
+  padding: 0.35em;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--icon);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.prompt-action[hidden] {
+  display: none;
+}
+
+.prompt-action svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+@media (hover: hover) {
+  .prompt-action:hover {
+    color: var(--text);
+  }
+}
+
+.prompt-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.prompt-hint kbd {
+  margin-right: 8px;
+  color: var(--accent);
+  font: inherit;
+}
+
+/* ---------- Groups ----------
+   A group: its name, then its keys, --span to a row, which is also
+   how many of the page's columns it takes. The name is a button
+   that opens the whole group (prompt.js puts it in the h2). */
+.group {
+  --span: 2;
+
+  display: flex;
+  grid-column: span var(--span);
+  flex-direction: column;
+  gap: var(--key-gap);
+  min-width: 0;
+}
+
+.group-daily {
+  --span: var(--daily);
+}
+
+.group-learn {
+  --span: var(--learn);
+}
+
+.group-misc {
+  --span: var(--misc);
+}
+
+.group h2 {
+  margin: 0;
+  padding: 0 2px;
+  color: var(--heading);
+  font-size: clamp(13px, calc(var(--key) * 0.115), 16px);
+  font-weight: 500;
+  line-height: 1.5;
+  transition: color 0.12s ease;
+}
+
+.group h2 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+@media (hover: hover) {
+  .group h2 button:hover {
+    color: var(--text);
+  }
+}
+
+.group h2 button:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* "open all" is the Enter candidate: light the whole group. */
+.group.is-selected h2 {
+  color: var(--accent);
+}
+
+.group.is-selected .links a {
+  opacity: 1;
+  color: var(--text);
+}
+
+.group.is-selected .icon {
+  color: var(--text);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(var(--span), minmax(0, 1fr));
+  gap: var(--key-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Daily spans all four columns in this layout. A spacer between
+   its second and third keys aligns the pairs with Code and Design. */
+@media (360px <= width < 760px), (width >= 760px) and (aspect-ratio < 1/1) {
+  .group-daily .links {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc(var(--group-gap) - 2 * var(--key-gap)) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .group-daily li:nth-child(3) {
+    grid-column: 4;
+  }
+}
+
+/* The pages with no key (index.html), which only the prompt finds;
+   display: grid above would show them. */
+.links[hidden] {
+  display: none;
+}
+
+/* ---------- Keys ----------
+   A key: its icon over its name, the pair centred a little above the
+   middle, clear of the lip; a name that wraps to a second line runs
+   on into the space below. Icon, name, corners and lip grow with the
+   key from what they are on the smallest (26px, 12.5px, 12px, 3px).
+   The link's short code (data-alias) is printed in the top-left
+   corner and, on a link that opens several tabs, their count
+   (data-tabs, written beside its data-also) in the top
+   right. Neither is read out: the name already says where the key
+   goes. The first content of each is for browsers that can't read
+   the second's empty alt text (Safari before 17.4). */
+.links a {
+  --mark: clamp(26px, calc(var(--key) * 0.27), 44px);
+  --name: clamp(12.5px, calc(var(--key) * 0.115), 17px);
+  --between: max(8px, calc(var(--key) / 12));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--between);
+  height: var(--key);
+  padding: calc((var(--key) - var(--mark) - var(--between) - var(--name) * 1.2) / 2 - 4px) 2px 0;
+  border: 1px solid var(--face-line);
+  border-radius: clamp(12px, calc(var(--key) / 8), 18px);
+  background: var(--face);
+  box-shadow: inset 0 min(-3px, calc(var(--key) / -32)) 0 var(--face-lip);
+  color: var(--body);
+  font-size: var(--name);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease, transform 0.06s ease;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--icon);
+  transition: color 0.12s ease;
+}
+
+.icon svg {
+  width: var(--mark);
+  height: var(--mark);
+}
+
+.name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+/* The school name can need three lines in the narrow four-column grid. */
+@media (360px <= width < 400px) {
+  .links a:has(.name-school) {
+    --mark: 22px;
+
+    gap: 5px;
+    padding-top: 12px;
+  }
+
+  .name-school {
+    line-height: 1.05;
+    -webkit-line-clamp: 3;
+  }
+}
+
+.name mark {
+  background: none;
+  color: var(--accent);
+}
+
+.links a[data-alias]::before,
+.links a[data-tabs]::after {
+  position: absolute;
+  top: max(7px, calc(var(--key) * 0.07));
+  color: var(--legend);
+  font-family: var(--font-mono);
+  font-size: clamp(10px, calc(var(--key) * 0.095), 13px);
+  line-height: 1;
+}
+
+.links a[data-alias]::before {
+  content: attr(data-alias);
+  content: attr(data-alias) / '';
+  left: max(8px, calc(var(--key) * 0.08));
+}
+
+.links a[data-tabs]::after {
+  content: '×' attr(data-tabs);
+  content: '×' attr(data-tabs) / '';
+  right: max(8px, calc(var(--key) * 0.08));
+}
+
+@media (hover: hover) {
+  .links a:hover {
+    border-color: var(--edge);
+    background: var(--face-hover);
+    color: var(--text);
+  }
+
+  .links a:hover .icon {
+    color: var(--text);
+  }
+}
+
+/* Pressed, the key sinks onto its lip. */
+.links a:active {
+  box-shadow: inset 0 -1px 0 var(--face-lip);
+  transform: translateY(1px);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The key Enter will open: its edge lit. */
+.links a.is-selected {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--face-hover);
+  color: var(--text);
+}
+
+.links a.is-selected .icon {
+  color: var(--text);
+}
+
+/* While filtering, keys that don't match fade back but keep their
+   place, so the layout never jumps. */
+.links a.is-dim {
+  opacity: 0.3;
+}
+
+@media (hover: hover) {
+  .links a.is-dim:hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt,
+  .group h2,
+  .group h2 button,
+  .prompt-action,
+  .links a,
+  .icon {
+    transition: none;
+  }
+
+  .links a:active {
+    transform: none;
+  }
+}
