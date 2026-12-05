@@ -113,3 +113,12 @@ test('the documents themselves render with nothing to warn about', () => {
   const sources = Object.fromEntries(DOCS.map((doc) => [doc.file, readFileSync(new URL(`./${doc.file}`, import.meta.url), 'utf8')]))
   assert.deepEqual(render(sources).warnings, [])
 })
+
+test('a course renders its quoted formulas and Obsidian links to itself', () => {
+  const warnings = []
+  const note = '# Introduction\n\n## Availability\n\n> **Availability** = uptime ÷ total time\n\nRelated: [[Course Notes]].'
+  const { html } = renderNotebook(note, { file: '_NEW/Course Notes.md', warn: (message) => warnings.push(message) })
+  assert.match(html, /<blockquote><p><strong>Availability<\/strong> = uptime ÷ total time<\/p><\/blockquote>/)
+  assert.match(html, /Related: <a href="#introduction">Course Notes<\/a>\./)
+  assert.deepEqual(warnings, [])
+})

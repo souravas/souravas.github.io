@@ -1,6 +1,49 @@
 import { renderMermaidSVG } from 'beautiful-mermaid'
 import { escapeHtml, renderNotebook } from '../code/render.js'
 
+export const COURSES = [
+  {
+    path: 'systemdesign/mastery',
+    file: 'systemdesign/note.md',
+    title: 'System Design Mastery',
+    description: 'Architecture, scalability, and distributed systems through worked designs.',
+  },
+  {
+    path: 'systemdesign/beginners',
+    file: '_NEW/Neetcode System Design for Beginners.md',
+    title: 'System Design for Beginners',
+    description: 'Start with how computers work, then cover networks, APIs, caches, and storage.',
+  },
+  {
+    path: 'systemdesign/design-patterns',
+    file: '_NEW/NeetCode Object-Oriented Design Patterns.md',
+    title: 'Object-Oriented Design Patterns',
+    description: 'Learn ten design patterns through UML, Python examples, and trade-offs.',
+  },
+  {
+    path: 'systemdesign/ood-interview',
+    file: '_NEW/NeetCode Object-Oriented Design Interview.md',
+    title: 'Object-Oriented Design Interview',
+    description: 'Work through seven interview problems, including Connect Four, elevator scheduling, and chess.',
+  },
+]
+
+export function renderCourseList() {
+  return COURSES.map(({ path, title, description }) => `
+    <li class="${path.split('/').at(-1)}">
+      <a class="course-link" href="/${path}/">
+        <div class="course-art" aria-hidden="true">
+          <div class="sketch"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="course-info">
+          <h2 class="course-name">${escapeHtml(title)}</h2>
+          <p>${escapeHtml(description)}</p>
+          <span class="course-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </li>`).join('\n')
+}
+
 // The custom properties the renderer paints a diagram with. style.css sets
 // each of them from the page's theme (.diagram-view svg), so keep the two
 // lists the same.
@@ -18,13 +61,13 @@ const PAINTS = new Set([
 // number, so its arrowheads stay its own. A diagram the page could not
 // paint warns in dev and fails the build. Its height goes back with it,
 // for its section's estimate (code/render.js).
-function renderDiagram(source, topic, plain, n, warn) {
+function renderDiagram(source, topic, plain, n, file, warn) {
   const svg = renderMermaidSVG(source, { font: 'Arial' })
     .replace(/<style>[\s\S]*?<\/style>\s*/, '')
     .replace(/^(<svg\b[^>]*?)\sstyle="[^"]*"/, '$1')
     .replace(/\sdata-[\w-]+="[^"]*"/g, '')
     .replace(/(\sid="|\shref="#|url\(#)/g, `$1diagram-${n}-`)
-  const where = `systemdesign/note.md: the diagram in "${topic}"`
+  const where = `${file}: the diagram in "${topic}"`
   if (/<style\b|\sstyle="/.test(svg)) warn(`${where} keeps a style, which the page's CSP blocks`)
   const unset = new Set([...svg.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((paint) => !PAINTS.has(paint)))
   if (unset.size) warn(`${where} is painted with ${[...unset].join(', ')}, which style.css does not set`)
@@ -39,11 +82,11 @@ function renderDiagram(source, topic, plain, n, warn) {
   return { html, height: Number(/^<svg\b[^>]*?\sheight="([\d.]+)"/.exec(svg)?.[1] ?? 0) }
 }
 
-export function renderSystem(sources, { warn = () => {} } = {}) {
+export function renderSystem(source, { file, warn = () => {} }) {
   let n = 0
-  return renderNotebook(sources['note.md'], {
-    file: 'systemdesign/note.md',
+  return renderNotebook(source, {
+    file,
     warn,
-    renderDiagram: (source, topic, plain) => renderDiagram(source, topic, plain, ++n, warn),
+    renderDiagram: (source, topic, plain) => renderDiagram(source, topic, plain, ++n, file, warn),
   })
 }

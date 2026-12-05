@@ -4,8 +4,8 @@
    the pages' HTML, including Python highlighting.
    vite.config.js imports this; the browser never loads it.
    It reads the Markdown the documents use — headings, paragraphs,
-   pipe tables, lists, fenced code, inline code, bold, italics and
-   links — and nothing more.
+   pipe tables, lists, blockquotes, fenced code, inline code, bold,
+   italics and links.
    ============================================================ */
 
 // In page order. A document's top heading takes its id, and its name is
@@ -38,10 +38,12 @@ const HEADING = /^(#{1,6})\s+(.+?)\s*$/
 const TABLE_ROW = /^\s*\|/
 const ORDERED = /^\s*(\d+)[.)]\s+(.*)$/
 const BULLET = /^\s*[-*+]\s+(.*)$/
+const QUOTE = /^> ?(.*)$/
 const RULE = /^\s*([-*_])(?:\s*\1){2,}\s*$/
 const FENCE = /^```(\w*)\s*$/
 const startsBlock = (line) =>
-  HEADING.test(line) || TABLE_ROW.test(line) || ORDERED.test(line) || BULLET.test(line) || RULE.test(line) || FENCE.test(line)
+  HEADING.test(line) || TABLE_ROW.test(line) || ORDERED.test(line) || BULLET.test(line) ||
+  QUOTE.test(line) || RULE.test(line) || FENCE.test(line)
 
 const splitRow = (row) => {
   let s = row.trim()
@@ -72,6 +74,13 @@ function parseBlocks(lines) {
       while (i < lines.length && TABLE_ROW.test(lines[i])) rows.push(lines[i++])
       // The second row is the |---|---| line under the header.
       blocks.push({ type: 'table', header: splitRow(rows[0]), rows: rows.slice(2).map(splitRow) })
+    } else if (QUOTE.test(line)) {
+      const quote = []
+      while (i < lines.length && (m = QUOTE.exec(lines[i]))) {
+        quote.push(m[1])
+        i++
+      }
+      blocks.push({ type: 'quote', text: quote.join(' ') })
     } else if (RULE.test(line)) {
       // The files rule off each section, and the page's sections rule
       // themselves off.
@@ -139,7 +148,7 @@ function assignIds(docs, rename) {
 
 /* ---------- Inline ---------- */
 
-const INLINE = /`([^`]+)`|\[\[#([^\]|]+)(?:\|([^\]]+))?\]\]|\[([^\]]*)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|\*([^*\s][^*]*?)\*/g
+const INLINE = /`([^`]+)`|\[\[(#?)([^\]|]+)(?:\|([^\]]+))?\]\]|\[([^\]]*)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|\*([^*\s][^*]*?)\*/g
 
 const stripInline = (s) =>
   s
@@ -165,13 +174,15 @@ function inline(text, ctx) {
   for (const m of text.matchAll(INLINE)) {
     html += prose(text.slice(last, m.index), ctx)
     last = m.index + m[0].length
-    const [, code, heading, alias, label, url, bold, italic] = m
+    const [, code, fragment, wiki, alias, label, url, bold, italic] = m
     if (code !== undefined) html += `<code>${escapeHtml(code)}</code>`
-    else if (heading !== undefined) {
-      const title = ctx.rename(heading.trim())
-      const id = ctx.doc.headings.get(title) ?? ctx.docs.find((doc) => doc.headings.has(title))?.headings.get(title)
+    else if (wiki !== undefined) {
+      const title = ctx.rename(wiki.trim())
+      const id = fragment
+        ? ctx.doc.headings.get(title) ?? ctx.docs.find((doc) => doc.headings.has(title))?.headings.get(title)
+        : ctx.docs.find((doc) => doc.file.split('/').at(-1) === `${wiki.trim()}.md`)?.id
       if (!id) ctx.warn(`${ctx.doc.file}: ${m[0]} links to nothing`)
-      html += id ? `<a href="#${id}">${prose(alias ?? heading, ctx)}</a>` : prose(alias ?? heading, ctx)
+      html += id ? `<a href="#${id}">${prose(alias ?? wiki, ctx)}</a>` : prose(alias ?? wiki, ctx)
     }
     else if (url !== undefined) {
       const href = resolve(url, ctx)
@@ -342,6 +353,7 @@ function renderList(block, ctx, className = '') {
 function renderBlock(block, ctx, topic) {
   switch (block.type) {
     case 'paragraph': return `<p>${inline(block.text, ctx)}</p>`
+    case 'quote': return `<blockquote><p>${inline(block.text, ctx)}</p></blockquote>`
     case 'table': return renderTable(block, ctx)
     case 'list': return renderList(block, ctx)
     case 'code': return renderCode(block, ctx, topic)
@@ -365,7 +377,7 @@ function estimate(blocks, size, toc) {
   let h = toc.length ? 20 + 26 * linesOf(toc, size.tocChars) : 0
   for (const block of blocks) {
     if (block.type === 'heading') h += block.level === 2 ? 44 : block.level === 3 ? 55 : 40
-    else if (block.type === 'paragraph') h += 16 + size.line * linesOf(stripInline(block.text), size.chars)
+    else if (block.type === 'paragraph' || block.type === 'quote') h += 16 + size.line * linesOf(stripInline(block.text), size.chars)
     else if (block.type === 'list') {
       h += 10 + block.items.reduce((sum, item) => sum + 6 + size.line * linesOf(stripInline(item), size.itemChars), 0)
     } else if (block.type === 'table') {

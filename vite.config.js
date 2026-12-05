@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { renderNote } from './kannada/render.js'
-import { DOCS as CODE_DOCS, renderDocs } from './code/render.js'
-import { renderSystem } from './systemdesign/render.js'
+import { DOCS as CODE_DOCS, escapeHtml, renderDocs } from './code/render.js'
+import { COURSES, renderCourseList, renderSystem } from './systemdesign/render.js'
 import { renderQuotes } from './quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
@@ -16,7 +16,11 @@ const SITE_ORIGIN = 'https://souravas.com'
 // served at /<name>/. This list is the build's inputs (rolldownOptions)
 // and the routes the dev and preview servers answer (html-routes), so a
 // new page is added to this file by adding its name here.
-const PAGES = ['v1', 'v2', 'v3', 'v4', 'start', 'kannada', 'code', 'systemdesign', 'quotes', 'chess', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads']
+const PAGES = [
+  'v1', 'v2', 'v3', 'v4', 'start', 'kannada', 'code', 'systemdesign',
+  ...COURSES.map(({ path }) => path),
+  'quotes', 'chess', 'fit', 'pomodoro', 'cloud', 'invest', 'downloads',
+]
 
 // public/'s redirect stubs (cv.html, resume.html), which Cloudflare also
 // serves without the .html.
@@ -338,9 +342,26 @@ const kannadaNote = () => {
   }
 }
 
-// Render the Markdown for /code and /systemdesign into their pages and Sections
-// sheets. Dev reloads when a source file changes. A dead heading link
-// warns in dev and fails the build.
+// Both readers refresh on Markdown edits and check their generated anchor links.
+function watchReferences(server, files) {
+  const watched = new Set(files)
+  for (const file of watched) server.watcher.add(file)
+  server.watcher.on('change', (file) => {
+    if (watched.has(resolve(file))) server.ws.send({ type: 'full-reload' })
+  })
+}
+
+function fillReference(html, docs, found) {
+  const out = html
+    .replace('<!--docs-->', () => docs.html)
+    .replace('<!--sections-->', () => docs.sections)
+    .replace('<!--modules-->', () => docs.contents)
+  found.checkLinks(out)
+  found.settle()
+  return out
+}
+
+// Render the Markdown for /code into its reference page and Sections sheet.
 const referenceDocs = (page, files, render) => {
   let root = process.cwd()
   const name = `${page}-docs`
@@ -354,26 +375,63 @@ const referenceDocs = (page, files, render) => {
       found.configure(config)
     },
     configureServer(server) {
-      const watched = new Set(files.map(path))
-      for (const file of watched) server.watcher.add(file)
-      server.watcher.on('change', (file) => {
-        if (watched.has(resolve(file))) server.ws.send({ type: 'full-reload' })
-      })
+      watchReferences(server, files.map(path))
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
         if (resolve(ctx.filename) !== path('index.html')) return html
         const sources = Object.fromEntries(files.map((file) => [file, readFileSync(path(file), 'utf8')]))
-        const docs = render(sources, { warn })
-        const out = html
-          .replace('<!--docs-->', () => docs.html)
-          .replace('<!--sections-->', () => docs.sections)
-          .replace('<!--modules-->', () => docs.contents)
-        found.checkLinks(out)
-        found.settle()
-        return out
+        return fillReference(html, render(sources, { warn }), found)
       },
+    },
+  }
+}
+
+// Fill the /systemdesign hub and its four reader entries. This runs before
+// theme-head, so that plugin also sees the marker in the shared reader.
+const systemdesignDocs = () => {
+  const name = 'systemdesign-docs'
+  const found = problems(name)
+  const template = 'systemdesign/reader.html'
+  const sourceAsset = (course) => `${course.path}/note.md`
+  let root
+  let build
+  let readers
+  return {
+    name,
+    configResolved(config) {
+      root = config.root
+      build = config.command === 'build'
+      readers = new Map(COURSES.map((course) => [resolve(root, course.path, 'index.html'), course]))
+      found.configure(config)
+    },
+    configureServer(server) {
+      watchReferences(server, [template, ...COURSES.map(({ file }) => file)].map((file) => resolve(root, file)))
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const file = resolve(ctx.filename)
+        if (file === resolve(root, 'systemdesign/index.html')) {
+          return html.replace('<!--courses-->', () => renderCourseList())
+        }
+        const course = readers.get(file)
+        if (!course) return html
+
+        const source = readFileSync(resolve(root, course.file), 'utf8')
+        const sourceUrl = build ? sourceAsset(course) : course.file.split('/').map(encodeURIComponent).join('/')
+        const reader = readFileSync(resolve(root, template), 'utf8')
+          .replaceAll('<!--course-title-->', () => escapeHtml(course.title))
+          .replace('<!--course-description-->', () => escapeHtml(course.description))
+          .replace('<!--course-source-->', () => `/${sourceUrl}`)
+        return fillReference(reader, renderSystem(source, { file: course.file, warn: found.warn }), found)
+      },
+    },
+    generateBundle() {
+      for (const course of COURSES) {
+        this.emitFile({ type: 'asset', fileName: sourceAsset(course), source: readFileSync(resolve(root, course.file)) })
+      }
     },
   }
 }
@@ -571,6 +629,7 @@ export default defineConfig({
   },
   plugins: [
     htmlRoutes(),
+    systemdesignDocs(),
     {
       name: 'theme-head',
       transformIndexHtml: {
@@ -586,7 +645,6 @@ export default defineConfig({
     buildStamps(),
     kannadaNote(),
     referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),
-    referenceDocs('systemdesign', ['note.md'], renderSystem),
     quotesNote(),
     openerSites(),
     jsonLdMinify(),
