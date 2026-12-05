@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { renderNote } from './pages/learn/kannada/render.js'
-import { DOCS as CODE_DOCS, escapeHtml, renderDocs } from './pages/learn/code/render.js'
+import { DOCS as CODE_DOCS, escapeHtml, renderDocs, renderNotebook } from './pages/learn/code/render.js'
 import { COURSES, renderCourseList, renderSystem } from './pages/learn/systemdesign/render.js'
 import { renderQuotes } from './pages/personal/quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
@@ -23,6 +23,15 @@ const PAGES = new Map(Object.entries({
   fit: 'pages/apps/fit',
   pomodoro: 'pages/apps/pomodoro',
   learn: 'pages/learn/hub',
+  social: 'pages/learn/social',
+  'social/social-skills-guidebook': 'pages/learn/social/social-skills-guidebook',
+  'social/improve-your-social-skills': 'pages/learn/social/improve-your-social-skills',
+  'social/the-fine-art-of-small-talk': 'pages/learn/social/the-fine-art-of-small-talk',
+  'social/conversationally-speaking': 'pages/learn/social/conversationally-speaking',
+  'social/talk': 'pages/learn/social/talk',
+  'social/how-to-win-friends-and-influence-people': 'pages/learn/social/how-to-win-friends-and-influence-people',
+  'social/platonic': 'pages/learn/social/platonic',
+  habits: 'pages/learn/habits',
   code: 'pages/learn/code',
   kannada: 'pages/learn/kannada',
   systemdesign: 'pages/learn/systemdesign',
@@ -358,7 +367,7 @@ const kannadaNote = () => {
   }
 }
 
-// Both readers refresh on Markdown edits and check their generated anchor links.
+// The reference readers refresh on Markdown edits and check their generated anchor links.
 function watchReferences(server, files) {
   const watched = new Set(files)
   for (const file of watched) server.watcher.add(file)
@@ -377,7 +386,7 @@ function fillReference(html, docs, found) {
   return out
 }
 
-// Render the Markdown for /code into its reference page and Sections sheet.
+// Render Markdown into a reference page and its navigation.
 const referenceDocs = (page, files, render) => {
   let root = process.cwd()
   const name = `${page}-docs`
@@ -663,6 +672,33 @@ export default defineConfig({
     buildStamps(),
     kannadaNote(),
     referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),
+    referenceDocs('social', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('social/social-skills-guidebook', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('social/improve-your-social-skills', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('social/the-fine-art-of-small-talk', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('social/conversationally-speaking', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('social/talk', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('social/how-to-win-friends-and-influence-people', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('social/platonic', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
+    referenceDocs('habits', ['note.md'], (sources, options) =>
+      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
+    ),
     quotesNote(),
     openerSites(),
     jsonLdMinify(),
