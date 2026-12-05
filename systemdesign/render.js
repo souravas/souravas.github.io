@@ -1,47 +1,66 @@
 import { renderMermaidSVG } from 'beautiful-mermaid'
 import { escapeHtml, renderNotebook } from '../code/render.js'
 
-export const COURSES = [
+const COURSE_GROUPS = [
   {
-    path: 'systemdesign/mastery',
-    file: 'systemdesign/note.md',
-    title: 'System Design Mastery',
-    description: 'Architecture, scalability, and distributed systems through worked designs.',
+    title: 'System architecture',
+    courses: [
+      {
+        path: 'systemdesign/mastery',
+        file: 'systemdesign/note.md',
+        title: 'System Design Mastery',
+        description: 'Architecture, scalability, and distributed systems through worked designs.',
+      },
+      {
+        path: 'systemdesign/beginners',
+        file: '_NEW/Neetcode System Design for Beginners.md',
+        title: 'System Design for Beginners',
+        description: 'Start with how computers work, then cover networks, APIs, caches, and storage.',
+      },
+    ],
   },
   {
-    path: 'systemdesign/beginners',
-    file: '_NEW/Neetcode System Design for Beginners.md',
-    title: 'System Design for Beginners',
-    description: 'Start with how computers work, then cover networks, APIs, caches, and storage.',
-  },
-  {
-    path: 'systemdesign/design-patterns',
-    file: '_NEW/NeetCode Object-Oriented Design Patterns.md',
-    title: 'Object-Oriented Design Patterns',
-    description: 'Learn ten design patterns through UML, Python examples, and trade-offs.',
-  },
-  {
-    path: 'systemdesign/ood-interview',
-    file: '_NEW/NeetCode Object-Oriented Design Interview.md',
-    title: 'Object-Oriented Design Interview',
-    description: 'Work through seven interview problems, including Connect Four, elevator scheduling, and chess.',
+    title: 'Object-oriented design',
+    courses: [
+      {
+        path: 'systemdesign/design-patterns',
+        file: '_NEW/NeetCode Object-Oriented Design Patterns.md',
+        title: 'Object-Oriented Design Patterns',
+        description: 'Learn ten design patterns through UML, Python examples, and trade-offs.',
+      },
+      {
+        path: 'systemdesign/ood-interview',
+        file: '_NEW/NeetCode Object-Oriented Design Interview.md',
+        title: 'Object-Oriented Design Interview',
+        description: 'Work through seven interview problems, including Connect Four, elevator scheduling, and chess.',
+      },
+    ],
   },
 ]
 
+export const COURSES = COURSE_GROUPS.flatMap(({ courses }) => courses)
+
 export function renderCourseList() {
-  return COURSES.map(({ path, title, description }) => `
-    <li class="${path.split('/').at(-1)}">
+  return COURSE_GROUPS.map(({ title, courses }) => `
+    <section class="course-group">
+      <h2>${escapeHtml(title)}</h2>
+      <ul class="course-list" role="list">
+        ${courses.map(renderCourseLink).join('\n')}
+      </ul>
+    </section>`).join('\n')
+}
+
+function renderCourseLink({ path, title, description }) {
+  return `
+    <li>
       <a class="course-link" href="/${path}/">
-        <div class="course-art" aria-hidden="true">
-          <div class="sketch"><span></span><span></span><span></span><span></span></div>
-        </div>
         <div class="course-info">
-          <h2 class="course-name">${escapeHtml(title)}</h2>
+          <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(description)}</p>
-          <span class="course-arrow" aria-hidden="true">→</span>
         </div>
+        <span class="course-arrow" aria-hidden="true">→</span>
       </a>
-    </li>`).join('\n')
+    </li>`
 }
 
 // The custom properties the renderer paints a diagram with. style.css sets

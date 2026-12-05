@@ -30,14 +30,23 @@
       <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
     </header>
 
-    <main>
+    <main class="hub-main">
       <div class="intro">
         <h1>System Design</h1>
-        <p>Study the fundamentals, explore design trade-offs, or work through interview problems.</p>
+        <p>Course notes on architecture, design patterns, and interview problems.</p>
+        <div class="schematic" aria-hidden="true">
+          <div class="schematic-network">
+            <span class="schematic-node"></span>
+            <span class="schematic-node"></span>
+            <span class="schematic-node"></span>
+            <span class="schematic-node"></span>
+            <span class="schematic-center"></span>
+          </div>
+        </div>
       </div>
-      <ul class="courses" id="courses" aria-label="Courses">
+      <nav class="course-directory" id="courses" aria-label="Courses">
         <!--courses-->
-      </ul>
+      </nav>
     </main>
   </div>
 

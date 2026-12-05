@@ -2,10 +2,12 @@
 @import '../shared/appearance.css';
 
 .hub {
-  width: min(100%, 1144px);
+  width: min(100%, 1168px);
   margin-inline: auto;
-  padding: 0 max(clamp(18px, 4vw, 44px), env(safe-area-inset-right))
-    64px max(clamp(18px, 4vw, 44px), env(safe-area-inset-left));
+  padding: env(safe-area-inset-top)
+    max(clamp(16px, 4vw, 40px), env(safe-area-inset-right))
+    max(48px, env(safe-area-inset-bottom))
+    max(clamp(16px, 4vw, 40px), env(safe-area-inset-left));
 }
 
 .hub-nav {
@@ -13,207 +15,232 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 62px;
+  min-height: 64px;
   border-bottom: 1px solid var(--rule);
 }
 
-.intro {
-  padding-block: clamp(28px, 4vw, 44px) clamp(22px, 3vw, 30px);
+.hub-main {
+  display: grid;
+  gap: 32px;
+  padding-block-start: 34px;
 }
 
 .intro h1 {
   margin: 0;
   color: var(--text);
-  font-size: clamp(44px, 7vw, 88px);
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: -0.055em;
+  font-size: clamp(44px, 10vw, 68px);
+  font-weight: 680;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 .intro p {
-  max-width: 66ch;
+  max-width: 32ch;
   margin: 14px 0 0;
-  font-size: clamp(16px, 2vw, 19px);
+  font-size: 18px;
   line-height: 1.5;
 }
 
-.courses {
+.course-directory {
   display: grid;
-  gap: 14px;
+  align-content: start;
+  gap: 24px;
+}
+
+.course-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 11px;
+  color: var(--text);
+  font: 400 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course-group h2::before {
+  width: 12px;
+  height: 2px;
+  background: var(--accent);
+  content: '';
+}
+
+.course-list {
   margin: 0;
   padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--text) 4%, var(--bg));
   list-style: none;
 }
 
-@media (min-width: 660px) {
-  .courses {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
+.course-list li + li {
+  border-top: 1px solid var(--rule);
 }
 
 .course-link {
   display: grid;
-  grid-template-rows: auto 1fr;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--heading) 4%, var(--bg));
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  padding: 16px clamp(14px, 2vw, 22px);
   color: inherit;
   text-decoration: none;
 }
 
-.course-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.course-list li:first-child .course-link {
+  border-start-start-radius: 13px;
+  border-start-end-radius: 13px;
 }
 
-@media (hover: hover) {
-  .course-link:hover {
-    border-color: color-mix(in srgb, var(--art) 60%, var(--rule));
-    background: var(--hover);
-  }
+.course-list li:last-child .course-link {
+  border-end-start-radius: 13px;
+  border-end-end-radius: 13px;
 }
 
-.course-art {
-  display: grid;
-  min-height: clamp(96px, 10vw, 112px);
-  place-items: center;
-  border-bottom: 1px solid var(--rule);
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--art) 25%, transparent) 1px, transparent 1px) center / 16px 16px,
-    radial-gradient(ellipse at center, color-mix(in srgb, var(--art) 15%, var(--bg)), var(--bg));
-}
-
-.course-info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 8px 12px;
-  padding: clamp(15px, 2vw, 22px);
-}
-
-.course-name {
+.course-info h3 {
   margin: 0;
   color: var(--text);
-  font-size: clamp(21px, 2.4vw, 27px);
-  font-weight: 600;
-  line-height: 1.14;
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 630;
+  line-height: 1.16;
   letter-spacing: -0.025em;
 }
 
 .course-info p {
-  grid-column: 1;
-  margin: 0;
+  margin: 6px 0 0;
   font-size: 15px;
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .course-arrow {
-  grid-area: 1 / 2;
   display: grid;
   width: 34px;
-  height: 34px;
+  aspect-ratio: 1;
   place-items: center;
   border: 1px solid var(--rule);
   border-radius: 50%;
-  color: var(--text);
-  font-size: 19px;
-  line-height: 1;
+  color: var(--accent);
+  font: 18px/1 system-ui, sans-serif;
 }
 
-.mastery { --art: #a196ff; }
-.beginners { --art: #6bc7df; }
-.design-patterns { --art: #efa276; }
-.ood-interview { --art: #89d1aa; }
-
-/* Four course illustrations drawn with boxes and connectors. */
-.sketch {
-  --wire: color-mix(in srgb, var(--art) 72%, var(--text));
-  --fill: color-mix(in srgb, var(--art) 20%, var(--bg));
-  position: relative;
-  width: 160px;
-  height: 88px;
+.course-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
-.sketch span {
-  position: absolute;
-  border: 1px solid var(--wire);
-  border-radius: 5px;
-  background: var(--fill);
+@media (hover: hover) {
+  .course-link:hover {
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  }
+
+  .course-link:hover .course-arrow {
+    border-color: var(--accent);
+  }
 }
 
-.mastery .sketch {
-  background:
-    linear-gradient(var(--wire), var(--wire)) 80px 27px / 1px 34px no-repeat,
-    linear-gradient(var(--wire), var(--wire)) 29px 45px / 102px 1px no-repeat,
-    linear-gradient(var(--wire), var(--wire)) 29px 45px / 1px 15px no-repeat,
-    linear-gradient(var(--wire), var(--wire)) 130px 45px / 1px 15px no-repeat;
+.schematic {
+  display: none;
 }
 
-.mastery .sketch span {
-  top: 59px;
-  width: 32px;
-  height: 18px;
+@media (min-width: 860px) {
+  .hub-main {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 76px);
+    padding-block-start: clamp(52px, 7vw, 94px);
+  }
+
+  .intro h1 {
+    max-width: 7ch;
+    font-size: clamp(68px, 7.3vw, 104px);
+  }
+
+  .intro p {
+    margin-block-start: 21px;
+  }
+
+  .course-directory {
+    gap: 30px;
+  }
+
+  .course-link {
+    padding-block: 20px;
+  }
+
+  .course-arrow {
+    width: 38px;
+  }
+
+  /* The hub and four endpoints echo the directory beside them. */
+  .schematic {
+    --wire: color-mix(in srgb, var(--accent) 47%, var(--bg));
+    position: relative;
+    display: grid;
+    width: min(100%, 330px);
+    height: 176px;
+    margin-block-start: 24px;
+    place-items: center;
+  }
+
+  .schematic::before {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--rule) 1px, transparent 1px) center / 22px 22px,
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px) center / 22px 22px;
+    mask-image: radial-gradient(ellipse, #000 24%, transparent 72%);
+    content: '';
+  }
+
+  .schematic-network {
+    position: relative;
+    display: grid;
+    width: 220px;
+    height: 88px;
+    place-items: center;
+    border-inline: 1px solid var(--wire);
+    background:
+      linear-gradient(var(--wire), var(--wire)) center / 100% 1px no-repeat;
+  }
+
+  .schematic-node {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--wire);
+    border-radius: 3px;
+    background: var(--bg);
+    translate: -50% -50%;
+  }
+
+  .schematic-node:nth-child(1) { inset: 0 auto auto 0; }
+  .schematic-node:nth-child(2) { inset: 0 auto auto 100%; }
+  .schematic-node:nth-child(3) { inset: 100% auto auto 0; }
+  .schematic-node:nth-child(4) { inset: 100% auto auto 100%; }
+
+  .schematic-center {
+    display: grid;
+    width: 52px;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--wire);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .schematic-center::before {
+    width: 20px;
+    aspect-ratio: 1;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--accent) 24%, var(--bg));
+    content: '';
+  }
 }
 
-.mastery .sketch span:nth-child(1) {
-  top: 9px;
-  left: 58px;
-  width: 45px;
-  height: 21px;
+@media print {
+  .schematic {
+    display: none;
+  }
 }
-
-.mastery .sketch span:nth-child(2) { left: 14px; }
-.mastery .sketch span:nth-child(3) { left: 65px; }
-.mastery .sketch span:nth-child(4) { left: 115px; }
-
-.beginners .sketch span {
-  left: 50%;
-  height: 16px;
-  translate: -50%;
-  background:
-    radial-gradient(circle, var(--wire) 1.5px, transparent 2px) right 3px center / 12px 100% no-repeat,
-    var(--fill);
-}
-
-.beginners .sketch span:nth-child(1) { top: 10px; width: 54px; }
-.beginners .sketch span:nth-child(2) { top: 34px; width: 78px; }
-.beginners .sketch span:nth-child(3) { top: 58px; width: 106px; }
-.beginners .sketch span:nth-child(4) { display: none; }
-
-.design-patterns .sketch {
-  background:
-    linear-gradient(var(--wire), var(--wire)) 54px 26px / 52px 1px no-repeat,
-    linear-gradient(var(--wire), var(--wire)) 54px 62px / 52px 1px no-repeat,
-    linear-gradient(var(--wire), var(--wire)) 54px 26px / 1px 36px no-repeat,
-    linear-gradient(var(--wire), var(--wire)) 105px 26px / 1px 36px no-repeat;
-}
-
-.design-patterns .sketch span { width: 36px; height: 24px; }
-.design-patterns .sketch span:nth-child(1) { top: 14px; left: 37px; border-radius: 12px; }
-.design-patterns .sketch span:nth-child(2) { top: 14px; left: 88px; }
-.design-patterns .sketch span:nth-child(3) { top: 50px; left: 37px; }
-.design-patterns .sketch span:nth-child(4) { top: 50px; left: 88px; border-radius: 12px; }
-
-.ood-interview .sketch span:first-child {
-  inset: 10px 27px;
-  background:
-    linear-gradient(var(--wire), var(--wire)) 0 15px / 100% 1px no-repeat,
-    radial-gradient(circle, var(--wire) 1px, transparent 1.5px) 5px 5px / 5px 5px no-repeat,
-    radial-gradient(circle, var(--wire) 1px, transparent 1.5px) 12px 5px / 5px 5px no-repeat,
-    radial-gradient(circle, var(--wire) 1px, transparent 1.5px) 19px 5px / 5px 5px no-repeat,
-    var(--fill);
-}
-
-.ood-interview .sketch span:not(:first-child) {
-  left: 41px;
-  height: 1px;
-  border: 0;
-  background: var(--wire);
-}
-
-.ood-interview .sketch span:nth-child(2) { top: 39px; width: 52px; }
-.ood-interview .sketch span:nth-child(3) { top: 49px; left: 51px; width: 64px; }
-.ood-interview .sketch span:nth-child(4) { top: 59px; width: 34px; }

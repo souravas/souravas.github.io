@@ -1,6 +1,6 @@
 # /systemdesign
 
-- [index.html](index.html), [hub.css](hub.css) and [hub.js](hub.js) make the four-course hub. Its cards and reader routes use the `COURSES` entries in [render.js](render.js). Old links to headings on the hub route carry their fragments to `/systemdesign/mastery/`.
+- [index.html](index.html), [hub.css](hub.css) and [hub.js](hub.js) make the four-course hub. [render.js](render.js) defines the hub's course groups and derives the reader routes from them. Old links to headings on the hub route carry their fragments to `/systemdesign/mastery/`.
 - Each reader is built directly from one Markdown file. Keep the study content in those files. The reader's **Source Markdown** link downloads the complete original, including its YAML frontmatter. Each `#` heading starts a module, each `##` heading starts a topic, and deeper headings stay nested under that topic.
 
 | Reader route | Course source |
