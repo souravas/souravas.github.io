@@ -13,7 +13,7 @@ const COURSE_GROUPS = [
       },
       {
         path: 'systemdesign/beginners',
-        file: '_NEW/Neetcode System Design for Beginners.md',
+        file: 'systemdesign/beginners/Neetcode System Design for Beginners.md',
         title: 'System Design for Beginners',
         description: 'Start with how computers work, then cover networks, APIs, caches, and storage.',
       },
@@ -24,13 +24,13 @@ const COURSE_GROUPS = [
     courses: [
       {
         path: 'systemdesign/design-patterns',
-        file: '_NEW/NeetCode Object-Oriented Design Patterns.md',
+        file: 'systemdesign/design-patterns/NeetCode Object-Oriented Design Patterns.md',
         title: 'Object-Oriented Design Patterns',
         description: 'Learn ten design patterns through UML, Python examples, and trade-offs.',
       },
       {
         path: 'systemdesign/ood-interview',
-        file: '_NEW/NeetCode Object-Oriented Design Interview.md',
+        file: 'systemdesign/ood-interview/NeetCode Object-Oriented Design Interview.md',
         title: 'Object-Oriented Design Interview',
         description: 'Work through seven interview problems, including Connect Four, elevator scheduling, and chess.',
       },

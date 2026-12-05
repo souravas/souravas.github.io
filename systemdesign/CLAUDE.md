@@ -6,9 +6,9 @@
 | Reader route | Course source |
 |---|---|
 | `/systemdesign/mastery/` | [note.md](note.md) |
-| `/systemdesign/beginners/` | [Neetcode System Design for Beginners.md](<../_NEW/Neetcode System Design for Beginners.md>) |
-| `/systemdesign/design-patterns/` | [NeetCode Object-Oriented Design Patterns.md](<../_NEW/NeetCode Object-Oriented Design Patterns.md>) |
-| `/systemdesign/ood-interview/` | [NeetCode Object-Oriented Design Interview.md](<../_NEW/NeetCode Object-Oriented Design Interview.md>) |
+| `/systemdesign/beginners/` | [Neetcode System Design for Beginners.md](<beginners/Neetcode System Design for Beginners.md>) |
+| `/systemdesign/design-patterns/` | [NeetCode Object-Oriented Design Patterns.md](<design-patterns/NeetCode Object-Oriented Design Patterns.md>) |
+| `/systemdesign/ood-interview/` | [NeetCode Object-Oriented Design Interview.md](<ood-interview/NeetCode Object-Oriented Design Interview.md>) |
 
 - Write for someone studying from the note alone. Introduce each example with its inputs and assumptions, trace what happens, and explain what the reader should take away. Use local diagrams for packet layouts, message flows, and failure paths. Present company-inspired designs and sizing figures as interview scenarios.
 - The `systemdesign-docs` plugin in vite.config.js fills the hub cards and renders each course into [reader.html](reader.html), the template for the course folders' Vite entries. It uses the same [Markdown renderer as /code](../code/render.js) for the note, module index and Sections sheet. It reloads dev on a template or Markdown edit and checks internal links at build time.
