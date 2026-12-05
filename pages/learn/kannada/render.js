@@ -450,7 +450,7 @@ function renderParagraph(block, ctx) {
   // A standalone link to one of the course recordings stays playable in
   // both reader views, even with JavaScript disabled. Vite bundles the MP3.
   const audio = /^\[([^\]]+)\]\(audio\/([a-z0-9-]+\.mp3)\)$/.exec(block.text)
-  if (audio) return `<audio controls preload="none" aria-label="${escapeHtml(audio[1])}" src="/pages/apps/kannada/audio/${audio[2]}"></audio>`
+  if (audio) return `<audio controls preload="none" aria-label="${escapeHtml(audio[1])}" src="/pages/learn/kannada/audio/${audio[2]}"></audio>`
   const { kannada, share } = weigh(block.text, ctx.lexicon)
   return `<p${kannada >= 5 && share >= 0.7 ? ' class="kn"' : ''}>${inline(block.text, ctx)}</p>`
 }

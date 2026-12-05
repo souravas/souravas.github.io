@@ -1,0 +1,88 @@
+@import '../../../shared/base.css';
+@import '../../../shared/appearance.css';
+
+.page-nav,
+main {
+  width: min(46rem, 100% - max(1rem, env(safe-area-inset-left)) - max(1rem, env(safe-area-inset-right)));
+  margin-inline: auto;
+}
+
+.page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding-block-start: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--rule);
+}
+
+main {
+  padding-block: clamp(2rem, 6vw, 4.5rem) max(3rem, env(safe-area-inset-bottom));
+}
+
+h1 {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--text);
+  font-size: clamp(3rem, 9vw, 5rem);
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.resources {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--text) 4%, var(--bg));
+  color: inherit;
+  text-decoration: none;
+}
+
+.resource h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-weight: 630;
+  letter-spacing: -0.02em;
+}
+
+.resource p {
+  margin: 0.25rem 0 0;
+  line-height: 1.45;
+}
+
+.arrow {
+  display: grid;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 1.125rem/1 system-ui, sans-serif;
+}
+
+.resource:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .resource:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  }
+}

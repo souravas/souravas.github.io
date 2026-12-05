@@ -97,7 +97,7 @@ test('listening practice opens from day one and each player has a local MP3 and 
     if (!lesson.includes('class="callout callout-listen"')) continue
     const n = lesson.match(/^\s*<h3 id="lesson-(\d+)"/)[1]
     assert.ok(lesson.includes(`id="lesson-${n}-listen"`))
-    const clip = lesson.match(/<audio controls preload="none" aria-label="[^"]+" src="\/pages\/apps\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/)
+    const clip = lesson.match(/<audio controls preload="none" aria-label="[^"]+" src="\/pages\/learn\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/)
     assert.ok(clip, `missing player in lesson ${n}`)
     assert.ok(readFileSync(new URL(clip[1], import.meta.url)).length > 0)
     assert.match(lesson.slice(clip.index), /<details[^>]*><summary>Transcript and answer<\/summary>/)

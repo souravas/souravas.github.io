@@ -28,8 +28,17 @@ test("existing Start and Pomodoro choices keep their colours and background", ()
 
 test("first paint restores only the current page's colours, including a Pomodoro break", () => {
   const script = readFileSync(new URL("./theme-head.js", import.meta.url), "utf8");
-  const pages = ["start", "pomodoro", "fit", "code", "systemdesign", "kannada"];
-  const themes = ["nord", "paper", "glacier", "blossom", "aubergine", "kanagawa"];
+  const sources = {
+    start: "launchers/start",
+    pomodoro: "apps/pomodoro",
+    fit: "apps/fit",
+    code: "learn/code",
+    systemdesign: "learn/systemdesign",
+    kannada: "learn/kannada",
+    learn: "learn/hub",
+  };
+  const pages = Object.keys(sources);
+  const themes = ["nord", "paper", "glacier", "blossom", "aubergine", "kanagawa", "paper"];
   const storage = new Map([["pomodoro", JSON.stringify({ mode: "break" })]]);
   const paints = pages.map((page, i) => {
     const settings = normalizeAppearance({ theme: themes[i], background: "tint" });
@@ -39,8 +48,7 @@ test("first paint restores only the current page's colours, including a Pomodoro
   });
 
   for (const [i, page] of pages.entries()) {
-    const group = page === "start" ? "launchers" : "apps";
-    const html = readFileSync(new URL(`../pages/${group}/${page}/index.html`, import.meta.url), "utf8");
+    const html = readFileSync(new URL(`../pages/${sources[page]}/index.html`, import.meta.url), "utf8");
     assert.ok(html.includes(`data-appearance="${page}"`), page);
     assert.match(html, /<!--theme-head-->[\s\S]*?<link rel="stylesheet"/, page);
     const applied = {};

@@ -2,10 +2,10 @@ import { defineConfig } from 'vite'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { renderNote } from './pages/apps/kannada/render.js'
-import { DOCS as CODE_DOCS, escapeHtml, renderDocs } from './pages/apps/code/render.js'
-import { COURSES, renderCourseList, renderSystem } from './pages/apps/systemdesign/render.js'
-import { renderQuotes } from './pages/apps/quotes/render.js'
+import { renderNote } from './pages/learn/kannada/render.js'
+import { DOCS as CODE_DOCS, escapeHtml, renderDocs } from './pages/learn/code/render.js'
+import { COURSES, renderCourseList, renderSystem } from './pages/learn/systemdesign/render.js'
+import { renderQuotes } from './pages/personal/quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
 import { designCookie, pick } from './worker/design.js'
@@ -20,13 +20,14 @@ const PAGES = new Map(Object.entries({
   v3: 'pages/portfolio/v3',
   v4: 'pages/portfolio/v4',
   chess: 'pages/apps/chess',
-  code: 'pages/apps/code',
   fit: 'pages/apps/fit',
-  kannada: 'pages/apps/kannada',
   pomodoro: 'pages/apps/pomodoro',
-  quotes: 'pages/apps/quotes',
-  systemdesign: 'pages/apps/systemdesign',
-  ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/apps/${path}`])),
+  learn: 'pages/learn/hub',
+  code: 'pages/learn/code',
+  kannada: 'pages/learn/kannada',
+  systemdesign: 'pages/learn/systemdesign',
+  ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/learn/${path}`])),
+  quotes: 'pages/personal/quotes',
   cloud: 'pages/launchers/cloud',
   downloads: 'pages/launchers/downloads',
   invest: 'pages/launchers/invest',
