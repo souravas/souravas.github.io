@@ -6,4 +6,5 @@
 - [Talk](talk/CLAUDE.md) is a standalone summary at `/social/talk/`.
 - [How to Win Friends and Influence People](how-to-win-friends-and-influence-people/CLAUDE.md) is a standalone summary at `/social/how-to-win-friends-and-influence-people/`.
 - [Platonic](platonic/CLAUDE.md) is a standalone summary at `/social/platonic/`.
+- The seven book summaries were deleted on 6 December 2026 for Sourav to rewrite: each book's `note.md` is empty until then, and its page renders with no sections (the pages, routes and the hub's links stay). Leave them empty rather than writing summaries unasked.
 - The [Learn hub](../../hub/index.html) links to `/social/`. The Settings dialog saves appearance under `learn-settings`, which every Learn page shares.
