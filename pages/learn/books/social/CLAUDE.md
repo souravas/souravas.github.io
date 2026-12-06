@@ -6,4 +6,4 @@
 - [Talk](talk/CLAUDE.md) is a standalone summary at `/social/talk/`.
 - [How to Win Friends and Influence People](how-to-win-friends-and-influence-people/CLAUDE.md) is a standalone summary at `/social/how-to-win-friends-and-influence-people/`.
 - [Platonic](platonic/CLAUDE.md) is a standalone summary at `/social/platonic/`.
-- The [Learn hub](../../hub/index.html) links to `/social/`. The Settings dialog saves appearance under `social-settings`.
+- The [Learn hub](../../hub/index.html) links to `/social/`. The Settings dialog saves appearance under `learn-settings`, which every Learn page shares.

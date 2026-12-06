@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { blend, normalizeAppearance, themePaint } from "./appearance.js";
@@ -26,31 +26,34 @@ test("existing Start and Pomodoro choices keep their colours and background", ()
   assert.deepEqual(normalizeAppearance({ theme: "constructor", accent: "red" }), normalizeAppearance());
 });
 
-test("first paint restores only the current page's colours, including a Pomodoro break", () => {
+// Every Learn page with a theme picker shares one appearance, saved as
+// learn-settings, so a theme picked on one shows on all of them.
+test("first paint restores the page's own colours, one set for all of Learn, including a Pomodoro break", () => {
   const script = readFileSync(new URL("./theme-head.js", import.meta.url), "utf8");
-  const sources = {
-    start: "launchers/start",
-    pomodoro: "apps/pomodoro",
-    fit: "apps/fit",
-    code: "learn/code",
-    systemdesign: "learn/systemdesign",
-    kannada: "learn/kannada",
-    learn: "learn/hub",
-  };
-  const pages = Object.keys(sources);
-  const themes = ["nord", "paper", "glacier", "blossom", "aubergine", "kanagawa", "paper"];
+  const pages = new URL("../pages/", import.meta.url);
+  const learn = readdirSync(new URL("learn/", pages), { recursive: true })
+    .map((file) => `learn/${file.replaceAll("\\", "/")}`)
+    .filter((file) => file.endsWith(".html") && readFileSync(new URL(file, pages), "utf8").includes("<!--theme-head-->"));
+  assert.ok(learn.length >= 14, "Learn pages found");
+  const sources = [
+    ["start", "launchers/start/index.html"],
+    ["pomodoro", "apps/pomodoro/index.html"],
+    ["fit", "apps/fit/index.html"],
+    ...learn.map((file) => ["learn", file]),
+  ];
+  const themes = { start: "nord", pomodoro: "paper", fit: "glacier", learn: "blossom" };
   const storage = new Map([["pomodoro", JSON.stringify({ mode: "break" })]]);
-  const paints = pages.map((page, i) => {
-    const settings = normalizeAppearance({ theme: themes[i], background: "tint" });
-    const paint = themePaint(settings, page);
-    storage.set(`${page}-settings`, JSON.stringify({ ...settings, paint }));
-    return paint;
-  });
+  const paints = {};
+  for (const [page, theme] of Object.entries(themes)) {
+    const settings = normalizeAppearance({ theme, background: "tint" });
+    paints[page] = themePaint(settings, page);
+    storage.set(`${page}-settings`, JSON.stringify({ ...settings, paint: paints[page] }));
+  }
 
-  for (const [i, page] of pages.entries()) {
-    const html = readFileSync(new URL(`../pages/${sources[page]}/index.html`, import.meta.url), "utf8");
-    assert.ok(html.includes(`data-appearance="${page}"`), page);
-    assert.match(html, /<!--theme-head-->[\s\S]*?<link rel="stylesheet"/, page);
+  for (const [page, file] of sources) {
+    const html = readFileSync(new URL(file, pages), "utf8");
+    assert.ok(html.includes(`data-appearance="${page}"`), file);
+    assert.match(html, /<!--theme-head-->[\s\S]*?<link rel="stylesheet"/, file);
     const applied = {};
     const root = {
       dataset: { appearance: page },
@@ -64,8 +67,8 @@ test("first paint restores only the current page's colours, including a Pomodoro
       document: { documentElement: root, querySelector: () => meta },
       localStorage: { getItem: (key) => storage.get(key) ?? null },
     });
-    assert.deepEqual(applied, paints[i], page);
-    assert.equal(applied["--scheme"], THEMES[themes[i]].scheme ?? "dark");
+    assert.deepEqual(applied, paints[page], file);
+    assert.equal(applied["--scheme"], THEMES[themes[page]].scheme ?? "dark");
     if (page === "pomodoro") {
       assert.equal(root.dataset.mode, "break");
       assert.equal(root.dataset.bg, "tint");
