@@ -9,8 +9,10 @@
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
-  <title>Social</title>
+  <title>Books</title>
+  <meta name="description" content="Chapter-by-chapter summaries of the books Sourav has read, by category." />
   <meta name="robots" content="noindex, nofollow" />
+
   <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
   <link rel="icon" href="/favicon-32x32.png?v=4" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
@@ -18,24 +20,25 @@
 
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
   <!--theme-head-->
-  <link rel="stylesheet" href="/pages/learn/books/social/style.css" />
-  <script type="module" src="/pages/learn/books/social/main.js"></script>
+  <link rel="stylesheet" href="/pages/learn/books/style.css" />
+  <script type="module" src="/pages/learn/books/main.js"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="masthead-nav">
-      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
-      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
-    </div>
-    <h1>Social</h1>
+  <header class="page-nav">
+    <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
   </header>
 
-  <main class="page">
-    <!--docs-->
+  <main>
+    <h1>Books</h1>
+    <p class="lead">Chapter-by-chapter summaries, each written to stand in for the book.</p>
+    <nav aria-label="Books">
+      <!--shelf-->
+    </nav>
   </main>
 
   <footer class="foot">
-    <a href="/learn/">Back to Learn</a>
+    <a class="back" href="/learn/"><span aria-hidden="true">‹ </span>Learn</a>
   </footer>
 
   <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>

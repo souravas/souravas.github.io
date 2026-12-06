@@ -1,0 +1,9 @@
+/* Every book page's styles (book.html is their shared template). */
+@import '../../../shared/document-reader.css';
+
+.masthead .byline {
+  margin-top: 8px;
+  color: var(--text);
+  font: 400 13px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}

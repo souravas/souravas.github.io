@@ -2,15 +2,23 @@ import { defineConfig } from 'vite'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { renderNote } from './pages/learn/kannada/render.js'
 import { DOCS as CODE_DOCS, escapeHtml, renderDocs, renderNotebook } from './pages/learn/code/render.js'
 import { COURSES, renderCourseList, renderSystem } from './pages/learn/systemdesign/render.js'
+import { byline, findBooks, renderLearnBooks, renderShelf } from './pages/learn/books/shelf.js'
 import { renderQuotes } from './pages/personal/quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
 import { designCookie, pick } from './worker/design.js'
 
 const SITE_ORIGIN = 'https://souravas.com'
+
+// The book summaries, each a folder in its category's folder under
+// pages/learn/books/ (see shelf.js). Read when the config loads, so a
+// new book needs the dev server restarted.
+const BOOKS_DIR = fileURLToPath(new URL('./pages/learn/books/', import.meta.url))
+const BOOKS = findBooks(BOOKS_DIR)
 
 // Public route (without slashes at the ends) to source directory. The
 // same map supplies Vite's inputs, local routing and the build output paths.
@@ -23,7 +31,8 @@ const PAGES = new Map(Object.entries({
   fit: 'pages/apps/fit',
   pomodoro: 'pages/apps/pomodoro',
   learn: 'pages/learn/hub',
-  social: 'pages/learn/books/social',
+  books: 'pages/learn/books',
+  ...Object.fromEntries(BOOKS.map(({ route, dir }) => [route, dir])),
   code: 'pages/learn/code',
   kannada: 'pages/learn/kannada',
   systemdesign: 'pages/learn/systemdesign',
@@ -498,6 +507,48 @@ const quotesNote = () => {
   }
 }
 
+// /books and its book pages. Each book page renders its note.md into
+// book.html, the template they share (the book's own index.html is a
+// one-line stub for Vite to build from), with the note's front matter in
+// the masthead. /books' <!--shelf--> and /learn's <!--books--> list the
+// books by category. The front matter is read again for each page, so
+// dev shows an edit to it; a new book needs a restart (see BOOKS). An
+// in-page link to no id warns in dev and fails the build.
+const BOOK_TEMPLATE = 'pages/learn/books/book.html'
+
+const books = () => {
+  const found = problems('books')
+  let root = process.cwd()
+  return {
+    name: 'books',
+    configResolved(config) {
+      root = config.root
+      found.configure(config)
+    },
+    configureServer(server) {
+      watchReferences(server, [BOOK_TEMPLATE, ...BOOKS.map(({ dir }) => `${dir}/note.md`)].map((file) => resolve(root, file)))
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const file = resolve(ctx.filename)
+        const shelf = findBooks(BOOKS_DIR)
+        if (file === resolve(root, pageSource('books'))) return html.replace('<!--shelf-->', () => renderShelf(shelf))
+        if (file === resolve(root, pageSource('learn'))) return html.replace('<!--books-->', () => renderLearnBooks(shelf))
+        const book = shelf.find(({ dir }) => file === resolve(root, dir, 'index.html'))
+        if (!book) return html
+        const note = `${book.dir}/note.md`
+        const page = readFileSync(resolve(root, BOOK_TEMPLATE), 'utf8')
+          .replaceAll('<!--book-title-->', () => escapeHtml(book.title))
+          .replaceAll('<!--book-summary-->', () => escapeHtml(book.summary))
+          .replace('<!--book-byline-->', () => escapeHtml(byline(book)))
+          .replace('<!--book-category-->', () => book.category)
+        return fillReference(page, renderNotebook(readFileSync(resolve(root, note), 'utf8'), { file: note, warn: found.warn }), found)
+      },
+    },
+  }
+}
+
 // The portfolio's designs (v1–v4) show one résumé, kept in
 // shared/portfolio/resume.js. Each design's index.html marks where its
 // parts go (<!--portfolio:head-->, <!--portfolio:sections--> and the
@@ -649,6 +700,7 @@ export default defineConfig({
   plugins: [
     htmlRoutes(),
     systemdesignDocs(),
+    books(),
     {
       name: 'theme-head',
       transformIndexHtml: {
@@ -664,9 +716,6 @@ export default defineConfig({
     buildStamps(),
     kannadaNote(),
     referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),
-    referenceDocs('social', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
     quotesNote(),
     openerSites(),
     jsonLdMinify(),
