@@ -24,14 +24,6 @@ const PAGES = new Map(Object.entries({
   pomodoro: 'pages/apps/pomodoro',
   learn: 'pages/learn/hub',
   social: 'pages/learn/books/social',
-  'social/social-skills-guidebook': 'pages/learn/books/social/social-skills-guidebook',
-  'social/improve-your-social-skills': 'pages/learn/books/social/improve-your-social-skills',
-  'social/the-fine-art-of-small-talk': 'pages/learn/books/social/the-fine-art-of-small-talk',
-  'social/conversationally-speaking': 'pages/learn/books/social/conversationally-speaking',
-  'social/talk': 'pages/learn/books/social/talk',
-  'social/how-to-win-friends-and-influence-people': 'pages/learn/books/social/how-to-win-friends-and-influence-people',
-  'social/platonic': 'pages/learn/books/social/platonic',
-  habits: 'pages/learn/books/habits',
   code: 'pages/learn/code',
   kannada: 'pages/learn/kannada',
   systemdesign: 'pages/learn/systemdesign',
@@ -673,30 +665,6 @@ export default defineConfig({
     kannadaNote(),
     referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),
     referenceDocs('social', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('social/social-skills-guidebook', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('social/improve-your-social-skills', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('social/the-fine-art-of-small-talk', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('social/conversationally-speaking', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('social/talk', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('social/how-to-win-friends-and-influence-people', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('social/platonic', ['note.md'], (sources, options) =>
-      renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
-    ),
-    referenceDocs('habits', ['note.md'], (sources, options) =>
       renderNotebook(sources['note.md'], { ...options, file: 'note.md' }),
     ),
     quotesNote(),

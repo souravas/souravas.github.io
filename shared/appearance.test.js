@@ -34,7 +34,7 @@ test("first paint restores the page's own colours, one set for all of Learn, inc
   const learn = readdirSync(new URL("learn/", pages), { recursive: true })
     .map((file) => `learn/${file.replaceAll("\\", "/")}`)
     .filter((file) => file.endsWith(".html") && readFileSync(new URL(file, pages), "utf8").includes("<!--theme-head-->"));
-  assert.ok(learn.length >= 14, "Learn pages found");
+  assert.ok(learn.length >= 6, "Learn pages found");
   const sources = [
     ["start", "launchers/start/index.html"],
     ["pomodoro", "apps/pomodoro/index.html"],

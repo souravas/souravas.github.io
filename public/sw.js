@@ -18,8 +18,10 @@ const SCOPE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const PAGE = `${SCOPE}/`;
 const CACHE = SCOPE.slice(1);
 const INSTANT = SCOPE === "/start";
-// Retire registrations from before the move to /systemdesign.
-const RETIRED = SCOPE === "/system";
+// Retire registrations of pages that are gone: /system (moved to
+// /systemdesign) and /habits (deleted), so a browser that kept one stops
+// opening its old copy from the cache.
+const RETIRED = SCOPE === "/system" || SCOPE === "/habits";
 
 // How long the others wait for the network before opening from cache.
 const PATIENCE = 3000;
