@@ -110,7 +110,7 @@ A table: one row per section of the note below, with what each answers.
 
 ### Length
 
-In proportion to the book: roughly one word of note for every eight to ten of the chapter. A 9,000-word chapter gets about 900 to 1,200 words, a short one less but never a token paragraph, and a typical book of 70,000 to 100,000 words a note of 8,000 to 12,000. Dense, technique-heavy chapters earn more; long anecdotes compress. Never pad, and never get shorter by dropping ideas.
+There is no word budget and no upper limit. A note is as long as covering everything above takes, so a big book gets a big note: the summaries so far run from about 20,000 to 37,000 words, and that is right. Never trim, cut or compress a section to make the note shorter, never drop an idea, story, study or list item to save space, and never offer to shorten a finished note. A short chapter gets less, but never a token paragraph. The one limit is padding: say each thing once, without filler or repetition.
 
 ### Writing
 
