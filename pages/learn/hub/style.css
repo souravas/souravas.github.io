@@ -51,7 +51,30 @@ h1 {
   text-decoration: none;
 }
 
-.resource h2 {
+.group {
+  margin-block-start: clamp(2rem, 5vw, 2.75rem);
+}
+
+/* A group's label: System Design's course-group heading. */
+.group h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+  font: 400 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.group h2::before {
+  width: 12px;
+  height: 2px;
+  background: var(--accent);
+  content: '';
+}
+
+.resource :is(h2, h3) {
   margin: 0;
   color: var(--text);
   font-size: clamp(1.3rem, 3vw, 1.6rem);

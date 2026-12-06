@@ -1,7 +1,0 @@
-@import '../../../shared/document-reader.css';
-
-/* Align the masthead and footer with the single reading column. */
-.masthead,
-.foot {
-  max-width: calc(var(--width) + 80px);
-}
