@@ -26,13 +26,13 @@ const COURSE_GROUPS = [
         path: 'systemdesign/design-patterns',
         file: 'design-patterns/NeetCode Object-Oriented Design Patterns.md',
         title: 'Object-Oriented Design Patterns',
-        description: 'Learn ten design patterns through UML, Python examples, and trade-offs.',
+        description: 'Learn seventeen design patterns through UML, Python examples, and trade-offs.',
       },
       {
         path: 'systemdesign/ood-interview',
         file: 'ood-interview/NeetCode Object-Oriented Design Interview.md',
         title: 'Object-Oriented Design Interview',
-        description: 'Work through seven interview problems, including Connect Four, elevator scheduling, and chess.',
+        description: 'Work through ten interview problems, including Connect Four, elevator scheduling, chess, and an LRU cache.',
       },
     ],
   },
@@ -71,19 +71,35 @@ const PAINTS = new Set([
   '--_node-fill', '--_node-stroke', '--_group-fill', '--_group-hdr', '--_inner-stroke', '--_key-badge',
 ])
 
+// What a screen reader calls each kind of diagram, by the word its Mermaid
+// source starts with. With its topic, it tells apart two diagrams under one
+// heading, such as a class diagram and the flowchart beside it.
+const KINDS = {
+  flowchart: 'flowchart', graph: 'flowchart', sequenceDiagram: 'sequence diagram',
+  classDiagram: 'class diagram', stateDiagram: 'state diagram', 'stateDiagram-v2': 'state diagram',
+  erDiagram: 'entity-relationship diagram',
+}
+
 // Render each diagram at build time, straight into the page, so it works
 // offline, needs no Mermaid runtime, and takes the page's theme. The
 // renderer works its colours out in a <style> from two it sets in a style
 // attribute; both go, because style.css sets the colours and the built
 // page's CSP blocks style attributes. So do the data- attributes, which
 // only the renderer's interactive mode reads. Each diagram's ids take its
-// number, so its arrowheads stay its own. A diagram the page could not
-// paint warns in dev and fails the build. Its height goes back with it,
-// for its section's estimate (code/render.js).
+// number, so its arrowheads stay its own. A class diagram's composition
+// and aggregation diamonds come anchored by their outer point, which puts
+// them inside the owning class's box, drawn over them; anchored by the
+// inner point, each sits on its line against the box. An entity's
+// attribute with two keys is written as Mermaid writes it, "PK, FK", and
+// the renderer, which splits keys on spaces, gets them that way. A diagram
+// the page could not paint warns in dev and fails the build. Its height
+// goes back with it, for its section's estimate (code/render.js).
 function renderDiagram(source, topic, plain, n, file, warn) {
-  const svg = renderMermaidSVG(source, { font: 'Arial' })
+  const drawn = /^\s*erDiagram\b/.test(source) ? source.replace(/\b(PK|FK|UK)\s*,\s*(?=(?:PK|FK|UK)\b)/g, '$1 ') : source
+  const svg = renderMermaidSVG(drawn, { font: 'Arial' })
     .replace(/<style>[\s\S]*?<\/style>\s*/, '')
     .replace(/^(<svg\b[^>]*?)\sstyle="[^"]*"/, '$1')
+    .replace(/(<marker id="cls-(?:composition|aggregation)"[^>]*?\srefX=")0"/g, '$112"')
     .replace(/\sdata-[\w-]+="[^"]*"/g, '')
     .replace(/(\sid="|\shref="#|url\(#)/g, `$1diagram-${n}-`)
   const where = `${file}: the diagram in "${topic}"`
@@ -91,10 +107,11 @@ function renderDiagram(source, topic, plain, n, file, warn) {
   const unset = new Set([...svg.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((paint) => !PAINTS.has(paint)))
   if (unset.size) warn(`${where} is painted with ${[...unset].join(', ')}, which style.css does not set`)
   const name = escapeHtml(topic)
+  const kind = KINDS[/^\s*([\w-]+)/.exec(source)?.[1]] ?? 'diagram'
   const html = `<figure class="diagram">
     <div class="diagram-hint" hidden>Scroll sideways to see the full diagram</div>
-    <div class="diagram-view" role="group" tabindex="0" aria-label="Diagram for ${name}">
-      ${svg.replace(/^<svg\b/, `<svg role="img" aria-label="${name} diagram"`)}
+    <div class="diagram-view" role="group" tabindex="0" aria-label="${kind[0].toUpperCase()}${kind.slice(1)} for ${name}">
+      ${svg.replace(/^<svg\b/, `<svg role="img" aria-label="${name} ${kind}"`)}
     </div>
     <details class="diagram-source"><summary>Mermaid source</summary>${plain}</details>
   </figure>`

@@ -12,6 +12,38 @@ created: 2026-12-04
 
 # Background
 
+## Study Approach
+
+The course builds a web service from the bottom up. It starts with one computer, connects computers over a network, defines how programs talk through APIs, and then adds what lets a service grow: caches and CDNs, proxies and load balancers, databases that replicate and shard, and pipelines that do work later or in bulk. Most of those pieces sit on the path of a single request.
+
+```mermaid
+flowchart TB
+    U["Browser or app"] -->|"Look up the name"| DNS["DNS"]
+    U -->|"Images and scripts"| CDN["CDN edge"]
+    U -->|"API requests"| LB["Load balancer"]
+    CDN -->|"Miss"| OBJ[("Object storage")]
+    LB --> APP["App servers"]
+    APP -->|"Hot reads"| C[("Cache")]
+    APP -->|"Writes and queries"| DB[("Database leader")]
+    DB -->|"Replication"| R[("Read replicas")]
+    APP -->|"Slow work"| Q["Message queue"]
+    Q --> W["Workers and batch jobs"]
+```
+
+**Trace one request.** A viewer opens a video page. DNS turns the hostname into an address, the CDN serves the thumbnails from a nearby edge, and the API request reaches a load balancer that picks an app server. The server answers from its cache when it can and from the database when it must. Anything slow, such as counting the view for analytics, goes onto a queue for a worker to finish after the response.
+
+| Piece on the map | Where the course covers it | Check that you can explain… |
+| --- | --- | --- |
+| One server's CPU, memory, and disk | [[#Computer Architecture]], [[#Design Requirements]] | Why memory is faster than disk, what a crash loses, and how availability is measured |
+| Name lookup and the network path | [[#Networking Basics]], [[#TCP and UDP]], [[#DNS]] | How a name becomes an address and how bytes arrive complete and in order |
+| API requests | [[#HTTP]], [[#WebSockets]], [[#API Paradigms]], [[#API Design]] | Which method, route, status code, and paging scheme an operation needs |
+| Cache and CDN | [[#Caching]], [[#CDNs]] | What a miss costs, which copy a write leaves stale, and what gets evicted |
+| Load balancer | [[#Proxies and Load Balancing]], [[#Consistent Hashing]] | How a request picks a server and which keys move when a server leaves |
+| Database and object storage | [[#SQL]], [[#NoSQL]], [[#Replication and Sharding]], [[#CAP Theorem]], [[#Object Storage]] | Who accepts a write and what a reader can see while a replica lags or the network splits |
+| Queue and workers | [[#Message Queues]], [[#MapReduce]] | What happens when a worker crashes after doing the work but before acknowledging it |
+
+For a first pass, read the modules in order, since each one assumes the vocabulary of the one before. For revision, start from the right-hand column. Answer each question aloud, then open the topic and check the example it uses.
+
 ## Computer Architecture
 
 A single computer is the building block of a distributed system. To understand what one machine can handle, follow what happens to the code and data in a running program. The CPU executes instructions, RAM holds the active program and its data, CPU caches speed up access to the parts in use, and disk keeps data across restarts. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/0)
@@ -47,9 +79,21 @@ The **central processing unit (CPU)** reads instructions, performs calculations,
 
 For example, a program can declare an array and loop over it to calculate a sum. The compiled loop provides the instructions. The array holds the input data in memory. The CPU repeatedly reads an element, adds it to the running sum, and advances to the next element. Registers inside the CPU can hold values such as the running sum. GPUs are another kind of processor, and this lesson focuses on the CPU and its memory hierarchy.
 
-Reading a file line by line also involves two roles. The operating system arranges for file bytes to be available in RAM, then the CPU executes the code that reads and processes each line. At the level of the lesson diagram, the CPU coordinates work with RAM and storage. A storage controller can use **direct memory access (DMA)** to transfer data between the device and RAM. [Linux kernel DMA guide](https://docs.kernel.org/core-api/dma-api-howto.html)
+Reading a file line by line also involves two roles. The operating system arranges for file bytes to be available in RAM, then the CPU executes the code that reads and processes each line. At this level of detail, the CPU coordinates work with RAM and storage. A storage controller can use **direct memory access (DMA)** to transfer data between the device and RAM. [Linux kernel DMA guide](https://docs.kernel.org/core-api/dma-api-howto.html)
 
 ### CPU Cache and the Memory Hierarchy
+
+Each level down the hierarchy holds more data, costs less per byte, and takes longer to reach. The CPU works from the top. A miss at one level asks the next one down.
+
+```mermaid
+flowchart TB
+    CPU["CPU core and its registers"] <--> L1["L1 cache: tens of KB per core, about 1 ns"]
+    L1 <--> L2["L2 cache: up to a few MB, a few ns"]
+    L2 <--> L3["L3 cache: shared, MB to tens of MB, about 10 to 40 ns"]
+    L3 <--> RAM["RAM: GB, about 100 ns, lost on power loss"]
+    RAM <--> SSD["SSD: hundreds of GB to TB, tens of µs, persistent"]
+    RAM <--> HDD["Hard disk: TB, several ms, persistent"]
+```
 
 | Layer | Rough capacity scale | Illustrative time scale | Keeps data after power loss |
 | --- | --- | --- | --- |
@@ -58,6 +102,21 @@ Reading a file line by line also involves two roles. The operating system arrang
 | Disk | Hundreds of GB to TB | Milliseconds (ms), 10⁻³ seconds, for an example I/O operation | Yes, once the data is written |
 
 For the lesson's example of writing 1 MB, the RAM transfer can be on the order of microseconds and a disk write on the order of milliseconds. One millisecond equals 1,000 microseconds, and one microsecond equals 1,000 nanoseconds. These estimates illustrate how accesses can differ by orders of magnitude. The actual times and ratios depend on the operation, transfer size, device, and hardware. A single RAM access and a 1 MB memory transfer have different timings.
+
+**Rough figures worth remembering.** For a single small access, the gaps are easier to feel on a human scale. Stretch time so an L1 hit takes one second, and everything else stretches with it. Treat these as orders of magnitude, since hardware and workload move each one. [Peter Norvig's classic table of timings](https://norvig.com/21-days.html#answers)
+
+| Operation | Rough time | If an L1 hit took one second |
+| --- | --- | --- |
+| L1 cache hit | About 1 ns | 1 second |
+| L2 cache hit | About 4 ns | 4 seconds |
+| L3 cache hit | About 10–40 ns | 10–40 seconds |
+| RAM access | About 100 ns | About 2 minutes |
+| Random 4 KB read from an NVMe SSD | About 20–100 µs | About 6–28 hours |
+| Network round trip inside one data center | About 0.5 ms | About 6 days |
+| Random read from a hard disk | About 5–10 ms | About 2–4 months |
+| Network round trip between continents | About 70–150 ms | About 2–5 years |
+
+A design that reads from RAM instead of disk, or from a nearby server instead of one across an ocean, is choosing between minutes and months on that scale. That is the reason caches, CDNs, and replicas near users appear throughout the rest of the course.
 
 CPU caches are small, fast memories on the processor. Many CPUs use three levels. **L1** is usually the smallest and fastest, **L2** is typically larger, and **L3** is typically larger and slower again. CPU cache commonly uses **static RAM (SRAM)**. Main memory commonly uses **dynamic RAM (DRAM)**, which stores more bits per unit of chip area and needs periodic refresh. The cache's speed comes from the memory technology as well as its proximity to the CPU. [MIT OpenCourseWare on memory technology and caches](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/#19)
 
@@ -184,8 +243,25 @@ An SLA can cover uptime, responsiveness, and other responsibilities. For example
 
 A single server can be available now and still be a **single point of failure**. A hardware failure, restart for an update, crash, or disconnected cable can take the whole service down. A larger server can serve more traffic, which helps when the issue is overload. An additional server gives the service a way to continue when the first machine itself fails.
 
-- **Active-passive.** The primary serves traffic and a standby is ready to take over. In the lesson's diagram, the first server handles an ordinary request and the second is available as a backup. Failover needs a way to detect the failure and direct requests to the standby, with sufficiently current data when the service holds state.
+- **Active-passive.** The primary serves traffic and a standby is ready to take over. The first server handles every ordinary request and the second waits as a backup. Failover needs a way to detect the failure and direct requests to the standby, with sufficiently current data when the service holds state.
 - **Active-active.** Both servers serve live traffic. If one fails, the other can continue handling requests within its remaining capacity. This arrangement uses the redundant capacity during normal operation and needs routing and coordination when something fails.
+
+```mermaid
+flowchart TB
+    subgraph AP["Active-passive"]
+        direction TB
+        C1["Clients"] --> P["Primary serves all traffic"]
+        P -.->|"Health checks and copied state"| S["Standby takes over on failure"]
+    end
+    subgraph AA["Active-active"]
+        direction TB
+        C2["Clients"] --> LB["Load balancer"]
+        LB --> A1["Server 1 serves traffic"]
+        LB --> A2["Server 2 serves traffic"]
+    end
+```
+
+The standby in the first design costs as much as the primary and does no useful work until a failure. The second design uses both servers every day, so each needs enough spare capacity to carry the other's share when one fails. Two servers running at 70% each cannot absorb a failure, because the survivor would need 140%.
 
 A surge can leave a saturated server able to respond to only some users. A **distributed denial-of-service (DDoS)** attack is a malicious flood from multiple sources that can produce that outcome. A standby can help with a single-server failure, but changing which server receives an overwhelming load can also overwhelm the standby. Redundancy is most useful when the copies can fail independently. Two servers drawing power from the same data center can both go down during a site outage. Placing copies in different sites reduces exposure to that shared failure, provided routing and storage can also survive it.
 
@@ -199,7 +275,7 @@ A surge can leave a saturated server able to respond to only some users. A **dis
 | **Queries per second (QPS)** | Database workload, such as queries executed each second. |
 | **Bytes per second** | Network transfer or pipeline workload, where the amount of data matters. Network link capacity may be expressed in bits per second. |
 
-One server that can sustain **100 RPS** could scale up to **150 RPS** after an upgrade, as in the lesson diagram. Three identical servers could instead reach **300 RPS** with balanced traffic. If peak demand is **1,000 RPS**, ten servers at 100 RPS each provide that much theoretical capacity. This assumes effective balancing and sufficient capacity in shared dependencies such as the network and database. With ten servers, losing one would reduce the theoretical capacity to 900 RPS. Capacity planning for failures therefore needs headroom.
+One server that can sustain **100 RPS** could scale up to **150 RPS** after an upgrade. Three identical servers could instead reach **300 RPS** with balanced traffic. If peak demand is **1,000 RPS**, ten servers at 100 RPS each provide that much theoretical capacity. This assumes effective balancing and sufficient capacity in shared dependencies such as the network and database. With ten servers, losing one would reduce the theoretical capacity to 900 RPS. Capacity planning for failures therefore needs headroom.
 
 Scaling a database presents the same vertical and horizontal choices. A bigger database can run more queries until it reaches the limits of one machine. Multiple database nodes can divide the data or serve copies of it. When copies must stay in sync, a distant node may lag behind a write. Data placement, synchronization, and shared dependencies affect how much throughput and reliability the design actually gains.
 
@@ -209,7 +285,19 @@ For a pipeline, estimate completion time using **data size ÷ throughput**. Proc
 
 **Latency** is the elapsed time for one operation. For a user request, the end-to-end interval starts when the client sends the request and ends when it receives the response. It can include sending the request over the network, waiting in a queue, processing on the server, and sending the response back. A one-way measurement answers how long one leg takes. The round-trip measurement captures the user's full wait.
 
-In the lesson diagram, the outbound leg is **800 ms** and the return leg is **900 ms**, giving **1,700 ms**, or **1.7 seconds**. If server processing is timed separately from those legs, add it to the total. A server can complete **10 requests per second** while some individual requests take **one or two seconds** because requests can overlap. Throughput measures how much work finishes overall. Latency measures how long each unit of work takes.
+In the diagram below, the outbound leg is **800 ms** and the return leg is **900 ms**, giving **1,700 ms**, or **1.7 seconds**. If server processing is timed separately from those legs, add it to the total.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: Request, 800 ms in transit
+    Note over S: Queueing and processing, if timed separately
+    S-->>C: Response, 900 ms in transit
+    Note over C,S: The user waits 1,700 ms plus any processing
+```
+
+A server can complete **10 requests per second** while some individual requests take **one or two seconds** because requests can overlap. Throughput measures how much work finishes overall. Latency measures how long each unit of work takes.
 
 Latency also exists within a computer. A CPU cache hit can return data on a nanosecond scale and avoid a slower trip to main memory. Reducing that wait can increase CPU throughput when memory access is the bottleneck. In a distributed system, placing a server closer to users can shorten the network trip. Users on different continents can be routed to nearby servers instead of one distant location. A **content delivery network (CDN)** can also serve cached content from locations closer to users.
 
@@ -234,7 +322,7 @@ The numeric span of IPv4 is `0.0.0.0` through `255.255.255.255`. IPv4 and IPv6 b
 
 ### Packets, Headers, and Encapsulation
 
-A **protocol** defines shared rules for communication. IP specifies how a network-layer packet is addressed and forwarded. In the lesson diagram, a client at `192.158.1.38` sends a packet to a server at `192.158.1.39`. The IP header carries both addresses as metadata, like the information on the envelope. The **payload** is what that protocol carries. At the link layer, a frame can put its own header and a trailer, such as an Ethernet error-check field, around the IP packet. The IP packet itself has an IP header and payload.
+A **protocol** defines shared rules for communication. IP specifies how a network-layer packet is addressed and forwarded. Suppose a client at `192.158.1.38` sends a packet to a server at `192.158.1.39`. The IP header carries both addresses as metadata, like the information on the envelope. The **payload** is what that protocol carries. At the link layer, a frame can put its own header and a trailer, such as an Ethernet error-check field, around the IP packet. The IP packet itself has an IP header and payload.
 
 To mail a whole book using small envelopes, Alice could split the pages across ten envelopes. The address on each envelope helps it reach Bob. Page numbers let Bob reconstruct the book even if the envelopes arrive out of order. Similarly, a data transfer can span many IP packets. IP provides best-effort forwarding, so packets can be delayed, lost, or delivered out of order. **Transmission Control Protocol (TCP)** adds sequence information and delivers the reassembled byte stream in order to the receiving application.
 
@@ -261,7 +349,26 @@ A **public IP address** is globally routable. An internet service provider (ISP)
 
 A **private IPv4 address** is meant for use inside a private network. A home or office **local area network (LAN)** can assign different private addresses to its devices. Separate LANs can reuse those same address ranges. The `192.168.0.0/16` block is an example of private space. The similar-looking `192.158.1.38` in the packet diagram is outside that block. [Private IPv4 address ranges](https://www.rfc-editor.org/rfc/rfc1918.html)
 
-In a typical home IPv4 setup, a router lets several private devices share a public-facing address using **network address translation (NAT)**. It tracks outbound connections so their replies can go to the right device. Devices on the LAN can reach one another by private address when the service listens on that interface and firewalls permit the traffic. Inbound connections from the internet require a reachable endpoint. A firewall controls which traffic is allowed, and port forwarding can direct an allowed connection to an internal service. [Traditional NAT](https://www.rfc-editor.org/rfc/rfc3022.html)
+In a typical home IPv4 setup, a router lets several private devices share a public-facing address using **network address translation (NAT)**. It tracks outbound connections so their replies can go to the right device. In the diagram, a laptop and a phone both pick source port 51000. The router gives each connection its own public port, so the two replies come back distinguishable. The public addresses are from blocks reserved for documentation. [Documentation address blocks](https://www.rfc-editor.org/rfc/rfc5737.html)
+
+```mermaid
+flowchart TB
+    subgraph LAN["Home network with private addresses"]
+        direction LR
+        L1["Laptop 192.168.1.10"]
+        L2["Phone 192.168.1.11"]
+    end
+    L1 -->|"From 192.168.1.10:51000"| R["Router with NAT, public address 203.0.113.7"]
+    L2 -->|"From 192.168.1.11:51000"| R
+    R -->|"From 203.0.113.7:40001 and :40002"| S["Web server 198.51.100.20:443"]
+```
+
+| Inside the home | As the server sees it | Where the router sends a reply |
+| --- | --- | --- |
+| `192.168.1.10:51000` | `203.0.113.7:40001` | A reply to port 40001 goes to the laptop |
+| `192.168.1.11:51000` | `203.0.113.7:40002` | A reply to port 40002 goes to the phone |
+
+Devices on the LAN can reach one another by private address when the service listens on that interface and firewalls permit the traffic. Inbound connections from the internet require a reachable endpoint. A firewall controls which traffic is allowed, and port forwarding can direct an allowed connection to an internal service. [Traditional NAT](https://www.rfc-editor.org/rfc/rfc3022.html)
 
 ### Static and Dynamic Addresses
 
@@ -287,6 +394,23 @@ The local Angular demo illustrates what happens when the address is correct and 
 ### TCP Reliability and Ordering
 
 TCP gives applications a reliable, ordered **byte stream** in each direction. The sender splits the stream into segments, and sequence numbers identify positions in the stream. The receiver tracks which bytes arrived and sends acknowledgments. If part of the data is missing, the sender can detect the gap or an acknowledgment timeout and retransmit the missing bytes without resending the entire transfer. The receiver can hold later bytes until the gap is filled, then deliver the data in order and discard duplicates.
+
+**Trace one lost segment.** The receiver has every byte up to 1000 and expects byte 1001 next. The segment carrying 1001–2000 is lost and the one carrying 2001–3000 arrives. The receiver keeps the later bytes in a buffer, but its acknowledgment still names 1001, the first byte it is missing. Once the retransmitted segment fills the gap, the acknowledgment jumps to 3001, and the application receives 1001–3000 in order. A real sender usually has many segments in flight at once and may resend after a timeout or after several repeated acknowledgments.
+
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant R as Receiver
+    S->>R: Bytes 1–1000
+    R-->>S: ACK 1001, the next byte expected
+    S-xR: Bytes 1001–2000, lost on the way
+    S->>R: Bytes 2001–3000
+    Note over R: Buffers 2001–3000 and waits for the gap
+    R-->>S: ACK 1001 again
+    S->>R: Retransmit bytes 1001–2000
+    Note over R: Delivers 1001–3000 to the application in order
+    R-->>S: ACK 3001
+```
 
 Mail tracking is a useful analogy. If a shipment is reported missing, the sender can replace that shipment. TCP likewise supplies feedback about what arrived. The acknowledgment refers to receipt by the peer's TCP stack. The application still needs its own response if it cares whether a request was processed successfully. If the connection fails and TCP cannot recover it, the application can receive an error. [TCP specification](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2)
 
@@ -351,6 +475,26 @@ The lesson mentions GoDaddy, Namecheap, and HostGator as examples of places to o
 3. An authoritative server answers from the domain's DNS records. An **A record** maps a name to an IPv4 address. An **AAAA record** gives an IPv6 address. The resolver returns the answer to the client. A hostname can have multiple addresses.
 4. The client uses an address from the answer to connect to the application's port. The browser sends the web request to the application server. The DNS response supplies the destination information, and the web server supplies the requested content. [DNS concepts and resolution](https://www.rfc-editor.org/rfc/rfc1034.html) · [IPv6 DNS records](https://www.rfc-editor.org/rfc/rfc3596.html)
 
+```mermaid
+sequenceDiagram
+    participant B as Browser and OS
+    participant R as Resolver
+    participant Root as Root server
+    participant T as .com server
+    participant A as Authoritative
+    B->>R: Address for google.com?
+    R->>Root: google.com?
+    Root-->>R: Ask the .com servers
+    R->>T: google.com?
+    T-->>R: Ask Google's name servers
+    R->>A: google.com?
+    A-->>R: A record and its TTL
+    R-->>B: The address, cached until the TTL ends
+    Note over B: Connect to that address on port 443
+```
+
+Only a resolver with an empty cache walks the whole chain. It usually knows the `.com` servers already, and a popular name is often answered straight from its cache. The browser and operating system keep their own caches too, so most lookups never leave the machine.
+
 For example, the course uses `192.158.1.39` as the illustrative A record for `neetcode.io` and `142.251.211.238` as a sample answer for `google.com`. These are examples of returned addresses, which can change over time. The terminal demo runs `nslookup google.com` to show the resolver's answer. The instructor then pastes the returned IP into the browser and reaches Google in that demo. In general, a shared web server may need the original hostname to choose the site, and HTTPS certificates are usually issued for names.
 
 A DNS answer has a **time to live (TTL)**, the amount of time it can be cached. The browser, operating system, and recursive resolver can each reuse applicable cached answers. This avoids repeating the full lookup for every visit. A cached address can remain in use until the TTL expires even if a record has changed. Static server addresses are convenient, and **Dynamic DNS** can update a record when its server's public address changes. [DNS caching and record TTLs](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.6)
@@ -379,6 +523,35 @@ An explicit port appears after the hostname, as in `http://localhost:8080`. With
 - `file:///C:/path/file.txt` identifies a local file on a Windows C drive. This scheme can access a file without connecting to a web server.
 
 For a web visit, the scheme determines how to communicate, DNS looks up the host, IP routes traffic to the destination, the transport and port identify the service endpoint, and the HTTP path selects the requested resource.
+
+### Put the Pieces Together
+
+Type `https://neetcode.io/courses` into a browser with nothing cached. Every step of the networking module happens before the first byte of the page arrives.
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant D as DNS resolver
+    participant S as neetcode.io server
+    B->>D: Address for neetcode.io?
+    D-->>B: IP address, with a TTL
+    B->>S: TCP SYN to port 443
+    S-->>B: SYN-ACK
+    B->>S: ACK, then the TLS handshake begins
+    S-->>B: Certificate for neetcode.io and key agreement
+    B->>S: GET /courses, encrypted
+    S-->>B: 200 OK with the HTML, encrypted
+    Note over B: Parse the HTML and request its scripts, styles, and images
+```
+
+| Step | Protocol | Covered in |
+| --- | --- | --- |
+| Turn the hostname into an address | DNS, usually over UDP | [[#How a DNS Lookup Works]] |
+| Open a reliable connection to port 443 | TCP | [[#The TCP Three-Way Handshake]] |
+| Check the server's identity and agree on keys | TLS | [[#HTTPS, TLS, and the NeverSSL Demo]] |
+| Ask for the page and read the status | HTTP | [[#Requests, Responses, and Endpoints]] |
+
+A second visit skips most of this. The address is cached, an open connection can be reused, and many of the page's files come from the browser cache or a CDN. HTTP/3 runs over QUIC, which carries the TLS handshake inside its own connection setup, so a new connection needs fewer round trips. [Using TLS to secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html)
 
 # APIs
 
@@ -412,6 +585,22 @@ HTTP is **stateless** at the message level. A request has a meaning of its own, 
 In the demo, entering the `http` form of the YouTube URL ends up on the secure site. **HTTP Strict Transport Security (HSTS)** lets a site declare that the browser must use HTTPS. After learning the policy over HTTPS, or getting it from a preload list, the browser can rewrite the URL locally before sending a request. A server-side redirect is a separate mechanism that sends a redirection response after receiving a request. Landing on HTTPS alone leaves both mechanisms possible. [HSTS specification](https://www.rfc-editor.org/rfc/rfc6797.html)
 
 ### Requests, Responses, and Endpoints
+
+On the wire, an HTTP/1.1 message is readable text: a start line, header fields, a blank line, and an optional body. The search from the walkthrough above would look roughly like this. HTTP/2 and HTTP/3 carry the same parts in a binary framing, which is why DevTools shows pseudo-headers such as `:path` there.
+
+```http
+GET /results?search_query=neetcode HTTP/1.1
+Host: www.youtube.com
+Accept: text/html
+Cookie: PREF=hl=en
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Encoding: br
+Cache-Control: no-cache, no-store
+
+<!DOCTYPE html>…
+```
 
 | Message Part | What It Tells the Receiver |
 | --- | --- |
@@ -576,6 +765,23 @@ Imagine rendering a video with five comments. Each comment card needs the commen
 | **Over-fetching** | A complete user record includes country, join date, and other fields the card never displays. The network carries those fields for every user fetched, and the client discards them. |
 | **Under-fetching** | A video endpoint provides the video, a comments endpoint gives comments, and a user endpoint supplies each author's name and image. The UI has to combine several calls, some of which depend on IDs from earlier responses. An endpoint that serves only one field per call produces an even larger fan-out. |
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant R as REST API
+    participant G as GraphQL API
+    C->>R: GET /videos/42
+    R-->>C: The whole video record
+    C->>R: GET /videos/42/comments
+    R-->>C: Five comments with author IDs
+    C->>R: GET /users/{id}, once per author
+    R-->>C: Five full user records
+    C->>G: POST /graphql with one query
+    G-->>C: Video, comments, and each author's name and image only
+```
+
+The REST client waits for each answer before it knows what to ask next, so the three steps cost at least three round trips, plus five user lookups unless it sends them in parallel. The GraphQL client describes the whole shape once. The server still has to load the same records, but it does so next to the data, where a lookup costs far less than a trip across the internet.
+
 A REST API can offer purpose-built representations, sparse fieldsets, or optional expansion. Each option needs a documented server contract. Repeatedly adding view-specific endpoints can make that contract harder to maintain. GraphQL makes field selection and following relationships part of the query interface.
 
 ### GraphQL and the SpaceX Explorer
@@ -678,6 +884,22 @@ message HelloReply {
 
 Generating the bindings produces client and server code around these definitions. The client supplies a `HelloRequest` to a stub method. The stub serializes it and sends it to the remote service. The server deserializes it, runs the handler implemented in the server's language, then serializes a `HelloReply` or returns an error. The `.proto` contract defines the shape of the exchange. The handler decides what greeting to produce. An RPC method name identifies an action, while a REST route identifies a resource and the HTTP method supplies the action. [Proto field numbers](https://protobuf.dev/programming-guides/proto3/#assigning-field-numbers) · [Protobuf Editions](https://protobuf.dev/editions/overview/) · [gRPC Python walkthrough](https://grpc.io/docs/languages/python/quickstart/)
 
+```mermaid
+sequenceDiagram
+    participant App as Client code
+    participant Stub as Generated stub
+    participant Srv as Server runtime
+    participant H as Your handler
+    App->>Stub: SayHello(HelloRequest(name="Ada"))
+    Stub->>Srv: Protobuf bytes on an HTTP/2 stream
+    Srv->>H: Decoded HelloRequest
+    H-->>Srv: HelloReply(message="Hello, Ada")
+    Srv-->>Stub: Protobuf bytes, then grpc-status 0 (OK)
+    Stub-->>App: HelloReply object
+```
+
+Only the two outer boxes are code you write. The generated stub and the server runtime handle encoding, the HTTP/2 stream, deadlines, and status codes, which is why the call looks local even though it can time out like any network request.
+
 | Paradigm | What the Client Specifies | Strength and Design Cost |
 | --- | --- | --- |
 | **REST** | A resource URL, HTTP method, and any parameters or content. | Familiar for public web APIs and can leverage ordinary HTTP caching. Different views can require custom representations or several requests. |
@@ -708,6 +930,8 @@ The teaching design starts with `createTweet(userId, content)`. An illustrative 
 | `likes` | A server-managed count initialized to zero. Like and unlike operations can change it after creation. |
 
 Old callers send only `userId` and `content`. A newly required `parentId` would invalidate those requests and make an ordinary tweet require a parent. Keeping `parentId` optional preserves the original behavior. Its presence signals a reply and its absence continues to create a standalone tweet. This is **backward compatibility**. Existing callers can keep sending the old request and relying on its established result as other callers adopt the feature.
+
+**A retried create can post twice.** If the response to `POST /tweet` is lost, the client cannot tell whether the tweet was created. Retrying blindly can publish it twice. A common remedy is an **idempotency key**. The client generates one ID for each logical action and sends it with every retry of that action. The server stores the first result under the key and returns that same result for a repeat. Stripe documents this pattern with an `Idempotency-Key` header. [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)
 
 ### Change a Public Contract Deliberately
 
@@ -749,6 +973,20 @@ GET /2/users/42/tweets?max_results=10
 GET /2/users/42/tweets?max_results=10&pagination_token=TOKEN_A
   -> data: next page, meta.next_token: TOKEN_B if another page exists
 ```
+
+### Offset and Cursor Pagination
+
+The two schemes in this lesson, `offset` and `limit` in the course's design and `pagination_token` in X's API, behave differently once data changes between requests. A cursor usually encodes the position of the last item returned, such as the `(created_at, id)` of the oldest tweet on the page. The next query asks for items strictly after that position in the sort order.
+
+| | Offset pagination | Cursor pagination |
+| --- | --- | --- |
+| **Request** | `?offset=20&limit=10` | `?limit=10&cursor=TOKEN` |
+| **How the server finds the page** | Counts past the first 20 items in the sort order | Seeks to the position in the token, using an index on the sort key |
+| **The list changes between pages** | A new tweet shifts everything down one place, so the next page repeats an item. A deletion skips one | The next page starts after the last item seen, so inserts and deletions elsewhere cause no repeats or gaps |
+| **Jump to page 250** | Supported | Not directly. Follow the tokens in order |
+| **Cost deep in a long list** | Grows with the offset, since skipped rows are still read | Stays about the same for every page |
+
+Offset paging suits short lists, admin tables, and pages a user can jump between. Feeds and timelines that grow while someone scrolls usually use cursors. Either way, the sort needs a unique tie-breaker such as the ID, or two tweets with the same timestamp can swap places between requests.
 
 ### Stripe's Expandable Customer Field
 
@@ -798,7 +1036,7 @@ The **request hit ratio** for a cache is `hits / (hits + misses)`. Multiply by 1
 In the lesson's simplified Twitter design, the application stores all tweets in a durable database and keeps some in a Redis-style key-value cache. `getTweet(id)` first looks up a key such as `tweet:42`. If the cache has the record, the app can return it immediately. On a miss it queries the database by ID, fills the cache with the result, and returns the tweet. The next read can reuse the copy. This is **cache-aside** because the application manages the lookup and fills. In **read-through** caching, the cache layer performs the backing-store fetch on a miss. [Microsoft Cache-Aside pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
 
 ```mermaid
-flowchart LR
+flowchart TB
     R["getTweet by ID"] --> A["Application"]
     A --> C{"Usable cache entry?"}
     C -->|Hit| T["Return tweet"]
@@ -817,6 +1055,29 @@ One celebrity's viral tweet can attract repeated reads while much of the total c
 | **Write-through** | Update the cache and backing store on the write path and acknowledge after both succeed. | A new tweet can be served from memory immediately after a successful write. Every write incurs the cost of both updates and can use cache space for records that nobody reads. |
 | **Write-back**, also called **write-behind** | Write to the cache first and flush the dirty data to the backing store asynchronously, for example periodically, on a threshold, or before discarding a dirty entry. | Tweet creation or an engagement update can return quickly and a subsequent cache read sees it. The database lags, and a failure before flush can lose acknowledged writes if the cache is volatile. |
 
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant C as Cache
+    participant D as Database
+    alt Write-around
+        A->>D: Insert the tweet
+        D-->>A: Committed
+        Note over C: No copy until a read misses
+    else Write-through
+        A->>C: Store the tweet
+        A->>D: Insert the tweet
+        D-->>A: Committed
+        Note over A: Acknowledge only after both succeed
+    else Write-back
+        A->>C: Store the tweet
+        C-->>A: Acknowledged while only the cache has it
+        C->>D: Flush later, often in a batch
+    end
+```
+
+The policies differ in who has the newest copy when the write is acknowledged. Write-around trusts the database alone, write-through keeps both in step, and write-back trusts the cache until it flushes.
+
 For a write-around **update or delete**, an existing cached copy needs an invalidation or a deliberate expiration policy. A common cache-aside sequence commits the database change and then invalidates the cached key. Removing the key before the database write can let a concurrent miss reload the old value. With write-through, the normal successful path aligns the two copies, but partial failures, out-of-order updates, and writers that bypass the cache still need handling. [Microsoft Cache-Aside pattern and update order](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [AWS write-through caching](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)
 
 In the simplified write-back scenario, a crash can erase a just-posted tweet before the durable store sees it. The instructor uses like or dislike activity as a hypothetical case where a product might accept more lag or some loss. That is a product decision about durability. If acknowledgement promises durability, the system needs a durable write path or durable buffering before it replies. The cache reaching capacity is only one possible flush trigger. An independent write-back process can flush while there is still room. [Redis on write-behind and consistency](https://redis.io/blog/cache-consistency-strategies/) · [Linux bcache write-back controls](https://docs.kernel.org/admin-guide/bcache.html)
@@ -833,8 +1094,66 @@ When a read miss finds a tweet in the database but the cache is full, insertion 
 | **LFU — Least Frequently Used** | The entry with the lowest recorded use count. | Store access counts along with the keys. Repeatedly requested entries stay. Unaged counters can keep formerly popular content long after its readership fades. |
 
 - **FIFO and LRU walkthrough.** Fill three slots with A, B, and C in that order. Read A and then insert D. FIFO evicts A because it was inserted first. In LRU, the read makes A most recent and B becomes least recent, so B goes. With no intervening reads, the policies would have picked the same victim.
-- **LRU diagram.** The written diagram uses a map for lookup and a doubly linked list for recency. Each key maps to its own list node. With the head at the most-recent end, its example order is `1 → 2 → 9 → 12`. Adding 13 to a full cache removes the tail, 12, and makes 13 the new head. A hit unlinks and moves that entry's node to the head. The map and list support constant-time lookup on average and constant-time relinking once the node is known.
+- **LRU structure.** An LRU cache uses a map for lookup and a doubly linked list for recency. Each key maps to its own list node. With the head at the most-recent end, its example order is `1 → 2 → 9 → 12`. Adding 13 to a full cache removes the tail, 12, and makes 13 the new head. A hit unlinks and moves that entry's node to the head. The map and list support constant-time lookup on average and constant-time relinking once the node is known.
 - **LFU walkthrough.** The recording gives X, Y, and Z counts of 10, 4, and 12. To admit A to the three-slot cache, evict Y and initialize A's count to zero in this example. If A gets no hits, it is the next eviction candidate. Real implementations need a tie rule and can use decay so that past traffic loses influence. Twitter's fast-moving interest is a reason to favor recency in the lesson's design, while an aged LFU policy also adapts. Redis uses approximate LRU and approximate LFU, with decay in the LFU counter. [Redis eviction policies](https://redis.io/docs/latest/develop/reference/eviction/)
+
+### Build an LRU Cache
+
+LRU needs two operations to be fast: find an entry by key, and find the entry used least recently. A hash map answers the first and a doubly linked list kept in recency order answers the second. Each map value points at its entry's list node, so a hit can unlink that node and move it to the head in constant time, and an eviction removes whatever node sits at the tail. The diagram shows the cache from the walkthrough above after 13 arrives and 12 leaves from the tail.
+
+```mermaid
+flowchart LR
+    M["Hash map from key to list node"] --> N13
+    M --> N1
+    M --> N2
+    M --> N9
+    subgraph L["Doubly linked list, most recent at the top"]
+        direction TB
+        H["Head"] <--> N13["13"] <--> N1["1"] <--> N2["2"] <--> N9["9"] <--> T["Tail"]
+    end
+```
+
+Python's `OrderedDict` already pairs a hash table with a linked list of its keys, so `move_to_end()` and `popitem(last=False)` give both operations directly. The example replays the FIFO and LRU walkthrough with three slots. [Python OrderedDict](https://docs.python.org/3/library/collections.html#collections.OrderedDict)
+
+```python
+from collections import OrderedDict
+
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        if capacity < 1:
+            raise ValueError("Capacity must be positive")
+        self._capacity = capacity
+        self._entries: OrderedDict[str, str] = OrderedDict()  # Least recent first.
+
+    def get(self, key: str) -> str | None:
+        if key not in self._entries:
+            return None                                       # A miss.
+        self._entries.move_to_end(key)                        # A hit becomes most recent.
+        return self._entries[key]
+
+    def put(self, key: str, value: str) -> str | None:
+        """Store the value and return the key evicted to make room, if any."""
+        self._entries[key] = value
+        self._entries.move_to_end(key)
+        if len(self._entries) > self._capacity:
+            evicted, _ = self._entries.popitem(last=False)    # The least recent.
+            return evicted
+        return None
+
+    def keys(self) -> list[str]:
+        return list(self._entries)                            # Least recent first.
+
+
+cache = LRUCache(3)
+for key in "ABC":
+    assert cache.put(key, f"tweet {key}") is None
+assert cache.get("A") == "tweet A"       # A is now the most recent.
+assert cache.put("D", "tweet D") == "B"  # So B, not A, is evicted.
+assert cache.keys() == ["C", "A", "D"] and cache.get("B") is None
+```
+
+Delete the `move_to_end()` call in `get()` and the same calls evict A instead, which is FIFO. A read no longer changes the order, so the cache only remembers insertion. An interviewer may ask for the list without `OrderedDict`. The structure is the same, and sentinel head and tail nodes spare every insertion and removal from special-casing an empty list.
 
 ## CDNs
 
@@ -845,6 +1164,19 @@ A **content delivery network (CDN)** distributes delivery across edge servers ne
 The course's map places one origin in Europe and edge locations around the world. A viewer far from the origin could use a nearby edge to fetch the same Eiffel Tower photo as viewers elsewhere. A deployment may have hundreds of locations or more, and an edge **point of presence (PoP)** can contain multiple servers. The course compares this to bananas grown in an exporting country such as Ecuador and stocked in local grocery stores. Many customers can use nearby stock while the original producer stays in one place.
 
 The selected edge is usually close in **network latency**, which depends on routing and connectivity as well as geography. An edge hit reduces travel time, origin bandwidth, and work at the origin. Serving requests from several edge locations also adds throughput. If an edge fails, the network can route around it. The replacement location still needs a usable copy or a working upstream path. Cached public assets can stay available during some upstream failures, while a cold miss or an authenticated operation can still depend on the origin. Some providers put regional caches between edge locations and the origin, so an edge miss can be filled upstream without going all the way to the origin. [CloudFront delivery and regional edge caches](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html) · [CloudFront origin failover](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html)
+
+```mermaid
+flowchart TB
+    U1["Viewer in Tokyo"] --> E1["Tokyo edge"]
+    U2["Viewer in Osaka"] --> E2["Osaka edge"]
+    U3["Viewer in Paris"] --> E3["Paris edge"]
+    E1 -->|"Miss"| RC["Regional cache in Asia"]
+    E2 -->|"Miss"| RC
+    RC -->|"Miss"| O["Origin in Europe"]
+    E3 -->|"Miss"| O
+```
+
+The Eiffel Tower photo crosses from Europe to Asia once, to fill the regional cache. After that, both Japanese edges can fill from a cache in their own region, and each viewer's request travels only as far as the nearest edge that has a fresh copy.
 
 ### Push and Pull CDN Walkthrough
 
@@ -878,7 +1210,7 @@ sequenceDiagram
     end
 ```
 
-The push figure places distribution before the viewer request, despite its caption describing a cold cache. That cold-first-request sequence belongs to the pull figure. In a pull CDN the edge acts on the viewer's behalf, going upstream on a miss and filling the cache for later matching requests. A popular account may warm the cache in one region without consuming space in a region where nobody requests its photo. Proactive prefetch can also warm selected assets in a pull-based system. Warming can take time, and later requests can still miss if the rollout is incomplete, the entry expires or is evicted, or the request maps to a different variant. [Alibaba Cloud CDN prefetch](https://www.alibabacloud.com/help/en/cdn/user-guide/refresh-and-prefetch-resources) · [Cloud CDN caching and eviction](https://docs.cloud.google.com/cdn/docs/caching)
+Only the pull branch has a cold first request. In the push branch the copy is already at the edge when the first viewer asks. In a pull CDN the edge acts on the viewer's behalf, going upstream on a miss and filling the cache for later matching requests. A popular account may warm the cache in one region without consuming space in a region where nobody requests its photo. Proactive prefetch can also warm selected assets in a pull-based system. Warming can take time, and later requests can still miss if the rollout is incomplete, the entry expires or is evicted, or the request maps to a different variant. [Alibaba Cloud CDN prefetch](https://www.alibabacloud.com/help/en/cdn/user-guide/refresh-and-prefetch-resources) · [Cloud CDN caching and eviction](https://docs.cloud.google.com/cdn/docs/caching)
 
 For an updated picture, pointing the profile at a new versioned URL lets both the edge and browser request the new object immediately when they see the new URL. If the URL stays the same, expiry and revalidation refresh the copy, or the operator can request a CDN invalidation for an earlier update. Browser caches follow their own policy. Teams often deploy the application to the origin and configure the CDN's cache rules, asset publishing, and invalidations alongside it. [CloudFront file versioning](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html) · [Cloud CDN cache invalidation](https://docs.cloud.google.com/cdn/docs/cache-invalidation-overview)
 
@@ -950,15 +1282,26 @@ A **CDN** is a reverse proxy when the site's hostname sends viewers to its edge.
 
 When one application server reaches capacity, run multiple instances of the same API and let the load balancer select a backend for each request or flow. This is **horizontal scaling**. The public endpoint stays stable as backends join or leave. If a health check detects a failing backend, the balancer can send new traffic to healthy members. The surviving instances need spare capacity, and an in-flight request or an established connection can still fail. The simple replica design works when any eligible backend can handle a request. In REST, statelessness means the request carries the context required to process it. An implementation can store durable application data separately and still use local caches as an optimization. [Fielding's REST constraints](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm#sec_5_1_3) · [Google Cloud health checks](https://docs.cloud.google.com/load-balancing/docs/health-check-concepts)
 
+```mermaid
+flowchart TB
+    C["Clients use one address, api.example.com"] --> LB["Load balancer"]
+    LB --> A["Server A, healthy"]
+    LB --> B["Server B, healthy"]
+    LB -.->|"Health check failed: no new requests"| X["Server C"]
+    A --> DB[("Shared database")]
+    B --> DB
+    X --> DB
+```
+
 | Selection Strategy | Walkthrough | When It Works Well |
 | --- | --- | --- |
-| **Round robin** | In order, the five arrivals labeled 6, 7, 8, 9, and 10 go to A, B, C, A, and B. The next arrival goes to C. The labels in the figure stand for client IPs, but position in the cycle determines the destination. | Backends have comparable capacity and the requests cost roughly the same. Equal request counts can still leave unequal work in progress. |
-| **Weighted round robin** | With weights `10:5:5` or `2:1:1`, A gets about 50% of selections, B and C about 25% each. The figure sends 6 and 7 to A, 8 to B, and 9 to C. Over eight selections the intended split is four, two, and two. Implementations can interleave the choices while preserving the proportions. | Backends have different effective capacity. Weight according to the workload's limiting resources, such as CPU, memory, disk, or network. The weights express configured capacity while each backend's live load can vary. |
+| **Round robin** | In order, the five arrivals labeled 6, 7, 8, 9, and 10 go to A, B, C, A, and B. The next arrival goes to C. The labels stand for client IPs, but position in the cycle determines the destination. | Backends have comparable capacity and the requests cost roughly the same. Equal request counts can still leave unequal work in progress. |
+| **Weighted round robin** | With weights `10:5:5` or `2:1:1`, A gets about 50% of selections, B and C about 25% each. One valid schedule sends 6 and 7 to A, 8 to B, and 9 to C. Over eight selections the intended split is four, two, and two. Implementations can interleave the choices while preserving the proportions. | Backends have different effective capacity. Weight according to the workload's limiting resources, such as CPU, memory, disk, or network. The weights express configured capacity while each backend's live load can vary. |
 | **Least connections** | A first request is slow and still ties up A after B's shorter request finishes. If B is now idle and is the least-connected eligible server, send the next connection to B. | Connection count is a reasonable measure of in-flight work, especially when durations vary. If connections carry very different traffic volumes or multiplex many requests, outstanding-request counts may be a better signal. |
 | **Location-based routing** | With A in Asia, B in Europe, and C in North America, a policy can map clients to the corresponding region using an estimate of user location. | A regional choice can shorten the network path. Latency-based routing uses measured network paths, which can favor a physically farther region. |
 | **Hash-based selection** | Hash a stable request attribute such as a client IP, user ID, or resource key to choose a backend. Repeating that key can reuse a warm backend cache when the mapping is stable. | The system benefits from affinity. The key and membership-change policy determine which requests stay together. |
 
-The written shopping example illustrates why load varies at peak traffic. A browse, a filtered search, a cart update, a payment, and a subscription can all cost different amounts. Its diagram has three active checkouts on A, one subscription on C, and an idle B, so arrival 10 goes to B if all three are eligible. The prose picks C, which would fit a different state where C has the fewest connections among eligible backends. If A, B, and C serve different endpoints, route the request to its service pool first and compare active connections only among replicas in that pool. NGINX's `least_conn` also accounts for weights and uses weighted round robin to break ties. [NGINX upstream groups and least connections](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#least_conn) · [AWS load-balancing algorithms](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf04-bp04.html)
+Shopping traffic at a peak shows why equal request counts can mean unequal load. A browse, a filtered search, a cart update, a payment, and a subscription all cost different amounts. Suppose A holds three active checkouts, C holds one subscription, and B is idle. Least connections sends arrival 10 to B. If B were ineligible, C would win with one connection against A's three. If A, B, and C serve different endpoints, route the request to its service pool first and compare active connections only among replicas in that pool. NGINX's `least_conn` also accounts for weights and uses weighted round robin to break ties. [NGINX upstream groups and least connections](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#least_conn) · [AWS load-balancing algorithms](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf04-bp04.html)
 
 Region selection and backend selection can happen at different points. A Route 53 latency policy can answer DNS with a regional load balancer's address using latency data. That regional balancer can then choose a healthy backend. The geographic rule in the lesson is a simpler policy, and an IP location is an estimate. [Route 53 routing policies](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/traffic-policies.html) · [Route 53 latency-based routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html)
 
@@ -968,10 +1311,21 @@ Region selection and backend selection can happen at different points. A Route 5
 | --- | --- | --- |
 | **Inputs** | TCP or UDP flow information, commonly the protocol, source and destination IP addresses, and ports. IP addresses come from Layer 3 and can be used alongside Layer 4 fields. | Parsed HTTP information such as hostname, path, method, headers, or query parameters. Body inspection depends on the product and its configuration. |
 | **Unit of routing** | Typically a connection or flow. An established TCP flow stays on its selected backend. | An HTTP request can be routed to a matching backend pool. Several requests can share an existing upstream connection. |
-| **Example** | Distribute connections for one host and TCP port among instances of the same service. | Route `/tweets` to tweet servers, `/users` to the user/profile service, and `/auth` to authentication. In the figure, requests 6 and 7 go to tweets, 9 goes to user tasks, and 8 goes to auth. |
+| **Example** | Distribute connections for one host and TCP port among instances of the same service. | Route `/tweets` to tweet servers, `/users` to the user/profile service, and `/auth` to authentication. Requests 6 and 7 for `/tweets` go to the tweet pool, 8 for `/auth` to authentication, and 9 for `/users` to the user service. |
 | **Processing cost** | Flow routing can skip HTTP parsing and can pass encrypted application traffic through. | Parsing, rules, and TLS termination can add work. A balancer needs access to plaintext HTTP to route on its contents. |
 
-The video's Layer 4 packet rewrite is one possible implementation. A transport proxy can maintain separate downstream and upstream connections, and a passthrough balancer can preserve packet addresses and let the backend reply directly. Some Layer 4 products terminate TLS and continue routing at the transport layer. On the Layer 7 path, client-side and backend-side connections are separate. Connection reuse and multiplexing let several requests share the same backend connection. The usual trade-off is less processing for transport routing and more routing context for application routing. Actual latency and throughput depend on the implementation, connection handling, and workload. [Google Cloud proxy and passthrough modes](https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview) · [AWS Network Load Balancer flow selection](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/) · [AWS transport listeners and TLS](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#listener-configuration) · [AWS HTTP connection handling](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html) · [AWS application listener rules](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html)
+```mermaid
+flowchart LR
+    C["Clients"] --> L7["Layer 7 balancer reads the path"]
+    L7 -->|"/tweets"| T["Tweet service pool"]
+    L7 -->|"/users"| U["User service pool"]
+    L7 -->|"/auth"| A["Auth service pool"]
+    C2["Clients"] --> L4["Layer 4 balancer reads IPs and ports"]
+    L4 -->|"Whole connection"| P1["API server 1"]
+    L4 -->|"Whole connection"| P2["API server 2"]
+```
+
+Rewriting packet addresses on the way through is one way to build a Layer 4 balancer. A transport proxy can maintain separate downstream and upstream connections, and a passthrough balancer can preserve packet addresses and let the backend reply directly. Some Layer 4 products terminate TLS and continue routing at the transport layer. On the Layer 7 path, client-side and backend-side connections are separate. Connection reuse and multiplexing let several requests share the same backend connection. The usual trade-off is less processing for transport routing and more routing context for application routing. Actual latency and throughput depend on the implementation, connection handling, and workload. [Google Cloud proxy and passthrough modes](https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview) · [AWS Network Load Balancer flow selection](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/) · [AWS transport listeners and TLS](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#listener-configuration) · [AWS HTTP connection handling](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html) · [AWS application listener rules](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html)
 
 ### Keeping the Entry Point Available
 
@@ -1011,20 +1365,83 @@ Treat the output of a hash function as a **fixed circular space**. In the lesson
 2. Find the first token equal to or greater than the key position. A binary search over the sorted tokens implements the clockwise lookup. If the key is beyond the last token, wrap to the first. In the lesson's convention an exact hit belongs to the node at that token.
 3. Keep the hash function and surviving token positions stable as membership changes. With one token per node, each node owns the interval from just after its predecessor up to and including its own token.
 
-Place node 0 at 0°, node 1 at 120°, and node 2 at 240°. A key hashed to 100° reaches node 1. A key at 200° reaches node 2. A key at 300° wraps around and reaches node 0. The written diagram labels example clients 9, 10, and 11 as belonging to nodes 0, 1, and 2 respectively. The labels illustrate the assignments, so they can represent any hash values in the nodes' respective intervals.
+Place node 0 at 0°, node 1 at 120°, and node 2 at 240°. A key hashed to 100° reaches node 1. A key at 200° reaches node 2. A key at 300° wraps around and reaches node 0. In the course's drawing, clients 9, 10, and 11 belong to nodes 0, 1, and 2 respectively. Those labels stand for any hash values in the nodes' respective intervals.
+
+```mermaid
+flowchart TB
+    N0(["Node 0 at 0°"]) -->|"Clockwise: keys in 1°–120° go to node 1"| N1(["Node 1 at 120°"])
+    N1 -->|"Keys in 121°–240° go to node 2"| N2(["Node 2 at 240°"])
+    N2 -->|"Keys in 241°–359° wrap around to node 0"| N0
+    K1["Key at 100°"] -.-> N1
+    K2["Key at 200°"] -.-> N2
+    K3["Key at 300°"] -.-> N0
+```
 
 | Membership Change | Interval That Changes Owner | Effect on Existing Assignments |
 | --- | --- | --- |
 | **Remove node 2 at 240°** | The interval `(120°, 240°]` passes to node 0, the next clockwise survivor. | Clients 9 and 10 stay at nodes 0 and 1. Client 11 now goes to node 0. Node 0 owns two-thirds of the circle and node 1 one-third. With evenly spread hashes, those are the expected shares of distinct keys. |
 | **Add node 3 at 180° to the original three-node ring** | Only `(120°, 180°]` transfers from node 2 to node 3. For example, a key at 160° changes owner while a key at 200° stays with node 2. | Node 3 receives a slice of the old owner's range. The original positions of the other nodes stay fixed, so their other keys keep their assignments. |
 
-The written lesson suggests that the ring size `M` is often the server count. The ring's coordinate range stays fixed, as the recording's 360-position example shows. `hash(key) % M` can map a nonnegative result into a fixed range when one is needed, or the hash's native output can supply the whole range. The modulo step bounds the result. Computing the hash safely depends on its implementation, and the spread depends on hash quality, token placement, and request patterns. Cryptographic SHA is one option mentioned in the video. Consistent routing can also use a non-cryptographic hash, such as the xxHash Envoy uses by default to place host tokens. [Dynamo's fixed circular hash space](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) · [Envoy ring hash configuration](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/load_balancing_policies/ring_hash/v3/ring_hash.proto)
+The ring's size `M` is not the server count. Its coordinate range stays fixed as servers come and go, as in the 360-position example, and that fixed range is what spares the other keys when one server leaves. `hash(key) % M` can map a nonnegative result into a fixed range when one is needed, or the hash's native output can supply the whole range. The modulo step bounds the result. Computing the hash safely depends on its implementation, and the spread depends on hash quality, token placement, and request patterns. Cryptographic SHA is one option mentioned in the video. Consistent routing can also use a non-cryptographic hash, such as the xxHash Envoy uses by default to place host tokens. [Dynamo's fixed circular hash space](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) · [Envoy ring hash configuration](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/load_balancing_policies/ring_hash/v3/ring_hash.proto)
 
 ### Virtual Nodes and Uneven Load
 
 The two-thirds share after node 2 leaves shows that low reassignment and even load are different properties. A single token can leave long intervals owned by one server, and all of a departed node's interval goes to its successor in the one-token model. The recording suggests giving a new server several positions around the circle to spread its effect. In practice these **virtual nodes** are tokens that point back to the same physical backend. A new backend can take several small slices from different owners. Removing a backend with tokens across the ring can spread its old intervals across several survivors. For unequal backend capacity, a larger backend can receive a larger share of tokens. [Dynamo virtual nodes, section 4.2](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) · [Envoy ring placement and weights](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers.html#ring-hash)
 
 With a well-balanced ring of equally weighted nodes and uniformly distributed keys, removing one of `N` nodes typically moves about `1/N` of keys. Adding one to a pool of `N` typically moves about `1/(N + 1)` to the newcomer. Those are estimates for balanced ownership. A hot key is still routed to one owner under the basic algorithm, and a cold cache on the new owner can create a temporary burst of misses. Routers must share the same key encoding, hash, and current token map if they are expected to agree on ownership. [Original consistent hashing paper](https://people.csail.mit.edu/karger/Papers/web.pdf) · [Dynamo partitioning and membership](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5)
+
+### Build a Hash Ring
+
+A ring is a sorted list of tokens and a binary search. Each node places 100 virtual tokens by hashing its name with a counter. A lookup hashes the key and takes the first token at or after it, wrapping past the end to the first token. The hash comes from `hashlib` because Python's built-in `hash()` of a string changes from one process to the next, and every router must agree on every position. [Python hashlib](https://docs.python.org/3/library/hashlib.html) · [Python bisect](https://docs.python.org/3/library/bisect.html)
+
+```python
+from bisect import bisect_left
+from hashlib import sha256
+
+
+def position(text: str) -> int:
+    """A stable spot on a ring of 2**32 positions, the same in every process."""
+    return int.from_bytes(sha256(text.encode()).digest()[:4], "big")
+
+
+class HashRing:
+    def __init__(self, nodes: list[str], vnodes: int = 100):
+        self._vnodes = vnodes
+        self._tokens: list[tuple[int, str]] = []  # (position, node), kept sorted.
+        for node in nodes:
+            self.add(node)
+
+    def add(self, node: str) -> None:
+        self._tokens += [(position(f"{node}#{i}"), node) for i in range(self._vnodes)]
+        self._tokens.sort()
+
+    def remove(self, node: str) -> None:
+        self._tokens = [token for token in self._tokens if token[1] != node]
+
+    def owner(self, key: str) -> str:
+        if not self._tokens:
+            raise LookupError("The ring has no nodes")
+        i = bisect_left(self._tokens, (position(key), ""))  # First token at or after the key.
+        return self._tokens[i % len(self._tokens)][1]      # Past the last token, wrap to the first.
+
+
+keys = [f"user:{n}" for n in range(10_000)]
+ring = HashRing(["cache-a", "cache-b", "cache-c"])
+before = {key: ring.owner(key) for key in keys}
+
+ring.remove("cache-c")
+moved = [key for key in keys if ring.owner(key) != before[key]]
+assert all(before[key] == "cache-c" for key in moved)  # Only c's keys changed owner.
+assert len(moved) == 3_218                             # About a third of 10,000.
+
+by_modulo = [key for key in keys if position(key) % 3 != position(key) % 2]
+assert len(by_modulo) == 6_603                         # Modulo would move two-thirds.
+
+ring.add("cache-c")
+assert all(ring.owner(key) == before[key] for key in keys)  # c gets its keys back.
+```
+
+With three nodes, cache-c owned 3,218 of the 10,000 keys, and removing it moved exactly those keys. Modulo routing over the same hashes would have moved 6,603, including keys whose servers never changed. Adding cache-c back restores every original assignment, because its tokens land in the same places. Try `vnodes=1` to see the uneven shares from the previous section return.
 
 ### Where Consistent Routing Pays Off
 
@@ -1044,7 +1461,7 @@ With a well-balanced ring of equally weighted nodes and uniformly distributed ke
 
 ### B+ Trees and Indexes
 
-A **B+ tree** is a balanced search tree with high fan-out. An internal node with $m$ children uses $m-1$ separators to route a search. With many children per page, a lookup can descend through fewer levels and visit fewer pages than a binary tree with the same number of entries. Internal nodes hold separators and child pointers. Leaf nodes hold the data entries in key order, and links between leaves let a range scan continue without descending from the root again. A classical B-tree can also keep records or record pointers in internal nodes. [Douglas Comer's B-tree and B+ tree descriptions](https://khoury.northeastern.edu/home/pandey/courses/cs7270/fall25/papers/trees/p121-comer.pdf#page=10)
+A **B+ tree** is a balanced search tree with high fan-out. An internal node with *m* children uses *m* − 1 separators to route a search. With many children per page, a lookup can descend through fewer levels and visit fewer pages than a binary tree with the same number of entries. Internal nodes hold separators and child pointers. Leaf nodes hold the data entries in key order, and links between leaves let a range scan continue without descending from the root again. A classical B-tree can also keep records or record pointers in internal nodes. [Douglas Comer's B-tree and B+ tree descriptions](https://khoury.northeastern.edu/home/pandey/courses/cs7270/fall25/papers/trees/p121-comer.pdf#page=10)
 
 ```mermaid
 flowchart TD
@@ -1061,7 +1478,7 @@ For a phone book, an index on name supports lookups by name and ordered scans, s
 
 ### Tables, Keys, and Joins
 
-In the lesson, Alice and Bob are rows in `People`, and addresses are rows in `Homes`. The diagram pairs Alice's `123-456-7890` with `134 Vine St` and Bob's `123-456-7891` with `1933 Ingram Road`. A **primary key** uniquely identifies a row and can consist of one or several columns. People may share a name, so the diagram uses the phone number as the key. Use a stable person ID when real phone numbers can change, be shared, or be reassigned. Phone numbers are identifiers, so the example below uses text to preserve punctuation, leading zeros, or an international prefix. A `varchar` column accepts strings up to the declared length.
+In the lesson, Alice and Bob are rows in `People`, and addresses are rows in `Homes`. Alice's `123-456-7890` pairs with `134 Vine St` and Bob's `123-456-7891` with `1933 Ingram Road`. A **primary key** uniquely identifies a row and can consist of one or several columns. People may share a name, so the diagram uses the phone number as the key. Use a stable person ID when real phone numbers can change, be shared, or be reassigned. Phone numbers are identifiers, so the example below uses text to preserve punctuation, leading zeros, or an international prefix. A `varchar` column accepts strings up to the declared length.
 
 ```sql
 CREATE TABLE people (
@@ -1079,7 +1496,20 @@ FROM people AS p
 JOIN homes AS h ON h.phone_number = p.phone_number;
 ```
 
-The **foreign key** checks that each home's phone number refers to an existing person. The written sample declares only a foreign key on `Homes.PhoneNumber`, so it allows duplicate references and a nullable reference. The primary key in the version above makes the reference unique and non-null. Each home row then belongs to exactly one person, and each person can have zero or one home row. Requiring a home for every person needs an additional invariant or a schema that stores a required address on the person row. The **inner join** returns the two matching name and address pairs and omits any person without a home record. A `LEFT JOIN` from `people` would retain such a person with a null address in the result. [PostgreSQL primary and foreign key constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [PostgreSQL join examples](https://www.postgresql.org/docs/current/tutorial-join.html)
+```mermaid
+erDiagram
+    PEOPLE ||--o| HOMES : "has at most one"
+    PEOPLE {
+        varchar phone_number PK
+        varchar name
+    }
+    HOMES {
+        varchar phone_number PK, FK
+        varchar address
+    }
+```
+
+The **foreign key** checks that each home's phone number refers to an existing person. A foreign key alone would still let two homes name the same person and let a home name nobody, since the column could repeat or be null. Making the same column the primary key of `homes` makes the reference unique and non-null. Each home row then belongs to exactly one person, and each person can have zero or one home row. Requiring a home for every person needs an additional invariant or a schema that stores a required address on the person row. The **inner join** returns the two matching name and address pairs and omits any person without a home record. A `LEFT JOIN` from `people` would retain such a person with a null address in the result. [PostgreSQL primary and foreign key constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [PostgreSQL join examples](https://www.postgresql.org/docs/current/tutorial-join.html)
 
 ### ACID and the Bank Transfer
 
@@ -1093,6 +1523,30 @@ A **transaction** groups operations into a unit. For example, `BEGIN`, two balan
 | **Durability** | Once a durable commit is acknowledged, the two balance changes survive a crash within the database's durability guarantees. Until commit, the application has no durable transfer to rely on. |
 
 The isolation walkthrough adds a separate $200 deposit to Alice. If it reads the transfer's uncommitted $500 balance, writes $700, and commits, it has depended on a **dirty read**. If the transfer aborts, the correct result for the deposit alone is $1,200 for Alice and $500 for Bob. If both transactions succeed, Alice ends with $700 and Bob with $1,000 in either serial order for these updates. A database can prevent the dirty read through visibility rules that expose committed versions, and conflicting writes may wait or require a retry. PostgreSQL's default **Read Committed** prevents dirty reads while still allowing, for example, a **nonrepeatable read**, where a second read sees a committed change, or a **phantom**, where running a predicate again returns a changed set of rows. Those are distinct from full serializability. [PostgreSQL isolation levels and anomalies](https://www.postgresql.org/docs/current/transaction-iso.html)
+
+```mermaid
+sequenceDiagram
+    participant T1 as Transfer
+    participant DB as Database
+    participant T2 as Deposit
+    T1->>DB: BEGIN, set Alice to 500, not yet committed
+    T2->>DB: Read Alice's balance
+    DB-->>T2: 500, an uncommitted value
+    T2->>DB: Set Alice to 700 and COMMIT
+    T1->>DB: ROLLBACK
+    Note over DB: Alice keeps 700, but the right balance is 1,200
+```
+
+The diagram shows what a database that allowed dirty reads could do. Each isolation level rules out more of these anomalies, at the cost of more waiting or more transactions that must retry. A **serialization anomaly** is a result that no serial order of the same transactions could have produced.
+
+| Isolation level | Dirty read | Nonrepeatable read | Phantom read | Serialization anomaly |
+| --- | --- | --- | --- | --- |
+| Read Uncommitted | Allowed by the standard. PostgreSQL never allows it | Possible | Possible | Possible |
+| Read Committed | Prevented | Possible | Possible | Possible |
+| Repeatable Read | Prevented | Prevented | Allowed by the standard. PostgreSQL prevents it | Possible |
+| Serializable | Prevented | Prevented | Prevented | Prevented |
+
+PostgreSQL, Oracle, and SQL Server default to Read Committed, and MySQL's InnoDB defaults to Repeatable Read. When the default is too weak for one transaction, raise the level for that transaction or lock the rows it depends on, for example a transfer that checks a balance before writing it. [MySQL transaction isolation levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
 
 Durable commits, constraint checks, and stronger isolation can cost I/O, index lookups, coordination, or retries. A foreign-key check can use an index on the referenced key instead of scanning both tables. Redis illustrates a different trade-off. It serves working data from RAM and can run with persistence disabled, with snapshots, or with an append-only file. Its crash-loss window depends on the configuration. Memory residency alone says little about the guarantees of an acknowledged write. [PostgreSQL foreign keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) · [Redis persistence modes](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
 
@@ -1109,7 +1563,7 @@ Durable commits, constraint checks, and stronger isolation can cost I/O, index l
 | **Wide-column** | Model around a partition or row key and the slices the application will read. High write throughput and efficient keyed reads can fit event, telemetry, messaging, or search-related workloads. The usefulness of a query depends on the keys and clustering order. | The written example groups temperatures by location and time. In Cassandra, a practical CQL table can use `(location_id, day)` as the partition key and `observed_at` as a clustering column, with `temperature` as a regular column. This supports a day or time-range lookup for one location and limits growth of one location's partition. Google Bigtable organizes data around sorted row keys and column families. [Cassandra query-driven modeling](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) · [Bigtable storage model](https://docs.cloud.google.com/bigtable/docs/overview) |
 | **Graph** | Nodes describe entities. Typed relationships connect them, can have direction, and may carry properties. Traverse one or more hops to answer relationship queries. | The diagram shows Justin's friendship edges to Anna and Marner. Anna likes books, while Marner and Justin like movies. Traverse a friendship edge and then a likes edge to find friends' interests. The video uses a directed social follow graph where A can follow B without B following A. A two-hop traversal can discover friends of friends or mutual connections. [Neo4j nodes and relationships](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) |
 
-Cassandra's time-series example in the article draws each timestamp as if it were a new column. Modern CQL can express the same access pattern as sorted rows within the partition, with the timestamp as a clustering value. A wide-column database can serve fast reads when they match its key design. An analytical columnar warehouse such as BigQuery physically organizes columns to scan selected fields across many records. These are different design choices. [Cassandra query-driven modeling](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) · [BigQuery columnar storage](https://docs.cloud.google.com/bigquery/docs/storage_overview)
+Older descriptions of Cassandra draw each timestamp in a time series as if it were a new column. Modern CQL can express the same access pattern as sorted rows within the partition, with the timestamp as a clustering value. A wide-column database can serve fast reads when they match its key design. An analytical columnar warehouse such as BigQuery physically organizes columns to scan selected fields across many records. These are different design choices. [Cassandra query-driven modeling](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) · [BigQuery columnar storage](https://docs.cloud.google.com/bigquery/docs/storage_overview)
 
 Graph data can also live in relational tables. For example, people, addresses, and cities can be joined by IDs, and a follow table can store pairs of users. Multi-hop queries can then use repeated joins or recursion. A graph model exposes the relationships directly, which is especially useful when exploring several kinds of connections, such as friends, likes, comments, or shares. The value depends on the query shape and workload. [PostgreSQL join examples](https://www.postgresql.org/docs/current/tutorial-join.html) · [Neo4j graph modeling](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/)
 
@@ -1121,12 +1575,34 @@ Graph data can also live in relational tables. For example, people, addresses, a
 
 ### Follow a Write Through the Replicas
 
-Consider one leader and two followers, all holding the same logical data. The application sends a write to the leader and can direct a read to an eligible node. The two diagrams illustrate different acknowledgement paths.
+Consider one leader and two followers, all holding the same logical data. The application sends a write to the leader and can direct a read to an eligible node. The diagram follows one new follower through both acknowledgement paths, with node 1 as the leader and node 2 as a follower.
 
-| Diagram | Message Order | What a Reader Can Observe |
+```mermaid
+sequenceDiagram
+    participant W as Writer
+    participant N1 as Node 1, leader
+    participant N2 as Node 2, follower
+    participant R as Reader
+    alt Eventual consistency
+        W->>N1: Follow, count 10 becomes 11
+        N1-->>W: OK
+        R->>N2: Read the count
+        N2-->>R: 10, stale
+        N1->>N2: Replicate 11 shortly after
+    else Strict consistency
+        W->>N1: Follow, count 10 becomes 11
+        N1->>N2: Replicate 11
+        N2-->>N1: Applied
+        N1-->>W: OK
+        R->>N2: Read the count
+        N2-->>R: 11
+    end
+```
+
+| Path | Message Order | What a Reader Can Observe |
 | --- | --- | --- |
 | **Eventual consistency** | The client writes to node 1. Node 1 acknowledges the write before node 2 is required to receive or apply it. Node 2 catches up afterward. | A request to a lagging follower can see the previous follower count after the leader has accepted a new follow. More replicas can serve timeline and profile reads. The single leader still receives every write. |
-| **Strict consistency** | Node 1 copies the change to node 2 and waits for an acknowledgement before replying to the client. | The diagram assumes the replica has applied the change and is eligible to serve the later read. Waiting for a particular acknowledgement is one component of the guarantee. Read routing, apply state, and failover determine what clients can observe. |
+| **Strict consistency** | Node 1 copies the change to node 2 and waits for an acknowledgement before replying to the client. | The diagram assumes the replica has applied the change before it acknowledges and is eligible to serve the later read. Waiting for a particular acknowledgement is one component of the guarantee. Read routing, apply state, and failover determine what clients can observe. |
 
 This architecture works for both relational and nonrelational systems. An acknowledgement that the log arrived or was flushed can precede replay of that log. A guarantee such as **read your writes** can instead route a particular read to the leader or wait for an eligible replica to reach the needed position. In PostgreSQL, `remote_apply` waits until the configured synchronous standbys have replayed the commit and it is visible to their queries. [PostgreSQL synchronous commit modes](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT)
 
@@ -1136,26 +1612,65 @@ This architecture works for both relational and nonrelational systems. An acknow
 
 ### One Leader and Read Replicas
 
-The client in the diagrams represents the application's database connection. It sends writes to the **leader**, also called the **primary**. It can send reads to the leader or to eligible **followers**, also called **standbys** or **read replicas**. The leader ships changes to followers. Some engines can cascade replication through a follower to other followers. Application writes still go through the designated writer, which establishes the stream of changes. Accepting independent writes at a follower in this design would leave the other copies without a way to incorporate them. [PostgreSQL standby and cascading replication](https://www.postgresql.org/docs/current/warm-standby.html)
+The client here is the application's database connection. It sends writes to the **leader**, also called the **primary**. It can send reads to the leader or to eligible **followers**, also called **standbys** or **read replicas**. The leader ships changes to followers. Some engines can cascade replication through a follower to other followers. Application writes still go through the designated writer, which establishes the stream of changes. Accepting independent writes at a follower in this design would leave the other copies without a way to incorporate them. [PostgreSQL standby and cascading replication](https://www.postgresql.org/docs/current/warm-standby.html)
+
+```mermaid
+flowchart TB
+    W["Application writes"] --> L[("Leader")]
+    R["Application reads"] --> L
+    R --> F1[("Follower 1")]
+    R --> F2[("Follower 2")]
+    L -->|"Stream of changes"| F1
+    L -->|"Stream of changes"| F2
+```
+
+[[#Follow a Write Through the Replicas]] traces one write through the asynchronous and synchronous paths compared below.
 
 | Mode | Client 1 Writes to the Leader | Client 2 Reads From the Follower | Trade-Off |
 | --- | --- | --- | --- |
 | **Asynchronous** | The leader can acknowledge after the required local commit without waiting for the follower. Replication often streams changes continuously. | A query arriving before replay can return the old value. | Lower acknowledgement latency and fewer remote dependencies. If the leader fails, an eligible replacement may lack some acknowledged changes. |
-| **Synchronous** | The leader waits for the configured standby acknowledgement before replying. A distant standby adds network latency, and a missing required acknowledgement can block commits. | The figure's up-to-date read assumes the serving follower has applied the commit. An acknowledgement for receiving or flushing the log can arrive before the change is queryable. | A suitably acknowledged copy improves failover durability. The wait depends on which standbys must respond and what they must confirm. |
+| **Synchronous** | The leader waits for the configured standby acknowledgement before replying. A distant standby adds network latency, and a missing required acknowledgement can block commits. | A read from the follower is up to date only once the follower has applied the commit. An acknowledgement for receiving or flushing the log can arrive before the change is queryable. | A suitably acknowledged copy improves failover durability. The wait depends on which standbys must respond and what they must confirm. |
 
 In a failover, identify and promote a suitable standby, move the write endpoint, and prevent an old primary from continuing to accept conflicting writes if it returns. Synchronous replication can protect acknowledged commits when the promoted node has those commits and the relevant copies survive. Asynchronous lag determines which writes may be missing. Replication helps with failures and read capacity, while independent backups cover recovery from mistakes or corruption that replication could copy too. [PostgreSQL failover and replication](https://www.postgresql.org/docs/current/warm-standby.html) · [PostgreSQL acknowledgement stages](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT)
 
 ### Several Leaders
 
-The multi-leader diagram has two writable leaders exchanging changes in both directions, with two followers below each leader. One leader can accept reads and writes in the west while the other serves the east. Local writes can avoid a cross-region round trip when leaders replicate asynchronously. Readers who travel or switch regions can see an older value until the new region catches up. If two leaders change the same record before exchanging updates, the system needs a conflict policy, such as deterministic last-writer-wins, application merging, or assigning each record to a regional writer. The model distributes where writes are accepted. Each replicated copy can still have to apply incoming writes, so gains depend on the workload and replication mode. Coordination on the write path can strengthen guarantees and increase latency. [DynamoDB multi-active global tables and consistency modes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
+In a multi-leader setup, two writable leaders exchange changes in both directions, each with followers of its own. One leader can accept reads and writes in the west while the other serves the east.
+
+```mermaid
+flowchart TB
+    subgraph West["West region"]
+        direction TB
+        LW[("Leader West")] --> FW1[("Follower")]
+        LW --> FW2[("Follower")]
+    end
+    subgraph East["East region"]
+        direction TB
+        LE[("Leader East")] --> FE1[("Follower")]
+        LE --> FE2[("Follower")]
+    end
+    LW <-->|"Asynchronous exchange, so conflicts are possible"| LE
+```
+
+Local writes can avoid a cross-region round trip when leaders replicate asynchronously. Readers who travel or switch regions can see an older value until the new region catches up. If two leaders change the same record before exchanging updates, the system needs a conflict policy, such as deterministic last-writer-wins, application merging, or assigning each record to a regional writer. The model distributes where writes are accepted. Each replicated copy can still have to apply incoming writes, so gains depend on the workload and replication mode. Coordination on the write path can strengthen guarantees and increase latency. [DynamoDB multi-active global tables and consistency modes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
 
 ### Pick a Shard Key and Route the Query
 
 A **shard key** is the field or combination of fields a router uses to find the owner. Each shard has the table structure and only a subset of the rows. Machines can use their own CPU, I/O, and storage for local work. A query with the shard key often needs one machine. A lookup with no usable routing key can require a scatter to multiple shards, and the slowest shard may determine latency. [Vitess sharding and routing](https://vitess.io/docs/reference/features/sharding/)
 
+```mermaid
+flowchart TB
+    Q1["WHERE name = 'Jane'"] --> RT["Router holding the shard map"]
+    Q2["WHERE age > 30, no shard key"] --> RT
+    RT -->|"A–L, for Jane"| S1[("Shard 1: Bob, Jane")]
+    RT -->|"M–Z"| S2[("Shard 2: Marner, Xavier, Zerka")]
+    RT -.->|"Scatter the age query to every shard, then gather"| S1
+    RT -.-> S2
+```
+
 | Strategy | Walkthrough | Trade-Off |
 | --- | --- | --- |
-| **Range** | Route IDs 1–25, 26–50, 51–75, and 76–100 to four shards. With names as the key, route A–L to one shard and M–Z to another. In the figure, Bob and Jane land on shard 1 and Xavier, Marner, and Zerka land on shard 2. | Queries covering a range can zero in on the relevant shards. A popular range or a growing tail can become hot. Similar row counts can still produce different read and write loads. |
+| **Range** | Route IDs 1–25, 26–50, 51–75, and 76–100 to four shards. With names as the key, route A–L to one shard and M–Z to another. Bob and Jane land on shard 1, and Marner, Xavier, and Zerka on shard 2. | Queries covering a range can zero in on the relevant shards. A popular range or a growing tail can become hot. Similar row counts can still produce different read and write loads. |
 | **Category** | The video uses a two-category split based on a person attribute as a simple illustration. | A key with very few possible values gives few independent partitions and can produce skew. |
 | **Hash** | Hash a stable key such as a user ID. The shard map assigns hash ranges to owners. Consistent hashing with a stable token space can limit the keys that change owner when membership changes. | Hashing can spread distinct keys across shards, while a single popular key can still be hot. Adjacent original keys can land on different shards, making ordered range scans harder. Moving ownership also requires moving data and updating the routing map. [Amazon's Dynamo partitioning, section 4.2](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) |
 
@@ -1179,16 +1694,34 @@ CAP consistency concerns observable ordering across operations. ACID consistency
 
 Both copies start with a follower count of 10. The link breaks and both clients can still reach their own nodes. Client 1 writes 11 to the leader and receives success in the lesson's setup. A later read at the leader can see 11. The follower receives Client 2's read, but it cannot tell whether the leader accepted a write on the other side of the break.
 
+```mermaid
+sequenceDiagram
+    participant C1 as Client 1
+    participant L as Leader
+    participant F as Follower
+    participant C2 as Client 2
+    Note over L,F: The link between the nodes breaks. Both keep running
+    C1->>L: Set the follower count to 11
+    L-->>C1: Success
+    L-xF: Replicate 11, never arrives
+    C2->>F: Read the follower count
+    alt Favor availability
+        F-->>C2: 10, which is stale
+    else Favor consistency
+        F-->>C2: Error or timeout, since it cannot confirm the latest value
+    end
+```
+
 | Serving Policy | Client 2's Result | Guarantee Given Up |
 | --- | --- | --- |
-| **Favor availability for this read** | The follower returns its local value of 10. The service can continue answering the display request using data it already has. | The read is stale and violates linearizability because the write of 11 already completed. A system that gives CAP availability for both reads and writes needs a way to complete valid writes at reachable, working nodes too. This diagram demonstrates the read case. |
-| **Favor consistency** | The follower stops serving this read, waits for a path to an authoritative node, or reports that it cannot answer. The diagram shows a red cross at the follower to mark blocked service. | Client 2 can be unable to complete the operation even though its replica is alive. The leader can serve Client 1 in this example. A real leader may also have to stop writes if it cannot confirm it still has authority, such as when it loses a required quorum. |
+| **Favor availability for this read** | The follower returns its local value of 10. The service can continue answering the display request using data it already has. | The read is stale and violates linearizability because the write of 11 already completed. A system that gives CAP availability for both reads and writes needs a way to complete valid writes at reachable, working nodes too. The diagram demonstrates the read case. |
+| **Favor consistency** | The follower stops serving this read, waits for a path to an authoritative node, or reports that it cannot answer. | Client 2 can be unable to complete the operation even though its replica is alive. The leader can serve Client 1 in this example. A real leader may also have to stop writes if it cannot confirm it still has authority, such as when it loses a required quorum. |
 
 A stale social count is often acceptable. An LMS can accept an assignment on the reachable side and display the grade later if the submission is durably recorded and can be reconciled. A bank may block a balance-changing operation that cannot check the authoritative balance. A clinical system may block decisions that depend on current records while offering a clearly identified read-only view for suitable workflows. Choose the behavior per operation. Cassandra, for example, lets a coordinator wait for different numbers of replicas. A higher response requirement can prevent completion on an isolated side, while a lower one can make a stale read possible. [Cassandra consistency levels](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html#tunable-consistency) · [Gilbert and Lynch's CAP proof](https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer6.pdf)
 
 ### PACELC and Normal Operation
 
-**PACELC** extends the design discussion. If there is a **partition**, the trade-off is **availability** versus **consistency**. **Else**, while the network works, the trade-off is often **latency** versus **consistency**. For example, a nearby follower can answer quickly from its current state, or the read can wait for that replica to apply a write or contact the leader. A write can likewise wait for remote acknowledgements or complete locally under weaker replication guarantees. The written line placing CAP primarily outside a partition reverses the distinction. CAP explains the constraint under the partition and PACELC adds the coordination cost during normal operation. [Daniel Abadi's original PACELC paper](https://ilyasergey.net/CS6213/_static/02-consensus/pacelc.pdf#page=7)
+**PACELC** extends the design discussion. If there is a **partition**, the trade-off is **availability** versus **consistency**. **Else**, while the network works, the trade-off is often **latency** versus **consistency**. For example, a nearby follower can answer quickly from its current state, or the read can wait for that replica to apply a write or contact the leader. A write can likewise wait for remote acknowledgements or complete locally under weaker replication guarantees. CAP explains the constraint under the partition, and PACELC adds the coordination cost during normal operation, which is when most requests are served. [Daniel Abadi's original PACELC paper](https://ilyasergey.net/CS6213/_static/02-consensus/pacelc.pdf#page=7)
 
 ## Object Storage
 
@@ -1216,6 +1749,23 @@ An ordinary S3 `PUT` at an existing key replaces the whole payload or creates a 
 2. Use the catalogue to find the media and authorize the request. An application can then fetch the object over HTTPS with service credentials and relay the response, as in the recording. It only has to request the known key.
 3. When the application can delegate delivery, it can issue a short-lived presigned URL after checking access. The client can fetch the bytes directly without receiving the application's credentials or requiring public access to the bucket. Restrict the URL to the intended operation and object. [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as App server
+    participant DB as Catalogue
+    participant S as Private bucket
+    C->>A: GET /videos/42
+    A->>DB: Owner, visibility, and object key for video 42
+    DB-->>A: videos/2026/demo.mp4
+    Note over A: Check that this caller may watch it
+    A-->>C: Presigned URL for that key, valid for 5 minutes
+    C->>S: GET the presigned URL, with a byte range when seeking
+    S-->>C: Video bytes
+```
+
+The app server handles a few small requests and never carries the video itself. Uploads can use the same idea in reverse, with a presigned `PUT` that lets the client send the file straight to the bucket.
+
 In a storage design, choose the database around the records and operations you need to query, then decide whether those records need copies, separate owners, or both. For large payloads that are normally retrieved by identifier, an object store can carry the bytes while the database handles the searchable catalogue.
 
 # Big Data
@@ -1234,7 +1784,22 @@ The video describes a disk-backed, durable queue and uses first in, first out (*
 
 ### Pull and Push Delivery
 
-In both diagrams the publisher sends a message to the broker. Pull and push describe who initiates the next leg, between the broker and the application server.
+In both models the publisher sends a message to the broker. Pull and push describe who initiates the next leg, between the broker and the application server.
+
+```mermaid
+sequenceDiagram
+    participant P as Publisher
+    participant B as Broker
+    participant A as App server
+    P->>B: Publish a message
+    alt Pull
+        A->>B: Fetch up to 10 messages
+        B-->>A: The messages available now
+    else Push
+        B->>A: POST the message to the app's endpoint
+        A-->>B: 200 OK
+    end
+```
 
 | Delivery Model | What Happens | Trade-Off |
 | --- | --- | --- |
@@ -1249,6 +1814,22 @@ The choice of transport is separate from the fan-out pattern. Google Cloud Pub/S
 2. The broker delivers the message to a worker. The worker processes it, commits any required state change, then sends an application-level **acknowledgement**, or **ACK**. A network-level acknowledgement concerns transmission. A consumer ACK under this policy signals successful handling.
 3. If the worker disconnects or misses an acknowledgement deadline, the broker may make the message available again, depending on the service. A retry policy can space out retries and route repeatedly failing messages to a dead-letter queue or topic for investigation. The broker's retention limits still apply while work is pending. [RabbitMQ confirms, ACKs, and requeueing](https://www.rabbitmq.com/docs/confirms) · [Google Cloud subscription properties](https://docs.cloud.google.com/pubsub/docs/subscription-properties) · [Google Cloud dead-letter topics](https://docs.cloud.google.com/pubsub/docs/dead-letter-topics)
 
+```mermaid
+sequenceDiagram
+    participant P as Producer
+    participant B as Broker
+    participant W1 as Worker 1
+    participant W2 as Worker 2
+    P->>B: Publish "charge order 42"
+    B-->>P: Confirmed, stored durably
+    B->>W1: Deliver order 42
+    Note over W1: Charges the card, then crashes before its ACK
+    Note over B: The acknowledgement deadline passes
+    B->>W2: Redeliver order 42
+    Note over W2: The idempotency key finds the earlier charge
+    W2-->>B: ACK
+```
+
 A missing ACK means the broker lacks confirmation. The worker may have crashed before processing, or it may already have completed the work and lost the ACK. For example, the payment can succeed just before the worker crashes. With **at-least-once delivery**, another worker can receive the same message and attempt the charge again. Give the logical payment attempt a stable idempotency key and reuse it when retrying the provider call. Record the outcome durably and make repeated order updates safe. Broker guarantees have a specific scope. For example, Google Cloud Pub/Sub offers exactly-once delivery for eligible pull subscriptions within a region, with redelivery still possible before a successful acknowledgement. Payment and order updates still need their own retry handling. [Google Cloud exactly-once delivery](https://docs.cloud.google.com/pubsub/docs/exactly-once-delivery) · [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)
 
 ### Fan Out With Topics and Subscriptions
@@ -1256,7 +1837,7 @@ A missing ACK means the broker lacks confirmation. The worker may have crashed b
 In **publish/subscribe**, multiple producers can write to a named **topic** such as `OrderPlaced`, and each interested service has a **subscription** through which it receives that topic's messages. The broker routes the events and tracks delivery for each subscription independently. A service can read more than one subscription. For example, Billing and Inventory each need the `OrderPlaced` event so one can charge the customer and the other can update stock. The video uses a payments topic with one subscription for processing payments and another for writing a copy to a database or warehouse. It routes unrelated analytics events to a separate topic, where one subscription feeds the analytics service and its logs database. Add a new subscription to attach another service without changing where producers publish. [Google Cloud Pub/Sub service overview](https://docs.cloud.google.com/pubsub/docs/pubsub-basics)
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Publisher A"] -->|A| T["Topic"]
     B["Publisher B"] -->|B| T
     T -->|A and B| S1["Subscription 1"]
@@ -1303,13 +1884,24 @@ The video introduces these names with ordinary functional operations. Adding one
 
 ### Walk Through Word Count
 
-Decide what counts as a word before mapping. For the book example, a case-insensitive count can lowercase tokens so `The` and `the` share a key. For the written diagram below, preserve the displayed capitalization. Each line goes to a different map task.
+Decide what counts as a word before mapping. For the book example, a case-insensitive count can lowercase tokens so `The` and `the` share a key. For the diagram below, keep the capitalization as shown. Each line goes to a different map task.
 
 | Input Split | Mapper Output |
 | --- | --- |
 | `System Design` | `(System, 1)`, `(Design, 1)` |
 | `Design Data Algorithms` | `(Design, 1)`, `(Data, 1)`, `(Algorithms, 1)` |
 | `Advanced Algorithms` | `(Advanced, 1)`, `(Algorithms, 1)` |
+
+```mermaid
+flowchart TB
+    M1["Map 1: System Design"] -->|"System 1, Design 1"| R3["Reduce 3: Design 2, System 1"]
+    M2["Map 2: Design Data Algorithms"] -->|"Design 1"| R3
+    M2 -->|"Data 1"| R2["Reduce 2: Data 1"]
+    M2 -->|"Algorithms 1"| R1["Reduce 1: Advanced 1, Algorithms 2"]
+    M3["Map 3: Advanced Algorithms"] -->|"Advanced 1, Algorithms 1"| R1
+```
+
+Each arrow is part of the shuffle. A mapper splits its output by key and sends each part to the reducer that owns the key, so the two `Design` pairs meet at reducer 3 even though different mappers emitted them.
 
 | Reduce Partition in the Diagram | Values After Shuffle and Grouping | Output |
 | --- | --- | --- |
@@ -1318,6 +1910,48 @@ Decide what counts as a word before mapping. For the book example, a case-insens
 | 3 | `Design → [1, 1]`, `System → [1]` | `(Design, 2)`, `(System, 1)` |
 
 `Design` from the first two tasks meets at one reducer, and `Algorithms` from the last two tasks meets at another. The video uses larger values to make the same point. If three map tasks see `the` 100, 7, and 3 times, one reducer receives all three partial counts and emits `(the, 110)`. The occurrences of `cat` can go to another reducer. A single reducer can cover both `Design` and `System`, so even a vocabulary with millions of distinct words does not require one reducer or machine per word.
+
+The whole pipeline fits in a few lines on one machine, which makes each stage's job concrete. The partition function uses `crc32` because every mapper must send a given word to the same reducer, and Python's built-in `hash()` of a string differs between processes. It groups the words differently from the diagram, which is fine. Any deterministic function works if every mapper uses the same one. [Python zlib.crc32](https://docs.python.org/3/library/zlib.html#zlib.crc32)
+
+```python
+from collections import defaultdict
+from zlib import crc32
+
+
+def map_task(line: str) -> list[tuple[str, int]]:
+    return [(word, 1) for word in line.split()]
+
+
+def combine(pairs: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    totals: dict[str, int] = defaultdict(int)  # Optional: sum inside the mapper first.
+    for word, count in pairs:
+        totals[word] += count
+    return list(totals.items())
+
+
+def owner(word: str, reducers: int) -> int:
+    return crc32(word.encode()) % reducers  # Every mapper must agree on the owner.
+
+
+def reduce_task(word: str, counts: list[int]) -> tuple[str, int]:
+    return word, sum(counts)
+
+
+splits = ["System Design", "Design Data Algorithms", "Advanced Algorithms"]
+reducers: list[dict[str, list[int]]] = [defaultdict(list) for _ in range(3)]
+for split in splits:                                  # Each split is one map task.
+    for word, count in combine(map_task(split)):
+        reducers[owner(word, 3)][word].append(count)  # The shuffle.
+
+result = dict(
+    reduce_task(word, counts)
+    for partition in reducers
+    for word, counts in sorted(partition.items())     # Each reducer sorts its keys.
+)
+assert result == {"Advanced": 1, "Algorithms": 2, "Data": 1, "Design": 2, "System": 1}
+```
+
+In a real cluster each map task runs on a different machine, the shuffle crosses the network, and each reducer writes its own output file. The functions stay this small, and the framework supplies the rest.
 
 ### Coordination, Recovery, and Scaling
 

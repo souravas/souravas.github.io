@@ -12,12 +12,54 @@ created: 2026-12-05
 
 # Introduction
 
-Object-oriented design interviews ask you to translate a loosely specified problem into objects, operations, and rules that can be implemented and tested. The course menu groups seven worked problems under **Interview Questions**, beginning with Connect Four. Its opening lesson introduces the approach used throughout the course. [NeetCode course catalog](https://neetcode.io/courses) · [Opening lesson](https://neetcode.io/courses/ood-interview/0)
+Object-oriented design interviews ask you to translate a loosely specified problem into objects, operations, and rules that can be implemented and tested. The course menu groups seven worked problems under **Interview Questions**, beginning with Connect Four. Its opening lesson introduces the approach used throughout the course. [NeetCode course catalog](https://neetcode.io/courses) · [Opening lesson](https://neetcode.io/courses/ood-interview/0) The last module, [[#More Practice Problems]], adds three more in the same format, a vending machine, a library, and an LRU cache, and a table of further problems to try.
 
 1. **Clarify the contract.** Ask who uses the system, which actions they can take, and what the system must return. Name the cases you intend to handle and get agreement on ambiguous policies such as draws, scheduling, or ties.
 2. **Walk an example before choosing classes.** Track what changes and what must stay true when an operation succeeds or fails. An object is a good candidate when it owns related state and enforces a rule about that state. A value, enum, collection, or function is sufficient when the behavior is simple.
 3. **Draw the smallest useful model.** Show ownership and calls, then put signatures on the main operations. Use composition for independent responsibilities such as playback decisions or travel policy. Use polymorphism when different implementations genuinely satisfy the same caller contract.
 4. **Implement the operation that proves the design.** Trace input through validation, state change, and result. For a timed interview, write the core mechanics and describe repeated plumbing. Exercise a happy path and a failure case, then explain where a follow-up would change the design.
+
+## The Interview Flow
+
+The four steps form a loop rather than a line. A follow-up question such as "now support several elevators" sends you back to the model, and a good model absorbs it with a new class or a new implementation of an existing contract.
+
+```mermaid
+flowchart TB
+    R["Clarify: actors, actions, rules, and scale"] --> U["Walk one example: what changes and what must stay true"]
+    U --> M["Model: classes, ownership, and signatures"]
+    M --> I["Implement the operation that proves the design"]
+    I --> T["Test a happy path and a failure"]
+    T --> F["Discuss follow-ups: concurrency, persistence, new rules"]
+    F -.->|"A follow-up changes the model"| M
+```
+
+A common split for a 45-minute round looks like this. Interviewers vary, so ask early whether they want running code, a class diagram, or both.
+
+| Minutes | Step | What to have on the board |
+| --- | --- | --- |
+| 0–5 | Clarify | The actors, the use cases in scope, and every assumption said aloud |
+| 5–15 | Model | A class diagram with ownership arrows and the main method signatures |
+| 15–35 | Implement | The core operation, with its validation, its state change, and its invariants |
+| 35–45 | Test and extend | One happy path, one failure, and one follow-up worked through |
+
+**Draw the class diagram first.** Every problem below has one. Boxes list fields and methods, and the lines say who owns, holds, or creates whom. [Reading UML Class Diagrams](https://souravas.com/systemdesign/design-patterns/#reading-uml-class-diagrams), in the Design Patterns course, explains the notation.
+
+## Patterns in These Problems
+
+None of these problems needs a pattern by name, and an interviewer will not reward forcing one in. They do recur once a design meets a follow-up, so it helps to recognize where each would fit.
+
+| Problem | In the example code | Where a follow-up takes it |
+| --- | --- | --- |
+| [[#Design Connect Four]] | The game receives its grid from outside, which is dependency injection | Command objects for undo and replay, and Strategy for a computer player |
+| [[#Design Blackjack]] | The player's hit-or-stand decision is a function passed in, which is Strategy | Strategy for dealer rules such as hitting soft 17, and State for the phases of a round |
+| [[#Design a Parking Lot]] | `ParkingSystem` is a facade over floors, tickets, and billing | Strategy for tariffs and for choosing a bay |
+| [[#Design a Bank]] | Branches delegate to one shared system, and transactions are immutable records | Command objects for transfers that are audited and can be reversed |
+| [[#Design a Movie Recommendation System]] | One rating is indexed both by user and by movie | Strategy for the similarity measure |
+| [[#Design an Elevator System]] | A factory builds both cars, and a base class shares the door cycle | State for the car, and Strategy for dispatching calls across many cars |
+| [[#Design Chess]] | Each piece class answers `attacks()` in its own way | Command for moves with undo, and a history of positions for draw rules |
+| [[#Design a Vending Machine]] | State objects decide what each button does | Strategy for payment methods |
+| [[#Design a Library Management System]] | A notice goes to the next member in line when a copy returns, a simple Observer | Strategy for fine policies, and a scheduled job that expires uncollected holds |
+| [[#Design an LRU Cache]] | A hash map and a doubly linked list maintained together | Sharding into several caches with a lock each |
 
 # Interview Questions
 
@@ -40,7 +82,62 @@ Object-oriented design interviews ask you to translate a loosely specified probl
 | `Game` | Owns the order of play, current round result, and match scores. `play(column)` applies one legal move, `new_round()` clears a finished round, and `winner` exposes the match result. |
 | UI or test driver | Reads input, renders a board view, and initiates a new round. The caller can drive the same engine from a terminal or GUI. |
 
+```mermaid
+classDiagram
+    class Game {
+        -Grid _grid
+        -int _connect
+        -int _target
+        -dict _scores
+        -int _turn
+        +tuple players
+        +round_result
+        +Player winner
+        +play(column) result
+        +new_round()
+        +score(player) int
+    }
+    class Grid {
+        +int rows
+        +int columns
+        -list _cells
+        -int _filled
+        +bool full
+        +drop(column, disc) tuple
+        +connected(row, col, n) bool
+        +clear()
+    }
+    class Player {
+        +str name
+        +Disc disc
+    }
+    class Disc {
+        <<enumeration>>
+        YELLOW
+        RED
+    }
+    Game o-- Grid : plays on
+    Game "1" *-- "2" Player : players
+    Player --> Disc
+    Grid ..> Disc : stores
+```
+
+The game holds the grid it was given, which is why the diagram uses the hollow diamond, and it creates and owns its two players. The grid knows nothing about turns or scores, so the same grid could serve a different game.
+
 A completed line can extend both ways from the newly placed disc. For each axis, start at one for the new disc and add the contiguous matches on each ray. Positive bounds checks prevent accidental wraparound on the left and top. Check for a win before checking for a full board, because the last slot can make a winning line. A rejected move leaves the board, turn, and scores as they were. A finished round earns at most one point. The lesson's Python placement can fall through on a full column, and its round loop only terminates on a win. The example gives both cases explicit outcomes. [NeetCode placement and round loop](https://neetcode.io/courses/ood-interview/0#code) · [Python return behavior](https://docs.python.org/3/reference/simple_stmts.html#the-return-statement)
+
+```mermaid
+flowchart TB
+    A["play(column)"] --> B{"Round over?"}
+    B -->|Yes| E1["ValueError"]
+    B -->|No| C["drop() finds the lowest free row"]
+    C -->|"Bad or full column"| E2["ValueError, nothing changed"]
+    C --> D{"N in a row?"}
+    D -->|Yes| W["Score the round, and maybe the match"]
+    D -->|No| F{"Board full?"}
+    F -->|Yes| DR["Draw"]
+    F -->|No| T["Next player's turn"]
+```
 
 The video groups passing dimensions to the constructor under dependency inversion. Dimensions are configuration. Supplying a board from outside is dependency injection, which separates construction from use. The dependency inversion principle concerns the direction of dependencies through abstractions. An abstract board contract would earn its place when there are different board implementations with the same game-facing behavior. [Robert C. Martin on dependency inversion](https://d3s.mff.cuni.cz/f/teaching/nprg043/extras/martin96-dependency_inversion_principle.pdf#page=7)
 
@@ -214,6 +311,43 @@ A deck supplies cards, a hand evaluates a total, and a round settles one wager a
 | `Player` and decision callable | Preserve bankroll across rounds. The callable decides whether to hit based on the player's hand and the upcard. |
 | `GameRound` | Owns round sequencing, card visibility during the player's turn, validation, the dealer rule, and settlement. `play(player, wager, deck, hit)` returns the scores and result. |
 
+```mermaid
+classDiagram
+    class GameRound {
+        +play(player, wager, deck, hit) Result
+    }
+    class Deck {
+        -deque _cards
+        +shuffled(rng) Deck
+        +draw() Card
+    }
+    class Hand {
+        +list cards
+        +int total
+    }
+    class Card {
+        +Suit suit
+        +int rank
+    }
+    class Player {
+        +int balance
+    }
+    class Result {
+        +str outcome
+        +int player_total
+        +int dealer_total
+        +int net
+    }
+    GameRound ..> Deck : draws from
+    GameRound ..> Hand : player and dealer
+    GameRound ..> Player : settles with
+    GameRound ..> Result : returns
+    Deck "1" *-- "*" Card
+    Hand o-- Card
+```
+
+`GameRound` keeps no state between rounds. Every collaborator arrives as an argument or is created for one round, so a test can hand it a fixed deck and a fixed decision function and check the result exactly.
+
 Count every ace as one, then add ten if the hand has an ace and the result remains at most 21. Two elevated aces would already total 22, so at most one can be high. An ace and a six total 17. Drawing a nine gives a hard 16 because the ace goes from eleven to one. The course's incremental Python score does not lower an earlier ace and can incorrectly signal a bust. The lesson also swaps every card with an independently selected index from the whole deck. That shuffle is biased in general. On three distinct cards the 27 equally probable index sequences cannot be divided equally among six permutations. `Random.shuffle` uses a shrinking range of eligible indices in CPython. [NeetCode hand and deck code](https://neetcode.io/courses/ood-interview/1#code) · [Massachusetts card values](https://massgaming.com/wp-content/uploads/RULES-Blackjack-4-9-26.pdf#page=2) · [Python shuffle documentation](https://docs.python.org/3/library/random.html#random.shuffle) · [CPython shuffle implementation](https://github.com/python/cpython/blob/v3.13.0/Lib/random.py#L327-L333)
 
 | Outcome | Payout Including Stake | Net Balance Change |
@@ -221,6 +355,22 @@ Count every ace as one, then add ten if the hand has an ace and the result remai
 | Player busts or dealer wins | Zero | −wager |
 | Equal totals with neither bust | Original stake | Zero |
 | Player wins or dealer busts after player stands | Twice the stake | +wager |
+
+```mermaid
+stateDiagram-v2
+    state "Deal two cards each" as Deal
+    state "Player's turn" as PlayerTurn
+    state "Dealer's turn" as DealerTurn
+    state "Settle the wager" as Settle
+    [*] --> Deal
+    Deal --> PlayerTurn
+    PlayerTurn --> PlayerTurn : hit while under 21
+    PlayerTurn --> Settle : bust, so the player loses
+    PlayerTurn --> DealerTurn : stand, or reach 21
+    DealerTurn --> DealerTurn : draw while below the player's total
+    DealerTurn --> Settle : dealer busts, wins, or ties
+    Settle --> [*]
+```
 
 ### Python Walkthrough
 
@@ -388,7 +538,64 @@ The garage assigns the first suitable run on the lowest floor with space. A car 
 | `ParkingGarage` | Composes floors of configurable capacities. `allocate(vehicle)` checks them in order and returns a floor and span. `release(ticket)` clears that exact span. |
 | `ParkingSystem` | Issues tickets, indexes active sessions, calculates fees, and closes a stay. `enter(driver, now)` returns a ticket or `None`, and `leave(ticket_number, now)` returns the amount due. |
 
+```mermaid
+classDiagram
+    class ParkingSystem {
+        -int _rate
+        -dict _tickets
+        +enter(driver, now) Ticket
+        +leave(ticket_number, now) int
+    }
+    class ParkingGarage {
+        +allocate(vehicle) tuple
+        +release(ticket)
+    }
+    class ParkingFloor {
+        -list _bays
+        +allocate(vehicle) tuple
+        +release(start, stop, vehicle_id)
+    }
+    class Ticket {
+        +int number
+        +int floor
+        +int start
+        +int stop
+        +datetime entered
+    }
+    class Driver {
+        +str id
+    }
+    class Vehicle {
+        +str id
+        +VehicleKind kind
+    }
+    ParkingSystem *-- ParkingGarage
+    ParkingGarage "1" *-- "*" ParkingFloor : floors
+    ParkingSystem "1" o-- "*" Ticket : active
+    Ticket --> Driver
+    Driver --> Vehicle
+```
+
 On a floor, advance an index through the bays and reset the length of the free run whenever an occupied bay appears. Mark bays only after a complete run is found. A ticket records the assigned floor, range, owner, and arrival time. Every bay in the span must have the vehicle's ID for the ticket's lifetime. Duplicate check-in, an invalid checkout time, and a missing ticket must leave occupancy and billing intact. The sample returns a charge amount and models payment as a separate step a real gate would coordinate with checkout.
+
+```mermaid
+sequenceDiagram
+    participant D as Limo driver
+    participant S as ParkingSystem
+    participant G as ParkingGarage
+    participant F as Floor 2
+    D->>S: enter(driver, 23:55)
+    S->>G: allocate(limo)
+    Note over G: Floor 1 has no two free bays in a row
+    G->>F: allocate(limo)
+    F-->>G: bays 0 and 1
+    G-->>S: floor 2, bays 0 and 1
+    S-->>D: Ticket 2
+    D->>S: leave(2, 00:05)
+    Note over S: 10 minutes is one started hour, so 500
+    S->>G: release(ticket 2)
+    S-->>D: 500 due
+```
 
 The written example stores only `datetime.now().hour`. The hour is an integer from 0 to 23, so subtracting these values loses partial hours and can go negative across midnight. Rounding that integer difference cannot recover the lost information. Record aware instants, normalize them to UTC, and use the difference as a `timedelta`. The example computes a ceiling using integer time arithmetic. [NeetCode parking payment code](https://neetcode.io/courses/ood-interview/2#code) · [Python datetime hour](https://docs.python.org/3/library/datetime.html#datetime.datetime.hour) · [Python timedelta arithmetic](https://docs.python.org/3/library/datetime.html#timedelta-objects)
 
@@ -587,7 +794,64 @@ A customer opens an account and makes over-the-counter deposits and withdrawals 
 | `BankSystem` | The shared account and transaction store. It validates the request before applying account and cash changes. `open_account` returns an ID, and `deposit` and `withdraw` return the resulting balance. |
 | `Bank` | Composes branches and the system, holds headquarters cash, funds new branches, and collects cash. |
 
+```mermaid
+classDiagram
+    class Bank {
+        +int headquarters_cash
+        +add_branch(id, initial_cash) BankBranch
+        +collect(basis_points) int
+    }
+    class BankBranch {
+        +str id
+        -int _cash
+        -set _tellers
+        +open_account(teller, holder) int
+        +deposit(teller, account, amount) int
+        +withdraw(teller, account, amount) int
+    }
+    class BankSystem {
+        -dict _accounts
+        -list _transactions
+        +open_account(branch, teller, holder) int
+        +move_cash(branch, teller, account, amount, kind) int
+    }
+    class BankAccount {
+        +int id
+        +str holder
+        +int balance
+    }
+    class Transaction {
+        +Kind kind
+        +int account_id
+        +str branch_id
+        +str teller_id
+        +int amount
+    }
+    Bank "1" *-- "*" BankBranch : branches
+    Bank *-- BankSystem : system
+    BankBranch --> BankSystem : shared accounts
+    BankSystem "1" *-- "*" BankAccount
+    BankSystem "1" *-- "*" Transaction : audit log
+```
+
+Every branch points at the same `BankSystem`, which is what lets a customer deposit in North and withdraw in South. The physical cash stays on each branch, since notes in one till cannot pay a customer in another.
+
 A cash deposit increases the account balance and the serving branch's physical cash by the same amount. A cash withdrawal decreases both, but only after checking the account funds and the branch's till. A sweep moves assets between branch and headquarters without changing any account balances. The lesson's Python branch credits the account on deposit without incrementing its till. On withdrawal it decrements the till before the shared system may reject the debit. The code below validates first and then applies both changes and appends the record. It also funds a new branch by debiting headquarters, matching the source's spoken setup. [NeetCode branch and headquarters code](https://neetcode.io/courses/ood-interview/3#code) · [PostgreSQL documentation on atomic updates](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+
+```mermaid
+sequenceDiagram
+    participant T as Teller S1
+    participant B as South branch
+    participant S as BankSystem
+    T->>B: withdraw("S1", account, 80)
+    B->>S: move_cash(South, "S1", account, 80, WITHDRAW)
+    Note over S: Teller registered? Amount positive? Do the balance and the till both cover 80?
+    Note over S: Debit the account 120 to 40 and the till 300 to 220, then append the record
+    S-->>B: 40
+    B-->>T: 40
+```
+
+All the checks run before any change, so a rejected withdrawal leaves the balance, the till, and the audit log exactly as they were.
 
 The video corrects an early description of the account store as a hash map. Its actual example uses `len(accounts)` as a new ID and that ID as an array index. This works for sequential IDs and append-only storage, but the example must guard negative lookups because Python sequences interpret negative indices from the end. A monotonic ID allocator and a dictionary let storage change independently of the identifier. [NeetCode account store](https://neetcode.io/courses/ood-interview/3#code) · [Python sequence indexing](https://docs.python.org/3/library/stdtypes.html#common-sequence-operations)
 
@@ -785,7 +1049,44 @@ The course recommends one movie from explicit user ratings. Its cinema-and-stars
 | `RatingRegister` | Owns the two indexes `user_id → movie_id → stars` and `movie_id → user_id → stars`. `rate(user, movie, stars)` replaces the previous rating for the same pair. |
 | `MovieRecommender` | Reads the register and implements candidate generation, reviewer similarity, ranking, tie-breaking, and fallback. `recommend(user)` returns a movie or `None`. |
 
+```mermaid
+classDiagram
+    class MovieRecommender {
+        +recommend(user) Movie
+    }
+    class RatingRegister {
+        -dict _by_user
+        -dict _by_movie
+        +rate(user, movie, stars)
+        +ratings_by(user_id) dict
+        +reviewers_of(movie_id) tuple
+        +averages() dict
+    }
+    class Movie {
+        +int id
+        +str title
+    }
+    class User {
+        +int id
+        +str name
+    }
+    MovieRecommender --> RatingRegister : reads
+    RatingRegister "1" o-- "*" Movie : catalog
+    RatingRegister ..> User : ratings keyed by ID
+```
+
 For users with overlap S, the lesson uses the **sum of absolute differences** across S, where a lower distance represents closer agreement. A reviewer with no overlap is ineligible. The lesson selects a reviewer's highest-rated movie that the target user has yet to rate. For a concrete design, decide which parts win ties. The example prefers more overlap if distances tie, then smaller reviewer ID. It chooses the smaller movie ID when the same reviewer gives multiple available movies the same rating. The global fallback ignores already-rated movies and considers only movies with at least one real rating.
+
+```mermaid
+flowchart TB
+    S["recommend(user)"] --> R["Reviewers who share a rated movie"]
+    R --> C{"Any with an unseen movie?"}
+    C -->|Yes| B["Closest reviewer by distance, then overlap, then ID"]
+    B --> M["Their top-rated unseen movie"]
+    C -->|No| G{"Unseen movies rated?"}
+    G -->|Yes| H["Highest global mean"]
+    G -->|No| N["None"]
+```
 
 The written register appends a movie to the user's list on every rating, so editing a rating can count the same shared title twice in the distance. Its selection loop also lowers the best distance when the reviewer has no unseen candidate, which can incorrectly exclude other reviewers. Use a keyed rating per pair and consider a reviewer eligible only when both an overlap and a candidate exist. [NeetCode rating and recommendation code](https://neetcode.io/courses/ood-interview/4#code) · [Python mapping operations](https://docs.python.org/3/library/stdtypes.html#mapping-types-dict)
 
@@ -947,13 +1248,84 @@ The course models a passenger car with directional scheduling and a service car 
 | `ServiceElevator` | Owns a FIFO queue. `submit(trip)` validates capacity and floor bounds. `step()` handles both stops of the next job. |
 | `ElevatorFactory` and `Controller` | Construct and expose the requested car type. For exactly two always-present cars, direct construction is enough. A fleet dispatcher would assign a shared hall call to a car. |
 
+```mermaid
+classDiagram
+    class Elevator {
+        +int floor
+        +State state
+        +Door door
+        +list events
+        +hold()
+    }
+    class PassengerElevator {
+        -set _hall
+        -set _cabin
+        -Direction _sweep
+        +call(hall_call)
+        +select(floor)
+        +step() PassengerStop
+    }
+    class ServiceElevator {
+        -int _capacity
+        -deque _trips
+        +submit(trip)
+        +step() ServiceTrip
+    }
+    class ElevatorFactory {
+        +passenger(start) PassengerElevator
+        +service(start) ServiceElevator
+    }
+    class Controller {
+        +PassengerElevator passenger
+        +ServiceElevator service
+        +hold_all()
+    }
+    Elevator <|-- PassengerElevator
+    Elevator <|-- ServiceElevator
+    Controller ..> ElevatorFactory : builds cars with
+    Controller *-- PassengerElevator
+    Controller *-- ServiceElevator
+    PassengerElevator o-- HallCall : pending
+    ServiceElevator o-- ServiceTrip : FIFO queue
+```
+
+Both cars inherit the floor, the door, and the stop cycle, so a door can never open while a car moves in either of them. They differ only in how they choose the next stop, which is the part each subclass supplies.
+
 The article describes a min-heap and a max-heap for upward and downward stops. The Python code uses `heappush` and `heappop` with the same ascending destination comparator in both queues, so both return the smallest floor first. A descending queue requires a reversed comparison, negated floor priorities, or the dedicated max-heap API in Python 3.14 and later. The demo also constructs a cabin request with the desired floor in the origin field and leaves the destination as `None`. Comparing `None` with a numbered floor in a heap can raise `TypeError`, and the passenger code skips door service on an already-current floor. Use separate validated call APIs and serve a same-floor call without travel. [NeetCode queues, comparator, and demonstration](https://neetcode.io/courses/ood-interview/5#implementation) · [Python heap operations](https://docs.python.org/3/library/heapq.html) · [Python ordered comparisons](https://docs.python.org/3/reference/expressions.html#comparisons)
 
 A heap is useful when its minimum or maximum is always the next eligible stop. An up heap can contain a floor below the car, and a down hall call ahead cannot be picked up as an up call. The example uses sets and chooses the next compatible stop by scanning. If the only work ahead is opposite-direction hall calls, it uses the furthest of those floors as the point to reverse. Then it sweeps back through the others in order.
 
+```mermaid
+stateDiagram-v2
+    state "Idle, doors closed" as Idle
+    state "Moving up" as Up
+    state "Moving down" as Down
+    state "Doors open" as Open
+    state "Held" as Held
+    [*] --> Idle
+    Idle --> Up : next stop is above
+    Idle --> Down : next stop is below
+    Idle --> Open : stop at the current floor
+    Up --> Open : arrive
+    Down --> Open : arrive
+    Open --> Idle : close the doors
+    Idle --> Held : hold()
+```
+
+Every stop goes through the same cycle, and the only way to move is from Idle with the doors closed. Keeping that cycle in the base class is what enforces the interlock for both kinds of car.
+
 ### Python Walkthrough
 
 Start the passenger car on floor 5. Queue a cabin destination at 6, a hall call up at 8, and hall calls down at 3, 7, and 10. It serves 6 and 8 going up, turns at 10, then serves 7 and 3 going down. A second press for 8 up coalesces before service. The door events in the example are synchronous, and movement only occurs with doors closed. A hold clears pending work and leaves the simulated car at its current floor.
+
+```mermaid
+flowchart TB
+    S5["Start at floor 5"] -->|"Up: cabin stop"| F6["6"]
+    F6 -->|"Up: hall call going up"| F8["8"]
+    F8 -->|"Up to the furthest down call, then turn"| F10["10"]
+    F10 -->|"Down: hall call going down"| F7["7"]
+    F7 -->|"Down: hall call going down"| F3["3"]
+```
 
 ```python
 from collections import deque
@@ -1208,6 +1580,45 @@ Two players alternate moves of different piece types on an 8 × 8 board. The ill
 | `Player` and `ChessGame` | Identify sides, own the turn, and expose `play(start, end)` and `status()`. The example uses colour as player identity. |
 | UI or test driver | Parses human input or algebraic notation and displays the board or rejection. It advances only after an accepted move. |
 
+```mermaid
+classDiagram
+    class ChessGame {
+        +Board board
+        +Color turn
+        +play(start, end) bool
+        +status() str
+    }
+    class Board {
+        -dict _pieces
+        +at(square) Piece
+        +clear_ray(start, end) bool
+        +in_check(color) bool
+        +is_legal(color, start, end) bool
+        +move(color, start, end) bool
+        +has_legal_move(color) bool
+    }
+    class Piece {
+        <<abstract>>
+        +Color color
+        +attacks(board, start, end) bool
+        +can_move(board, start, end) bool
+    }
+    class Pawn {
+        +int forward
+        +can_move(board, start, end) bool
+    }
+    Knight --|> Piece
+    King --|> Piece
+    Pawn --|> Piece
+    ChessGame *-- Board
+    Board "1" o-- "*" Piece : pieces by square
+    Piece <|-- Rook
+    Piece <|-- Bishop
+    Piece <|-- Queen
+```
+
+All six pieces inherit from `Piece`, three drawn above it and three below to keep the diagram narrow. Only `Pawn` overrides `can_move()`, because it is the one piece whose moves differ from its attacks. The board asks pieces about geometry, and only the board knows where the kings are and whether a move exposes one.
+
 | Piece | Ordinary Movement and Capture |
 | --- | --- |
 | Rook | One or more squares on a rank or file. The intermediate squares must be clear. |
@@ -1220,6 +1631,18 @@ Two players alternate moves of different piece types on an 8 × 8 board. The ill
 Use rows 0–7 from Black's back rank to White's back rank, and columns 0–7 from file a through h. White moves toward smaller row indices. The article's setup colours `(0, 0)` dark, which also makes White's right corner `(7, 7)` dark. With this coordinate convention those corners are light. The article's Python `Pawn` rejects every nonzero column offset, so it omits ordinary diagonal captures. Its move method validates the destination but indexes the start without first checking it. Python negative indices can select a square across the board. Although the article lists self-check as forbidden, the sample does not simulate and verify king safety. The game loop also prints a local player variable that never changes while updating a separate current-player field. [NeetCode board, pawn, and turn code](https://neetcode.io/courses/ood-interview/6#code) · [FIDE Laws of Chess, articles 1–3](https://handbook.fide.com/chapter/E012023) · [Python sequence indexing](https://docs.python.org/3/library/stdtypes.html#common-sequence-operations)
 
 Move validation first checks both coordinates, nonempty source, ownership of the moving piece, and destination occupancy. Then it checks piece movement, tentatively updates both cells including a possible capture, and asks whether the mover's king is attacked. Restore the original state after the test. Commit and change turns only for a legal move. Attack detection uses geometric rules with occupancy and does not ask whether each attacker could legally move without exposing its own king. FIDE still considers a square attacked by such a constrained piece. Keeping attack detection separate also avoids recursive calls between legal-move checking and check detection. [FIDE Laws of Chess, articles 3.1.3 and 3.9](https://handbook.fide.com/chapter/E012023)
+
+```mermaid
+flowchart TB
+    A["play(start, end)"] --> V["Basic checks: both squares on the board, the mover's own piece, a free or enemy target"]
+    V -->|"Any check fails"| X["Reject, and nothing changes"]
+    V --> P{"Piece can move there?"}
+    P -->|No| X
+    P -->|Yes| T["Apply the move tentatively"]
+    T --> K{"Own king attacked?"}
+    K -->|"Yes, so restore"| X
+    K -->|"No, so restore and commit"| H["Make the move and pass the turn"]
+```
 
 ### Python Walkthrough
 
@@ -1450,3 +1873,693 @@ assert stalemate.status() == "stalemate"
 - The move generator checks candidate destinations on a fixed-size board and reuses the same validation as `play`. Generating pseudo-legal destinations directly scales better for analysis. A board copy has simple failure semantics. Apply-and-undo keeps allocation down, but it must restore captured pieces, position metadata, and any cached king squares or attack data.
 - Castling requires rights for the king and rooks, an empty path, and checking the king's start, transit, and destination squares. En passant is tied to the immediately preceding move and removes a pawn from a square other than the destination. Promotion requires the player to choose the replacement. Model these as moves with explicit effects and let tentative validation apply all effects before testing check. [FIDE Laws of Chess, article 3](https://handbook.fide.com/chapter/E012023)
 - Track turn, castling rights, en passant rights, and move history as part of position identity for draw rules and replay. Add clock state and notation at the match and UI boundaries. An interviewer may ask for one tricky rule. Show how it crosses the piece, board, and game boundaries before writing the mechanics.
+
+# More Practice Problems
+
+The course's seven problems cover games, money, scheduling, and recommendations. Three more come up often enough to practice in the same format. A vending machine is the standard question for the State pattern, a library tests how you model entities that look alike, and an LRU cache tests data structure design behind an object's API. These go beyond the course. The module ends with a table of further problems and the part of each that interviewers probe.
+
+## Design a Vending Machine
+
+A vending machine takes coins, sells a product from a slot, and returns change. What its buttons do depends on what has happened so far. Selecting before paying sells nothing, and cancelling returns coins only if some were inserted. That dependence on history makes it the usual interview question for the State pattern.
+
+### Requirements and Simpler Designs
+
+- Ask which coins and notes it accepts, whether it must give change and from what float, what happens when it cannot, what cancelling returns, how sold-out slots behave, whether cards are in scope, and how restocking works.
+- This exercise accepts coins of 5, 10, 25, and 100 cents, with prices in cents and one customer at a time. The machine keeps inserted coins and pays change from everything it holds. When exact change is impossible it refuses the sale and keeps the money available, so the customer can choose something else or cancel. Cancelling returns the very coins inserted.
+- One class with a `mode` field and an `if` for each mode in every method works for two modes. Each new mode, such as out of service or exact change only, then edits every method. State objects put each mode's rules in one class.
+- Change from a limited float is the trap. Taking the largest coin first gives the fewest coins for US denominations when every coin is plentiful, but it fails with a limited supply. Thirty cents from one quarter and three dimes needs the three dimes, while largest-first takes the quarter and then needs a nickel the machine lacks. A small dynamic program over amounts finds the fewest coins the machine can actually pay.
+
+### Roles, API, and Invariants
+
+| Role | Responsibility |
+| --- | --- |
+| `VendingMachine` | The context. Holds the slots, every coin inside, and the current customer's inserted coins. Exposes `insert(coin)`, `select(code)`, `cancel()`, and `set_service(on)`, and forwards the first three to its current state. |
+| `State`, with `Idle`, `HasMoney`, and `OutOfService` | Decides what each action means in that mode and which state comes next. The states hold no data, so one instance of each serves every machine. |
+| `Slot` | A product's name, price, and remaining count. |
+| `make_change(amount, held)` | Returns the fewest coins that sum to the amount without using more of any coin than the machine holds, or `None`. |
+| `Sale` | The product and the change returned. |
+
+```mermaid
+classDiagram
+    class VendingMachine {
+        -dict _slots
+        -Counter _coins
+        -Counter _inserted
+        +State state
+        +int balance
+        +insert(coin)
+        +select(code) Sale
+        +cancel() Counter
+        +set_service(on)
+    }
+    class State {
+        <<interface>>
+        +insert(machine, coin)
+        +select(machine, code) Sale
+        +cancel(machine) Counter
+    }
+    class Slot {
+        +str product
+        +int price
+        +int count
+    }
+    VendingMachine o-- State : current
+    State <|.. Idle
+    State <|.. HasMoney
+    State <|.. OutOfService
+    VendingMachine "1" *-- "*" Slot
+```
+
+```mermaid
+stateDiagram-v2
+    state "Idle, no balance" as Idle
+    state "Has money" as HasMoney
+    state "Out of service" as Out
+    [*] --> Idle
+    Idle --> HasMoney : insert(coin)
+    HasMoney --> HasMoney : insert(coin), or a select that fails
+    HasMoney --> Idle : a sale, or cancel()
+    Idle --> Out : set_service(True)
+    Out --> Idle : set_service(False)
+```
+
+The machine conserves money. The coins inside always equal the float plus everything inserted, minus change and refunds. A failed selection changes nothing, neither the balance nor the stock nor the coins. Stock goes down only on a completed sale, and the change is worked out before anything is handed over.
+
+### Python Walkthrough
+
+The machine starts with a float of one quarter and three dimes. A customer pays 100 cents for 70-cent chips and gets three dimes back, the only way to make 30. Another inserts 50 cents, finds that water costs 100, and cancels to get the same two quarters back. Later the machine holds no small coins, so a 70-cent sale from a 100-cent coin is refused for want of change, and the customer keeps the coin.
+
+```python
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass
+from typing import Protocol
+
+COINS = (100, 25, 10, 5)                               # Accepted coins, in cents.
+
+
+@dataclass
+class Slot:
+    product: str
+    price: int
+    count: int
+
+
+@dataclass(frozen=True)
+class Sale:
+    product: str
+    change: Counter[int]
+
+
+def make_change(amount: int, held: Counter[int]) -> Counter[int] | None:
+    """The fewest coins that sum to amount, using no more of a coin than is held."""
+    best: dict[int, Counter[int]] = {0: Counter()}
+    for coin in sorted(held, reverse=True):
+        for total, used in list(best.items()):         # Extend only earlier coins' results.
+            for k in range(1, held[coin] + 1):
+                reached = total + k * coin
+                if reached > amount:
+                    break
+                option = used + Counter({coin: k})
+                if reached not in best or option.total() < best[reached].total():
+                    best[reached] = option
+    return best.get(amount)
+
+
+class State(Protocol):
+    def insert(self, machine: VendingMachine, coin: int) -> None: ...
+    def select(self, machine: VendingMachine, code: str) -> Sale: ...
+    def cancel(self, machine: VendingMachine) -> Counter[int]: ...
+
+
+class Idle:
+    def insert(self, machine: VendingMachine, coin: int) -> None:
+        machine._accept(coin)
+        machine.state = HAS_MONEY
+
+    def select(self, machine: VendingMachine, code: str) -> Sale:
+        raise ValueError("Insert coins first")
+
+    def cancel(self, machine: VendingMachine) -> Counter[int]:
+        return Counter()
+
+
+class HasMoney:
+    def insert(self, machine: VendingMachine, coin: int) -> None:
+        machine._accept(coin)
+
+    def select(self, machine: VendingMachine, code: str) -> Sale:
+        sale = machine._sell(code)                     # On failure it raises and keeps the money.
+        machine.state = IDLE
+        return sale
+
+    def cancel(self, machine: VendingMachine) -> Counter[int]:
+        machine.state = IDLE
+        return machine._refund()
+
+
+class OutOfService:
+    def insert(self, machine: VendingMachine, coin: int) -> None:
+        raise ValueError("Out of service")
+
+    def select(self, machine: VendingMachine, code: str) -> Sale:
+        raise ValueError("Out of service")
+
+    def cancel(self, machine: VendingMachine) -> Counter[int]:
+        return Counter()
+
+
+IDLE, HAS_MONEY, OUT_OF_SERVICE = Idle(), HasMoney(), OutOfService()  # States hold no data.
+
+
+class VendingMachine:
+    def __init__(self, slots: dict[str, Slot], float_coins: Counter[int]):
+        self._slots = slots
+        self._coins = Counter(float_coins)             # Every coin inside, inserted ones too.
+        self._inserted: Counter[int] = Counter()       # The current customer's coins.
+        self.state: State = IDLE
+
+    @property
+    def balance(self) -> int:
+        return sum(coin * n for coin, n in self._inserted.items())
+
+    def insert(self, coin: int) -> None:
+        self.state.insert(self, coin)
+
+    def select(self, code: str) -> Sale:
+        return self.state.select(self, code)
+
+    def cancel(self) -> Counter[int]:
+        return self.state.cancel(self)
+
+    def set_service(self, on: bool) -> None:
+        if self._inserted:
+            raise ValueError("Finish or cancel the current purchase first")
+        self.state = OUT_OF_SERVICE if on else IDLE
+
+    def _accept(self, coin: int) -> None:
+        if coin not in COINS:
+            raise ValueError(f"Rejected coin: {coin}")
+        self._inserted[coin] += 1
+        self._coins[coin] += 1
+
+    def _refund(self) -> Counter[int]:
+        refund, self._inserted = self._inserted, Counter()
+        self._coins -= refund
+        return refund
+
+    def _sell(self, code: str) -> Sale:
+        slot = self._slots.get(code)
+        if slot is None or slot.count == 0:
+            raise ValueError("Unknown code or sold out")
+        if self.balance < slot.price:
+            raise ValueError(f"Insert {slot.price - self.balance} more")
+        change = make_change(self.balance - slot.price, self._coins)
+        if change is None:
+            raise ValueError("Cannot make change: choose another item or cancel")
+        slot.count -= 1
+        self._coins -= change
+        self._inserted = Counter()
+        return Sale(slot.product, change)
+
+
+machine = VendingMachine(
+    {"A1": Slot("Chips", 70, 2), "B2": Slot("Water", 100, 1)},
+    Counter({25: 1, 10: 3}),                           # The float: one quarter, three dimes.
+)
+machine.insert(100)
+assert machine.select("A1") == Sale("Chips", Counter({10: 3}))  # Greedy 25 + 5 would fail.
+assert machine.state is IDLE and machine.balance == 0
+
+machine.insert(25)
+machine.insert(25)
+try:
+    machine.select("B2")
+except ValueError:
+    assert machine.state is HAS_MONEY and machine.balance == 50  # The money stays.
+else:
+    raise AssertionError("Sold below the price")
+assert machine.cancel() == Counter({25: 2})            # The same coins come back.
+
+machine.insert(100)
+assert machine.select("B2") == Sale("Water", Counter())
+machine.insert(100)
+for code in ("B2", "A1"):                              # Sold out, then no coins for 30 change.
+    try:
+        machine.select(code)
+    except ValueError:
+        assert machine.balance == 100
+    else:
+        raise AssertionError("Impossible sale accepted")
+assert machine.cancel() == Counter({100: 1})
+
+try:
+    machine.insert(3)
+except ValueError:
+    assert machine.state is IDLE
+machine.set_service(True)
+try:
+    machine.insert(25)
+except ValueError:
+    assert machine.balance == 0
+assert make_change(30, Counter({25: 1, 10: 3})) == Counter({10: 3})
+assert make_change(65, Counter({25: 2, 10: 5, 5: 1})) == Counter({25: 2, 10: 1, 5: 1})
+assert make_change(5, Counter({10: 4})) is None
+```
+
+Each button press goes to the current state, which either does the work through the machine's private helpers or refuses it. `HasMoney.select()` switches back to `Idle` only after `_sell()` returns, so a sale that raises leaves the customer in `HasMoney` with their balance intact. `make_change()` keeps, for every amount it can reach, the fewest coins that reach it, adding one kind of coin at a time and never more of it than the machine holds.
+
+### Trade-Offs and Interview Follow-Ups
+
+- **State objects or a table.** With three states and three actions, a transition table keyed by state and action is just as clear. State classes pay off when each state carries its own checks and messages, or when states multiply, such as exact change only or a dispensing state that waits for the motor.
+- **Dispensing can fail.** A motor can jam after the money is taken. Record the sale only after the dispenser confirms, refund when it does not, and log both, which is the same ordering problem as a bank withdrawal.
+- **Other ways to pay.** A card reader adds authorization before the sale and capture after it. Put payment behind a strategy so coins and cards share the selection flow.
+- **The cost of change.** The dynamic program does work proportional to the amount times the coins held, which is trivial for a few dollars. A machine can light an exact-change-only sign by checking ahead whether it could make change for every price it sells.
+
+## Design a Library Management System
+
+Members borrow physical copies of books, return them, pay late fines, and queue for books whose copies are all out. The modeling choice interviewers watch for is the difference between a book and a copy. The catalog holds one record for *Dune*, while the shelves can hold several copies, each with its own barcode and status.
+
+### Requirements and Simpler Designs
+
+- Ask about members and their limits, loan length, renewals, fines, holds and their order, how long a reserved copy waits, and whether there are several branches.
+- This exercise allows 3 loans per member and 14-day loans. A late return costs 25 cents a day, charged when the copy comes back, and a member who owes 500 cents or more cannot borrow. Holds form a first-come queue per book. A returned copy with someone waiting goes to the hold shelf for the first member in line, and only that member can borrow it.
+- A single `Book` class with a count works until two copies differ, one on loan and due Friday and another on the hold shelf for Ben. Each physical copy needs its own status, so `Copy` is a class apart from `Book`.
+- Holds attach to the book rather than to a copy, since the member wants whichever copy comes back first.
+
+### Roles, API, and Invariants
+
+| Role | Responsibility |
+| --- | --- |
+| `Book` | The catalog record, an ISBN and a title, shared by all of its copies. |
+| `Copy` | One physical item, with its barcode, status, and the member it is reserved for. |
+| `Member` | The fines owed, the barcodes on loan, and the notices received. |
+| `Loan` | Which copy, which member, and the due date. |
+| `Library` | Owns the copies, members, active loans, and hold queues. Exposes `checkout()`, `return_copy()`, `place_hold()`, and `pay()`. |
+
+```mermaid
+classDiagram
+    class Library {
+        -dict _copies
+        -dict _members
+        -dict _loans
+        -dict _holds
+        +checkout(member_id, barcode, today) Loan
+        +return_copy(barcode, today) int
+        +place_hold(member_id, isbn) int
+        +pay(member_id, amount) int
+    }
+    class Book {
+        +str isbn
+        +str title
+    }
+    class Copy {
+        +str barcode
+        +Status status
+        +str reserved_for
+    }
+    class Member {
+        +str id
+        +int fines
+        +set loans
+        +list notices
+    }
+    class Loan {
+        +str barcode
+        +str member_id
+        +date due
+    }
+    Library "1" *-- "*" Copy
+    Library "1" *-- "*" Member
+    Library "1" *-- "*" Loan : active
+    Copy "*" --> "1" Book : a copy of
+    Loan --> Copy
+    Loan --> Member
+```
+
+A copy is in at most one active loan, and its status says so. A reserved copy can be borrowed only by the member it is reserved for. No member ever holds more than three loans, and the fine for a loan is computed once, from its due date, when the copy comes back.
+
+```mermaid
+sequenceDiagram
+    participant A as Ada
+    participant L as Library
+    participant C as Copy D1
+    participant B as Ben
+    A->>L: return_copy(D1, Jan 18)
+    Note over L: Due Jan 15, so 3 days late: 75
+    L->>C: Reserve for Ben, first in the hold queue
+    L->>B: Notice: Dune is ready to collect
+    L-->>A: Fine of 75
+    B->>L: checkout(ben, D1, Jan 19)
+    L-->>B: Loan due Feb 2
+```
+
+### Python Walkthrough
+
+*Dune* has one copy, D1. Ada borrows it on January 1, so it is due on January 15. Ben finds it out and joins the queue. Ada returns it on January 18, three days late, and owes 75 cents. The copy goes to the hold shelf for Ben, who gets a notice. Cara cannot take it, and Ben can. Cara then borrows all three copies of *Emma* and is refused a fourth loan.
+
+```python
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from enum import Enum, auto
+
+LOAN_DAYS = 14
+MAX_LOANS = 3
+FINE_PER_DAY = 25                                      # Cents for each day late.
+FINE_LIMIT = 500                                       # Unpaid cents that block a new loan.
+
+
+class Status(Enum):
+    AVAILABLE = auto()
+    ON_LOAN = auto()
+    RESERVED = auto()                                  # On the hold shelf for one member.
+
+
+@dataclass(frozen=True)
+class Book:
+    isbn: str
+    title: str
+
+
+@dataclass
+class Copy:
+    barcode: str
+    book: Book
+    status: Status = Status.AVAILABLE
+    reserved_for: str | None = None
+
+
+@dataclass
+class Member:
+    id: str
+    fines: int = 0
+    loans: set[str] = field(default_factory=set)       # Barcodes currently borrowed.
+    notices: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Loan:
+    barcode: str
+    member_id: str
+    due: date
+
+
+class Library:
+    def __init__(self):
+        self._copies: dict[str, Copy] = {}
+        self._members: dict[str, Member] = {}
+        self._loans: dict[str, Loan] = {}              # Active loans by barcode.
+        self._holds: dict[str, deque[str]] = {}        # ISBN to the members waiting, in order.
+
+    def add_copy(self, barcode: str, book: Book) -> None:
+        if barcode in self._copies:
+            raise ValueError("Duplicate barcode")
+        self._copies[barcode] = Copy(barcode, book)
+
+    def join(self, member_id: str) -> Member:
+        return self._members.setdefault(member_id, Member(member_id))
+
+    def checkout(self, member_id: str, barcode: str, today: date) -> Loan:
+        member, copy = self._members[member_id], self._copies[barcode]
+        if len(member.loans) >= MAX_LOANS or member.fines >= FINE_LIMIT:
+            raise ValueError("Loan limit reached or fines unpaid")
+        if copy.status is Status.ON_LOAN or (
+            copy.status is Status.RESERVED and copy.reserved_for != member_id
+        ):
+            raise ValueError("This copy is not available to this member")
+        loan = Loan(barcode, member_id, today + timedelta(days=LOAN_DAYS))
+        copy.status, copy.reserved_for = Status.ON_LOAN, None
+        member.loans.add(barcode)
+        self._loans[barcode] = loan
+        return loan
+
+    def return_copy(self, barcode: str, today: date) -> int:
+        loan = self._loans.pop(barcode)                # KeyError if it was not on loan.
+        member, copy = self._members[loan.member_id], self._copies[barcode]
+        member.loans.discard(barcode)
+        fine = max(0, (today - loan.due).days) * FINE_PER_DAY
+        member.fines += fine
+        waiting = self._holds.get(copy.book.isbn)
+        if waiting:                                    # The first member in line gets it.
+            reader = self._members[waiting.popleft()]
+            copy.status, copy.reserved_for = Status.RESERVED, reader.id
+            reader.notices.append(f"{copy.book.title} is ready to collect: {barcode}")
+        else:
+            copy.status = Status.AVAILABLE
+        return fine
+
+    def place_hold(self, member_id: str, isbn: str) -> int:
+        copies = [copy for copy in self._copies.values() if copy.book.isbn == isbn]
+        if not copies:
+            raise KeyError(isbn)
+        if any(copy.status is Status.AVAILABLE for copy in copies):
+            raise ValueError("A copy is on the shelf, so borrow it instead")
+        queue = self._holds.setdefault(isbn, deque())
+        if member_id in queue:
+            raise ValueError("Already waiting for this book")
+        queue.append(member_id)
+        return len(queue)                              # Position in line.
+
+    def pay(self, member_id: str, amount: int) -> int:
+        member = self._members[member_id]
+        if not 0 < amount <= member.fines:
+            raise ValueError("Pay a positive amount up to what is owed")
+        member.fines -= amount
+        return member.fines
+
+
+dune = Book("978-0441013593", "Dune")
+emma = Book("978-0141439587", "Emma")
+library = Library()
+library.add_copy("D1", dune)
+for barcode in ("E1", "E2", "E3"):
+    library.add_copy(barcode, emma)
+ada, ben, cara = (library.join(name) for name in ("ada", "ben", "cara"))
+
+jan = date(2027, 1, 1)
+assert library.checkout("ada", "D1", jan).due == date(2027, 1, 15)
+try:
+    library.checkout("ben", "D1", jan)
+except ValueError:
+    assert library.place_hold("ben", dune.isbn) == 1
+else:
+    raise AssertionError("One copy was lent twice")
+
+assert library.return_copy("D1", date(2027, 1, 18)) == 75  # Three days late.
+assert ada.fines == 75 and ben.notices == ["Dune is ready to collect: D1"]
+try:
+    library.checkout("cara", "D1", date(2027, 1, 19))
+except ValueError:
+    pass                                               # Reserved for Ben.
+else:
+    raise AssertionError("Another member took a reserved copy")
+assert library.checkout("ben", "D1", date(2027, 1, 19)).due == date(2027, 2, 2)
+
+for barcode in ("E1", "E2", "E3"):
+    library.checkout("cara", barcode, jan)
+assert library.place_hold("ada", emma.isbn) == 1       # Every copy of Emma is out.
+library.add_copy("D2", dune)
+try:
+    library.checkout("cara", "D2", jan)                # A fourth loan.
+except ValueError:
+    assert len(cara.loans) == MAX_LOANS
+else:
+    raise AssertionError("The loan limit was ignored")
+
+assert library.pay("ada", 75) == 0
+assert library.return_copy("E2", jan) == 0             # On time, and Ada is first in line.
+assert ada.notices == ["Emma is ready to collect: E2"]
+```
+
+`checkout()` checks the member's limits and the copy's status before it changes anything, then updates the copy, the member, and the loan index together. `return_copy()` works out the fine from the due date and hands the copy to the first member waiting, if any, so a hold is honored by the return itself rather than by a later sweep.
+
+### Trade-Offs and Interview Follow-Ups
+
+- **Holds nobody collects.** A reserved copy should not wait forever. Store a pickup deadline on the copy and run a daily job that passes an expired hold to the next member in line, or back to the shelf.
+- **Two checkouts of the last copy.** A self-service kiosk and the front desk can both see the copy as available at the same moment. Make the status change conditional, for example `UPDATE copies SET status = 'ON_LOAN' WHERE barcode = 'D1' AND status = 'AVAILABLE'`, and treat zero rows updated as a lost race.
+- **Fines while a loan is overdue.** Charging on return is simple and exact. To show a running total on loans still out, compute it from the due date on demand instead of storing a figure that must be updated every day.
+- **Notices and search.** The notice list stands in for email or a text message. A real system publishes a copy-reserved event that a notification service subscribes to, which is the Observer pattern between services. Search by title or author needs its own index over the catalog.
+
+## Design an LRU Cache
+
+An LRU cache holds at most a fixed number of entries and, when full, evicts the one used least recently. Interviewers ask for `get()` and `put()` in constant time, usually without `OrderedDict`, then probe thread safety and expiry. [Build an LRU Cache](https://souravas.com/systemdesign/beginners/#build-an-lru-cache), in the System Design for Beginners course, explains the policy and the structure with `OrderedDict`. This is the same design built by hand.
+
+### Requirements and Simpler Designs
+
+- Ask whether capacity counts entries or bytes, what `get()` returns on a miss, whether `put()` on an existing key counts as a use, and whether the cache must be thread-safe, expire entries, or report metrics.
+- This exercise counts entries, returns `None` on a miss, counts an update as a use, and is safe for several threads. `put()` returns the key it evicted, so a caller can observe evictions.
+- A dictionary with a last-used time per entry finds a key in O(1), but finding the least recent entry means scanning every entry. A heap of times finds the oldest in O(log n), but every hit must update the heap. A hash map paired with a doubly linked list does both in O(1).
+
+### Roles, API, and Invariants
+
+| Role | Responsibility |
+| --- | --- |
+| `Node` | A key, its value, and links to the previous and next nodes. The key lets an eviction delete the map entry. |
+| `LRUCache` | A map from key to node, a list ordered from most to least recent between two sentinel nodes, and a lock. Exposes `get(key)`, `put(key, value)`, and `keys()`. |
+
+```mermaid
+classDiagram
+    class LRUCache {
+        -int _capacity
+        -dict _map
+        -Node _head
+        -Node _tail
+        -Lock _lock
+        +get(key) object
+        +put(key, value) key
+        +keys() list
+    }
+    class Node {
+        +key
+        +value
+        +Node prev
+        +Node next
+    }
+    LRUCache "1" *-- "*" Node : map and list
+    Node --> Node : prev and next
+```
+
+```mermaid
+flowchart TB
+    P["put(key, value)"] --> E{"Cached?"}
+    E -->|Yes| U["Update it and move it to the front"]
+    E -->|No| N["New node at the front, mapped by key"]
+    N --> F{"Over capacity?"}
+    F -->|No| D["Done"]
+    F -->|Yes| V["Unlink the last node and unmap its key"]
+```
+
+The map and the list always hold the same keys. The node just after the head sentinel is the most recent and the node just before the tail sentinel is the least recent. Once `put()` returns, the map holds no more keys than the capacity.
+
+### Python Walkthrough
+
+The first part replays the usual interview sequence with a capacity of 2. The last part runs eight threads against one small cache, then checks that the lock kept the list and the map in step.
+
+```python
+from __future__ import annotations
+
+from collections.abc import Hashable
+from threading import Lock, Thread
+
+
+class Node:
+    __slots__ = ("key", "value", "prev", "next")
+
+    def __init__(self, key: Hashable = None, value: object = None):
+        self.key, self.value = key, value              # The key lets eviction clean the map.
+        self.prev: Node | None = None
+        self.next: Node | None = None
+
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        if capacity < 1:
+            raise ValueError("Capacity must be positive")
+        self._capacity = capacity
+        self._map: dict[Hashable, Node] = {}
+        self._head, self._tail = Node(), Node()        # Sentinels, so no list is ever empty.
+        self._head.next, self._tail.prev = self._tail, self._head
+        self._lock = Lock()
+
+    def _unlink(self, node: Node) -> None:
+        node.prev.next, node.next.prev = node.next, node.prev
+
+    def _push_front(self, node: Node) -> None:
+        node.prev, node.next = self._head, self._head.next
+        self._head.next.prev = node
+        self._head.next = node
+
+    def get(self, key: Hashable) -> object | None:
+        with self._lock:
+            node = self._map.get(key)
+            if node is None:
+                return None
+            self._unlink(node)
+            self._push_front(node)                     # Now the most recent.
+            return node.value
+
+    def put(self, key: Hashable, value: object) -> Hashable | None:
+        """Store the value and return the key evicted to make room, if any."""
+        with self._lock:
+            node = self._map.get(key)
+            if node is not None:                       # An update counts as a use.
+                node.value = value
+                self._unlink(node)
+                self._push_front(node)
+                return None
+            node = self._map[key] = Node(key, value)
+            self._push_front(node)
+            if len(self._map) <= self._capacity:
+                return None
+            oldest = self._tail.prev                   # The least recent real node.
+            self._unlink(oldest)
+            del self._map[oldest.key]
+            return oldest.key
+
+    def keys(self) -> list[Hashable]:
+        """Most recent first."""
+        with self._lock:
+            keys, node = [], self._head.next
+            while node is not self._tail:
+                keys.append(node.key)
+                node = node.next
+            return keys
+
+
+cache = LRUCache(2)
+cache.put(1, "one")
+cache.put(2, "two")
+assert cache.get(1) == "one"                           # 1 is now the most recent.
+assert cache.put(3, "three") == 2                      # So 2 is evicted.
+assert cache.get(2) is None
+assert cache.put(1, "uno") is None                     # An update evicts nothing.
+assert cache.put(4, "four") == 3 and cache.keys() == [4, 1]
+assert cache.get(1) == "uno"
+
+
+def hammer(base: int) -> None:
+    for n in range(2_000):
+        shared.put((base + n) % 50, n)
+        shared.get(n % 50)
+
+
+shared = LRUCache(16)
+workers = [Thread(target=hammer, args=(base,)) for base in range(8)]
+for worker in workers:
+    worker.start()
+for worker in workers:
+    worker.join()
+assert len(shared.keys()) == len(shared._map) == 16  # The list and map still agree.
+```
+
+`_unlink()` and `_push_front()` are the only code that changes the links, and the sentinels mean neither ever checks for an empty list or an end. A hit is an unlink and a push. An eviction unlinks the node before the tail sentinel and deletes its key from the map, which is why each node stores its key.
+
+### Trade-Offs and Interview Follow-Ups
+
+- **Forgetting the key in the node.** An eviction reaches the oldest node through the list, not the map. Without the key in the node, the code cannot delete the map entry, and the map grows without bound. This is the most common bug in this question.
+- **One lock for everything.** Every `get()` changes the list, so even reads take the lock, and a busy cache contends on it. Split the cache into several by key hash, each with its own lock, or accept approximate recency, as Redis does by sampling a few keys and evicting the oldest of them.
+- **Expiry.** Store an expiry time in each node, treat an expired entry as a miss in `get()`, and sweep now and then so expired entries that are never read again do not hold space.
+- **Size instead of count.** Caches of images or query results usually limit bytes. Track the total size and evict from the tail until the new entry fits, which can remove several entries for one `put()`.
+
+## More Problems to Practice
+
+Each of these is a common interview prompt. Work one the same way: requirements first, then a class diagram, then the one operation that proves the design. The last column names the part that separates a working answer from a strong one.
+
+| Problem | Core entities | Patterns that fit | The part interviewers probe |
+| --- | --- | --- | --- |
+| Tic-tac-toe | Board, Player, Game | The same shape as Connect Four | A constant-time win check with running counts for each row, column, and diagonal |
+| Snakes and ladders | Board, jumps, Dice, Player, Game | Strategy for the dice | Chained jumps, an exact landing on the last square, and repeatable tests with a seeded die |
+| Hotel or meeting-room booking | Room, Booking, Calendar | Strategy for pricing | Checking intervals for overlap, and two guests booking the same room at once |
+| ATM | ATM, Card, Account, cash dispenser | State for the session, Chain of Responsibility for note denominations | Paying out with a limited supply of notes, and a dispenser that jams after the account is debited |
+| Splitwise | User, Expense, Split, balance sheet | Strategy for equal, exact, and percentage splits | Where the leftover cent goes, and reducing who owes whom to the fewest payments |
+| In-memory file system | Directory, File, Path | Composite | Parsing paths, creating missing parents, and totaling sizes |
+| Logger | Logger, Handler, Formatter | Chain of Responsibility | Filtering by level, several handlers per message, and writing without blocking the caller |
+| Rate limiter | Limiter, a bucket per client | Strategy for token bucket or sliding window | Injecting the clock for tests, and many requests from one client at the same moment |
+| Food delivery or ride hailing | Order or trip, courier, dispatcher | State for the order, Strategy for matching, Observer for updates | Two couriers accepting the same order at once |
+| Stock exchange order book | Order, order book, trade | A priority queue per side | Price-time priority and partly filled orders |
+| Package lockers | Locker, compartment, package, pickup code | Strategy for choosing a compartment | The smallest compartment that fits, and codes that expire |
+| Chat room | Room, User, Message | Mediator and Observer | Message order, and members who are offline when a message arrives |

@@ -415,7 +415,9 @@ function renderDoc(doc, ctx) {
   const groups = []
   let current = null
   // A section's estimate comes after its blocks, since drawing a diagram
-  // is what gives its height.
+  // is what gives its height. A diagram is named for the heading above it,
+  // with its section's in front under a subheading: several sections can
+  // share a subheading such as "Roles and UML".
   const flush = () => {
     if (!current) return
     const [heading, ...body] = current
@@ -426,7 +428,7 @@ function renderDoc(doc, ctx) {
     let topic = title
     for (const block of body) {
       if (block.type === 'heading') {
-        topic = stripInline(ctx.rename(block.text))
+        topic = `${title}: ${stripInline(ctx.rename(block.text))}`
         const tag = `h${Math.min(block.level + 1, 6)}`
         parts.push(`<${tag} id="${block.id}">${inline(block.text, ctx)}</${tag}>`)
       } else {

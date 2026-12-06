@@ -27,15 +27,62 @@ The course assumes familiarity with object-oriented programming and at least one
 
 These are the building materials in the course's architecture analogy. A pattern is closer to a blueprint for arranging those materials in a particular situation. Design principles such as SOLID help evaluate where responsibilities and dependencies belong. For example, the **single-responsibility principle** asks which changes would force a class to change. The **open/closed principle** favors extension through a stable contract. The **dependency inversion principle** makes high-level policy and low-level implementations meet at an abstraction. Established patterns spare teams from redesigning familiar collaborations and can improve maintainability when the collaboration fits the problem. [NeetCode Object-Oriented Design Interview course](https://neetcode.io/courses/ood-interview)
 
+## SOLID Principles
+
+The patterns in this course keep returning to five principles. Each one is a question to ask of a class, and a pattern is often the answer when the honest answer is no. Robert C. Martin collected them, and the acronym comes from their initials. [Robert C. Martin on the principles of object-oriented design](http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod)
+
+| Principle | Ask of the class | A sign it is broken | Where this course applies it |
+| --- | --- | --- | --- |
+| **Single responsibility** | Is there one reason, one group of people, that would make it change? | An order class that prices, saves, and prints itself changes for three teams | Singleton's limitation: a print service that also polices its own instance count |
+| **Open/closed** | Can a new variant arrive as new code, without editing code that already works? | Every new option adds another `elif` to the same method | Decorator's add-ons, Strategy's door behaviors, Factory Method's stores |
+| **Liskov substitution** | Can every subtype stand in wherever its base type is expected without surprising the caller? | A subclass that raises on a method the base type promised, or a `Square` whose `set_width()` also changes its height | `NonLocking` accepts `lock()` calls safely instead of raising |
+| **Interface segregation** | Does each client depend only on the operations it calls? | A remote that only picks modes must depend on every device setter | Facade's small remote contract and Decorator's focused component interface |
+| **Dependency inversion** | Do high-level policy and low-level detail meet at an abstraction? | Business logic constructs a concrete database client itself | `serve_order()` accepts any `BurgerStore`, and `write_log()` accepts any `MessageLogger` |
+
+**Trace the Liskov example.** Code that receives a `Rectangle` may set the width to 4 and the height to 5 and expect an area of 20. A `Square` subclass that keeps its sides equal returns 25, so a caller written for rectangles breaks when handed a square. The geometry is correct, and the substitution is what fails. Model them as separate shapes with a common `area()` contract instead.
+
+## Reading UML Class Diagrams
+
+Every lesson below has a class diagram. A box lists the class name, then its fields, then its methods. `+` marks a public member, `-` a private one, and `#` a protected one. A label such as `<<interface>>` or `<<abstract>>` above the name marks a contract that cannot be instantiated on its own. The lines between boxes carry most of the meaning.
+
+```mermaid
+classDiagram
+    class Beverage {
+        <<abstract>>
+        +cost() Decimal
+    }
+    class Openable {
+        <<interface>>
+        +open() str
+    }
+    Beverage <|-- LightRoast : is a
+    Openable <|.. Sliding : implements
+    LoggerAdapter --> XMLLogger : holds
+    Door o-- Openable : has a, shared
+    PresetMealBuilder *-- MealBuilder : owns
+    BurgerStore ..> Burger : creates
+```
+
+| Relationship | Drawn as | Read it as | Example from this course |
+| --- | --- | --- | --- |
+| **Inheritance** | Solid line, hollow triangle at the parent | *is a* | `LightRoast` is a `Beverage` |
+| **Realization** | Dashed line, hollow triangle at the interface | *implements* | `Sliding` implements `Openable` |
+| **Association** | Solid line with an open arrowhead | *holds a reference to* | `LoggerAdapter` keeps the `XMLLogger` it was given |
+| **Aggregation** | Solid line, hollow diamond at the whole | *has a*, and the part can outlive the whole or be shared | A `Door` has an `Openable` that other doors may share |
+| **Composition** | Solid line, filled diamond at the whole | *owns*, and the part is created and discarded with the whole | `PresetMealBuilder` creates and keeps its own `MealBuilder` |
+| **Dependency** | Dashed line with an open arrowhead | *uses for a moment* | `BurgerStore` creates a `Burger` and hands it back |
+
+Numbers at either end of a line give the **multiplicity**, such as `1` to `*` for one store with many subscribers. In an interview, inheritance, composition or aggregation, and plain association carry most of the meaning. Draw those carefully, label each line with a verb, and skip the rest unless it helps. [OMG UML specification](https://www.omg.org/spec/UML/2.5.1/PDF)
+
 ## Course Map and Practice
 
-| Family | Design question | Lessons in the course menu |
-| --- | --- | --- |
-| Creational | How should the application create or obtain objects? | Factory Method, Singleton, Builder, Prototype |
-| Structural | How should objects or classes fit together? | Adapter, Decorator, Facade |
-| Behavioral | How should objects coordinate and divide behavior? | Strategy, Observer, State |
+| Family | Design question | Lessons in the course menu | Added in the last module |
+| --- | --- | --- | --- |
+| Creational | How should the application create or obtain objects? | Factory Method, Singleton, Builder, Prototype | Abstract Factory |
+| Structural | How should objects or classes fit together? | Adapter, Decorator, Facade | Composite, Proxy |
+| Behavioral | How should objects coordinate and divide behavior? | Strategy, Observer, State | Command, Template Method, Iterator, Chain of Responsibility |
 
-The Intro video says eight patterns and the cover and written overview each show eight. The live course menu adds **Prototype** and **State**, bringing the roster to ten pattern lessons plus the Intro. [NeetCode course menu and Intro overview](https://neetcode.io/courses/design-patterns/0)
+The Intro video says eight patterns and the cover and written overview each show eight. The live course menu adds **Prototype** and **State**, bringing the roster to ten pattern lessons plus the Intro. [NeetCode course menu and Intro overview](https://neetcode.io/courses/design-patterns/0) The last module, [[#More Patterns for Interviews]], goes beyond the course with seven more patterns that interviews often reach for, a summary of the remaining Gang of Four patterns, and a table for choosing among all of them.
 
 Lessons start with a concrete problem and simpler candidates, then explain where the pattern helps. Generic and scenario-specific UML show the roles and their relationships. The written material develops the implementation, limitations, applications, and design principles, and the videos give a shorter walkthrough. The practice sandboxes use short coding prompts, starter code, and runnable tests. The Intro shows Adapter as an example, where the learner finishes the adapter class. The instructor usually demonstrates the implementation in Java, citing the explicit object-oriented syntax as a teaching preference. These notes use Python for the worked examples. [NeetCode Intro and practice format](https://neetcode.io/courses/design-patterns/0)
 
@@ -53,7 +100,7 @@ When a customer orders at a restaurant, they name a dish or a numbered combo. A 
 | Simple factory | Callers share one `create_burger(item)` function or class method. Its conditional or lookup table selects and constructs the burger. | Edit one selector. Callers still supply a menu key, and the selector depends on the concrete products it returns. This can be a good fit for a small, stable menu. |
 | Factory Method | A store workflow calls a creation hook. Each concrete store implements the hook for the menu it supports. A client can receive the chosen store through the common interface. | Add a product and store for a new menu with the same contract. A new item inside an existing store may still require updating that store's menu. |
 
-The simple factory isolates the variable part of creation and removes duplicated branches. Its selection logic still needs revisiting when the supported variants change. In the first Python sketch, each condition simply names an enum member, so a normal truthy first member takes that branch regardless of the order. The runnable version compares or looks up the actual menu item. It raises `ValueError` for an unsupported order because the store promises a `Burger` and immediately calls methods on it. The lesson's `None` result would need explicit handling before preparation. [Python enum reference](https://docs.python.org/3/library/enum.html) · [Python built-in exceptions](https://docs.python.org/3/library/exceptions.html#ValueError)
+The simple factory isolates the variable part of creation and removes duplicated branches. Its selection logic still needs revisiting when the supported variants change. Compare the order with each member, as in `if item is MenuItem.CHEESE`. A condition that only names the member, `if MenuItem.CHEESE:`, tests the member itself, which is always truthy, so the first branch would run for every order. The example raises `ValueError` for an unsupported order because the store promises a `Burger` and immediately calls methods on it. Returning `None` instead would need explicit handling before preparation. [Python enum reference](https://docs.python.org/3/library/enum.html) · [Python built-in exceptions](https://docs.python.org/3/library/exceptions.html#ValueError)
 
 ## Roles, UML, and Order Flow
 
@@ -64,7 +111,44 @@ The simple factory isolates the variable part of creation and removes duplicated
 | Creator | `BurgerStore` | Declares the factory method `create_burger()` and provides a common operation, `order_burger()`. The creator depends on the product contract. |
 | Concrete Creator | `CheeseBurgerStore` and `VeganBurgerStore` | Overrides `create_burger()` and selects a product from its own menu. Each store in the article covers a regular and deluxe burger. |
 
-The generic diagram shows each concrete class implementing its respective contract and the creator depending on the product interface. The burger diagram specializes both sides and puts `order_burger()` on the abstract store. To run an order, **choose a store → call `order_burger(item)` → dispatch to the store's `create_burger(item)` → prepare → cook → serve → return the `Burger`**. The conceptual factory method can take no arguments when a creator always makes one item. Here it accepts an order key so a store can offer two variants.
+```mermaid
+classDiagram
+    class BurgerStore {
+        <<abstract>>
+        +create_burger(item) Burger
+        +order_burger(item) Burger
+    }
+    class Burger {
+        <<abstract>>
+        +str name
+        +prepare() str
+        +cook() str
+        +serve() str
+    }
+    BurgerStore <|-- CheeseBurgerStore
+    BurgerStore <|-- VeganBurgerStore
+    BurgerStore ..> Burger : uses
+    Burger <|-- CheeseBurger
+    Burger <|-- VeganBurger
+    CheeseBurger <|-- DeluxeCheeseBurger
+    VeganBurger <|-- DeluxeVeganBurger
+    CheeseBurgerStore ..> CheeseBurger : creates
+    VeganBurgerStore ..> VeganBurger : creates
+```
+
+Each concrete store extends the abstract creator, and each burger extends `Burger`. The creator depends only on the product contract, while `order_burger()` lives on the abstract store and is the same for every store. To run an order, **choose a store → call `order_burger(item)` → dispatch to the store's `create_burger(item)` → prepare → cook → serve → return the `Burger`**. The conceptual factory method can take no arguments when a creator always makes one item. Here it accepts an order key so a store can offer two variants.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as CheeseBurgerStore
+    participant B as CheeseBurger
+    C->>S: order_burger(CHEESE)
+    S->>S: create_burger(CHEESE), the subclass's hook
+    S->>B: CheeseBurger()
+    S->>B: prepare(), cook(), serve()
+    S-->>C: the Burger
+```
 
 A creator hook may be abstract, or it may supply a default and allow overriding. Use a base class when the creators share state or workflow. A contract alone suffices when only the operation needs to be standardized. Python's `ABC` and `@abstractmethod` make missing implementations visible when a class is instantiated. A leading underscore marks an internal attribute by convention. Type hints describe the contract for readers and type checkers, with runtime behavior still determined by the implementation. [Python abstract base classes](https://docs.python.org/3/library/abc.html#abc.abstractmethod) · [Python on non-public attributes](https://docs.python.org/3/tutorial/classes.html#private-variables) · [Python type hints](https://docs.python.org/3/library/typing.html)
 
@@ -222,11 +306,45 @@ An authoritative service can accept jobs in order, expose the same queue and sta
 | Public static `getInstance()` | Callers invoke it on the class. A first call constructs and stores the instance, and later calls return that same reference. |
 | Printer methods | Clients obtain the service first, then query status or change mode through instance methods. The printer UML shows two clients accessing the same class-level instance. |
 
-The diagrams show a client dependency on the Singleton and a reference from the Singleton class to its own instance. In the lazy flow, **client asks → check slot → initialize if empty → return stored instance**. If no code asks, the object costs no initialization work and occupies no instance storage. If construction opens a database connection or loads configuration, deferral can shorten startup, but the first actual caller pays that setup cost. This is the lesson's connection to YAGNI, or postponing work until there's a need for it.
+```mermaid
+classDiagram
+    class PrinterService {
+        -PrinterService _instance
+        -Lock _creation_lock
+        -str _mode
+        -deque _jobs
+        +get_instance() PrinterService
+        +set_mode(mode)
+        +get_mode() str
+        +submit(document)
+        +take_next_job() str
+    }
+    PrinterService --> PrinterService : _instance, the only one
+    Accounting ..> PrinterService : get_instance()
+    Sales ..> PrinterService : get_instance()
+```
+
+Both clients reach the service through the class, and the class holds a reference to its one instance. `_instance` and `get_instance()` belong to the class rather than to an instance, which Java marks as `static` and Python as a class attribute and a `classmethod`. In the lazy flow, **client asks → check slot → initialize if empty → return stored instance**. If no code asks, the object costs no initialization work and occupies no instance storage. If construction opens a database connection or loads configuration, deferral can shorten startup, but the first actual caller pays that setup cost. This is the lesson's connection to YAGNI, or postponing work until there's a need for it.
 
 ## Concurrency and the Python Version
 
 Two threads can both see an empty slot before either stores an instance. A lock around the check, initialization, and publication makes that sequence exclusive. The video uses double-checked locking in Java, with an outer check, a second check inside the synchronized block, and a volatile instance reference for safe publication. The Python version keeps the check inside a single `threading.Lock`. Guarding construction alone leaves later state changes as a separate concurrency problem. Use a state lock or another coordination scheme for the operations that share mutable state. [Java Language Specification on happens-before rules](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [Python lock objects](https://docs.python.org/3/library/threading.html#lock-objects)
+
+```mermaid
+sequenceDiagram
+    participant T1 as Thread 1
+    participant P as PrinterService class
+    participant T2 as Thread 2
+    T1->>P: PrinterService()
+    Note over P: Take the lock. Slot empty, so create and store
+    T2->>P: get_instance()
+    Note over P: Thread 2 waits for the lock
+    P-->>T1: The new instance
+    Note over P: Thread 2 takes the lock. Slot filled
+    P-->>T2: The same instance
+```
+
+Without the lock, both threads could find the slot empty, each construct a service, and leave the two of them holding different objects and different print queues.
 
 In Python, calling the class runs `__new__()`. That method allocates the object on the first call and returns the cached object thereafter. Python can still invoke `__init__()` on each ordinary construction call when `__new__()` returns an instance of the class. A normal initializer that assigns the default mode would reset the shared state. The example initializes the new object's fields under the creation lock before publishing it. `get_instance()` offers the explicit access point from the generic diagram, and a direct `PrinterService()` call follows the same Python allocation path. The example is scoped to one concrete service class. A subclass hierarchy needs an explicit choice about whether the classes share an instance. Python's underscores convey intended visibility. [Python data model on object construction](https://docs.python.org/3/reference/datamodel.html#object.__new__) · [Python on non-public attributes](https://docs.python.org/3/tutorial/classes.html#private-variables)
 
@@ -330,7 +448,46 @@ A factory method is useful for choosing among recognizable product variants. Mea
 
 The generic UML shows the director holding a builder reference, different concrete builders implementing the same steps, and the concrete builder producing the product. The diagram puts `get_result()` on each concrete builder. A shared builder interface can also declare `build()` when every implementation returns the same kind of result. In a general implementation, two builders can share an assembly protocol while returning different representations, so it can make sense to keep result retrieval specific to each builder.
 
-The restaurant UML shows `VeganMealBuilder` and `HealthyMealBuilder` behind the same set of parameterless `add_*()` calls. It shows a director running known recipes and concrete builders holding meal state. These calls return no value. After invoking the steps in sequence, the client calls `build()` to get the `Meal`.
+The restaurant UML shows `VeganMealBuilder` and `HealthyMealBuilder` behind the same set of parameterless `add_*()` calls. It shows a director running known recipes and concrete builders holding meal state. These calls return no value. After invoking the steps in sequence, the client calls `build()` to get the `Meal`. The diagram below draws the Python design that follows, which combines both of the lesson's variations.
+
+```mermaid
+classDiagram
+    class MealSteps {
+        <<interface>>
+        +add_starter(starter)
+        +add_main_course(main)
+        +add_dessert(dessert)
+        +add_drink(drink)
+    }
+    class MealBuilder {
+        +build() Meal
+    }
+    class Director {
+        +construct_vegan_meal(builder)
+        +construct_kids_meal(builder)
+        +construct_low_carb_meal(builder)
+    }
+    class PresetMealBuilder {
+        +Meal recipe
+        +add_starter()
+        +add_main_course()
+        +add_dessert()
+        +add_drink()
+        +build() Meal
+    }
+    class Meal {
+        +str starter
+        +str main
+        +str dessert
+        +str drink
+    }
+    Director ..> MealSteps : runs the steps
+    MealSteps <|.. MealBuilder
+    MealBuilder ..> Meal : builds
+    PresetMealBuilder *-- MealBuilder : assembles with
+    PresetMealBuilder <|-- VeganMealBuilder
+    PresetMealBuilder <|-- HealthyMealBuilder
+```
 
 ## Two Variations in the Lesson
 
@@ -350,7 +507,7 @@ The restaurant UML shows `VeganMealBuilder` and `HealthyMealBuilder` behind the 
 | Kids' | Veggie sticks | Pizza | Ice cream | Fruit juice |
 | Low-carb | Salad | Grilled chicken | Fruit salad | Water |
 
-The written Python fragments define `Meal.__init__()` without component parameters but call `Meal(…)` with four values. They also show calls to `get_starter()` and similar methods where `Meal` exposes properties. The example uses a data class with a generated constructor and reads attributes such as `meal.starter`. The resulting meals are frozen snapshots, so updating the builder later leaves an already built meal intact. [Python data classes](https://docs.python.org/3/library/dataclasses.html#dataclasses.dataclass) · [Python property documentation](https://docs.python.org/3/library/functions.html#property)
+`Meal` is a frozen data class. Its generated constructor takes the four components as keywords, callers read attributes such as `meal.starter`, and a built meal cannot change. Updating the builder later leaves an already built meal intact. The course's written fragments mix two shapes here, a constructor without component parameters called with four values, and getters on a class that exposes properties, so follow the version below. [Python data classes](https://docs.python.org/3/library/dataclasses.html#dataclasses.dataclass) · [Python property documentation](https://docs.python.org/3/library/functions.html#property)
 
 ## Python Walkthrough
 
@@ -480,6 +637,21 @@ healthy.add_main_course()
 assert healthy.build().main == "grilled chicken"
 ```
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant D as Director
+    participant B as MealBuilder
+    C->>B: MealBuilder()
+    C->>D: construct_kids_meal(builder)
+    D->>B: add_starter("veggie sticks")
+    D->>B: add_main_course("pizza")
+    D->>B: add_dessert("ice cream")
+    D->>B: add_drink("fruit juice")
+    C->>B: build()
+    B-->>C: Meal, a frozen snapshot
+```
+
 The director runs construction through the parameterized step contract. The client calls `build()` to retrieve the meal. The preset builders expose their own shared parameterless API and reuse the same assembly code internally. Both approaches defer product creation until `build()`. A client can also use `MealBuilder` directly to assemble a meal outside the director's predefined recipes.
 
 ## Limitations and Applications
@@ -543,6 +715,27 @@ Manual reconstruction also assumes the caller can read and set everything that m
 
 The template diagram shows that the client holds a prototype through its interface, which can have several concrete implementations. The document UML uses the same relationship and lists `clone_document()`, `display()`, `add_image()`, and `add_annotation()` as document operations. Given another implementation, the same client can request its clone through the same contract. The object creating the copy is also the object supplying its initial state. This groups copy policy with the structure it depends on, particularly when a new field should become part of the copy.
 
+```mermaid
+classDiagram
+    class DocumentPrototype {
+        <<abstract>>
+        +clone_document() DocumentPrototype
+        +display()
+    }
+    class Document {
+        +str content
+        +list images
+        +str formatting
+        +list annotations
+        -date created_on
+        +clone_document() Document
+        +add_image(image)
+        +add_annotation(annotation)
+    }
+    DocumentPrototype <|-- Document
+    Client --> DocumentPrototype : clone_document()
+```
+
 The video compares all four patterns. **Factory Method** and **Prototype** both give the caller a short creation request. Factory Method selects a product through the creator, and Prototype starts from a configured instance. **Builder** offers step-by-step control and can build the initial object that later serves as a prototype. **Singleton** reuses the same identity across requests, while Prototype normally returns a new identity each time.
 
 ## Aliasing, Shallow Copies, and Deep Copies
@@ -553,7 +746,18 @@ The video compares all four patterns. **Factory Method** and **Prototype** both 
 | Shallow copy | The outer object or container. Its contained references are reused. | Appending to a new outer list is independent. Mutating a shared inner object is visible from both copies. |
 | Deep copy | A new object graph for the state that should be copied recursively. | Nested mutable data can change independently. Immutable values and deliberately shared references can be reused. |
 
-A new list made from the same elements is a **shallow** copy of that list. The video describes copying the document's lists as deep copying. A Java `ArrayList` created from another collection keeps its element references, and Python's `list(existing)` likewise creates a new container with shared elements. With file names or annotation text stored as immutable strings, copying the list is enough to separate appends and removals. If list elements are editable image metadata or annotation objects, copy those nested objects too when the clones need independent edits. This copies the document's data. Copying path strings alone leaves the files they name unchanged. [Oracle ArrayList constructor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) · [Python shallow and deep copies](https://docs.python.org/3/library/copy.html)
+```mermaid
+flowchart TB
+    O["image_metadata, the original"] --> D1["dict for cover.png"]
+    S["shallow, from .copy()"] --> D1
+    D1 --> T1["tags: draft, reviewed"]
+    DP["deep, from deepcopy()"] --> D2["its own dict for cover.png"]
+    D2 --> T2["its own tags: draft"]
+```
+
+The diagram shows the state at the end of the walkthrough below, after the original's tags gain `reviewed`. The shallow copy is a new list, but its only element is the same dictionary, so it sees the change. The deep copy reached its own dictionary and tags list, so it kept `draft` alone.
+
+A new list made from the same elements is a **shallow** copy of that list, even though copying a document's lists this way is often loosely called a deep copy. A Java `ArrayList` created from another collection keeps its element references, and Python's `list(existing)` likewise creates a new container with shared elements. With file names or annotation text stored as immutable strings, copying the list is enough to separate appends and removals. If list elements are editable image metadata or annotation objects, copy those nested objects too when the clones need independent edits. This copies the document's data. Copying path strings alone leaves the files they name unchanged. [Oracle ArrayList constructor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) · [Python shallow and deep copies](https://docs.python.org/3/library/copy.html)
 
 ## Python Walkthrough
 
@@ -645,7 +849,7 @@ In the [Prototype practice sandbox](https://neetcode.io/problems/prototype/quest
 
 # Adapter
 
-An **Adapter** lets code written for one contract use an object that exposes a different contract. The client calls the interface it already expects. The adapter translates the call and delegates to an existing object, called the **adapted**. Its job is compatibility. A USB-A to USB-C adapter illustrates the idea of putting a compatible connection between two ends that cannot plug into each other directly. [NeetCode Adapter video and written lesson](https://neetcode.io/courses/design-patterns/5)
+An **Adapter** lets code written for one contract use an object that exposes a different contract. The client calls the interface it already expects. The adapter translates the call and delegates to an existing object, called the **adaptee**. Its job is compatibility. A USB-A to USB-C adapter illustrates the idea of putting a compatible connection between two ends that cannot plug into each other directly. [NeetCode Adapter video and written lesson](https://neetcode.io/courses/design-patterns/5)
 
 ## Motivation and Simpler Approaches
 
@@ -665,10 +869,43 @@ Which side to wrap follows from the **callers you are serving**. The lesson adap
 | --- | --- | --- |
 | Target | `JsonLogger` with `logMessage(String)` | The contract the client already uses. A native implementation can satisfy it directly. |
 | Client | `Main` with a `JsonLogger` reference | Calls the target without choosing or inspecting its concrete implementation during the operation. |
-| Adapted | `XmlLogger` with `log(String)` | Supplies the existing logging behavior through its original interface. |
+| Adaptee | `XmlLogger` with `log(String)` | Supplies the existing logging behavior through its original interface. |
 | Adapter | `LoggerAdapter` | Implements the target and holds an `XmlLogger` passed through its constructor. Translates the target call and delegates. |
 
-The UML shows an association between `Main` and the target interface, a dashed realization arrow from `LoggerAdapter` to that interface, and an association between `LoggerAdapter` and the adapted. The adapter qualifies as the target and has an adapted. For one request, **client calls `log_message(payload)` → adapter accepts it → adapter calls `XMLLogger.log(…)` → legacy logger writes the record**. Callers choose which implementation to inject when assembling the application.
+The UML shows an association between `Main` and the target interface, a dashed realization arrow from `LoggerAdapter` to that interface, and an association between `LoggerAdapter` and the adaptee. The adapter qualifies as the target and has an adaptee. For one request, **client calls `log_message(payload)` → adapter accepts it → adapter calls `XMLLogger.log(…)` → legacy logger writes the record**. Callers choose which implementation to inject when assembling the application. The diagram uses the Python names from the walkthrough below.
+
+```mermaid
+classDiagram
+    class MessageLogger {
+        <<interface>>
+        +log_message(message)
+    }
+    class LoggerAdapter {
+        -XMLLogger _legacy
+        +log_message(message)
+    }
+    class NativeJSONLogger {
+        +log_message(message)
+    }
+    class XMLLogger {
+        +log(xml_message)
+    }
+    Client --> MessageLogger : write_log()
+    MessageLogger <|.. LoggerAdapter
+    MessageLogger <|.. NativeJSONLogger
+    LoggerAdapter --> XMLLogger : adaptee
+```
+
+```mermaid
+sequenceDiagram
+    participant C as write_log()
+    participant A as JSONToXMLLoggerAdapter
+    participant X as XMLLogger
+    C->>A: log_message(JSON text)
+    Note over A: Parse the JSON, check its one field, build XML
+    A->>X: log(XML text)
+    Note over X: Stores the record in its own format
+```
 
 The lesson's code passes the original string through unchanged and supplies an XML literal at the call site. That demonstrates **method adaptation**. A target interface named `JSONLogger` and annotated with `str` still needs a documented payload contract. If the caller supplies serialized JSON and the legacy sink requires XML, the adapter has to parse the JSON, map the fields, and serialize XML. Identical method signatures establish only the shape of a call. Substitutability also depends on the meaning of the input and observable behavior. [NeetCode Adapter implementation](https://neetcode.io/courses/design-patterns/5) · [Python JSON decoding](https://docs.python.org/3/library/json.html#json.loads) · [Python XML serialization](https://docs.python.org/3/library/xml.etree.elementtree.html#xml.etree.ElementTree.tostring)
 
@@ -768,7 +1005,7 @@ The first assertion checks that the wrapper preserves the original XML. The conv
 - **Overhead and maintenance.** One extra call is usually small compared with network or disk I/O. Parsing, copying, or converting large messages may dominate a latency-sensitive path. Test representative input and provider failure cases. A change in the legacy interface can be localized to its adapter, but a family of adapters still takes work to maintain.
 - **Use cases.** Put a common payment interface in front of providers with different request shapes and errors. Fit a custom widget into a UI framework's expected API. Hide Windows, macOS, and Linux operations behind a common port. Keep a legacy integration usable during a migration by localizing differences in units, formats, or method names.
 
-In the [Adapter practice sandbox](https://neetcode.io/problems/adapter/question), implement the wrapper and trace which method the client calls, which method the adapted receives, and what is passed between them.
+In the [Adapter practice sandbox](https://neetcode.io/problems/adapter/question), implement the wrapper and trace which method the client calls, which method the adaptee receives, and what is passed between them.
 
 # Decorator
 
@@ -797,7 +1034,46 @@ The video relates the combinations problem to Builder. A builder makes one confi
 
 The generic diagram shows two kinds of relationship. The extensions into `Component` make the base object and wrappers interchangeable through the component type. The hollow diamond at `Decorator` shows the decorator's reference to another component. The beverage UML specializes both relationships. Each roast **is a** beverage. A decorator **is a** beverage and **has a** beverage. Typing the inner reference as `Beverage` keeps all of those combinations available. In Java, assigning one of the concrete objects to a `Beverage` variable uses a widening reference conversion. [NeetCode Decorator diagrams](https://neetcode.io/courses/design-patterns/6) · [Java Language Specification on widening reference conversions](https://docs.oracle.com/javase/specs/jls/se25/html/jls-5.html#jls-5.1.5)
 
+```mermaid
+classDiagram
+    class Beverage {
+        <<abstract>>
+        +cost() Decimal
+        +description() str
+    }
+    class BeverageDecorator {
+        <<abstract>>
+        -Beverage _beverage
+    }
+    Beverage <|-- LightRoast
+    Beverage <|-- DarkRoast
+    Beverage <|-- BeverageDecorator
+    BeverageDecorator o-- Beverage : wraps
+    BeverageDecorator <|-- EspressoDecorator
+    BeverageDecorator <|-- CreamDecorator
+    BeverageDecorator <|-- FoamDecorator
+```
+
 The nested coffee drawing shows foam on the outside, then cream, then espresso, with light roast at the center. A request for the cost goes **foam → cream → espresso → light roast**. The base returns $3.45. Espresso raises it to $3.95, cream to $4.25, and foam to $4.45 as the calls return. `description()` takes the same path and appends each label on the way back. The video's shorter walkthrough starts with light roast, adds cream for $3.75, then foam for $3.95.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant F as Foam
+    participant Cr as Cream
+    participant E as Espresso
+    participant L as LightRoast
+    C->>F: cost()
+    F->>Cr: cost()
+    Cr->>E: cost()
+    E->>L: cost()
+    L-->>E: 3.45
+    E-->>Cr: 3.45 + 0.50 = 3.95
+    Cr-->>F: 3.95 + 0.30 = 4.25
+    F-->>C: 4.25 + 0.20 = 4.45
+```
+
+Each layer only knows the one beverage inside it. Calls travel inward to the base drink, and each layer adds its own charge as the answer travels back out.
 
 ## Python Walkthrough
 
@@ -916,6 +1192,42 @@ Encapsulation here moves knowledge of **how to reach the preset** into one place
 
 The generic diagram places the facade and several collaborating classes inside a module. A single high-level operation can use the subsystem classes, and those classes can in turn use other classes. The applied UML links **client → `SmartHomeFacade` → `SmartHomeSubSystem`**. The smart-home diagram lists a movie-mode method on the facade and the four setters on the subsystem. The video and accompanying implementation also show focus mode. The facade holds an instance, so it can work with a provided home and has no need to inherit device operations.
 
+```mermaid
+classDiagram
+    class SmartHomeFacade {
+        -SmartHomeSubsystem _home
+        +set_movie_mode()
+        +set_focus_mode()
+    }
+    class SmartHomeSubsystem {
+        +Brightness brightness
+        +int temperature
+        +bool security_armed
+        +Service streaming_service
+        +set_brightness(brightness)
+        +set_temperature(temperature)
+        +set_is_security_armed(armed)
+        +set_streaming_service(service)
+    }
+    Remote --> SmartHomeFacade : set_movie_mode()
+    SmartHomeFacade --> SmartHomeSubsystem : coordinates
+    AdminTool ..> SmartHomeSubsystem : fine-grained control
+```
+
+```mermaid
+sequenceDiagram
+    participant R as Remote
+    participant F as SmartHomeFacade
+    participant H as SmartHomeSubsystem
+    R->>F: set_movie_mode()
+    F->>H: set_brightness(DIM)
+    F->>H: set_temperature(21)
+    F->>H: set_is_security_armed(False)
+    F->>H: set_streaming_service(NETFLIX)
+```
+
+The remote makes one call and knows nothing of the four steps or their order. A maintenance tool that needs a single setting can still go to the subsystem directly, which a facade allows rather than forbids.
+
 | Setting | Movie Mode | Focus Mode |
 | --- | --- | --- |
 | Lights | Dim | Bright |
@@ -927,7 +1239,7 @@ These are the lesson's sample settings. `UNKNOWN` is a placeholder in the sample
 
 ## Python Walkthrough
 
-The Python snippet in the article initializes `self.smart_home`, then `set_focus_mode()` uses `self.smartHome` and camelCase setters. The first lookup would raise `AttributeError`. Both presets below use the stored `_home` reference and the snake_case methods the subsystem actually defines. Each mode sets all four values so applying Focus after Movie updates the state left by Movie. The dataclass represents device state in memory, allowing the checks to observe both transitions. [NeetCode Python Facade snippet](https://neetcode.io/courses/design-patterns/7) · [Python AttributeError](https://docs.python.org/3/library/exceptions.html#AttributeError)
+Both presets below use the stored `_home` reference and the snake_case methods the subsystem actually defines. The course's Python snippet stores `self.smart_home` and later calls `self.smartHome` with camelCase setters. Python reports such a mismatch only when the line runs, as an `AttributeError` from the preset nobody tested, so exercise every preset. Each mode sets all four values so applying Focus after Movie updates the state left by Movie. The dataclass represents device state in memory, allowing the checks to observe both transitions. [NeetCode Python Facade snippet](https://neetcode.io/courses/design-patterns/7) · [Python AttributeError](https://docs.python.org/3/library/exceptions.html#AttributeError)
 
 ```python
 from dataclasses import dataclass
@@ -1025,13 +1337,11 @@ In the [Facade practice sandbox](https://neetcode.io/problems/facade/question), 
 
 | Pattern | What the client needs | What the outer object does |
 | --- | --- | --- |
-| Adapter | An existing object that can be used through the expected contract. | Translates a target call into the interface an adapted already offers. |
+| Adapter | An existing object that can be used through the expected contract. | Translates a target call into the interface an adaptee already offers. |
 | Decorator | One instance with additional behavior and the same component operations. | Implements the component contract, delegates to another component, and adds behavior around that call. |
 | Facade | A clear operation for a task that may require several lower-level steps. | Defines a higher-level interface and coordinates subsystem operations. |
 
-The same application can use all three. A smart-home facade can offer a movie preset, an adapter can translate its thermostat call to a vendor's protocol, and a decorator can add logging to the thermostat interface. The intention of each layer explains where its responsibility belongs.
-
-Related: [[NeetCode Object-Oriented Design Patterns]]
+The same application can use all three. A smart-home facade can offer a movie preset, an adapter can translate its thermostat call to a vendor's protocol, and a decorator can add logging to the thermostat interface. The intention of each layer explains where its responsibility belongs. [[#Proxy]] has the same wrapping shape again, and its section compares all four.
 
 # Strategy
 
@@ -1059,7 +1369,40 @@ A safe door, a sliding door, and an ordinary house door share attributes such as
 | Concrete strategies | `Password`, `NonLocking`, `KeyCard` and `Standard`, `Revolving`, `Sliding` | Implement the contract for their own family. `NonLocking` explicitly models a door without a lock and can safely accept calls to both operations. |
 | Client | House setup or driver code | Chooses the concrete strategies, configures a door, invokes its public operations, and replaces a strategy when preferences or requirements change. |
 
-The UML shows `ExternalDoor`, `SafeDepositDoor`, `ClosetDoor`, and `SlidingDoor` extending `Door` through solid lines with hollow triangular heads. The concrete strategies realize their interfaces through dashed lines with hollow triangular heads. The hollow diamonds at the `Door` end of its links to the two interfaces show **shared aggregation** in UML. In code this is a has-a relationship. A door delegates through replaceable references and a stateless strategy can be shared by several doors. The UML and code resolve a typo in the article's roles paragraph. `Lockable` owns the lock operations. Adding a new algorithm generally adds an implementation of an existing contract. Opening and locking take separate contracts because they expose different operations. [NeetCode door diagram and code](https://neetcode.io/courses/design-patterns/8#design-and-implementation) · [OMG UML specification on aggregation](https://www.omg.org/spec/UML/2.5.1/PDF#page=154)
+The UML shows `ExternalDoor`, `SafeDepositDoor`, `ClosetDoor`, and `SlidingDoor` extending `Door` through solid lines with hollow triangular heads. The concrete strategies realize their interfaces through dashed lines with hollow triangular heads. The hollow diamonds at the `Door` end of its links to the two interfaces show **shared aggregation** in UML. In code this is a has-a relationship. A door delegates through replaceable references and a stateless strategy can be shared by several doors. `Lockable` owns the lock operations, whatever the article's roles paragraph says, as its UML and code agree. Adding a new algorithm generally adds an implementation of an existing contract. Opening and locking take separate contracts because they expose different operations. [NeetCode door diagram and code](https://neetcode.io/courses/design-patterns/8#design-and-implementation) · [OMG UML specification on aggregation](https://www.omg.org/spec/UML/2.5.1/PDF#page=154)
+
+The diagram draws the Python version below, where one `Door` class takes its two behaviors at construction and the door subtypes are left out.
+
+```mermaid
+classDiagram
+    class Door {
+        -tuple _dimensions
+        -Openable _motion
+        -Lockable _locking
+        +set_open_behavior(motion)
+        +set_lock_behavior(locking)
+        +perform_open() str
+        +perform_lock() str
+    }
+    class Openable {
+        <<interface>>
+        +open() str
+        +close() str
+    }
+    class Lockable {
+        <<interface>>
+        +lock() str
+        +unlock() str
+    }
+    NonLocking ..|> Lockable
+    Password ..|> Lockable
+    KeyCard ..|> Lockable
+    Lockable --o Door : locks with
+    Door o-- Openable : moves with
+    Openable <|.. Standard
+    Openable <|.. Sliding
+    Openable <|.. Revolving
+```
 
 ## Python Walkthrough
 
@@ -1229,6 +1572,47 @@ This is **inversion of control** at the point of notification. The interested ob
 
 In both diagrams the concrete classes realize their corresponding interfaces. The connector between the interfaces has its hollow diamond by `Observer` or `Customer`, and its arrow points toward `Subject` or `Store`. Read that alongside the concrete fields. `BookCustomer.store` is a reference to the publisher for registration, and `BookStore.customers` is the registry used to send updates in the other direction. For the dispatch path, **stock setter stores the new value → subject iterates its subscriber list → subject calls `update()` on each observer → each callback handles the result**. Registering through an interface gives the same loop polymorphic behavior for different customers. [NeetCode Observer diagrams and code](https://neetcode.io/courses/design-patterns/9#design-and-implementation) · [OMG UML specification on properties and associations](https://www.omg.org/spec/UML/2.5.1/PDF#page=153)
 
+The diagram draws the Python version below, which pushes a `StockChange` event to any registered `Customer`.
+
+```mermaid
+classDiagram
+    class BookStore {
+        -dict _stock
+        -dict _customers
+        +add_customer(title, customer)
+        +remove_customer(title, customer)
+        +update_quantity(title, quantity)
+        +quantity(title) int
+    }
+    class Customer {
+        <<interface>>
+        +update(change)
+    }
+    class StockChange {
+        +str title
+        +int previous
+        +int current
+    }
+    BookStore "1" o-- "*" Customer : notifies
+    Customer <|.. BookCustomer
+    Customer <|.. StockDisplay
+    BookStore ..> StockChange : sends
+```
+
+```mermaid
+sequenceDiagram
+    participant I as Inventory
+    participant S as BookStore
+    participant A as BookCustomer
+    participant D as StockDisplay
+    I->>S: update_quantity(title, 5)
+    Note over S: Store 5, then build StockChange(title, 0, 5)
+    S->>A: update(change)
+    Note over A: 0 to 5 is a restock, so record an alert
+    S->>D: update(change)
+    Note over D: Record 5
+```
+
 | Delivery | What the Subject Sends | What the Observer Does |
 | --- | --- | --- |
 | Push | The changed data, such as the new quantity or a stock event with the old and new counts. | Handles the event from the supplied data. All callbacks can receive the same snapshot. |
@@ -1357,6 +1741,19 @@ The lesson compares two cycles. In the simpler cycle, green leads to yellow, yel
 | Green | Any valid predecessor | Go | Yellow |
 | Yellow | Green | Prepare to stop | Red |
 
+```mermaid
+stateDiagram-v2
+    state "Yellow after red" as YellowAfterRed
+    state "Yellow after green" as YellowAfterGreen
+    [*] --> Red
+    Red --> YellowAfterRed : change() reports Stop
+    YellowAfterRed --> Green : change() reports Prepare to go
+    Green --> YellowAfterGreen : change() reports Go
+    YellowAfterGreen --> Red : change() reports Prepare to stop
+```
+
+Drawn as a state machine, the two yellows are visibly different states that happen to show the same color. Each `change()` reports what the state being left means and moves to its single successor.
+
 The four rules fit in one conditional, which the video says is adequate for this example. A transition table indexed by the effective phase is also concise when the variation is mostly data. Branches become harder to maintain when several operations each switch on the same states, when there are guards for transitions, or when adding modes means updating several methods. The State pattern moves those decisions into the classes responsible for them. The small baseline below starts green, as the article's conditional sample does, to show both possible paths through yellow.
 
 ```python
@@ -1406,6 +1803,30 @@ assert light.signal is Signal.GREEN
 | Client | Driver with a `TrafficLight` reference | Calls `change()` on the context without supplying a target color. |
 
 The generic UML links the client to the context and places a hollow diamond at the context end of the association with the `State` interface. Concrete State A and B realize that interface. The traffic-light UML specializes the context's request as `change()` and the state's handler as `change_state(traffic_light)`. It shows both state fields typed as `TrafficLightState` and lists `set_state()` and `get_prev_state()` as the context's side of the collaboration. Only yellow needs to consult the previous color in this example. Passing the context as an argument lets each state act on the right light without keeping a back-reference. [NeetCode State diagrams and code](https://neetcode.io/courses/design-patterns/10#design-and-implementation)
+
+```mermaid
+classDiagram
+    class TrafficLight {
+        -TrafficLightState _state
+        -TrafficLightState _prev_state
+        +str color
+        +change() str
+        +get_prev_state() TrafficLightState
+        -_set_state(following)
+    }
+    class TrafficLightState {
+        <<abstract>>
+        +str color
+        +change_state(light) str
+    }
+    Driver --> TrafficLight : change()
+    TrafficLight o-- TrafficLightState : current and previous
+    TrafficLightState <|-- RedState
+    TrafficLightState <|-- YellowState
+    TrafficLightState <|-- GreenState
+```
+
+Each state also calls back into the light it receives, through `_set_state()`, which is why a state's handler takes the light as its argument.
 
 ## Python Walkthrough
 
@@ -1500,3 +1921,890 @@ The lesson's setter is public. The Python version treats it as internal so outsi
 - **Editors and workflows.** An editor can interpret actions through editing or preview modes. A review workflow can give pending, approved, rejected, or revision-requested items distinct actions and legal next stages. Check both the behavior of each state and which routes through the workflow are available.
 
 In the [State practice sandbox](https://neetcode.io/problems/state/question), implement delegation and exercise both routes through the intermediate phase. Check both the response to a request and the resulting state.
+
+# More Patterns for Interviews
+
+The ten lessons above are the patterns the course teaches. Interviews and real codebases reach often enough for seven more that they are worth knowing too: Abstract Factory, Composite, Proxy, Command, Template Method, Iterator, and Chain of Responsibility. Each section follows the course's shape, with a problem, the roles and a class diagram, a runnable Python example, and the trade-offs. These go beyond the course, so they link to a general pattern reference instead of a lesson. The module ends with the remaining Gang of Four patterns in brief and a table for choosing among all of them.
+
+## Abstract Factory
+
+**Abstract Factory** gives a client one object that creates a whole family of related products, so the products it receives always belong together. The client works only with the factory's interface and the products' interfaces, and swapping the factory swaps the entire family. [Refactoring.Guru on Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory)
+
+### Motivation
+
+A settings dialog needs a checkbox and a button, and both must follow the light theme or the dark one. If the dialog constructs `LightButton` and `DarkCheckbox` itself, one wrong class name mixes the themes, and every screen repeats the check for the current theme. Abstract Factory makes the choice once, at startup. Each screen asks the factory for a button or a checkbox and never learns which family it received.
+
+| Approach | What the client knows | Cost as the design grows |
+| --- | --- | --- |
+| Construct widgets directly | Every concrete widget class and the current theme | A mismatch is one typo away, and a new theme edits every screen |
+| A separate factory method for each widget | One creation hook per product | Nothing ties the hooks together, so a dark button can still meet a light checkbox |
+| Abstract Factory | One factory interface with a method per product | A new theme is one new factory and its products. A new kind of widget adds a method to every factory |
+
+### Roles and UML
+
+| Role | Theme example |
+| --- | --- |
+| Abstract factory | `WidgetFactory`, which declares `button()` and `checkbox()` |
+| Concrete factories | `LightWidgets` and `DarkWidgets`, one per family |
+| Abstract products | `Button` and `Checkbox` |
+| Concrete products | `LightButton`, `LightCheckbox`, `DarkButton`, and `DarkCheckbox` |
+| Client | `settings_dialog()`, which receives a factory and never names a concrete widget |
+
+```mermaid
+classDiagram
+    class WidgetFactory {
+        <<interface>>
+        +button(label) Button
+        +checkbox(label) Checkbox
+    }
+    class Button {
+        <<interface>>
+        +render() str
+    }
+    class Checkbox {
+        <<interface>>
+        +render(checked) str
+    }
+    SettingsDialog ..> WidgetFactory : asks for widgets
+    WidgetFactory <|.. LightWidgets
+    WidgetFactory <|.. DarkWidgets
+    LightWidgets ..> LightButton : creates
+    LightWidgets ..> LightCheckbox : creates
+    DarkWidgets ..> DarkButton : creates
+    DarkWidgets ..> DarkCheckbox : creates
+    Button <|.. LightButton
+    Button <|.. DarkButton
+    Checkbox <|.. LightCheckbox
+    Checkbox <|.. DarkCheckbox
+```
+
+### Python Walkthrough
+
+```python
+from typing import Protocol
+
+
+class Button(Protocol):
+    def render(self) -> str: ...
+
+
+class Checkbox(Protocol):
+    def render(self, checked: bool) -> str: ...
+
+
+class WidgetFactory(Protocol):
+    def button(self, label: str) -> Button: ...
+    def checkbox(self, label: str) -> Checkbox: ...
+
+
+class LightButton:
+    def __init__(self, label: str):
+        self.label = label
+
+    def render(self) -> str:
+        return f"[ {self.label} ] black on white"
+
+
+class LightCheckbox:
+    def __init__(self, label: str):
+        self.label = label
+
+    def render(self, checked: bool) -> str:
+        return f"[{'x' if checked else ' '}] {self.label}, black on white"
+
+
+class DarkButton:
+    def __init__(self, label: str):
+        self.label = label
+
+    def render(self) -> str:
+        return f"[ {self.label} ] white on black"
+
+
+class DarkCheckbox:
+    def __init__(self, label: str):
+        self.label = label
+
+    def render(self, checked: bool) -> str:
+        return f"[{'x' if checked else ' '}] {self.label}, white on black"
+
+
+class LightWidgets:
+    def button(self, label: str) -> Button:
+        return LightButton(label)
+
+    def checkbox(self, label: str) -> Checkbox:
+        return LightCheckbox(label)
+
+
+class DarkWidgets:
+    def button(self, label: str) -> Button:
+        return DarkButton(label)
+
+    def checkbox(self, label: str) -> Checkbox:
+        return DarkCheckbox(label)
+
+
+def settings_dialog(widgets: WidgetFactory) -> list[str]:
+    """Builds the dialog without naming a single concrete widget class."""
+    sync = widgets.checkbox("Sync across devices")
+    save = widgets.button("Save")
+    return [sync.render(checked=True), save.render()]
+
+
+theme = {"light": LightWidgets, "dark": DarkWidgets}["dark"]()  # Chosen once, at startup.
+assert settings_dialog(theme) == ["[x] Sync across devices, white on black", "[ Save ] white on black"]
+assert settings_dialog(LightWidgets()) == [
+    "[x] Sync across devices, black on white", "[ Save ] black on white",
+]
+```
+
+The dialog asks the factory twice and gets a matching pair either way. The theme is decided by one lookup at startup, so adding a high-contrast theme means writing a third factory and its two widgets, with no edits to `settings_dialog()` or any other screen.
+
+### Trade-Offs and Uses
+
+- **A new family versus a new product.** A new theme is cheap: one factory and its widgets. A new kind of widget, such as a slider, adds `slider()` to the interface and to every factory. The pattern fits when families change more often than the list of products does.
+- **Factory methods inside.** Each method on a concrete factory is a small factory method. The difference from [[#Factory Method]] is the unit of choice. Abstract Factory picks a whole family once. Factory Method lets a subclass pick one product.
+- **Uses.** Cross-platform UI toolkits with a widget family per operating system, database drivers that supply a matching connection, cursor, and parameter style, and test setups that swap the real family of collaborators for in-memory fakes in one place.
+
+## Composite
+
+**Composite** arranges objects into a tree and lets a client treat one object and a group of objects the same way. A leaf and a container implement the same interface, and the container answers by asking its children. [Refactoring.Guru on Composite](https://refactoring.guru/design-patterns/composite)
+
+### Motivation
+
+A disk-usage tool asks for the size of `home`. A file knows its own size. A directory's size is the sum of its children's sizes, and some of those children are directories themselves. Code that checks "file or directory?" at every level repeats that recursion in each feature, such as size, search, and printing. With Composite, the client calls `size()` on whatever node it holds, and the recursion lives in one place, the directory.
+
+```mermaid
+flowchart TB
+    H["home/ 5,850 B"] --> P["photos/ 5,000 B"]
+    H --> D["docs/ 800 B"]
+    H --> T["todo.txt 50 B"]
+    P --> B["beach.jpg 3,000 B"]
+    P --> K["hike.jpg 2,000 B"]
+    D --> R["resume.pdf 800 B"]
+```
+
+### Roles and UML
+
+| Role | File-system example |
+| --- | --- |
+| Component | `Node`, which declares `size()` and `lines()` |
+| Leaf | `File`, which answers from its own data |
+| Composite | `Directory`, which holds child nodes and answers by combining theirs |
+| Client | Any code that holds a `Node`, such as a disk-usage report |
+
+```mermaid
+classDiagram
+    class Node {
+        <<abstract>>
+        +str name
+        +size() int
+        +lines(depth) list
+    }
+    class File {
+        -int _size
+        +size() int
+    }
+    class Directory {
+        -list _children
+        +add(child) Directory
+        +size() int
+    }
+    Node <|-- File
+    Node <|-- Directory
+    Directory "1" o-- "*" Node : children
+```
+
+The line from `Directory` back to `Node` is the whole pattern. A directory's children are typed as `Node`, so a child can be a file or another directory, and the tree can be as deep as it needs to be.
+
+### Python Walkthrough
+
+```python
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+
+
+class Node(ABC):
+    def __init__(self, name: str):
+        self.name = name
+
+    @abstractmethod
+    def size(self) -> int:
+        raise NotImplementedError
+
+    @abstractmethod
+    def lines(self, depth: int = 0) -> list[str]:
+        raise NotImplementedError
+
+
+class File(Node):
+    def __init__(self, name: str, size: int):
+        super().__init__(name)
+        self._size = size
+
+    def size(self) -> int:
+        return self._size
+
+    def lines(self, depth: int = 0) -> list[str]:
+        return [f"{'  ' * depth}{self.name} ({self._size} B)"]
+
+
+class Directory(Node):
+    def __init__(self, name: str):
+        super().__init__(name)
+        self._children: list[Node] = []
+
+    def add(self, child: Node) -> Directory:
+        if child is self or (isinstance(child, Directory) and child.contains(self)):
+            raise ValueError("A directory cannot contain itself")
+        self._children.append(child)
+        return self
+
+    def contains(self, node: Node) -> bool:
+        return any(
+            child is node or (isinstance(child, Directory) and child.contains(node))
+            for child in self._children
+        )
+
+    def size(self) -> int:
+        return sum(child.size() for child in self._children)  # Each child sizes its own subtree.
+
+    def lines(self, depth: int = 0) -> list[str]:
+        own = f"{'  ' * depth}{self.name}/ ({self.size()} B)"
+        return [own] + [line for child in self._children for line in child.lines(depth + 1)]
+
+
+photos = Directory("photos").add(File("beach.jpg", 3_000)).add(File("hike.jpg", 2_000))
+docs = Directory("docs").add(File("resume.pdf", 800))
+home = Directory("home").add(photos).add(docs).add(File("todo.txt", 50))
+
+assert home.size() == 5_850 and photos.size() == 5_000 and File("a", 7).size() == 7
+assert home.lines() == [
+    "home/ (5850 B)",
+    "  photos/ (5000 B)",
+    "    beach.jpg (3000 B)",
+    "    hike.jpg (2000 B)",
+    "  docs/ (800 B)",
+    "    resume.pdf (800 B)",
+    "  todo.txt (50 B)",
+]
+try:
+    photos.add(home)                                   # home already contains photos.
+except ValueError:
+    pass
+else:
+    raise AssertionError("A cycle was accepted")
+```
+
+`home.size()` asks its three children. Two of them are directories that ask their own children, and the sums come back up the tree. `add()` refuses to put a directory inside itself or inside one of its own descendants, since that cycle would make `size()` recurse forever.
+
+### Trade-Offs and Uses
+
+- **Where child management lives.** `add()` only makes sense on a directory. Declaring it on `Node` keeps the interface uniform but lets a client call it on a file, which must then raise. Keeping it on `Directory` alone, as here, makes that misuse impossible at the cost of a little uniformity.
+- **Cost of a query.** A size query walks the whole subtree. A large tree can cache each directory's total and update the cached totals along the path to the root when a file changes.
+- **Uses.** File systems, UI layouts where a panel holds buttons and other panels, menus with submenus, organization charts, and expression trees such as `(2 + 3) × 4`. The HTML DOM is a composite of elements and text nodes.
+
+## Proxy
+
+**Proxy** puts a stand-in with the same interface in front of an object to control access to it. The client cannot tell them apart. The proxy decides when the real object is created, who may call it, where it runs, or whether a stored answer can be reused. [Refactoring.Guru on Proxy](https://refactoring.guru/design-patterns/proxy)
+
+### Motivation
+
+A gallery page lists 100 high-resolution photos, and a visitor looks at a few. Downloading all of them while building the page wastes bandwidth and delays it. The gallery can hold 100 cheap stand-ins instead, each of which downloads its real image the first time it is displayed.
+
+| Kind of proxy | What it controls | Example |
+| --- | --- | --- |
+| Virtual | When an expensive object is created | Download an image on first display |
+| Protection | Who may call each operation | Check permissions before forwarding to an account service |
+| Remote | Where the real object lives | A gRPC stub that makes a network call look like a local one |
+| Caching | Whether a stored result can answer | Reuse a recent answer from a slow pricing service |
+
+### Roles and UML
+
+```mermaid
+classDiagram
+    class Image {
+        <<interface>>
+        +display() str
+    }
+    class HighResolutionImage {
+        -str _pixels
+        +display() str
+    }
+    class LazyImage {
+        -str _url
+        -HighResolutionImage _real
+        +display() str
+    }
+    Gallery --> Image : display()
+    Image <|.. HighResolutionImage
+    Image <|.. LazyImage
+    LazyImage --> HighResolutionImage : creates on first use
+```
+
+```mermaid
+sequenceDiagram
+    participant G as Gallery
+    participant P as LazyImage
+    participant R as HighResolutionImage
+    G->>P: display()
+    P->>R: HighResolutionImage(url), the slow download
+    P->>R: display()
+    R-->>P: Showing pixels
+    P-->>G: Showing pixels
+    G->>P: display() again
+    P->>R: display(), with no download this time
+    R-->>P: Showing pixels
+    P-->>G: Showing pixels
+```
+
+### Python Walkthrough
+
+```python
+from typing import Protocol
+
+
+class Image(Protocol):
+    def display(self) -> str: ...
+
+
+class HighResolutionImage:
+    downloads = 0                                      # Counts the expensive work.
+
+    def __init__(self, url: str):
+        HighResolutionImage.downloads += 1             # Imagine megabytes over the network.
+        self._pixels = f"pixels of {url}"
+
+    def display(self) -> str:
+        return f"Showing {self._pixels}"
+
+
+class LazyImage:
+    """Stands in for a HighResolutionImage and creates it on first display."""
+
+    def __init__(self, url: str):
+        self._url = url
+        self._real: HighResolutionImage | None = None
+
+    def display(self) -> str:
+        if self._real is None:
+            self._real = HighResolutionImage(self._url)
+        return self._real.display()
+
+
+gallery: list[Image] = [LazyImage(f"https://example.com/{n}.jpg") for n in range(100)]
+assert HighResolutionImage.downloads == 0              # Building the page downloads nothing.
+assert gallery[0].display() == "Showing pixels of https://example.com/0.jpg"
+gallery[0].display()
+assert HighResolutionImage.downloads == 1              # Only the image shown, and only once.
+```
+
+Building the gallery creates 100 proxies and downloads nothing. The first `display()` creates the real image, and every later call reuses it. The gallery's code is the same as it would be with real images, since both satisfy `Image`.
+
+### Trade-Offs and Uses
+
+- **Four patterns that wrap.** Adapter, Decorator, Facade, and Proxy all hold another object and delegate to it, so tell them apart by intent.
+
+| Pattern | Interface the client sees | Why the wrapper exists |
+| --- | --- | --- |
+| Adapter | A different one from the wrapped object's | Make an existing object fit a contract the client already uses |
+| Decorator | The same one | Add behavior, and let the client stack several wrappers |
+| Proxy | The same one | Control access to one real object: when it exists, who may call it, where it runs |
+| Facade | A new, smaller one | Give one task-level entry point to a group of objects |
+
+- **Hidden cost.** A call that looks cheap may now start a download or a network request, and it may fail in new ways. Make slow operations visible in names or documentation, and decide what the proxy does when the real object cannot be created.
+- **Thread safety.** Two threads calling `display()` on a shared proxy at the same moment can both find `_real` empty and download twice. Guard creation with a lock, as the [[#Singleton]] lesson does.
+- **Uses.** ORMs that load related rows only when they are accessed, remote stubs in RPC frameworks, caching proxies in front of slow services, and permission checks in front of sensitive objects. Python's `functools.cached_property` gives a single attribute the same compute-once behavior. [Python functools.cached_property](https://docs.python.org/3/library/functools.html#functools.cached_property)
+
+## Command
+
+**Command** turns a request into an object that holds everything needed to perform it later, and often to reverse it. An invoker can then queue commands, log them, or keep them for undo and redo without knowing what any of them does. [Refactoring.Guru on Command](https://refactoring.guru/design-patterns/command)
+
+### Motivation
+
+A text editor needs undo and redo. If each toolbar button edits the document directly, nothing remembers what happened, so nothing can reverse it. When each edit is an object with `execute()` and `undo()`, the editor can keep a stack of them. Undo pops the latest command and asks it to reverse itself. The same objects can be recorded as a macro or sent to a collaborator.
+
+### Roles and UML
+
+| Role | Editor example |
+| --- | --- |
+| Command | `Command`, which declares `execute()` and `undo()` |
+| Concrete commands | `Insert` and `Delete`, each holding its arguments and what it needs to reverse itself |
+| Receiver | `Document`, the object that actually changes |
+| Invoker | `History`, which runs commands and keeps the undo and redo stacks |
+| Client | The editor's UI, which creates a command for each user action |
+
+```mermaid
+classDiagram
+    class Command {
+        <<interface>>
+        +execute()
+        +undo()
+    }
+    class History {
+        -list _done
+        -list _undone
+        +run(command)
+        +undo() bool
+        +redo() bool
+    }
+    class Insert {
+        -int _at
+        -str _text
+    }
+    class Delete {
+        -int _at
+        -int _length
+        -str _removed
+    }
+    class Document {
+        +str text
+    }
+    History o-- Command : undo and redo stacks
+    Command <|.. Insert
+    Command <|.. Delete
+    Insert --> Document : edits
+    Delete --> Document : edits
+```
+
+```mermaid
+sequenceDiagram
+    participant U as Editor UI
+    participant H as History
+    participant C as Delete command
+    participant D as Document
+    U->>H: run(Delete(doc, 6, 6))
+    H->>C: execute()
+    C->>D: Save " world", then remove it
+    U->>H: undo()
+    H->>C: undo()
+    C->>D: Put " world" back at position 6
+```
+
+### Python Walkthrough
+
+```python
+from typing import Protocol
+
+
+class Document:
+    def __init__(self):
+        self.text = ""
+
+
+class Command(Protocol):
+    def execute(self) -> None: ...
+    def undo(self) -> None: ...
+
+
+class Insert:
+    def __init__(self, doc: Document, at: int, text: str):
+        self._doc, self._at, self._text = doc, at, text
+
+    def execute(self) -> None:
+        t = self._doc.text
+        self._doc.text = t[: self._at] + self._text + t[self._at :]
+
+    def undo(self) -> None:
+        t = self._doc.text
+        self._doc.text = t[: self._at] + t[self._at + len(self._text) :]
+
+
+class Delete:
+    def __init__(self, doc: Document, at: int, length: int):
+        self._doc, self._at, self._length = doc, at, length
+        self._removed = ""                             # Saved by execute, for undo.
+
+    def execute(self) -> None:
+        t = self._doc.text
+        self._removed = t[self._at : self._at + self._length]
+        self._doc.text = t[: self._at] + t[self._at + self._length :]
+
+    def undo(self) -> None:
+        t = self._doc.text
+        self._doc.text = t[: self._at] + self._removed + t[self._at :]
+
+
+class History:
+    """The invoker: runs commands and keeps them for undo and redo."""
+
+    def __init__(self):
+        self._done: list[Command] = []
+        self._undone: list[Command] = []
+
+    def run(self, command: Command) -> None:
+        command.execute()
+        self._done.append(command)
+        self._undone.clear()                           # A new edit ends the redo path.
+
+    def undo(self) -> bool:
+        if not self._done:
+            return False
+        command = self._done.pop()
+        command.undo()
+        self._undone.append(command)
+        return True
+
+    def redo(self) -> bool:
+        if not self._undone:
+            return False
+        command = self._undone.pop()
+        command.execute()
+        self._done.append(command)
+        return True
+
+
+doc = Document()
+history = History()
+history.run(Insert(doc, 0, "Hello world"))
+history.run(Insert(doc, 5, ","))
+history.run(Delete(doc, 6, 6))                         # Remove " world".
+assert doc.text == "Hello,"
+assert history.undo() and doc.text == "Hello, world"
+assert history.undo() and doc.text == "Hello world"
+assert history.redo() and doc.text == "Hello, world"
+history.run(Insert(doc, 12, "!"))
+assert not history.redo()                              # The new edit cleared the redo stack.
+assert doc.text == "Hello, world!"
+while history.undo():
+    pass
+assert doc.text == ""
+```
+
+Each command records just enough to reverse itself. `Insert` knows the text it added, and `Delete` saves the text it removes at the moment it runs. Running a new command after an undo clears the redo stack, as editors do, because the undone edits were made against text that no longer exists.
+
+### Trade-Offs and Uses
+
+- **Reverse or restore.** Undo here applies an inverse operation. Some edits are hard to invert, such as a blur applied to a photo. Those can save a snapshot of the state before they ran, which is the Memento pattern, at the cost of memory.
+- **Order matters.** `Delete(doc, 6, 6)` is correct only for the text it was created against. Undo and redo must replay in strict stack order. Editors that merge concurrent edits from several people need operational transformation or CRDTs on top.
+- **Uses.** Undo and redo, a menu item and a keyboard shortcut bound to the same action, job queues where each message is a command, macros, and logs that rebuild state by replaying commands. A message on a queue is a command that crosses a process boundary.
+
+## Template Method
+
+**Template Method** fixes the steps of an algorithm in one base-class method and lets subclasses supply some of the steps. The base class calls the subclass, rather than the other way round. [Refactoring.Guru on Template Method](https://refactoring.guru/design-patterns/template-method)
+
+### Motivation
+
+A report can be exported as CSV or as a Markdown table. Both exports check that there are rows, write a header, write one line per row, and perhaps add a footer. Only the formatting of each part differs. Copying the whole procedure into each exporter duplicates the check and the order, and the copies drift apart. Template Method keeps a single `export()` and leaves `header()`, `row()`, and an optional `footer()` to subclasses.
+
+### Roles and UML
+
+| Role | Exporter example |
+| --- | --- |
+| Abstract class | `Exporter`, whose `export()` is the template method |
+| Required steps | `header()` and `row()`, which every subclass must supply |
+| Hook | `footer()`, which has an empty default that a subclass may override |
+| Concrete classes | `CsvExporter` and `MarkdownExporter` |
+
+```mermaid
+classDiagram
+    class Exporter {
+        <<abstract>>
+        +export(rows) str
+        +header(columns) str
+        +row(values) str
+        +footer(count) str
+    }
+    class CsvExporter {
+        +header(columns) str
+        +row(values) str
+    }
+    class MarkdownExporter {
+        +header(columns) str
+        +row(values) str
+        +footer(count) str
+    }
+    Exporter <|-- CsvExporter
+    Exporter <|-- MarkdownExporter
+```
+
+### Python Walkthrough
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Exporter(ABC):
+    def export(self, rows: list[dict[str, object]]) -> str:
+        """The template method: the same steps, in the same order, for every format."""
+        if not rows:
+            raise ValueError("Nothing to export")
+        columns = list(rows[0])
+        lines = [self.header(columns)]
+        lines += [self.row([row[column] for column in columns]) for row in rows]
+        footer = self.footer(len(rows))                # A hook, empty unless overridden.
+        if footer:
+            lines.append(footer)
+        return "\n".join(lines)
+
+    @abstractmethod
+    def header(self, columns: list[str]) -> str:
+        raise NotImplementedError
+
+    @abstractmethod
+    def row(self, values: list[object]) -> str:
+        raise NotImplementedError
+
+    def footer(self, count: int) -> str:
+        return ""
+
+
+class CsvExporter(Exporter):
+    def header(self, columns: list[str]) -> str:
+        return ",".join(columns)
+
+    def row(self, values: list[object]) -> str:
+        return ",".join(str(value) for value in values)
+
+
+class MarkdownExporter(Exporter):
+    def header(self, columns: list[str]) -> str:
+        return f"| {' | '.join(columns)} |\n|{' --- |' * len(columns)}"
+
+    def row(self, values: list[object]) -> str:
+        return f"| {' | '.join(str(value) for value in values)} |"
+
+    def footer(self, count: int) -> str:
+        return f"{count} rows"
+
+
+scores = [{"name": "Ada", "score": 9}, {"name": "Max", "score": 7}]
+assert CsvExporter().export(scores) == "name,score\nAda,9\nMax,7"
+assert MarkdownExporter().export(scores) == (
+    "| name | score |\n| --- | --- |\n| Ada | 9 |\n| Max | 7 |\n2 rows"
+)
+```
+
+`export()` owns the validation and the order, so a new format cannot forget the empty check or write rows before the header. `CsvExporter` keeps the empty default footer, while `MarkdownExporter` overrides the hook to append a row count.
+
+### Trade-Offs and Uses
+
+- **Template Method or Strategy.** Both vary part of an algorithm. Template Method uses inheritance and fixes the skeleton in the class. Strategy uses composition, so the varying part can be swapped at runtime and tested alone, like the door behaviors in [[#Strategy]]. Prefer Strategy when the variation changes per object or combines with other variations.
+- **A fragile base class.** Every subclass depends on the order and the contract of the base class's steps, so changing the skeleton can break subclasses that relied on it. Keep the template method short and its hooks few and documented.
+- **Uses.** `unittest.TestCase` runs `setUp()`, the test method, and `tearDown()` in a fixed order while each test case supplies them. Frameworks use the same shape for request handlers, game loops, and data pipelines with fixed stages. [Python unittest.TestCase](https://docs.python.org/3/library/unittest.html#unittest.TestCase)
+
+## Iterator
+
+**Iterator** gives sequential access to a collection's elements without exposing how the collection stores them. Python builds the pattern into the language. A `for` loop calls `iter()` on the collection, then `next()` on the result until it raises `StopIteration`. [Python iterator types](https://docs.python.org/3/library/stdtypes.html#iterator-types)
+
+### Motivation
+
+A binary search tree stores its values in linked nodes, and callers want them in sorted order. Returning a sorted list costs O(n) memory before the caller sees the first value, even if it stops at the first match. An iterator hands out one value per `next()` call and keeps only what it needs to find the following one. Interviews also ask for this on its own, as a BST iterator with `next()` and `has_next()`.
+
+```mermaid
+flowchart TB
+    N8(("8")) --> N3(("3"))
+    N8 --> N10(("10"))
+    N3 --> N1(("1"))
+    N3 --> N6(("6"))
+    N6 --> N4(("4"))
+    N6 --> N7(("7"))
+    N10 --> N14(("14"))
+    N14 --> N13(("13"))
+```
+
+| Python protocol | Role in the pattern | In the tree example |
+| --- | --- | --- |
+| `__iter__()` on the collection | Creates an iterator | `InOrder(tree)` |
+| `__next__()` on the iterator | Returns the next element, or raises `StopIteration` at the end | Pops the smallest pending node and descends into its right subtree |
+| A generator function | Writes the iterator as straight-line code with `yield` | `in_order()` |
+
+### Python Walkthrough
+
+```python
+from __future__ import annotations
+
+from collections.abc import Iterator
+from dataclasses import dataclass
+
+
+@dataclass
+class Node:
+    value: int
+    left: Node | None = None
+    right: Node | None = None
+
+
+class InOrder:
+    """Yields a binary search tree's values in sorted order, one per next() call.
+
+    It holds only the pending ancestors on one path, so memory is O(height).
+    """
+
+    def __init__(self, root: Node | None):
+        self._stack: list[Node] = []
+        self._push_left(root)
+
+    def _push_left(self, node: Node | None) -> None:
+        while node is not None:
+            self._stack.append(node)
+            node = node.left
+
+    def __iter__(self) -> InOrder:
+        return self
+
+    def __next__(self) -> int:
+        if not self._stack:
+            raise StopIteration
+        node = self._stack.pop()
+        self._push_left(node.right)                    # Its right subtree comes before the ancestors.
+        return node.value
+
+
+def in_order(node: Node | None) -> Iterator[int]:
+    """The same traversal as a generator. Python keeps the paused calls for you."""
+    if node is not None:
+        yield from in_order(node.left)
+        yield node.value
+        yield from in_order(node.right)
+
+
+tree = Node(8, Node(3, Node(1), Node(6, Node(4), Node(7))), Node(10, None, Node(14, Node(13))))
+assert list(InOrder(tree)) == [1, 3, 4, 6, 7, 8, 10, 13, 14]
+assert list(in_order(tree)) == list(InOrder(tree))
+
+values = InOrder(tree)
+assert next(values) == 1 and next(values) == 3        # The caller decides how far to go.
+assert next(v for v in in_order(tree) if v > 7) == 8   # Stops without visiting 10, 13, or 14.
+```
+
+The class keeps a stack of nodes whose left subtrees are already done. Each `next()` pops the smallest pending node, then pushes the leftmost path of its right subtree. Every node is pushed and popped once, so a full traversal costs O(n), each `next()` costs O(1) on average, and memory stays at O(h) for a tree of height h. The generator yields the same sequence, with Python holding the suspended calls where the class holds its stack.
+
+```mermaid
+sequenceDiagram
+    participant L as for loop
+    participant I as InOrder iterator
+    L->>I: iter(), which returns the iterator itself
+    L->>I: next()
+    I-->>L: 1
+    L->>I: next()
+    I-->>L: 3
+    Note over L,I: One value per call, until the stack is empty
+    L->>I: next()
+    I-->>L: Raises StopIteration, so the loop ends
+```
+
+### Trade-Offs and Uses
+
+- **Lazy and single-pass.** An iterator computes values on demand, so it can stop early or stand for an endless stream. It is also used up after one pass. Create `InOrder(tree)` again for a second traversal.
+- **Changing the collection mid-walk.** Inserting into the tree during a traversal can skip or repeat values. Python raises `RuntimeError` when a dictionary changes size while being iterated. A custom collection needs a rule of its own, such as failing fast or iterating over a snapshot.
+- **Uses.** Paging through an API's results behind one `for` loop, reading a large file line by line, database cursors, and tree and graph traversals.
+
+## Chain of Responsibility
+
+**Chain of Responsibility** passes a request along a chain of handlers. Each handler either handles the request or forwards it to the next, so the sender never needs to know which one will act. [Refactoring.Guru on Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility)
+
+### Motivation
+
+Who approves an expense depends on its amount. A team lead may approve up to 500, a manager up to 5,000, and a director up to 50,000. A single function with an `if` ladder works until the limits differ by department or a new level appears. With a chain, each approver knows only its own limit and its successor, and the chain is assembled from configuration.
+
+### Roles and UML
+
+```mermaid
+classDiagram
+    class Approver {
+        +str title
+        -int _limit
+        -Approver _next
+        +approve(expense) str
+    }
+    class Expense {
+        +int amount
+        +str purpose
+    }
+    Approver --> Approver : successor
+    Approver ..> Expense : reviews
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant T as Team lead, 500
+    participant M as Manager, 5,000
+    participant D as Director, 50,000
+    C->>T: approve(3,000 for a conference)
+    T->>M: Over my limit, so pass it on
+    M-->>T: Manager approved a conference
+    T-->>C: Manager approved a conference
+    Note over D: Never asked
+```
+
+### Python Walkthrough
+
+```python
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Expense:
+    amount: int
+    purpose: str
+
+
+class Approver:
+    def __init__(self, title: str, limit: int, successor: Approver | None = None):
+        self.title, self._limit, self._next = title, limit, successor
+
+    def approve(self, expense: Expense) -> str:
+        if expense.amount <= self._limit:
+            return f"{self.title} approved {expense.purpose}"
+        if self._next is None:
+            return f"Rejected {expense.purpose}: above every limit"
+        return self._next.approve(expense)             # Not mine to decide, so pass it on.
+
+
+chain = Approver("Team lead", 500, Approver("Manager", 5_000, Approver("Director", 50_000)))
+assert chain.approve(Expense(120, "a keyboard")) == "Team lead approved a keyboard"
+assert chain.approve(Expense(3_000, "a conference")) == "Manager approved a conference"
+assert chain.approve(Expense(80_000, "a new office")) == "Rejected a new office: above every limit"
+```
+
+The client knows only the head of the chain. Each approver either answers or delegates, and the last one rejects what nobody can approve. Reordering the chain or adding a level changes one line of setup and no approver.
+
+### Trade-Offs and Uses
+
+- **Every request needs an end.** A request can fall off the end of a chain. Decide what the last link does, as the rejection here does, instead of letting it return nothing.
+- **Middleware is a variation.** In web middleware each handler does its work and then usually passes the request on, so several handlers run for one request. Any of them can end the chain by answering early, such as an authentication check that returns `401`. Django builds its request handling this way. [Django middleware](https://docs.djangoproject.com/en/stable/topics/http/middleware/)
+- **Debugging.** Following a request through many handlers is harder than reading one function. Log which handler acted, and keep chains short.
+- **Uses.** Approval workflows, support-ticket escalation, browser events bubbling from a button up through its ancestors, logging handlers that filter by level, and exceptions that unwind through callers until one catches them.
+
+## The Other Gang of Four Patterns
+
+The 1994 *Design Patterns* book by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides, the "Gang of Four", catalogs 23 patterns. The course and this module cover 17 of them. The other six come up less often in interviews, but knowing their intent lets you name one when a design calls for it.
+
+| Pattern | Intent | A familiar example | Nearest pattern in this note |
+| --- | --- | --- | --- |
+| **Bridge** | Separate an abstraction from its implementation so the two can vary independently | Shapes that draw through a vector or a raster renderer, without a class for each pair | Strategy |
+| **Flyweight** | Share the common, unchanging part of many small objects | Characters in a text editor share font data and keep only their own position | Prototype, which copies where Flyweight shares |
+| **Mediator** | Let objects talk through one coordinator instead of referring to each other | A chat room that relays messages, or an air traffic control tower | Observer and Facade |
+| **Memento** | Capture an object's state so it can be restored later without exposing its internals | Editor snapshots for undo | Command, whose undo reverses an edit instead of restoring a snapshot |
+| **Visitor** | Add operations to a fixed class hierarchy without editing the classes | A compiler that type-checks, prints, and optimizes the same syntax tree | Composite, which a visitor often walks |
+| **Interpreter** | Represent a small language's grammar as classes and evaluate sentences in it | A calculator for `2 * (3 + 4)`, or a rules engine | Composite |
+
+## Choosing a Pattern
+
+Start from the problem, not the pattern. Each row pairs a phrase you might hear in an interview with the pattern that usually answers it and the design it replaces.
+
+| When the problem says… | Consider | Instead of |
+| --- | --- | --- |
+| Create one of several products, chosen by a subclass or configuration | [[#Factory Method]] | An `if` ladder on a type name in every caller |
+| Create a matching set of related objects | [[#Abstract Factory]] | Mixing families by accident |
+| Many optional constructor arguments, or construction in steps | [[#Builder]] | A constructor with ten parameters |
+| Make a new object like this configured one | [[#Prototype]] | Rebuilding it field by field at each call site |
+| Exactly one shared instance | [[#Singleton]], or one instance created at startup and passed in | Module-level globals |
+| Use an existing class through a different interface | [[#Adapter]] | Editing the third-party class |
+| Add features to one object, in any combination | [[#Decorator]] | A subclass for every combination |
+| One simple entry point to a complicated subsystem | [[#Facade]] | Every client calling every subsystem class |
+| Treat a tree of objects the way you treat one object | [[#Composite]] | A type check at every level |
+| Control when or how an expensive or remote object is used | [[#Proxy]] | Lazy-loading checks spread through the callers |
+| Swap an algorithm at runtime | [[#Strategy]] | A switch on a mode flag |
+| Tell many objects when one changes | [[#Observer]] | Polling |
+| Behavior depends on a stage in a lifecycle | [[#State]] | The same switch repeated in every method |
+| Undo, redo, queue, or log requests | [[#Command]] | Calling the receiver directly |
+| The same steps with different details | [[#Template Method]] | Copied procedures that drift apart |
+| Walk a collection without exposing its structure | [[#Iterator]] | Returning the internal list |
+| Several handlers might handle a request | [[#Chain of Responsibility]] | A central `if` ladder |
