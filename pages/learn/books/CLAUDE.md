@@ -6,4 +6,5 @@
 - Folder names are lowercase words joined by hyphens. A category's name on the page is its folder's, capitalized (`personal-finance` is Personal Finance). Books sort by category, then title.
 - [shelf.test.js](shelf.test.js) checks every book's front matter and that its note renders. The build fails on bad front matter, a missing stub, two books with one folder name, or an in-page link to no heading, as for the other notes.
 - [style.css](style.css) imports /learn's, so the two pages look alike. /books and the book pages are `learn` for appearance (`learn-settings`). None of them registers the service worker.
+- /learn/books and anything under it redirect (301) to the same place under /books, by [public/_redirects](../../../public/_redirects); /learn's Books label links /books directly.
 - /social, the hub of the social-skills books, gave way to /books and its categories on 6 December 2026.

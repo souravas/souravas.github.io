@@ -49,6 +49,26 @@ const pageSource = (route, file = 'index.html') => `${PAGES.get(route)}/${file}`
 // serves without the .html.
 const STUBS = ['cv', 'resume']
 
+// public/_redirects, which Cloudflare applies in production, for the
+// local servers: each rule's from (a trailing * matches the rest of the
+// path, handed to :splat), to and status.
+const REDIRECTS = readFileSync(new URL('./public/_redirects', import.meta.url), 'utf8')
+  .split('\n')
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith('#'))
+  .map((line) => {
+    const [from, to, status = '302'] = line.split(/\s+/)
+    return { from, to, status: Number(status) }
+  })
+const redirectOf = (path) => {
+  for (const { from, to, status } of REDIRECTS) {
+    if (from === path) return { to, status }
+    if (from.endsWith('*') && path.startsWith(from.slice(0, -1))) {
+      return { to: to.replace(':splat', path.slice(from.length - 1)), status }
+    }
+  }
+}
+
 // Only / is listed. The design versions (/v1/–/v4/) show the same
 // résumé, so each names / as its canonical rather than competing with
 // it in search. Redirect stubs (/cv, /resume) are meta-refresh pages to
@@ -166,6 +186,12 @@ const htmlRoutes = () => {
   const rewrite = (dev) => (req, res, next) => {
     const path = req.url.split('?', 1)[0]
     const query = req.url.slice(path.length)
+    const redirect = redirectOf(path)
+    if (redirect) {
+      res.writeHead(redirect.status, { Location: `${redirect.to}${query}` })
+      res.end()
+      return
+    }
     const bare = path.replace(/\/$/, '').slice(1)
     let route = bare.replace(/\/index\.html$/, '')
     if (path === '/') {
