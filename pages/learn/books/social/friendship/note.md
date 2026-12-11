@@ -138,7 +138,7 @@ The two met at age one and called each other best friends by four. They shared c
 
 Even Denworth, who was reporting on friendship full-time, saw the video game and missed the connection. Friendship is so familiar that we assume we understand and value it, and we do not. Her claim for the book is that friendship is a matter of life and death, carried in our genes and wiring, able to shape the course of a life: a necessity rather than a luxury, and perhaps a model for our other relationships.
 
-### In practice
+## In practice
 
 - Treat friendship as a health need, like sleep or exercise, not as something to fit in after work and family.
 - Notice when you are about to let friends slide because life is busy or you have fallen in love; that is the habit the research warns against.
@@ -262,7 +262,7 @@ Richard Dawkins popularized the gene's-eye view in *The Selfish Gene* (1976). Wi
 
 Critics found the claim that genes shape social behaviour unacceptable. Biologists **Richard Lewontin** and **Stephen Jay Gould**, Wilson's Harvard colleagues, led a Sociobiology Study Group that published a scathing open letter in the *New York Review of Books*, invoking eugenics and Nazi Germany and accusing Wilson of biological determinism that excused society from responsibility for its problems. Wilson, a political liberal, learned of it from the paper; at one meeting a protester poured a pitcher of water over his head. The controversy made the front page of the *New York Times* in 1975 and the cover of *Time* in 1977, which showed a man and woman worked like marionettes over the line "Why You Do What You Do". The idea proved more durable than the controversy.
 
-### In practice
+## In practice
 
 - Remember Hinde's definition: a friendship is built from repeated interactions, each resting on the last, so it needs repetition more than intensity.
 - Take Aristotle's point that the wish for friendship comes fast but friendship comes slowly; give new friends time and shared experience.
@@ -385,7 +385,7 @@ The psychologist **Michael Tomasello**, long co-director of the Max Planck Insti
 
 Denworth can pinpoint when her middle son, **Matthew**, crossed from parallel play into friendship with **Nicholas**, whose family holidayed in the same beach town. At one they were bystanders to their older siblings. The next summer, at nearly three and two and a half, they began talking over chicken tenders and carried on an intense conversation perched on an upturned dinghy. When Denworth took Matthew to the bathroom he raced back shouting that he was coming, sure that Nicholas was wondering where he had gone and as eager to resume as he was: theory of mind at work, and the start of a long friendship.
 
-### In practice
+## In practice
 
 - Talk, smile, laugh and make eye contact with babies constantly; those small exchanges build the social brain that later friendships depend on.
 - Hug and stroke children slowly and gently: affective touch is a biological channel for connection, not a nicety.
@@ -504,7 +504,7 @@ Cole had shown that closeted gay men with AIDS got sicker and died faster than o
 
 They analysed stored blood from fourteen of Cacioppo's elderly Chicagoans, the loneliest and least lonely 15 percent, and compared gene expression in their white blood cells (**leukocytes**). Within five minutes Cole saw a strikingly coherent pattern: in the loneliest people, genes driving **inflammation** were turned up and genes for **antiviral** defence were turned down. He was astonished that immune cells should care about a supposedly trivial emotional state. When the paper came out in 2007, emails poured in from people describing lives of loneliness and illness. Cole concluded that lonely people were suffering all the way down to their genes, and that this was work he had to continue.
 
-### In practice
+## In practice
 
 - Count friendship as a health behaviour alongside not smoking, exercise and diet; the mortality risk of isolation is of the same order.
 - Pair healthy habits with friends (an early run with a friend) and watch for the opposite pull (the extra drink in a big group).
@@ -627,7 +627,7 @@ Chimps and humans share the **hypothalamic-pituitary-adrenal (HPA) axis**, the s
 
 At nine Matthew could still be calmed by his mother. For the first days in Hong Kong his sad face peered from the school bus; she hugged him, told him to give it time and stocked his favourite snacks. Then he stepped off the bus with Jason, a boy from upstairs, and soon had a squad of friends and an afternoon routine in the playground. Two years later he hated leaving them as much as he had hated leaving his Brooklyn friends. He had learned that he attaches deeply and parting will always hurt, but he was older and more resilient. Denworth kept in touch with his Hong Kong group and the next summer sent him to sleepaway camp with four of them, including Jason. And she admits the larger truth: after a few days Matthew was fine. The one who was miserable for months, because she missed her friends, was her.
 
-### In practice
+## In practice
 
 - Protect children's free play with friends; it is how they build social skill and self-control, not a break from learning.
 - Ask a middle-schooler about lunch: who they sit with tells you more about their well-being than grades.
@@ -729,7 +729,7 @@ One implication blurs the line between friends and family. Baboons spend most of
 
 Alberts believes these stripped-down animal relationships show what all human friendship is at base. She remembers **Kathryn**, a baboon who lived to twenty-six, had no offspring and had outlived all her relatives by sixteen. She befriended other single females, spending time with them, grooming them and staying close, because meeting each other's social needs left both better off, which is the point of friendship. Ivy and Acid, unrelated, relaxed and lifelong companions with a predictable relationship that comforts both, despite occasional tension: if that is not friendship, Alberts asks, what is?
 
-### In practice
+## In practice
 
 - Invest in a few strong, stable, balanced friendships; in baboons as in people, the quality of the bond matters more than status or number.
 - Keep the give-and-take roughly even over time, then let the accounting blur; close friends stop keeping score.
@@ -882,7 +882,7 @@ Time alone is not enough, nor is proximity: some people had spent four hundred o
 
 Fifty hours seemed a lot to Denworth until she recalled Aristotle on the slowness of friendship. A college student sharing a three-hour weekly class gets over halfway in a term; for a working parent like Hall, with a spouse, children and scarce time, it is very hard. Hall's theory is that bonding conversations take emotional energy, time and risk, which we spend to satisfy the **need to belong**; once that is met we conserve energy, engaging less and favouring the relationships that give the most belonging for the effort. Wanting friends is not enough: you have to invest time in people and make them a priority, or the friendships will not develop.
 
-### In practice
+## In practice
 
 - Show up when a friend is grieving or in trouble; standing with them at the edge of the hole is what friendship is for.
 - Map your own convoy: who is in your closest circle, and are they people who make you feel valued, not merely relatives by default?
@@ -1013,7 +1013,7 @@ Two were dead, their profiles living on. The total marks her as **acquisitive**,
 
 At her thirtieth college reunion she looked forward to her old roommates, including Sara of the teddy bear and **Leah** and **Suzanne**, who had grown close again as her weekly accountability partners while she wrote the book. But she was also glad to see classmates she knew only through Facebook: an acerbic political commentator who made her laugh, a woman who had come through the hurricanes in Puerto Rico, people whose children, jobs and marathons she knew about. They would never be close, with full inner circles and miles apart, but because of Facebook they could skip the small talk and go straight to real conversation, and she was genuinely glad to see them.
 
-### In practice
+## In practice
 
 - Use social media to extend real friendships, not replace them; the more channels a friendship runs on, the stronger it tends to be.
 - Move online acquaintances into the physical world when you can; Hollander's visits made near-strangers into friends.
@@ -1130,7 +1130,7 @@ Cole's first paper on lonely people brought collaborators studying other kinds o
 
 Finding the same response everywhere only deepened Cole's respect for loneliness, where he first saw it. People may experience loneliness as quiet suffering, but at the molecular level it ranks with poverty, trauma and bereavement; it is one of the most effective ways known to make a body feel threatened and insecure.
 
-### In practice
+## In practice
 
 - Accept that people differ in their appetite for friends partly by temperament and genes; an introvert who is content is not lonely, and is not at the same risk.
 - If you are naturally a connector, introduce your friends to each other; knitting a network together is a heritable tendency you can also choose.
@@ -1253,7 +1253,7 @@ Wheatley is one of few focused on friendship. We spend our lives conversing and 
 
 So Wheatley, Hasson and **Adam Boncz** of Central European University are developing **hyperscanning**: two people in separate fMRI machines, linked over the internet, scanned simultaneously while they talk. In pilot runs between Dartmouth and Harvard, Wheatley lay in Harvard's scanner while a graduate student lay in Dartmouth's, taking turns to continue a story, and it worked beautifully. Her dream is to see what it looks like when brains dance together, why some people dance better than others, why we click with some people and not others. By capturing the states brains revisit during an interaction, they hope to watch two brains move closer and apart, and perhaps see a friendship form in real time.
 
-### In practice
+## In practice
 
 - Remember that close friends become part of your self: their joys and troubles are partly yours, which is why helping them feels good and why their success need not make you jealous.
 - Seek friends who see and hear the world as you do, but stay curious about the rest; similarity eases friendship, and conversation can build it.
@@ -1387,7 +1387,7 @@ This wisdom, Waldinger says, is as old as the hills, so why is it so easy to ign
 
 Denworth's sons enjoyed reminding her, while she wrote, how important friends are. As she finished, Matthew was a high-school senior, and one of his tight group of friends would later give his senior speech about his friends, starting with Matty. Before the school year, Matthew wanted to spend the last summer weekend away with them; Denworth thought he should finish his college applications and summer homework, which he had put off. He reminded her that this was the last year with these friends, before they scattered, and that he was storing up the experience as Jake and Christian had. She let him go.
 
-### In practice
+## In practice
 
 - After sixty, invest in friendships at least as much as in a marriage; close friends and relatives predict survival more than a spouse does.
 - Plan for retirement socially as well as financially: replace work camaraderie with new companions before you need them.

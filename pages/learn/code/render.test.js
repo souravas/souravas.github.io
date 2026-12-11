@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { DOCS, renderDocs, renderNotebook } from './render.js'
+import { DOCS, noteTime, renderDocs, renderNotebook } from './render.js'
 
 const PYTHON = [
   'def two_sum(nums, target):      # PATTERNS.md → Fast & Slow Pointers',
@@ -121,4 +121,46 @@ test('a course renders its quoted formulas and Obsidian links to itself', () => 
   assert.match(html, /<blockquote><p><strong>Availability<\/strong> = uptime ÷ total time<\/p><\/blockquote>/)
   assert.match(html, /Related: <a href="#introduction">Course Notes<\/a>\./)
   assert.deepEqual(warnings, [])
+})
+
+const BOOK = [
+  '---', 'title: A Book', '---',
+  '# The book in brief', 'In short.',
+  '# Introduction', 'Why.',
+  '# Part One: The Start', 'What this part does.',
+  '# 1. First', 'Opens.', '## A topic', `${'word '.repeat(480)}`, '## In practice', '- Do it.',
+  '# The 2nd Law: Keep Going', 'Another part.',
+  '# 2. Second', '## Another topic', 'Text.',
+  '# Key terms', 'Terms.',
+].join('\n\n')
+
+test('a book marks its parts, and never what opens or closes it', () => {
+  const { html, sections, contents } = renderNotebook(BOOK, { file: 'note.md' })
+  const parts = [...html.matchAll(/<section class="doc part" data-id="[^"]+" data-name="([^"]+)">/g)].map((m) => m[1])
+  assert.deepEqual(parts, ['Part One: The Start', 'The 2nd Law: Keep Going'])
+  assert.equal(sections.match(/<section class="part">/g).length, 2)
+  assert.equal(contents.match(/<li class="part">/g).length, 2)
+})
+
+test('the overview lists a chapter with its topics, and one without topics on its own', () => {
+  const { sections } = renderNotebook(BOOK, { file: 'note.md' })
+  assert.match(sections, /1\. First<\/a><\/h2><ol><li><a href="#a-topic">A topic<\/a><\/li><li><a href="#in-practice">In practice<\/a><\/li><\/ol>/)
+  assert.match(sections, /Key terms<\/a><\/h2><\/section>/)
+})
+
+test('the contents say how long each chapter takes, which a part does not need', () => {
+  const { contents } = renderNotebook(BOOK, { file: 'note.md' })
+  assert.match(contents, /1\. First <span class="minutes">2 min<\/span>/)
+  assert.match(contents, /Key terms <span class="minutes">1 min<\/span>/)
+  assert.doesNotMatch(contents, /Part One: The Start <span/)
+})
+
+test('a note says how long it takes to read, in minutes and then to the half hour, code left out', () => {
+  const words = (n) => noteTime(`# Note\n\n${'word '.repeat(n)}`)
+  assert.equal(words(10), '1 min')
+  assert.equal(words(240 * 25), '25 min')
+  assert.equal(words(240 * 60), '1 hour')
+  assert.equal(words(240 * 95), '1½ hours')
+  assert.equal(words(240 * 185), '3 hours')
+  assert.equal(noteTime(`# Note\n\n\`\`\`\n${'word '.repeat(9999)}\n\`\`\``), '1 min')
 })

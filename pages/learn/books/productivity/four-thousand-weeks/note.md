@@ -118,7 +118,7 @@ Burkeman presents the book as another guide to using time well, but one written 
 
 So, he says, begin by admitting defeat: none of that will ever happen. And that is excellent news, which the rest of the book explains.
 
-### In practice
+## In practice
 
 - Work out roughly how many weeks you have had and how many you might have left, and let the number put your worries about getting everything done in proportion.
 - Notice when becoming more efficient (answering email faster, clearing the list sooner) simply brings more work rather than more freedom.
@@ -204,7 +204,7 @@ He is clear that time troubles are not all in the mind. Much time pressure comes
 
 The ancient Greeks and Romans would not have been surprised. They saw limitlessness as belonging only to the gods; the noblest human aim was not to become godlike but to be fully human. And facing reality can be invigorating. In the 1950s the cranky British author Charles Garfield Lott Du Cann recommended this kind of life in *Teach Yourself to Live* and, when told his advice was depressing, compared it to a cold shower: bracing, and clearing away the fog of illusion. Nobody can overturn a society devoted to limitless productivity, distraction and speed alone, Burkeman says, but you can stop believing it will ever satisfy you, face the facts, and step into the icy water.
 
-### In practice
+## In practice
 
 - When your demands exceed your time, ask whether the demands are reasonable before trying to become more efficient.
 - Accept that you will not do everything, and decide consciously what to neglect instead of letting it happen by default.
@@ -284,7 +284,7 @@ Resisting takes fortitude, because the smoother life becomes, the stranger you s
 
 Burkeman does not claim her life is better than one with central heating, takeaways and commutes, though he suspects it may be, busy in the agreeable Busytown sense; and not everyone can choose it. The point is that she saw she would never build a more meaningful life, for her a more attentive relationship with her family's surroundings, by saving time and squeezing more into the life she had. To make time for what mattered she had to give things up. She chose fires and growing food with her children, writing that tending a place is how you come to know it, its soil and the needs of peppers, lettuce and kale. Convenience culture suggests you can find room for everything important by removing only the tedious tasks. That is false: you have to choose a few things, sacrifice the rest, and live with the sense of loss. Your choice may be very different, but a finite life means you must choose.
 
-### In practice
+## In practice
 
 - Stop believing you will solve busyness by cramming more in; expect any gain in efficiency to be met by more demands.
 - When there is too much to do, do the most important things first and let the decks fill up, tolerating the discomfort.
@@ -352,7 +352,7 @@ Choosing then becomes an **affirmation**: a positive commitment to spend this ti
 
 The exhilaration of grasping this has been called the **joy of missing out**, in deliberate contrast to the fear of missing out: the thrilling realisation that you would not even want to be able to do everything, because if you did not have to choose what to miss, your choices could mean nothing. In this state you can accept forgoing some pleasures and neglecting some obligations, because what you chose instead (earning for your family, writing your novel, bathing the toddler, stopping on a trail to watch a pale winter sun set) is how you have spent time you never had any right to expect.
 
-### In practice
+## In practice
 
 - Now and then, hold your attention on the plain astonishing fact that you exist at all, and on how little time you get.
 - Watch for "falling": busyness, distraction, "I have no choice", or trying to do everything, as ways of not deciding.
@@ -424,7 +424,7 @@ Better still, settle in a way that makes backing out harder: move in together, m
 
 Many cultural traditions already know this, marriage most obviously. Spouses who promise to stay together for better or worse, rather than bolting when things get hard, make an agreement that helps them through rough patches and also makes the good times richer, because, committed to one finite course, they spend less time pining for fantastical alternatives. They give up fantasies of infinite possibility for the joy of missing out. That is also why it can be unexpectedly calming finally to do what you had feared or delayed: hand in your notice, become a parent, tackle a festering family problem, complete a house purchase. Once you cannot turn back, anxiety falls away, because there is only one direction left: forward into the consequences of your choice.
 
-### In practice
+## In practice
 
 - Judge any productivity method by whether it helps you neglect the right things, not whether it promises to fit everything in.
 - Pay yourself first: do some of what matters most to you every day, first thing if you can, before other demands take the time.
@@ -491,7 +491,7 @@ This is plainly a political emergency. By presenting opponents as beyond persuas
 
 The technology critic Tristan Harris says that each time you open a social app, a thousand people on the other side of the screen are paid to keep you there, so it is unrealistic to expect users to resist by willpower alone; political crises need political solutions. But to understand distraction fully, Burkeman says, we must admit an awkward truth. "Assault", implying an uninvited attack, is not quite right. Without letting Silicon Valley off the hook, much of the time we give in to distraction willingly. Something in us wants to be distracted, by devices or anything else, rather than spend our lives on what we thought we cared about most. The calls are coming from inside the house, and the next chapter examines why.
 
-### In practice
+## In practice
 
 - Treat what you attend to as what your life is made of: spending attention on what you do not value is spending your life on it.
 - Ask not only whether you are distracted from work but whether the work itself is a distraction from something more meaningful.
@@ -541,7 +541,7 @@ In a sense, accepting that there is no solution is the solution. Young's sufferi
 
 Some Zen Buddhists hold that all human suffering comes down to this resistance to fully attending to how things are going, because we wish they were going differently ("this shouldn't be happening!") or wish we felt more in control. There is a down-to-earth liberation in seeing that some truths about being a limited human will never go away: you do not get to dictate events. And the paradoxical reward for accepting reality's constraints is that they stop feeling so constraining.
 
-### In practice
+## In practice
 
 - When you reach for a distraction, notice what discomfort in the present task you are escaping; usually it is uncertainty about how it will turn out.
 - Expect important work to feel uncomfortable or boring at times, and take that as a sign of facing your limits, not of doing the wrong thing.
@@ -601,7 +601,7 @@ Burkeman unpacks this. Krishnamurti does not mean we should feel no sorrow, comp
 
 Nor is Krishnamurti recommending the irritating people who are too proud of their spontaneity, who refuse to make plans and leave you unsure whether agreeing to meet for a drink at six means they will turn up. They feel confined by planning itself. But planning is an essential tool for building a meaningful life and meeting our responsibilities to others. The problem is not planning but mistaking what a plan is. As the meditation teacher Joseph Goldstein puts it, a plan is just a thought. We treat plans like a lasso thrown from the present around the future to bring it under control. But a plan is only ever a present-moment statement of intent: your current thoughts about how you would ideally like to use your modest influence over the future. The future is under no obligation to comply.
 
-### In practice
+## In practice
 
 - Plan where it helps (trips, savings, voting, commitments to others), but treat each plan as a statement of intent, not a guarantee.
 - Notice worry as the mind demanding certainty about the future, and remind yourself that no amount of it will deliver that certainty.
@@ -666,7 +666,7 @@ The effort to be present seems the opposite of the future-focused mindset but is
 
 A better approach starts by noticing that *you are always already in the moment*, like it or not. Your self-conscious thoughts about whether you are focused enough on the dishes, or enjoying the study's extra sex, are themselves arising in the present. If you are inescapably in the moment, trying to bring that about is dubious: it implies you are separate from "the moment" and can succeed or fail at living in it. For all its laid-back image, trying to be here now is another instrumental attempt to use the present as a means to an end, to feel in control of unfolding time, and as usual it fails. The self-consciousness of straining to be more present is the discomfort of trying to lift yourself by your own bootstraps, trying to change your relationship to the present moment when that moment is all you are. The author Jay Jennifer Matthews, in *Radically Condensed Instructions for Being Just as You Are*, argues that we cannot get anything out of life, because there is no outside, no pocket beyond life where we could stash its provisions. Living more fully in the present may simply mean realising you never had any choice but to be here now.
 
-### In practice
+## In practice
 
 - Catch the "when-I-finally" thought, and stop postponing your real life until the workload, relationship or project is sorted.
 - Do not judge a stage of life (a child's, or your own) only by what it leads to; weigh what it is worth now.
@@ -749,7 +749,7 @@ Hobbies challenge the culture of performance in a second way: *it is fine, perha
 
 The publisher and editor Karen Rinaldi feels the same about surfing, only more so: she gives it every spare moment and spent her savings on land in Costa Rica to be near the waves, yet remains, she admits, an appalling surfer; it took five years before she caught her first wave. In chasing a few moments of bliss, she says, she finds patience and humility but also freedom: the freedom to pursue the futile, and to be bad at something without caring, which she finds revelatory. Results are not everything, Burkeman concludes, and had better not be, because results always come later, and later is always too late.
 
-### In practice
+## In practice
 
 - Spend some leisure time "wastefully", for pleasure alone, without justifying it by productivity, health or self-improvement.
 - Set rules that make rest happen, a regular day or evening off or a digital sabbath, ideally shared with others who keep it too.
@@ -799,7 +799,7 @@ Because the addict's efforts to regain control send him further out of control, 
 
 Brown argues speed addicts must likewise crash to earth and give up: surrender to the fact that things take the time they take, and that you cannot quiet anxiety by working faster, both because you cannot force reality's pace as much as you feel you need to and because the faster you go, the faster you feel you must go. When her clients let those fantasies crumble, something unexpected happened, like the alcoholic trading the craving for control for the gritty, reality-facing work of recovery. Psychotherapists call it a **second-order change**: not an incremental improvement but a shift of perspective that reframes everything. Once you accept you cannot dictate how fast things go, you stop trying to outrun anxiety, and anxiety is transformed. Getting stuck into a demanding project that cannot be hurried becomes a bracing choice rather than a source of stress; giving a difficult novel the time it needs becomes a pleasure. Brown describes learning to appreciate endurance, hanging in and taking the next step, and giving up the demand for instant resolution, instant relief and magic fixes. Diving into life as it is, aware of your limits, you begin to gain the least fashionable and perhaps most important of superpowers: **patience**.
 
-### In practice
+## In practice
 
 - Notice impatience (honking, hovering over the microwave, hurrying a child) as a protest against a limit you cannot change, and that often slows things down.
 - Accept that some things, like reading, learning or a toddler getting dressed, take the time they take.
@@ -856,7 +856,7 @@ A key and counter-intuitive part of **radical incrementalism** is to *stop when 
 
 This applies beyond creative work. There is strong cultural pressure to strike out in a unique direction, rejecting marriage, children, staying in your hometown or an office job for something seemingly more exciting and original. But always choosing the unconventional denies you the richer kinds of uniqueness reserved for those patient enough to travel the well-trodden path first. Like Roberts's three hours, it starts with being willing to stop and be where you are, engaging with that part of the journey instead of nagging reality to hurry. To know the deep mutual understanding of a long marriage, you have to stay married to one person; to know what it is to be rooted in a community and place, you have to stop moving around. Those meaningful, singular achievements simply take the time they take.
 
-### In practice
+## In practice
 
 - Try Roberts's exercise in some form: spend a long, unbroken stretch with one painting, book or piece of music, and push past the first restless hour.
 - When something is broken or confusing, take the time to get comfortable and look, rather than yanking at it or giving up.
@@ -932,7 +932,7 @@ Loss of synchrony cannot be solved by individuals or families alone (good luck g
 
 Power over your time is not best hoarded entirely for yourself: your time can be too much your own.
 
-### In practice
+## In practice
 
 - Treat time as a network good: value hours that line up with the people you care about over hours that are merely yours.
 - Before choosing more schedule flexibility (remote work, freelancing, travel), weigh what it will cost in shared time with others.
@@ -998,7 +998,7 @@ So the reminder of insignificance is a relief: the realisation that you had been
 
 Cosmic insignificance therapy invites you to face, and as far as you can embrace, your irrelevance in the grand scheme (in hindsight, isn't it funny that you ever thought otherwise?). Doing justice to the astonishing gift of a few thousand weeks is not a matter of resolving to do something remarkable with them. It means the opposite: refusing to hold them to an abstract, over-demanding standard of remarkableness they can only fail, and taking them on their own terms, dropping from godlike fantasies of cosmic significance into life as it concretely, finitely and often marvellously is.
 
-### In practice
+## In practice
 
 - Treat a sense of "I hate my life" or "there must be more" as a useful sign that you have stopped waiting for future fulfilment, and ask what would make these weeks count.
 - After any disruption, holiday or crisis, notice what you did not miss and what you want to bring back, before normal life resumes.
@@ -1075,7 +1075,7 @@ On 15 December 1933 Carl Jung replied to a correspondent, Frau V., who had asked
 
 Fortunately, because that is all you can do, it is also all you ever have to do. If you face the truth about time this way and step more fully into being a limited human, you will reach the greatest heights of productivity, achievement, service and fulfilment that were ever possible for you. And the life you see taking shape in the rear-view mirror will meet the only definitive measure of having used your weeks well: not how many people you helped or how much you got done, but that, within the limits of your moment in history and your finite time and talents, you actually got round to doing, and made life brighter for the rest of us by doing, whatever magnificent task or weird little thing you came here for.
 
-### In practice
+## In practice
 
 - Ask of big decisions whether the choice diminishes or enlarges you, and choose uncomfortable enlargement over comfortable diminishment.
 - Let impossible standards go completely, then pick a few meaningful tasks from what is left and start them today.
@@ -1110,7 +1110,7 @@ Jensen adds that in one sense giving up hope does kill you: it kills the fearful
 
 Life is absurdly, terrifyingly short. That is not a reason for despair or for an anxious panic about making the most of your time. It is a relief: you get to give up something that was always impossible, the quest to become the optimised, infinitely capable, emotionally invincible, fully independent person you are supposed to be, and roll up your sleeves to work on what is gloriously possible instead.
 
-### In practice
+## In practice
 
 - Notice where you hope someone or something else (the government, the future, a later you) will fix things, and ask what you can do yourself now.
 - Accept that things are already not okay, in the world and in your life, and let that free you to act rather than brace.

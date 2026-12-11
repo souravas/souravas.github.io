@@ -100,7 +100,7 @@ The same thing happened at home. On holiday he would fixate on a grievance (the 
 
 Duhigg argues that this matters more than ever in a polarised world: even when people cannot resolve every disagreement, if they can sit down, listen and say what is needed, they can coexist and thrive. Every meaningful conversation is made of countless small choices: the right question, a vulnerable admission, an empathetic word, a silent laugh, a barely audible sigh, a smile at a tense moment. Supercommunicators have learned to notice these openings, to tell what kind of discussion is happening, to work out what others really want, to hear what goes unsaid and to speak so that others want to listen.
 
-### In practice
+## In practice
 
 - Remember that the people who are best to talk to are rarely the cleverest or funniest; they listen closely, ask, and share in return.
 - When someone shares something personal, answer with something personal of your own, as Felix does.
@@ -210,7 +210,7 @@ Neither of them could fully explain her change of mind. She told him that when i
 
 Lawler's breakthrough with Yasmin was mostly luck, and he spent years failing to repeat it before he understood how to make authentic connections on purpose. He became one of the CIA's most successful recruiters of foreign assets, persuading dozens of officials into sensitive conversations by his retirement in 2005, and then taught his methods, which are now part of the agency's training. One CIA document describes the officer's relationship with a source deepening in stages, from associate to friend to sounding board to confidant, until the agent looks forward to each meeting as time with a comrade he can trust with his life. In other words, recruiters are taught to synchronise. An officer Lawler trained, a self-described introvert, says it is completely learnable: once someone shows you how a conversation works, you notice everything you used to miss. She uses it with her parents, her boyfriend and people at the grocery store, and sees colleagues use it in ordinary meetings. It looks like a Jedi mind trick from outside, she says, but it is just something you learn, practise and do.
 
-### In practice
+## In practice
 
 - Notice which of the three conversations is happening (practical, emotional or social) before you decide how to respond.
 - Match it: feelings with feelings, decisions with decision-making, social concerns with social reflection.
@@ -262,7 +262,7 @@ Asking it is really asking what kind of conversation the person wants, and simpl
 
 In a learning conversation the aim is to understand what is going on in others' heads and share what is in ours. It nudges everyone to pay more attention, listen more closely, speak more openly and voice what would otherwise go unsaid, and it creates alignment by convincing everyone that all sides genuinely want to understand one another.
 
-### In practice
+## In practice
 
 - Before an important conversation, write or think one sentence: what you want from it (the aim) and how you want it to feel (the mindset).
 - Ask yourself why you are about to speak before you do.
@@ -401,7 +401,7 @@ The first step is working out what each person wants from the discussion; that i
 
 The second step is the quiet negotiation itself: running experiments to discover how we will decide together, so that others' needs and ours are met. This is the matching principle at work, and Boly and Ehdaie show that matching is not mimicry, not merely looking concerned and repeating what others said. **Matching means understanding someone's mindset (the logic they find persuasive, the tone and approach that make sense to them) and speaking their language**, and also explaining clearly how we ourselves are thinking and deciding, so they can match us in return. Someone who describes a problem by telling a story is signalling that they want compassion rather than a solution; someone who lays out the facts analytically wants a rational conversation rather than an emotional one. The great gift of this conversation is learning what others want to discuss and need, and inviting everyone to decide together, which produces solutions better than any of us would reach alone.
 
-### In practice
+## In practice
 
 - Treat the start of any important conversation as a quiet negotiation: first find out what everyone wants, then agree how you will decide.
 - Never assume you know what the other person wants; ask open-ended questions about what the matter means to them, and ask again in different ways until something revealing comes out.
@@ -465,7 +465,7 @@ When someone declines an invitation, remember interest-based bargaining: get cre
 
 We probably have these instincts already, but they are easy to forget. There is no need to adopt every tactic at once; add them gradually until negotiating What's This Really About? feels natural.
 
-### In practice
+## In practice
 
 - Spend thirty seconds before a conversation noting two topics, one thing to say and one question to ask.
 - Open with questions about values, judgements and experiences rather than facts.
@@ -608,7 +608,7 @@ When Duhigg's father died a few years ago, people offered condolences but almost
 
 The nineteenth-century writer Pierre-Marc-Gaston de Lévis said a man is better judged by his questions than his answers, without saying which questions. Science now does: **ask about beliefs and values; ask about experiences and the moments that changed people; ask how they feel rather than about facts; reframe questions to go deeper; ask follow-ups; and as people expose their vulnerabilities, reveal something of your own.** It will be less uncomfortable and more fascinating than you imagine, and may lead to real connection. But sometimes people cannot find words for their feelings and express them through their bodies, tone, sighs and laughs, which is the subject of the next chapter.
 
-### In practice
+## In practice
 
 - When someone drops an emotional hint (a sigh, a mention of trouble or pride), ask about it instead of moving on.
 - Get perspective rather than take it: ask people what they think and feel instead of imagining it.
@@ -710,7 +710,7 @@ The writers had cracked it: the characters could be bumbling and socially incomp
 
 Lorre never needed to coach the actors on matching energy and mood: good actors already know how to use body, inflection, gesture and expression to convey what is unsaid so the audience hears everything. It is the same reason improvisers are taught to respond with "Yes, and…", and why good politicians tell a crowd they feel its pain. The show succeeded, Lorre believes, because the characters were lovable and the show made it okay to show that love. When we make clear that we are trying to hear others' emotions, genuinely matching or acknowledging their mood and energy, we begin to reciprocate and entrain, and we bond. But what about when we are fighting, or deeply opposed in values? Paradoxically, the next chapter argues, revealing our feelings then matters even more.
 
-### In practice
+## In practice
 
 - Watch what people do as well as what they say: posture, tone, speed, volume, sighs and laughs often contradict "I'm fine".
 - Don't try to diagnose the exact emotion; read mood (positive or negative) and energy (high or low).
@@ -831,7 +831,7 @@ The experiment ended as planned about six weeks in, when the Facebook group clos
 
 For Godfrey it was transformative. He still owns dozens of guns and twice voted for Donald Trump partly to protect the Second Amendment. He used to file gun protesters alongside communists or vegans, as people who don't understand the real world. Now he phones Jeffcoat every few months to catch up and hear her view of the news. It's a complicated world, he says, and you need friends who are different if you want to understand it.
 
-### In practice
+## In practice
 
 - In any fight, look for the emotional conflict beneath the surface issue; ask yourselves why you are really fighting.
 - Prove you are listening by looping: ask questions, summarise in your own words, ask if you got it right, and repeat until the other person agrees.
@@ -901,7 +901,7 @@ Humans have talked for over a million years and written for over five millennia,
 
 All of these help face to face too, and many are things we learned as children, but online, typing fast between meetings and hitting send without rereading, we forget them. A little extra care online pays outsized rewards.
 
-### In practice
+## In practice
 
 - Turn your next factual question into a deep one by asking about values, feelings or experiences, as you would ask a close friend.
 - Read mood and energy, then match or acknowledge them.
@@ -1022,7 +1022,7 @@ Rosenbloom recalls a well-educated, upper-middle-class family new to town with t
 
 The Who Are We? conversation matters because social identities shape what we say, hear and think, even against our will; they can help us find shared values or push us into stereotypes, and simply remembering that we all contain multitudes can change how we speak and listen. But finding commonalities isn't always enough; connection also comes from understanding how differences shape us. And what happens when even talking about identity feels threatening? That is the next chapter.
 
-### In practice
+## In practice
 
 - Notice when a single identity (doctor, boss, parent, expert) is colouring how you see someone, and remind yourself of your other identities.
 - Ask people about their backgrounds and communities, share how you see yourself, and evoke their many identities as you talk.
@@ -1158,7 +1158,7 @@ From outside, Netflix looked at war with itself again. Inside, employees saw it 
 
 Companies, like societies, will always disagree, and compromise isn't always possible or even the goal; often the best we can hope for is understanding, through which communities and democracies thrive. Netflix hasn't solved racism or prejudice; Myers calls them big structural problems with no silver bullet, needing changes in hiring, promotion and support and in society at large. But if you don't teach people how to have these conversations, you don't give them a chance to hear each other: not the solution, but the first step. In 1963, five months before his assassination, John F. Kennedy told students at American University that if we cannot end our differences we can at least help make the world safe for diversity, since our most basic common link is that we share one small planet, breathe the same air, cherish our children's future and are all mortal. Commonalities let us learn from each other and bridge differences, and conversations about identity reveal them and let us share our full selves.
 
-### In practice
+## In practice
 
 - Never lump someone into a group they reject or exclude them from one they value; watch for "you're one of the good ones" and "since you don't have kids…".
 - Before a hard conversation, note its benefits, the obstacles likely to arise and your plan for each, and admit to yourself it may be awkward.
@@ -1200,7 +1200,7 @@ Once you have prepared and set guidelines and goals, remember to:
 
 It can seem a lot, and even well-planned hard conversations veer off in unforeseen directions. But being aware of identity threat and stereotype threat, having a plan, being ready for obstacles, and knowing that discomfort is coming and is okay all make difficult things easier to discuss.
 
-### In practice
+## In practice
 
 - Before a hard talk, write down your goals, how you will open, the likely obstacles, your plan for each and why the talk is worth it.
 - Open by agreeing guidelines (no blaming, shaming or attacks; own stories, not generalisations) and asking everyone's emotional, practical and group goals.
@@ -1248,7 +1248,7 @@ Trying to have learning conversations everywhere has made him listen more (he is
 
 There is no single right way to connect. Skills make conversations easier and less awkward, and tips raise the odds of understanding and being understood, but their effectiveness varies with the setting, the kind of discussion and the relationship we want; sometimes we get there and sometimes we don't. What matters is **wanting to connect**: wanting to understand someone and have a deep conversation even when it is hard and frightening and walking away would be easier. The skills are worth learning, practising and committing to, because authentic, meaningful connection, whether we call it love, friendship or simply a great conversation, is the most important thing in life.
 
-### In practice
+## In practice
 
 - Invest in relationships as deliberately as in work: call people, make dates, write notes of pride or support.
 - When you are low, reach towards people rather than retreating into work or "toughing it out" alone.

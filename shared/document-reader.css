@@ -46,12 +46,42 @@
   }
 }
 
+/* A book's author and year, and how long the page takes to read. */
+.masthead .byline {
+  margin-top: 8px;
+  color: var(--text);
+  font: 400 13px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
 /* ---------- Bar ----------
    On a phone, the section on screen (it opens the sheet), then Cover
    and Search. From 760px the documents lead the row, and from 1180px
    the rail names the section instead. */
 .bar-links {
   display: none;
+}
+
+/* How far through a book or a course: a percentage in the bar, and a line
+   along its foot (shared/document-reader.js). */
+.bar-percent {
+  flex: none;
+  min-width: 4ch;
+  margin: 0;
+  color: var(--muted);
+  font: 400 12px/1 var(--font-mono);
+  text-align: right;
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--read, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
 /* The section on screen, by its name: it takes the rest of the row, and
@@ -88,13 +118,17 @@
   }
 
   .bar-where {
-    flex: 0 1 240px;
+    flex: 0 1 320px;
     padding-right: 24px;
     letter-spacing: 0;
   }
 }
 
-/* ---------- The documents ---------- */
+/* ---------- The documents ----------
+   Each level of heading is told apart by more than its size: a chapter
+   by the heavy rule above it, a topic by the light one, a heading inside
+   a topic by neither, and one inside that by small capitals. A part of a
+   book, which divides its chapters, is a panel between them. */
 .page {
   min-width: 0;
   padding-bottom: 96px;
@@ -105,8 +139,25 @@
 }
 
 .doc + .doc {
-  margin-top: 72px;
-  border-top: 1px solid var(--rule);
+  margin-top: 88px;
+  border-top: 2px solid var(--accent);
+}
+
+.doc.part {
+  padding: 24px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--text) 5%, var(--bg));
+}
+
+.doc.part > :last-child {
+  margin-bottom: 0;
+}
+
+/* The chapter that opens a part follows its panel closely. */
+.doc.part + .doc {
+  margin-top: 40px;
+  border-top: 0;
 }
 
 h2,
@@ -120,10 +171,10 @@ h6 {
 }
 
 .doc > h2 {
-  margin: 0 0 12px;
-  font-size: 26px;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 /* A section off screen is skipped until it scrolls near, so a phone lays
@@ -155,16 +206,21 @@ h6 {
 
 h4 {
   margin: 36px 0 10px;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.35;
   letter-spacing: -0.005em;
 }
 
-h5,
-h6 {
-  margin: 24px 0 8px;
-  font-size: 1em;
-  line-height: 1.35;
+.page :is(h5, h6) {
+  margin: 28px 0 8px;
+  color: var(--text);
+  font: 400 12px/20px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:is(h5, h6) code {
+  text-transform: none;
 }
 
 .sec > h3 + .sub-toc + h4,
@@ -280,9 +336,33 @@ pre,
   }
 }
 
+/* How long a chapter takes, after its name in a book's contents. */
+.minutes {
+  color: var(--muted);
+  font: 400 11px/1 var(--font-mono);
+  white-space: nowrap;
+}
+
+/* A part of a book heads its chapters there. */
+.toc .part {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+
+.toc .part a {
+  color: var(--muted);
+  font: 400 11px/20px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 @media (min-width: 760px) {
   .doc > h2 {
-    font-size: 30px;
+    font-size: 36px;
+  }
+
+  .doc.part {
+    padding: 32px;
   }
 
   .sec {
@@ -294,11 +374,11 @@ pre,
 
   .sec > h3,
   .doc > h3 {
-    font-size: 23px;
+    font-size: 25px;
   }
 
   h4 {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .toc {
@@ -567,9 +647,104 @@ pre:focus-visible {
   }
 }
 
-.jump a:focus-visible {
+.jump :is(a, .fold):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+
+/* A book or a course has too many sections to list at once. Its sheet is
+   its chapters, and under the one on screen, or one opened by its arrow,
+   that chapter's sections. Parts keep the small capitals. */
+.jump[data-fold] section + section {
+  margin-top: 0;
+}
+
+.jump[data-fold] .part:not(:first-child) {
+  margin-top: 16px;
+}
+
+.jump[data-fold] h2 {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+}
+
+.jump[data-fold] h2 a {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  color: var(--body);
+}
+
+.jump[data-fold] .part a {
+  color: var(--muted);
+}
+
+.jump[data-fold] section:not(.part) > h2 {
+  font: 400 15px/1.35 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.jump[data-fold] .is-here > h2 a {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .jump[data-fold] h2 a:hover {
+    color: var(--text);
+  }
+}
+
+.jump[data-fold] h2 a[aria-current] {
+  color: var(--accent);
+}
+
+.jump[data-fold] ol {
+  display: block;
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 1px solid var(--rule);
+}
+
+@media (scripting: enabled) {
+  .jump[data-fold] section:not(.is-open) > ol {
+    display: none;
+  }
+}
+
+.fold {
+  flex: none;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fold::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateX(-2px) rotate(-45deg);
+}
+
+.fold[aria-expanded='true']::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+@media (hover: hover) {
+  .fold:hover {
+    color: var(--text);
+  }
 }
 
 @media (min-width: 760px) {
@@ -624,6 +799,19 @@ pre:focus-visible {
     padding: 3px 0;
     font-size: 14px;
     line-height: 1.35;
+  }
+
+  .jump[data-fold] section:not(.part) > h2 {
+    font-size: 14px;
+  }
+
+  .jump[data-fold] h2 a {
+    padding: 4px 0;
+  }
+
+  .fold {
+    width: 28px;
+    height: 27px;
   }
 }
 

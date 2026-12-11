@@ -121,7 +121,7 @@ Carnegie treats the book as a habit-changing tool, and gives nine instructions f
 8. **Review your week.** A Wall Street bank president with little schooling credited his success to a Saturday-evening review of every meeting in his engagement book, asking what he did wrong, what he did right and could have done better, and what he could learn. It often made him unhappy at first, but the blunders grew rarer. Do the same for these principles.
 9. **Keep a record of your successes.** Note specific uses of the principles, with names, dates and results, to spur you on and to enjoy later.
 
-### In practice
+## In practice
 
 - Decide why getting on with people matters to you, and keep that reason in front of you.
 - Read each chapter twice, marking what you can use, and review the marks monthly.
@@ -171,7 +171,7 @@ Carnegie's conclusion is to try to understand why people do what they do rather 
 
 > **Principle 1:** Don't criticise, condemn or complain.
 
-### In practice
+## In practice
 
 - Before criticising anyone, remember that they almost certainly believe they were right, and that criticism will only make them defend themselves.
 - When you want a rule followed, ask what is getting in the way and remind people of the reason for it, instead of laying down the law.
@@ -224,7 +224,7 @@ Appreciation is one of the most neglected virtues: praise a child's good report 
 
 > **Principle 2:** Give honest and sincere appreciation.
 
-### In practice
+## In practice
 
 - Notice what people do well, and say so specifically and at once, especially when you would normally say nothing.
 - Praise in front of others when someone is improving; it can turn a poor performer around.
@@ -288,7 +288,7 @@ The critic William Winter called self-expression the dominant need of human natu
 
 The three fundamental techniques: don't criticise, condemn or complain; give honest and sincere appreciation; arouse in the other person an eager want.
 
-### In practice
+## In practice
 
 - Before any request, ask yourself how you can make the other person want to do it, and plan your opening around their interests.
 - When negotiating, write down the advantages and disadvantages from their side, and show them.
@@ -329,7 +329,7 @@ The Roman poet Publilius Syrus observed that we are interested in others when th
 
 > **Principle 1:** Become genuinely interested in other people.
 
-### In practice
+## In practice
 
 - In every conversation, aim to learn about the other person rather than to impress them.
 - Greet everyone by name and with warmth, including the receptionists, clerks and support staff others ignore.
@@ -361,7 +361,7 @@ He adds the publisher Elbert Hubbard's advice: stand tall, greet friends with a 
 
 > **Principle 2:** Smile.
 
-### In practice
+## In practice
 
 - Try the experiment: smile at someone every hour for a week, starting with your family, and notice what changes.
 - Smile before you pick up the phone; it shows in your voice.
@@ -402,7 +402,7 @@ It takes effort, but good manners, Emerson said, are made of small sacrifices. A
 
 > **Principle 3:** Remember that a person's name is to that person the sweetest and most important sound in any language.
 
-### In practice
+## In practice
 
 - When introduced, make sure you hear the name; ask again or ask the spelling if needed.
 - Use the name several times in the first conversation and link it to the face.
@@ -444,7 +444,7 @@ Carnegie gives the recipe for being disliked: never listen for long, talk endles
 
 > **Principle 4:** Be a good listener. Encourage others to talk about themselves.
 
-### In practice
+## In practice
 
 - When someone mentions an experience, ask about it and keep asking, instead of turning to your own.
 - Give the speaker your whole attention: stop what you are doing, face them, and don't plan your reply while they talk.
@@ -472,7 +472,7 @@ The principle pays both sides. Howard Herzig, a specialist in employee communica
 
 > **Principle 5:** Talk in terms of the other person's interests.
 
-### In practice
+## In practice
 
 - Before meeting someone, find out what they care about (their work, hobby, cause, family) and prepare a little on it.
 - Open with their interest, not your request; let them raise the business.
@@ -517,7 +517,7 @@ Claude Marais, a restaurant owner in Rouen, received the resignation of Paulette
 
 The six ways to make people like you: become genuinely interested in other people; smile; remember that a person's name is to them the sweetest sound in any language; be a good listener and encourage others to talk about themselves; talk in terms of the other person's interests; and make the other person feel important, sincerely.
 
-### In practice
+## In practice
 
 - With anyone you meet, look for one thing you can honestly admire and tell them.
 - Give people roles and responsibilities that let them feel important, especially where there is friction over status.
@@ -565,7 +565,7 @@ The tenor Jan Peerce said that in nearly fifty years of marriage he and his wife
 
 > **Principle 1:** The only way to get the best of an argument is to avoid it.
 
-### In practice
+## In practice
 
 - When you feel the urge to correct someone on a point that doesn't matter, let it go.
 - When someone praises a rival product or idea, agree with what is good in it, then talk about yours.
@@ -609,7 +609,7 @@ Martin Luther King said he judged people by their principles, not his own. Rober
 
 > **Principle 2:** Show respect for the other person's opinions. Never say, "You're wrong."
 
-### In practice
+## In practice
 
 - Replace "You're wrong" with "I may be wrong, I often am. Let's look at the facts."
 - Drop words of certainty ("certainly", "obviously", "undoubtedly") for "It seems to me" and "As I see it now".
@@ -641,7 +641,7 @@ When you are right, win people gently; when you are wrong, which is surprisingly
 
 > **Principle 3:** If you are wrong, admit it quickly and emphatically.
 
-### In practice
+## In practice
 
 - When you're clearly at fault, say so first, in stronger terms than the other person would have used.
 - Don't offer excuses or share the blame when you're the one responsible; repeat "It was my fault" as often as needed.
@@ -672,7 +672,7 @@ Carnegie recalls Aesop's fable of the sun and the wind competing to get an old m
 
 > **Principle 4:** Begin in a friendly way.
 
-### In practice
+## In practice
 
 - Before a tense conversation, spend time getting to know the people involved, as Rockefeller did.
 - Open with what you genuinely like or appreciate about the other person or their work, not the complaint.
@@ -701,7 +701,7 @@ Socrates, who changed the course of human thought, never told people they were w
 
 > **Principle 5:** Get the other person saying "yes, yes" immediately.
 
-### In practice
+## In practice
 
 - Open by stating the goal you and the other person share.
 - Plan a sequence of easy questions they will agree with, leading step by step towards your conclusion.
@@ -730,7 +730,7 @@ Even friends would rather tell you about their achievements than hear yours. La 
 
 > **Principle 6:** Let the other person do a great deal of the talking.
 
-### In practice
+## In practice
 
 - In a sales or persuasion meeting, ask questions and let the other side make your case for you.
 - With a defiant child or employee, ask "Why?" sincerely, then listen without interrupting.
@@ -760,7 +760,7 @@ When Carnegie planned a fishing trip to New Brunswick, he was swamped with broch
 
 > **Principle 7:** Let the other person feel that the idea is his or hers.
 
-### In practice
+## In practice
 
 - Before setting expectations for a team, ask what they expect of you, then what you can expect of them.
 - Bring unfinished work and ask the decision-maker how to make it right for them.
@@ -790,7 +790,7 @@ Before asking anyone to put out a fire, buy your product or give to a charity, C
 
 > **Principle 8:** Try honestly to see things from the other person's point of view.
 
-### In practice
+## In practice
 
 - When someone's behaviour annoys you, find out why they do it before you comment.
 - Before a request, write down why the other person would want to agree, and what they are likely to say.
@@ -830,7 +830,7 @@ The impresario Sol Hurok, who managed Chaliapin, Isadora Duncan and Pavlova, sai
 
 > **Principle 9:** Be sympathetic with the other person's ideas and desires.
 
-### In practice
+## In practice
 
 - When someone is angry with you, try saying: "I don't blame you at all for feeling this way. In your place I'd feel exactly the same."
 - When you get an insulting message, write the reply, wait two days, then write a kind one instead.
@@ -865,7 +865,7 @@ Five of the six paid in full, giving the company the benefit of the doubt; one r
 
 > **Principle 10:** Appeal to the nobler motives.
 
-### In practice
+## In practice
 
 - When someone wants to break an agreement, tell them sincerely that you believe they are a person of their word, and give them time to decide.
 - Frame requests around what people care about beyond themselves: family, children, fairness, a good cause.
@@ -892,7 +892,7 @@ James Boynton had to present a long market study on cold cream to a formidable a
 
 > **Principle 11:** Dramatise your ideas.
 
-### In practice
+## In practice
 
 - Turn a claim into something people can see, hear or touch: a demonstration, a prop, a physical sample.
 - Present data as objects or a single striking image rather than a table, when you can.
@@ -923,7 +923,7 @@ Harvey Firestone said pay alone never brought together or held good people; it w
 
 The twelve ways to win people to your way of thinking: avoid arguments; respect the other person's opinions and never say "you're wrong"; admit your mistakes quickly and emphatically; begin in a friendly way; get the other person saying "yes, yes" at once; let them do most of the talking; let them feel the idea is theirs; try honestly to see things from their point of view; be sympathetic with their ideas and desires; appeal to the nobler motives; dramatise your ideas; and throw down a challenge.
 
-### In practice
+## In practice
 
 - Make performance visible and let teams or shifts compete against a number, not against threats.
 - When someone hesitates over a hard task, acknowledge that it's hard and say it needs someone big enough to do it.
@@ -956,7 +956,7 @@ Dorothy Wrublewski, a credit-union branch manager, was told by her head teller t
 
 > **Principle 1:** Begin with praise and honest appreciation.
 
-### In practice
+## In practice
 
 - Before raising a problem, name what the person genuinely does well, specifically.
 - When rejecting someone's work, acknowledge its merit and where it would fit, then explain why it doesn't fit here, and invite a revision with guidance.
@@ -985,7 +985,7 @@ When Henry Ward Beecher died in 1887, Lyman Abbott, invited to preach in his pla
 
 > **Principle 2:** Call attention to people's mistakes indirectly.
 
-### In practice
+## In practice
 
 - Correct by example: do the thing right yourself, or remove the obstacle, and let people draw the lesson.
 - Join praise and the next goal with "and", never "but".
@@ -1012,7 +1012,7 @@ Clarence Zerhusen found his fifteen-year-old son experimenting with cigarettes. 
 
 > **Principle 3:** Talk about your own mistakes before criticising the other person.
 
-### In practice
+## In practice
 
 - Before correcting a junior, remember what you were like at their stage, and say so.
 - Share the tool or habit you use to avoid the same mistake.
@@ -1035,7 +1035,7 @@ Questions also spark people's creativity, and people accept an instruction more 
 
 > **Principle 4:** Ask questions instead of giving direct orders.
 
-### In practice
+## In practice
 
 - Turn instructions into questions or suggestions: "What do you think of…?", "Would it work if…?"
 - When reviewing someone's work, propose an alternative ("Maybe if we phrased it this way…") instead of correcting it.
@@ -1064,7 +1064,7 @@ Even when you are right and the other person is plainly wrong, making them lose 
 
 > **Principle 5:** Let the other person save face.
 
-### In practice
+## In practice
 
 - Never correct or question someone aggressively in front of others; do it privately.
 - When moving someone out of a role, give them a role or title that honours what they do well.
@@ -1093,7 +1093,7 @@ Carnegie repeats that these principles work only from the heart; he is offering 
 
 > **Principle 6:** Praise the slightest improvement and praise every improvement. Be "hearty in your approbation and lavish in your praise".
 
-### In practice
+## In practice
 
 - Catch people improving, even slightly, and say so at once.
 - When someone is struggling, look for one specific piece of good work and praise it in detail.
@@ -1118,7 +1118,7 @@ The saying goes that if you give a dog a bad name you may as well hang him; give
 
 > **Principle 7:** Give the other person a fine reputation to live up to.
 
-### In practice
+## In practice
 
 - When someone's standards slip, remind them of their best work and say you know this isn't like them.
 - Introduce people (including children) by the strength you want them to show: "I hear you're a natural leader."
@@ -1150,7 +1150,7 @@ Within a month David did all the cards perfectly in under eight minutes, and he 
 
 > **Principle 8:** Use encouragement. Make the fault seem easy to correct.
 
-### In practice
+## In practice
 
 - When teaching a skill, start with what the learner already does right and present the fix as a small step.
 - Tell people they have a flair for something that genuinely draws on strengths they already have.
@@ -1192,7 +1192,7 @@ His example: instead of curtly telling John to sweep the stockroom, stack the sh
 
 A leader's job often means changing people's attitudes and behaviour. The nine principles: begin with praise and honest appreciation; call attention to mistakes indirectly; talk about your own mistakes before criticising; ask questions instead of giving orders; let the other person save face; praise the slightest and every improvement, generously; give the other person a fine reputation to live up to; use encouragement and make the fault seem easy to correct; and make the other person happy about doing what you suggest.
 
-### In practice
+## In practice
 
 - When turning someone down, explain it in a way that preserves their importance, or offer an alternative straight away.
 - Give a careless person responsibility and a title for the very thing they neglect.
@@ -1219,7 +1219,7 @@ He failed at selling correspondence courses to ranchers, rode a freight train to
 
 Carnegie held that anyone can talk when angry, and almost anyone can speak acceptably given self-confidence and an idea burning inside them. The way to self-confidence is to do the thing you fear and build up a record of successes, so he made every student speak at every session, before a sympathetic audience in the same boat. He said his real job was not teaching speaking but helping people conquer fear and find courage. Because his students were busy adults who wanted results they could use the next day, the course became a practical mix of public speaking, salesmanship, human relations and applied psychology. Graduates kept meeting for years afterwards; one Philadelphia group met twice a month for seventeen years. Thomas ends with William James's estimate that most people develop only 10 per cent of their latent mental ability, and credits Carnegie with a major movement in adult education.
 
-### In practice
+## In practice
 
 - To build confidence, do the thing you fear repeatedly, in a safe setting, until you have a record of successes.
 - Practise speaking whenever you can; the skill compounds into leadership and visibility.

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderNote } from './pages/learn/kannada/render.js'
-import { DOCS as CODE_DOCS, escapeHtml, renderDocs, renderNotebook } from './pages/learn/code/render.js'
+import { DOCS as CODE_DOCS, escapeHtml, noteTime, renderDocs, renderNotebook } from './pages/learn/code/render.js'
 import { COURSES, renderCourseList, renderSystem } from './pages/learn/systemdesign/render.js'
 import { byline, findBooks, renderLearnBooks, renderShelf } from './pages/learn/books/shelf.js'
 import { renderQuotes } from './pages/personal/quotes/render.js'
@@ -467,7 +467,7 @@ const systemdesignDocs = () => {
       handler(html, ctx) {
         const file = resolve(ctx.filename)
         if (file === resolve(root, pageSource('systemdesign'))) {
-          return html.replace('<!--courses-->', () => renderCourseList())
+          return html.replace('<!--courses-->', () => renderCourseList((course) => noteTime(readFileSync(resolve(root, sourceFile(course)), 'utf8'))))
         }
         const course = readers.get(file)
         if (!course) return html
@@ -479,6 +479,7 @@ const systemdesignDocs = () => {
           .replaceAll('<!--course-title-->', () => escapeHtml(course.title))
           .replace('<!--course-description-->', () => escapeHtml(course.description))
           .replace('<!--course-source-->', () => `/${sourceUrl}`)
+          .replace('<!--course-time-->', () => noteTime(source))
         return fillReference(reader, renderSystem(source, { file: markdown, warn: found.warn }), found)
       },
     },
@@ -648,6 +649,22 @@ const openerSites = () => {
   }
 }
 
+// Inline shared/<name>.js where a page has <!--name-->, for what has to
+// run before first paint: theme-head restores the saved colours, and
+// resume shows how far each book and course has been read.
+const inlineScript = (name) => ({
+  name,
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html) {
+      const marker = `<!--${name}-->`
+      if (!html.includes(marker)) return html
+      const script = readFileSync(new URL(`./shared/${name}.js`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+      return html.replace(marker, () => `<script>${script}</script>`)
+    },
+  },
+})
+
 // Collapse whitespace inside JSON-LD blocks so they minify alongside the rest
 // of the HTML. Runs before csp-inline-hashes so the SHA-256 matches the body
 // the browser sees.
@@ -727,17 +744,8 @@ export default defineConfig({
     htmlRoutes(),
     systemdesignDocs(),
     books(),
-    {
-      name: 'theme-head',
-      transformIndexHtml: {
-        order: 'pre',
-        handler(html) {
-          if (!html.includes('<!--theme-head-->')) return html
-          const script = readFileSync(new URL('./shared/theme-head.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
-          return html.replace('<!--theme-head-->', () => `<script>${script}</script>`)
-        },
-      },
-    },
+    inlineScript('theme-head'),
+    inlineScript('resume'),
     portfolio(),
     buildStamps(),
     kannadaNote(),

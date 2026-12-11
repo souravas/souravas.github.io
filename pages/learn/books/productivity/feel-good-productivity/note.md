@@ -114,7 +114,7 @@ The book is offered not as a system for getting more done at any cost but as a p
 
 Each chapter offers three science-backed ideas and six **experiments** to try. Abdaal wants readers to become amateur **productivity scientists**: try the experiments, keep what works, drop what doesn't, and treat a failed experiment as useful information too.
 
-### In practice
+## In practice
 
 - When effort stops paying off, question the diagnosis rather than doubling the dose: ask whether the problem is how the work feels, not how hard you push.
 - Treat your mood as an input to good work, not a reward for finishing it.
@@ -229,7 +229,7 @@ He closes with the TV surgeon Derek Shepherd of *Grey's Anatomy*, who begins eac
 
 Abdaal's own summary: seriousness is overrated, and the first step to achieving more without wrecking your life is to approach work playfully, in three ways. Bring **adventure**, by stepping into your play personality and treating the day as a game full of surprises and side quests. **Find the fun**, by asking what a task would look like if it were fun and building it around the answer. **Lower the stakes**, by seeing failures as data and approaching work with sincerity rather than seriousness.
 
-### In practice
+## In practice
 
 - Pick the one or two play personalities that fit you, and restyle a dull task to suit them (a story for the Storyteller, a visual for the Creator, a target for the Competitor).
 - Each morning, choose a side quest: a new place to work, a new tool, a question you're curious about.
@@ -332,7 +332,7 @@ A set of 2021 studies tested this. Half the participants wrote about three choic
 
 Power, in Abdaal's sense, means feeling able to take your job, life and future into your own hands, not controlling others. Build it three ways. **Confidence** is malleable: flip the confidence switch and play the part of someone who already believes in themselves, and surround yourself with models who show it can be done. **Level up your skills**: ask what the task would look like if you were completely new to it, and teach others before you feel expert. **Take ownership**: when you can't choose what you work on, choose how you work on it; the outcome may not be yours, but the process and your mindset usually are.
 
-### In practice
+## In practice
 
 - Before something daunting, ask what it would look like if you were really confident at it, and act that part.
 - Pick three or four encouraging phrases and say them to yourself when the work gets hard.
@@ -449,7 +449,7 @@ Abdaal gives three steps for candid feedback that doesn't ruin anyone's day:
 
 Life is more fun with friends, which is why people are the third energiser, and the trick is finding the ones who lift you. Become a team player, treating those around you as comrades rather than competitors and working in sync with others. Help people, and let them help you, since we too rarely do either; ask what you can do to brighten someone's day. And remember that when you think you have communicated too much you probably haven't communicated enough: is there something you are holding back that could make someone's week?
 
-### In practice
+## In practice
 
 - Find or build a scene: a group of people working on similar things whom you treat as allies, not rivals.
 - Reframe one competitive relationship in comrade terms: what would "our success" look like?
@@ -596,7 +596,7 @@ You will probably never live your ideal week exactly, which is why it is called 
 
 We usually treat procrastination's symptoms rather than its causes, which are often about mood: when we feel bad, we do less. The unblock method finds what is blocking your good mood and removes it. The first blocker, uncertainty, is cured by clarity. Ask **why**, using commander's intent and the five whys, and let the purpose shape the how. Ask **what**, setting NICE goals (near-term, input-based, controllable, energising) instead of relying on SMART ones, and run a crystal-ball pre-mortem. Ask **when**, using implementation intentions that tie new actions to existing habits (if I brush my teeth, then I'll stretch my hamstrings) and blocking time in your calendar.
 
-### In practice
+## In practice
 
 - When you're putting something off, ask what is blocking you rather than how to want it more or force it.
 - Before a project, write its commander's intent: the purpose, the end state and a few key tasks.
@@ -708,7 +708,7 @@ The mantras may sound cheesy, but they remind us that we, or our alter egos, hav
 
 Fear is a thornier blocker than uncertainty: it is what stops you applying for the daunting job or asking someone out. The answer isn't to eliminate fear but to find the courage to face it, from three sources. **Know your fear**: ask why you haven't started, what you are afraid of and where the fear comes from, and replace negative identity labels with positive ones. **Reduce your fear**: stop catastrophising with the 10/10/10 rule, and ask how much confidence you really need to begin. **Overcome your fear**: remember that most people aren't thinking about you (we are a self-conscious species, not usually a judgemental one), and borrow courage from an alter ego.
 
-### In practice
+## In practice
 
 - When stuck, write one sentence naming the feeling ("I feel anxious that…"), then decide whether it's a "me" fear or a "them" fear.
 - Swap a negative self-label ("I'm a procrastinator") for a positive, true one ("I'm a lifelong learner", "I meet my deadlines").
@@ -809,7 +809,7 @@ We can't always control procrastination, but we can control whether we forgive o
 
 Inertia is the commonest blocker: idle, it's easy to stay idle; working, it's easier to keep working. **Reduce friction**: find the obstacles in your environment and your mood that stop you starting, make the good choice the default, and use the five-minute rule. **Take action**: the best antidote to doing nothing is doing something, so define the next action step, then track your progress so you are surrounded by evidence that you're moving. **Support yourself** for the long haul with an accountability buddy and, above all, cut yourself some slack and celebrate small wins.
 
-### In practice
+## In practice
 
 - Rearrange your space so the habit you want is in plain sight and the distraction is out of reach or switched off.
 - When you can't be bothered, commit to five minutes, and genuinely allow yourself to stop afterwards.
@@ -938,7 +938,7 @@ Not all distractions are equal. Twitter notifications and urgent admin emails st
 
 The biggest cause of burnout isn't exhaustion but low mood; feel better, and you won't only achieve more but last longer. The first kind of burnout, overexertion, is solved by doing less, in three ways. **Stop overcommitting**: limit your active projects and get comfortable saying no; ask which single project you would choose if you could only pick one. **Resist distraction**: add friction such as removing social apps from your phone, and when (not if) you get distracted, correct course and begin again. **Break more**: treat breaks as a necessity rather than a special event, and find ways to take more of them.
 
-### In practice
+## In practice
 
 - Write your energy investment portfolio: a long dreams list and an active list of no more than about five things for this week.
 - Filter every new request through "hell yeah or no", its opportunity cost, and whether you'd say yes if it were tomorrow.
@@ -1044,7 +1044,7 @@ That led him to the **Reitoff principle** ("write-off"): give yourself permissio
 
 Depletion burnout comes from not giving yourself enough time or space to recharge; the solution is learning to rest in ways that energise you. **Recharge creatively** with CALM activities and projects that make you feel competent, autonomous, liberated and mellow. **Recharge naturally**: even a little greenery helps, so take a walk, however short, and bring nature indoors with a plant or recorded birdsong. And **recharge mindlessly** when you need to: let your mind wander, and sometimes write off the day entirely, because doing less today makes you feel better tomorrow.
 
-### In practice
+## In practice
 
 - Make your two lists, what you do when drained and what actually restores you, and keep the second somewhere visible for tired evenings.
 - Choose one CALM hobby and protect it: set times, its own space, no notifications, no goal and no plan to monetise it.
@@ -1181,7 +1181,7 @@ Experiments let you explore another path without committing to it, at least not 
 
 Misalignment burnout comes from spending time on goals that don't fit your sense of self, and overcoming it is lifelong work: repeatedly working out what matters and changing your behaviour to match. Look to the **long term**: picture the end of your life (the eulogy) and your possible futures (the odyssey plan) to see what you want now. Then the **medium term**: what would you want to be celebrating in a year, and what does that mean for this week? Then the **short term**: three actions today that take you a step closer to that year. And treat changes as small experiments.
 
-### In practice
+## In practice
 
 - Write the eulogy you'd like a family member, a friend and a colleague to give, and note where your current life diverges from it.
 - Draft three five-year odyssey plans: current, alternative and radical; repeat at every crossroads.
@@ -1209,7 +1209,7 @@ That is why the book ends with alignment experiments. Only an experimental outlo
 
 Keep evaluating, because productivity is an evolving field and so are you; the insights you uncover yourself may prove more useful than his, precisely because they come from you. The process isn't about perfection but about stumbling, strategically, towards what works: learning from failures, celebrating successes and turning work from a drain on your energy into a source of it. The mindset is hard to adopt, but once you have it, if you can tap into what makes you feel most energised and alive, you can get anywhere and enjoy the journey.
 
-### In practice
+## In practice
 
 - Treat every technique in this book as a hypothesis, not a rule.
 - After trying one, rate its effect on your mood, your energy and your output, and keep only what helps.

@@ -1,0 +1,56 @@
+// How far each book and course has been read, on the pages that list
+// them. Run with `npm test`.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { runInNewContext } from "node:vm";
+
+const script = readFileSync(new URL("./resume.js", import.meta.url), "utf8");
+
+// Runs resume.js on a page with these cards, /learn's Continue if it has
+// one, and this saved as learn-reading.
+function run(saved, { cards = [], hub = false } = {}) {
+  const slots = cards.map((path) => ({ dataset: { read: path }, textContent: "" }));
+  const parts = { a: {}, h3: {}, p: {} };
+  const group = { hidden: true, querySelector: (name) => parts[name] };
+  runInNewContext(script, {
+    addEventListener() {},
+    document: {
+      querySelectorAll: () => slots,
+      getElementById: () => (hub ? group : null),
+    },
+    localStorage: { getItem: (key) => (key === "learn-reading" ? saved : null) },
+  });
+  return { read: slots.map(({ textContent }) => textContent), hidden: group.hidden, href: parts.a.href, title: parts.h3.textContent, text: parts.p.textContent };
+}
+
+const place = (fields) => ({ title: "Talk", section: "2 › Asking", percent: 39, at: 1, ...fields });
+
+test("each card says how far it has been read", () => {
+  const saved = JSON.stringify({
+    "/books/talk/": place(),
+    "/books/quiet/": place({ percent: 100 }),
+    "/systemdesign/mastery/": place({ percent: 0 }),
+  });
+  const { read } = run(saved, { cards: ["/books/talk/", "/books/quiet/", "/systemdesign/mastery/", "/books/chatter/"] });
+  assert.deepEqual(read, [" · 39% read", " · Finished", " · 1% read", ""]);
+});
+
+test("/learn continues the one last left unfinished", () => {
+  const saved = JSON.stringify({
+    "/books/talk/": place({ at: 10 }),
+    "/books/platonic/": place({ title: "Platonic", section: "3 › Initiative", percent: 12, at: 20 }),
+    "/books/quiet/": place({ title: "Quiet", percent: 100, at: 30 }),
+  });
+  const { hidden, href, title, text } = run(saved, { hub: true });
+  assert.equal(hidden, false);
+  assert.deepEqual([href, title, text], ["/books/platonic/", "Platonic", "3 › Initiative · 12% read"]);
+});
+
+test("nothing read, or nothing readable, shows nothing", () => {
+  for (const saved of [null, "{}", "not json", "[]", JSON.stringify({ "https://example.com/": place(), "/books/talk/": null, "/books/quiet/": { percent: "x" } })]) {
+    const { read, hidden } = run(saved, { cards: ["/books/talk/", "/books/quiet/"], hub: true });
+    assert.deepEqual(read, ["", ""], saved);
+    assert.equal(hidden, true, saved);
+  }
+});

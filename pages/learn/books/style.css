@@ -12,11 +12,6 @@ h1 {
   line-height: 1.45;
 }
 
-/* A category's first group sits under the lead, not a group's gap below it. */
-nav > .group:first-child {
-  margin-block-start: 0;
-}
-
 .resource .byline {
   color: var(--text);
   font: 400 12px/1.4 var(--font-mono);

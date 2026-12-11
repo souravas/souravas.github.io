@@ -143,7 +143,7 @@ Over time the language of attachment became everyday talk among the people aroun
 
 The rest of the book explains each style in depth, how styles shape behaviour in love, what your own needs are, whom you should be with, and how to improve a relationship with a partner whose style clashes with yours.
 
-### In practice
+## In practice
 
 - Before blaming yourself or a partner's character for a painful pattern, ask what attachment styles are at work: much "irrational" behaviour in love is predictable.
 - Listen to what a new partner says about past relationships (such as always tiring of partners); it tells you about their style, and love will not override it.
@@ -245,7 +245,7 @@ The authors lay out the path ahead:
 3. **Part Three** carries a warning: it describes the emotional cost of pairing with someone whose intimacy needs differ sharply from yours, the anxious-avoidant trap. For those who stay, it gives tailored steps to move the relationship towards security; for those who leave, it covers the pitfalls of breaking up and how to survive the pain.
 4. **Part Four** teaches the secure mind-set: a method for getting your message across that states your needs from strength and also tests your partner by their response, and the five strategies secure people use in conflict, with a workshop to practise them. These are a lifeline for the anxious and avoidant, and useful even to the secure.
 
-### In practice
+## In practice
 
 - Stop treating your need for closeness, reassurance or touch under stress as a flaw; it is how an attached brain works.
 - Meet a partner's attachment needs early, as soon as you notice anxiety rising: a small gesture then saves a larger crisis later.
@@ -350,7 +350,7 @@ The categories were first defined by watching babies, usually nine to eighteen m
 - **The secure baby** is visibly upset when the mother leaves, very happy and eager to greet her when she returns, and once safe in her presence is quickly reassured, calms down and goes back to playing.
 - **The avoidant baby** acts as if nothing happened when the mother leaves, stays unmoved when she returns, ignores her and keeps playing. But the calm is a façade: researchers found that these babies' heart rates are as high as those of babies who show great distress, and their levels of the stress hormone **cortisol** are high.
 
-### In practice
+## In practice
 
 - Take the 42-statement questionnaire honestly and count your ticks per column; the column with most ticks is your leading style.
 - If two columns run close, place yourself on the two axes: how much you avoid intimacy, and how much you worry about your partner's love.
@@ -480,7 +480,7 @@ The authors give six first-person accounts to practise on; cover the answers and
 
 **6. Suzanne, single, 33.** Suzanne declares that this Valentine's Day starts the year she finds her husband. She is tired of coming home to an empty flat, going to films alone and having sex with herself or with strangers. In the past she gave herself completely to partners and was badly hurt, and lost faith in finding someone good, but she is determined to overcome her fear, open her heart, take the risk and not give in to desperation, because she deserves to be happy. *Answer: anxious.* She has been hurt many times and is absorbed in finding someone, but without attachment knowledge she cannot tell whom to avoid and whom to trust. Unlike Paul, she is not chasing an ideal: she gets close and gets hurt, yet keeps yearning for closeness, while Paul will not get close until the right woman appears. People like Suzanne are one reason the book exists: lonely, longing for intimacy, burned before and nearly ready to give up, with no way to judge potential partners. With applied attachment knowledge, the authors have seen such people learn to avoid avoidants and find a nurturing, secure partner.
 
-### In practice
+## In practice
 
 - On early dates, swap the question of whether they like you for whether they can give you the closeness you need.
 - Score a date or partner on the three groups of eleven traits; 23 or more in a group points strongly to that style.
@@ -681,7 +681,7 @@ It is a common mistake to split attachment by gender, equating avoidance with ma
 
 No one gains more from attachment theory than anxious men and women. They suffer most from a bad match and an activated system, but they also gain most from understanding how the system works, which relationships can make them happy and which situations will make them a nervous wreck. The authors have seen people use these principles to leave loneliness behind and find the companionship they wanted, and others, in long-term relationships that brought out their worst, use them to begin a more secure phase together.
 
-### In practice
+## In practice
 
 - When you feel an urge to react to a partner's ambiguous signal, wait and gather more information first: your sensitivity is accurate only when you do not jump to conclusions.
 - Name your activating strategies (constant thoughts, idealising, "this is my only chance") and protest behaviours (repeated calls, score-keeping, threats, jealousy games) when they appear.
@@ -797,7 +797,7 @@ Being avoidant, then, is a life spent suppressing a powerful attachment system w
 
 The authors point to Part Three for more avoidance-busting tips.
 
-### In practice
+## In practice
 
 - When a sudden turn-off follows growing closeness, ask whether it is a deactivating strategy before acting on it.
 - List the deactivating strategies you use (not committing yet staying, fault-finding, flirting, withholding "I love you", vanishing after intimacy, secrecy, physical distance) and catch them in the moment.
@@ -907,7 +907,7 @@ If you are secure and start feeling agitated, worried or jealous (anxious traits
 
 Before learning attachment theory, the authors took secure people for granted and even dismissed them as boring. Seen through the attachment lens, the goofy colleague they barely noticed became a man with impressive relationship talent who treats his wife admirably, and the homebody neighbour a perceptive, caring person who keeps the whole family emotionally steady. Not all secure people are homebodies or goofy, though; many are attractive and sexy. Choosing a secure partner is not settling. The authors call secure people evolution's "super-mates" and hope readers will appreciate them too.
 
-### In practice
+## In practice
 
 - Look for a secure partner by behaviour, not personality: consistency, comfort with closeness, no games, open talk about feelings.
 - If you are insecure, value a secure partner's buffering effect: being with them tends to make you more secure over time.
@@ -963,7 +963,7 @@ Can two people in love not simply work out their differences? The authors wish s
 2. **Conflict stays unresolved because resolution creates too much intimacy.** Anxious and secure people want to solve problems, and solving them usually brings a couple closer, which is exactly what the avoidant partner, however unconsciously, wants to avoid. To dodge that closeness, avoidants tend to become more hostile and distant as an argument goes on. Unless the couple recognise the process, the distancing repeats in every conflict and things go from bad to worse.
 3. **With every clash, the anxious partner loses ground.** In bitter fights without secure checks and balances, anxious people are overwhelmed by negative emotion: when hurt, they speak, think and act in extremes, even threatening to leave (protest behaviour). Once calm, they are flooded with positive memories and regret, and reach out to reconcile. But avoidants react differently to a fight: they switch off attachment-related memories and remember the worst of their partner, so they often meet the overture with hostility. The anxious partner ends up not only failing to resolve the original issue but worse off, having to plead just to return to the old, unsatisfying status quo, and often settling for less. Hopes of a better life together drain away.
 
-### In practice
+## In practice
 
 - When you keep fighting about something trivial (an appliance, a bed, a social-media setting), ask what it says about how much closeness each of you wants.
 - Map your own pattern: under threat, do you seek proximity (activate) or seek distance (deactivate)? Notice how each move triggers your partner's opposite move.
@@ -1157,7 +1157,7 @@ Should you take this route? The authors' answer is that it depends:
 
 And the clash can get worse, which is the subject of the next chapter.
 
-### In practice
+## In practice
 
 - Build your integrated secure role model: list secure people you know (even your attitude to a pet) and the specific behaviours you want to copy.
 - Fill in the seven-column relationship inventory for every past and present partner, working one column at a time.
@@ -1299,7 +1299,7 @@ Long before she left, Marsha had been preparing her escape without knowing it, b
 8. **Deactivate: write down every reason you wanted to leave.** The aim is to switch off your attachment system, and the best way is to recall the bad moments; writing them down keeps them fresh. Look at the list whenever intrusive good memories creep in.
 9. **Know that however much it hurts now, it will pass.** Most people recover well from a broken heart and eventually move on to greener pastures.
 
-### In practice
+## In practice
 
 - Test your relationship against the nine signs of being the enemy and the five signs of being treated like royalty.
 - Before leaving, quietly rebuild your support network and line up somewhere nurturing to stay for the first nights.
@@ -1425,7 +1425,7 @@ Ineffective communication (protest behaviour) can be read in many ways, while ef
 
 Some problems will not be solved at once even with effective communication. What matters is the response: whether your partner cares about your well-being, has your best interests at heart and is willing to work on things.
 
-### In practice
+## In practice
 
 - When you are confused by a date's behaviour, stop theorising and ask directly; the answer, or the dodge, settles it.
 - State your needs as givens, using need, feel and want, about specific behaviours, without blame, and without apology.
@@ -1546,7 +1546,7 @@ The first step to changing your own conflict tactics is learning to tell secure 
 
 **6. Shannon and the babysitter.** Dan's sister babysits so that Dan and Shannon can have a much-needed evening out. On their return Shannon goes straight to bed while Dan chats with his sister. Later Dan comes upstairs fuming that his sister did them a huge favour and Shannon could at least have said hello. Shannon asks whether she really did not even say hello, says she is so spaced out, did not mean it, and apologises. *Shannon: secure.* She avoids every insecure hazard: she does not generalise, get defensive, counterattack or return tit for tat, and she keeps to the problem and to it alone. Dan will probably stay irritated for a while, but she has taken the edge off his anger and prevented escalation. Reacting securely to conflict is not rocket science and needs no special verbal or psychological skill; often it comes down to a simple, sincere apology.
 
-### In practice
+## In practice
 
 - Stop measuring a relationship by how often you fight; watch how you fight and what about.
 - In every conflict, check the five principles: show concern for their well-being, keep to the problem, do not generalise, stay engaged, and say what you feel and need.
@@ -1585,7 +1585,7 @@ The authors believe everyone deserves the benefits of a secure bond. A partner w
 
 Following these principles, distilled from more than two decades of research, gives you the best chance of finding and keeping a deeply gratifying love instead of leaving one of life's most important parts to chance.
 
-### In practice
+## In practice
 
 - Treat your love life as something to manage with knowledge, not luck.
 - When a love story (on screen or in your life) seduces you, translate it into attachment terms: who needs closeness, and who keeps it away?

@@ -120,7 +120,7 @@ The first step is to get over your aversion to negotiating. You do not have to l
 
 Each chapter builds on the last, like a house from foundation to decoration: first the refined forms of active listening, then specific tools and phrasings, then haggling, and finally the Black Swan. Chapter 2 covers mirroring, silences and the late-night FM DJ voice, and the difference between wants and needs; Chapter 3 labelling and the accusation audit; Chapter 4 the value of "No" and the right to choose; Chapter 5 getting to "That's right" with summaries and paraphrasing; Chapter 6 bending reality with deadlines, fairness and anchoring; Chapter 7 calibrated "how" and "what" questions; Chapter 8 guaranteeing execution, nonverbal cues and the people behind the table; Chapter 9 the Ackerman bargaining system; Chapter 10 the **Black Swans**, the three to five unknown pieces of information in every negotiation that would change everything if uncovered (the name of Voss's company). Each chapter opens with a hostage case, explains the tools, then gives real cases of readers using them for salaries, cars and family problems. The appendix holds the **Negotiation One Sheet** for preparation. (This list follows the chapters as published; the book's own preview describes "That's right" before "No", swapping Chapters 4 and 5.)
 
-### In practice
+## In practice
 
 - Treat every request you make or receive (pay, prices, bedtimes) as a negotiation, and stop avoiding it: you get what you ask for when you ask well.
 - Assume the other side is driven by emotion first; work on how they feel before you argue about what is logical.
@@ -223,7 +223,7 @@ Negotiation is mostly the language of conversation and rapport, which is why Vos
 - Use the three voices as described: the FM DJ voice selectively, the playful voice by default, the assertive voice rarely.
 - Mirrors work magic: repeat the last three (or critical one to three) words, to get the other side to bond with you, keep them talking, buy time to regroup and get them to reveal their strategy.
 
-### In practice
+## In practice
 
 - Before a negotiation, write down your assumptions as hypotheses to test, and go in to learn rather than to win arguments.
 - In the conversation, stop rehearsing your case; put all your attention on what the other person says and what they need.
@@ -326,7 +326,7 @@ Treat these tools as extensions of natural human interaction, not artificial tic
 - **Do an accusation audit.** List the worst things they could say about you and say them first; said aloud, they sound exaggerated, and the other person tends to insist the opposite is true.
 - **Reinforce the positive.** The other person wants to be appreciated and understood, so use labels to encourage good perceptions and dynamics too.
 
-### In practice
+## In practice
 
 - Before any tense conversation, list the emotions the other side is likely to feel and the fears behind them, and prepare labels for the underlying ones.
 - Label with "It seems like…", "It sounds like…" or "It looks like…", never "I'm hearing…", then stay silent and let them answer.
@@ -430,7 +430,7 @@ These tools are hard because they break society's rule to be nice. We use nicene
 - **Negotiate in their world.** Persuasion is the other side convincing themselves that your solution is their idea; don't beat them with logic or force, ask questions that open paths to your goals. It's not about you.
 - **If you're being ignored,** send a short no-oriented question that suggests you're ready to walk away: "Have you given up on this project?"
 
-### In practice
+## In practice
 
 - Stop building chains of easy yeses; when someone says yes quickly, ask yourself whether it is counterfeit, confirmation or commitment.
 - Open calls and requests with no-oriented questions such as "Is now a bad time to talk?", or a question like Marti's that can only be answered no, followed by asking what they want you to do.
@@ -513,7 +513,7 @@ An old Chinese expression describes partners, in marriage or business, who share
 - **"That's right" is better than "yes".** Strive for it; it creates breakthroughs.
 - **Use a summary to trigger it.** Combine a label with paraphrasing: identify, rearticulate and emotionally affirm "the world according to" your counterpart.
 
-### In practice
+## In practice
 
 - Before persuading anyone, work out how they reached their position and what their world looks like from inside.
 - Use the BCSM sequence: listen, show empathy, build rapport, and only then try to influence.
@@ -640,7 +640,7 @@ These techniques can feel manipulative, as if bending someone's reality must be 
 - **Bend their reality by anchoring their starting point.** Before an offer, anchor their emotions by saying how bad it will be; with numbers, use an extreme anchor to make your real offer look reasonable, or a range to seem less aggressive. Value depends on vantage point.
 - **People take more risks to avoid a loss than to make a gain,** so make sure your counterpart sees what they will lose by inaction.
 
-### In practice
+## In practice
 
 - Refuse to split the difference; if the only deal available is a bad one, prefer no deal.
 - Treat your own deadlines as flexible and consider revealing them; watch for the other side's (end of month, end of quarter, Friday) and let time work for you.
@@ -748,7 +748,7 @@ Who controls a conversation, the talker or the listener? The listener: the talke
 - **Bite your tongue.** When attacked, pause, avoid angry reactions and ask a calibrated question.
 - **There is always a team on the other side.** If you are not influencing those behind the table, you are vulnerable.
 
-### In practice
+## In practice
 
 - Replace statements and closed requests with "what" and "how" questions; prepare three to five before any important conversation.
 - Open negotiations with "What is the biggest challenge you face?" and "What about this is important to you?"
@@ -852,7 +852,7 @@ Superstar negotiators know a negotiation is played beneath the words, by detecti
 - **Read pronouns for authority.** Lots of "I", "me" and "my" suggests power lies elsewhere; lots of "we", "they" and "them" suggests a savvy decision maker keeping options open.
 - **Use your own name** to become a real person to the other side, and maybe get your own discount; humour and humanity break the ice.
 
-### In practice
+## In practice
 
 - Never stop at "yes": ask "How will we know we're on track?" and "How will we address things if we're off track?", then summarise their answers until you hear "That's right."
 - Treat "You're right" and "I'll try" as red flags and go back to "how" questions.
@@ -962,7 +962,7 @@ When push comes to shove you will face a bare-knuckle negotiator and have to has
 - **Set boundaries, and take or throw a punch without anger.** The person across the table is not the problem; the situation is.
 - **Prepare an Ackerman plan:** extreme anchor, calibrated questions and defined offers at 65, 85, 95 and 100 percent, ending on a non-round number, so they believe they have squeezed you dry while you reach your number.
 
-### In practice
+## In practice
 
 - Before bargaining, decide whether you and your counterpart are Analysts, Accommodators or Assertives, and adapt: data and time for Analysts, warmth and implementation questions for Accommodators, listening and summaries for Assertives.
 - Read silence by type: thinking for an Analyst, displeasure for an Accommodator, an invitation to talk for an Assertive.
@@ -1089,7 +1089,7 @@ What we don't know can kill us or our deals, and uncovering it can transform a n
 - **When someone seems irrational or crazy, they most likely aren't.** Look for constraints, hidden desires and bad information.
 - **Get face time.** Ten minutes face to face often reveals more than days of research; watch verbal and nonverbal signals at unguarded moments: the start and end of a session, or when someone says something out of line.
 
-### In practice
+## In practice
 
 - Before each negotiation, list what you know, what you know you don't know, and then ask what information would change everything if it existed; go in expecting at least three Black Swans on each side.
 - Whenever the other side does something that makes no sense, treat it as a clue: ask whether they are ill-informed, constrained or pursuing an interest you haven't seen.
@@ -1187,7 +1187,7 @@ Ask these in groups of two or three; they are similar enough to make the other s
 
 Ask what they could give that would almost make you do the deal for free. With the lawyers' association (Chapter 6), the counterpart wanted to pay as little cash as possible to look good to his board; a cover story in their magazine cost them little and advanced Voss's interests considerably.
 
-### In practice
+## In practice
 
 - Before any significant negotiation, fill in all five sections on a single page: goal, summary, accusation-audit labels, calibrated questions, non-cash items.
 - Write a specific, ambitious goal (not your BATNA or bottom line), tell a colleague, and take it with you.

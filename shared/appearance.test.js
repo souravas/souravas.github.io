@@ -26,6 +26,11 @@ test("existing Start and Pomodoro choices keep their colours and background", ()
   assert.deepEqual(normalizeAppearance({ theme: "constructor", accent: "red" }), normalizeAppearance());
 });
 
+test("a text size is one of the sizes offered, or the usual one", () => {
+  assert.equal(normalizeAppearance({ textSize: 1.3 }).textSize, 1.3);
+  for (const textSize of [undefined, 40, "1.3", null]) assert.equal(normalizeAppearance({ textSize }).textSize, 1);
+});
+
 // Every Learn page with a theme picker shares one appearance, saved as
 // learn-settings, so a theme picked on one shows on all of them.
 test("first paint restores the page's own colours, one set for all of Learn, including a Pomodoro break", () => {
@@ -45,7 +50,7 @@ test("first paint restores the page's own colours, one set for all of Learn, inc
   const storage = new Map([["pomodoro", JSON.stringify({ mode: "break" })]]);
   const paints = {};
   for (const [page, theme] of Object.entries(themes)) {
-    const settings = normalizeAppearance({ theme, background: "tint" });
+    const settings = normalizeAppearance({ theme, background: "tint", textSize: 1.15 });
     paints[page] = themePaint(settings, page);
     storage.set(`${page}-settings`, JSON.stringify({ ...settings, paint: paints[page] }));
   }
@@ -67,7 +72,9 @@ test("first paint restores the page's own colours, one set for all of Learn, inc
       document: { documentElement: root, querySelector: () => meta },
       localStorage: { getItem: (key) => storage.get(key) ?? null },
     });
-    assert.deepEqual(applied, paints[page], file);
+    // Only the Learn pages have a text size.
+    const size = page === "learn" ? { "--text-size": 1.15 } : {};
+    assert.deepEqual(applied, { ...paints[page], ...size }, file);
     assert.equal(applied["--scheme"], THEMES[themes[page]].scheme ?? "dark");
     if (page === "pomodoro") {
       assert.equal(root.dataset.mode, "break");

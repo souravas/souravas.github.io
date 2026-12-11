@@ -104,7 +104,7 @@ The research mattered most in a family crisis. Six months into his wife Jen's pr
 
 The book is about the split second before almost every interaction, when you choose whether to reach out to someone or hold back. Epley argues these are among the most important choices you make each day, because they shape your relationships, and through them your happiness, health and success. The message is optimistic, but you will only believe it by practising it, and, unlike dieting or exercise, practising being a little more social is itself pleasant. The book starts with why sociality is worth the effort.
 
-### In practice
+## In practice
 
 - Notice the split-second choice to reach out or hold back; it comes up many times a day.
 - Treat your forecast of how an interaction will go as a guess to test, not a fact: it is often too pessimistic.
@@ -263,7 +263,7 @@ Aristotle counted friendship a virtue and said nobody would choose to live witho
 
 The trouble is that we know it in the abstract and forget it in the moment. Why else would we buy suburban homes that isolate us, stare at phones at dinner, or need an angel, as in *It's a Wonderful Life*, to remind George Bailey that no man with friends is a failure? What matters is not whether we nod along when told relationships matter, but whether that thought is present at the moment we choose to reach out or hold back. Too often it isn't, and we choose to be alone and unhappy.
 
-### In practice
+## In practice
 
 - Treat connection as a need, like food and sleep, not a reward for when everything else is done.
 - When choosing how to spend an hour, remember that a day alone hurts mood more than a large pay cut would help it.
@@ -373,7 +373,7 @@ So why don't more of us take easy chances to connect? The book's answer: our exp
 
 The world is therefore not a kind learning environment that corrects our mistakes, but a confusing one where overly pessimistic expectations thrive.
 
-### In practice
+## In practice
 
 - Recognise the choice when it comes: a split second in which you reach out or hold back.
 - Treat your forecast as a bet, not a fact, and test it.
@@ -453,7 +453,7 @@ Beliefs also shape how people treat you, which confirms them. Imagine two friend
 
 **Rational, and still wrong.** The economist **Gary Becker** argued in his Nobel address that rationality means maximising welfare as people conceive it, looking forward, not knowing everything. Forward-looking is not the same as knowing the future, so perfectly rational people acting on their expectations can still make systematic mistakes: uncertainty hides reciprocity, focusing on competence hides how much others value warmth, and the resulting pessimism stops them gathering the data that would correct it. These biases tint reality rather than blind us to it, but they tint it toward avoidance, leaving us with small social circles of people we already know, as the next chapter shows.
 
-### In practice
+## In practice
 
 - When you imagine how an interaction could go wrong, remember reciprocity: people tend to respond in kind, so the real range is much narrower.
 - Go first: smile, say hello, open up a little, and expect it to come back.
@@ -558,7 +558,7 @@ The talkers became more optimistic (less fear of rejection, less expected awkwar
 
 Many participants lamented that there are fewer chances to connect than there used to be: bar cars replaced by phones, earbuds shutting out the world, perhaps partly *because* of misplaced anxiety about strangers. One self-described gregarious London commuter looked at everyone in earbuds and chickened out. It is unclear how much has changed; in 1978 Stanley Milgram observed that subway riders, though squeezed together, rarely spoke. What has clearly changed is that we now choose not only *whether* to connect but *how*: talk or type, call or text, one person or a broadcast. The same biases that make us avoid people can lead us to choose media that keep us distant, which is the next chapter's subject.
 
-### In practice
+## In practice
 
 - Look for silent spaces (queues, waiting rooms, buses, cabs) and treat them as chances, not obligations.
 - Greet the barista, the driver, the receptionist: even a hello lifts both of you.
@@ -645,7 +645,7 @@ Picture Malinowski at a campfire today. The chitchat would sound as trivial and 
 
 Text-based, asynchronous media suit practical purposes (send a spreadsheet by email), and when time or distance rule out talking, a second-best connection beats none (Epley loves texting his children when they're far away). The problem is choosing them mindlessly, by ease, when talking would be better. Adam Smith wrote in 1759 that society and conversation are the strongest remedies for restoring calm to the mind. What is new is that you now have to choose that remedy. And once you choose to talk, you face the next choice: what to talk about.
 
-### In practice
+## In practice
 
 - When reconnecting with someone, call rather than email; it won't be as awkward as you fear.
 - For a disagreement, talk (by phone or in person) rather than type.
@@ -772,7 +772,7 @@ The team checked whether people were being polite for the study: the confronted 
 
 The way forward, from Jessica Pan to Daryl Davis, Dave Fleischer and John Newsome: take a genuine interest in people, then test your fears by opening up and asking questions that let them open up in return. The barriers to meaningful conversation may be figments of imagination, not facts of life.
 
-### In practice
+## In practice
 
 - Take conversations one step deeper with a follow-up: from where someone lives to whether it's where they always wanted to be; from their job to what they love about it.
 - Keep a few deeper questions ready (what are you grateful for, what brings you joy, what are you working towards) and use them when there's time and privacy.
@@ -882,7 +882,7 @@ Another team found the same when students complimented a same-gender stranger's 
 
 **Making it a habit.** Epley keeps Celine's question in mind: why not do this more often? He tells well-dressed strangers so and moves on; keeps thank-you notes under his desk for people doing great work; passes on kind things he hears said about someone (without naming who said them), telling them they were being loved behind their back; and remembers that each new kind word is a new verse, not a broken record.
 
-### In practice
+## In practice
 
 - Write a gratitude letter to someone you've never properly thanked, and send it; don't polish the wording for long.
 - When a compliment comes to mind, say it, briefly and genuinely, then move on.
@@ -982,7 +982,7 @@ Recipients valued the acts at more than double what the givers thought they'd pu
 
 Jia Jiang says his year changed his personality: he became more inquisitive and assertive, more optimistic about people, and approaches them without dread, as if with a superpower. Fred Rogers asked us to imagine our neighbourhoods if each of us offered, as a matter of course, one kind word to another person. Epley's advice is not to imagine but to try.
 
-### In practice
+## In practice
 
 - If you need help, ask: directly, one person, face to face or by voice, not by email or a note.
 - Ask a stranger to take your photo instead of using a selfie stick; you're giving them a small lift.
@@ -1070,7 +1070,7 @@ A separate group actually did it for three days. Honest people felt as connected
 
 **Slepian's own secret.** After midnight on the day of his job interview at Columbia, Michael Slepian's father phoned and asked him to sit down: he had been unable to have children, and Michael and his brother had been conceived by artificial insemination. Only while writing his book did Michael ask more. His parents, grandparents and other relatives had kept the secret so the boys would never feel less than fully part of the family; his father considered it an unimportant medical detail, his mother thought young children wouldn't understand. As the boys grew up and asked ordinary questions about what they'd inherited, his mother felt they must be told, and argued about it with his more reluctant grandfather; when his brother asked what the argument was about, she said it was something they had decided never to tell the boys, which prompted his father's call. Ironically, Michael's own research on the burden of secrets had started his mother questioning the decision. His reaction: who cares about genetics; it changed nothing. What bothered him was only that they hadn't told him sooner, and even that faded when he understood they had acted out of love. Did it pull the family together or apart? Together, instantly, he said: not the facts but talking about why it mattered so much to them that the boys always felt loved. His one regret is never having talked with his grandmother about her misplaced worry before she died; the truth would not have changed his love for her at all. (A note adds that clinical psychologists who counsel grieving families find children handle hard truths, shared honestly, surprisingly well, and worry less once told what is happening.)
 
-### In practice
+## In practice
 
 - If a secret keeps coming back to your mind, confide it to someone you trust; it will likely be received better than you fear, and the burden lifts.
 - Remember you're judged on your whole self and on the honesty of the disclosure, not just the bad news.
@@ -1177,7 +1177,7 @@ It is not a rare power. The barriers are doubts in your own mind, a list of ques
 
 In every case, the research shows, the pessimism behind avoidance is somewhat misplaced. Turning those question marks into full stops, by testing them, is the first step. The book ends where it began, with a hello: not as a hesitant question, but said with a full stop.
 
-### In practice
+## In practice
 
 - Review yesterday hour by hour: where could you have reached out and didn't? Pick a few of the best chances for tomorrow.
 - Test your fears like a cow testing fence posts: start where the payoff is likely to be surprisingly high.

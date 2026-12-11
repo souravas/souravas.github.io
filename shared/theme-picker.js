@@ -1,5 +1,5 @@
 import { THEMES } from "./themes.js";
-import { blend, normalizeAppearance, readSettings, saveSettings, themePaint } from "./appearance.js";
+import { blend, normalizeAppearance, readSettings, saveSettings, TEXT_SIZES, themePaint } from "./appearance.js";
 
 // Each radio shows the theme's background and two accents in its own colours.
 function fillThemeChoices(fields) {
@@ -42,11 +42,21 @@ function accentField(name, label) {
   </fieldset>`;
 }
 
+function textSizeField() {
+  const sizes = [...TEXT_SIZES].map(([size, label]) =>
+    `<label><input type="radio" name="textSize" value="${size}" /><span class="settings-chip">${label}</span></label>`);
+  return `<fieldset class="settings-field">
+    <legend>Text size</legend>
+    <div class="settings-choices">${sizes.join("")}</div>
+  </fieldset>`;
+}
+
 export function initAppearance(fields) {
   const root = document.documentElement;
   const page = root.dataset.appearance;
   const key = `${page}-settings`;
   const timer = page === "pomodoro";
+  const reading = page === "learn";
   const meta = document.querySelector('meta[name="theme-color"]');
   let settings;
   let paint;
@@ -64,7 +74,7 @@ export function initAppearance(fields) {
 
   function showControls() {
     if (!controlsTheme) {
-      fields.innerHTML = `<fieldset class="settings-field">
+      fields.innerHTML = `${reading ? textSizeField() : ""}<fieldset class="settings-field">
         <legend>Theme</legend>
         <p class="theme-scheme" id="dark-themes">Dark</p>
         <div class="themes" data-scheme="dark" role="group" aria-labelledby="dark-themes"></div>
@@ -75,7 +85,7 @@ export function initAppearance(fields) {
       ${timer ? accentField("breakColor", "Breaks") : '<p class="settings-note" hidden>Accent adjusted for readability.</p>'}
       <fieldset class="settings-field">
         <legend>Background</legend>
-        <div class="settings-background">
+        <div class="settings-choices">
           <label><input type="radio" name="background" value="plain" /><span class="settings-chip">Plain</span></label>
           <label><input type="radio" name="background" value="tint" /><span class="settings-chip">Tinted</span></label>
         </div>
@@ -99,17 +109,23 @@ export function initAppearance(fields) {
     }
     for (const input of fields.querySelectorAll("input")) {
       if (input.type === "color") input.value = settings[input.name];
-      else input.checked = input.value === settings[input.name];
+      else input.checked = input.value === String(settings[input.name]);
     }
     const note = fields.querySelector(".settings-note");
     if (note) note.hidden = settings.accent === paint["--accent"];
   }
 
   function apply(saved) {
+    const was = settings?.textSize;
     settings = normalizeAppearance(saved);
     paint = themePaint(settings, page);
     for (const [token, color] of Object.entries(paint)) root.style.setProperty(token, color);
     if (timer) root.dataset.bg = settings.background;
+    if (reading) {
+      root.style.setProperty("--text-size", settings.textSize);
+      // A long page keeps the reader's place (document-reader.js).
+      if (was && was !== settings.textSize) dispatchEvent(new CustomEvent("textsize", { detail: settings.textSize / was }));
+    }
     updateBrowserColor();
     if (controlsTheme) showControls();
   }
@@ -120,11 +136,11 @@ export function initAppearance(fields) {
       const theme = THEMES[value];
       apply({ ...settings, theme: value, accent: theme.focus, breakColor: theme.break });
     } else {
-      apply({ ...settings, [name]: value });
+      apply({ ...settings, [name]: name === "textSize" ? Number(value) : value });
     }
-    const { theme, accent, breakColor, background } = settings;
+    const { theme, accent, breakColor, background, textSize } = settings;
     const colors = timer ? { focusColor: accent, breakColor } : { accent };
-    saveSettings(key, { theme, ...colors, background, paint });
+    saveSettings(key, { theme, ...colors, background, paint, ...(reading && { textSize }) });
   });
 
   apply(readSettings(key));

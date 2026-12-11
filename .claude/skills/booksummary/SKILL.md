@@ -106,7 +106,7 @@ A table: one row per section of the note below, with what each answers.
   - exercises, worksheets, quizzes and scripts: what each asks you to do and how, in enough detail to do it from the note;
   - figures and tables that carry content, described in words or rebuilt as a Markdown table.
 - Where the book has its own chapter summary or takeaways box, cover it, and keep everything it leaves out.
-- **Close** with `### In practice`: three to seven bullets of concrete actions or lessons. (A `###` heading, so the Sections rail lists only the chapter's topics.)
+- **Close** with `## In practice`: three to seven bullets of concrete actions or lessons. (A topic of its own, since it sums up the chapter and not the topic before it.)
 
 ### Length
 
@@ -123,7 +123,7 @@ There is no word budget and no upper limit. A note is as long as covering everyt
 
 The renderer in [pages/learn/code/render.js](../../../pages/learn/code/render.js) supports a subset of Markdown:
 
-- After the front matter the note must begin with a `#` heading. `#` is an entry in Contents, `##` a topic in the Sections sheet and rail, `###` and deeper a heading inside a topic.
+- After the front matter the note must begin with a `#` heading. `#` is an entry in Contents, `##` a topic in the Sections sheet and rail, `###` and deeper a heading inside a topic. A part of the book (`# Part One: …`, or an unnumbered `#` heading that leads straight into a numbered chapter) shows as a panel between its chapters, so give it no `##` topics.
 - Paragraphs, `**bold**`, `*italic*`, `- ` and `1. ` lists, `> ` quotes (each one paragraph), tables (`| a | b |` with a `|---|---|` row under the header) and code fences.
 - No nested lists (an indented line joins the item above), no HTML, no images, no horizontal rules (they are dropped).
 - A link to another part of the note is `[[#Exact heading text|words]]`, which works across chapters; `[words](#anchor)` works only within one chapter. A link to nothing fails the build.
@@ -149,7 +149,7 @@ The renderer in [pages/learn/code/render.js](../../../pages/learn/code/render.js
 
 ## 8. Check it
 
-- Read the finished note once from the top against `toc.md`: every section there and in order, every list complete, an `### In practice` closing each chapter, the opening and closing sections written, nothing left as a placeholder. Fill any gap by reading that part of the book again.
+- Read the finished note once from the top against `toc.md`: every section there and in order, every list complete, an `## In practice` closing each chapter, the opening and closing sections written, nothing left as a placeholder. Fill any gap by reading that part of the book again.
 - `npm test` and `npm run build` must both pass. The build fails on a broken in-page link or bad front matter: fix it and run it again.
 - Look at it: start `.claude/launch.json`'s `preview` entry and open `/books/<folder>/` (Contents lists every chapter; the masthead shows the title, author and year) and `/books/` (the book under its category). Stop the server afterwards.
 

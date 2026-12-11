@@ -87,7 +87,7 @@ The second half of the foreword argues that India's digital transformation makes
 
 He adds a twist: friction can work in your favour too. Technology lowers it for saving, but apps could also raise it for spending, asking for two one-time passwords before an impulse purchase, or nudging you to "downsize" rather than "upsize" your fries. **Account aggregators**, then just announced, would give a single view of all your finances and make the plan easier to track. He ends by saying that the tools available to today's first-time investors were never available to his generation.
 
-### In practice
+## In practice
 
 - Treat money management as a routine, like personal hygiene, not as an emergency measure when the balance looks bad.
 - Use eKYC and UPI to set up the accounts and investments the book recommends: they now take minutes, not days.
@@ -136,7 +136,7 @@ Her point is that you are not a "money dummy". She asks how the shrewdest *kitna
 
 The book does not offer a fixed route map. It gives a direction: a way of thinking about your financial life and some rules of thumb that you adapt to your own situation. To get the benefit, you have to engage with it and make it your own.
 
-### In practice
+## In practice
 
 - Stop asking "what should I invest in?" first. Ask first how your money flows, then how it is protected, and only then how it is invested.
 - Think of your finances as one box that fills and empties over a lifetime, with working years, big draws and retirement.
@@ -221,7 +221,7 @@ Since detailed budgets are boring, Halan offers limits to keep in mind instead. 
 - your **EMIs** are no more than **25–30 per cent** of take-home pay;
 - your **savings** are at least **15–20 per cent** of take-home pay.
 
-### In practice
+## In practice
 
 - Open three accounts and name them Income, Spend-it and Invest-it; route every inflow through the Income Account.
 - On payday, move the month's spending (plus 10–15 per cent at first, plus any annual premium due) to Spend-it, and sweep the rest to Invest-it the same day.
@@ -298,7 +298,7 @@ You are doing well if:
 - as a single-income home with dependent parents, you have **a year's** living costs in the fund;
 - the fund sits in **ultra-short-term debt funds or conservative hybrid mutual funds**.
 
-### In practice
+## In practice
 
 - Work out your emergency fund: monthly Spend-it transfer times six, adjusted down to three months or up to twelve for your household's risk.
 - Build it before any long-term investment, with a fixed monthly contribution until you reach the target.
@@ -401,7 +401,7 @@ This cover is the difference between spending your savings in a medical emergenc
 - in a large metro, wanting five-star hospitals, your family floater is **at least Rs 15 lakh**;
 - over sixty, you have a **top-up plan** to increase your basic cover.
 
-### In practice
+## In practice
 
 - Buy your own family floater now, while healthy, whatever cover your employer gives; do not wait for retirement or a job change.
 - Size it by where you live and the hospitals you will use: Rs 3–7 lakh in a small town, Rs 15 lakh or more in a metro.
@@ -560,7 +560,7 @@ You are doing well if:
 - you hold **not a single ULIP or traditional plan** (endowment or money-back);
 - your **sum assured** is eight to ten times your annual take-home income, or fifteen to twenty times your annual spending.
 
-### In practice
+## In practice
 
 - Add up the sum assured on every policy you own and compare it with eight to ten times your take-home income.
 - Buy a pure term plan online, sized to that multiple, from an insurer that settles over 95 per cent of claims, running to your expected retirement.
@@ -662,7 +662,7 @@ There is never a "right" time; you will always feel too poor, too young or too i
 - you have put a money value on each goal;
 - you understand how much you need to invest today.
 
-### In practice
+## In practice
 
 - Start now with whatever your Invest-it Account shows you can save each month, even Rs 1,000; do not wait for a lump sum.
 - Write down your goals and place each in a cell: Almost There (under three years), In Some Time (three to seven years) or Far Away (over seven years).
@@ -784,7 +784,7 @@ You are doing well if:
 - your debt holdings are your **PF and PPF** and nothing else: no FDs, no corporate deposits, no chit funds;
 - your **debt allocation equals your age**: at thirty, no more than 30 per cent of your portfolio in debt; at seventy, no more than 70 per cent; the rest in equity.
 
-### In practice
+## In practice
 
 - Sort everything you own into debt, equity and real assets, and ask what job each holding does.
 - Use the bank FD rate as your benchmark, and treat any promise far above it as a warning of higher risk.
@@ -922,7 +922,7 @@ You need equity exposure, not direct stocks, and a plan that manages both greed 
 - **mutual funds** are the best way to give your money equity exposure;
 - if you cannot choose funds, you can invest through **index funds or ETFs**.
 
-### In practice
+## In practice
 
 - Put only money you will not need for at least seven years into equity; keep next year's money out of it.
 - Ignore the daily moves of the Sensex; judge equity over ten to twenty years.
@@ -1157,7 +1157,7 @@ Mutual funds, with products in debt, equity and gold, are the best way for ordin
 - the **cheapest and safest** way to get equity exposure is an **index fund or ETF** tracking the Sensex or Nifty50;
 - **churning** your fund portfolio benefits the seller, not you, so choose carefully and stay invested for years.
 
-### In practice
+## In practice
 
 - Match each debt fund's average maturity to when you need the money: liquid funds for three to six months, ultra-short-term funds for up to a year, conservative balanced funds beyond about eighteen months.
 - Prefer high-quality debt paper and large fund houses; question any debt fund whose returns are well above its category.
@@ -1348,7 +1348,7 @@ Choosing products is the hardest part of a financial plan, and narrowing down to
 - for goals **three to seven years** away, you use **aggressive hybrid and diversified equity** funds;
 - for goals **seven or more years** away, you use a mix of **diversified equity, multi-cap, mid-cap and small-cap** funds.
 
-### In practice
+## In practice
 
 - Before buying any product, ask the six questions: cost (entry, ongoing, exit), return (as a yearly percentage of your money, against benchmark and category), lock-in, cost of leaving early, holding period, and taxes.
 - Ask sellers to put exit costs and past average returns over three, five and ten years in writing.
@@ -1450,7 +1450,7 @@ You are doing well if:
 - you are aiming for a corpus of **18 to 35 times** your annual spending at sixty;
 - you have **three times** your annual income saved for retirement by forty, **six times** by fifty and **eight times** by sixty.
 
-### In practice
+## In practice
 
 - Work out your retirement number: today's annual spending inflated at 6 per cent to age sixty, times 18 (spend it all), 26 (leave half) or 35 (leave it all).
 - Add up everything you already hold, including EPF, PPF, FDs, funds and policy values, and subtract it from the target.
@@ -1509,7 +1509,7 @@ You are doing well if:
 - you **rebalance** back to your asset allocation, which sometimes means selling equity in the middle of a bull run;
 - when your personal situation changes, you **reconfigure the box** to suit it.
 
-### In practice
+## In practice
 
 - Put two review dates in your calendar each year, about six months apart.
 - At each review, check your asset mix against 100 minus your age (or your chosen split) and rebalance by selling what has run up and buying what has fallen.
@@ -1577,7 +1577,7 @@ You are doing well if:
 - your family knows the will **exists and where it is**;
 - you have made a **plan for your family** to use the insurance payouts and assets to ease their transition.
 
-### In practice
+## In practice
 
 - Write a will now, separately from your partner's, and name guardians if your children are minors.
 - List every asset with its location and proof of ownership; keep passwords in a protected, up-to-date file and note where papers and locker keys are.
@@ -1654,7 +1654,7 @@ Fear, greed and knee-jerk reactions can derail a carefully built money box. You 
 - you **stay away from investment manias**, whether bitcoin or emu farms;
 - you **keep your SIPs going even when markets fall**.
 
-### In practice
+## In practice
 
 - Pay every credit card bill in full and on time; treat any card balance as a 24–36 per cent loan to clear first.
 - Borrow only for lasting assets such as a home, never to fund lifestyle spending.
@@ -1704,7 +1704,7 @@ Around **eighty**, inflation catches up with the income from the 7 per cent port
 
 At sixty, Halan notes, your children will be the age you are now, and you will catch yourself saying the things your parents say that irritate you (her note to her future self: never begin with "when I was your age"). Listen to old people at a park or a family gathering and you hear complaints about inflation: a house once run on twenty rupees a month with something left over, a shawl that cost five rupees and now costs five thousand, and the shaking of heads at bad times. Halan remembers buying sweets for five paise and bus tickets for twenty-five; her daughter has never seen a coin below one rupee, and her daughter's child may say the same of fifty. That loss of purchasing power is why retirement needs planning. The calculation is at best indicative; use an online calculator or a planner for your own strategy.
 
-### In practice
+## In practice
 
 - Save part of every raise: let spending grow with inflation while income grows faster, and invest the difference.
 - Use 10 per cent income growth, 6 per cent inflation and a 10 per cent investment return as conservative planning figures, adjusting for your own case.
@@ -1733,7 +1733,7 @@ There is no secret that evaporates if too many people learn it. The approach is 
 
 Every piece of advice in the book, Halan says, is something she has used herself, from the emergency fund and medical cover to having her "go-free" money in place ten years before her official retirement age. The system may be boring, but it works. She invites readers to keep the conversation going with their questions and suggestions.
 
-### In practice
+## In practice
 
 - Judge any investment offer by whether it serves a specific goal, not by the return it promises.
 - Treat claims of doubling money quickly, or of a deal "only for you", as warning signs, and ask why the seller is not investing more himself.

@@ -15,7 +15,7 @@
    covers. */
 :root {
   --cover: var(--line);
-  --width: 840px;
+  --width: calc(840px * var(--text-size));
   --bar: 48px;
   --side: max(16px, env(safe-area-inset-left));
   --side-end: max(16px, env(safe-area-inset-right));
@@ -56,6 +56,32 @@ body > .page,
   body > .page,
   .foot {
     padding-inline: 40px;
+  }
+}
+
+/* Larger text takes a column as much wider, so lines break where they did
+   while the window has room. The page's own side padding is the
+   window's, whatever the text. */
+.page {
+  --side: calc(max(16px, env(safe-area-inset-left)) / var(--text-size));
+  --side-end: calc(max(16px, env(safe-area-inset-right)) / var(--text-size));
+
+  zoom: var(--text-size);
+}
+
+body > .page {
+  max-width: calc(840px + 80px / var(--text-size));
+}
+
+@media (min-width: 760px) {
+  body > .page {
+    padding-inline: calc(40px / var(--text-size));
+  }
+}
+
+@media print {
+  .page {
+    zoom: 1;
   }
 }
 

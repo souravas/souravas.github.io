@@ -102,7 +102,7 @@ The book is not self-help; it offers no "seven easy steps". Its aim is to explor
 
 It has four parts after an opening chapter. Part I is about inactivity (resting, sitting, sleeping), since activity cannot be understood without its absence. Part II covers speed, strength and power (sprinting, lifting, fighting). Part III covers endurance (walking, running, dancing) and its effects on ageing. Part IV asks how evolution and anthropology can help us exercise in the modern world: how to make it happen, how much and what kind, and how exercise affects the diseases most likely to kill us. Each chapter in the first three parts takes on a different myth, beginning with the biggest: that it is normal to exercise.
 
-### In practice
+## In practice
 
 - Treat exercise as a modern, optional behaviour that runs against old instincts, not as something you should naturally want; that is the first step to being kinder to yourself and others who struggle.
 - Be sceptical of confident, contradictory claims about exercise; ask whether they come from correlations, short lab experiments, elite athletes or mice.
@@ -190,7 +190,7 @@ So we promote exercise, as we give lab mice wheels. It has been **commodified an
 
 None of this is wrong, and much of it is necessary, but it rarely makes exercise fun. The treadmill is the emblem: useful, but loud, expensive, occasionally dangerous and boring, with flashing numbers and no change of scene. Our hunter-gatherer ancestors would have thought it abnormal to pay to suffer on a machine that goes nowhere. To understand what we did evolve to do, the book begins, counterintuitively, with what the body does when it is inactive.
 
-### In practice
+## In practice
 
 - Do not judge yourself against the "athletic savage": even people who run seventy miles in a race build their capacity through hours of daily physical work, and they suffer too.
 - Use hunter-gatherers as a benchmark, not an ideal: their activity is mostly light and moderate, about a PAL of 1.8 to 1.9, with at most an hour of vigorous effort a day.
@@ -304,7 +304,7 @@ Most people now have jobs with little manual labour, so activity must be chosen,
 
 The twist is that until recently only kings and queens could rest whenever they liked. Now, in a strange reversal, voluntary activity for health has become a privilege of the privileged, while billions sit through jobs and commutes. Which raises the next chapter's question: how can something as ancient and ordinary as sitting be bad for us?
 
-### In practice
+## In practice
 
 - Stop feeling guilty about the urge to rest or take the escalator: it is an evolved instinct, not a moral failing. Plan around it instead of relying on willpower.
 - Remember that most of your daily energy (about two-thirds) goes on maintaining your body; resting is active, valuable work.
@@ -424,7 +424,7 @@ Sitzfleisch may help productivity, but it does not help health.
 
 So you evolved to sit as much as to be active. Rather than vilifying chairs or scolding yourself for slouching, sit actively, avoid being inert for too long, squirm without shame, and do not let sitting crowd out exercise. And remember that the frightening statistics are driven mainly by sitting outside work. One puzzle remains: if long stretches of not moving cause harm, why are we told to spend a third of our lives barely moving, asleep?
 
-### In practice
+## In practice
 
 - Break up sitting: get up at least every half hour (sitting less than about twelve minutes at a stretch is associated with lower death rates), even for a hundred seconds, to do an errand, a chore or a stretch.
 - Fidget, squirm, squat or kneel instead of sitting perfectly still in a backrest chair; these keep muscles working and blood moving.
@@ -546,7 +546,7 @@ Sleep researchers suggest **five questions** to check your sleep health:
 
 If the answer to each is "usually" or "always", you are sleeping enough. If not, the well-tested remedies are **cognitive behavioural therapy**, good habits such as a regular sleep schedule, and exercise. Physical activity builds sleep pressure and reduces chronic stress, and so insomnia: activity and sleep are collaborators, not trade-offs, which is why the people who nag us to exercise also tell us to sleep more.
 
-### In practice
+## In practice
 
 - Aim for about seven hours rather than an anxious eight; six to eight is normal, and needs vary with age and between larks and owls.
 - Do not panic about waking in the night or about noisy, imperfect conditions; humans evolved to sleep in groups, in noise, with someone usually awake.
@@ -684,7 +684,7 @@ These workouts are hard and can leave you sore for days. Done **twice a week**, 
 
 These changes need constant effort to keep: to run faster, you have to try to run faster. HIIT belongs in any fitness regimen, Olympian or beginner. The broader lesson is that elite athletes show the limits of performance, but ordinary humans evolved as jacks-of-all-trades, good at a range of challenges worthy of tortoises and hares, and the occasional desperate sprint from a predator must have mattered.
 
-### In practice
+## In practice
 
 - Accept that humans are slow sprinters compared with most animals; what our ancestors needed was to be versatile and a little less slow than the next person.
 - Do not label yourself a pure tortoise or hare: athletic ability depends on hundreds of small-effect genes plus training, and most people can improve both speed and endurance.
@@ -788,7 +788,7 @@ The **American College of Sports Medicine** recommends supplementing weekly aero
 
 Our ancestors would marvel that we pay to lift things whose only purpose is to be lifted, but our world has removed nearly all need for resistance work: shopping carts, prams, wheeled suitcases and forklifts carry our loads, so few jobs demand it. Fortunately the body seems to respond to gym lifting much as it did to carrying children and food, digging and lifting rocks. And, like our ancestors, we need only be moderately muscular to ward off sarcopenia and osteoporosis; for most of human history too much muscle cost more than it gave. The goal then and now is to be strong enough for daily life. Two brawny activities as old as the hills remain: fighting and sports.
 
-### In practice
+## In practice
 
 - Do resistance training twice a week: eight to ten exercises, ten to twelve repetitions each (ten to fifteen after sixty-five), on top of aerobic exercise.
 - Body-weight exercises at home (push-ups, squats, lunges) are a reasonable start, but add load as you get stronger; your own weight never increases.
@@ -907,7 +907,7 @@ Only recently have sports become a way to exercise. Despite Christian suspicion 
 
 So humans are weaker than their ancestors not because they stopped fighting but because they fight differently: proactively, with weapons, and often in the ritual of sport. And we did not evolve sports to get exercise. Each culture developed them as organised play to teach the skills of killing and avoiding being killed, along with cooperation and self-control; they took on the job of exercise only when aristocrats, then white-collar workers, stopped being active at work. True to their roots, most sports still stress strength, speed, power and throwing. The world's most popular, soccer, also demands something humans excel at, that matters greatly for health, and that sets us apart from other animals: endurance.
 
-### In practice
+## In practice
 
 - See sports for what they are: organised play that teaches skill, cooperation and self-control. They are a valuable route to exercise, but not every sport (darts, say) is exercise.
 - Use team sports to get exercise and social connection at once; the fun and community they bring are part of why people stick with them.
@@ -1029,7 +1029,7 @@ To a modern American, a hundred calories seems trivial: a five-mile power walk b
 
 In the eighteenth century "pedestrian" came to mean dull, but walking is anything but. Efficient bipedal walking was apparently the first, and remains one of the most important, of the traits that make us human, before big brains, language, cooperation, sophisticated tools and cooking. Its cheapness is fundamental, not coincidental. Until recently walking was not exercise, and we evolved to do as little of it as necessary; today many of us must make ourselves walk more than we need, or find enjoyable alternatives such as gardening, housework, ping-pong, cycling or swimming. And we do even less vigorous endurance activity, above all long-distance running.
 
-### In practice
+## In practice
 
 - Aim for about ten thousand steps a day: everyday movement plus a brisk thirty-minute walk (about a hundred steps a minute) gets you there.
 - If you want walking to help you lose weight, walk much more than the standard twenty-one minutes a day (300 minutes a week did far better than 150) and keep it up for many months, without eating back the calories.
@@ -1146,7 +1146,7 @@ Both can induce **altered states**. Long, vigorous exercise releases mood-liftin
 
 For millions of years humans ran and danced for hours, never for fitness, but building endurance for exactly the running they needed: long, broken up and not very fast. Both are lifelong: elderly couples dance worldwide; Lieberman has seen Tarahumara runners in their eighties (like Ernesto) running mile after mile; Boston's Johnny Kelley ran the Boston Marathon every year from age twenty-one to eighty-four; and near the New York City Marathon finish Lieberman passed a grinning ninety-year-old. Is that a fluke, or the result of a lifetime of miles?
 
-### In practice
+## In practice
 
 - If you run, run mostly for endurance at a comfortable pace, ideally with others, as Lieberman's mother did for four decades.
 - Do not fear that moderate running will wreck your knees: recreational runners are no more likely to get osteoarthritis than non-runners, and activity helps cartilage.
@@ -1269,7 +1269,7 @@ Running compressed morbidity and so also extended life, and scores of other stud
 
 The best advice for ageing well has not changed in centuries: don't smoke, avoid obesity, eat and drink sensibly, and stay active. Lieberman's wife's grandmother wanted great-grandchildren so badly she offered them a thousand dollars to have a baby before they married (they declined, married, and gave her a great-granddaughter before she died at ninety-three), an expression of the ancient human urge to provision descendants. Long post-reproductive life may be partly an adaptation for provisioning younger generations and partly a consequence of staying active to do so. Either way, exercise is not just for the young: we evolved to be active as we age, activity helps us age well, the longer we keep it up the greater the benefit, and it is almost never too late. People who get fit after sixty significantly lower their death rate compared with those who stay sedentary. The challenge is overcoming the natural disinclination to exercise and working out how much and what kind to do.
 
-### In practice
+## In practice
 
 - Do not slow down because you are getting older; stay active as a grandparent would have had to, walking, carrying, lifting and doing useful physical work.
 - It is never too late: starting to exercise after sixty, or after decades of inactivity, still restores fitness and lowers the risk of death and disability.
@@ -1395,7 +1395,7 @@ This is a failure of priorities: parents and educators worry about test scores, 
 
 In short, we all need nudges. Once exercise is happening, the question is what kind and how much.
 
-### In practice
+## In practice
 
 - Stop expecting willpower or "Just Do It" to work; accept that you will always have to overcome an instinct to rest, and plan for it.
 - Make exercise social: join a group, a class, a team or a running club, or arrange to meet a friend; you are far more likely to show up and keep going.
@@ -1525,7 +1525,7 @@ Resistance exercise is critical for keeping muscle, especially the fast-twitch f
 
 Some gym rats avoid cardio and some aerobics devotees never touch a barbell, but weights, moderate aerobic exercise and HIIT have different, complementary effects, so everyone benefits from mixing them. Each person is an experiment of one, with different backgrounds, goals and preferences that change with age, so there is no optimal mix any more than an optimal amount. An evolutionary perspective ends up endorsing common-sense advice people have followed for centuries: **exercise several hours a week, mostly cardio with some weights, and keep it up as you age.** For a concrete prescription, the 2018 HHS guidelines are a reasonable minimum. Since most people also exercise out of worry about weight, heart disease, cancer and Alzheimer's, the last chapter turns to disease.
 
-### In practice
+## In practice
 
 - Do at least 150 minutes of moderate (or 75 of vigorous) aerobic exercise a week; if you are sedentary, know that the first sixty to ninety minutes a week bring the biggest gain.
 - Do more if you can: risk keeps falling with dose, though with diminishing returns, and up to about seven hours a week brings substantial extra benefit.
@@ -1698,7 +1698,7 @@ The psychiatrist **Randolph Nesse** and others suggest viewing these as adaptati
 
 **Best exercise.** You would have to be a flat-earther to dismiss exercise as a way to help prevent and treat mental illness, though it is not a wonder drug and no substitute for other effective therapies. But most of the world has no access to psychotherapy or medication, and only about **50 percent** of patients on antidepressants get better. Inactivity should be recognised as a mismatch that raises vulnerability to dementia, depression and anxiety; exercise also helps other conditions from attention deficit hyperactivity disorder to Parkinson's, and modestly but significantly improves memory, attention and cognition, including maths and reading. The best dose and type are unclear. To maximise BDNF, cardio seems better than weights, especially high-intensity cardio. For depression and mood, results vary: some studies favour self-chosen doses over prescribed ones, some favour high intensity, others find no difference between mild, moderate and high intensity; most studied aerobic exercise, and the few comparing weights and cardio find them equally effective. What is already clear: move for the sake of your mind.
 
-### In practice
+## In practice
 
 - For weight: rely mainly on diet to lose weight, use cardio (well beyond 150 minutes a week) to lose fat, especially organ fat, and keep exercising to prevent regain; if you are overweight, exercise anyway, since it reduces harm even when the scale does not move.
 - For metabolic syndrome and type 2 diabetes: combine diet with more than 150 minutes a week of moderate cardio plus weights and some HIIT; exercise reverses insulin resistance more powerfully than any drug.
@@ -1726,7 +1726,7 @@ On cold mornings when he is exercised about exercise, Lieberman reminds his brai
 3. **Some is better than none.**
 4. **Keep it up as you age.**
 
-### In practice
+## In practice
 
 - Expect modernisation to make exercise optional everywhere, and plan for it: activity will not happen by itself once machines do the work.
 - Help others to exercise rather than blaming them, and treat exercise like education: social, fun, worthwhile and committed to in advance.

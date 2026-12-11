@@ -112,7 +112,7 @@ Together the practices balance expressing our own inner truth with making room f
 
 Franco distinguishes two kinds of learning, an idea she came across in a book on Buddhism: learning by instruction and learning by experience. Knowing that initiating matters changes nothing if you will not push through fear of rejection to say hello; knowing that self-disclosure drives friendship is useless unless you actually open up. So the book pairs research with practical takeaways, and she asks readers to use it as a compass and change how they behave, not just what they know.
 
-### In practice
+## In practice
 
 - Notice whether you rank romantic love above friendship, and whether that ranking blinds you to the love you already have.
 - Treat making friends as inner work as well as logistics: expect to face fear of rejection and discomfort with closeness, not just to find a club.
@@ -239,7 +239,7 @@ Oxytocin also supports health and has been called the "elixir of youth": mostly 
 
 C. S. Lewis ironically called friendship as "unnecessary" as philosophy, art and the universe. Friendship, if healthy, once lifted our character, and through self-expansion it helps us find out who we are; as a Zulu saying has it, a person is a person through other persons. Lydia Denworth (*Friendship*) argues for survival of the friendliest rather than the fittest. Friendship is a live class in connection that prepares us for more and better friendship; Montaigne called it a spiritual relationship in which the soul grows more refined through practice.
 
-### In practice
+## In practice
 
 - Stop ranking friendship below romance and family: give friends time, vulnerability and open affection, and be willing to travel for them or nurse them through illness.
 - When you feel shame, confide in a trusted friend; being accepted is what makes a hidden flaw just one part of you.
@@ -375,7 +375,7 @@ She is secure in other ways: she asks people she likes to hang out, follows up w
 
 Part II's six practices (initiative, vulnerability, authenticity, anger, generosity and affection) each require becoming more secure, so that we feel the right things rather than merely saying them. At our core we are loving, brave and kind; insecurity is like blinds closed against the sun, protecting us but darkening our world and others'. Finding security is excavation, not transformation: uncovering what we buried to protect ourselves. W. H. Auden observed that people would sooner face ruin than change, but staying stuck is its own agony. Jared describes the night a sandstorm cleared over Saudi Arabia's Empty Quarter and he saw the Milky Way for the first time, realising it had been there all along. Connection is like that galaxy, waiting to be seen.
 
-### In practice
+## In practice
 
 - Take the attachment table: mark your behaviours, total the columns, and note which situations or stresses push you toward the other styles.
 - When a friend's action is ambiguous, ask whether your gut reading is evidence or your attachment style projecting the past onto the present.
@@ -528,7 +528,7 @@ The book's own takeaways for the chapter:
 - Overcome overt and covert avoidance, and follow up with people you feel chemistry with, who live nearby, or whom you see daily.
 - Join something that recurs (improv or writing classes, work affinity groups, a book club, hiking, volunteering) to harness mere exposure.
 
-### In practice
+## In practice
 
 - List three people to contact this week: an old friend, an acquaintance you like, and a co-worker for coffee, and set recurring reminders to follow up.
 - Join one recurring group and commit to three months before judging it.
@@ -709,7 +709,7 @@ The book's own takeaways:
 - Be vulnerable even when scared, because it aligns with your values.
 - Stop being vulnerable with people who have hurt you when you were vulnerable.
 
-### In practice
+## In practice
 
 - Next time something matters, let your face and voice show it instead of packaging it as no big deal.
 - Before sharing, ask yourself why you are sharing it, and share gradually with people who have earned trust, not compulsively with whoever is there.
@@ -897,7 +897,7 @@ The book's own takeaways:
 - Privileged friends should practise adjusted mutuality: take the friend's perspective actively, listen more, repeat back, ask rather than assume, and do not disagree, counterattack, play devil's advocate or justify.
 - Use the four questions above to decide whether to keep a privileged friend who acts in harmful ways.
 
-### In practice
+## In practice
 
 - Name your most uncomfortable emotion and list the defences you use against it; practise letting that emotion be felt until it passes.
 - When triggered, pause, breathe and locate the feeling in your body before you speak.
@@ -1068,7 +1068,7 @@ The book's own takeaways:
 - To admit fault more easily, separate mistakes from self-worth, treat screwing up as normal, and see feedback as enlightenment.
 - If conflict ends badly: consider revisiting it (it is over only when there is mutual understanding and no resentment); zoom out before cutting ties, and cut them if the conflict reflects a harmful pattern; otherwise salvage by deciding how much of the friend you want rather than whether; and remember you did right by acting with integrity.
 
-### In practice
+## In practice
 
 - Use the "does it keep bothering me?" test; if yes, raise it rather than quietly demoting the friend.
 - Before a hard talk, answer the five questions, then text to set a time and open by saying you value the friendship.
@@ -1237,7 +1237,7 @@ The book's own takeaways:
 - When giving is costly, let what you give and expect be proportional to the depth of the friendship.
 - Watch for dependency: one person constantly initiating to talk about crises, rarely checking in otherwise, ignoring boundaries, feeling entitled to constant care, and putting all responsibility for their healing on others.
 
-### In practice
+## In practice
 
 - Pick two items from the generosity list to do for a friend this week.
 - Before giving, ask whether you are giving to show love or to earn it; if the latter, especially toward someone who mistreats you, step back.
@@ -1388,7 +1388,7 @@ The book's own takeaways:
 - If a friend is uncomfortable with your affection, calibrate your delivery to how they receive it, and ask what helps them feel your appreciation and how they like to receive it.
 - Be open to friends' affection by assuming their intentions are pure and focusing on the warm feelings behind it rather than your own hesitation.
 
-### In practice
+## In practice
 
 - Tell one friend this week, specifically, something you love about them that you have never said aloud.
 - Answer friends' good news with real excitement, and their messages with how glad you are to hear from them.
@@ -1409,7 +1409,7 @@ Writing the book during the COVID-19 pandemic made it visible to her: isolation 
 
 Her final request: **don't take friendship for granted**. Don't be passive and let friendships fizzle because you forgot to reach out; don't disappear when friends need you; don't wait for a calamity to show you friendship is priceless. Put friendship firmly on your list and make being a good friend part of who you are, because everyone has a deep need to belong.
 
-### In practice
+## In practice
 
 - Add "be a good friend" to your own list of daily commitments, alongside work, health and family.
 - Put recurring reminders in your calendar to reach out to specific friends.

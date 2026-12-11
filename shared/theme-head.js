@@ -9,6 +9,7 @@
       if (timer?.mode === "break" || timer?.mode === "long") root.dataset.mode = timer.mode;
       if (saved?.background === "tint") root.dataset.bg = "tint";
     }
+    if (page === "learn" && saved?.textSize >= 0.5 && saved.textSize <= 2) root.style.setProperty("--text-size", saved.textSize);
     const tokens = /^--(?:bg|line|rule|edge|text|heading|body|muted|accent|hover|face|face-hover|face-line|face-lip|icon|legend|code-bg|comment|literal|base-bg|base-line|base-rule|base-muted|focus|break)$/;
     for (const [key, value] of Object.entries(saved?.paint ?? {})) {
       const valid = key === "--scheme"

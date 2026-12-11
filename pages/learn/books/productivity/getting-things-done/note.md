@@ -90,7 +90,7 @@ Having come to know Allen and his wife Kathryn as friends, Fallows vouches for t
 
 Nobody strictly needs the book, Fallows concedes; people have lived good lives without it. But his two tests of a book are whether he remembers it a month or two later and whether it changes how he sees the world, and this one passes both.
 
-### In practice
+## In practice
 
 - You do not have to adopt the whole system at once: a capture habit and one trusted place to keep what you capture are the parts that matter most.
 - The two-minute rule and an "external brain" are useful on their own, from the first day.
@@ -116,7 +116,7 @@ He lists the forces that shaped the revision:
 
 Allen built the book like a cookbook: principles, layers of detail, and enough specific recipes to cook any number of future meals. Newcomers can start at Chapter 1 and work through, or dip in anywhere. Readers who already know GTD will find it a new book anyway: people who reread the first edition up to five times told him it felt different each time, like rereading a software manual a year later and finding all the features you could not take in while you were still setting up the basics.
 
-### In practice
+## In practice
 
 - Judge any tool by how well it supports capturing, organising and reviewing what is meaningful; do not chase the newest app.
 - Treat GTD as a practice that takes time to become habit, not a one-off set of tips.
@@ -150,7 +150,7 @@ The book has three parts:
 
 Some repetition is unavoidable, since a simple method can be understood at many depths. Everything proposed is easy and needs no new skills: you already know how to focus, write things down, decide outcomes and actions, and review options. Allen calls himself a fellow student who also loses control and focus and has to keep practising, and says he includes nothing he has not tested himself and still uses. A client sums up the promise: applying it habitually saved his life, applying it faithfully changed it, and it works as a vaccine against daily firefighting.
 
-### In practice
+## In practice
 
 - Read with your own commitments in front of you and try each step as you reach it.
 - Expect no tool to choose for you; what you will learn is a set of processes you can apply at any level of life.
@@ -313,7 +313,7 @@ Any "would, could or should" commitment held only in the psyche creates irration
 
 Worse, this part of the mind has no sense of past or future. As soon as you tell yourself you might need to do something and keep it only in your head, part of you thinks you should be doing it right now. With just two things stored that way, you have created failure, because you cannot do both at once, and a pervasive stress whose source you cannot locate. Most people have lived with it so long they do not notice it, like gravity, or like a buzzing in a room you only notice when it stops. The rest of the book explains how to stop it.
 
-### In practice
+## In practice
 
 - Treat anything that has your attention and is not where it belongs as an open loop, and get every one out of your head into a trusted external system.
 - For anything on your mind, decide two things: the outcome that means "done" and the very next physical action.
@@ -564,7 +564,7 @@ To know your priorities you have to know what your work is, and it can be define
 
 Allen admits the levels are somewhat arbitrary, and real conversations about focus may not fit one neatly, but the model is a reminder that commitments are many-layered. Minute to minute you have no time to think; you need to have thought already. Setting priorities in the traditional sense, by long-term goals and values, does not give a practical framework for most daily decisions; managing your work at every level does. Part Two shows how to use these models in practice.
 
-### In practice
+## In practice
 
 - Run every input through the workflow questions: What is it? Is it actionable? If so, what's the next action, and is it under two minutes?
 - Keep the five steps separate: sometimes only capture, sometimes only process, sometimes only review, mostly just do.
@@ -758,7 +758,7 @@ If you need more action, move down. People may be enthusiastic about a purpose (
 
 The last two chapters gave the basic models for the two most basic levels of life and work: the actions you take and the projects that generate them. The fundamentals: be responsible for collecting all your open loops, think each one through at the front end, and manage the results by organising, reviewing and acting. For anything you are committed to finishing, a natural planning process gets you from here to there, and using its five phases deliberately makes that faster and easier. You need no new skills: you already know how to write things down, clarify outcomes, decide next actions, categorise, review and choose intuitively. But knowing how is not the same as doing it, and most people need a coach to walk them through until the new style is embedded. That is Part Two.
 
-### In practice
+## In practice
 
 - When a project is on your mind, run the five phases: why, what would success look like, brainstorm, organise, next action.
 - Start any planning conversation with purpose, and test it: how will I know when this is off purpose?
@@ -869,7 +869,7 @@ Reference material is rarely urgent or strategic, so its management is usually a
 
 With time blocked, space set up and tools ready, one thing remains: **clear the decks** of other commitments for the session. If there is someone you must call, something your assistant must handle or something to check with your partner, do it now, or agree with yourself when you will and put a reminder where you cannot miss it. Your full attention must be free. Almost every client Allen coaches, despite blocking out the time and paying for it, arrives with something they must do before day's end that is not in any system ("I've got to call this client back today", "I need to check whether my spouse got tonight's tickets"). He sees it as a lack of awareness in our culture that so many sophisticated people ignore these obligations to their own minds. With that handled, it is time to gather all your open loops into one place.
 
-### In practice
+## In practice
 
 - Block out two uninterrupted days (or the biggest chunks you can) for the initial capture and processing; avoid evenings.
 - Set up a dedicated workspace with an in-tray, at work and an identical one at home, plus a portable kit for travel; do not share an in-tray.
@@ -1000,7 +1000,7 @@ Capturing is complete when you can easily see the outer edges of everything that
 
 Nothing should stay in "in" indefinitely, or it creeps back into your consciousness, since your mind knows you are not dealing with it. A major reason people resist collecting is that they have no good way to process and organise what they collect. That is the next chapter.
 
-### In practice
+## In practice
 
 - Gather every physical thing that is not supplies, reference, decoration or equipment (or is one of those but not as it should be) into "in", working round your desk, drawers, counters, cabinets, walls, shelves and floor, then other locations.
 - Represent anything too big with a dated note on a sheet of paper; stack overflow visibly next to the tray.
@@ -1143,7 +1143,7 @@ Following this chapter, you will have dumped a lot, filed a lot, done many two-m
 
 The last step in emptying "in" shifts from single actions to the bigger picture: your projects, meaning any outcome you are committed to that needs more than one action. Looking at the actions you have generated ("Call Frank about the car alarm", "E-mail Bernadette re: conference materials"), you will see that many belong to something bigger: after the call to Frank, something will remain about the car alarm; after the e-mail, something about the conference. That is the practical reason for defining projects so broadly: if the action will not complete the commitment, you need a stake in the ground until it is closed. So you need a **Projects list**, which may hold anything from "Give holiday party" to "Divest the software product line" to "Finalize compensation package". Its purpose is not to show priorities but to make sure every open loop has a placeholder. You probably have between thirty and a hundred projects. Make the list while processing or after setting up your action lists, but make it and maintain it: it is the key driver for reviewing where you are and where you want to be, and for week-to-week control.
 
-### In practice
+## In practice
 
 - Process "in" from the top, one item at a time, and never put anything back.
 - Do not confuse emergency scanning with processing; set aside time to go through everything in order.
@@ -1407,7 +1407,7 @@ Get comfortable creating and deleting checklists, ad hoc and permanent, and keep
 
 If you have now captured every open loop, clarified each one, and organised the results into a complete, current system of all your present and someday projects, you are ready for the next step: reflection.
 
-### In practice
+## In practice
 
 - Keep the seven categories (Projects, project support, calendar, Next Actions, Waiting For, reference, Someday/Maybe) strictly separate.
 - Put only the hard landscape on the calendar; sort other actions by context: Calls (with numbers), At Computer, Errands, At Office, At Home, Anywhere, an Agenda list per person and meeting, and a Read/Review tray.
@@ -1508,7 +1508,7 @@ Stay flexible and informal about goal setting. Software start-ups have made **ag
 
 That leads to the ultimate test of all this capturing, clarifying, organising and reflecting: it is 9:22 on Wednesday morning. What do you do?
 
-### In practice
+## In practice
 
 - Check your calendar (and tickler) first each day for the hard landscape, then the action lists for the context you are in.
 - Look at the relevant list at the relevant moment: Calls when you have a phone, someone's Agenda before you meet them, Errands before you go out.
@@ -1653,7 +1653,7 @@ At the very top are the ultimate questions: Why does your company exist? Why do 
 
 Take a few minutes now to jot informal notes about whatever occurred to you at these higher levels while reading. Then process them: decide whether you really want to move on each. If not, throw the note away or put it on Someday/Maybe or in a folder called something like "Dreams and Goals I Might Get Around to at Some Point". If you want to pursue this kind of future thinking more formally (drafting a new business plan with your partners, designing and writing out a dream life with your spouse, mapping your career for three years, or hiring a personal coach to lead you through it), put that outcome on your Projects list and decide the next action; then do it, delegate it or list it. With that done, you may turn to developing specific projects that are identified but not yet fleshed out, which needs a setup for vertical thinking: the subject of the next chapter.
 
-### In practice
+## In practice
 
 - Choose actions by context first, then time, then energy, then priority; sort your action lists by context so you never reconsider what you cannot do anyway.
 - Invent contexts that suit you (Before Trip, Creative Writing, Online, Brain Gone, Less Than 5-Minute).
@@ -1727,7 +1727,7 @@ At the high end is complex project-management software, used by organisations wi
 
 Just as your Next Actions lists must be current, so must your Projects list. With that done, give yourself a block of **one to three hours** to do as much vertical thinking about each project as you can: clear the decks, create a context, and think creatively about your projects, and you will be far ahead of most people. At the very least, as soon as possible, take the few projects that have most of your attention or interest and do some thinking, collecting and organising on them with whatever tools suit. Take them one at a time, top to bottom, asking what about each you want to know, capture or remember. You might mind-map on paper, make a file and drop the page in; add a few bullet headings as a note in your organiser; or start an outline in a document. The key is getting comfortable having and using your ideas, and building the habit of focusing your energy constructively on outcomes and open loops before you have to: turning advance worrying into advance thinking and planning.
 
-### In practice
+## In practice
 
 - Plan only the projects that still have your attention after their next action is set, or that keep generating ideas; give each a planning next action ("Draft ideas re X", "Organize Project X notes", set up a meeting, gather information).
 - Capture random project ideas wherever they strike and route them to the project's notes.
@@ -1804,7 +1804,7 @@ Organisations with no in-trays, or overflowing, long-unprocessed ones, suffer fr
 
 You cannot legislate personal systems; everyone needs their own way to deal with their stuff. But you can hold people accountable for outcomes and for tracking and managing everything that comes to them, and you can give them this information, so they have no excuse for letting things fall through the cracks. That does not mean everyone must do everything. Organisations need a culture in which it is acceptable that everyone has more to do than they can do, and wise to renegotiate agreements about what is not being done. That constant renegotiation with everyone involved, so they feel fine about what they are not doing, is real knowledge work at a sophisticated level, and it is nearly impossible without bulletproof capture: you cannot renegotiate an agreement you do not remember making, nor agreements that you and others have lost track of. A group that adopts the 100 percent capture standard sails a tight ship. That does not mean it is heading the right way, or is even the right ship, but the ship it is on sails with the most efficient energy it can.
 
-### In practice
+## In practice
 
 - Recognise that the guilt and anxiety about your stuff come from broken agreements with yourself, not from having too much to do.
 - Deal with every agreement in one of three ways: don't make it, complete it, or renegotiate it.
@@ -1878,7 +1878,7 @@ Perhaps the greatest benefit is a dramatic increase in your ability to make thin
 
 Asking "What's the next action?" undermines the victim mentality: it presupposes that change is possible and that there is something you can do. That built-in affirmation does more for your self-image than repeating "I am a powerful, effective person" a thousand times. Too much complaining in your culture? Next time someone moans, ask what the next action is. People only complain about things they assume could be better. If the situation can be changed, some action will change it; if not, it must be accepted as part of the landscape and built into strategy and tactics. Complaining shows an unwillingness either to risk acting on what can change or to plan around what cannot: a temporary, hollow self-validation. Allen sees people empower themselves every day as they learn the technique: more light in their eyes, a lighter step, a sparkle in their thinking. We are all already powerful, but deciding and managing the physical actions that move things forward exercises that power in a way that brings out the more positive side of our nature. When you start making things happen, you begin to believe you can, and that makes things happen.
 
-### In practice
+## In practice
 
 - Ask "What's the next action?" of everything on your lists and in your head; it usually takes about ten seconds.
 - Trace vague items back until you reach a real physical step ("Get a tune-up" becomes "E-mail Fred for info re: the garage").
@@ -1940,7 +1940,7 @@ Individuals are empowered as they move from complaint and victimhood to outcomes
 
 Asked how GTD can improve an organisation, Allen notes that all its principles apply to enterprises as much as individuals: capturing what has the group's attention, clarifying outcomes and actions, regularly reviewing status and new realities, and continually recalibrating and reallocating resources. But just as you cannot teach an organisation to read, you cannot "improve an organisation" with GTD as such. A knowledge-economy organisation needs people who can read, and can train and support that; it also needs people who have mastered getting things done. When a company makes that its expectation through training and modelling from the top down, the results can be profound.
 
-### In practice
+## In practice
 
 - For anything with your attention, ask: What does this mean to me? What do I want to be true about it? What's the next step?
 - Turn vague quality-of-life "shoulds" (time with your daughter, your health) into defined projects with next actions.
@@ -2035,7 +2035,7 @@ Each predicts certain outcomes on its own, but taken together as PsyCap they pre
 
 PsyCap also helps explain why groups that make GTD a cultural standard move up the food chain in how their organisation responds, interacts and produces. Whether or not PsyCap matures as a field, it is a good description of the mental, emotional, reflective and even physical benefits of GTD. Allen expects a steady stream of new findings to confirm what he and countless others have experienced: when everything potentially meaningful is captured, clarified, organised and reflected on, the more mature, elegant and intelligent part of us can show up, with results that cannot be beaten.
 
-### In practice
+## In practice
 
 - Trust recognition, not recall: put commitments where you will see them, and let your mind do the thinking it is good at.
 - You do not have to finish a commitment to free your mind of it; a decided next action in a trusted place is enough.
@@ -2140,7 +2140,7 @@ There are endless opportunities to add value with the right structure to relieve
 
 The path (fundamentals, an elevated integrated system, creative directional focus) is less strictly sequential than described: most people show bits of every level, and Allen has met novices with remarkably advanced moves. But for stress-free productivity as a whole, it takes a solid progression with no shortcuts. You cannot keep week-to-week control if your e-mail is chaos, and you are not free to engage with long-range planning or vision without a grip on the real inventory of your seventy-five projects. You are always involved in all these levels, consciously or not: appointments, projects, actions, goals and values, plus the commitments built into your work. Your mastery of GTD simply reflects the equanimity with which you engage them all: the unexpected e-mail with a major problem, Aunt Martha's birthday this week, a possible change in company strategy, the new cookware you realise you want, each handled quickly, smoothly and in the right context, leaving nothing on your mind but what is present.
 
-### In practice
+## In practice
 
 - Expect GTD to take years: as long as two years to integrate the basics fully.
 - When you fall off, get back on: empty your head on paper, clean up your lists, add new projects and next actions, and gather what leaked out.
@@ -2168,7 +2168,7 @@ Allen hopes you have begun to get more done with less effort and stress, tasted 
 
 The book closes by wishing you a great rest of your life. (An end page also advertises the company's training and coaching programmes, its certifications for GTD trainers and coaches, and its worldwide community of practice.)
 
-### In practice
+## In practice
 
 - Treat the book as a road map to return to whenever you lose your relaxed, focused state.
 - Set up the hardware: workstation, in-trays, reference files and a list tool you enjoy.
@@ -2234,7 +2234,7 @@ The book ends with a glossary of the method's vocabulary. In Allen's definitions
 | Work | Anything you are committed to accomplish that is unfinished |
 | Workflow | The sequence of activities that takes inputs and commitments from start to completion |
 
-### In practice
+## In practice
 
 - Use the glossary's distinctions to keep your categories clean: a project is a multistep outcome within a year, a next action is a physical step, someday/maybe is not yet committed.
 - Check any unclear item against "stuff": if you have not yet decided what it means and what to do, it still needs clarifying.

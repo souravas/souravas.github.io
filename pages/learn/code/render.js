@@ -376,7 +376,7 @@ const linesOf = (text, chars) => Math.max(1, Math.ceil(text.length / chars))
 function estimate(blocks, size, toc) {
   let h = toc.length ? 20 + 26 * linesOf(toc, size.tocChars) : 0
   for (const block of blocks) {
-    if (block.type === 'heading') h += block.level === 2 ? 44 : block.level === 3 ? 55 : 40
+    if (block.type === 'heading') h += block.level === 2 ? 45 : block.level === 3 ? 57 : 40
     else if (block.type === 'paragraph' || block.type === 'quote') h += 16 + size.line * linesOf(stripInline(block.text), size.chars)
     else if (block.type === 'list') {
       h += 10 + block.items.reduce((sum, item) => sum + 6 + size.line * linesOf(stripInline(item), size.itemChars), 0)
@@ -440,7 +440,7 @@ function renderDoc(doc, ctx) {
     html.push(`<section class="sec" data-id="${heading.id}" data-h="${h}" data-h-narrow="${narrow}"><h3 id="${heading.id}">${inline(heading.text, ctx)}</h3>${toc.html}`, ...parts, '</section>')
     current = null
   }
-  html.push(`<section class="doc" data-id="${doc.id}" data-name="${escapeHtml(doc.name)}">`)
+  html.push(`<section class="doc${doc.part ? ' part' : ''}" data-id="${doc.id}" data-name="${escapeHtml(doc.name)}">`)
   for (let i = 0; i < doc.blocks.length; i++) {
     const block = doc.blocks[i]
     if (block.type === 'heading' && block.level === 1) {
@@ -467,8 +467,32 @@ function renderDoc(doc, ctx) {
 function renderSections(docs) {
   return docs.map(({ doc, groups }) => {
     const items = groups.map(({ id, title }) => `<li><a href="#${id}">${escapeHtml(title)}</a></li>`).join('')
-    return `<section><h2><a href="#${doc.id}">${escapeHtml(doc.name)}</a></h2><ol>${items}</ol></section>`
+    const list = items && `<ol>${items}</ol>`
+    return `<section${doc.part ? ' class="part"' : ''}><h2><a href="#${doc.id}">${escapeHtml(doc.name)}</a></h2>${list}</section>`
   }).join('\n')
+}
+
+/* ---------- Reading time ----------
+   Prose, lists and tables at 240 words a minute, an unhurried reader's
+   pace. Code and diagrams are left out: nobody reads those by the word. */
+const WORDS_A_MINUTE = 240
+
+const textOf = (block) => {
+  if (block.type === 'list') return block.items.join(' ')
+  if (block.type === 'table') return [block.header, ...block.rows].flat().join(' ')
+  return block.text ?? ''
+}
+
+const wordsIn = (blocks) =>
+  blocks.reduce((sum, block) => sum + stripInline(textOf(block)).split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length, 0)
+
+const minutes = (words) => `${Math.max(1, Math.round(words / WORDS_A_MINUTE))} min`
+
+// "25 min", or from an hour up, to the nearest half: "3½ hours".
+function readingTime(words) {
+  const halves = Math.round(words / WORDS_A_MINUTE / 30)
+  if (halves < 2) return minutes(words)
+  return `${Math.floor(halves / 2)}${halves % 2 ? '½' : ''} ${halves === 2 ? 'hour' : 'hours'}`
 }
 
 /* ---------- The page ---------- */
@@ -487,19 +511,45 @@ export function renderDocs(sources, { warn = () => {} } = {}) {
   return renderReferences(docs, { warn, rename: docName })
 }
 
+// A note's blocks, without its front matter.
+const noteBlocks = (source) =>
+  parseBlocks(source.replace(/\r\n?/g, '\n').replace(/^\uFEFF?---\n[\s\S]*?\n---(?=\n|$)/, '').split('\n'))
+
+// How long a note takes to read: "3 hours". Each note is counted once,
+// since every page of a build asks for the whole shelf (findBooks).
+const times = new Map()
+export function noteTime(source) {
+  if (!times.has(source)) times.set(source, readingTime(wordsIn(noteBlocks(source))))
+  return times.get(source)
+}
+
+// A book's parts are top-level headings like its chapters, and divide
+// them: "Part One: …" and the like, or a heading with no name for itself
+// that leads straight into a numbered chapter ("The 1st Law: Make It
+// Obvious", then "4. …"). Either way it has no topics of its own, and
+// what opens a book, such as its introduction, is not a part of it.
+const NUMBERED = /^\d/
+const PART = /^(?:Part|Section|Week) \S+:/
+const OPENING = /^(?:Author's Note|Foreword|Introduction|Manifesto|Preface|Prologue|The Beginning)\b/
+const isPart = (doc, next) =>
+  !doc.blocks.some((block) => block.type === 'heading' && block.level === 2) &&
+  (PART.test(doc.name) || (NUMBERED.test(next?.name ?? '') && !NUMBERED.test(doc.name) && !OPENING.test(doc.name)))
+
 // In one note, each top-level heading is a module. Its topics use the
 // same layout as the sections of a /code document.
 export function renderNotebook(source, { file, warn = () => {}, renderDiagram }) {
-  const text = source.replace(/\r\n?/g, '\n').replace(/^\uFEFF?---\n[\s\S]*?\n---(?=\n|$)/, '')
   const docs = []
-  for (const block of parseBlocks(text.split('\n'))) {
+  for (const block of noteBlocks(source)) {
     if (block.type === 'heading' && block.level === 1) {
       docs.push({ file, id: slug(block.raw), name: stripInline(block.text), blocks: [] })
     }
     if (!docs.length) throw new Error(`${file}: the note must begin with a module heading`)
     docs.at(-1).blocks.push(block)
   }
+  docs.forEach((doc, i) => { doc.part = isPart(doc, docs[i + 1]) })
   const page = renderReferences(docs, { warn, rename: (s) => s, renderDiagram })
-  const items = docs.map(({ id, name }) => `<li><a href="#${id}">${escapeHtml(name)}</a></li>`)
+  const items = docs.map(({ id, name, part, blocks }) => part
+    ? `<li class="part"><a href="#${id}">${escapeHtml(name)}</a></li>`
+    : `<li><a href="#${id}">${escapeHtml(name)} <span class="minutes">${minutes(wordsIn(blocks))}</span></a></li>`)
   return { ...page, contents: `<ul class="toc">${items.join('')}</ul>` }
 }

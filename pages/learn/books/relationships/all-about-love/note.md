@@ -76,7 +76,7 @@ Her conclusion is that we cannot go back, only forward. We can find the love we 
 
 Coming out of that trance, she found that the world around her was no longer open to love: everywhere she heard people describe lovelessness as normal. She feels the nation's turning away from love as sharply as she felt love's abandonment as a girl, and she warns that the turning risks a spiritual wilderness with no way home. She writes to bear witness to that danger and to call for a return to love, which she presents as redemptive and life-giving.
 
-### In practice
+## In practice
 
 - Notice whether your search for love is really a search for a lost childhood love; you cannot recover that, only move forward.
 - Let yourself grieve old losses fully so the grief stops blocking love in the present.
@@ -130,7 +130,7 @@ Everywhere we are told love matters and everywhere we see it fail: in politics, 
 
 Only love heals old wounds, but deep wounds close the heart so that we cannot give or receive love. To open it, we must admit how little we know about love in theory and practice, and face the fact that much of what we were taught makes no sense in daily life. hooks calls the book a meditation on the practice of love in everyday life and on what a culture would need for love to be felt everywhere. It promises new, hopeful ways of thinking about loving, and what we must do to love again.
 
-### In practice
+## In practice
 
 - Notice cynicism about love in yourself and others as a sign of disappointment, not wisdom.
 - Talk about love openly and seriously, including about not feeling loved enough, and expect some discomfort in the people around you.
@@ -202,7 +202,7 @@ Thinking of love as an action rather than a feeling makes anyone who uses the wo
 
 Definitions feed the imagination, hooks concludes, and what we cannot imagine cannot come into being. A good definition marks where we start and where we want to end, and lets us draw the map for the journey toward love.
 
-### In practice
+## In practice
 
 - Use a working definition: love is choosing to act for your own or another's spiritual growth. Test relationships against it, not against how strong the feeling is.
 - Check whether a relationship has all the ingredients (care, affection, recognition, respect, commitment, trust, honest communication) or only care and affection.
@@ -280,7 +280,7 @@ Without a second adult, hooks thinks the conflict would have lasted longer and c
 
 Until loving parenting is visible everywhere, many will go on believing discipline needs punishment and that harsh punishment is acceptable. Because children naturally give and return affection, people assume they already know how to love. The will to love is present in young children, hooks says, but they still need adults to guide them in its ways. Loving children means showing by every action that they are not property, that they have rights, and that we respect and uphold them. Without justice there is no love.
 
-### In practice
+## In practice
 
 - Never tell a child that hurting them is love; the lesson confuses them about love for life.
 - Discipline with boundaries set in advance, mild consequences such as time-outs or lost privileges, and the aim of self-discipline; avoid hitting, pinching and humiliation.
@@ -375,7 +375,7 @@ Early feminists spoke of wanting to know and love men as they really are, to be 
 
 The wounded child in many men is a boy silenced by paternal sadism and a patriarchal world when he first spoke his truth; the wounded child in many women is a girl taught to become something other than herself and deny her feelings to please others. When men and women punish each other for telling the truth, they reinforce the idea that lies are better. Loving means willingly hearing each other's truth and affirming the value of telling it. Lies may make people feel better, but they do not help anyone know love.
 
-### In practice
+## In practice
 
 - Stop the small reflexive lies; when the truth would hurt needlessly, decline or stay kind rather than invent a story.
 - Tell the truth judiciously: honestly, but in a positive and caring way.
@@ -470,7 +470,7 @@ One of the best guides is to **give yourself the love you dream of receiving fro
 
 Ideally we would learn self-love as children and grow up secure in our worth, spreading love. If we did not, there is still hope: hooks says the light of love is always in us, however faint, waiting to be rekindled.
 
-### In practice
+## In practice
 
 - Treat self-love as a skill: apply care, commitment, trust, knowledge, responsibility and respect to yourself.
 - Examine where your sense of worthlessness came from if it helps, but do not get stuck retelling the story; move on to building new habits of thought.
@@ -549,7 +549,7 @@ She began speaking openly when she saw her students' despair: their hopelessness
 
 hooks's belief that God is love, that love is everything and our true destiny, sustains her, and she affirms it daily through meditation, prayer, contemplation, service, worship and loving-kindness. Sharon Salzberg, introducing *Lovingkindness*, notes that the Buddha called spiritual practice the liberation of the heart, which is love, and that practice overcomes isolation and reveals the radiant, joyful heart within each person. Everyone needs to attend to the needs of their spirit, and that connection calls us to awaken to love. A passage in John says whoever does not know love remains in death. hooks's conclusion: **all awakening to love is spiritual awakening.**
 
-### In practice
+## In practice
 
 - Notice when you shop or consume to fill an emptiness that is really a hunger for love.
 - Judge a spiritual teaching by whether it leads to love and community, not only to personal improvement or prosperity.
@@ -639,7 +639,7 @@ hooks likes small towns because they are most often where a love ethic's basic p
 
 Living by a love ethic (showing care, respect, knowledge, integrity and the will to cooperate) takes courage. Facing our fears is one way of embracing love; the fear may not vanish, but it will no longer stand in the way. Those who have embraced a love ethic know that when they let their light shine, they draw and are drawn to others who carry light. We are not alone.
 
-### In practice
+## In practice
 
 - Let love shape practical choices: whom you work with, where you live, how much you give to relationships, how you weigh loyalty against career.
 - Count yourself among the people who change, not among those who say change is impossible.
@@ -754,7 +754,7 @@ Everyone is vulnerable to greed, even people committed to a love ethic, and well
 
 All these show respect and gratitude for life. Valuing **delayed gratification** and taking responsibility for our actions simplifies our emotional world: living simply makes loving simple. It is how we learn compassion and affirm daily our connection to a world community.
 
-### In practice
+## In practice
 
 - When you feel the urge to buy, ask whether you are trying to fill an emotional lack with things.
 - Expect love to take time and work; distrust the wish for instant, effortless gratification in relationships.
@@ -845,7 +845,7 @@ We can also bring our families into greater community. hooks suggested her broth
 
 Healing family wounds strengthens community, and that loving practice lays the ground for building community with strangers. The love made in community stays with us wherever we go and turns any place into a place where we return to love.
 
-### In practice
+## In practice
 
 - Build a life within a circle of love: extended family, friends and neighbours, not only a couple or nuclear family.
 - Be an enlightened witness for a child in a troubled family: a steady, kind adult who shows another way.
@@ -956,7 +956,7 @@ Through giving to each other we learn **mutuality**. To heal the gender war root
 
 Giving heals the spirit, and spiritual traditions tell those who want love to give gifts. Love is an action, a participatory emotion; whether loving ourselves or others, we must move beyond feeling to make love real, which is why it helps to see love as a **practice**. Acting, we need not feel inadequate or powerless: there are concrete steps. We learn to communicate, to be still and listen to our hearts' needs, to listen to others, and to learn compassion by hearing the pain as well as the joy of those we love. The path is not arduous or hidden, but we must choose the first step, and if we do not know the way, there is always a loving, open-minded person able to show us.
 
-### In practice
+## In practice
 
 - Notice whether you are choosing partners who resemble a parent who failed you, hoping they will give what that parent didn't.
 - Ask honestly whether you, or your partner, are using care or withholding to keep control; love cannot win where either wants power.
@@ -1073,7 +1073,7 @@ Loving fully and deeply puts us at risk because love changes us utterly. Merton 
 
 Romantic love offers a unique chance to be transformed in a welcoming, celebratory atmosphere. Without "falling in love," we can recognise the mysterious connection between our soul and another's as love calling us back to our true selves. That intense connection makes us bold, and if we use it as a catalyst for choosing and committing to love, we can give and receive a love that lasts, a love the Song of Songs calls stronger than death.
 
-### In practice
+## In practice
 
 - Replace "falling in love" with choosing to love; treat the click as a possible beginning, not proof.
 - Write down what you want in a partner, check honestly whether you could give it, and compare the list with whom you have actually chosen.
@@ -1173,7 +1173,7 @@ When we live in the present and accept that death is always with us, not only at
 
 Accepting death with love means accepting the unexpected and what we cannot control. Love lets us **surrender**: we need not be endlessly anxious about whether we will reach our goals, because death reminds us our plans are temporary. Learning to love, we learn to accept change, without which we cannot grow, and our will to grow in spirit and truth is how we stand before life and death, ready to choose life.
 
-### In practice
+## In practice
 
 - Notice how much violent death you consume as entertainment and how it feeds fear of strangers; question fear that has no real basis.
 - Befriend death: talk about it openly with the dying and the living, without treating it as morbid.
@@ -1254,7 +1254,7 @@ To return to love and know perfect love, **we surrender the will to power**, whi
 
 As we become more aware of how we are seduced away from love and from the knowledge that love heals, our anguish grows, but so does our yearning. **The space of our lack is also the space of possibility**: in yearning we make ourselves ready to receive the love that is coming, as gift, as promise, as paradise on earth.
 
-### In practice
+## In practice
 
 - Remember your past mindfully, aiming to see it in a new way rather than relive it; decide what the mark of your suffering will become.
 - Make the first choice to heal yourself: admit your brokenness and open yourself to help.
@@ -1337,7 +1337,7 @@ As a girl, hooks lay in her attic bed talking endlessly with divine spirit about
 
 Seeing all the ways fear keeps us from love is challenging. Afraid that trusting love's truths will lead to more betrayal, we hold back even when our hearts are full of longing. **Being loving does not mean we will not be betrayed; love helps us face betrayal without losing heart**, and renews our spirit so we can love again. However hard our lot, to choose love over lovelessness we can listen to the voices of hope speaking to our hearts, the voices of angels. When angels speak of love, hooks concludes, they say that only by loving do we enter an earthly paradise, that paradise is our home, and that **love is our true destiny**.
 
-### In practice
+## In practice
 
 - Look for your earthly angels and enlightened witnesses (mentors, authors, a kind stranger), and be one for someone else, especially a struggling child.
 - Expect love to bring work and growth, not an end to difficulty; let it strengthen you for the hard journeys still ahead.

@@ -93,7 +93,7 @@ That experience converted her. She devoted herself to learning and practising sm
 
 Her claim is that conversation skills have a ripple effect: they bring new people into your circle, turn dreaded events into enjoyable ones and open doors to opportunities you could not have planned. She closes with a coda: Rex died young in a car accident in Mexico. The risk of starting a conversation with a stranger, she observes, is tiny next to the everyday risk of driving, and she is glad she crossed the room to become part of his life.
 
-### In practice
+## In practice
 
 - Assume that people who don't approach you are probably shy, not judging you; go to them.
 - Treat conversation as a skill you can learn by watching good mixers and copying them.
@@ -114,7 +114,7 @@ Before the chapters, Fine gives a seven-question yes-or-no worksheet. Answering 
 
 Mastering small talk, Fine promises, will help you build business, make friends, network better, get dates and land jobs.
 
-### In practice
+## In practice
 
 - Take the seven questions honestly now, and again after working through the book.
 - Each "no" points to a chapter to focus on: starting conversations (Chapter 3), keeping them going (Chapters 4 to 7), networking (Chapter 12).
@@ -176,7 +176,7 @@ Beyond selling, small talk helps in three more places:
 
 Fine is honest about the limits. You may never love networking events or cocktail parties; she herself would often rather stay home with a book than walk into a room of strangers, and mingling takes effort. But many events are unavoidable, so it makes sense to be good at them. Better conversation skills, she says, strengthen leadership, ease social anxiety, raise confidence and lead to new friendships, and you might even come to enjoy small talk.
 
-### In practice
+## In practice
 
 - Take the risk: make the first move with strangers rather than waiting to be approached.
 - Assume the burden: you supply topics, remember names, make introductions and fill silences.
@@ -313,7 +313,7 @@ Fifty questions for any setting, in the book's order, paraphrased:
 49. What is your ideal weather, and why?
 50. How did you learn a particular skill, such as skiing, drywalling or playing the piano?
 
-### In practice
+## In practice
 
 - Replace the childhood rules: talk to strangers in safe settings, introduce yourself, speak up, and go after what you want.
 - At any gathering, find the person standing alone and include them.
@@ -363,7 +363,7 @@ Give your own name when you greet someone, even someone you have met before who 
 
 Her husband, a periodontist, shows why. Patients often recognise him in public and start talking without saying who they are; he has no idea, feels awkward, and can't introduce Fine because he can't get past the introductions. Never assume someone who sees you rarely will remember your name, especially out of context. You will remember the estate agent who spent a Sunday showing you houses far more easily than she will remember you in a tracksuit at a petrol station. Offer your name when you say hello.
 
-### In practice
+## In practice
 
 - Be the first to smile, make eye contact and say hello; practise on ten passers-by in a mall until it is easy.
 - Ask "What's *your* name?", stressing *your*, and look the person in the eye.
@@ -437,7 +437,7 @@ Joining a group of five or more is harder still, since such groups are settled a
 - **Ease in by showing you've been listening.** Watch for signs of welcome: someone asking your opinion, or people physically moving to make room.
 - **Agree first, or at least acknowledge the speaker.** Hold back strong or contrary opinions until the group has warmed to you. Come on too strong too soon and they will resent the intrusion and break up, leaving you to start again with someone you haven't just offended.
 
-### In practice
+## In practice
 
 - On entering a room, scan for the person alone and approach them first.
 - Never leave a remark on its own: add a question that invites an answer.
@@ -562,7 +562,7 @@ Her cautionary tale: in a hurry at a FedEx office, she admired the beautiful han
 
 Fine ends with a quick self-test: can you recall five reliable business questions? Can you name six sources of free information? Look around wherever you are right now: what could you talk about? You get good at small talk the way you get good at anything, by practice, and it is easier than school geometry.
 
-### In practice
+## In practice
 
 - Ask open-ended questions ("Tell me about…", "How did you…?") and let the other person choose how much to say.
 - Treat "Fine", "Good" and "Busy" as the start, not the end: ask one more question.
@@ -702,7 +702,7 @@ Visual and verbal cues are worthless if you haven't actually followed the conver
 
 Listening while the other person speaks is not optional but a basic courtesy, and failing at it can damage a relationship. If you are too bored or distracted to stay with it, leave the conversation gracefully (Chapter 10 shows how) rather than embarrass your partner by showing your boredom.
 
-### In practice
+## In practice
 
 - Keep your eyes on the speaker even in a group; if you must watch the door, say why.
 - If eye contact is hard, look between the eyes.
@@ -868,7 +868,7 @@ Halfway through, Fine asks you to take stock by retaking the opening quiz, answe
 
 Most people, like her, still have work to do, because changing habits takes effort. Her method: write down one statement you want to master, focus on it until it feels comfortable, then move on to the next. And a simple rule with big rewards: **start conversations with at least three new people every week**, in the supermarket queue, before a meeting starts, with your next-door neighbour. Comfort comes with steady practice.
 
-### In practice
+## In practice
 
 - Spend two minutes in the car before any event choosing questions that fit the people and the occasion.
 - Carry a few jump starters for group tables, and a crib sheet if you need one.
@@ -908,7 +908,7 @@ Fine's list, paraphrased, with what is wrong with each phrase and what to say in
 
 Her closing thought: our words reveal who we are, so choose words that show the strength inside you.
 
-### In practice
+## In practice
 
 - Swap "try", "if" and "I'll have to" for firm commitments: what you *will* do, and by when.
 - Say what you can do, not what you can't.
@@ -1006,7 +1006,7 @@ Acknowledge that what the person said matters. Unsolicited advice is unwelcome a
 
 These eight can drain the life from any conversation; lesser offenders commit misdemeanours that hurt but don't kill, and you already have the skills for those. Everyone has a record, Fine says (hers is interrupting), so watch for your own crimes. And even with a clean record you will meet offenders you can't reform, so you need escape routes ready: the subject of the next chapter.
 
-### In practice
+## In practice
 
 - Ask open questions and share something yourself, so you never interrogate; help a nervous questioner by taking the ball.
 - Redirect braggarts to general topics or your own news rather than competing.
@@ -1125,7 +1125,7 @@ Before you leave a conversation, know where you're heading. It needn't be anothe
 
 The way you leave is what people remember. None of this is complicated, Fine says, but common sense isn't common practice, so practise exits until you can leave comfortably in a variety of ways. The confidence that brings will make you a more inviting person to talk to.
 
-### In practice
+## In practice
 
 - Before leaving, return to the topic that connected you, then thank them and go.
 - Give an honest reason focused on your own agenda; never invent an excuse.
@@ -1195,7 +1195,7 @@ Paraphrased, in the book's order:
 49. Watch for signs that your listener is bored or losing interest.
 50. Prepare in advance for every social or business event.
 
-### In practice
+## In practice
 
 - Reread this list in the car before any event, and pick two or three items to focus on that day.
 - Note the tips not covered at length elsewhere: tell stories point first, use "I" for your own feelings, keep a short answer ready for "What do you do?", and follow up on things people told you last time.
@@ -1231,7 +1231,7 @@ Fine's list for professionals, paraphrased:
 
 Every encounter carries some risk, Fine concludes, but if you keep seeking out new people and showing interest in them, you will make friends and have lively conversations.
 
-### In practice
+## In practice
 
 - Before a business event, prepare three topics and a couple of exit lines.
 - Open with "What brought you here?" rather than rapid-fire personal questions.
@@ -1351,7 +1351,7 @@ Being comfortable and confident in conversation is how you thrive as a single pe
 
 Fine's own ending: twelve years earlier, her friend Karen Thomas announced at their book club that she had someone in mind for Fine to meet: her periodontist, Steve, who became Fine's husband. So **ask to be set up**, ask friends to keep you in mind, and never dismiss someone for not being your type: they might become a friend who introduces you to your future partner.
 
-### In practice
+## In practice
 
 - Treat singles events as networking: you are there to connect, not to be judged.
 - Pause in the doorway, then pretend you're invisible while you get your bearings; open with a remark about the situation.
@@ -1389,7 +1389,7 @@ Fine illustrates the feel-good factor in her talks with two print shops. Looking
 
 Whatever your goal (a new job, a bigger practice, more listings, more billable hours, more clients, more referrals), Fine concludes, attend to the feel-good factor and success follows.
 
-### In practice
+## In practice
 
 - Open and close every business conversation with small talk.
 - When a client is upset, acknowledge the frustration before anything else; don't prove them wrong.
@@ -1427,7 +1427,7 @@ Paraphrased:
 9. Which holiday is your favourite, and why?
 10. What's coming up for you in the new year?
 
-### In practice
+## In practice
 
 - Avoid questions that assume someone's marriage, children, employer or religion.
 - Lead with the connection to the host and the season, then ask about traditions and plans.
@@ -1462,7 +1462,7 @@ Fake it for a while, she says, until it becomes second nature, and steady practi
 
 The book closes by reprinting the opening worksheet for the reader to retake over the following weeks and months. It is the same seven questions as at the start (see [[#Winning at Small Talk: a self-check|the self-check]]), slightly widened for social life: helping contacts now includes setting someone up on a date, and the events question counts functions where you might make friends or find romance as well as meet people in your field.
 
-### In practice
+## In practice
 
 - Drop the label "shy" or "bad at small talk"; treat conversation as a skill you now have.
 - Practise in widening circles: family and friends, then colleagues, then strangers.

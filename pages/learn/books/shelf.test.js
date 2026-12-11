@@ -45,7 +45,7 @@ test("books are found by category and title, each at /books/<folder>/", () => {
   try {
     const books = findBooks(dir, "base");
     assert.deepEqual(books.map(({ category, title }) => `${category}: ${title}`), ["habits: Atomic Habits", "social: Platonic", "social: Talk"]);
-    assert.deepEqual(books[2], { ...TALK, category: "social", slug: "talk", route: "books/talk", dir: "base/social/talk" });
+    assert.deepEqual(books[2], { ...TALK, time: "1 min", category: "social", slug: "talk", route: "books/talk", dir: "base/social/talk" });
   } finally {
     rmSync(dir, { recursive: true });
   }
@@ -69,14 +69,14 @@ test("a book needs its stub, a folder name fit for a URL, and a route of its own
 
 test("the shelf groups books under their category, escaped", () => {
   const books = [
-    { ...TALK, title: "Me & You", category: "personal-finance", slug: "me-and-you" },
-    { ...TALK, category: "social", slug: "talk" },
+    { ...TALK, time: "2 hours", title: "Me & You", category: "personal-finance", slug: "me-and-you" },
+    { ...TALK, time: "3½ hours", category: "social", slug: "talk" },
   ];
   const html = renderShelf(books);
   assert.match(html, /<h2 id="personal-finance">Personal Finance<\/h2>/);
   assert.match(html, /<a class="resource" href="\/books\/talk\/">/);
   assert.match(html, /<h3>Me &amp; You<\/h3>/);
-  assert.match(html, /Alison Wood Brooks · 2025/);
+  assert.match(html, /Alison Wood Brooks · 2025 · 3½ hours<span class="read" data-read="\/books\/talk\/"><\/span>/);
   assert.equal(categoryName("social"), "Social");
   assert.match(renderShelf([]), /No book summaries yet/);
 });

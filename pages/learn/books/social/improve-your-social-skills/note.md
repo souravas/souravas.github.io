@@ -144,7 +144,7 @@ The book aims to give the reader a solid foundation for deep, authentic relation
 
 Fulfilling relationships always rest on **mutual trust and respect**. Manipulating someone disrespects them and destroys their trust once they find out, which they eventually will; deceit can win the short term but never the intimacy you are actually after. Nor do you need it. The book's philosophy is that you do not have to change who you are to be liked: let people really know you, and strong friendships follow. Poor social skills make it hard to have the interactions that let others know you; learning the skills lets your real self show.
 
-### In practice
+## In practice
 
 - Write down your answers to "Where am I?" and "Where am I going?", including one short-term and one long-term goal, and reread them every few weeks.
 - Work through the guide in order, a section or two a day, and practise each lesson the same day.
@@ -221,7 +221,7 @@ The danger is a mismatch between words and body. You have had a long, hard day, 
 
 The cure is **self-awareness**: notice what your body is saying so that it and your words say the same thing. This is not about hiding deception; if your words are untrue, change the words, because relationships built on deceit never satisfy. Instead, express the message that is both true and most important. Tired but caring about your friend, the important truth is "I care about you", not "I'm tired". Nervous but excited to meet someone, it is "I'm glad to meet you", not "I'm nervous", because your wish to make a friend runs deeper than your nerves. Making your body carry the most important message is not deception. Use the comfort and discomfort lists on yourself: mute your discomfort signals and broadcast comfort ones.
 
-### In practice
+## In practice
 
 - In every conversation, check occasionally: green light or red light? Relax on green; look for the cause on red.
 - Learn the signals one or two at a time with the TV exercise until you can spot the whole list.
@@ -310,7 +310,7 @@ The chapter ends with a bonus list:
 9. **When stuck, tell a story from your life** that connects to something said earlier.
 10. **Practise daily.** Conversation is a skill like any other; aim to do one thing each day to improve it, such as reading a conversation book, talking to a friend or going to a social event.
 
-### In practice
+## In practice
 
 - Before you finish speaking, check: did that hold an invitation or an inspiration? If neither, add one.
 - Turn closed questions into open ones ("What did you do…?", "What's it like…?").
@@ -370,7 +370,7 @@ Flow matters as much in groups, but your role changes. One to one, you made sure
 
 Knowing the source makes the right response obvious, and frees you to enjoy groups.
 
-### In practice
+## In practice
 
 - On entering a room, pause, scan, and sort groups into open and closed before moving.
 - Approach lone people who face the room, pairs angled outward, horseshoes and groups around public spaces; leave tight circles alone.
@@ -428,7 +428,7 @@ Energy is not mood. A lottery winner might leap up and run around the room or le
 
 Monitoring others' energy makes connection easier and also exercises your empathy in general: you understand people better, have fewer conflicts and build better relationships.
 
-### In practice
+## In practice
 
 - For a day, name each emotion you feel and trace it below its surface cause; keep notes to spot patterns.
 - Answer the four questions about your own emotions, and talk to someone you trust (or a counselor) where the answer is no.
@@ -478,7 +478,7 @@ This takes practice; five rules speed it up:
 4. **Be ready for it not to become a friendship.** Usually you part ways afterwards; a great chat with your waiter still leaves you customer and waiter, roles that are hard to leave. That is fine: you learned about someone, shared something of yourself, practised your skills and built confidence.
 5. **Make it part of everyday life.** Seek these connections whenever you can, and forgettable, superficial exchanges become meaningful, and some strangers become friends.
 
-### In practice
+## In practice
 
 - List your real passions, then search "[passion] + [city]", Meetup and your city's subreddit for groups around them.
 - Ask two friends what groups they go to, and whether you could come along.
@@ -526,7 +526,7 @@ A new friendship is like a flower that wilts with too much water or too little. 
 
 Having friends is a great joy, but Wendler holds that being a great friend to others brings far more.
 
-### In practice
+## In practice
 
 - Run your acquaintances through the three questions and pick two or three promising people.
 - Invite one of them to something outside your usual context this week, chosen to suit you both and to allow talk.
@@ -630,7 +630,7 @@ He concluded that part of her wanted the victim identity and the power her pain 
 
 One "no" suggests you should make self-care a priority; many mean you will burn out unless you change. Nobody needs you to be a superhero, and a burnt-out helper helps no one. Your life matters too, and your friend wants you to be happy even when they are not.
 
-### In practice
+## In practice
 
 - When a friend shares a problem, listen first: reflect back what you hear, ask how they feel, and resist fixing, comparing or minimising.
 - Replace "let me know if you need anything" with one concrete offer from the list.
@@ -725,7 +725,7 @@ Wendler's own rule of thumb is cuddling only once dating, kissing only once boyf
 
 **Living your love story.** The chapter offers no tricks to make people fall in love, no pickup lines and no secret signs of interest, because love is not about tricks. It is about finding a place where you need nothing but to be yourself, with someone who loves you for who you are rather than what you can do for them. You reach it through commitment to a healthy relationship and the knowledge of how to get there. You will be offered shortcuts and the chance to trade your partner's long-term good for short-term pleasure; choose interdependence over selfishness and the slow, steady path over the 1,000-degree turkey, aiming to be able to say you did all you could to make your partner happy and help them grow into who they were meant to be. It takes more work at first, and repays it with a lifetime of joy and intimacy.
 
-### In practice
+## In practice
 
 - Learn the warning signs of abuse, for yourself and your friends.
 - Test any relationship against the three principles: freedom and acceptance, lives outside it, and shared selflessness.
@@ -803,7 +803,7 @@ And as ever, a detail that doesn't serve the story's point can go.
 
 Once confident, practise in conversation: look for chances to share a relevant story, start with short ones of thirty seconds or less, and lengthen them as you succeed. Consistency matters; once a month will not improve you, so build in several chances each week.
 
-### In practice
+## In practice
 
 - Before any story longer than thirty seconds, give a hook, and switch stories if nobody bites.
 - Decide the story's point (funny, exciting, touching) and cut every detail that doesn't serve it.
@@ -918,7 +918,7 @@ The upside (a new friend) far outweighs the downside (ten awkward minutes), so s
 
 Growth is scary, but it happens a step at a time, and one small step, though scary, is doable. In the film *We Bought a Zoo*, Matt Damon's character says that sometimes all you need is twenty seconds of insane courage, and twenty seconds is doable. Only you know what yours looks like: saying yes to an invitation, booking a first counselling appointment, or spending twenty seconds telling yourself the truth and urging yourself not to give up. Take a deep breath and be wildly brave for twenty seconds. You will find that it can be done and repeated, and that enough twenty-second bursts add up to a life of courage.
 
-### In practice
+## In practice
 
 - Aim for 1% better each day: one avoided conversation had, one invitation accepted, ten minutes of study.
 - Start a ten-minutes-for-ten-days challenge today, then repeat it.

@@ -108,7 +108,7 @@ After two opening chapters on the process of working on social problems, the boo
 
 The sections build on each other (anxiety makes conversation hard, and weak conversation makes friendship hard), but they can be read in any order. If your confidence and conversation are already fine, the friendship section may give the quickest gains.
 
-### In practice
+## In practice
 
 - Treat your social difficulties as a gap in skills and confidence, not a flaw in your character: common, and fixable at any age.
 - Decide what socially happy means for you (many friends or a few close ones) and aim for that rather than for popularity.
@@ -217,7 +217,7 @@ The process has a first, frustrating phase and a later, smoother one, when pract
 
 Where it fits, the book points out when a counsellor or support group could help. Some challenges are too hard to handle alone, and seeing a professional is not a shameful last resort for the "broken"; it is a way to get knowledgeable people on your side. Colleges often offer free counselling, and many communities have affordable mental health agencies.
 
-### In practice
+## In practice
 
 - Sort your traits into clear problems to fix and acceptable differences to keep, and decide case by case where a small compromise is worth it.
 - Measure success by whether you meet your own goals, not by flawless interactions: three friends from ten invitations is a win.
@@ -311,7 +311,7 @@ A common worry is having to change too much and sell out. MacLeod takes four ver
 
 **"I was bullied into this. Society and the bullies should change, not me."** If you were picked on for acceptable differences like your interests, you should not have to change those. But if the bullying left you with social problems that clearly harm your life, you probably do want to get rid of them. It is unjust, yet still yours to deal with, and refusing because it is unfair only holds you back. MacLeod compares it to being shot in the leg by a stranger who jumps out from behind a corner: not your fault, certainly unfair, the shooter certainly a terrible person, and you still have a wound that needs treating. You cannot make the world change; you can only work on yourself.
 
-### In practice
+## In practice
 
 - When you feel drained mid-event, try food, caffeine, a short break or throwing yourself into a livelier conversation before giving up; over time, stretch your stays by half an hour at a time.
 - Turn vague longings into specific goals, then act on just the next small step.
@@ -440,7 +440,7 @@ Some insecure people hide it completely, but often it leaks out:
 
 These four problems need to be tackled directly, and some work on them should come before working on conversation or your social life. Building conversation and friend-making skills can indirectly raise confidence (unless those skills are already fine and shyness simply blocks them). But MacLeod warns that practising socially without first addressing the thinking at the root of shyness and anxiety can leave you worse off: you will still see situations as dangerous and high-stakes, and when something goes wrong you may draw false, crushing conclusions about yourself and your chances. Your thinking need not be flawless before you start, only good enough not to sabotage you.
 
-### In practice
+## In practice
 
 - Identify which of the four problems affect you (shyness, anxiety, insecurity, discouragement) and in which situations.
 - List the ways you avoid, including subtle ones: excuses, procrastination, bailing early, staying silent in groups.
@@ -507,7 +507,7 @@ Mild to moderate shyness or anxiety can usually be handled with the self-help ap
 
 **Medication** is another option to discuss with a physician or psychiatrist. It dampens anxiety's physical symptoms but not its psychological causes, so it should be combined with psychological treatment; its value is that it can lower symptoms enough for you to carry out a plan you would otherwise be too nervous for. Many take it short-term; a smaller number stay on it because they were born with an overly high anxiety level and it lets them function better. Wariness is reasonable: side effects happen, and finding the right drug and dose can take experimentation. But in severe cases it can make the difference, so consider it if a professional recommends it.
 
-### In practice
+## In practice
 
 - Drop the goal of eliminating discomfort; aim to function and enjoy yourself while nervous.
 - Go to events you value even when anxious, and judge them by whether you went, not by how calm you felt.
@@ -701,7 +701,7 @@ You can build this ability through **mindful meditation**. The aim is not relaxa
 
 Try to meditate daily, and if you like gradually lengthen sessions toward about an hour, though short ones help too. With skill, the ability carries over into daily life: thoughts and emotions come and go without you overreacting.
 
-### In practice
+## In practice
 
 - Learn the list of distortions and label your thoughts as they occur ("that's mind reading," "that's catastrophizing").
 - Keep a written log: identify a thought, question it (tone, distortion, evidence for and against, sound evidence, percentages instead of absolutes), and write a realistic, balanced alternative.
@@ -789,7 +789,7 @@ Sometimes you hover on the sidelines contemplating a nerve-racking move you do n
 
 In the longer term, the best way to get used to what makes you nervous is gradual exposure, the subject of the next chapter.
 
-### In practice
+## In practice
 
 - Pick two or three lifestyle changes (exercise, sleep, less caffeine and alcohol, sunlight, real fun, tackling actual stresses) and start them this week.
 - Learn 4-7-8 breathing and progressive muscle relaxation when calm, so they are ready when nerves strike.
@@ -934,7 +934,7 @@ Hierarchies rarely go smoothly. You may have the steps in the wrong order, or fi
 
 If you conquer a fear and then avoid it for a long time, you will probably lose ground. Regaining courage takes work but comes much faster than the first time, just as getting back into shape is easier than getting fit from scratch. A common case: someone overcomes fears of starting conversations and inviting people out, makes plenty of friends, stops needing to meet anyone new, and years later, wanting to refresh their circle, finds approaching people frightening again.
 
-### In practice
+## In practice
 
 - Collect real-world evidence against your beliefs: act on small risks (an unpopular opinion, an edgy joke) and note how little goes wrong.
 - Pick one social fear, write a hierarchy of eight to ten steps from almost-too-easy to hardest, using milder versions, shortened versions, similar easier situations and role-play.
@@ -1063,7 +1063,7 @@ Chasing this feeling sidetracks many people. Usually unsure and skittish, they o
 - **Situational confidence can't run far ahead of your ability.** Skills, track record and confidence are tied: if you know your skills are a two out of ten you cannot feel eight-out-of-ten confident. MacLeod pictures two small towers built side by side, where you can add to one only while standing on top of the other.
 - **There is no quick way to gain a lot of confidence.** People who ask whether they can just raise their confidence to get better with people often hope it is a shortcut, quicker than building skills. It is not. Confidence grows slowly; any attempt to inflate it quickly yields only a brief psyched feeling. If reading inspirational quotes did it, everyone would be supremely confident.
 
-### In practice
+## In practice
 
 - Practise self-acceptance: realistic standards, no perfectionism, kindness to yourself after mistakes, while still choosing to improve.
 - Write down the cultural and childhood messages you live by about your worth and dispute each; get counselling if they run deep.
@@ -1238,7 +1238,7 @@ And on theirs:
 
 If responses are consistently poor, the best step is to ask a supportive person for feedback on how you come across. That is hard: many people avoid being frank for fear of hurting you or of how you will react, and you may fear the criticism. A counsellor helps here: honest, sensitive and constructive in wording, and as an impartial stranger, their feedback probably stings less than a friend's or relative's.
 
-### In practice
+## In practice
 
 - Before and during conversations, keep the four goals in mind (mutual enjoyment, learning about them, sharing yourself, friendliness) and use them to break blanks.
 - Default to open-ended questions, give answers with a few jumping-off points, and mix questions with statements.
@@ -1292,7 +1292,7 @@ Some silences come from something off-putting or unexpected. A seemingly grounde
 
 If you meant to end the conversation soon anyway, a lull is a chance to go. Before it drags, take charge: "Anyway, I'll let you get back to what you were doing," or "Good running into you, catch you later" (Chapter 13 covers endings). At parties and networking events you can even leave a conversation as soon as it feels awkward, acting as if you meant it to be brief. Be careful, though: bailing too often becomes a habit that reinforces avoidance and stops you practising how to recover from a lull and carry on.
 
-### In practice
+## In practice
 
 - Treat silences as normal; stay relaxed and let a few seconds pass while you think.
 - Reach first for a continuation, then a dangling earlier thread, then a new topic delivered as if it were natural.
@@ -1407,7 +1407,7 @@ New conversations often die because both people are unsure, do not want to seem 
 - **Use broad questions and statements to steer toward mutual interest.** Asked about their summer, someone mentions a part-time job, a wedding and visiting Europe; you love travel, so you ask about the trip or mention yours to Spain. Always steering to your own interests is selfish, but doing it occasionally to get or keep things going is fine.
 - **Do most of the talking until they relax,** a more advanced skill. If they say little about their job and seem on the spot, rather than asking more questions, bring up your own job and tell a quick funny work story, giving them time to collect themselves.
 
-### In practice
+## In practice
 
 - Remember the exact opener barely matters; pick one of the first that comes to mind and have a second ready.
 - Prepare about six openers you are comfortable with: setting questions, situation comments, compliments, simple requests, introductions.
@@ -1520,7 +1520,7 @@ This is self-defeating. Carrying supposedly shameful secrets and fearing discove
 
 Conversations also feel deep when they explore cerebral, thought-provoking topics, and intellectual people often complain they cannot get others to have them. They need not have them all the time but feel frustrated without any. There is no way to produce them on command. Some people are just more inclined to them, and not always the ones you would expect: you can meet surprisingly vacuous PhDs and factory workers who love to philosophise. All you can do is bring up the ideas you want to discuss and see who bites. Mention the unemployment rate to some people and soon you are speculating about a post-scarcity society; with others you get a shrug and a change of topic. The easiest route is to find like-minded friends, as with any interest: if you love talking beekeeping, you cannot expect everyone to care, so find other beekeepers.
 
-### In practice
+## In practice
 
 - Accept small talk as the opening round: answer generously, assume friendly intent, and seize the first interesting detail to move on.
 - Raise the odds of connection: reach basic competence, genuinely want to know people, seek your niche, mention unusual things in common, and show you like people.
@@ -1596,7 +1596,7 @@ Many people are confused when someone leaving says "we'll talk soon," "I'll get 
 
 Usually one of the methods above politely ends a dull conversation. The hard case is someone who seems able to talk at you forever, ignores your time and your nonverbal signs of fading interest or needing to leave, and slides seamlessly from topic to topic so there is no natural break to say you must go. With them, be more assertive about interrupting: pounce on the smallest pause in their story. If none comes, cut in outright ("Sorry, I know you're mid-story, but I have to go catch my friend"). They may be a little offended, but you have nothing to feel bad about; their own behaviour forced your hand.
 
-### In practice
+## In practice
 
 - Before chatting in passing situations, assume about five minutes and wind down considerately.
 - Keep endings short: "Gotta run, good talking to you," or "I'll let you get back to it."
@@ -1692,7 +1692,7 @@ You have to go along with the unwritten rules to a point, but you can also try t
 - If a less forceful person's point falls on deaf ears, steer back to them: "Sorry, what was that, Natasha? You were saying..."
 - If someone keeps cutting others off, return to the interrupted person: "So before you got cut off, you were saying..."
 
-### In practice
+## In practice
 
 - Match a group's energy when joining; read whether it is open, and if it closes ranks, quietly move on.
 - Join by introducing yourself, by listening then contributing at a pause, by asking to sit with people you know, via a peripheral member, or through an activity.
@@ -1764,7 +1764,7 @@ One is **mechanical**: try to have at least a brief conversation with everyone. 
 
 Some people find leaving awkward. If announcing your departure feels like being the centre of attention, you will get used to it. Politely tell at least the host or hosts and your good friends you are going, and if you have met new people you want to stay in touch with, find them and get their contact details before you leave. You need not tell every guest, and you need not have a five-minute farewell chat; just say you are heading off. Do not be sheepish about leaving early, as every party has people who leave first; if you get flak, stick to your guns and exit quickly before being drawn into an argument.
 
-### In practice
+## In practice
 
 - With close friends, catch up in detail, share freely, and keep learning new things about them.
 - With an established group, insert yourself into whatever they are doing, ride out inside jokes, and talk as if you were already one of them rather than interviewing them.
@@ -1873,7 +1873,7 @@ Keeping these in mind makes you far surer how to act. A friend telling a funny s
 
 **Know when to play along on the surface.** Sometimes someone is upset about something that would not bother you, and even after trying to see it their way you will not share their reaction. Then the sensitive move is often to give the expected response. Acting supportive and understanding matters more than saying everything on your mind right then.
 
-### In practice
+## In practice
 
 - When someone talks, ask yourself what they want from the exchange, which topics they would enjoy, and which would bother them.
 - Pick a person different from you and imagine their priorities and what they would and would not want to hear.
@@ -1964,7 +1964,7 @@ People can be poor listeners because they are self-centred, sure they are right,
 
 You will not always get it right, and misunderstandings will sometimes make you seem a bad listener unintentionally. But if you know you are prone to any of these, working on them improves your listening indirectly.
 
-### In practice
+## In practice
 
 - Decide at the start of a conversation to listen: give space, consider what is said, take their perspective, withhold judgement.
 - Show it with light, natural body language: eye contact, facing them, a fitting expression, varied small noises.
@@ -2056,7 +2056,7 @@ Humans are built to recognise nonverbal communication, but some are less natural
 - **Have a friend or relative act out expressions** for you to read, exaggerated at first, then increasingly subtle.
 - **Read the people you talk to.** A friendly chat will not show wild anger or deep sorrow, but look for shifts in subtler expressions: a little more stress when they mention an upcoming assignment, mild boredom at a topic they half care about, more liveliness when the subject turns to their passion.
 
-### In practice
+## In practice
 
 - Read signals in clusters and in context, and remember people disguise and vary their signals; do not let insecurity make you see rejection in neutral faces.
 - Before approaching, check approachability: expression, openness, whether they are scanning the room, headphones, a group's tightness.
@@ -2199,7 +2199,7 @@ MacLeod skips basics like brushing your teeth, wearing clothes that fit and gett
 - **Choose glasses carefully.** The right frames on the right person as part of a larger look can be great; the wrong ones signal "stereotypical dork." Consider contacts, which are less expensive and high-maintenance than you may think; if not, choose stylish frames that fit your overall look.
 - **Beware two mistakes when moving from a bland style:** going too far into flashy, gaudy clothes, or not far enough, seeing ordinary clothes as too colourful for you. Experience finds the middle ground; at first, get a second opinion from a sales clerk or friend.
 
-### In practice
+## In practice
 
 - Audit your nonverbals against the list (eye contact, resting face, volume, tone, expressiveness, body language, posture, space, touch, grooming) and choose one or two to work on for a few months.
 - Practise new habits first in low-stakes exchanges like talking to cashiers.
@@ -2274,7 +2274,7 @@ Mistakes fall into several categories. You cannot avoid them all, but awareness 
 - **Focusing on one person and ignoring the rest** (not a side conversation, just talking only to one member in a group exchange). Every member deserves inclusion.
 - **Fighting to be heard in a low-key group** by cutting people off and interrupting. Acceptable within reason in hectic groups; domineering and attention-hogging when everyone else is restrained.
 
-### In practice
+## In practice
 
 - Do not freeze for fear of mistakes; an imperfect remark beats silence, and a quick casual apology fixes most slips.
 - Check yourself on the big ones: interrupting, not pulling your weight, monopolising, rambling, one-upping.
@@ -2377,7 +2377,7 @@ And apart from social costs, very naive people can be taken advantage of by unsc
 
 Extra niceness can even be a liability. Very giving people may be exploited, looked down on as insecure suck-ups trying to buy friendship because they have nothing else to offer, or seen as lacking judgement for being so loose with their time, money and emotional energy. Many people are uncomfortable receiving too many unsolicited gifts and favours because they feel obligated. If this is you, recognise that the strategy does not work well. You need not become a jerk; be as nice as the next person, or slightly nicer, no more, and draw people with other aspects of your personality.
 
-### In practice
+## In practice
 
 - Improve what people see before you speak: grooming, clothes, fitness and confident body language.
 - Show enough personality that people have something to react to, and be comfortable with yourself, quirks included.
@@ -2439,7 +2439,7 @@ Ways to lighten up:
 - **Develop realistic expectations of social situations.** Mildly irritating but common, unavoidable things will happen: flaky friends, noisy and overcrowded venues, crass and immature behaviour, minor rules and laws ignored (people littering and playing music too loud at parties). Most people know these come with the territory and are not much bothered. Inexperienced people can be irked because they wrongly expect a situation to go a certain way and feel upset when people "ruin" it.
 - **Don't take yourself too seriously.** It is fine to be a normal dopey human: to watch dumb films with friends while gossiping and making lowbrow jokes, and to enjoy light, brainless fun. You will not lose your intellectual credentials, nobody will care, and people will probably appreciate being able to let loose around you without feeling judged.
 
-### In practice
+## In practice
 
 - Notice which social mode a gathering is in and switch to it rather than resenting it.
 - Go out intending to have fun; suggest an activity, say yes to more, and push a joke a little further.
@@ -2545,7 +2545,7 @@ Both techniques also work when you are asking something of someone: state it and
 
 You may meet resistance when you first become more assertive. Friends, family, partners or coworkers used to getting their way may not like it; they may call you selfish or rude, or step up their pressure. They are not necessarily evil or nostalgic for a timid you; people are thrown by change and unconsciously try to push you back into the behaviour they expect. There may be a rough transition, but you will earn respect once it is clear your boundaries are firmer, and losing the odd exploitative or disrespectful friend is not much of a loss.
 
-### In practice
+## In practice
 
 - Write down your rights and needs, and practise doing things purely for yourself.
 - Replace beliefs that assertiveness is selfish, rude, combative, hurtful or unlikable.
@@ -2615,7 +2615,7 @@ Inexperienced people imagine the process as more drawn-out and complex than it i
 
 In the right circumstances a social life comes together quickly, like moving to a new city for college or joining a club or team where you instantly click with everyone. Other times it takes longer: some searching before you find compatible people, then perhaps months before busy schedules let you all hang out regularly. Stick with it and do not give up on anything too quickly.
 
-### In practice
+## In practice
 
 - Treat loneliness as the result of habits and circumstances, not a verdict on your worth.
 - Accept that you will probably have to make every first move, and do it without shame.
@@ -2707,7 +2707,7 @@ An underrated skill, useful both for meeting people and for planning fresh outin
 
 Once you are somewhere with prospective friends, start conversations and get to know them (Section 2 covers how). You will not hit it off with everyone, but in an environment with enough of your kind of people you should get along with at least a few. You may connect at once or warm up through smaller interactions over a few weeks. Either way, once you click you are friendly acquaintances, or context-specific friends such as "work friends." The next step is to invite them out and make plans.
 
-### In practice
+## In practice
 
 - List the people already in your life who could become friends: classmates, coworkers, friendly acquaintances, friends of friends, lapsed friends, nearby cousins.
 - Schedule regular social activities outside work or school, especially ones where you will see the same people repeatedly.
@@ -2858,7 +2858,7 @@ People are flaky: they do not reply to texts or emailed invitations, accept a pa
 
 Past a certain size, getting the event off the ground matters more than everyone making it or guaranteeing certain people come (unless it is, say, their own birthday). People have lives, and not everyone will be free on a given date. Trying to find a time that suits everyone usually means postponing until the perfect moment, until the plan is forgotten.
 
-### In practice
+## In practice
 
 - Get contact details soon after meeting someone you like, and join the social networks your peers use.
 - Within a week or two of clicking with someone, invite them to something specific, in a no-pressure tone.
@@ -2954,7 +2954,7 @@ A shared history strengthens the sense of a solid relationship, especially one w
 
 People bond when one helps the other, and when they support each other through a shared challenge, like a demanding graduate program, an irritating boss, or living together as broke would-be entrepreneurs. Looking back, they feel close because they got each other through rough patches. It is hard to see someone as a casual friend once you have seen their vulnerable side, had them lean on you and felt for their struggles. This guarantees nothing, and you could even end up feeling used and unappreciated, but if the friendship is heading somewhere good, mutual help strengthens it. Heavy life events create stronger bonds, but helping can be as simple as driving a new friend to the mechanic to collect their car, or letting them vent about something thoughtless their mother said.
 
-### In practice
+## In practice
 
 - Accept that only some friends will become close, and back off if you are consistently putting in more than they are.
 - Expect about a month of uncertainty with a new friend.
@@ -3028,7 +3028,7 @@ Once you hang out with the group consistently, becoming more enmeshed is mostly 
 
 **Sometimes it doesn't work out.** Exposure and familiarity usually strengthen bonds, but not always. You may join a group, feel on thin ice throughout, and eventually leave on realising you will never be fully included. You have to be willing to go through that uncertain, risky period; feeling second-tier may be temporary. But if you are really struggling, the group may not be a good match.
 
-### In practice
+## In practice
 
 - Merge individual friends by introducing them over several outings and pointing out what they have in common.
 - Ask a friend to include you in their group's regular activities, or throw a gathering to meet their friends more than once.
@@ -3091,7 +3091,7 @@ In college you can be lazy about making friends: if you do not pursue a classmat
 
 In high school and college you mostly befriend people around your age and from similar backgrounds. In adulthood, the range of people you meet and could hang out with widens. Do not quickly dismiss someone older or younger because they do not fit your picture of your circle; a decade's difference does not mean you have nothing in common, or that they are silly and immature or stodgy and out of touch. Do not assume someone from a different background lives in a different world and could never share your interests. Judge everyone case by case.
 
-### In practice
+## In practice
 
 - Before college, connect with future classmates online and at information sessions, and learn the campus.
 - In the first weeks, attend Orientation events (non-drinking ones if you prefer), knock on doors in your residence, tag along with groups, and talk to anyone.
@@ -3292,7 +3292,7 @@ If you can take or leave giant, gaudy nightclubs, you are not alone: they can be
 
 Most club-goers are good, ordinary people. Dragged to a club, it is easy to think everyone else is empty-headed and lives for the scene, but many are occasional club-goers who may also have been talked into it. The setting makes people seem ditzier than they are: anyone looks more superficial in a clubbing outfit, and everyone is there to let loose, not to show their refined side. Do not dismiss every aspect: disliking dancing to thumping music does not make those who enjoy it fools, and many people go for face-value reasons like seeing friends and unwinding after a long week, not hidden motives like wanting to hook up or soak up strangers' attention. And clubs differ: newcomers often go to the biggest, most stereotypical ones and assume all are like that. You may dislike huge Top 40 venues but enjoy a smaller place playing more alternative music with a crowd more your style.
 
-### In practice
+## In practice
 
 - When a worry about inviting or asking around comes up, check it against the realistic alternatives: normal friendly acts are not desperate, refusals are rarely personal, and small or failed events are survivable.
 - Ask around about weekend plans and keep organizing, even if you are usually the one doing it.
@@ -3340,7 +3340,7 @@ Self-image lags behind actual progress. Even with better skills you may feel "aw
 
 Right now your social problems may feel like an all-consuming storm wrecking your life. Work on them, and a time will come when they are just a passing, one-sentence aside about your past: you mention to someone that you were pretty shy in high school and college, and then carry on with what you were saying.
 
-### In practice
+## In practice
 
 - Watch for new bad habits, like interrupting, as you become more outgoing, and correct them.
 - Keep stretching your comfort zone occasionally so your courage does not fade, and notice if you are slipping into a comfortable rut.
@@ -3419,7 +3419,7 @@ The best approach is the standard one: focus on the areas where you are behind, 
 - **Accept "good enough" alternatives to confusing rules.** Some situations have an ideal approach that requires many subtle unwritten rules and good timing, which may take too much effort to master. Social situations are rarely all-or-nothing; there may be cruder, simpler alternatives that work, do not drain you and cause few problems. Asking someone you are getting to know "do you want to be friends?" is usually seen as too direct and clumsy, putting people on the spot and resembling how small children make friends. Yet in the right circumstances it can go fine. A person with Asperger's might decide that gradual, light-touch friend-making is too much to think about, that asking directly once they are getting on with someone works well enough, that anyone put off by a direct, imperfect person is probably a poor fit anyway, and that losing the occasional good prospect is acceptable for now while they may get subtler later.
 - **Consider telling people about your Asperger's.** This has pros and cons, though it grows more feasible as more people learn what Asperger's is and that it is no big deal. People who know can be more understanding, adjust their expectations and perhaps help with your social skills. Some will not understand, will think worse of you or misunderstand the condition. So weigh whom you tell, a boss versus a stranger at a party you will never see again.
 
-### In practice
+## In practice
 
 - Do not self-diagnose from a few traits; see a specialist if you suspect you are on the spectrum.
 - If you have Asperger's, expect to work harder, and target clear-cut weaknesses like reading expressions, eye contact and monopolising.

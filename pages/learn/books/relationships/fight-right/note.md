@@ -126,7 +126,7 @@ The authors argue that learning to fight well starts at home and ripples outward
 
 People are deep, with inner landscapes they often hide early in a relationship to be on their best behaviour. Those buried needs, dreams and emotions tend to surface in conflict, surprising both partners and sometimes doing great damage. But they need not. If you can get at what lies underneath, there is room for compassion and understanding. The authors hope readers will learn their own **conflict culture** and where it comes from, uncover what they are really fighting about, recognise the five main ways couples go wrong and how to pivot even mid-fight, and bring some humour to their fights.
 
-### In practice
+## In practice
 
 - Assume your recurring fight is not about its surface topic; ask what value, need or dream each of you has riding on it.
 - Do not aim for a conflict-free relationship. Raise things before they fester, as the Friday-drinks husband did not.
@@ -208,7 +208,7 @@ The deepest answer to why we fight is simple: a relationship has **two brains, n
 
 Each partner has their own preferences, interests, emotions, intellect and spirituality, all demanding expression, while the couple, like any collective, demands cooperation, collaboration, cohesion, compromise, kindness and sensitivity to the other's needs. That tension never goes away, and managing it is the long-term work of love. The place to start is each partner's **conflict culture**: the unspoken, deeply held and often unacknowledged rules for fighting that each person brings, which can be very different from their partner's.
 
-### In practice
+## In practice
 
 - Treat anger as information about a frustrated goal; express it, but without criticism, contempt, defensiveness or stonewalling.
 - Bring up issues rather than suppressing them to keep the peace; early, open conflict predicts a stronger relationship.
@@ -411,7 +411,7 @@ Your style can evolve and you can stretch, but everyone has a deeply carved star
 
 Understanding both styles builds empathy and makes a fight safe enough to explore what you are actually fighting about.
 
-### In practice
+## In practice
 
 - Identify your own and your partner's conflict style (avoiding, validating or volatile) and talk about where each came from.
 - Aim for at least five positive moments for every negative one in a fight, and twenty to one in everyday life; when a fight turns sour, add a nod, a "fair point", a touch, a joke or an apology, or ask to reset.
@@ -568,7 +568,7 @@ Myths, clashing conflict cultures and the fact that nobody teaches fighting lead
 
 Each fight chapter draws on lab data and recent research, including the international study of forty thousand couples; offers an X-ray of a fight showing causes invisible even to the people in it; gives several interventions to use at once; and features a real couple who turned their fights from destructive to productive. Some of the fights are intense, including one of the authors' own, and the people in them say hurtful things, but every one of these couples is a success story.
 
-### In practice
+## In practice
 
 - When a fight over something small turns ugly, ask what value, need or dream it touches, for you and for your partner.
 - Notice and turn towards your partner's small bids (comments, sighs, shared jokes) every day; aim to fill the emotional bank account before conflict comes.
@@ -733,7 +733,7 @@ Do it together if you can, comparing your guesses about each other's reactions a
 - **I feel…** abandoned, afraid, alarmed, angry, ashamed, belittled, betrayed, competitive, conflicted, confused, crushed, defeated, desperate, disgusted, distant from you, distrustful, embarrassed, enraged, frantic, frustrated, furious, hurt, outraged, shocked, stressed, surprised, tense, upset, worried, unaccepted, or not sure how I feel.
 - **I need…** to know what you are thinking; to have a conversation; you to ask about my day; warm, affectionate reunions; you to put your phone down when I need to talk; you to tell me I look nice; to know you are proud of me; some quiet time when I first get home; you to listen when I am upset; you to listen when I am sad without blaming me; a weekly date; you to do more of the housework; you to speak calmly when you are upset; you to say you appreciate my hard work; to know you find me sexy; more affectionate touch; you to answer my texts; to talk more about our children; you to listen without giving advice; more compliments; you to take my side when your family criticises me; to hear you say you love me.
 
-### In practice
+## In practice
 
 - Treat the first three minutes of any difficult conversation as decisive: start gently or wait until you can.
 - Raise a complaint with "I feel… about… and I need…": your feelings, the situation without blame, and a positive request.
@@ -935,7 +935,7 @@ The checklist's six categories, and the kinds of phrases each offers (in paraphr
 6. When you are starting to flood, what can your partner do to help, and which of their past repairs worked best? Some people are calmed by touch; others are agitated by it and respond better to reassurance.
 7. Agree a simple hand signal (both hands over the heart, hands pressed together, anything memorable, but not the obvious one-finger gesture) meaning "I need to stop, and I will continue once I am calm". Respect it: when your partner signals, take the break even if you do not need it. Whatever you still want to say can wait; things said in a flood are much harder to unsay.
 
-### In practice
+## In practice
 
 - Learn your own physical signs of flooding (racing heart, tight jaw, heat, a spinning mind) and act on the first one.
 - When flooded, say so, tell your partner when you will be back, go somewhere alone and do something absorbing for at least twenty minutes and no more than a day, then return.
@@ -1131,7 +1131,7 @@ The exercise stops short of solutions and compromise on purpose; they come next,
 
 Uncovered dreams may seem opposed. Occasionally, as with wanting or not wanting children, that is a deal-breaker, but more often there is room for both; partners need not share the same big life dream. When the Gottmans met, Julie's dream was to lead a group of women up Mount Everest, past base camp to at least 18,600 feet, and to live an adventurous outdoor life; John's was to write nonlinear differential equations of human relationships, ideally on a warm couch by a fire with a pile of books, not to sleep on rocks at the top of the world. Thirty-five years on, both feel their dreams have been honoured. Finding a way forward that makes room for both is the next chapter; for now, stay in exploration and learn all you can about each other's dreams.
 
-### In practice
+## In practice
 
 - When you keep having the same fight, or a compromise will not stick, stop problem-solving and go deeper.
 - Treat a partner's outsized reaction to something small as a sign to dig: slow down and ask where it comes from.
@@ -1299,7 +1299,7 @@ Choose an area of conflict, perhaps a gridlocked solvable problem or the issue y
 7. **Workshop possible compromises** using these maps of core needs and flexibility, by answering together: What do we agree about? What feelings do we share? What goals do we have in common? How might we accomplish them?
 8. **Decide on a compromise**, even a partial or temporary one to review later, and write down one that honours both partners' needs and dreams.
 
-### In practice
+## In practice
 
 - Notice when you are treating a disagreement as win-or-lose; if one of you wins, you both lose, and zero-sum fighting even harms health.
 - Accept influence: ask your partner's opinion, try things their way and change your view when you learn something. Refusing to yield is how you lose influence.
@@ -1476,7 +1476,7 @@ When ready, process a fight of your own, recent or long ago, using the chapter o
 
 Everyone makes mistakes, but a regrettable incident can become a powerful lesson and a way to love each other better. Conflicts are endless mirrors of our deeper humanity: they make us see and accept our partner's full, complex self, the wonderful parts and the deeply human flaws, their vulnerabilities, baggage, trauma and weaknesses, all of which make up the person we fell in love with.
 
-### In practice
+## In practice
 
 - After a bad fight, do not just move on or apologise on the spot: wait until you are both calm, then process it.
 - Use the five steps in order: feelings (no reasons), realities (in "I" language, then summarise and validate), triggers (older stories), responsibility (how you set yourself up, what you regret, a specific apology) and one constructive plan each.
@@ -1523,7 +1523,7 @@ Megan and Abdul still fight, but it feels completely different. Megan says that 
 
 Good fighting, as they found over years of trial and error, is a process, an ongoing conversation rather than a single one. So the authors gather their most successful interventions in a Quick Guide, a map through a fight from start to finish, and urge readers to pull it out mid-fight without shame: to turn to the needs list or the Repair Checklist, own a misstep, ask for a do-over and try the softened start-up script again. Certain people who have studied love and conflict for forty years still do so often, they add, without naming names.
 
-### In practice
+## In practice
 
 - When a fight starts escalating, stop together and ask what is really going on beneath it and how you could talk differently.
 - Expect fights to loop back through the stages; return to start softly or explore dreams whenever you realise you skipped it.
@@ -1594,7 +1594,7 @@ Two reminders: **don't be the rock**, since always saying no makes you an obstac
 
 It is never too late to process a fight, after a day or after decades. Moments of conflict and being out of sync are, in the end, opportunities in every relationship to know your partner better over time.
 
-### In practice
+## In practice
 
 - Keep the guide somewhere you can reach mid-fight, and find your place in it by asking which of the five situations you are in: raising an issue, flooding or polarising, stuck, compromising, or looking back.
 - Read its scripts and lists aloud if words fail you; the authors do it themselves.

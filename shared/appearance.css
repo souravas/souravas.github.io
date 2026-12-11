@@ -1,6 +1,12 @@
 @import './theme-picker.css';
 
+/* --text-size is how large the Learn pages set their reading, from the
+   Settings dialog (theme-picker.js, and theme-head.js before first
+   paint). Their stylesheets zoom what is read by it, and leave the bars
+   and the sheets alone. */
 :root {
+  --text-size: 1;
+
   color-scheme: var(--scheme, dark);
 }
 
@@ -101,17 +107,17 @@
   }
 }
 
-.settings-background {
+.settings-choices {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.settings-background label {
+.settings-choices label {
   position: relative;
 }
 
-.settings-background input {
+.settings-choices input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -121,13 +127,13 @@
   cursor: pointer;
 }
 
-.settings-background input:checked + .settings-chip {
+.settings-choices input:checked + .settings-chip {
   border-color: var(--accent);
   color: var(--accent);
 }
 
 .settings-chip:focus-visible,
-.settings-background input:focus-visible + .settings-chip,
+.settings-choices input:focus-visible + .settings-chip,
 .settings-swatches input:focus-visible,
 .settings-custom input:focus-visible {
   outline: 2px solid var(--accent);

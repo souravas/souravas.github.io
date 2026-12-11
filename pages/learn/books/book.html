@@ -30,7 +30,7 @@
       <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
     </div>
     <h1><!--book-title--></h1>
-    <p class="byline"><!--book-byline--></p>
+    <p class="byline"><!--book-byline--> to read</p>
     <p><!--book-summary--></p>
   </header>
 
@@ -40,12 +40,13 @@
         <li><a href="#contents">Contents</a></li>
       </ul>
       <button class="bar-button bar-where" id="jump-button" type="button" popovertarget="jump">Sections</button>
+      <p class="bar-percent" id="percent" title="How far through you are" hidden>0%</p>
       <button class="bar-button" id="search-button" type="button" hidden>Search</button>
     </div>
   </nav>
 
   <div class="layout">
-    <nav class="jump" id="jump" popover aria-label="Sections">
+    <nav class="jump" id="jump" popover aria-label="Sections" data-fold>
       <div class="jump-head">
         <p class="jump-label" id="jump-label">Sections</p>
         <button class="bar-button" type="button" popovertarget="jump" popovertargetaction="hide">Close</button>

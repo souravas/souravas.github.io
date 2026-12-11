@@ -19,6 +19,9 @@ function color(value, fallback) {
   return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : fallback;
 }
 
+// How large the Learn pages set their reading, against their usual size.
+export const TEXT_SIZES = new Map([[0.9, "Small"], [1, "Normal"], [1.15, "Large"], [1.3, "Larger"]]);
+
 export function normalizeAppearance(saved) {
   const theme = typeof saved?.theme === "string" && Object.hasOwn(THEMES, saved.theme)
     ? saved.theme
@@ -28,6 +31,7 @@ export function normalizeAppearance(saved) {
     accent: color(saved?.accent ?? saved?.focusColor, THEMES[theme].focus),
     breakColor: color(saved?.breakColor, THEMES[theme].break),
     background: saved?.background === "tint" ? "tint" : "plain",
+    textSize: TEXT_SIZES.has(saved?.textSize) ? saved.textSize : 1,
   };
 }
 

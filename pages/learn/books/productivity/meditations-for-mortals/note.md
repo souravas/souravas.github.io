@@ -135,7 +135,7 @@ Burkeman also wants to fix a flaw he sees in books about living well. The worst 
 
 The book's two epigraphs set the tone: the Jungian analyst Marion Woodman's remark that trying to be better than you are is easier than being who you are, and the Jesuit teacher Anthony de Mello's joke that the real question is whether there is life before death.
 
-### In practice
+## In practice
 
 - Notice the falling-behind feeling in whichever form it takes for you (busyness, imposter syndrome, relationships, the world's crises), and recognise it as the shared condition of finite humans, not your personal failing.
 - When a new system promises to finally get you on top of things, remember the efficiency trap: handling more, faster, usually brings more.
@@ -178,7 +178,7 @@ From this comes the bracing realisation that you might as well get on with life.
 
 Our problem was never that we hadn't yet found the right way to control life or be safe from it. It was imagining that such control was possible at all for finite beings who simply find themselves in life, with all its limits, claustrophobia and lack of escape routes. Another Zen teacher, Mel Weitsman, puts it as the idea that our suffering is believing there is a way out. Once you see that your situation is worse than you thought, you can stop going through life in the brace position, hoping someone will stop the plane from crashing. The plane has already crashed; for you it crashed the moment you were born. You are already on the desert island with the old airline food and your fellow survivors, and the only option is to make the best of it. So: here you are. What might be some good things to do with your time?
 
-### In practice
+## In practice
 
 - Pick the struggle that most weighs on you (the to-do list, perfectionism, feeling like an imposter, a relationship) and ask how it is worse than you think: not difficult but impossible to win outright.
 - Notice the unclenching when you accept that, like giving up on staying dry in the rain, and use the released energy on what you can actually do.
@@ -214,7 +214,7 @@ The irony is that doing something once, today, steering the kayak over the next 
 
 So you do the thing once, with no guarantee you'll ever do it again. Then perhaps you do it again the next day, or a few days later, and again, until you have something remarkable: not a willpower-driven system or routine but an **emergent practice** of writing, meditating, listening to your children or building a business. You do it not chiefly to become a better person, though it may have that effect, but because what you are bringing into reality, right there on the rapids, is worth bringing into reality for its own sake.
 
-### In practice
+## In practice
 
 - Answer the challenge now: name one thing you care about that you could do for about fifteen minutes today, and do it.
 - Choose a good-enough action, not the best one; hunting for the optimal choice is superyacht thinking.
@@ -256,7 +256,7 @@ At other times you will do the unwanted thing anyway, because you understand the
 
 Whatever you choose, if you choose it in the spirit of facing the consequences, you get freedom in the only form finite humans ever have it. Not **freedom from limitation**, which we never get, but **freedom in limitation**: freedom to look at the trade-offs, since there will always be trade-offs, and then pick whichever one you prefer.
 
-### In practice
+## In practice
 
 - When you catch yourself thinking "I have to" or "I can't", rephrase it: "I'm choosing not to pay the price of refusing" or "I'm unwilling to pay the price of doing it".
 - For any hard choice, ask only two questions: what is the price, and is it worth paying?
@@ -300,7 +300,7 @@ Why it works: by default, as Curie saw, we measure what we've done against every
 
 The done list is not only a way to feel better. When you see each day not as paying off a debt but as a chance to move a small but meaningful number of items onto the done list, you make better choices about what to focus on, and you make more progress, because you waste less energy fretting about everything you are (inevitably) neglecting. Occasionally, too, you may get moments when working on something you care about, no longer secretly serving the agenda of repaying an imaginary debt, becomes effortless and joyful. The lesson for insecure overachievers is that actions needn't be ground out day after day to edge closer to finally qualifying as adequate; they can be enjoyable expressions of the fact that you already are.
 
-### In practice
+## In practice
 
 - Remind yourself, especially first thing in the morning, that none of this is compulsory: you don't start the day in debt.
 - Separate real, everyday obligations (rent, your job's requirements, your children's needs) from the imagined cosmic duty to justify your existence.
@@ -332,7 +332,7 @@ Burkeman offers three pieces of advice that actually help.
 2. **Resist the urge to stockpile knowledge.** With non-fiction especially, it is easy to assume reading is for building a storehouse of facts and insights, like a squirrel hoarding nuts, for some future when you will finally use them all. This leads some people to build elaborate systems for taking notes on everything they read, which makes reading a chore, which perversely stops them reading books they would enjoy or benefit from because they can't face the note-taking. In fact most of reading's long-term benefit comes not from facts lodged in your brain but from how reading changes you, shaping the sensibility from which good work and ideas later flow. The art consultant Katarina Janoskova puts it as every book leaving a mark even when you can't consciously remember it.
 3. **Remember that consuming information is a present-moment activity**, like everything else. Fixating on "reaping the benefits" obscures the fact that a meaningful life must include some things you love doing for their own sake, now. So you don't always have to read what is most improving, professionally useful or praised by the cultural gatekeepers; sometimes it is fine to read whatever looks most fun. Half an hour with something interesting, moving, awe-inspiring or just amusing may be worth it not only for who it makes you later but for that half hour of being alive.
 
-### In practice
+## In practice
 
 - Rename your backlog a river: pick one or two things you actually want from it today and let the rest go by without guilt.
 - Notice which piles you treat as debts (newspapers, bookmarks, saved articles, the podcast queue) and drop the obligation; existence and arrival create no duty to read.
@@ -377,7 +377,7 @@ Yet perhaps Hagerman simply judged his capacity for care accurately and spent it
 
 People used to say of horrifying news that if you weren't outraged you weren't paying attention. That belongs to a time when people had attention to spare and the media had no interest in maximising outrage. In an age of attention scarcity, Burkeman argues, the greatest act of citizenship may be to withdraw your attention from everything except the battles you have chosen to fight.
 
-### In practice
+## In practice
 
 - Choose one or two causes to care about deeply and act on, and give yourself permission to let the rest go.
 - Cap news to roughly ten minutes a day; notice if you have started "living inside the news" instead of your own life.
@@ -418,7 +418,7 @@ Certainty about the future is impossible, but confidence in your ability to deal
 
 Being unable to cross bridges early can seem bleak, as if we must trudge vulnerably into the fog trying not to think about sinkholes. But it hides a gift. If you are trapped in the present, your responsibility can only ever be to the next moment: your job is always just to do what Carl Jung called the next and most necessary thing, as well as you can. Sometimes that next thing will be some sensible planning, but you can do it, let it go and move on, without living ten steps ahead of yourself trying to feel sure of what's coming. You can stop fretting about everything except how to spend the next moment wisely, enjoyably or meaningfully. Finite humans never need to worry about anything else.
 
-### In practice
+## In practice
 
 - When you catch yourself worrying, ask whether there is yet any fact of the matter; if the answer doesn't exist yet, it's a bridge to cross later.
 - If a worry points to a useful action now, do the action (a bit of planning, a phone call), then let the matter go.
@@ -456,7 +456,7 @@ Robert Frost's "The Road Not Taken", with its two roads diverging in a yellow wo
 
 On this reading the poem's real insight is not to choose an unconventional life. It is that to live authentically you must accept that you are always making decisions that shape your life lastingly, without ever knowing in advance which choice is best, and that you won't know in hindsight either, since however good or bad a path turns out you never learn what another would have brought. Even so, to move forward you have to choose, and keep choosing. Had the speaker not consciously chosen, he would have made a different, unconscious choice: to stay frozen at the fork, ambivalent, waiting for something to happen.
 
-### In practice
+## In practice
 
 - When stuck, go hunting: ask "what decision could I make right now?" rather than "what should I do?"
 - Choose rather than try to decide: pick the opening scene, the first person to ask, the next step, in a matter of minutes.
@@ -502,7 +502,7 @@ Do it, be done with it, put it on your done list if you like (Day Four), and mov
 
 As you get into the rhythm, completion stops being an occasional stressful crescendo and becomes a low-key process of moving small, clearly defined packages of work across your desk and out of the door. Each ending gives energy for the next. Burkeman suspects it works because it fits reality: for finite humans every moment is a kind of endpoint, lived once and gone forever, so treating your time as a series of tiny completions means falling into line with how things are. The *Tao Te Ching* says that work done and then forgotten is what lasts forever. You stop fighting the current and let it carry you; life takes less effort that way.
 
-### In practice
+## In practice
 
 - Before starting something new, notice the pull of "virgin snow" and ask whether you are fleeing the messy middle of something else.
 - Define your next deliverable: one outcome you could finish in a single sitting, then work until it is done.
@@ -539,7 +539,7 @@ Whether this is woolly therapy-talk doesn't matter, Burkeman argues. Asking what
 
 You might expect "complying with a task" to feel oppressive, but it never does. It gives you a sense of getting a grip on life, because the life you are asking about is the one you actually have, and there is always a next step. On some level we usually already know when we are hiding in some area of life, flinching from a challenge reality has set us. The question just hauls that knowledge into the light, where we can act on it.
 
-### In practice
+## In practice
 
 - When torn or stuck, ask: "What's the life task here? Not what do I want, but what is life asking of me?"
 - Check the answer for good difficulty: does it push against your habitual preference for comfort (which might mean leaving, or might mean staying)?
@@ -582,7 +582,7 @@ A practical way to befriend a rat is to ask what you would *truly be willing to 
 
 People laughed at her fifteen-minutes-a-day plan because it sounded pathetic. In fact it took courage: asking what befriending your rats would really involve may take more courage than the usual confrontational approach, which is less like reconciling yourself to reality and more like getting into a bar fight with it. Befriending is gentle but not submissive. It is a pragmatic way to maximise your room to move and your capacity to make progress on what you care about, by becoming ever more willing to admit that things are as they are.
 
-### In practice
+## In practice
 
 - Name your gnawing rats: the balance you won't check, the symptom you won't get looked at, the conversation you won't have, the inbox you won't open.
 - "Go to the shed": look at the problem without needing to do anything yet; take stock and let it become part of your reality.
@@ -628,7 +628,7 @@ Saint Benedict of Nursia seems to have learned this in midlife. He wanted monast
 
 "Dailyish" is a rule that serves life. By not demanding something every single day, it moves the focus from the meaningless question of whether your chain of red Xs is unbroken back to what the rule exists for: the writing, the art, the happy family, the healthier body. Nobody seriously believes Seinfeld owes his success to a productivity trick he stumbled on. He owes it to talent, a little luck, and the willingness to keep showing up and developing that talent, more days than not, amid an unpredictable real life. The goal was never a chain of red Xs; it was making people laugh.
 
-### In practice
+## In practice
 
 - Swap "every day without fail" for "dailyish": most days, roughly five a week, three or four in busy spells.
 - When you miss a day, carry on; there is no chain to break.
@@ -674,7 +674,7 @@ Copying these people's whole routines would be pointless: most had servants or w
 
 The writer Jonathan Malesic, researching his book *The End of Burnout*, interviewed monks at the Monastery of Christ in the Desert in New Mexico, whose daily work period ends at 12.40 p.m. (and, unsurprisingly, starts about three hours earlier). He asked Father Simeon, a former defence attorney, what you do when the 12.40 bell rings and you feel your work is unfinished. The monk's reply was simply that you get over it.
 
-### In practice
+## In practice
 
 - Protect one block of three to four hours a day, as best your job allows, for your most demanding creative work, ideally in your peak hours.
 - Let the rest of the day be fragmented: answer emails, take calls and enjoy hallway encounters without feeling defensive.
@@ -709,7 +709,7 @@ A friend of his remembers the energising moment when, burdened like Harris by th
 
 Beyond the mountains there are always more mountains, until the last one before your time runs out. Meanwhile, few things are more exhilarating than mountaineering.
 
-### In practice
+## In practice
 
 - Catch the hidden assumption that a trouble-free phase is coming, and drop it: it's always something.
 - When a new problem arrives, skip the second layer of distress (that problems exist at all) and deal only with the problem itself.
@@ -756,7 +756,7 @@ We add complications all the time. When Burkeman fails to act on something he ca
 - **Preparing a talk.** He keeps relearning that the best method is to take a walk with a notebook, list the points that seem most compelling, put them in a sensible order and practise a few times, enough to get a feel for it but not so much that it goes stiff. Anything more elaborate makes the talk worse.
 - **His son's fifth birthday party**, which had come to feel stressful. He realised the stress signalled only that he cared about it, which is completely different from it needing to be complex or effortful. In fact it is hard to think of anything easier than a successful party for five-year-olds, who are not a tough crowd: with pizza, ice cream and some LED balloons ordered online, the difficult thing would be to mess it up.
 
-### In practice
+## In practice
 
 - Before a task you have been dreading, ask: "What if this were a lot easier than I assume? What would it look like if it were easy?"
 - Notice where you are adding effort for its own sake, and practise economy: half- or quarter-effort where that will be fine.
@@ -796,7 +796,7 @@ Something terrible did happen, and the fact that it happens to nearly everyone i
 
 If anything, constant self-berating is the self-indulgent path: it reflects the inner taskmaster's arrogant belief that it could bully you into anything just by shouting loudly enough. Facing reality, as finite humans must, includes facing the reality of your moods, desires and interests. That is why it takes courage to ask the question Burkeman suspects the gurus of "warrior mindset" and "mental toughness" are too afraid to ask themselves: **how would you like to spend your time today?**
 
-### In practice
+## In practice
 
 - Listen to your inner voice for a day and ask: would I ever speak to a friend like this? If not, stop (the reverse golden rule).
 - Try Piver's experiment: for a day, or part of one, do what you feel like doing when you feel like doing it, and see what actually gets done.
@@ -832,7 +832,7 @@ So Burkeman recommends a policy he learned from the meditation teacher Joseph Go
 
 The wish to become a better person was always a little confused. The very fact that you felt it shows you already had the values you were scolding yourself for lacking: only someone with morals can beat themselves up for lacking morals. (Does anyone imagine Vladimir Putin lies awake wondering whether he is really as caring as he would like to be?) Starting from that confusion, trying to change your personality can only end in a circular, self-absorbed knot of guilt and obligation, which does nothing for anyone else. Far better to find the generosity already inside you and make sure you don't get in its way.
 
-### In practice
+## In practice
 
 - Notice where you already feel warmth (a person, a cause, even a food) and start there rather than trying to manufacture more love.
 - The next time a generous impulse arises (give the money, send the message, volunteer), act on it immediately, before the "better" plan or the "proper" version gets in the way.
@@ -871,7 +871,7 @@ The real revelation, as Cummings says, is that people-pleasing isn't even a good
 
 Years later he realised this was one of the most generous things anyone had said to him. If managing other people's emotions wasn't even helping them, he had less to lose by giving it up. And he began to grapple with a truth people-pleasers resist until it half kills them: very often the best way to benefit others is to focus on doing your own thing.
 
-### In practice
+## In practice
 
 - When you fear someone is upset with you, remember they probably aren't thinking about you at all.
 - Treat a report that someone is upset as emotional weather: real information to weigh, not an order.
@@ -913,7 +913,7 @@ Rosa's point is subtle: a resonant relationship with life depends on its being *
 
 There is an unintentionally funny moment in James Wagner's English translation of *Resonance*, a heavyweight academic book with forty pages of footnotes. When Rosa reaches for the perfect adjective for this feeling of acting on the world and being acted on by it, boldly engaging without knowing how it will respond, and the warmth and fulfilment that follow, he chooses *anschmiegsamen*, which the translation renders, startlingly and wonderfully, as "cuddly".
 
-### In practice
+## In practice
 
 - When plans go wrong, remember the adage: this may become a good time or a good story.
 - Recall the turning points of your own life and notice how few of them you controlled.
@@ -954,7 +954,7 @@ The alternative to staring at the screen is **freewriting**: set a time-based qu
 
 Burkeman hated freewriting at first: letting ideas onto the screen unchecked violates everything an uptight perfectionist stands for, even though you can always edit or delete later. But it surprises him again and again, sometimes because it produces good writing or creative solutions, and sometimes because it reminds him that when his output falls far short of his standards, the world never actually collapses.
 
-### In practice
+## In practice
 
 - Set a quantity goal for your main work (words, minutes, contacts, flashcards) that says nothing about quality.
 - Try Altucher's list: write ten ideas on something today; if ten is hard, aim for twenty.
@@ -996,7 +996,7 @@ None of this means having no boundaries, never seeking a quiet place to work, or
 
 Almost sixty million people, at the time of writing, have watched the moment the two small children of Robert Kelly, a Korea expert in Busan, South Korea, burst into his study during a live BBC interview and capered about until his wife acrobatically extracted them. Would anyone claim that interruption was a bad thing? It made a strange moment in history slightly more joyful and stirred empathy worldwide from parents juggling work and family. Kelly said they had thought no network would ever call them again, but it turned out the opposite: it helped him professionally too. You can never tell in advance. We cling to the rock face of fixed focus and fall off again and again, but, as Tarrant puts it, the world catches us every time. We lose our grip on our plans for the day and tumble into life.
 
-### In practice
+## In practice
 
 - Notice where schedules and focus rituals are turning ordinary life (a child, a colleague, a passing thought) into "interruptions".
 - Hold your plans for the day as preferences, not verdicts on what reality is allowed to do.
@@ -1040,7 +1040,7 @@ Then again, entering the present needn't mean taking things easy, but for you it
 
 Plenty of people would benefit from deferring gratification more than they do. But if you vigorously agree with that statement, you probably need to defer it less. In the famous **marshmallow experiments**, the psychologist Walter Mischel and colleagues offered children one marshmallow, which they could eat now, or wait alone with for ten minutes to get a second. In footage of some versions, the dutiful deferrers sing or talk to themselves to resist the one in front of them. Those who resisted went on to do better academically and physically in later childhood and showed other advantages as adults. The reasons are still debated, but the self-discipline not to grab the first marshmallow clearly helps with what is usually considered a successful life. Yet there is no virtue in amassing the largest possible pile of uneaten marshmallows that would be delicious if you ever let yourself have one. At some point, to get any benefit from having them at all, you have to eat a marshmallow.
 
-### In practice
+## In practice
 
 - Ask which provisional life you lean towards: keeping options open (the commitment-phobe) or living for your future self (the too-responsible type), or both.
 - If you're avoiding commitment, recognise that not choosing is still a choice, and commit to something.
@@ -1077,7 +1077,7 @@ You may not feel calm, focused or "sane" while doing this, especially at first; 
 
 Operating from sanity can feel awkward at first, but beneath the awkwardness there is often almost immediately a strange new satisfaction. You feel more absorbed in your experience and more able to influence the world, even though you got there by relaxing your attempts at control rather than intensifying them. Life doesn't become problem-free, and you are no longer sure it ever will, but problems feel more manageable and interesting, and you can often approach them with relish. It feels less like lying on a sunny beach than striding over hills with wind and rain in your face: not effortless, not always pleasant in the usual sense, but bracing, invigorating and vital.
 
-### In practice
+## In practice
 
 - Decide who you want to be today and act from that identity now, rather than after the decks are clear.
 - Pay yourself first: spend the first thirty minutes you can on the thing that matters most to you.
@@ -1114,7 +1114,7 @@ Zahl contrasts Steve Jobs's famous 2005 commencement speech, urging graduates to
 
 The liberation is not only that you can relax but that you are **freed to act**. Knowing you needn't project flawless competence before starting daunting work or reaching out to people, because everyone else has an equally messy inner world, makes Burkeman far more likely to do both. And knowing we are all in the same predicament makes him feel supported by others rather than locked in stressful, zero-sum competition with them. Life becomes an extended exercise in mutual scruffy hospitality: a dinner party where everyone cooks for each other, nobody pretends it's fancier than spaghetti with tomato sauce, and the lack of pretence is exactly what makes it warm and alive.
 
-### In practice
+## In practice
 
 - Invite someone over this week without the cleaning checklist; serve what you have.
 - When you see mess or imperfection in others' lives, notice that it makes you feel closer, and extend yourself the same grace.
@@ -1154,7 +1154,7 @@ Contrast this with the **Japanese tea ceremony**, where fleetingness is understo
 
 On days when Burkeman moves through life unclenched, things are much more naturally enjoyable, because he isn't trying to make himself appreciate them or feel grateful for them. The less he tries to get something *out of* an experience, the more he can get *into* it, and the more present he can be for the other people in it. Life doesn't become unbroken cheer; it is sad that a beautiful moment appears and vanishes. But it is the sadness of the Japanese phrase **mono no aware**, a wistful pathos at the transience of things, a poignant sadness that deepens an experience instead of spoiling it: the kind you feel once you stop grasping at the moment and step fully into it, feeling part of it.
 
-### In practice
+## In practice
 
 - Notice the clench when something good is happening (the urge to maximise, preserve or repeat it) and let it go.
 - Put the phone away; live the moment fully and trust that this is how vivid memories are made.
@@ -1194,7 +1194,7 @@ If not needing to understand can give some solace and breathing room in a situat
 
 Those used to relying on their intellect can get jumpy about relying on it less, about not always researching or thinking things through before acting on intuition. But for most of human history people felt adrift in a world of mysteries and had to proceed on hunches. So there is no shame in feeling you don't yet fully understand your field, or dating, relationships or parenting. It doesn't mean something is wrong, and it doesn't mean you can't act constructively, or relax, until all the answers are in. It only means we are limited in our capacity to grasp an infinitely complex reality, which is no reason not to live in it.
 
-### In practice
+## In practice
 
 - When stuck, ask what one useful step you could take today without understanding the whole situation.
 - Mend a relationship or change a behaviour without first needing the full story of what went wrong.
@@ -1231,7 +1231,7 @@ Burkeman's next example comes with heavy caveats. L. Ron Hubbard, founder of Sci
 
 The lesson is not to start a religion. It is that if that old windbag could, you can probably have a go at the project you've been doubting yourself about, and there's no reason you can't be the one who makes a fortune or a lasting difference by it. If you have been thinking of a radical change (travelling the world in midlife, educating your children outside school), there's a good chance you can scrape together the resources and work out a way. You won't feel you know what you're doing, but nobody ever does when attempting something new. The main difference between those who achieve great things and those who don't is that the former **don't mind not knowing**. They were no less flawed or finite than you; everything they did was done by people.
 
-### In practice
+## In practice
 
 - Separate the truly impossible (doing everything, total control, certainty) from the merely unprecedented; give up the first to make room for the second.
 - When you admire something remarkable, remind yourself: people did that.
@@ -1270,7 +1270,7 @@ From this angle it makes no sense to judge your activities by the unreachable st
 
 You might easily never have been born, but you have been given the chance to get stuck into whatever mess you see around you. You are here. This is it. You don't much matter, yet you matter as much as anyone ever has. The river of time flows on, and, amazingly, we get a brief chance to go kayaking on it.
 
-### In practice
+## In practice
 
 - When anxious or self-important, zoom out: picture your problem against the world and the eons, and let your shoulders drop.
 - Drop grandiose standards of meaning; count quiet help, kindness, good conversation and a fine walk as things that matter.
@@ -1300,7 +1300,7 @@ It would be nice not to have to bother with any of this. There is something envi
 
 As an imperfectionist you needn't pretend this has no poignancy, no seasons of grief, loneliness, confusion or despair. But you no longer fight so hard to convince yourself that this isn't how things are, or that human life should be different. You put down that impossible burden, and keep putting it down whenever you notice, as you often will, that you have picked it up again. Then you move into life with more vigour, a calmer mind, more openness to others, and on better days the exhilaration of breathing reality's bracing air.
 
-### In practice
+## In practice
 
 - Don't treat finishing this book as finishing the work; expect to keep relearning it.
 - Try Tift's reflection: imagine your most hated trait never fully going away, and notice the relief beneath the dismay.

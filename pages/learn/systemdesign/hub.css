@@ -41,6 +41,12 @@
   line-height: 1.5;
 }
 
+/* The text size in Settings is for what is read, not the page's title. */
+.intro p,
+.course-directory {
+  zoom: var(--text-size);
+}
+
 .course-directory {
   display: grid;
   align-content: start;
@@ -112,6 +118,18 @@
   font-size: 15px;
   line-height: 1.45;
   text-wrap: pretty;
+}
+
+/* How long a course takes to read, and how far it has been read, which
+   shared/resume.js fills in. */
+.course-info .course-time {
+  color: var(--text);
+  font: 400 12px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.read {
+  color: var(--accent);
 }
 
 .course-arrow {

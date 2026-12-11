@@ -92,7 +92,7 @@ Kross's central claim is that the tools for reducing chatter are not exotic. The
 
 The plan: first what the inner voice is and the many things it does for us (Chapter 1), then the damage chatter does to body, relationships and work (Chapter 2), then the science of the techniques that reduce it (Chapters 3 to 7). The great puzzle of the human mind, as he frames it, is how the same voice can be both our best coach and our worst critic. The goal is never to stop talking to ourselves, only to do it more effectively, and both the mind and the world are well equipped to help.
 
-### In practice
+## In practice
 
 - Notice the difference between reflecting on a problem and replaying it: if the same thoughts come round again without moving you forward and you feel worse each time, that is chatter, not problem solving.
 - Do not judge yourself for having an inner voice or for losing control of it under stress; even the expert on chatter stood guard with a bat.
@@ -152,7 +152,7 @@ Her case shows how heavily the inner voice weighs on us: losing the faculty that
 
 The relief people feel when the voice quiets does not mean it is an evolutionary curse. It is a gift that lets us function, pursue goals, create, connect and define ourselves. But when it turns into chatter it can be so overwhelming that we lose sight of all that and wish it gone. Before the remedies, Kross sets out what chatter does to us.
 
-### In practice
+## In practice
 
 - Use your inner voice deliberately for what it does well: rehearse a phone number or a speech, coach yourself through a skill step by step, simulate options before a decision.
 - When painful thoughts arise, aim for Meredith's or Tony's pattern: name the feeling, reason about it, look for what to do, then return to the task, rather than Laura's loop.
@@ -236,7 +236,7 @@ Kross admits this research makes him worry each time one of his daughters frets.
 
 Ankiel himself returned to the major leagues in 2007, not as a pitcher but as an outfielder with a celebrated throwing arm and a powerful swing, and played seven more seasons in front of huge crowds. In 2018, four years after retiring, he pitched in public for the first time in nearly twenty years at an exhibition game of former professionals. He faced one batter and struck him out.
 
-### In practice
+## In practice
 
 - When a well-practised skill starts to wobble under pressure, do not dissect its mechanics in the moment; that unlinks it. Work on technique in practice, not in performance.
 - Expect chatter to cost you working memory: after an upset, postpone demanding thinking or first use a tool from the later chapters to calm the voice.
@@ -321,7 +321,7 @@ By the end of her senior year Tracey's acne had cleared, her tics had gone and h
 
 Knowing all this did not protect Kross. When the threatening letter came he knew every distancing tool (the fly on the wall, the detached observer, imagining the future, journaling) and still was immersed, all chatter, living Solomon's Paradox. Even his wife's calmer perspective could not pull him out. Then he found a way: he said his own name, which is where Chapter 4 begins.
 
-### In practice
+## In practice
 
 - When you replay an upsetting event, picture it from outside, as a fly on the wall watching yourself, and ask what that observer understands about why it happened.
 - Do not use distraction as your only strategy; it brings relief but leaves the problem waiting. Use distance to engage with the problem without drowning in it.
@@ -406,7 +406,7 @@ Normalising this way gives the perspective chatter strips away and helps people 
 
 The morning after he said his name, life was back to normal: breakfast with his wife, play with his daughter, back to students and research. The letter writer never contacted him again. But one thing nagged at him. At the height of his chatter he had talked to many friends, relatives and colleagues. Every conversation made him feel supported, yet none made him feel better about the situation the way distanced self-talk had. Why other people can help or hurt is the subject of Chapter 5.
 
-### In practice
+## In practice
 
 - When chatter strikes, coach yourself silently using your own name and "you", as you would coach a friend: what is really going on here, and what have you got through before?
 - Before a stressful event (a speech, an interview, a date), reflect on it in the second or third person so that it registers as a challenge you can meet rather than a threat.
@@ -495,7 +495,7 @@ Conversations with others work like conversations with ourselves: they can make 
 
 The people in our lives are, objectively, part of our environment, and we can learn to navigate them for the good of the inner voice. But other people are only one part of our surroundings. Walks, concerts and even tidying up can also change our chatter.
 
-### In practice
+## In practice
 
 - When someone comes to you upset, first listen and validate (Kirk), then, once the peak has passed, help them zoom out, normalise and plan (Spock). Resist asking for ever more detail about what happened.
 - Follow the stairway when emotions run high: listen actively, show empathy, build rapport, and only then try to influence.
@@ -593,7 +593,7 @@ The order we create need not relate to whatever is troubling us, which is what m
 
 Nature, awe and order show how tightly our minds are woven into our physical surroundings, and we can choose our surroundings to benefit. The last Robert Taylor tower was demolished in 2007, its residents long moved out, to make way for mixed-income housing, shops and community space; whether green space will be built in is not yet known. But we do not only take relief from our surroundings: certain things we do in them help too, and some are so strange they seem like magic.
 
-### In practice
+## In practice
 
 - Spend time in green space when chatter builds: a walk in a park rather than along a busy road, or a route through the greenest streets.
 - In the city or at your desk, look at photos or videos of nature, or listen to natural sounds, for a few minutes to restore attention.
@@ -690,7 +690,7 @@ We can also use rituals deliberately, in two ways:
 
 The power of placebos and rituals does not come from supernatural forces (though believing that it does detracts nothing from their benefits). It comes from activating tools we carry inside us. Culture, often likened to the air we breathe, can be seen as a delivery system for chatter-fighting tools. But science keeps finding new ones, which raises the question of how to spread that knowledge into the culture. A student's question in Kross's class made him confront it.
 
-### In practice
+## In practice
 
 - Use honest placebos: if a treatment or object helps you, remind yourself of the science of expectations and that believing it will help is part of how it works.
 - Keep a meaningful object or charm for stressful moments if it comforts you; there is nothing irrational about it.
@@ -737,7 +737,7 @@ People ask whether he tells his own children to "go inside" as his father told h
 
 The human mind, he concludes, is one of evolution's greatest creations because, along with survival, it gave us a voice that can celebrate the best times and make meaning from the worst. That is the voice to listen to, not the din of chatter. He wrote the book for all the Arielles hungry to understand their minds, for himself and for the reader, so that no one else has to pace their house at three in the morning with a Little League bat.
 
-### In practice
+## In practice
 
 - Accept that some negative self-talk is useful: treat it as a warning to act on, not a sign that something is wrong with you.
 - Learn the tools early and teach them to children, through your own example, plasters and placebos, walks, big-picture questions and invisible support.

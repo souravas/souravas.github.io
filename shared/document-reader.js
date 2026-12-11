@@ -7,36 +7,76 @@ import { initSearch } from "./document-search.js";
    (data-h-narrow), so the scrollbar is about right from the start. A width
    in between takes a height in between: lines of text go as one over the
    measure, which is the width less the phone's 32px of sides, up to the
-   600px or so where prose stops widening. */
-(() => {
-  const measure = Math.min(innerWidth - 32, 600);
-  const toWide = Math.min(1, Math.max(0, (1 / 343 - 1 / measure) / (1 / 343 - 1 / 600)));
+   600px or so where prose stops widening. The reader's text size scales
+   the page (zoom in reader.css) and these heights with it, so it only
+   takes from the measure: larger text on a phone is as on a narrower one. */
+function estimateHeights() {
+  const size = Number(getComputedStyle(document.documentElement).getPropertyValue("--text-size")) || 1;
+  const measure = Math.min((innerWidth - 32) / size, 600);
+  const toWide = (1 / 343 - 1 / measure) / (1 / 343 - 1 / 600);
   for (const section of document.querySelectorAll(".sec[data-h]")) {
     const wide = Number(section.dataset.h);
     const narrow = Number(section.dataset.hNarrow ?? wide);
     section.style.containIntrinsicBlockSize = `auto ${Math.round(narrow + (wide - narrow) * toWide)}px`;
   }
-})();
+}
+estimateHeights();
+
+/* ---------- How far through ----------
+   What the section tracker below last found, for the place it keeps: the
+   section on screen, by name, and how much of the page is behind. Only a
+   page whose bar has a percentage (the books and the courses) counts. */
+const now = { section: "", percent: 0 };
 
 /* ---------- Where you are ----------
    The bar lights the document on screen, its button names the section on
-   screen, and the sheet (the rail on the widest screens) lights that
-   section. "On screen" is the last section above a line a third of the way
-   down, worked out once a frame while the page scrolls. It measures the
-   sections themselves and never what is inside them: asking where anything
-   inside a skipped section sits makes the browser lay it out. */
+   screen and the chapter it is in, and the sheet (the rail on the widest
+   screens) lights that section. "On screen" is the last section above a
+   line a third of the way down, worked out once a frame while the page
+   scrolls. It measures the sections themselves and never what is inside
+   them: asking where anything inside a skipped section sits makes the
+   browser lay it out. The percentage in the bar, and the line under it,
+   say how far down the page this is. */
 (() => {
   const bar = document.querySelector(".bar");
   const strip = document.querySelector(".bar-links");
   const button = document.getElementById("jump-button");
   const jump = document.getElementById("jump");
   const label = document.getElementById("jump-label");
+  const percent = document.getElementById("percent");
   if (!bar || !strip || !button || !jump || !label) return;
 
+  const byId = (links) => new Map([...links].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
   const places = [...document.querySelectorAll(".doc, .sec")];
-  const docLinks = new Map([...strip.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
-  const sheetLinks = new Map([...jump.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
+  const docLinks = byId(strip.querySelectorAll("a"));
+  const sheetLinks = byId(jump.querySelectorAll("a"));
   const rail = matchMedia("(min-width: 1180px)");
+  if (percent) percent.hidden = false;
+
+  // A chapter's number where it has one, or its name up to the colon:
+  // "3" for "3. Don't Feel Their Pain", "Module 5" for "Module 5 — Data".
+  const short = (name) => /^\d\S*(?=\. )/.exec(name)?.[0] ?? name.split(/: | — /)[0];
+
+  // A book's or a course's sheet lists its chapters, with the sections of
+  // the one on screen under it (document-reader.css hides the rest). A
+  // chapter's arrow shows its sections without going there.
+  const open = (chapter, on) => {
+    chapter?.classList.toggle("is-open", on);
+    chapter?.querySelector(".fold")?.setAttribute("aria-expanded", String(on));
+  };
+  if (jump.hasAttribute("data-fold")) {
+    for (const list of jump.querySelectorAll("section > ol")) {
+      const chapter = list.parentElement;
+      const heading = chapter.querySelector("h2");
+      const fold = document.createElement("button");
+      fold.className = "fold";
+      fold.type = "button";
+      fold.setAttribute("aria-label", `Sections of ${heading.textContent}`);
+      fold.setAttribute("aria-expanded", "false");
+      fold.addEventListener("click", () => open(chapter, !chapter.classList.contains("is-open")));
+      heading.append(fold);
+    }
+  }
 
   // Bring the lit section to the middle of the sheet or the rail, which
   // scroll by themselves. Never scrollIntoView, which may move the page.
@@ -55,20 +95,35 @@ import { initSearch } from "./document-search.js";
     }
     const nextDoc = next?.closest(".doc") ?? null;
     if (nextDoc !== doc) {
+      const chapter = () => sheetLinks.get(doc?.dataset.id)?.closest("section");
       docLinks.get(doc?.dataset.id)?.removeAttribute("aria-current");
+      chapter()?.classList.remove("is-here");
+      open(chapter(), false);
       doc = nextDoc;
       docLinks.get(doc?.dataset.id)?.setAttribute("aria-current", "true");
+      chapter()?.classList.add("is-here");
+      open(chapter(), true);
     }
     if (next !== place) {
       sheetLinks.get(place?.dataset.id)?.removeAttribute("aria-current");
       place = next;
       const link = sheetLinks.get(place?.dataset.id);
       link?.setAttribute("aria-current", "location");
-      const name = link?.textContent ?? "Sections";
+      let name = link?.textContent ?? "Sections";
+      if (link && place !== doc) name = `${short(doc.dataset.name)} › ${name}`;
       button.textContent = name;
       button.setAttribute("aria-label", `Sections: ${name}`);
       label.textContent = name;
+      now.section = name;
       if (rail.matches) centre(link);
+    }
+    if (percent) {
+      const end = document.documentElement.scrollHeight - innerHeight;
+      const read = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 0;
+      now.percent = Math.round(read * 100);
+      const shown = `${now.percent}%`;
+      if (percent.textContent !== shown) percent.textContent = shown;
+      bar.style.setProperty("--read", read.toFixed(4));
     }
   };
 
@@ -138,11 +193,28 @@ import { initSearch } from "./document-search.js";
    then goes to that block, unless the reader has already moved. Back and
    Forward within the page are left to the browser, whose offsets are
    right while the page stays loaded. Nothing is noted on the way out
-   (pagehide): a reload has started by then, and drops it. */
+   (pagehide): a reload has started by then, and drops it.
+
+   A book or a course also keeps the place in localStorage, as
+   learn-reading, with how far through it is. So opened again, however
+   much later, it opens there, unless the address names a heading or the
+   page had been read to its end; and /learn, /books and the system design
+   hub say how far each has been read (resume.js). The contents above the
+   first chapter are no place, so looking at them keeps the last one. */
 (() => {
   const bar = document.querySelector(".bar");
   if (!bar) return;
   const places = [...document.querySelectorAll(".doc, .sec")];
+  const KEY = "learn-reading";
+  const path = location.pathname.replace(/(?:index\.html)?$/, "").replace(/\/?$/, "/");
+  const keeps = document.getElementById("percent") !== null;
+  const kept = () => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY)) ?? {};
+    } catch {
+      return {};
+    }
+  };
 
   // The place at the top of the screen, as the section tracker finds it,
   // and the last of its blocks to start above that line. A document's
@@ -175,6 +247,11 @@ import { initSearch } from "./document-search.js";
     try {
       history.replaceState({ ...history.state, reading }, "");
     } catch {}
+    if (!keeps || !reading) return;
+    const title = document.querySelector("h1").textContent;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...kept(), [path]: { ...reading, ...now, title, at: Date.now() } }));
+    } catch {}
   };
   let timer;
   addEventListener("scroll", () => {
@@ -187,22 +264,42 @@ import { initSearch } from "./document-search.js";
     note();
   });
 
-  const saved = history.state?.reading;
+  // Goes to a noted place: its block, then as far into it.
+  const go = ({ place: id, child, offset }) => {
+    const place = places.find((candidate) => candidate.dataset.id === id);
+    const block = place && (place.children[child] ?? place);
+    if (block) scrollTo(0, scrollY + block.getBoundingClientRect().top - bar.offsetHeight + offset);
+  };
+  const again = (move) => requestAnimationFrame(() => requestAnimationFrame(move));
+
+  // A new text size moves everything, so stay with what was on screen.
+  addEventListener("textsize", ({ detail: scale }) => {
+    estimateHeights();
+    const reading = history.state?.reading;
+    if (!reading) return;
+    const stay = () => go({ ...reading, offset: reading.offset * scale });
+    stay();
+    again(stay);
+  });
+
+  const noted = history.state && "reading" in history.state;
+  const last = keeps && !noted && !location.hash ? kept()[path] : null;
+  const saved = noted ? history.state.reading : last?.percent < 100 ? last : null;
   if (!saved) return;
   let moved = false;
   for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
     addEventListener(type, () => { moved = true; }, { once: true, passive: true });
   }
   const back = () => {
-    const place = places.find((candidate) => candidate.dataset.id === saved.place);
-    const block = place && (saved.child < 0 ? place : place.children[saved.child]);
-    if (block && !moved) scrollTo(0, scrollY + block.getBoundingClientRect().top - bar.offsetHeight + saved.offset);
+    if (!moved) go(saved);
   };
   // Laying out the section can move it, so look again a frame later.
   const settle = () => {
     back();
-    requestAnimationFrame(() => requestAnimationFrame(back));
+    again(back);
   };
+  // With no offset for the browser to restore, go there at once.
+  if (saved === last) back();
   if (document.readyState === "complete") settle();
   else addEventListener("load", settle, { once: true });
 })();

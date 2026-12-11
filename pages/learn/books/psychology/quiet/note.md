@@ -185,7 +185,7 @@ Cain does not dwell on exact definitions, which matter to researchers separating
 
 Her one hope for the reader is a new sense of being entitled to be yourself. She can vouch for its effect: Laura, her first client, was Cain herself.
 
-### In practice
+## In practice
 
 - Take the twenty-question quiz to place yourself on the spectrum, remembering that it describes tendencies, not fixed behaviour.
 - Separate introversion (a preference for less stimulation) from shyness (fear of judgement) in yourself and others: a silent colleague may be either.
@@ -289,7 +289,7 @@ A Toastmasters promotional video shows two colleagues, Eduardo and Sheila, watch
 
 Cain asks what "sharp skills" now means: becoming so good at self-presentation that we can deceive without detection, managing our voices and bodies until we can sell any story? These are shabby aims, she argues, and a measure of how far we have fallen since Carnegie's childhood. His moral parents wanted him to go into religion or teaching, not sales, and would hardly have approved of "Truth or Lie", or of chapter titles in his own book about making people glad to do what you want and like you instantly. The chapter ends with the question of how we moved from Character to Personality without noticing what we gave up.
 
-### In practice
+## In practice
 
 - When you feel judged for being quiet, remember that the standard is historical, a product of cities, salesmanship and advertising, not a law of nature.
 - Weigh people, including yourself, by Culture of Character qualities (duty, integrity, good work) as well as by magnetism and polish.
@@ -421,7 +421,7 @@ At Saddleback's main Worship Center, which looked like a rock venue apart from a
 
 He admires Saddleback's friendliness and its work around the world, and can bear the obligatory greeting, but worries about introverts who cannot. The atmosphere of outward enthusiasm makes him feel he is going through the motions and can make introverts doubt their own experience of God when they do not look as devout as others. Cain's conclusion: evangelicalism has taken the Extrovert Ideal to its extreme, where love of Jesus that is not loud is not real, and goodness is what you put out into the world, not what you do unseen. Just as Robbins's upselling seems virtuous because spreading ideas is good, and HBS requires talkers because talk is taken as leadership, many evangelicals have come to equate godliness with sociability. Change will be slow in a culture that treats extroversion as a sign of virtue.
 
-### In practice
+## In practice
 
 - In meetings, separate how confidently something is said from whether it is right; ask quiet members directly for their view.
 - Before a group decides, have each person rank or write down their view alone, as in the Subarctic exercise, so the team can see when it is doing worse than its best member.
@@ -557,7 +557,7 @@ Some companies already offer **flexible open plans** that mix solo workspaces, q
 
 Wozniak would likely approve. At HP he loved the twice-daily coffee and donuts at 10 a.m. and 2 p.m., when colleagues chatted and swapped ideas in a relaxed way. He remembered HP as a meritocracy with no premium on social games, where no one pushed him into management. That was collaboration for him: sharing a donut and an idea with easygoing, unjudgemental colleagues who did not mind at all when he vanished into his cubicle to do the real work.
 
-### In practice
+## In practice
 
 - Protect long blocks of solitary time for your most important work, and treat them as the place where real progress happens.
 - Practise deliberately: find what is just beyond your reach, work on it alone, monitor progress and adjust, rather than repeating what you can already do.
@@ -661,7 +661,7 @@ Belsky says parents of high-reactive children are lucky: their effort really cou
 
 Most of us welcome that flexibility, since few childhoods are trouble-free. But we also want another kind: the freedom, as adults, to keep the good parts of our temperament and change the parts we dislike, like a horror of public speaking. Can we?
 
-### In practice
+## In practice
 
 - Notice whether you, or your child, react strongly to novelty of every kind (noise, places, food), not just to people; that points to sensitivity, not dislike of people.
 - Do not explain a behaviour such as shyness by a single cause: temperament, early experience and health all play a part.
@@ -735,7 +735,7 @@ She has since spoken to groups of ten and crowds of hundreds and come to embrace
 
 That is not always possible, especially at work, and Cain thinks introverts find it harder to fake enthusiasm. But that inflexibility has a hidden advantage: if you keep having to speak on topics that leave you cold, it can push you toward a hard but worthwhile career change. Speaking with the courage of your convictions takes real courage.
 
-### In practice
+## In practice
 
 - Accept the rubber band: you can stretch well beyond your natural style, but expect the old reactions to flicker, especially under stress.
 - Use self-talk to calm social fear in the moment: remind yourself of past successes and that the high wire is imaginary.
@@ -857,7 +857,7 @@ Cain missed her husband Ken, far from sensitive. If something moves her to tears
 
 She expected the weekend to make her long for a world of the highly sensitive, but it deepened her wish for **balance**. Aron sees that balance as natural, at least in Indo-European cultures, long divided into **warrior kings** and **priestly advisers**, executive and judicial branches, bold, easy FDRs and sensitive, conscientious Eleanors.
 
-### In practice
+## In practice
 
 - If you are sensitive, stop treating your depth of feeling, conscience and attention to subtlety as a hidden flaw: they are a strategy with real value.
 - Use your sensitivity where it counts: noticing quiet threats and subtle problems others miss, and acting on conscience, as Eleanor Roosevelt and Al Gore did.
@@ -1008,7 +1008,7 @@ Every summer since 1983, the investment bank Allen & Co. has hosted a lavish wee
 
 Buffett is proud of following his own **inner scorecard**; he divides people into those who follow their own instincts and those who follow the herd. He likens his work to lying on his back painting the Sistine Chapel: he likes praise, but it is his painting, and if someone suggests more red instead of blue, that is goodbye. (The Notes add that some psychologists would link this self-direction to an **internal locus of control** rather than to introversion.)
 
-### In practice
+## In practice
 
 - Know where you sit on reward sensitivity: take the reward and threat self-test and notice how you react to wins and losses.
 - If you are buzz-prone, set limits in advance (for example, risk only a small share of your savings), pause when warning signs appear, and keep tempting images of reward out of view when deciding.
@@ -1122,7 +1122,7 @@ It is not only maths. Years later, **Tiffany Liao**, once the shy girl who worri
 
 When Cain first met Mike Wei, he insisted there was no such thing as a quiet leader, asking how you can show conviction while being quiet about it, with so much quiet conviction that Cain half wondered if he was right. Ni's soft power, Gandhi's *satyagraha* and Tiffany's future convinced her otherwise: conviction is conviction, at whatever volume it is expressed.
 
-### In practice
+## In practice
 
 - Recognise that the preference for talk over silence is cultural, not universal; in many cultures, quiet signals wisdom and respect.
 - In classrooms and meetings, do not equate silence with having nothing to say; offer ways to contribute that do not require speaking first or loudest.
@@ -1258,7 +1258,7 @@ The psychologist **Judith Grob** asked people to hide their emotions while viewi
 
 Today Little is in restorative mode, retired and living in the Canadian countryside with his wife, **Sue Phillips**, director of Carleton University's School of Public Policy and Administration, who is so like him that they need no Free Trait Agreement. His agreement with himself is to do his remaining scholarly and professional work graciously, but not to linger longer than necessary, and then go home to sit by the fire with Sue.
 
-### In practice
+## In practice
 
 - Act out of character only for core personal projects: work you find meaningful and people you love. Ask whether your stretching serves a value of yours or someone else's idea of success.
 - Find your core projects by recalling childhood ambitions, noticing the work you gravitate to, and noticing whom you envy.
@@ -1350,7 +1350,7 @@ Berghoff turned his liking for serious conversation and for advising rather than
 
 Two facts broke Greg and Emily's stalemate: Emily's dislike of conversational multitasking is real and explicable, and introverts who can converse in their own way make deep, enjoyable connections. They first changed the **format**: instead of seating everyone round one big table, demanding all-hands multitasking, they served dinner buffet-style, with guests eating in small, casual groups on sofas and floor cushions. Greg could take his usual place in the centre of the room and Emily hers at the edge, having the intimate one-on-one conversations she enjoys. Then they settled the **number**: two dinners a month, twenty-four a year instead of fifty-two. Emily still does not look forward to them but sometimes enjoys them despite herself, and Greg keeps the evenings he loves, his identity and the company of the person he adores.
 
-### In practice
+## In practice
 
 - Stop calling an introverted partner antisocial or an extroverted one shallow: you are differently social. Judge a relationship by warmth and care (agreeableness), not by how much someone socialises.
 - Extroverts: accept that social overstimulation can exhaust a partner as much as lack of sleep. Introverts: recognise that your silence can feel like rejection, and explain your need to recharge.
@@ -1496,7 +1496,7 @@ The key was drums. When the high school jazz band played at his middle school, h
 
 David's tale is what the psychologist **Dan McAdams**, of Northwestern University's Foley Center for the Study of Lives, calls a **redemptive life story**, a sign of mental health and wellbeing. We write our lives like novelists, with beginnings, conflicts, turning points and endings, and how we frame setbacks shapes how satisfied we are. Unhappy people see setbacks as **contaminations** that spoiled something good (never the same after a spouse left); **generative** adults see them as blessings in disguise (the divorce was agonising, but life with a new spouse is happier). Those who live the fullest lives, giving back to family, society and themselves, find meaning in their obstacles, echoing the old mythic insight that where we stumble is where our treasure lies. For many introverts, adolescence is the great stumbling place, a thicket of low self-esteem and social unease where vivacity and gregariousness are the currency and depth and sensitivity count for little. But many introverts write stories like David's, in which their Charlie Brown moments are the price of happily banging their drums for decades.
 
-### In practice
+## In practice
 
 - See your quiet child through their own eyes; do not "treat" a healthy introvert, and do not project your own childhood pain onto them.
 - Ease children into new people and places in small, respectful steps; reassure, stay nearby, praise their brave attempts, and never call them shy or shame them.
@@ -1529,7 +1529,7 @@ The Conclusion gathers the book into a blueprint for introverts and for the extr
 
 Myths and fairy tales show many kinds of power; one child gets a light saber, another a wizard's education. The trick is not to collect every kind of power but to use well the one you were given. Introverts are given keys to private gardens full of riches; holding such a key is like Alice tumbling down the rabbit hole. She did not choose Wonderland, but she made it a fresh, fantastic adventure of her own. Lewis Carroll was an introvert too, Cain notes; without him there would be no *Alice in Wonderland*, which by now should not surprise us.
 
-### In practice
+## In practice
 
 - Invest in a few deep relationships rather than many shallow ones.
 - Arrange your work and surroundings so you are in your "right lighting", and use persistence, concentration and insight on work that matters.

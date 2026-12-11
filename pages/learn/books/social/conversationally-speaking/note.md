@@ -66,7 +66,7 @@ The skills come from research in communication and psychology showing that a few
 
 His one warning: reading about skiing does not make you a skier. The skills improve only with steady practice, so he asks readers to take **no more than one chapter per sitting** and to start using each skill straight away. The last chapter gives a way to organise that practice.
 
-### In practice
+## In practice
 
 - Read one chapter at a time and use its skill in real conversations before moving on.
 - Treat poor conversations as a sign of missing tools, not of a missing talent.
@@ -111,7 +111,7 @@ Garner lists five.
 
 Asking open questions takes deliberate effort at first, but like handwriting it becomes automatic.
 
-### In practice
+## In practice
 
 - After every closed question that turns up a fact, follow it with an open one about that fact (How? Why? In what way?).
 - Replace broad, repeated openers like "How was your day?" with specific questions about things the person knows and cares about.
@@ -182,7 +182,7 @@ Be honest: one compliment found to be false makes all your later ones suspect, a
 
 As you give more compliments you will get more, and you should make giving them feel good. Turning away, denying the praise or changing the subject discourages it. Instead look at the person, smile, thank them, answer their question if they asked one, and perhaps say how the compliment makes you feel. James, praised as a good father, told his wife he was trying hard not to repeat his own father's absence; Carla thanked her neighbour for noticing the car she'd spent the morning waxing; Beverly told her sister she had designed the room with just that feeling in mind.
 
-### In practice
+## In practice
 
 - Catch people doing what you like and respond to it with attention, a smile or a question; give less attention to what you dislike.
 - Make each compliment specific, add the person's name, and follow it with a question.
@@ -253,7 +253,7 @@ For instance: "You said 'Sounds like fun' about my macramé class and changed th
 
 When you need to be understood, ask the other person to listen and tell you what they heard, without opinions or solutions. In arguments, where misreadings multiply, propose a rule: before replying, each of you says back what you heard the other say, and tries again until the other agrees it's right.
 
-### In practice
+## In practice
 
 - When unsure what someone means, or when they signal that something matters, say what you think they mean and ask if you're right.
 - Reflect the feeling behind the words, at its full strength, rather than advising, judging or reassuring.
@@ -276,7 +276,7 @@ When a piece of free information looks interesting or useful, follow it up with 
 
 Free information is not only spoken. Clothing, looks, behaviour and setting all count (a Phillies T-shirt invites "Are you from Philadelphia?"), and so does a general impression: "You seem well versed in Chaucer", "You seem more relaxed than last time; what's happened?", "You look like you really enjoy dancing!"
 
-### In practice
+## In practice
 
 - Listen for the extra details in people's answers and treat each as a possible next topic.
 - Follow one up with an open question; don't worry about returning to the old subject.
@@ -315,7 +315,7 @@ Listing facts isn't enough: tell how *you* relate to them. Max, a banker whose s
 - **Not owning your statements.** A student described losing his job entirely in "you" ("you wonder why you should break your back… then they can you"), which made it sound as if he meant Garner. Say "I". Another form is disguising opinions as questions ("Don't you think it's getting late?"), which are easy to brush aside; say "I'm tired and I want to go."
 - **Holding back for fear of boring people.** Entertainment, suspense and heart-warming stories are available anywhere. What you can give is **personal contact**, which most people in modern life lack: many have few or no close friends and feel processed all day by teachers, employers, clerks and even family. An honest attempt to reach someone one to one is likely to be welcome.
 
-### In practice
+## In practice
 
 - Match the other person's disclosures: answer, then add something of your own, and ask about theirs.
 - Go first with what you want to learn (your name, your number, your view, your feeling).
@@ -357,7 +357,7 @@ Most people like to talk about themselves. Notice what someone is doing, wearing
 
 Openers about yourself, common among lonely people, rarely start a conversation, because, as Dale Carnegie observed, strangers would rather talk about themselves than hear about you. Garner agrees, while admitting a soft spot for Dr. Art Lange's joke opener: introduce yourself, then ask how they like you so far.
 
-### In practice
+## In practice
 
 - Approach people who are alone and unoccupied, or who smile, look at you twice or have an open posture.
 - Don't wait for a clever line: smile, make eye contact and say something ordinary and not negative.
@@ -392,7 +392,7 @@ Or persist. A Washington lawyer, Peter Goldschmidt, read an interview with Garne
 
 And if you get a yes, which you probably will: enjoy it.
 
-### In practice
+## In practice
 
 - Don't wait to be invited: if you want to see someone again, ask before you part.
 - Ask what they like to do and invite them to something you both enjoy.
@@ -455,7 +455,7 @@ Garner's two closing dialogues combine all three moves (ask for details, agree, 
 
 Garner closes with Jean Monnet's hope that people would one day sit on the same side of the table and face their problems together on the other side.
 
-### In practice
+## In practice
 
 - Notice when you avoid, deny, excuse or strike back, and stop.
 - First ask for details: who, what, when, where, why and how, guessing at the complaint if you need to, with no sarcasm.
@@ -495,7 +495,7 @@ Garner cites a *Weekly Reader* survey in which 25 percent of fourth-graders repo
 
 Teenagers can learn this or adapt the fuller techniques of this chapter and the last.
 
-### In practice
+## In practice
 
 - When pressed to do something you don't want to, clarify, agree with what's true, and say plainly you'd rather not.
 - Choose one sentence and repeat it word for word, agreeing with each new argument but not giving in.
@@ -559,7 +559,7 @@ With someone especially defensive or angry, combine it with active listening: (1
 
 Once heard, your request may be accepted, refused or met with an alternative that suits them better. While negotiating, keep your original aim in view, the need you want met or the right respected; a solution that doesn't satisfy it is wasted effort. When you agree, use active listening to confirm you both understand it the same way (each will phone if more than fifteen minutes late, and the other will set the oven to "warm"; is that right?). Finally, set a specific time to review how it's working. Without that step, the other person probably won't take the agreement seriously either.
 
-### In practice
+## In practice
 
 - Before complaining, ask whose needs aren't being met; if yours, start with "I have a problem".
 - Use the formula: the specific, recent behaviour (no "always", no motives), its consequences, and your feeling in a word or two.
@@ -634,7 +634,7 @@ To someone usually unexpressive, these may feel far too forward. Julie practised
 
 SOFTEN has a bonus: expressing an emotion outwardly tends to make you feel it inwardly, which Garner attributes to **cognitive dissonance**. Smile and you may feel happier; open your posture and you may feel more open; lean forward and you become more involved.
 
-### In practice
+## In practice
 
 - Stand about four feet from new people and let them close the gap; get to eye level with people who are seated; sit beside rather than opposite.
 - Keep arms and legs uncrossed, face people squarely and lean in; wait for an open posture before asking for something.
@@ -733,7 +733,7 @@ When you demand that others change, ask what proof there is that they should beh
 
 Disputing beliefs makes you calmer and more confident, but sooner or later you have to act, which is the subject of the last chapter.
 
-### In practice
+## In practice
 
 - When anxious, find the belief between the event and your feeling and write it down.
 - Copping out: remind yourself events don't make you feel anything; for familiar thoughts, say "Stop!" and act.
@@ -792,7 +792,7 @@ Many readers resolve to use the skills and then do nothing. Two ways to prevent 
 
 Raising your rates means seeking out people; recording them shows exactly how you're doing. Goals can also change your outlook: aim for three compliments a day and you start hunting for things to praise instead of things to gripe about, people respond warmly, and you have more to feel good about. A little effort replaces vicious circles with nurturing ones.
 
-### In practice
+## In practice
 
 - Rewrite each social ideal as a goal that is specific, verifiable, positive, measurable and up to you alone.
 - Set at least one goal a week, with a day on the calendar.
@@ -805,7 +805,7 @@ Raising your rates means seeking out people; recording them shows exactly how yo
 
 Garner closes by saying the reader now has every skill needed to be a good conversationalist, and asks how they could use one today, right now. Start at once, he urges, or you may never start: "one of these days" usually means none of them. An old English proverb and a modern French saying agree that the beginning is the hardest part, and the reader knows it already from pushing a car, writing a letter or exercising: the hardest part is getting moving. Expect to be clumsy at first, as with reading, writing, cycling or driving, and to improve only through practice. Put in the effort, and the reward lasts a lifetime: like reading or driving, the skills become automatic. The book's end, he says, should be the reader's beginning.
 
-### In practice
+## In practice
 
 - Choose one skill and use it in a conversation today.
 - Expect early attempts to feel awkward, and keep practising until the skill runs on its own.

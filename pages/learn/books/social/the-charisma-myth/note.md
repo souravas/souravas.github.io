@@ -105,7 +105,7 @@ Charisma has become an applied science, and the book's job is to turn that scien
 
 The book promises tools for projecting the three crucial elements (presence, power and warmth); finer control for readers who already have some charisma; help in choosing the right kind of charisma for your personality, your goals and the situation; a look inside the minds and bodies of charismatic people and at what the CEOs she coaches struggle with privately; and, once the basics are in place, charisma in hard situations (a career-changing conversation, a difficult person, a presentation) and the realities of living as a charismatic person. Every meeting with another person becomes an experiment in a lab the size of the world.
 
-### In practice
+## In practice
 
 - Treat charisma as a set of behaviours you can switch on, as Monroe did, not as a trait you lack.
 - Remember the two questions everyone asks on meeting you: do you have power, and do you like me? Charisma is answering yes to both.
@@ -152,7 +152,7 @@ Her answer to how fast coaching works: after one session you feel the difference
 
 But reading is not enough. **The exercises are the method**, and skipping them, however odd or uncomfortable they feel, shortchanges you. When an exercise says to close your eyes and imagine a scene, actually do it; when it says to write something out, get paper and a working pen. She sets every executive client the same challenge: no skimming the exercises with a vague plan to do them later, and no cherry-picking the easy or interesting ones, because each one has a purpose. Some techniques work immediately (charismatic presenting, for example); others take weeks; some will surprise you, such as how your toes can help your charisma (Chapter 4). One client's advice to newcomers: the work can seem intimidating and will pull you out of your comfort zone, but it is worth it. Commit, and do the homework.
 
-### In practice
+## In practice
 
 - Try the three instant tweaks in your next conversation: drop your pitch at the end of sentences, nod less and more slowly, and pause two seconds before answering.
 - Make the people you talk to feel clever and interesting, as Disraeli did, rather than trying to appear clever yourself.
@@ -305,7 +305,7 @@ The book closes the chapter with five points:
 4. Because the mind can't tell imagination from reality, creating a charismatic inner state makes your body language authentically charismatic.
 5. Your internal state is critical: get it right and the right behaviours and body language pour out automatically.
 
-### In practice
+## In practice
 
 - Do the one-minute presence exercise now (sounds, breath or toes), and repeat it daily.
 - In conversation, catch yourself drifting, including rehearsing your next line, and return for one second to your breath or toes before refocusing on the other person.
@@ -443,7 +443,7 @@ Some self-doubt does spur action; the impostor syndrome can drive people to outw
 5. Use techniques such as the responsibility transfer to reduce the anxiety, uncertainty and dissatisfaction that show in your body language and block charisma.
 6. Mental negativity (anxiety, dissatisfaction, self-criticism, self-doubt) is normal; everyone experiences it.
 
-### In practice
+## In practice
 
 - Before important meetings, check four things: temperature and noise of the venue, food, timing and energy, and clothing that lets you breathe deeply.
 - Choose your seat so you won't face the sun; if discomfort arises, fix it or say what it is before it is taken personally.
@@ -655,7 +655,7 @@ These may feel acutely uncomfortable and a little embarrassing at first. Remind 
 5. Rewrite reality by considering helpful alternatives to your current view; for the strongest effect, write the new reality by hand in vivid detail.
 6. For advanced practice, delve into the physical sensations of discomfort, which gives your mind something concrete to hold and draws it away from the feeling that the experience is unbearable.
 
-### In practice
+## In practice
 
 - When a hard feeling arrives, run the sequence: breathe and shake out, dedramatize, destigmatize, neutralize, consider alternate realities, transfer responsibility.
 - When you see a cold look or hear an impatient tone, assume first that it is about the other person's state, not you.
@@ -928,7 +928,7 @@ Finally, **charisma needs maintenance.** Just as staying fit needs continued tra
 4. Like athletes and performers, plan a gradual warm-up to peak charisma: before important events avoid experiences that would harm your state and plan warmth- and confidence-boosting ones.
 5. Your body affects your mind: adopt the right posture and facial expression to reach almost any inner state you want.
 
-### In practice
+## In practice
 
 - Build a go-to confidence visualization (a triumphant memory, in full sensory detail, ending with your victory gesture) and run it for thirty seconds before every key moment.
 - Assemble playlists for confidence, warmth and calm, and pick your invisible counsellors for a pep talk when needed.
@@ -1079,7 +1079,7 @@ Be strategic about when to experiment. Use **low-stakes situations** (a networki
 5. Stick with styles you know well in high-stakes situations.
 6. Let goodwill be your safety net: genuine goodwill gives you the best chance of getting your charisma right.
 
-### In practice
+## In practice
 
 - Identify which of the four styles comes most naturally to you, and which you most need for your work.
 - Use focus charisma to get people to open up, authority in a crisis or when you need compliance, visionary to inspire, kindness to bond or deliver bad news.
@@ -1210,7 +1210,7 @@ Wait until they finish a sentence, then say something like: based on what you ju
 4. Great conversationalists keep the spotlight on the other person and make them feel good about themselves.
 5. Learn to exit gracefully, leaving people with good feelings.
 
-### In practice
+## In practice
 
 - Before walking into any meeting, even a late one, take thirty seconds to reset your mental state and body language.
 - Research the dress code in advance; match it to put people at ease, or dress at its upper end to impress.
@@ -1365,7 +1365,7 @@ For **power and warmth together**, imagine you are a preacher exhorting a congre
 8. For vocal power, use a slow, measured pace, pause between sentences and drop your intonation at the end.
 9. For vocal warmth, do just one thing: smile, or even just imagine smiling.
 
-### In practice
+## In practice
 
 - In your next conversation, don't interrupt once, let yourself be interrupted, and before each answer let your face absorb and react for two seconds.
 - Take every compliment by stopping, absorbing, letting it show and saying thank you, never "oh, it's nothing".
@@ -1572,7 +1572,7 @@ With this chapter the book has covered presence, power and warmth in both verbal
 8. To project power, take up space (be the big gorilla) and be still (adopt a regal posture).
 9. Cut out verbal and nonverbal reassurance such as head-bobbing and constant "uh-huh"s.
 
-### In practice
+## In practice
 
 - In your next conversation, loosely mirror posture and voice, with smaller gestures and a few seconds' lag; with someone anxious, mirror then lead; with someone defensive, hand them something first.
 - Sit beside people or at a right angle, never across a table, when you want rapport, and don't seat anyone with their back to a door.
@@ -1755,7 +1755,7 @@ Phone and email lose much of nonverbal communication: by phone, everything visua
 5. When apologising, show presence by hearing them out completely, warmth in the apology itself, and power in how you will correct the mistake or prevent it happening again.
 6. On the phone and by email, use all the tools you use in person.
 
-### In practice
+## In practice
 
 - Facing a group to persuade, meet each person alone first and choose focus, visionary, kindness or authority charisma for each.
 - Ask a difficult person for their opinion, and thank them specifically for something they have already done for you; remind clients they chose you.
@@ -1902,7 +1902,7 @@ The single most important rule: **make it about them, not you.** The moment you 
 8. Hold eye contact for one to two seconds per person.
 9. Pause often and deliberately to show confidence, add drama and give yourself a chance to breathe.
 
-### In practice
+## In practice
 
 - Write your talk's message in one sentence, then pick three to five points, each opened by a story, striking fact or metaphor and closed with a clear point or call to action.
 - Turn your key numbers into relatable images, and end on your strongest note rather than Q&A.
@@ -1957,7 +1957,7 @@ Studies consistently show that in a crisis people instinctively turn to the bold
 3. Express high expectations of people and communicate complete confidence in their ability to rise to the occasion.
 4. Articulate a bold vision, show your confidence that you can achieve it, and act decisively to do so.
 
-### In practice
+## In practice
 
 - In a crisis, check your posture and breathing often; your people are reading your body far more than your words.
 - Run the midcourse-corrections sequence and a responsibility transfer whenever anxiety rises, and rehearse them on small setbacks now.
@@ -2081,7 +2081,7 @@ A knife can heal or hurt; in a surgeon's hands or a criminal's it is the same in
 4. Showing vulnerability makes you more likable and relatable and stops people expecting you to be superhuman, all-powerful, all-knowing and always right.
 5. Charisma is a powerful tool: use it responsibly.
 
-### In practice
+## In practice
 
 - When praised for a team success, name specific colleagues' contributions rather than brushing the praise off.
 - Once a month, send a sincere JALIR message (justification, appreciation, laying it out, impact) to someone who helped you, and ask a potential rival for their opinion, then report back its impact.
@@ -2115,7 +2115,7 @@ You now know what charisma is: **behaviours that project presence, power and war
 - **Expect an expedition,** with ups and downs, detours and obstacles. But your interactions will soon feel increasingly positive, sometimes even magical.
 - **Enjoy the progress:** sit back and appreciate how well an interaction is going and how well you are doing, and drink it in. Her closing line is that your life is about to change, so enjoy the journey.
 
-### In practice
+## In practice
 
 - Remember James: a limp handshake, flat voice, fleeting eye contact and nervous nodding can bury real talent, and fixing them can change a career in weeks.
 - Start where he did: pick your charisma style, learn one confidence visualization, fix your posture and get into your toes.

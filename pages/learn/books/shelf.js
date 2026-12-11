@@ -15,7 +15,7 @@
 // with the functions below.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { escapeHtml } from '../code/render.js'
+import { escapeHtml, noteTime } from '../code/render.js'
 
 const FIELDS = ['title', 'author', 'year', 'summary']
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -61,8 +61,9 @@ export function findBooks(dir, base = 'pages/learn/books') {
       if (!SLUG.test(category)) throw new Error(`${base}/${category}: a category folder is lowercase words joined by hyphens`)
       if (!SLUG.test(slug)) throw new Error(`${folder}: a book folder is lowercase words joined by hyphens`)
       if (!existsSync(join(dir, category, slug, 'index.html'))) throw new Error(`${folder}: has a note.md but no index.html`)
-      const fields = frontMatter(readFileSync(note, 'utf8'), `${folder}/note.md`)
-      books.push({ ...fields, category, slug, route: `books/${slug}`, dir: folder })
+      const source = readFileSync(note, 'utf8')
+      const fields = frontMatter(source, `${folder}/note.md`)
+      books.push({ ...fields, time: noteTime(source), category, slug, route: `books/${slug}`, dir: folder })
     }
   }
   const seen = new Map()
@@ -83,9 +84,10 @@ const byCategory = (books) => {
   return groups
 }
 
-export const byline = (book) => `${book.author} · ${book.year}`
+export const byline = (book) => `${book.author} · ${book.year} · ${book.time}`
 
-// /books: a group per category, a card per book.
+// /books: a group per category, a card per book. shared/resume.js fills
+// a card's data-read with how far the book has been read.
 export function renderShelf(books) {
   if (!books.length) return '<p class="empty">No book summaries yet.</p>'
   return [...byCategory(books)]
@@ -94,7 +96,7 @@ export function renderShelf(books) {
   <a class="resource" href="/books/${book.slug}/">
     <div>
       <h3>${escapeHtml(book.title)}</h3>
-      <p class="byline">${escapeHtml(byline(book))}</p>
+      <p class="byline">${escapeHtml(byline(book))}<span class="read" data-read="/books/${book.slug}/"></span></p>
       <p>${escapeHtml(book.summary)}</p>
     </div>
     <span class="arrow" aria-hidden="true">→</span>

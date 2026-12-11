@@ -152,7 +152,7 @@ How the book survived is unknown. By the fourth century it was circulating (the 
 
 Classicists have neglected it (few historical facts, and Epictetus is the fuller source for late Stoicism), but people under pressure have loved it: Frederick the Great, a recent American president who rereads it regularly, Pope, Goethe, Matthew Arnold, and the planter William Alexander Percy, who wrote of the unassailable inner kingdom Marcus offers when all else is lost. Hays aims to keep both the content and the patchwork texture, terse aphorisms and rambling entries alike, and closes with Joseph Brodsky's account of standing drunk on a rainy night before Marcus's equestrian statue on the Capitoline with a stray Dalmatian, the statue seeming to move. His guide to further reading recommends Birley's biography, Hadot's *The Inner Citadel*, Brunt's essay, Rutherford's study, Farquharson's edition, Arnold's essay and Brodsky's "Homage to Marcus Aurelius", along with Seneca's letters and Epictetus.
 
-### In practice
+## In practice
 
 - Read the *Meditations* as exercises, not as an argument: a few principles restated many ways, to be returned to and repeated.
 - Keep the three disciplines in view as the key to most entries: judge impressions accurately, act justly for the common good, accept what is outside your control.
@@ -288,7 +288,7 @@ The last debt is to the gods, and it lists strokes of good fortune, many of them
 
 All of these, he concludes, are things that need help from the gods and fortune.
 
-### In practice
+## In practice
 
 - Write your own Book 1: for each person who shaped you, list the specific habits and lessons you took from them.
 - Correct people's errors indirectly, by using the right word yourself rather than pointing out the slip (1.10).
@@ -377,7 +377,7 @@ What can guide a person through this? Only philosophy, which means:
 - accepting whatever happens and whatever is allotted as coming from the same source as oneself;
 - above all, awaiting death cheerfully, as nothing but the separation of the elements each creature is made of. If the elements are not harmed by constantly changing into one another, why fear the change and dispersal of them all? It is natural, and nothing natural is bad.
 
-### In practice
+## In practice
 
 - Each morning, rehearse the difficult people you will meet, and remind yourself that they act from ignorance, are your kin, and cannot harm your character (2.1).
 - Do the task in front of you as if it were the last act of your life: focused, sincere, fair, without self-pity or irritation (2.5).
@@ -463,7 +463,7 @@ A person has a body, which has sensations; a soul (the animal life), which has d
 
 If all that is common property, what belongs to the good person alone? To love and welcome whatever happens and is woven into their fate; not to stain or unsettle the spirit within with a clutter of false beliefs, but to keep it faithfully by calmly obeying God, saying nothing false and doing nothing unjust. If everyone else doubts that such a person lives simply, modestly and cheerfully, they are not angry with anyone and do not turn aside from the road to life's end, which they should reach pure, calm, ready to depart and reconciled to their lot.
 
-### In practice
+## In practice
 
 - Before letting a thought run, ask whether you could say it aloud right now without shame; weed out the idle, the nosy and the spiteful (3.4).
 - When something strikes you, define it: what is it, what is it made of, how long will it last, what virtue does it call for, and where does it come from (3.11)?
@@ -591,7 +591,7 @@ From that common city come our intelligence, reason and law. They must come from
 - **Clinging to life (4.50).** A simple but effective help against fearing death: think of those who clung longest to life. What did they gain by dying old? They lie in the ground all the same, Caedicianus, Fabius, Julian, Lepidus and the rest, who buried many and were buried. The difference is small, and lived out with what troubles, what company and what a body! Look at the vastness of time behind you and the infinity ahead: in that, what is the difference between living three days and living three generations?
 - **The short road (4.51).** Always take the short road, the road of nature, which leads to saying and doing everything in the soundest way. That purpose frees you from trouble and conflict, from all calculation and pretence.
 
-### In practice
+## In practice
 
 - When you want to escape, retreat into your own mind for a few minutes and run through a short set of principles before going back to work (4.3).
 - Treat obstacles as fuel: ask what this situation lets you do, rather than what it blocks (4.1).
@@ -698,7 +698,7 @@ In one respect people are our closest concern, since we must do them good and pu
 - **5.36.** Do not be overwhelmed by what you imagine; just do what you can and should. If there is loss in things that do not matter, do not treat it as a defeat, which is a bad habit. Be like the old man who, on his way out, asked for the orphan's toy, knowing it was only a toy. (Hays says the reference is obscure and the end of this book is damaged.) An unclear fragment follows in which someone, perhaps on a public platform, is told that he has forgotten what these things are worth; he replies that people care about them; and the answer is, must you be a fool too?
 - **5.37.** I was once a lucky man, but luck abandoned me. Not so: true good fortune is what you give yourself, and it consists of good character, good intentions and good actions.
 
-### In practice
+## In practice
 
 - When you do not want to get up, ask what you were made for, and look at how every creature does its job (5.1).
 - Do favours like the vine bears grapes: do the good, then move on to the next, without keeping a ledger (5.6).
@@ -812,7 +812,7 @@ So that your last hour may find you with as clear a conscience as his.
 - **6.58.** Nobody will stop you living by the reason of your own nature, and nothing will happen to you against the reason of universal nature.
 - **6.59.** Think who the people are that others want to please, for what gains, by what actions. How quickly time will cover everything, and how much it has covered already.
 
-### In practice
+## In practice
 
 - When a luxury or prize dazzles you, describe it in its bare physical terms (dead fish, dyed wool) and see what is left of the attraction (6.13).
 - Treat people who hurt you like a sparring partner who scratched you: no grudge, no hatred, just a little friendly distance (6.20).
@@ -931,7 +931,7 @@ Here Marcus copied out passages, mostly about death and duty. In summary:
 - **7.74.** Nobody tires of being benefited, and to benefit others is acting according to nature. So do not tire of being benefited, which is what you are by benefiting others.
 - **7.75.** The nature of the whole set out to make an ordered world. So either everything that happens follows from that, or even the most important things toward which the world's ruling mind directs its effort are without reason. Remembering this will make you calmer about many things.
 
-### In practice
+## In practice
 
 - Run Marcus's three-part check through the day: accept this event, treat this person rightly, examine this thought (7.54).
 - Tell yourself you are a limb of one body, not just a part, so helping others becomes its own reward (7.13).
@@ -1026,7 +1026,7 @@ Book 8 begins with a humbling admission: Marcus cannot claim to have lived as a 
 - **8.60.** An arrow moves one way and the mind another. Even when it is being careful and circling a question, the mind is moving straight toward its goal.
 - **8.61.** Enter into every person's ruling mind, and let everyone enter into yours.
 
-### In practice
+## In practice
 
 - Judge each action by one question: is it the act of a rational, social being living under the same law as God (8.2)?
 - When something blocks you, accept it and switch to the next possible action; build your life action by action (8.32).
@@ -1111,7 +1111,7 @@ Either the gods have no power or they have power. If they have none, why pray? I
 - **9.41.** Epicurus wrote that when he was ill he did not talk about his bodily suffering or chatter about it to visitors, but went on discussing philosophy, especially how the mind can share in the body's disturbances and still stay calm and look after its own good; and he did not let the doctors strut about like great men, but went on living as one should. Do the same in illness and any other trouble. Never abandon philosophy whatever happens, and do not join the chatter of the ignorant and of those who know nothing of nature: that is a rule for every school. Attend only to what you are doing now and the means you are doing it with.
 - **The shameless must exist (9.42).** When you are offended by someone's shamelessness, ask yourself at once: can there be a world without shameless people? No. Then do not ask for the impossible: this is one of the shameless people who must exist. Do the same with the crook, the unreliable person and every other wrongdoer. Remembering that such people must exist will make you kinder to each of them. Next, ask what virtue nature gave us against this particular fault: gentleness as the antidote to the unkind, other powers against other faults. You can always teach the person who has gone astray, since every wrongdoer misses his target and has lost his way. And how have you been harmed? None of those you are angry with has done anything that could make your mind worse, and that is the only harm there is. Boorish people do boorish things: what is strange about that? Blame yourself for not expecting it: your reason gave you the means to foresee that he would probably do this, you forgot, and now you are surprised. Above all, when you complain that someone is faithless or ungrateful, turn to yourself. The fault is yours, for trusting that such a person would keep faith, or for doing a favour with conditions, instead of finding the whole reward in the act itself. What more do you want for doing someone good? Is it not enough that you acted according to your nature? Do you want to be paid for it, as if the eye wanted a reward for seeing or the feet for walking? They were made for that and, by doing it, they fulfil their nature. So a human being, made to do good, has done his job when he helps someone or assists them in anything, and has what is his.
 
-### In practice
+## In practice
 
 - Use 9.6 as a three-line daily check: judge objectively now, act for others now, accept what happens now.
 - Pray, or wish, for a change in yourself rather than in events: not to get what you want, but to stop wanting it; not to escape loss, but to stop fearing it (9.40).
@@ -1197,7 +1197,7 @@ If you hold on to these names, not caring whether others call you by them, you w
 - **10.37.** Train yourself, as far as possible, to ask of every action anyone takes why they are doing it. But begin with yourself, and examine yourself first.
 - **10.38.** Remember that what pulls the strings is the thing hidden inside us: that is speech, that is life, that is the person. Never picture it together with the container around it or the organs attached to it, which are tools like an axe, except that they grow on us. Without the cause that moves and stops them, they are no more use than the weaver's shuttle, the writer's pen or the driver's whip.
 
-### In practice
+## In practice
 
 - Adopt the six names (upright, modest, straightforward, sane, cooperative, disinterested), and when you lose one, work to get it back without caring whether others apply them to you (10.8).
 - Faced with hardship, use 10.3: if bearable, bear it; if not, it will end; either way stop complaining.
@@ -1295,7 +1295,7 @@ A tenth gift, from Apollo, leader of the Muses:
 - **11.38.** He said the contest is not about some trivial matter but about whether to be sane or not.
 - **11.39.** Socrates asked: what do you want, the souls of rational beings or of irrational ones? Rational. Of healthy rational beings or corrupt ones? Healthy. Then work to get them. We already have them. Then why all this squabbling?
 
-### In practice
+## In practice
 
 - When a performance or possession dazzles you, break it into its parts, note by note, and ask whether each part masters you (11.2).
 - If you have cut yourself off from someone through hatred, graft yourself back on quickly; repeated breaks make it harder (11.8).
@@ -1375,7 +1375,7 @@ The last book gathers the whole method into short, final forms: let go of the pa
 - **12.35.** For someone who makes ripeness alone their good, for whom it makes no difference whether they act rightly a few more times or a few less, and whether they look at the world for a longer or shorter time, death holds no terror.
 - **The final entry (12.36).** You have lived as a citizen of this great city. What difference does it make whether for five years or for a hundred? The laws make no distinction. What is so terrible, then, if you are sent out of the city not by a tyrant or an unjust judge but by nature, who brought you in? It is like the impresario bringing down the curtain on an actor. *But I have not played my five acts, only three.* True, but in life three acts are the whole play. The one who decides when it is complete is the one who once caused your making and now causes your dissolution; neither was up to you. So make your exit gracefully, with the same grace that was shown to you.
 
-### In practice
+## In practice
 
 - Stop taking the long way round: let the past go, trust the future to Providence, and turn the present toward reverence and justice (12.1).
 - Hold your principles like a boxer's fists, always at hand, not like a fencer's sword that has to be picked up (12.9).

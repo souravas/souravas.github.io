@@ -92,7 +92,7 @@ In 2019 she created a Harvard course, "TALK: How to Talk Gooder in Business and 
 
 Only conversation lets us build a shared reality with another person, a private world that can grow richer over time or crumble. Brooks closes on Charlotte, four years later: "I lick you" has become their joke, and when Brooks leaned in for a comforting bedtime hug, she got licked on the nose.
 
-### In practice
+## In practice
 
 - Expect missteps in every conversation; aim to notice and repair them, not to avoid them.
 - Before an important conversation, ask what your purposes really are, including the ones you would rather not admit, and what your partner's might be.
@@ -167,7 +167,7 @@ Automatic transcription, machine learning and **natural language processing** (N
 
 From ten years of research, Brooks distils four reminders, **Topics, Asking, Levity and Kindness**, to steer toward goals in all four quadrants. Each is intuitive: a conversation that went badly usually shows a glitch in one or more. Her students practise as themselves, not in role-plays, and at the start and end of each semester they have a ten-minute conversation about a difficult experience. Comparing the transcripts shows more confidence, engagement and connection, and the students come to dread conversation less.
 
-### In practice
+## In practice
 
 - Before an important conversation, spend thirty seconds placing your purposes, and your guess at your partner's, on the compass (Connect, Advance, Savor, Protect).
 - Expect your purposes to change mid-conversation; notice when a remark resets them.
@@ -269,7 +269,7 @@ Brooks's college friend Carolina is fearless with topics. During the pandemic sh
 
 The chapter's own takeaways: topics are the building blocks of conversation; small talk is not the enemy, getting stuck on one topic (especially at the base of the pyramid) is; and topic prep is your best friend.
 
-### In practice
+## In practice
 
 - Before any conversation you can foresee, spend thirty seconds jotting a few topics, including the personalized prep questions above.
 - Keep a running list of portable topics beyond the weather: something exciting lately, who made you laugh, a story from a podcast you can retell with a question at the end.
@@ -363,7 +363,7 @@ Asking questions you don't burn to know the answer to can feel manipulative. Bro
 
 The chapter's own takeaways: ask more questions (even insincere asking is a form of caring, and too many is rare); be careful with boomerasks, gotchas and repeats; and use topic-switching questions to move and follow-ups to learn and keep things alive.
 
-### In practice
+## In practice
 
 - Ask more questions than feels natural; aim for well above the six or so most people ask in fifteen minutes.
 - Make most of them follow-ups; try a whole conversation of Never-Ending Follow-Ups.
@@ -461,7 +461,7 @@ Rachel Greenwald asks clients (and Brooks asks students) to list traits they wan
 
 The chapter's own takeaways: find the fun rather than trying to be funny; give compliments effusively; and don't just grunt, laugh.
 
-### In practice
+## In practice
 
 - When talk sags into boredom, press the mood elevator: a quip, a game, a compliment, a weird question or a change of scene.
 - Prefer gentle, self-deprecating humour to clever put-downs; never punch down.
@@ -559,7 +559,7 @@ Producer Claire began by asking singer John what he'd like to sing (something so
 
 The chapter's own takeaways: kindness takes work, so focus on your partner's needs before your own; speak respectfully, making people feel seen and known, good to be with and worthy of care; and listen responsively, putting in the effort and showing it in words.
 
-### In practice
+## In practice
 
 - Before and during a conversation, ask what your partner needs from it, and assume you understand them less well than you think.
 - Use names (and the right formality), positive words, thanks, apologies and reassurance; avoid curt negatives and commands.
@@ -572,7 +572,7 @@ The chapter's own takeaways: kindness takes work, so focus on your partner's nee
 
 A two-paragraph breather between the two halves of the book. Brooks recaps: conversation is a complex coordination game, and the four TALK maxims help us play it. **Topics** are the building blocks; **Asking** moves between topics and digs into them; **Levity** finds the fun and fends off boredom; **Kindness** makes us the respectful, responsive talkers we mean to be. Chapters 6 to 8 turn to situations that stretch the maxims, where the game grows even more uncertain: groups of three or more minds, disagreements and moments of fear or anger, and apologies as a tool for repairing and building relationships over time.
 
-### In practice
+## In practice
 
 - Before reading on, check which maxim you most neglect: preparing topics, asking follow-ups, finding the fun, or listening responsively.
 - Pick one to practise in your next few conversations.
@@ -660,7 +660,7 @@ Group conversation is chaos by nature, so don't feel guilty when it goes poorly.
 
 The chapter's own takeaways: groups are categorically different from and harder than pairs (don't feel bad when they're chaotic); be aware of the status hierarchy, which can change even from topic to topic; and foster a stewardship mindset.
 
-### In practice
+## In practice
 
 - At a party, join a pair; they'll likely welcome a fresh voice.
 - When you're high status: talk less, credit others by name, admit failures, look at everyone, and pull quiet people in with a topic they know.
@@ -763,7 +763,7 @@ Samantha agreed to talk during a two-hour drive. After traffic and weather, Emma
 
 The chapter's own takeaways: differences in words, emotions, motives and identities all cause difficult moments; use the receptiveness recipe (acknowledge, affirm, validate, hedge, aim to learn) with opposing views; and use situation modification and reframing when emotions run hot.
 
-### In practice
+## In practice
 
 - When a conversation gets tense, ask which layer the difference lives in: content, emotions, beliefs, motives or identity.
 - In disagreement: restate their point, affirm something in it, name what you agree on, hedge, frame positively, tell your own story, and drop "because" and "always".
@@ -849,7 +849,7 @@ The maxims all showed up: topic prep steadied Dev; short follow-ups and perspect
 
 The chapter's own takeaways: apologies are remarkably powerful; apologise often and sincerely, and don't make it about yourself; promise to change, then do it.
 
-### In practice
+## In practice
 
 - Apologise early and often, even for things outside your control (sorry about the rain); acknowledge the hurt before you know who's to blame.
 - Keep the apology about them: no excuses, no snowballing your own grievances, no request for forgiveness.
@@ -878,7 +878,7 @@ The TALK maxims aren't really maxims, that is, rules of conduct. Grice meant his
 
 Return to the closeness lines, and picture the conversational knots on them as strings of café lights. Some burn bright, some flicker or blow out; the book has traced what makes the difference. Erving Goffman held that conversation, more than the obvious kinds of love, is the spark that lights up the world. Brooks's closing hope: make each bulb a little brighter, one conversation at a time.
 
-### In practice
+## In practice
 
 - Talk with a wide variety of people, not just your usual few; variety itself adds to wellbeing.
 - Aim for one small improvement per conversation (one more follow-up, one prepared topic, one laugh, one call-back).
@@ -937,7 +937,7 @@ Brooks invites readers to find a quotation that captures their own conversationa
 - **Fifty topics you could raise with anyone**, from Brooks's research with Mike Yeomans, overlapping with Aron's: work and what you like about it, free time, weekend plans, something random about you, recent reading, your favourite music, food and films, whether you like where you live, travel, an embarrassing moment, the strangest thing about where you grew up, the luckiest person you know, where you'd teleport, the last concert you went to, the cutest thing a child has done, and deeper ones such as what you value in friendship and how you feel about your relationship with your mother.
 - **Brooks's ten go-to openers for strangers**, to climb the pyramid fast: what you're excited about lately; something you're good at but dislike doing; something you're bad at but love; something you'd like to learn more about; something you'd like to learn to do; what we can celebrate about you; who made you laugh recently; something cute your child, friend, pet or partner has done; whether you grew up in a city; and any music, books, films or shows you've fallen for lately.
 
-### In practice
+## In practice
 
 - Do one Reflect exercise this week; the goals-on-the-compass one takes a minute before any conversation.
 - Rotate through the Practice exercises, one per week, starting with topic prep and never-ending follow-ups.

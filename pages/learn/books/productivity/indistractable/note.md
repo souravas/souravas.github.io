@@ -109,7 +109,7 @@ Eyal predicts a future split between people whose attention and lives are contro
 
 Before the introduction, a short note asks readers to download the free workbook from the author's website, with exercises for each chapter, and states that Eyal has no financial interest in the companies he mentions unless he says so.
 
-### In practice
+## In practice
 
 - Treat distraction as something you can manage yourself, now, rather than a problem for technology companies or regulators to solve.
 - Remember that engaging products are not the enemy: the same design can help or hurt depending on how you use it.
@@ -150,7 +150,7 @@ The book is built on four steps, followed by three applications:
 
 Parts 5 to 7 then apply the model to the workplace, to raising children and to relationships with friends and partners. Eyal recommends reading Parts 1 to 4 in order, since each builds on the one before and the first is the foundation, but readers who prefer examples first can start at Part 5 and come back. Not every technique will suit everyone at once; some only become useful when circumstances change.
 
-### Remember this
+## Remember this
 
 The chapter's own summary makes three points:
 
@@ -158,7 +158,7 @@ The chapter's own summary makes three points:
 - **The problem is deeper than technology.** Being indistractable does not mean rejecting technology; it means understanding why we act against our own interests.
 - **It takes four strategies,** which can be learned and adopted.
 
-### In practice
+## In practice
 
 - Notice the moments when a device takes you away from someone in front of you; Eyal's turning point was one such moment.
 - Do not rely on removing technology: a detox swaps one distraction for another unless the cause is addressed.
@@ -209,13 +209,13 @@ The model that organises the book adds a verb to each point of the cross:
 | External triggers | Hack them back | Part 3 |
 | Distraction | Prevent it with pacts | Part 4 |
 
-### Remember this
+## Remember this
 
 - **Distraction** is any action that moves you away from what you really want and stops you reaching your goals.
 - **Traction** is any action that moves you towards what you really want.
 - **Triggers prompt both.** External triggers are cues in your environment; internal triggers are cues within you.
 
-### In practice
+## In practice
 
 - Judge each action by one test: does it move me towards what I want (traction) or away from it (distraction)?
 - When you reach for something, notice whether an internal or an external trigger prompted it.
@@ -256,13 +256,13 @@ Eyal's conclusion is blunt: distraction is always an unhealthy escape from reali
 
 Chance came to this realisation herself. She looked at the real sources of discomfort in her life, the internal triggers she had been fleeing. She did separate from her husband, but she is in a better place now: she got a full-time post at Yale, where she still teaches, and she stays healthy by scheduling exercise rather than letting a pedometer run her life. The Striiv will not be her last distraction, but by addressing the root cause rather than the proximate one, she will handle the next better.
 
-### Remember this
+## Remember this
 
 - **Understand the root cause of distraction.** It is about more than your devices; separate proximate causes from the root cause.
 - **All motivation is a desire to escape discomfort.** If a behaviour has relieved discomfort before, we are likely to keep using it.
 - **Anything that relieves discomfort can become addictive, but that does not make it irresistible.** Knowing what drives your behaviour lets you manage it.
 
-### In practice
+## In practice
 
 - When you catch yourself in a distraction, ask what discomfort you were trying to get away from, not which app or object to blame.
 - Watch for the urge to shift responsibility onto proximate causes (a device, a colleague, a small incident).
@@ -290,14 +290,14 @@ This is not a counsel of despair. Dissatisfaction is the default state of the br
 
 To harness it, we must drop the idea that being unhappy means something is wrong with us; the reverse is true. Feeling bad is not bad in itself, it is what evolution intended. Accepting this is liberating, and it is the first step to becoming indistractable: once we recognise discomfort for what it is, we can rise above it instead of fleeing it.
 
-### Remember this
+## Remember this
 
 - **Time management is pain management.** Distractions cost us time, and like every action they are driven by the desire to escape discomfort.
 - **Evolution favoured dissatisfaction over contentment.** Boredom, negativity bias, rumination and hedonic adaptation make sure we are never satisfied for long.
 - **Dissatisfaction drives our progress as much as our faults,** and can be channelled to make things better.
 - **To master distraction, we must learn to deal with discomfort.**
 
-### In practice
+## In practice
 
 - Expect to feel restless, bored and dissatisfied much of the time; it is normal, not a sign that something is wrong.
 - When you feel the pull to escape, name the factor at work: boredom, a negative thought that grabbed you, rumination, or a pleasure that has faded.
@@ -326,12 +326,12 @@ Eyal explains why he draws on research about smoking and drug addiction througho
 
 Many desires can be reduced, if not eliminated, by how we think about them. The next three chapters show how to think differently about three things: **the internal trigger, the task, and our temperament**.
 
-### Remember this
+## Remember this
 
 - **Without techniques for disarming temptation, mental abstinence can backfire.** Resisting an urge can set off rumination and make the desire stronger.
 - **We can manage distraction from within by changing how we think about it**, by reimagining the trigger, the task and our temperament.
 
-### In practice
+## In practice
 
 - Stop trying to force an urge out of your mind; that tends to make it return stronger.
 - Notice and accept the craving instead, and let it pass without acting on it.
@@ -381,7 +381,7 @@ The wait gives time for **surfing the urge**, a term from behavioural psychology
 
 Urge surfing and leaves on a stream are mental skills. Practised, they retrain us to seek relief from internal triggers by reflecting rather than reacting. Eyal cites the journalist Oliver Burkeman's observation that gently attending to negative emotions tends to make them fade, while attending to positive ones makes them grow.
 
-### Remember this
+## Remember this
 
 By reimagining an uncomfortable internal trigger, we can disarm it:
 
@@ -390,7 +390,7 @@ By reimagining an uncomfortable internal trigger, we can disarm it:
 3. Explore the negative sensation with curiosity instead of contempt.
 4. Be extra cautious during liminal moments.
 
-### In practice
+## In practice
 
 - Keep a Distraction Tracker for a few days: time, distraction, feeling, cause (internal, external or planning) and an idea to try.
 - When an urge strikes, describe it to yourself as an observer would, and notice where you feel it in your body.
@@ -427,13 +427,13 @@ Eyal stays focused on the tedious work of writing by finding the mystery in it: 
 
 Fun, in Eyal's definition, is finding variability in something others overlook, breaking through monotony to find a hidden beauty. History's great thinkers and tinkerers were drawn on by the pull of discovery. But novelty only appears when we give a task enough time and intense focus to find it. The question of whether we can do the task better or faster than last time, or the unknown we come back to day after day, is what turns the discomfort we would escape through distraction into something we welcome.
 
-### Remember this
+## Remember this
 
 - **We can master internal triggers by reimagining a dreary task.** Fun and play can be tools for staying focused.
 - **Play does not have to be pleasurable.** It only has to hold our attention.
 - **Deliberateness and novelty can be added to any task** to make it fun.
 
-### In practice
+## In practice
 
 - Before a dull task, study it closely: learn more about it than seems necessary.
 - Set yourself constraints and challenges, such as a time to beat or a better method, to build an imaginary playground.
@@ -476,14 +476,14 @@ When the critical inner voice starts bullying, neither accept what it says nor a
 
 There are three ways to deal with distraction that starts within: reflect on uncomfortable internal triggers instead of reacting to them; reimagine the task by finding the fun in it and focusing on it more intensely; and, most important, change how we see ourselves by dropping self-limiting beliefs. If we believe we lack willpower, we will; if we decide we cannot resist temptation, it becomes true. But we do not have to believe everything we think, and we are only powerless if we think we are.
 
-### Remember this
+## Remember this
 
 - **Reimagining our temperament helps us manage internal triggers.**
 - **We do not run out of willpower.** Believing we do gives us a reason to quit when we could have persisted.
 - **What we say to ourselves matters.** Calling yourself someone with poor self-control is self-defeating.
 - **Practise self-compassion.** Talk to yourself as you would to a friend; self-compassionate people are more resilient.
 
-### In practice
+## In practice
 
 - When you feel spent, tell yourself the dip is temporary, like a mood, rather than a tank run dry.
 - Drop labels such as "I have no willpower" or "I can't resist"; they make themselves true.
@@ -544,14 +544,14 @@ When life changes, the schedule can change too. But once it is set, stick to it 
 
 Eyal ends with a challenge: look at your calendar now, not at what you did but at what you committed to in writing. Is it full of timeboxed plans, or mostly empty? Does it reflect who you are? Are you letting others steal your time? If we do not plan ahead, we should not blame anyone, or be surprised, when everything becomes a distraction.
 
-### Remember this
+## Remember this
 
 - **You cannot call something a distraction unless you know what it distracts you from.** Planning ahead is the only way to tell traction from distraction.
 - **Does your calendar reflect your values?** To be the person you want to be, you must make time to live your values.
 - **Timebox your day.** The three life domains of you, relationships and work give a framework for planning your time.
 - **Reflect and refine.** Revise your schedule regularly, but commit to it once it is set.
 
-### In practice
+## In practice
 
 - Write down your values in each of the three domains: you, relationships and work.
 - Fill a weekly template so no time is left blank, including time for fun, rest and even planned scrolling.
@@ -580,13 +580,13 @@ The lesson reaches beyond sleep. With our time, we should stop worrying about ou
 
 We tend to think the cure for distraction is squeezing more out of every minute, but more often the problem is not giving ourselves the time to do what we said we would. Timeboxing time for ourselves and faithfully keeping to it is how we keep our promises to ourselves.
 
-### Remember this
+## Remember this
 
 - **Schedule time for yourself first.** You are at the centre of the three life domains; without time for yourself, the other two suffer.
 - **Show up when you say you will.** You cannot always control what you get from the time you spend, but you can control the time you put in.
 - **Input is far more certain than outcome.** Making sure you give time to living your values is the only thing to focus on.
 
-### In practice
+## In practice
 
 - Put sleep, meals, exercise, reading and any practice you value on your calendar before anything else.
 - Treat appointments with yourself as seriously as a meeting with your boss.
@@ -629,13 +629,13 @@ If time together is the food of friendship, how do we make sure everyone is fed?
 
 The question helps in two ways: it gets past small talk about sports and weather to things that matter, and it stops the group splitting by gender, with the men in one corner and the women in another, so everyone talks together. The most important feature is **consistency**: rain or shine, the kibbutz is on the calendar every other week, same time and place, with no emails to sort out logistics. Each couple brings its own food, so there is no preparation or cleaning up, and if one couple cannot come, it goes ahead anyway. It lasts about two hours, and Eyal always leaves with new ideas and feeling closer to his friends. Whatever form your friendships take, put them on the calendar: time with friends is not only pleasant but an investment in your future health.
 
-### Remember this
+## Remember this
 
 - **The people you love deserve more than leftover time.** If someone matters to you, put regular time with them on your calendar.
 - **Go beyond scheduling dates with your partner.** Put domestic chores on the calendar to make sure they are split fairly.
 - **A lack of close friends may be hazardous to your health.** Keep important relationships alive by scheduling regular get-togethers.
 
-### In practice
+## In practice
 
 - Block a recurring slot each week for each person who matters most to you; a fun jar of ready-made ideas removes the planning.
 - Schedule regular dates with your partner, and protect them from errands.
@@ -680,12 +680,12 @@ April's allocation of time will not be yours, but **schedule syncing**, regularl
 
 Timeboxing at work, at home and for ourselves, and syncing with the people who have a stake in our time, makes sure we do what matters and ignore what does not, freeing us from trivia and giving back time we cannot afford to waste.
 
-### Remember this
+## Remember this
 
 - **Syncing your schedule with stakeholders at work is essential to making time for traction.** Without visibility into how you spend your time, colleagues and managers are more likely to distract you with unnecessary tasks.
 - **Sync as often as your schedule changes.** If your template changes daily, check in daily; most people find a weekly alignment enough.
 
-### In practice
+## In practice
 
 - Build your workday around your most important task, with focused work first and set blocks for meetings and for email.
 - Show your timeboxed schedule to your manager and ask which commitments really matter to them.
@@ -736,13 +736,13 @@ Not all external triggers are harmful; some can be used to our advantage. Short 
 
 Asking it helped Wendy put unhelpful triggers in their place and decide for herself which ones led to traction, rather than letting others control her attention. Seen this way, triggers are tools: if a trigger helps us do what we planned in our schedule, it is helping us gain traction; if it leads to distraction, it is not serving us. The coming chapters hack back devices and surroundings in ways their makers never intended, because technology should serve us, not the reverse.
 
-### Remember this
+## Remember this
 
 - **External triggers often lead to distraction.** Pings, dings and rings from devices, and interruptions from other people, often take us off track.
 - **External triggers are not always harmful.** If one leads us to traction, it serves us.
 - **Ask: is this trigger serving me, or am I serving it?** Then hack back the triggers that do not serve us.
 
-### In practice
+## In practice
 
 - For every notification, sound or interruption, ask the critical question, and remove or change the ones that do not serve your plans.
 - Keep your phone out of sight while you work; ignoring it in plain view still drains attention.
@@ -775,13 +775,13 @@ Eyal does not suggest orange vests or a new floor plan, but an explicit, effecti
 
 Whether a vest, a sign or a light-up crown, the way to reduce interruptions from people is to show a clear signal that you do not want to be interrupted, which makes others stop and think before breaking your concentration.
 
-### Remember this
+## Remember this
 
 - **Interruptions lead to mistakes.** You cannot do your best work if you are often distracted.
 - **Open-plan offices increase distraction.**
 - **Defend your focus.** Signal when you do not want to be interrupted, with a screen sign or another clear cue.
 
-### In practice
+## In practice
 
 - During focused blocks, put up a visible sign that you are concentrating and when people can come back.
 - At home, agree on an unmistakable signal, such as a hat, a light or a closed door, that means "only for emergencies".
@@ -832,13 +832,13 @@ Eyal skims his inbox before his morning coffee and tags each new email by when i
 
 Why not reply on the spot when you first open a message? Two minutes on the phone seems trivial until you multiply it by hundreds of messages a day; two minutes become ten, fifteen or sixty, and the day goes on frantic replies instead of what you want to achieve.
 
-### Remember this
+## Remember this
 
 - **Break down the problem.** Time spent on email (T) is the number of messages received (n) times the average time spent on each (t): T = n × t.
 - **Reduce the number of messages received.** Hold office hours, delay when messages are sent, and keep time-wasting messages out of your inbox.
 - **Spend less time on each message.** Tag emails by when they need a response, and reply at a scheduled time on your calendar.
 
-### In practice
+## In practice
 
 - Send fewer emails, and schedule delivery for the latest time the recipient needs your reply, never on evenings or weekends.
 - Offer office hours for non-urgent questions instead of answering each by email.
@@ -863,14 +863,14 @@ Chapter 16 deals with group chat tools such as Slack, Basecamp and WhatsApp. Dra
 
 Group chat is just another channel, like email or text messages: helpful when used well, a flood of unwanted triggers when abused. Ask the critical question of it, use it where it brings traction, and weed out the triggers that lead to distraction.
 
-### Remember this
+## Remember this
 
 - **Use real-time channels sparingly.** Time spent communicating should not come at the cost of time spent concentrating.
 - **Company culture matters.** Changing chat habits may mean questioning company norms (Part 5).
 - **Different channels have different uses.** Use the best tool for each job rather than treating every technology as always on.
 - **Get in and get out.** Chat is good for replacing meetings, bad as an all-day affair.
 
-### In practice
+## In practice
 
 - Schedule set times to catch up on chat, and use Do Not Disturb the rest of the time.
 - Tell colleagues when you will respond, so they do not expect instant replies.
@@ -910,14 +910,14 @@ Some will protest that they need devices for notes or files, but honestly, those
 
 Fewer meetings, good rules of synchronous communication and engaged attendees make meetings much less awful. Eyal suggests picking a few tactics from Part 3 and asking a couple of colleagues to try them too.
 
-### Remember this
+## Remember this
 
 - **Make it harder to call a meeting.** The organiser must circulate an agenda and a briefing document.
 - **Meetings are for building consensus.** With few exceptions, creative problem-solving should happen before the meeting, alone or in very small groups.
 - **Be fully present.** People use devices in meetings to escape boredom, which makes meetings worse.
 - **Have one laptop per meeting.** Apart from one laptop for presenting and taking notes, leave devices outside.
 
-### In practice
+## In practice
 
 - Before calling a meeting, write an agenda and a one- or two-page brief with your recommended solution; if you cannot, do not call it.
 - Brainstorm alone or in pairs first, then meet to decide.
@@ -962,7 +962,7 @@ Some sounds still get through during focused time or at night, when he wants to 
 
 Reclaiming notifications needs maintenance, since each new app needs its permissions set. Against these four steps, remove, replace, rearrange and reclaim, the app makers' tricks are no match, and the whole job takes a fraction of the time the phone would otherwise steal.
 
-### Remember this
+## Remember this
 
 - **You can hack back the external triggers on your phone in four steps and under an hour.**
 - **Remove:** uninstall the apps you no longer need.
@@ -970,7 +970,7 @@ Reclaiming notifications needs maintenance, since each new app needs its permiss
 - **Rearrange:** move any app that prompts mindless checking off the home screen.
 - **Reclaim:** change each app's notification settings, be very selective about which apps may use sound and sight, and learn your phone's Do Not Disturb settings.
 
-### In practice
+## In practice
 
 - Spend an hour on your phone: delete unused apps and those that do not fit your values.
 - Move social media and video apps to your computer at scheduled times, and wear a watch.
@@ -1000,12 +1000,12 @@ Inspired, Eyal cleared his own desktop:
 
 A clear desktop puts you on the path to traction every time you switch on the computer.
 
-### Remember this
+## Remember this
 
 - **Desktop clutter takes a heavy toll on attention.** Clearing external triggers from your digital workspace helps you stay focused.
 - **Turn off desktop notifications,** so external triggers cannot distract you during focused work.
 
-### In practice
+## In practice
 
 - Move everything off your desktop into one folder except the files for this week's work, and find files by search.
 - Use a plain, calm wallpaper, perhaps with a reminder of what matters.
@@ -1044,13 +1044,13 @@ Another form of multichannel multitasking helps people get fit. **Katherine Milk
 
 For Eyal, the articles saved in Pocket are his reward for exercise. At the gym or on long walks he has them read aloud by Pocket's text-to-speech feature, in the voice of a cheerful Englishman rather than HAL. Getting through his reading list feels like a small reward that encourages him to exercise, satisfies his need for intellectual stimulation, and removes the temptation to read at his desk: a triple win. Now, when the internet tempts him to keep clicking, he answers it in HAL's own words, politely declining.
 
-### Remember this
+## Remember this
 
 - **Online articles are full of potentially distracting external triggers.** Open tabs pull us off course and into a time-wasting vortex.
 - **Make a rule.** Promise yourself to save interesting content for later, with an app such as Pocket.
 - **You can multitask.** Use multichannel multitasking, such as listening to articles while working out, or walking meetings.
 
-### In practice
+## In practice
 
 - Adopt the rule: no articles in the browser. Save them to a read-later app instead and close the tab.
 - Listen to saved articles or audiobooks while walking, exercising, commuting or doing chores.
@@ -1080,12 +1080,12 @@ YouTube's algorithm predicts what you will want to watch next from the current v
 
 Whatever the tool, the key is to take back control of the experience rather than letting social networks control your time and attention. (Links to all these tools are on the author's website.)
 
-### Remember this
+## Remember this
 
 - **Feeds are designed to keep you engaged,** and they are full of external triggers that drive distraction.
 - **Take control of feeds by hacking back,** with free extensions such as News Feed Eradicator for Facebook, Newsfeed Burner, Open Multiple Websites and DF Tube.
 
-### In practice
+## In practice
 
 - Schedule social media time on your calendar, and use it on your computer rather than your phone.
 - Remove or replace feeds with browser extensions, or bookmark pages that bypass the feed (messages, a specific group, your own profile).
@@ -1122,13 +1122,13 @@ Precommitments are powerful because they fix our intentions while we are clear-h
 
 The best time to introduce a precommitment is after dealing with the first three parts of the model. If we have not dealt with the internal triggers that drive us to distraction (Part 1), we are set up to fail. If we have not set aside time for traction (Part 2), precommitments are useless. And if we have not removed the external triggers that do not serve us (Part 3), they probably will not work. Precommitments are the final barrier against distraction. There are three kinds: effort pacts, price pacts and identity pacts.
 
-### Remember this
+## Remember this
 
 - **Being indistractable requires not only keeping distraction out but reining ourselves in.**
 - **Precommitments make distraction less likely,** helping us stick with decisions made in advance.
 - **Use precommitments only after applying the other three strategies.** Do not skip the first three steps.
 
-### In practice
+## In practice
 
 - Decide in calm moments how you will act in tempting ones, and set things up so the tempting choice is unavailable later.
 - Look at the commitments you already use (retirement savings, contracts) and borrow the principle for your attention.
@@ -1159,13 +1159,13 @@ Eyal, who usually works from home, tested bringing social pressure back. He aske
 
 When Taylor went away for a week to speak at a conference, Eyal found **Focusmate**, a service that pairs people for one-to-one video co-working sessions. He was matched with **Martin**, a Czech medical student. Knowing Martin would be waiting at their scheduled time, Eyal did not want to let him down; while Martin memorised anatomy, Eyal wrote. Participants are encouraged to review their partners, which discourages no-shows. (Eyal liked the service enough to invest in it.)
 
-### Remember this
+## Remember this
 
 - **An effort pact prevents distraction by making unwanted behaviours harder to do.**
 - **Personal computers have largely removed the social pressure to stay on task,** since no one can see what you are working on. Working beside a colleague or friend for a set time is a highly effective effort pact.
 - **You can use technology to stay off technology.** Apps such as SelfControl, Forest and Focusmate help you make effort pacts.
 
-### In practice
+## In practice
 
 - Lock away or hide the things you overuse (treats, devices) so getting them takes real effort.
 - Run a site blocker during focused blocks, and use your phone's Downtime or Digital Wellbeing settings for problem apps.
@@ -1209,7 +1209,7 @@ Price pacts are not for everyone or every situation. To get the best from them, 
 
 None of these pitfalls cancels the benefits; they are conditions for using the right tool for the job. Used well, a price pact keeps you focused on a hard task by putting a cost on distraction.
 
-### Remember this
+## Remember this
 
 - **A price pact adds a cost to getting distracted,** and it is a highly effective motivator.
 - **Price pacts work best when you can remove the external triggers** that lead to distraction.
@@ -1217,7 +1217,7 @@ None of these pitfalls cancels the benefits; they are conditions for using the r
 - **Price pacts can be hard to start.** We fear them because we know we will actually have to do the thing we are scared of.
 - **Learn self-compassion before making a price pact.**
 
-### In practice
+## In practice
 
 - Pick one short, specific behaviour you keep avoiding (a workout, a writing session) and timebox it first.
 - Put a sum you would hate to lose on the line, either visibly (burn or burn) or with a friend who will really collect.
@@ -1266,7 +1266,7 @@ This supports keeping a regular schedule, as in Part 2: the more we stick to our
 
 Identity is not fixed; it is a construct in our minds, a habit of thought, and habits can be changed. Eyal closes the four steps by urging readers to be able to draw the model from memory (traction and distraction, internal and external triggers), both to share it and to have it ready the next time they struggle. The rest of the book turns from what you can do alone to the people around you: workplace culture, children and their need for psychological nutrients, and friends and partners.
 
-### Remember this
+## Remember this
 
 - **Identity greatly influences behaviour.** People tend to act in line with how they see themselves.
 - **An identity pact is a precommitment to a self-image.** You can prevent distraction by acting in line with your identity.
@@ -1274,7 +1274,7 @@ Identity is not fixed; it is a construct in our minds, a habit of thought, and h
 - **Share with others.** Teaching others strengthens your commitment, even while you are still struggling; tell friends what you have learned and the changes you are making.
 - **Adopt rituals.** Mantras, a timeboxed schedule and other routines reinforce your identity and shape your future actions.
 
-### In practice
+## In practice
 
 - Describe yourself with a noun ("I'm indistractable", "I'm a runner") rather than a verb, and say "I don't" rather than "I can't".
 - Tell family and colleagues you are indistractable, and explain your new habits in those terms.
@@ -1322,14 +1322,14 @@ The book's diagram, based on Perlow, shows the cycle in four stages, each feedin
 
 Phones and Slack keep the cycle turning, but overuse is a symptom; **a dysfunctional work culture is the real culprit**. Perlow went on to help BCG change, and found along the way that a company unable to address something like technology overuse is probably hiding many deeper problems. (Eyal notes that his own first job after college was at BCG, long before Perlow's study, and that he did not stay long.)
 
-### Remember this
+## Remember this
 
 - **Jobs with high expectations and low control have been shown to cause symptoms of depression.**
 - **Depression-like symptoms are painful.** When people feel bad, they turn to distractions to avoid the pain and regain a sense of control.
 - **Technology overuse at work is a symptom of a dysfunctional company culture.**
 - **More technology use makes the underlying problems worse,** feeding a cycle of responsiveness.
 
-### In practice
+## In practice
 
 - When work feels relentlessly distracting, look for the lack of control behind it, not just the tools.
 - Notice when you reach for email or chat to feel productive rather than to make progress.
@@ -1380,12 +1380,12 @@ Edmondson gives three steps for creating it:
 
 Organisations, especially those facing high uncertainty and depending heavily on teamwork, need both high motivation and high psychological safety, a state Edmondson calls the **learning zone**. There teams do their best work, can raise concerns without fear of attack or dismissal, can tackle problems like technology overuse without being judged unwilling to pull their weight, and are freed from the nagging internal triggers that come from feeling out of control. Only when employees have a safe place to raise concerns and solve problems together can a company solve its biggest challenges; whether people can work without distraction is a test of the quality of its culture.
 
-### Remember this
+## Remember this
 
 - **Do not suffer in silence.** A workplace where people cannot talk about technology overuse is one where they also keep other important issues and insights to themselves.
 - **Knowing your voice matters is essential.** Teams with psychological safety and regular open discussion of concerns have fewer problems with distraction and happier employees and customers.
 
-### In practice
+## In practice
 
 - Start small, as Doug's team did: agree one shared goal, such as one predictable night off a week, and meet regularly to work out how to reach it.
 - Use those meetings to raise other norms worth questioning.
@@ -1419,11 +1419,11 @@ Not every conversation belongs in chat; Slack also holds regular all-hands meeti
 
 Holding up companies as models is risky: Jim Collins's *Good to Great* and *Built to Last* profiled some companies that did not last or did not stay great. Neither Slack nor BCG is perfect; some employees told Eyal about heavy-handed managers, and a former Slack employee said the company genuinely tried to be psychologically safe but not everyone handled the nuances equally well. Building a company where people can raise concerns without fear of being fired takes constant work. Still, both firms are popular with employees and customers: on Glassdoor, BCG was among the ten best places to work in eight of the previous nine years, and Slack averaged 4.8 out of 5 stars, with 95 percent of employees saying they would recommend it to a friend and 99 percent approving of the chief executive. Whatever their future profits, at the time of writing both show a commitment to helping employees thrive by giving them the freedom to be indistractable.
 
-### Remember this
+## Remember this
 
 - **Indistractable organisations such as Slack and BCG foster psychological safety, provide a place for open discussion of concerns, and above all have leaders who model the importance of focused work.**
 
-### In practice
+## In practice
 
 - If you lead people, model focus yourself: schedule your message time and stay off your phone in meetings.
 - Make being offline acceptable, with norms (and tool settings) that hold messages outside working hours.
@@ -1464,14 +1464,14 @@ A closer look at the studies linking screens and depression finds a correlation 
 
 When children behave in ways we dislike, a scapegoat gives certainty, and a simple answer serves the story we want to believe: that the cause is outside our control, so it is not really the child's fault, or ours. Technology plays a role, of course; apps and games are designed to be engaging, just as sugar is designed to taste good. But blaming devices is a surface answer to a deep question, and we cannot fix the problem until we look past media-hyped myths to the root causes. Parents do not need to believe technology is evil to help their children manage distraction. Being indistractable is a skill that will serve children whatever path they take and whatever form distraction takes, and to help them take responsibility for their choices, we must stop making convenient excuses for them and for ourselves.
 
-### Remember this
+## Remember this
 
 - **Stop deflecting blame.** When children do not behave as parents want, it is natural to look for answers that shift responsibility away from the parents.
 - **Techno-panics are nothing new.** From books to radio to video games, parenting history is full of moral panics about things that supposedly make children behave strangely.
 - **Technology is not evil.** Used well and in the right amounts, children's technology use can be beneficial, while too much (or too little) can be slightly harmful.
 - **Teach children to be indistractable.** Learning to manage distraction will benefit them all their lives.
 
-### In practice
+## In practice
 
 - Before blaming a device, ask what else might be going on in your child's life.
 - Be sceptical of alarming headlines; look at how much use, and what kind, the studies actually measured.
@@ -1524,7 +1524,7 @@ Ryan is not against limits on technology, but thinks they should be set **with**
 
 We cannot solve all our children's troubles, nor should we try, but seeing their struggles through their psychological needs is the first step to helping them build resilience instead of escaping discomfort through distraction. Once children feel understood, they can begin planning how to spend their time.
 
-### Remember this
+## Remember this
 
 - **Internal triggers drive behaviour.** To help children manage distraction, start with the source of the problem.
 - **Children need psychological nutrients.** A widely accepted theory of motivation holds that everyone needs autonomy, competence and relatedness to thrive.
@@ -1532,7 +1532,7 @@ We cannot solve all our children's troubles, nor should we try, but seeing their
 - **Children need alternatives.** Parents can help them balance online and offline life by providing more offline chances for autonomy, competence and relatedness.
 - **The Indistractable Model works for children too.** Teach them ways to handle distraction and, above all, model being indistractable yourself.
 
-### In practice
+## In practice
 
 - When a child overuses a device, ask which need it is meeting: freedom, a sense of mastery, or connection.
 - Set limits together with your child, and explain the reasons.
@@ -1578,13 +1578,13 @@ Children also need scheduled time with their parents. **Family meals** may be th
 
 Family time should go beyond meals. Eyal's family has a weekly **Sunday Funday**, with the job of planning a three-hour activity rotating among them. Eyal might choose a long walk and talk in the park, his daughter usually picks a board game, and his wife often proposes a farmers' market to discover and taste new foods. Whatever the choice, the point is regular time together to feed the need for relatedness. The family schedule will need adjusting, but children should help set the routines and keep the commitments; teaching them to plan their own time, and being indistractable together, passes on our values.
 
-### Remember this
+## Remember this
 
 - **Teach traction.** With so many potential distractions in children's lives, teaching them to make time for traction is essential.
 - **Children can learn to timebox too.** If they do not learn to plan ahead, they will turn to distractions.
 - **It is fine to let children fail.** Failure is how we learn. Show them how to adjust their schedules to live up to their values.
 
-### In practice
+## In practice
 
 - Talk about how a child's behaviour affects the people around them, not about the device.
 - Hold a family discussion to agree what counts as traction (time together, getting ready, homework) and when devices fit in.
@@ -1623,14 +1623,14 @@ Help children remove unwanted triggers during homework, chores, meals, play and 
 
 Remember the critical question: is this trigger serving me, or am I serving it? Parents can be the distraction: the dog barking, the doorbell, a father telling a child to answer it, a mother asking about the baseball schedule, a sibling inviting them to play. Each seems trivial, but any interruption at the wrong time is a distraction, and we must do our part to let children use their time as planned.
 
-### Remember this
+## Remember this
 
 - **Teach children to swim before they dive in.** Children should not take part in certain risky activities before they are ready.
 - **Test for technology readiness.** A good measure is whether a child can manage distraction by using the device's settings to turn off external triggers.
 - **Children need sleep.** There is little justification for a television or other distractions in a child's room overnight.
 - **Do not be the unwanted external trigger.** Respect children's time and do not interrupt them when they have scheduled time to focus on something, whether work or play.
 
-### In practice
+## In practice
 
 - Give a first phone that only calls and texts, or a GPS watch, before a smartphone.
 - Before giving a smartphone, check that your child can use Do Not Disturb, silence notifications and put the phone away when it matters.
@@ -1655,13 +1655,13 @@ Parents often ask how much screen time is right, but there is no absolute number
 
 None of this guarantees family harmony. Expect heated discussions about technology at home, just as families argue about handing teenagers the car keys on Saturday night; discussion and respectful disagreement are signs of a healthy family. If there is one lesson in this part, perhaps in the whole book, it is that distraction is a problem like any other: in a large company or a small family, when we discuss problems openly where people feel safe and supported, we can solve them together. Technology will keep becoming more pervasive and persuasive, so children need to know that products are designed to be engaging, and also to believe in their own power to overcome distraction. Using their time wisely is both their responsibility and their right.
 
-### Remember this
+## Remember this
 
 - **Do not underestimate a child's ability to precommit and follow through.** Even young children can use precommitments if they set the rules and know how to use a timer or other binding tool.
 - **Consumer scepticism is healthy.** Understanding that companies want children to keep watching or playing is an important part of media literacy.
 - **Put children in charge.** Only by monitoring their own behaviour do children learn to manage their time and attention.
 
-### In practice
+## In practice
 
 - Explain to your child, at their level, that time is limited and that apps are designed to keep them hooked.
 - Ask them how much screen time they think is right, and accept a reasonable answer.
@@ -1701,13 +1701,13 @@ Children can be a distraction too. At a recent get-together, just as a close fri
 
 Just as society reduced social smoking with social antibodies, we can reduce distraction among friends by getting their agreement to manage it and removing the triggers that do not serve us, quarantining the contagion when we are with people we love.
 
-### Remember this
+## Remember this
 
 - **Distraction in social situations keeps us from being fully present** with important people, and interruptions weaken our ability to form close bonds.
 - **Block the spread of unhealthy behaviours.** Social antibodies are the ways groups protect themselves from harmful behaviours by making them taboo.
 - **Develop new social norms.** We can tackle distraction among friends as we beat social smoking, by making devices unacceptable in social situations. Prepare a few tactful phrases, such as asking whether everything is all right, to discourage phone use among friends.
 
-### In practice
+## In practice
 
 - When a friend drifts to their phone, sincerely ask whether everything is all right.
 - Use the word phubbing to name the behaviour, lightly, among friends who will take it well.
@@ -1746,13 +1746,13 @@ Being indistractable, as Part 1 defined it, means striving to do what you say yo
 
 Recently Eyal returned to the conversation with his daughter about superpowers. He apologised for not being present the first time and asked her answer again. She said she wanted the power to always be kind to others. After drying his eyes and hugging her, he reflected that kindness is not a mystical superpower that needs a magic serum: everyone can be kind whenever they choose, by using a power already within them. The same is true of being indistractable. By becoming indistractable we can set an example, transforming organisations at work, with a ripple effect beyond them, and inspiring our families at home to try these methods and live the lives they want. We can all strive to do what we say we will do; we all have the power to be indistractable.
 
-### Remember this
+## Remember this
 
 - **Distraction can harm our most intimate relationships.** Instant digital connection can come at the cost of being fully present with the person beside us.
 - **Indistractable partners reclaim time for togetherness.** Following the four steps makes sure you make time for your partner.
 - **Now it is your turn to become indistractable.**
 
-### In practice
+## In practice
 
 - Keep phones, tablets and televisions out of the bedroom, and set a shared bedtime.
 - Before removing a habit, plan how you will handle the discomfort it was relieving, for example with the ten-minute rule.

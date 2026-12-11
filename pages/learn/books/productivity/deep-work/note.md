@@ -127,7 +127,7 @@ That compressed schedule works because he builds each day around a core of chose
 
 He wrote the book partly to help readers rebuild their lives around depth and partly to push his own practice further, since he believes he has not reached his full potential; the Conclusion reports how he fared. Jung built a tower in the woods to think deeply; Newport invites readers to build their own Bollingen Towers.
 
-### In practice
+## In practice
 
 - Learn to tell deep work (concentrated, ability-stretching, hard to copy) from shallow work (logistical, distracted, easy to copy), and notice which fills your days.
 - Treat time with network tools as a cost to deep work, not a neutral background.
@@ -234,7 +234,7 @@ The same rule applies to other counterexamples. Some corners of the economy do n
 
 Deep work is not the only valuable skill, and some niches let you thrive without it, but they are increasingly rare. Unless you have strong evidence that distraction is essential to your particular job, you should take depth seriously.
 
-### In practice
+## In practice
 
 - Ask which winning group you can realistically join: someone who works creatively with complex technology, or a star in your field. Then aim at the two core abilities: learning hard things quickly and producing at an elite level.
 - When learning something hard, practise deliberately: focus tightly on one skill or idea with no distractions, and seek feedback to correct your approach.
@@ -319,7 +319,7 @@ A technopoly stacks the odds against deep work, because it rests on old-fashione
 
 Deep work should be a business priority but is not, because deep work is hard and shallow work easy, because visible busyness fills the vacuum left by unclear goals, and because anything connected with the Internet is assumed to be good, all made possible by the difficulty of measuring the value of depth or the cost of neglecting it. That is bad news for businesses, which miss out on large gains. For individuals it is good news: if these trends continue, depth will become rarer and therefore more valuable. And since nothing is fundamentally wrong with deep work and nothing fundamentally necessary about the distractions that crowd it out, you can set about building your own ability to go deep with confidence.
 
-### In practice
+## In practice
 
 - Notice when a workplace habit (open-plan seating, instant messaging, constant e-mail, recurring meetings, social media) is justified by fashion or convenience rather than by any measured result.
 - Question the culture of connectivity: test, as Perlow's consultants did, whether your clients and colleagues really need instant replies; predictable offline time may improve your work.
@@ -400,7 +400,7 @@ Newport makes two observations to carry this into knowledge work:
 
 The first two chapters were pragmatic: deep work is becoming more valuable and, for fairly arbitrary reasons, rarer, a classic market mismatch that rewards anyone who cultivates it. This chapter adds little to that, but it is needed for the program in Part 2 to take hold. Changing your working life is hard, and reasoned arguments only motivate you so far; the goal must eventually resonate at a human level. Whether you approach depth through neuroscience, psychology or philosophy, it leads to meaning, as if our species had evolved to flourish in depth and languish in shallowness, becoming what Newport jokingly calls **Homo sapiens deepensis**. His summary of Part 1: "A deep life is a good life," whichever way you look at it.
 
-### In practice
+## In practice
 
 - Choose what you attend to deliberately: what you focus on shapes how your life feels, so give long stretches of rapt attention to important work.
 - Notice how much of your day goes to inbox-sized concerns (scams, scheduling, office politics) and how they colour your sense of your job; limit their share of your attention.
@@ -581,7 +581,7 @@ The ritual exists because of the **Zeigarnik effect**, named for the early-twent
 
 The ritual adds ten to fifteen minutes or more to the end of the day and can be annoying, but it is needed to reap the benefits of systematic idleness. It took Newport a week or two before his mind trusted the ritual enough to release work thoughts in the evening; once it stuck, skipping it felt uneasy. Decades of research across psychology agree that rest improves deep work. Work hard while you are working, and stop completely when the day ends. Your e-mail response time may suffer a little, but the important work you produce with a refreshed mind will more than make up for it.
 
-### In practice
+## In practice
 
 - Do not rely on willpower: build routines and rituals that make starting and sustaining deep work need as little willpower as possible.
 - Choose a depth philosophy that fits your job: monastic (cut nearly all shallow work, if your contribution is clear and individual), bimodal (whole days or longer of depth, the rest open), rhythmic (the same deep hours every day, tracked with a chain of Xs or a fixed start time) or journalistic (switch into depth whenever time appears, once you are practised and confident).
@@ -690,7 +690,7 @@ The strategy: learn a classic memory-athlete skill, **memorising a shuffled deck
 
 With practice you can learn a whole deck in minutes. More important than impressing friends, the steps require you to focus again and again on a clear target, which strengthens your general ability to concentrate like a muscle under weights. There is nothing special about cards: any structured thought process that demands unwavering attention has a similar effect, whether studying the Talmud like Marlin, productive meditation, or learning a song's guitar part by ear (a past favourite of Newport's). If card memorisation seems odd, choose something with similar cognitive demands. The point is that concentration grows only as far as you commit to training it.
 
-### In practice
+## In practice
 
 - Treat concentration as a trainable skill, not a habit you can switch on with motivation, and practise it regularly.
 - Stop relieving every moment of boredom with your phone: when you are waiting in a queue or alone at a table, sit with your thoughts.
@@ -808,7 +808,7 @@ Newport reads a surprising number of books a year for a professor, writer and fa
 
 Will structured leisure leave you exhausted rather than refreshed? Bennett anticipated this, arguing that giving full energy to the sixteen hours raises the value of the working eight, because the mind can sustain continuous hard activity; it does not tire like an arm or a leg, and needs change rather than rest, except in sleep. Newport finds this accurate: give your mind something meaningful to do through all your waking hours and you end the day more fulfilled and begin the next more relaxed than after hours of semiconscious, unstructured browsing. A quality alternative weakens entertainment sites' pull, protects your ability to concentrate, and may even fulfil Bennett's aim of learning what it means to live rather than merely exist.
 
-### In practice
+## In practice
 
 - Drop the any-benefit mind-set: "it has some benefit" or "I might miss something" is not a reason to give a tool your time, attention and data.
 - Write down your main professional and personal goals and the two or three activities that matter most for each; keep a network tool only if it substantially helps those activities and the help outweighs the harm.
@@ -971,7 +971,7 @@ Replicate this professorial ambivalence as far as your job allows, using three r
 
 There are obvious exceptions (if an ambiguous message about a project you do not care about comes from your CEO, you reply), but beyond them, be far more ruthless about clicking reply. It will be uncomfortable, because it breaks the convention that every message gets a reply, and some bad things will happen: some people will be confused or upset, especially if they have never seen the conventions ignored. That is fine. Tim Ferriss advises getting used to allowing minor problems, because otherwise there is never time for the important things that change your life. As the MIT professors found, people quickly adjust their expectations to your habits, and your silence about their hastily written message is probably not a central event in their lives. Once past the discomfort, you gain on two fronts: sending e-mails generates more e-mails, and wrestling with ambiguous or irrelevant ones is a major source of inbox stress; this approach means sending fewer and ignoring those that are hard to process, loosening your inbox's grip on your time and attention.
 
-### In practice
+## In practice
 
 - Treat shallow work with suspicion: it does more harm and matters less than it seems, but tame it rather than trying to eliminate it.
 - Each morning, block out every minute of the workday on paper in blocks of at least thirty minutes; revise it whenever the day changes; use overflow blocks and generous task blocks; and drop the plan to chase a real insight.
@@ -1010,7 +1010,7 @@ He concedes the year was too extreme and cognitively exhausting, and that he wil
 
 The deep life demands hard work and drastic changes in habits. Many find comfort in the artificial busyness of rapid e-mail and social media posturing, which depth requires you to give up. And trying to produce the best you are capable of is unsettling, because it forces you to face the possibility that your best is not yet very good; it is safer to comment on the culture than to step into the Rooseveltian ring and try to wrestle it into something better. But if you can set aside those comforts and fears and use your mind to its full capacity to create things that matter, you will find, as others have, that depth brings a life rich in productivity and meaning. Newport ends by siding with Winifred Gallagher's resolve that a focused life is the best way to live, and adds that Bill Gates would agree too.
 
-### In practice
+## In practice
 
 - Remember that deep work is a practical skill, not a moral position: you need not condemn technology to choose depth.
 - If a busier phase of life is coming, train for it in advance by adding artificial constraints to your schedule and sharpening your deep work habits.

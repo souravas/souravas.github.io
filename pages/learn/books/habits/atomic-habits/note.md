@@ -104,7 +104,7 @@ Clear calls the book an operating manual rather than a research paper: a step-by
 
 Its backbone is a **four-step model of habits** (cue, craving, response, reward) and the **Four Laws of Behavior Change** that follow from it. The model extends B. F. Skinner's operant conditioning ("stimulus, response, reward", from the 1930s) and Charles Duhigg's "cue, routine, reward" from *The Power of Habit*. Skinner explained well how outside rewards and punishments shape behaviour, but not how thoughts, feelings and beliefs do. Clear's model aims to account for both external stimuli and internal emotions. The book is about what does not change in human behaviour, so its principles should apply whatever you want to improve: health, money, productivity or relationships.
 
-### In practice
+## In practice
 
 - Expect results from habits to arrive late: judge a habit by where it leads over years, not by what it changes this week.
 - Start small on purpose. Clear rebuilt himself with modest habits (sleep, tidiness, study, lifting), not dramatic overhauls.
@@ -176,7 +176,7 @@ If you struggle to change, the problem is not you but your system: bad habits re
 
 That is the deeper meaning of **atomic habit**: a habit that is tiny and easy, a 1 percent improvement, but also one unit in a larger system of compound growth, and therefore a source of great power. Just as atoms build molecules, atomic habits build remarkable results.
 
-### In practice
+## In practice
 
 - Look for 1 percent improvements in every part of something you care about, including the overlooked parts.
 - Judge yourself by your trajectory, not your current results: ask whether today's habits point where you want to be in ten years.
@@ -233,7 +233,7 @@ This introduces a theme the book returns to: **feedback loops**. Habits shape id
 
 Identity change is the North Star of habit change. Before asking what or how, ask who: without knowing who you want to be, change is a boat without a rudder. Your identity is not set in stone, and you choose what to reinforce with each day's habits. Habits are not about life hacks such as flossing one tooth or cold showers, nor ultimately about external measures like money or weight. They are not about having something but about becoming someone. You literally become your habits.
 
-### In practice
+## In practice
 
 - Before building a habit, write down who you want to become, or work backward from the result: who is the kind of person who gets this?
 - Turn goals into identities: not "read this book" but "be a reader"; not "run a marathon" but "be a runner".
@@ -305,7 +305,7 @@ Clear turns the four steps into a practical framework. Think of each law as a le
 
 Clear does not claim the laws are an exhaustive account of behaviour, but thinks they come close, and that they apply across sports, politics, art, medicine, comedy and management, so you do not need a different strategy for each habit. Whenever you want to change, ask four questions: how can I make it obvious, attractive, easy and satisfying? When you wonder why you don't lose the weight, stop smoking, save for retirement or start the side business you keep talking about, the answer lies somewhere in these four laws. Any goal that goes against the grain of human nature is doomed. The rest of the book takes the laws one at a time.
 
-### In practice
+## In practice
 
 - Expect a new habit to take effort and attention at first; automaticity comes from repetition, not from wanting it.
 - When you want to understand a habit, map its loop: what is the cue, what change of state do you crave, what do you do, and what reward do you get?
@@ -358,7 +358,7 @@ At first, change nothing. Just observe, without judgement, blame or praise, as i
 
 For extra help, use Pointing-and-Calling on yourself: say out loud the action you are about to take and its result. Reaching for another cookie, say that you are about to eat it, that you don't need it, and that it will make you gain weight and hurt your health. Hearing it makes the consequence real. It works for tasks too: saying aloud that you need to go to the post office after lunch tomorrow makes you likelier to go.
 
-### In practice
+## In practice
 
 - Write your Habits Scorecard: list your day's habits in order and mark each +, – or =, judged by your long-run goals and desired identity.
 - Observe before you change: a week of noticing, without judging, shows you the cues that run your day.
@@ -427,7 +427,7 @@ The secret of a good stack is the right starting cue. A stack carries its time a
 
 To find cues, brainstorm two lists (the Habits Scorecard is a good start). In the first, write what you do every day without fail: get out of bed, shower, brush teeth, dress, brew coffee, eat breakfast, take the children to school, start work, eat lunch, finish work, change out of work clothes, sit down to dinner, turn off the lights, get into bed. In the second, write what happens to you every day without fail: the sun rises, you get a text, a song ends, the sun sets. Then look for the best place to slot in the new habit.
 
-### In practice
+## In practice
 
 - Write an implementation intention for each new habit: I will [behaviour] at [time] in [location].
 - If motivation seems to be the problem, check whether clarity is: decide exactly when and where.
@@ -483,7 +483,7 @@ When you cannot move, redefine or rearrange the space you have: separate places 
 
 Mixing contexts mixes habits, and the easier habit usually wins. That is why the versatility of modern technology cuts both ways: a phone can do nearly anything, so it is hard to tie it to one task; you open it to work and find yourself on social media, email or games. If your space is small (Clear imagines a New Yorker whose flat is the size of a smartphone), divide a room into zones: a chair for reading, a desk for writing, a table for eating. Do the same with devices: one writer Clear knows uses his computer only for writing, his tablet only for reading and his phone only for social media and texts. Every habit should have a home. Then focus comes naturally at the desk, relaxation in the space made for it, and sleep quickly in a bedroom used only for sleep. Stable, predictable behaviour needs a stable, predictable environment.
 
-### In practice
+## In practice
 
 - Put the cue for each good habit where you will see it: fruit on the counter, the guitar in the living room, the pills by the tap, water bottles around the house.
 - Scatter several cues for a habit you care about, so the best choice is always the obvious one.
@@ -543,7 +543,7 @@ Clear ends each part with a cumulative cheat sheet. For the first law:
 |---|---|
 | 1.5 | Reduce exposure: remove the cues of your bad habits from your environment |
 
-### In practice
+## In practice
 
 - Stop treating a bad habit as a character flaw; look for the cue in your surroundings that sets it off.
 - Remove that cue: the phone in another room, the TV out of the bedroom, the console in the cupboard, the triggering accounts unfollowed.
@@ -611,7 +611,7 @@ Clear's examples:
 
 The hope is that you come to look forward to the calls or the burpees because of what follows. Temptation bundling makes a heightened version of any habit by tying it to something you already want.
 
-### In practice
+## In practice
 
 - Notice the supernormal stimuli around you (junk food, feeds, notifications) and recognise they are engineered to exceed what your instincts can handle.
 - Remember that anticipation drives action: give yourself something to look forward to that comes with the habit.
@@ -659,7 +659,7 @@ So we copy successful people: the marketing of the top firms in our industry, a 
 
 The Polgar sisters' decades of daily practice stayed attractive partly because their culture valued it, from their parents' praise to status markers like becoming a grandmaster.
 
-### In practice
+## In practice
 
 - Join a group where the habit you want is normal: a running club, a book club, a coding community, a gym class.
 - Prefer a group where you already share something (a hobby, a background, a fandom), so the habit feels like something people like you do.
@@ -743,7 +743,7 @@ The key to fixing bad habits is to **reframe the associations** you have with th
 |---|---|
 | 2.4 | Reframe your mindset: highlight the benefits of avoiding your bad habits |
 
-### In practice
+## In practice
 
 - For a bad habit, name the underlying motive it serves (relief, approval, certainty, status) and find a healthier habit that serves the same motive.
 - List what you gain by dropping a bad habit, and repeat it until the habit looks pointless, as Carr does with cigarettes.
@@ -789,7 +789,7 @@ Figure 12 plots real data for someone building the habit of a ten-minute walk af
 
 People ask how long it takes to build a habit. The better question is how many: how many repetitions does it take? Twenty-one days, thirty days or three hundred have no special power; what matters is the rate at which you perform the behaviour. You could do something twice in thirty days or two hundred times. Your existing habits were built through hundreds or thousands of repetitions, and new ones need the same. In practice it hardly matters when a habit becomes fully automatic; what matters is taking the actions that make progress. And the most effective way to make practice happen is the third law: make it easy.
 
-### In practice
+## In practice
 
 - Stop searching for the perfect plan; pick a decent one and start doing reps today.
 - Ask of each task whether it is motion (planning, researching, talking about it) or action (producing the result), and do more action.
@@ -848,7 +848,7 @@ Clear leaves his phone in another room until lunch: next to him he checks it all
 
 Whether as an individual, parent, coach or leader, ask: how can we design a world where it's easy to do what's right? Redesign your life so the actions that matter most are also the easiest.
 
-### In practice
+## In practice
 
 - Choose places and times for new habits that lie on your existing daily path.
 - Remove steps from good habits: lay out the gym kit, prep the food, keep the tools on the desk.
@@ -922,7 +922,7 @@ Once you are showing up daily, combine the Two-Minute Rule with **habit shaping*
 
 Nearly any life goal can be traced down to a two-minute behaviour: a long, healthy life needs fitness, which needs exercise, which starts with changing into workout clothes; a happy marriage needs being a good partner, which means doing something daily to make your partner's life easier, such as planning next week's meals.
 
-### In practice
+## In practice
 
 - Find your decisive moments (the after-work choice, the restaurant you walk into) and decide them in advance.
 - Shrink every new habit to a two-minute version and make that the habit: one page, the mat out, the notes open, the shoes on.
@@ -1003,7 +1003,7 @@ Commitment devices, strategic one-time decisions and technology together create 
 | 3.6 | Increase friction: increase the number of steps between you and your bad habits |
 | 3.7 | Use a commitment device: restrict your future choices to the ones that benefit you |
 
-### In practice
+## In practice
 
 - While motivated, set a commitment device: prepay the class, book the meeting, box half the meal, put the router on a timer.
 - Make backing out of a good habit cost more effort than doing it.
@@ -1063,7 +1063,7 @@ Choose short-term rewards that **reinforce your identity** rather than conflict 
 
 In time, intrinsic rewards (a better mood, more energy, less stress) take over and the secondary reward matters less: the identity itself becomes the reinforcer, and you do it because it is who you are. **Incentives can start a habit; identity sustains it.** Until the evidence builds up, immediate reinforcement carries you. A habit has to be enjoyable to last, and small reinforcements (pleasant soap, minty toothpaste, $50 landing in savings) supply that pleasure.
 
-### In practice
+## In practice
 
 - Add an immediate, pleasant sensation or small reward to the end of each good habit.
 - For habits of avoidance, make the avoidance visible: move the money you didn't spend into an account named for something you want.
@@ -1117,7 +1117,7 @@ The dark side of tracking is that we chase the number instead of its purpose. Ju
 
 Measurement is useful when it guides you and adds context, not when it consumes you; each number is one piece of feedback in a larger system. In a data-driven world we overvalue numbers and undervalue what is soft and hard to quantify, but being measurable doesn't make something the most important thing, and being unmeasurable doesn't make it unimportant. Sometimes it helps to switch measures entirely: in weight loss, **non-scale victories** such as better skin, waking earlier or a higher sex drive can keep motivation up when the scale won't budge.
 
-### In practice
+## In practice
 
 - Use a visible counter for a repeated task: paper clips, marbles, hairpins, or X's on a wall calendar.
 - Track only your one or two most important habits by hand, and review automatically collected data (bank statements, step counts) weekly or monthly.
@@ -1178,7 +1178,7 @@ We always try to present our best selves: we comb our hair, dress carefully and 
 | 4.5 | Get an accountability partner: ask someone to watch your behaviour |
 | 4.6 | Create a habit contract: make the costs of your bad habits public and painful |
 
-### In practice
+## In practice
 
 - Find an accountability partner for the habit that matters most, and agree how they will check in.
 - Write a habit contract: the goal, the daily habits, a concrete penalty, and signatures from one or two people.
@@ -1254,7 +1254,7 @@ Scott Adams, the Dilbert cartoonist, says most people can reach the top 25 perce
 
 **Genes do not eliminate the need for hard work; they clarify it**, telling you what to work hard on, which opportunities to seek and which challenges to avoid. Still, focus on whether you are fulfilling your own potential rather than comparing yourself with others: having a natural limit says nothing about whether you are near it, and many people fixate on their limits and never work hard enough to approach them. Nor can genes make you succeed without the work: the ripped trainer may have better genes, but until you have done the same reps you can't tell, so don't explain away others' success as luck until you've worked as hard. The summary: pick behaviours that fit your personality and skills, and **work hard on the things that come easy.**
 
-### In practice
+## In practice
 
 - Choose versions of habits that suit your personality: the sport you enjoy, the diet that works for you, the books that fascinate you.
 - If you are low on conscientiousness, rely more on environment design than on willpower or routine.
@@ -1299,7 +1299,7 @@ No habit stays interesting forever, so eventually everyone must **fall in love w
 
 The author and meditation teacher David Cain warns his students not to be "fair-weather meditators"; the same goes for being a fair-weather athlete or writer. If a habit truly matters, stick to it in any mood, even without enjoying it. Clear has skipped no workout he regretted doing, no article he regretted publishing on schedule, and no day he regretted spending on something important. The only way to excellence is to be endlessly fascinated by doing the same thing over and over.
 
-### In practice
+## In practice
 
 - Once a habit is established, raise the difficulty a little at a time, keeping it just beyond your current ability.
 - Keep a mix of sure wins and new challenges, as Martin kept reliable jokes while adding new material.
@@ -1373,7 +1373,7 @@ The fix is to **redefine yourself** so you keep the important parts of an identi
 
 Chosen well, an identity is flexible, flowing around obstacles like water. Clear closes the chapter with a passage from Lao Tzu's *Tao Te Ching*: living things are soft and supple, dead things stiff and brittle, so the stiff will be broken and the supple will prevail. Habits can lock us into old patterns even as the world changes, so check periodically whether your habits and beliefs still serve you. A lack of self-awareness is poison; reflection and review is the antidote.
 
-### In practice
+## In practice
 
 - For skills you want to master, pair automatic habits with deliberate practice on one narrow element at a time.
 - Set a baseline for something you care about and aim to beat it by 1 percent over a season, as the Lakers did.
@@ -1408,7 +1408,7 @@ Push good habits toward the left and cluster bad habits toward the right. There 
 
 The secret to lasting results is never to stop improving. It is remarkable what you can build if you don't stop: the business if you keep working, the body if you keep training, the knowledge if you keep learning, the fortune if you keep saving, the friendships if you keep caring. Small habits don't just add up; they compound.
 
-### In practice
+## In practice
 
 - Judge a habit not by its effect alone but by what it adds to the system over hundreds of repetitions.
 - When progress stalls, run through the four laws to find the bottleneck: is the cue missing, the craving weak, the action too hard, or the reward absent?
@@ -1447,7 +1447,7 @@ The appendix gathers lessons about human nature that fall out of the four-step m
 - **Desire initiates; pleasure sustains.** Wanting starts a behaviour and liking keeps it going: feeling motivated gets you to act, feeling successful gets you to repeat.
 - **Hope declines with experience and is replaced by acceptance.** The first time, expectations rest only on promise; after that, on reality. That is why new get-rich-quick and weight-loss schemes keep tempting us: with no experience to ground them, their hope is unbounded. Clear quotes Aristotle on youth being easily deceived because it is quick to hope, and suggests it hopes because it has nothing else.
 
-### In practice
+## In practice
 
 - When you feel restless, ask whether you're reacting to an observation you've turned into a problem; sometimes nothing needs fixing.
 - Strengthen your why for a hard habit; a strong enough reason carries you through high friction.
