@@ -114,6 +114,12 @@ h2 {
   color: var(--body);
 }
 
+.checklist small {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--body);
+}
+
 .checklist input {
   width: 1.125rem;
   height: 1.125rem;
