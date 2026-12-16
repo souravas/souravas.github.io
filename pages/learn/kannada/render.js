@@ -366,11 +366,11 @@ function tableCards(block, ctx) {
       found.push({ en, kn, k, extra })
     }
   }
-  // When the cards come from Kannada columns with different headings, a
-  // card names the one it asks for, and a subheading in the lesson names
-  // what the table is about (Lesson 29's "Do", Lesson 9's "Plural").
+  // A folded table can name its verb in the prompt heading ("English — Eat").
+  // Keep the verb in the hint so the saved English/Kannada card id stays stable.
   const many = new Set(found.map((f) => headers[f.k])).size > 1
-  const sub = many && ctx.sub ? ctx.sub.toLowerCase() : ''
+  const topic = headers[0].match(/^English — (.+)$/)?.[1]
+  const sub = (topic || (many && ctx.sub) || '').toLowerCase()
   for (const { en, kn, k, extra } of found) {
     const hint = [sub, many ? headers[k].toLowerCase() : '', ...extra].filter(Boolean).join(' · ')
     ids.push(addCard(ctx, cardId(en, kn), { en, kn, hint, lesson: ctx.lesson.n }))
@@ -534,7 +534,8 @@ function renderCallout(block, ctx) {
   const body = block.body.map((b) => renderBlock(b, ctx)).join('\n')
   Object.assign(ctx, outer)
   const kind = /^[a-z]+$/.test(block.kind) ? ` callout-${block.kind}` : ''
-  const id = block.kind === 'listen' && ctx.lesson ? ` id="lesson-${ctx.lesson.n}-listen"` : ''
+  const anchor = block.kind === 'listen' || block.kind === 'practice'
+  const id = anchor && ctx.lesson ? ` id="lesson-${ctx.lesson.n}-${block.kind}"` : ''
   if (!block.fold) return `<div class="callout${kind}"${id}><p class="callout-title">${title}</p><div class="callout-body">${body}</div></div>`
   return `<details class="callout${kind}"${block.fold === '+' ? ' open' : ''}><summary>${title}</summary><div class="callout-body">${body}</div></details>`
 }

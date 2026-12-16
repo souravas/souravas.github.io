@@ -177,7 +177,10 @@ function plan(n) {
   if (clip) {
     const play = el("a", null, clip.title);
     play.href = `#${clip.id}`;
-    list.append(step(n, "listen", "Listen and answer", noteOf(play, " — play the clip, give your answer, then open the transcript.")));
+    const task = clip.lesson === n
+      ? "Play the clip, answer aloud, then open the transcript."
+      : "Replay this earlier clip. Pause after the first line and give a different reply.";
+    list.append(step(n, "listen", "Listen and answer", noteOf(play, " — ", task)));
   }
 
   const lines = sayLines(n);
@@ -195,6 +198,12 @@ function plan(n) {
     : prompt
       ? noteOf(...Array.from(prompt.childNodes, (node) => node.cloneNode(true)))
       : noteOf("Try the checkpoint’s speaking task, then open the model answer and compare.");
+  const practice = document.getElementById(`lesson-${n}-practice`);
+  if (practice) {
+    const link = el("a", null, practice.querySelector(".callout-title").textContent);
+    link.href = `#${practice.id}`;
+    sayNote.append(el("br"), link);
+  }
   list.append(step(n, "say", "Your turn to speak", sayNote));
   return list;
 }

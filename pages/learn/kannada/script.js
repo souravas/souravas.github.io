@@ -21,6 +21,7 @@
    handful of words). */
 
 const ENGLISH = new Set([
+  "building", "gate", "stop",
   "a", "actor", "actress", "adjust", "airport", "already", "are", "away", "badminton", "bag", "ball",
   "basketball", "best", "bill", "book", "bus", "busy", "by", "call", "cancel", "canteen", "chapter",
   "charge", "charger", "chocolate", "choice", "church", "chutney", "classmate", "coffee", "come",
@@ -38,7 +39,7 @@ const ENGLISH = new Set([
 
 const NAMES = new Set([
   "Agra", "Anil", "Avaya", "Bangalore", "Bollywood", "Canada", "Chennai", "Christmas", "Coorg",
-  "Deepika", "Delhi", "Diana", "Divya", "Dravid", "Elton", "Emily", "English", "Fluffy", "Geeta",
+  "Deepika", "Delhi", "Diana", "Divya", "Dravid", "Elton", "Emily", "England", "English", "Fluffy", "Geeta",
   "Google", "Gopal", "Hampi", "Hebbal", "I", "IT", "India", "Indian", "It", "Jayanagara", "John",
   "Julia", "Kanchipuram", "Kumble", "MG", "Mahal", "Majestic", "Mumbai", "Murthy", "Mysore", "New",
   "Padukone", "Palace", "Peter", "Pooja", "Prakash", "Rahul", "Raj", "Ram", "Ramesh", "Ranveer",

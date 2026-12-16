@@ -2,7 +2,7 @@
 tags: [learn/language]
 type: course
 status: in-progress
-difficulty: advanced
+difficulty: beginner to advanced
 rating:
 completed:
 created: 2026-08-19
@@ -52,11 +52,11 @@ Allow about twenty minutes. A short session can be one review, one listening que
 
 Give yourself two days for Lessons 12, 29 and 37 if you need them. Mark each lesson done when you finish it. If you miss a day, start again with the review.
 
-At the checkpoints in Lessons 33, 69 and 89, try the speaking task before opening its model answer. Follow the review links for any part you found difficult.
+Every fifth lesson has a short **Speaking check**. Try it aloud, then compare your meaning with the example. Your wording can differ. At the checkpoints in Lessons 33, 69 and 89, try the speaking task before opening its model answer. Follow the review links for any part you found difficult. If you get stuck, say one complete sentence and try again with a different detail.
 
 # Lesson Index
 
-Choose a number to open a lesson or a recording title to go straight to the listening question. Each level ends with a speaking checkpoint.
+Choose a lesson number or a recording title. Every fifth lesson includes a short speaking check. Each level ends with a speaking checkpoint.
 
 [[#Beginner lessons|Beginner]] · [[#Intermediate lessons|Intermediate]] · [[#Advanced lessons|Advanced]] · [[#Ending Sheet|Ending sheet]]
 
@@ -64,59 +64,119 @@ Choose a number to open a lesson or a recording title to go straight to the list
 
 |Lessons|Topic|Listen|
 |---|---|---|
-|[[#Lesson 1 — Sounds That Change the Meaning\|1]] · [[#Lesson 2 — Word Order and the Missing Verb\|2]]|Sounds and word order|[Milk or village?](#lesson-1-listen)|
-|[[#Lesson 3 — Greetings\|3]] · [[#Lesson 4 — Yes, No, Please and Sorry\|4]] · [[#Lesson 5 — Parts of the Day and Days Around Today\|5]]|Greetings, polite replies and time of day||
-|[[#Lesson 6 — Pronouns, Far and Near\|6]] · [[#Lesson 7 — Plurals\|7]]|Pronouns and plurals||
-|[[#Lesson 8 — Possessives\|8]] · [[#Lesson 9 — The Possessive Formula Sheet\|9]]|Saying who owns what|[Whose book?](#lesson-8-listen)|
-|[[#Lesson 10 — Introduce Yourself\|10]] · [[#Lesson 11 — Family and Kinship\|11]]|Introducing yourself and your family||
-|[[#Lesson 12 — Numbers 1 to 100\|12]] · [[#Lesson 13 — Hundreds, Thousands and Money\|13]]|Numbers and prices|[Catch the number](#lesson-13-listen)|
-|[[#Lesson 14 — Commands and Requests\|14]] · [[#Lesson 15 — Root Verbs\|15]] · [[#Lesson 16 — The maaDi Trick\|16]]|Commands and polite requests|[A glass of water](#lesson-15-listen)|
-|[[#Lesson 17 — The Verb Iru\|17]] · [[#Lesson 18 — Present Continuous\|18]] · [[#Lesson 19 — Present Continuous for Every Pronoun\|19]]|Describing what’s happening now||
-|[[#Lesson 20 — Story, Geeta Explains That She Is Busy\|20]] · [[#Lesson 21 — Story, Sunita Says What Her Family Is Doing\|21]]|Stories about work and family||
-|[[#Lesson 22 — Habitual and Future\|22]] · [[#Lesson 23 — Habitual and Future for Every Pronoun\|23]] · [[#Lesson 24 — Story, a Day in the Life of Geeta\|24]] · [[#Lesson 25 — Story, Raj Will Go to Agra Tomorrow\|25]]|Habits and future plans|[Today or tomorrow?](#lesson-22-listen)|
-|[[#Lesson 26 — Past Tense\|26]] · [[#Lesson 27 — Past Tense for Every Pronoun\|27]] · [[#Lesson 28 — Story, Murthy Says What His Family Did Yesterday\|28]]|Talking about yesterday||
-|[[#Lesson 29 — All Three Tenses Side by Side\|29]]|Comparing all three tenses|[One place, two tenses](#lesson-29-listen)|
-|[[#Lesson 30 — Yes and No Questions\|30]] · [[#Lesson 31 — Question Words\|31]] · [[#Lesson 32 — Directions\|32]]|Asking questions and finding your way||
-|[[#Lesson 33 — Beginner Checkpoint\|33]]|**Checkpoint** · Introduce yourself to a neighbour|[Meet a new neighbour](#lesson-33-listen)|
+|[[#Lesson 1 — Sounds That Change the Meaning\|1]]|Sounds That Change the Meaning|[Milk or village?](#lesson-1-listen)|
+|[[#Lesson 2 — Naming Things and Asking What They Are\|2]]|Naming Things and Asking What They Are|[What is this?](#lesson-2-listen)|
+|[[#Lesson 3 — Greetings\|3]]|Greetings|[Greeting a visitor](#lesson-3-listen)|
+|[[#Lesson 4 — Please, Sorry and Asking for Help\|4]]|Please, Sorry and Asking for Help|[A little Kannada](#lesson-4-listen)|
+|[[#Lesson 5 — Checking the Day and Asking Again\|5]]|Checking the Day and Asking Again|[Which day works?](#lesson-5-listen)|
+|[[#Lesson 6 — Names and Polite Forms of You\|6]]|Names and Polite Forms of You|[Meeting someone new](#lesson-6-listen)|
+|[[#Lesson 7 — Asking How Many and Making Plurals\|7]]|Asking How Many and Making Plurals|[One book or two?](#lesson-7-listen)|
+|[[#Lesson 8 — Whose Book Is This?\|8]]|Whose Book Is This?|[Whose book?](#lesson-8-listen)|
+|[[#Lesson 9 — Asking What Someone Wants\|9]]|Asking What Someone Wants|[Tea or water?](#lesson-9-listen)|
+|[[#Lesson 10 — Introduce Yourself\|10]]|Introduce Yourself|[Home and hometown](#lesson-10-listen)|
+|[[#Lesson 11 — Counting People in Your Family\|11]]|Counting People in Your Family|[Counting the family](#lesson-11-listen)|
+|[[#Lesson 12 — Numbers and Prices\|12]]|Numbers and Prices|[Checking a price](#lesson-12-listen)|
+|[[#Lesson 13 — Quantities, Money and Change\|13]]|Quantities, Money and Change|[Catch the number](#lesson-13-listen)|
+|[[#Lesson 14 — Ordering Breakfast and Making Requests\|14]]|Ordering Breakfast and Making Requests|[At the breakfast counter](#lesson-14-listen)|
+|[[#Lesson 15 — Offering Food and Using Everyday Verbs\|15]]|Offering Food and Using Everyday Verbs|[A glass of water](#lesson-15-listen)|
+|[[#Lesson 16 — Taking an Auto and Using maaDi\|16]]|Taking an Auto and Using maaDi|[Where to stop](#lesson-16-listen)|
+|[[#Lesson 17 — Finding Someone with Iru\|17]]|Finding Someone with Iru|[Finding a friend](#lesson-17-listen)|
+|[[#Lesson 18 — Saying Where You Are Going\|18]]|Saying Where You Are Going||
+|[[#Lesson 19 — Who Is Coming Along?\|19]]|Who Is Coming Along?|[Who is coming?](#lesson-19-listen)|
+|[[#Lesson 20 — Story, Geeta Explains That She Is Busy\|20]]|Story, Geeta Explains That She Is Busy||
+|[[#Lesson 21 — Story, Sunita Says What Her Family Is Doing\|21]]|Story, Sunita Says What Her Family Is Doing|[What are they doing?](#lesson-21-listen)|
+|[[#Lesson 22 — Habitual and Future\|22]]|Habitual and Future|[Today or tomorrow?](#lesson-22-listen)|
+|[[#Lesson 23 — Checking a Bus Route and Talking About Habits\|23]]|Checking a Bus Route and Talking About Habits||
+|[[#Lesson 24 — Story, a Day in the Life of Geeta\|24]]|Story, a Day in the Life of Geeta|[Morning routine](#lesson-24-listen)|
+|[[#Lesson 25 — Story, Raj Will Go to Agra Tomorrow\|25]]|Story, Raj Will Go to Agra Tomorrow||
+|[[#Lesson 26 — Past Tense\|26]]|Past Tense|[Yesterday’s trip](#lesson-26-listen)|
+|[[#Lesson 27 — Past Tense for Every Pronoun\|27]]|Past Tense for Every Pronoun||
+|[[#Lesson 28 — Story, Murthy Says What His Family Did Yesterday\|28]]|Story, Murthy Says What His Family Did Yesterday|[An evening out](#lesson-28-listen)|
+|[[#Lesson 29 — All Three Tenses Side by Side\|29]]|All Three Tenses Side by Side|[One place, two tenses](#lesson-29-listen)|
+|[[#Lesson 30 — Checking Plans with Yes or No Questions\|30]]|Checking Plans with Yes or No Questions|[Is the shop open?](#lesson-30-listen)|
+|[[#Lesson 31 — Question Words and a Delivery at the Gate\|31]]|Question Words and a Delivery at the Gate||
+|[[#Lesson 32 — Giving Directions and Correcting a Turn\|32]]|Giving Directions and Correcting a Turn|[On the way to the temple](#lesson-32-listen)|
+|[[#Lesson 33 — Beginner Checkpoint\|33]]|**Checkpoint** · Meet a neighbour|[Meet a new neighbour](#lesson-33-listen)|
 
 ## Intermediate lessons
 
 |Lessons|Topic|Listen|
 |---|---|---|
-|[[#Lesson 34 — Negation, the Three Noes\|34]]|Three ways to say no||
-|[[#Lesson 35 — Noun Cases\|35]] · [[#Lesson 36 — Postpositions\|36]] · [[#Lesson 37 — Pronouns in Every Case\|37]]|Cases, postpositions and pronouns|[Find the shop](#lesson-36-listen)|
-|[[#Lesson 38 — Wants, Likes and Knowledge\|38]] · [[#Lesson 39 — Can, May and Must\|39]] · [[#Lesson 40 — Conditionals\|40]]|Wants, abilities, obligations and conditions||
-|[[#Lesson 41 — Joining Sentences\|41]] · [[#Lesson 42 — Reported Speech with Anta\|42]] · [[#Lesson 43 — Chained Verbs\|43]] · [[#Lesson 44 — Verbal Nouns and the to Form\|44]]|Joining actions and reporting speech|[Before leaving](#lesson-43-listen)|
-|[[#Lesson 45 — Describing with a Verb\|45]] · [[#Lesson 46 — The KoLLu Ending\|46]] · [[#Lesson 47 — Perfect and Past Continuous\|47]] · [[#Lesson 48 — Comparatives\|48]]|Descriptions, verb endings and comparisons||
-|[[#Lesson 49 — Colours\|49]] · [[#Lesson 50 — Fruits\|50]] · [[#Lesson 51 — Vegetables\|51]] · [[#Lesson 52 — Food Items\|52]]|Colours, fruit, vegetables and food|[At the fruit stall](#lesson-50-listen)|
-|[[#Lesson 53 — Animals\|53]] · [[#Lesson 54 — Parts of the Body\|54]] · [[#Lesson 55 — Adjectives\|55]]|Animals, body parts and adjectives||
-|[[#Lesson 56 — Days, Months and Seasons\|56]] · [[#Lesson 57 — Clock Time\|57]]|Dates, seasons and clock time|[Fix a time](#lesson-57-listen)|
-|[[#Lesson 58 — Market Kannada\|58]] · [[#Lesson 59 — Conversation, the Saree Shop\|59]]|Shopping at a market or saree shop||
-|[[#Lesson 60 — Autos and Directions\|60]] · [[#Lesson 61 — Conversation, a Trip to Hampi\|61]]|Taking an auto and planning a trip||
-|[[#Lesson 62 — Restaurant and Food\|62]] · [[#Lesson 63 — Office Kannada\|63]]|Eating out and talking at work||
-|[[#Lesson 64 — Health and the Doctor\|64]] · [[#Lesson 65 — Phone Calls\|65]]|Visiting a doctor and making calls|[At the clinic](#lesson-64-listen)|
-|[[#Lesson 66 — Politeness and Registers\|66]] · [[#Lesson 67 — Small Words and Fillers\|67]] · [[#Lesson 68 — Hearing Fast Speech\|68]]|Politeness, fillers and fast speech||
-|[[#Lesson 69 — Intermediate Checkpoint\|69]]|**Checkpoint** · Buy something and check the total|[Choose the right bus](#lesson-69-listen)|
+|[[#Lesson 34 — Negation, the Three Noes\|34]]|Negation, the Three Noes||
+|[[#Lesson 35 — Noun Cases\|35]]|Noun Cases||
+|[[#Lesson 36 — Postpositions\|36]]|Postpositions|[Find the shop](#lesson-36-listen)|
+|[[#Lesson 37 — Pronouns and Whose Things They Are\|37]]|Pronouns and Whose Things They Are||
+|[[#Lesson 38 — Wants, Likes and Knowledge\|38]]|Wants, Likes and Knowledge|[What did you understand?](#lesson-38-listen)|
+|[[#Lesson 39 — Can, May and Must\|39]]|Can, May and Must||
+|[[#Lesson 40 — Conditionals\|40]]|Conditionals|[A rainy day](#lesson-40-listen)|
+|[[#Lesson 41 — Joining Sentences\|41]]|Joining Sentences||
+|[[#Lesson 42 — Reported Speech with Anta\|42]]|Reported Speech with Anta||
+|[[#Lesson 43 — Chained Verbs\|43]]|Chained Verbs|[Before leaving](#lesson-43-listen)|
+|[[#Lesson 44 — Verbal Nouns and the to Form\|44]]|Verbal Nouns and the to Form||
+|[[#Lesson 45 — Describing with a Verb\|45]]|Describing with a Verb||
+|[[#Lesson 46 — The KoLLu Ending\|46]]|The KoLLu Ending|[Help with a name](#lesson-46-listen)|
+|[[#Lesson 47 — Perfect and Past Continuous\|47]]|Perfect and Past Continuous||
+|[[#Lesson 48 — Comparatives\|48]]|Comparatives|[Choosing a bag](#lesson-48-listen)|
+|[[#Lesson 49 — Colours\|49]]|Colours||
+|[[#Lesson 50 — Fruits\|50]]|Fruits|[At the fruit stall](#lesson-50-listen)|
+|[[#Lesson 51 — Vegetables\|51]]|Vegetables||
+|[[#Lesson 52 — Food Items\|52]]|Food Items|[Another helping](#lesson-52-listen)|
+|[[#Lesson 53 — Animals\|53]]|Animals||
+|[[#Lesson 54 — Body Parts and Describing Pain\|54]]|Body Parts and Describing Pain||
+|[[#Lesson 55 — Adjectives\|55]]|Adjectives|[Which colour?](#lesson-55-listen)|
+|[[#Lesson 56 — Days, Months and Seasons\|56]]|Days, Months and Seasons||
+|[[#Lesson 57 — Clock Time\|57]]|Clock Time|[Fix a time](#lesson-57-listen)|
+|[[#Lesson 58 — Market Kannada\|58]]|Market Kannada|[Change at the market](#lesson-58-listen)|
+|[[#Lesson 59 — Conversation, the Saree Shop\|59]]|Conversation, the Saree Shop||
+|[[#Lesson 60 — Autos, Buses and Directions\|60]]|Autos, Buses and Directions|[At the bus door](#lesson-60-listen)|
+|[[#Lesson 61 — Conversation, a Trip to Hampi\|61]]|Conversation, a Trip to Hampi||
+|[[#Lesson 62 — Restaurant and Food\|62]]|Restaurant and Food|[Eat here or take away?](#lesson-62-listen)|
+|[[#Lesson 63 — Office Kannada\|63]]|Office Kannada||
+|[[#Lesson 64 — At the Clinic and Pharmacy\|64]]|At the Clinic and Pharmacy|[At the clinic](#lesson-64-listen)|
+|[[#Lesson 65 — Phone Calls and Home Repairs\|65]]|Phone Calls and Home Repairs|[A broken connection](#lesson-65-listen)|
+|[[#Lesson 66 — Polite Requests at Home and at the Salon\|66]]|Polite Requests at Home and at the Salon||
+|[[#Lesson 67 — Small Words and Fillers\|67]]|Small Words and Fillers|[More or enough?](#lesson-67-listen)|
+|[[#Lesson 68 — Hearing Fast Speech\|68]]|Hearing Fast Speech||
+|[[#Lesson 69 — Intermediate Checkpoint\|69]]|**Checkpoint** · Check a purchase|[Choose the right bus](#lesson-69-listen)|
 
 ## Advanced lessons
 
 |Lessons|Topic|Listen|
 |---|---|---|
-|[[#Lesson 70 — Compound Verbs with BiDu\|70]] · [[#Lesson 71 — Two More Helper Verbs\|71]] · [[#Lesson 72 — Motion Verbs as Helpers\|72]]|Helper verbs and movement|[Where are the keys?](#lesson-71-listen)|
-|[[#Lesson 73 — Time Clauses\|73]] · [[#Lesson 74 — Even If and Even Though\|74]] · [[#Lesson 75 — Emphasis Endings\|75]]|Timing, exceptions and emphasis||
-|[[#Lesson 76 — Echo Words and Doubling\|76]] · [[#Lesson 77 — Sound Words with Anta\|77]] · [[#Lesson 78 — The Rest of Anta\|78]]|Repeated words, sounds and `anta`|[Pass on a message](#lesson-78-listen)|
-|[[#Lesson 79 — Asking Without Asking\|79]] · [[#Lesson 80 — Agreeing and Disagreeing\|80]] · [[#Lesson 81 — Opinions and Guesses\|81]] · [[#Lesson 82 — Complaint and Feeling\|82]]|Requests, disagreements and opinions||
-|[[#Lesson 83 — Telling a Story in the Past\|83]] · [[#Lesson 84 — Bangalore Code-Mixing\|84]]|Telling a story and mixing languages||
-|[[#Lesson 85 — Everyday Idioms\|85]] · [[#Lesson 86 — Proverbs You Will Hear\|86]]|Idioms and proverbs||
-|[[#Lesson 87 — Registers You Will Hear\|87]]|Recognising different speaking styles|[Follow a speaker at reading pace](#lesson-87-listen)|
-|[[#Lesson 88 — Listening to a Change of Plan\|88]]|Changing plans with a friend|[A change of plan](#lesson-88-listen)|
+|[[#Lesson 70 — Compound Verbs with BiDu\|70]]|Compound Verbs with BiDu||
+|[[#Lesson 71 — Two More Helper Verbs\|71]]|Two More Helper Verbs|[Where are the keys?](#lesson-71-listen)|
+|[[#Lesson 72 — Motion Verbs as Helpers\|72]]|Motion Verbs as Helpers||
+|[[#Lesson 73 — Time Clauses\|73]]|Time Clauses|[Before or after?](#lesson-73-listen)|
+|[[#Lesson 74 — Even If and Even Though\|74]]|Even If and Even Though||
+|[[#Lesson 75 — Emphasis Endings\|75]]|Emphasis Endings||
+|[[#Lesson 76 — Echo Words and Doubling\|76]]|Echo Words and Doubling|[An open offer](#lesson-76-listen)|
+|[[#Lesson 77 — Sound Words with Anta\|77]]|Sound Words with Anta||
+|[[#Lesson 78 — The Rest of Anta\|78]]|The Rest of Anta|[Pass on a message](#lesson-78-listen)|
+|[[#Lesson 79 — Asking Without Asking\|79]]|Asking Without Asking||
+|[[#Lesson 80 — Agreeing and Disagreeing\|80]]|Agreeing and Disagreeing|[Agreeing on a time](#lesson-80-listen)|
+|[[#Lesson 81 — Opinions and Guesses\|81]]|Opinions and Guesses||
+|[[#Lesson 82 — Complaint and Feeling\|82]]|Complaint and Feeling||
+|[[#Lesson 83 — Telling a Story in the Past\|83]]|Telling a Story in the Past|[A change on the way](#lesson-83-listen)|
+|[[#Lesson 84 — Bangalore Code-Mixing\|84]]|Bangalore Code-Mixing||
+|[[#Lesson 85 — Everyday Idioms\|85]]|Everyday Idioms|[After dinner](#lesson-85-listen)|
+|[[#Lesson 86 — Proverbs You Will Hear\|86]]|Proverbs You Will Hear||
+|[[#Lesson 87 — Registers You Will Hear\|87]]|Registers You Will Hear|[Follow a speaker at reading pace](#lesson-87-listen)|
+|[[#Lesson 88 — Listening to a Change of Plan\|88]]|Listening to a Change of Plan|[A change of plan](#lesson-88-listen)|
 |[[#Lesson 89 — Advanced Checkpoint\|89]]|**Checkpoint** · Retell a change of plan|[Follow a story about a missed bus](#lesson-89-listen)|
 
 # Beginner
 
 Start with sounds and greetings, then practise talking about yesterday, today and tomorrow. In Lesson 33 you’ll introduce yourself, say what you’re doing and ask a neighbour where they live.
 
-Each beginner lesson gives you a line to say today. Several come from the market and auto conversations in Lessons 58 and 60. Learn the whole phrase now. Later you’ll be able to change the destination, the amount or the request.
+For your first week, aim to greet someone, ask a question and keep going when you miss the reply. Learn the lines in **Say it today** as whole phrases. The endings will make more sense as you use them. Leave **For later** closed until you need a particular form.
+
+- **Lessons 1 to 5** — Greet someone and ask them to slow down.
+- **Lessons 6 to 10** — Exchange names, ask simple questions and introduce yourself.
+- **Lessons 11 to 15** — Count, check a price and order breakfast.
+- **Lessons 16 to 20** — Find someone, direct a driver and explain what you’re doing.
+- **Lessons 21 to 25** — Talk about your routine and arrange a visit.
+- **Lessons 26 to 30** — Explain what happened and check a plan.
+- **Lessons 31 to 33** — Handle a whole exchange without looking at the answers.
 
 ## Lesson 1 — Sounds That Change the Meaning
 
@@ -124,7 +184,7 @@ Spend about ten minutes on the pairs below. Listen to the sound clip, then say e
 
 **The rule.** For `T`, `D`, `N` or `L`, curl the tongue tip back towards the roof of the mouth. For `t` and `d`, bring the tongue tip forward to the upper teeth. Say plain `l` with the tongue forward too. Hold a long vowel (`E`, `I`, `O`, `aa`, `ee` or `oo`) for about twice as long as a short vowel.
 
-`L` and `l` are the pair that trips up a beginner most, because English has only one l. These are not fine distinctions. They are separate words.
+Start with the first pair. Hold the vowel equally long in both words. Only your tongue position changes. Then try one more pair.
 
 |Pair|Meaning|
 |---|---|
@@ -134,7 +194,7 @@ Spend about ten minutes on the pairs below. Listen to the sound clip, then say e
 |kallu / kaLLa|stone / thief|
 |Odu / ODu|read / run|
 
-Say each pair out loud, slowly and then fast, until the words in it sound different to you. Then cover the meanings and say which is which. That is the whole lesson.
+Point to one word, say it and give its meaning from memory. In `bele`, `beLe` and `bELe`, listen for both the tongue position and the length of the first vowel.
 
 > [!listen] Milk or village?
 > The voice says three words. Which one means *milk*? Listen again for the difference between a plain `l` and a curled `L`.
@@ -197,31 +257,33 @@ Say each pair out loud, slowly and then fast, until the words in it sound differ
 >
 > Two more vowels come up often enough to name: `ai` as in `aidu`, five, and `au` as in `aushadhi`, medicine.
 >
-> A doubled consonant is held long the same way. `kate` is a story and `katte` is a donkey. `hattu` is ten and `hatu` is nothing.
+> Hold the middle consonant longer in `katte` (donkey) than in `kate` (story). Try `hattu` (ten) with the same brief hold.
 >
-> Three things you can stop worrying about. The aspirated consonants in `dhanyavaada`, `bhaashe` and `shubha` are barely aspirated in Bangalore speech, so under-doing them costs you nothing. The two sh sounds have merged for most speakers. And a light English accent on the rest is fine, as long as the retroflex sounds and the vowel lengths are right, because those are the two that carry meaning.
+> You may hear a little puff of air after the first consonants of `dhanyavaada` and `bhaashe`. Follow the speaker you hear. For now focus on curled consonants, vowel length and doubled consonants.
 
-## Lesson 2 — Word Order and the Missing Verb
+## Lesson 2 — Naming Things and Asking What They Are
 
-Three rules explain almost every short sentence in this note.
+Point at something nearby. Ask `idu Enu?` (what is this?) and answer `idu pustaka` (this is a book). Switch to your own name with `naanu` (I).
 
-**The verb goes last.** English is subject-verb-object and Kannada is subject-object-verb, so *I do yoga* comes out as *I yoga do*.
+**Listen for the action at the end.** A common order is person, object, action. For example, *I do yoga* comes out as *I yoga do*.
 
 |Language|Order|Example|
 |---|---|---|
 |English|subject - verb - object|*I do yoga*|
 |Kannada|subject - object - verb|naanu yOga maaDtEne|
 
-**There is no am, is or are.** A sentence that only links two things drops the verb.
+**Naming something.** In a simple present-day identification, put the two parts together. To say where something is or that it exists, use a form of `iru` (Lesson 17). Compare `idu pen` (this is a pen) with `illi pen ide` (there is a pen here).
 
 |English|Kannada|
 |---|---|
+|what is this?|idu Enu?|
+|this is a book.|idu pustaka|
 |I am Sourav.|naanu Sourav|
 |this is our house.|idu namma mane|
 |he is a student.|avanu vidyaarthi|
 |that is the Mysore Palace.|adu Mysore Palace|
 
-**The articles a, an and the are optional.** `obba` is a or an for a man, `obbaLu` for a woman and `ondu` for a thing, and all three are left out more often than not.
+**A book or the book?** Kannada has no direct equivalent of *the*. Context often tells you which book. Use `ee pustaka` (this book) to point one out. When you want to say “one”, use `obba` for a man, `obbaLu` for a woman and `ondu` for a thing. These can also do the job of *a* or *an*.
 
 |English|Kannada|
 |---|---|
@@ -229,12 +291,24 @@ Three rules explain almost every short sentence in this note.
 |I am a student.|naanu obba vidyaarthi|
 |there is a pen there.|alli ondu pen ide|
 
-Listen for the short `maaDtEne` in conversation. In more formal speech you may hear the full `maaDuttEne`.
+> [!later]- For later, a longer way to say the same thing
+> Listen for the short `maaDtEne` in conversation. In more formal speech you may hear the full `maaDuttEne`.
+>
+> |Register|Example|English|
+> |---|---|---|
+> |spoken|naanu yOga maaDtEne|I do yoga|
+> |formal|naanu yOga maaDuttEne|I do yoga|
 
-|Register|Example|English|
-|---|---|---|
-|spoken|naanu yOga maaDtEne|I do yoga|
-|formal|naanu yOga maaDuttEne|I do yoga|
+> [!listen] What is this?
+> What object does the speaker identify? Then try naming something else nearby.
+>
+> [Play What is this?](audio/practice-2.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `idu Enu?` — What is this?
+> > - `idu pustaka.` — This is a book.
+> >
+> > The answer is a book. Try `idu pen` (this is a pen).
 
 > [!say] Say it today
 > |English|Kannada|
@@ -242,7 +316,7 @@ Listen for the short `maaDtEne` in conversation. In more formal speech you may h
 > |how much is this?|idu eshTu?|
 > |that is enough.|saaku|
 >
-> Try the question at a stall. Point to something and ask `idu eshTu?` If you miss the price, say `innondu sala hELi` from Lesson 1. Listen again and repeat the number back. Lesson 58 has a whole exchange to practise.
+> Hold up a book and ask its price. Listen for `saaku` when someone has enough. You’ll work with prices in Lesson 12.
 
 ## Lesson 3 — Greetings
 
@@ -258,9 +332,9 @@ Listen for the short `maaDtEne` in conversation. In more formal speech you may h
 
 `paravaagilla` is the standard answer to an apology, and it also means not bad. It contracts to `parvaagilla` in speech.
 
-Three of these are literal and worth taking apart. `hEg-iddIra` is *how you-are*. `chennaag-iddEne` is *good I-am*. And `hOgi bartEne` is *I will go and come* — Kannada has no goodbye that only means goodbye, because announcing you are leaving for good is rude, so you say you will be back. `bartEne` on its own does the same job.
+`hEg-iddIra?` asks *how are you?* politely. `chennaag-iddEne` means *I’m well*. You may hear `chennaagiddIni` too. When **you** leave, `hOgi bartEne` (I’ll go and come back) is a friendly way to say goodbye. If someone else leaves, try `sari, hOgi banni` (okay, see you).
 
-The `shubha` greetings, kept for later below, are the written register, the kind that arrive on a card or in a forwarded message. Out loud, Bangalore says *good morning* and *good night* in English, and the greeting you will actually be given is a question about food.
+Someone who knows you might greet you by asking if you’ve eaten. The question can also be a genuine offer. Listen for what comes next.
 
 |English|Kannada|
 |---|---|
@@ -268,15 +342,26 @@ The `shubha` greetings, kept for later below, are the written register, the kind
 |have you had breakfast?|tinDi aaytaa?|
 |yes, I have. And you?|aaytu, nimdu?|
 
-It is not an invitation and it is not really about food. Answer `aaytu` and ask it back, the way English answers *how are you* with *fine*. Lesson 26 takes the words apart.
+If you have eaten, try `aaytu, nimdu?` If you haven’t, try `innu illa` (not yet). Lesson 26 explains `aaytu`.
+
+> [!listen] Greeting a visitor
+> Does the visitor say they are well? Answer the greeting before the second voice.
+>
+> [Play Greeting a visitor](audio/practice-3.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `namaskaara. hEgiddIra?` — Hello. How are you?
+> > - `chennaagiddEne. neevu?` — I’m well. And you?
+> >
+> > Yes. The visitor asks the same question back with just `neevu?`.
 
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |thank you|dhanyavaada|
-> |put the meter.|meter haaki|
+> |how are you?|hEg-iddIra?|
+> |I am fine.|chennaag-iddEne|
 >
-> The first is from this lesson. The second is the first thing to say in an auto, from Lesson 60.
+> Greet a visitor, answer as the visitor and ask `neevu?` (and you?).
 
 > [!later]- For later, formal greetings and festival wishes
 > |English|Kannada|
@@ -312,7 +397,7 @@ It is not an invitation and it is not really about food. Answer `aaytu` and ask 
 >
 > The new year and Kannada Rajyotsava, the day Karnataka was formed, are not a `habba`, so the ending goes straight onto their own names.
 
-## Lesson 4 — Yes, No, Please and Sorry
+## Lesson 4 — Please, Sorry and Asking for Help
 
 |English|Kannada|
 |---|---|
@@ -327,7 +412,7 @@ It is not an invitation and it is not really about food. Answer `aaytu` and ask 
 |how much?|eshTu?|
 |let us go|hOgONa|
 
-Kannada has two noes here and they are not interchangeable. `illa` denies existence or an action — there is not, I do not. `alla` denies an identity — it contradicts a false statement about what a thing is. There is a third, `bEDa`, and Lesson 34 puts all three side by side.
+A simple `illa` can answer a yes-or-no question. Use `alla` to correct an identification, as in `idu pen alla` (this isn’t a pen). Say `bEDa` to decline an offer. Lesson 34 compares all three.
 
 |English|Kannada|
 |---|---|
@@ -336,24 +421,57 @@ Kannada has two noes here and they are not interchangeable. `illa` denies existe
 |I want water.|nanage neeru bEku|
 |I do not want water.|nanage neeru bEDa|
 
-The sentence starts with `nanage`, to me, and not with `naanu`. That is not a slip. Lesson 38 explains why, and it is the single most useful pattern in the language.
+`nanage` is “to me” and `nimage` is “to you” politely. Learn these two as a pair for talking about wants and knowledge.
 
 |English|Kannada|
 |---|---|
+|I know Kannada.|nanage Kannada gottu|
 |I do not know Kannada.|nanage Kannada gottilla|
+|do you know Kannada?|nimage Kannada gottaa?|
 |do you know English?|nimage English gottaa?|
 
-`gottilla` is *know-not*. Adding `-aa` to the end of a word turns it into a yes-or-no question, which is how `gottaa` is built, and Lesson 30 has the rule in full.
+Start with `gottu` (know). Its negative is `gottilla`. To ask a question, the final `u` of `gottu` changes to a long `aa` in `gottaa?` You’ll hear `nange` for `nanage` in quick replies.
+
+**Keep the conversation going.** `barutte` literally means “comes”. With a language it can describe how much you speak. Read both parts, then hide the Kannada and change the reply.
+
+|Speaker|English|Kannada|
+|---|---|---|
+|Neighbour|Can you speak Kannada?|nimage Kannada baruttaa?|
+|You|A little.|swalpa barutte|
+|You|I’m learning Kannada.|naanu Kannada kali-taa iddEne|
+|You|Please speak a little more slowly.|swalpa nidhaanavaagi maataaDi|
+|Neighbour|Okay.|sari|
+
+If the reply is still too fast, try `artha aagilla` (I didn’t understand) and `innondu sala hELi` (please say it once more).
+
+> [!listen] A little Kannada
+> How much Kannada does the second speaker know? What do they need the other person to do?
+>
+> [Play A little Kannada](audio/practice-4.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nimage kannaDa baruttaa?` — Can you speak Kannada?
+> > - `swalpa barutte. swalpa nidhaanavaagi maataaDi.` — A little. Please speak a little more slowly.
+> >
+> > They speak a little and want a slower reply. Try asking for a repeat instead.
 
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |I do not want it.|nanage bEDa|
-> |how much in total?|eshTu aaytu?|
->
-> Ask `eshTu aaytu?` when someone totals your shopping. If the answer comes too fast, try `swalpa nidhaanavaagi maataaDi` and listen for the number again.
+> |I didn’t understand.|artha aagilla|
+> |please speak a little more slowly.|swalpa nidhaanavaagi maataaDi|
 
-## Lesson 5 — Parts of the Day and Days Around Today
+## Lesson 5 — Checking the Day and Asking Again
+
+Someone says `naaLe banni`. Did you catch the day? Ask `naaLe andre Enu?` (what does “naaLe” mean?). Replace `naaLe` with any word you missed.
+
+|English|Kannada|
+|---|---|
+|when?|yaavaaga?|
+|please explain a little.|swalpa vivarisi|
+|do you mean tomorrow?|naaLe antaa?|
+|yes, tomorrow.|houdu, naaLe|
+|no, today.|alla, ivattu|
 
 |English|Kannada|
 |---|---|
@@ -377,15 +495,32 @@ The sentence starts with `nanage`, to me, and not with `naanu`. That is not a sl
 
 Morning is also heard as `beLagge`, and both spellings are the same word. Lesson 56 has the weekdays, the months and the seasons, and Lesson 57 has the clock.
 
+> [!listen] Which day works?
+> Listen for the day that gets ruled out. When should you come?
+>
+> [Play Which day works?](audio/practice-5.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `ivattu baralaa?` — Shall I come today?
+> > - `ivattu bEDa. naaLe banni.` — Not today. Come tomorrow.
+> >
+> > Come tomorrow. Repeat `naaLe` to confirm the day.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |go straight.|nEra hOgi|
-> |a little ahead|swalpa munde|
->
-> Both from the auto, Lesson 60: the two lines that get you to the right gate.
+> |when should I come?|yaavaaga barabEku?|
+> |come tomorrow morning.|naaLe beLigge banni|
 
-## Lesson 6 — Pronouns, Far and Near
+> [!practice] Speaking check · Ask again
+> A neighbour says `naaLe banni` too quickly. Greet them, ask for a repeat and check the day. What if they correct you with `illa, ivattu`?
+>
+> > [!example]- One possible answer
+> > `namaskaara. innondu sala hELi. naaLe antaa?` Hello. Please say it again. Do you mean tomorrow?
+> >
+> > The correction means today. Say `sari, ivattu`. Try again with `naaLe` and `ivattu` swapped.
+
+## Lesson 6 — Names and Polite Forms of You
 
 |English|Kannada|
 |---|---|
@@ -394,20 +529,23 @@ Morning is also heard as `beLagge`, and both spellings are the same word. Lesson
 |you, one person, younger or informal|neenu|
 |you, many people, older or formal|neevu|
 
-Age decides which you to use. Speak to someone older with `neevu` even when you address one person only.
+Start with `neevu` for an unfamiliar adult, even one your own age. Use `neenu` with someone you’re close to when that fits your relationship. For a group use `neevu`. Listen for polite `nimma` (your) in `nimma hesaru Enu?` (what’s your name?).
 
-Every third person pronoun comes in a far form and a near form. The far form starts with `a` and means that; the near form starts with `i` and means this. Nothing else in the word changes.
+In these pairs, `i` points to someone or something near you and `a` points farther away or back to something already mentioned.
 
-|English|Far — a|Near — i|
-|---|---|---|
-|he, informal|avanu|ivanu|
-|she, informal|avaLu|ivaLu|
-|they, or he or she formally|avaru|ivaru|
-|it, that or this|adu|idu|
-|those or these, for things|avu|ivu|
-|there, here|alli|illi|
+Start with `idu` (this), `adu` (that), `illi` (here) and `alli` (there). `ivaru` means this person and `avaru` can mean that person or they.
 
-`avaru` is both the plural they and the polite singular. Use it for one person you respect, the same way `neevu` works in the second person. A parent always takes it.
+> [!later]- For later, more near and far pairs
+> |English|Far — a|Near — i|
+> |---|---|---|
+> |he, informal|avanu|ivanu|
+> |she, informal|avaLu|ivaLu|
+> |they, or he or she formally|avaru|ivaru|
+> |it, that or this|adu|idu|
+> |those or these, for things|avu|ivu|
+> |there, here|alli|illi|
+
+Use `ivaru` to introduce someone respectfully and `avaru` to talk about them. Either can refer to one person or a group. Families vary in how they address each other.
 
 In front of a noun, `idu` and `adu` shrink to `ee` and `aa`, and the near and far split holds. `idu charger` is a whole sentence, *this is a charger*, while `ee charger` is only *this charger* and still needs a sentence around it.
 
@@ -418,13 +556,24 @@ In front of a noun, `idu` and `adu` shrink to `ee` and `aa`, and the near and fa
 |this charger|ee charger|
 |this is a charger.|idu charger|
 
+> [!listen] Meeting someone new
+> Which name belongs to the person answering? Give your own reply in the pause.
+>
+> [Play Meeting someone new](audio/practice-6.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nimma hesaru Enu?` — What is your name?
+> > - `nanna hesaru Ravi.` — My name is Ravi.
+> >
+> > Ravi answers. Ask him for his name again using the polite `nimma`.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |stop here.|illi nillisi|
-> |show me this one.|idanna tOrisi|
+> |what is your name? Formal.|nimma hesaru Enu?|
+> |my name is Sourav.|nanna hesaru Sourav|
 >
-> `illi`, here, is this lesson's, and `idanna` is `idu`, this, as the thing shown. From Lessons 60 and 58.
+> Substitute your own name. If someone asks `neevu?`, they’re inviting you to answer in turn.
 
 > [!later]- For later, more sentences with the pronouns
 > |English|Kannada|
@@ -437,9 +586,19 @@ In front of a noun, `idu` and `adu` shrink to `ee` and `aa`, and the near and fa
 > |she is Sunita, formal|avaru Sunita|
 > |this is the Vidhana Soudha.|idu Vidhana Soudha|
 
-## Lesson 7 — Plurals
+## Lesson 7 — Asking How Many and Making Plurals
 
-Things take `-gaLu`. People usually take `-ru`. The ending does the work of s or es in English.
+Ask two kinds of question. `idu pustakavaa?` (is this a book?) invites yes or no. `idu Enu?` (what is this?) asks for a name. `eshTu?` asks for an amount or a count. Try answering before looking at the last two lines.
+
+|English|Kannada|
+|---|---|
+|is this a book?|idu pustakavaa?|
+|yes, this is a book.|houdu, idu pustaka|
+|how many books do you want?|eshTu pustakagaLu bEku?|
+|one book|ondu pustaka|
+|two books|eraDu pustakagaLu|
+
+For many things add `-gaLu`. For people you’ll often hear `-ru`. Learn the plural with the word.
 
 |Singular|Plural|English|
 |---|---|---|
@@ -449,27 +608,37 @@ Things take `-gaLu`. People usually take `-ru`. The ending does the work of s or
 |huDugi|huDugiyaru|girls|
 |vidyaarthi|vidyaarthigaLu|students|
 
-`-gaLu` also works for people and nobody will blink at it. In speech it shortens to `-gLu` — `pustakagLu`.
+Some words for people also take `-gaLu`, as in `vidyaarthigaLu`. In quick speech `pustakagaLu` may sound like `pustakagLu`.
 
-|English|Kannada|
-|---|---|
-|I am a student.|naanu vidyaarthi|
-|you are a student.|neenu vidyaarthi|
-|you are a student, formal|neevu vidyaarthi|
-|you are students.|neevu vidyaarthigaLu|
-|we are students.|naavu vidyaarthigaLu|
-|he or she is a student, formal|avaru vidyaarthi|
-|they are students.|avaru vidyaarthigaLu|
+> [!later]- For later, one polite listener or several students
+> |English|Kannada|
+> |---|---|
+> |I am a student.|naanu vidyaarthi|
+> |you are a student.|neenu vidyaarthi|
+> |you are a student, formal|neevu vidyaarthi|
+> |you are students.|neevu vidyaarthigaLu|
+> |we are students.|naavu vidyaarthigaLu|
+> |he or she is a student, formal|avaru vidyaarthi|
+> |they are students.|avaru vidyaarthigaLu|
+>
+> `neevu vidyaarthi` and `neevu vidyaarthigaLu` are not the same sentence. The first is one person addressed politely; the second is more than one student.
 
-`neevu vidyaarthi` and `neevu vidyaarthigaLu` are not the same sentence. The first is one person addressed politely; the second is more than one student.
+> [!listen] One book or two?
+> How many books does the customer ask for?
+>
+> [Play One book or two?](audio/practice-7.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `eshTu pustakagaLu bEku?` — How many books do you want?
+> > - `eraDu pustakagaLu bEku.` — I want two books.
+> >
+> > Two. Change the reply to one book with `ondu pustaka bEku`.
 
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |will you go to Jayanagar? The opening line.|Jayanagara-kke bartIraa?|
-> |that is too much.|tumba jaasti|
->
-> The opening line in an auto, from Lesson 60, with your own stop in place of Jayanagar, and the answer to its price, from Lesson 58.
+> |how many books do you want?|eshTu pustakagaLu bEku?|
+> |I want two books.|eraDu pustakagaLu bEku|
 
 > [!later]- For later, three more plurals
 > |Singular|Plural|English|
@@ -478,9 +647,9 @@ Things take `-gaLu`. People usually take `-ru`. The ending does the work of s or
 > |hesaru|hesarugaLu|names|
 > |shikshaka|shikshakaru|teachers|
 
-## Lesson 8 — Possessives
+## Lesson 8 — Whose Book Is This?
 
-Two tips carry the whole lesson. Any possessive about the first party — I, me, we — starts with `na`. Any possessive about the second party — you — starts with `ni`.
+Pick up a book. Say `nanna pustaka` (my book). Now put the book down and say `idu nannadu` (this is mine). Use the possessive before a noun and the standalone form when the noun is understood.
 
 |Pronoun|Possessive|Standalone|English|
 |---|---|---|---|
@@ -522,9 +691,10 @@ For a third person pronoun the final `u` becomes `a`. `adu` is the odd one and b
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |this is our Bengaluru.|idu namma Bengaluru|
+> |is this your book?|idu nimma pustakavaa?|
+> |yes, it’s mine.|houdu, idu nannadu|
 >
-> `namma` is our, and the city's own word for itself: the metro is Namma Metro.
+> For a different owner, say `illa, idu avara pustaka` (no, it’s their book).
 
 > [!later]- For later, the near forms and three more sentences
 > |Pronoun|Possessive|English|
@@ -538,37 +708,54 @@ For a third person pronoun the final `u` becomes `a`. `adu` is the odd one and b
 > |---|---|
 > |this is her purse.|idu avaLa purse|
 > |this is ours.|idu nammadu|
-> |give it to me.|idu nanage koDi|
+> |give it to me.|adanna nanage koDi|
 
-## Lesson 9 — The Possessive Formula Sheet
+## Lesson 9 — Asking What Someone Wants
 
-Every pronoun is a root plus a case ending, so learning the seven endings covers all four parties. The root is `naa` for the first party, `nee` for the second and `ava` for the third. The case names read as: subject is *I*, possessive is *my*, standalone is *mine*, dative is *to me*, ablative is *from me*, locative is *at me* or *with me*, and benefactive is *for me*. Lesson 35 does the same thing for ordinary nouns and Lesson 37 puts every pronoun through every ending again.
-
-Today, learn the first party through all seven, the column you will use most. The other roots take the same endings, and the whole sheet is folded below for when you need it.
+**Who needs what?** Start with a real choice. Ask `nimage Enu bEku?` (what would you like?). Answer `nanage neeru bEku` (I want water). Now offer tea and try both replies.
 
 |English|Kannada|
 |---|---|
-|I|naanu|
-|my|nanna|
-|mine|nannadu (nandu)|
-|to me|nanage (nange)|
-|from me|nanninda|
-|at me, with me|nannalli|
-|for me|nanagaagi|
+|would you like tea?|nimage chaa bEkaa?|
+|yes, a little.|houdu, swalpa|
+|no thanks, water please.|bEDa, neeru koDi|
+|I want a chocolate.|nanage chocolate bEku|
+
+Notice the change from `naanu` (I) to `nanna` (my) to `nanage` (to me). The stem changes. Learn each form with a phrase. Use first person for yourself, second person for the listener and third person for someone else.
+
+|English|Kannada|
+|---|---|
+|I am Ravi.|naanu Ravi|
+|my book|nanna pustaka|
+|this book is mine.|ee pustaka nannadu|
+|give it to me.|adanna nanage koDi|
+
+You may hear `nange` and `ninge` for `nanage` and `ninage`. The full table is here for reference. Come back after Lessons 35 to 37.
+
+> [!listen] Tea or water?
+> Which drink should you bring? Listen to both parts of the answer.
+>
+> [Play Tea or water?](audio/practice-9.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nimage chaa bEkaa?` — Would you like tea?
+> > - `chaa bEDa. neeru koDi.` — No tea. Please give me water.
+> >
+> > Bring water. `bEDa` turns down the first offer.
 
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |where do I get it?|elli sigutte?|
->
-> From the end of the sheet below: `sigutte` is the spoken *is available*, and the question is worth having ready for every shop.
+> |what would you like?|nimage Enu bEku?|
+> |I want water.|nanage neeru bEku|
 
-> [!later]- For later, the whole formula sheet
+> [!later]- For later, pronoun forms by person
 > **Singular**
 >
-> |Case|First Party|Second Party|Third Party Male|Third Party Female|
+> Use these as lookups. For example, `nanninda` means from me and `nanagaagi` means for me.
+>
+> |Case|First Person|Second Person|Third Person Male|Third Person Female|
 > |---|---|---|---|---|
-> |Root|naa|nee|ava|ava|
 > |Subject|naanu|neenu|avanu|avaLu|
 > |Possessive|nanna|ninna|avana|avaLa|
 > |Standalone|nannadu (nandu)|ninnadu (nindu)|avanadu|avaLadu|
@@ -581,9 +768,9 @@ Today, learn the first party through all seven, the column you will use most. Th
 >
 > **Plural**
 >
-> The third party male and female forms are identical in the plural, so they share one column.
+> The third person male and female forms are identical in the plural, so they share one column.
 >
-> |Case|First Party|Second Party|Third Party|
+> |Case|First Person|Second Person|Third Person|
 > |---|---|---|---|
 > |Subject|naavu|neevu|avaru|
 > |Possessive|namma|nimma|avara|
@@ -595,7 +782,7 @@ Today, learn the first party through all seven, the column you will use most. Th
 >
 > **Notes on the Locative**
 >
-> The singular locative — *with me* — is used to talk about a quality held within someone.
+> The singular locative can describe a quality within someone. For company, use `nanna jote` (with me).
 >
 > |English|Kannada|
 > |---|---|
@@ -605,42 +792,47 @@ Today, learn the first party through all seven, the column you will use most. Th
 >
 > |English|Kannada|
 > |---|---|
-> |milk is available at us.|nammalli haalu doreyuttade|
+> |we have milk available here.|nammalli haalu doreyuttade|
+> |where do I get it?|elli sigutte?|
 >
-> `doreyuttade` is the written word. Out loud it is `sigutte`, so the same line is `nammalli haalu sigutte`, and `elli sigutte?`, where do I get it, is worth having ready for every shop.
+> Another way to say “is available” is `sigutte`, so the same line is `nammalli haalu sigutte`, and `elli sigutte?`, where do I get it, is worth having ready for every shop.
 
 ## Lesson 10 — Introduce Yourself
 
-Introducing yourself is the same handful of sentences every time: name, work, age, nationality, hometown, and where you have come from. Only the last one needs a verb.
+Give your name, say where you’re from and ask the other person a question. Add work or a language if you like. Save your age for after Lesson 12.
 
-Many English words have entered spoken Kannada. The pure Kannada word is preferred in a formal setting such as news or education; the English word is normal in everyday speech, above all in a city. So `naanu shikshaka` and `naanu teacher` are both correct, and for a job you have no word for, use the English noun — `naanu web designer`.
+In Bengaluru you can use a familiar job title. `naanu teacher` and `naanu shikshaka` both mean I’m a teacher.
 
 |English|Kannada|
 |---|---|
 |my name is Sourav.|nanna hesaru Sourav|
 |I am a student.|naanu vidyaarthi|
 |I am a software developer.|naanu obba software developer|
-|my age is 28.|nanna vayassu ippattenTu|
+|I live in Bengaluru.|naanu Bengalur-alli irtEne|
+|where do you live?|neevu elli irtIra?|
+|where is your hometown?|nimma ooru yaavudu?|
 |I am Indian.|naanu Bharatiya|
 |my hometown is Bengaluru.|nanna ooru Bengaluru|
 |our hometown is Bengaluru.|namma ooru Bengaluru|
 |my mother tongue is Kannada.|nanna maatru-bhaashe Kannada|
 |I come from Bengaluru.|naanu Bengalur-inda bandiddEne|
 
-`nanna hesaru` is said as one word, `nan-hesaru`. The final `a` of `nanna` drops, and it drops the same way before almost any word that follows — `nan ooru`, `nan maga`.
+You may hear `nan hesaru` for `nanna hesaru`. Listen for the same shortening in `nan ooru` and `nan maga`.
 
 `-inda` is from, and it hangs on the end of the place name — `Bengalur-inda`, `England-inda`. Lesson 35 has the rest of that ending.
 
-Fill in the eight blanks and you have your own.
+Try asking `nimma ooru yaavudu?` and then `eega elli irtIra?` (where do you live now?). The answers can be different. For another way to say “live”, listen for `vaasa maaDu` in `neevu elli vaasa maaDtIra?`.
 
-- namaskaara
-- nanna hesaru — your name
-- naanu — your profession
-- nanna vayassu — your age
-- naanu — your nationality
-- nanna ooru — your hometown
-- naanu — place name plus `-inda bandiddEne`
-- nanna maatru-bhaashe — your mother tongue
+> [!listen] Home and hometown
+> Which place is home originally? Where is the speaker now?
+>
+> [Play Home and hometown](audio/practice-10.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nimma ooru yaavudu?` — What is your hometown?
+> > - `nanna ooru maisooru. eega bengaLooralli iddEne.` — My hometown is Mysuru. I’m in Bengaluru now.
+> >
+> > Mysuru is the hometown. `eega` introduces the current city, Bengaluru. Give your own answer in one or two lines.
 
 > [!say] Say it today
 > |English|Kannada|
@@ -649,7 +841,21 @@ Fill in the eight blanks and you have your own.
 >
 > With your own name, said as one word: `nan-hesaru`.
 
+> [!practice] Speaking check · Meet a neighbour
+> Give your name and hometown. Ask where your neighbour lives now. Answer the same question about yourself.
+>
+> > [!example]- One possible answer
+> > `nanna hesaru Ravi. nanna ooru maisooru. eega elli irtIra?` My name is Ravi. My hometown is Mysuru. Where do you live now?
+> >
+> > Answer with `naanu Bengalur-alli irtEne` or your own town. Check the difference between home and hometown in Lesson 10.
+
 > [!later]- For later, the word list and two whole introductions
+> After Lesson 12, you can add your age.
+>
+> |English|Kannada|
+> |---|---|
+> |my age is 28.|nanna vayassu ippattenTu|
+>
 > |English|Kannada|
 > |---|---|
 > |name|hesaru|
@@ -693,9 +899,9 @@ Fill in the eight blanks and you have your own.
 >
 > Three new words come out of those: `mattu` is and, `kooDa` is also, and `doDDa` is big or great.
 
-## Lesson 11 — Family and Kinship
+## Lesson 11 — Counting People in Your Family
 
-Kannada names a relative more exactly than English does. A sibling term carries the age, and an uncle or aunt term carries which parent's side and whether they are older or younger than that parent. There is no one word for brother, sister, uncle or aunt.
+Start with the people in your own family. Kannada often distinguishes older and younger siblings. You can look up other relatives as you need them.
 
 |English|Kannada|
 |---|---|
@@ -722,19 +928,29 @@ Kannada names a relative more exactly than English does. A sibling term carries 
 |this is my mother.|ivaru nanna amma|
 |how many people are in your family?|nimma kuTumbadalli eshTu jana iddaare?|
 
-Note `ivaru` and `iddaare` for one person. An elder always takes the plural verb — that is the respect, and Lesson 66 has the rest of it. A friend takes plain `avanu` or `avaLu`. A husband traditionally takes `avaru` from his wife too; many younger couples use `avanu`, and Lessons 10 and 21 do. In speech the ending vowels drop and the words run together, so `avaLu nanna snEhite` comes out as `avaL-nann-snEhite`.
+`ivaru` can introduce one person respectfully. Use `iddaare` with this form. To count people use `jana`. Start with `ondu` (one), `eraDu` (two), `mooru` (three) and `naalku` (four). Say `obbaru` for one person and `ibbaru` for two. For three or four people you can say `mooru jana` or `naalku jana`.
 
 |English|Kannada|
 |---|---|
 |what is your name? Formal.|nimma hesaru Enu?|
 |what is your name? Informal.|ninna hesaru Enu?|
 
+> [!listen] Counting the family
+> How many people are in the family? Who is the fourth person named?
+>
+> [Play Counting the family](audio/practice-11.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nimma kuTumbadalli eshTu jana iddaare?` — How many people are in your family?
+> > - `naalku jana. amma, appa, naanu, nanna tangi.` — Four people. Mother, father, me and my younger sister.
+> >
+> > Four, including a younger sister. Use `akka` to make her older instead.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |what is your name? Formal.|nimma hesaru Enu?|
->
-> The polite one, for anyone you do not know. `hesaru Enu` runs together as `hesar-Enu`.
+> |how many people are in your family?|nimma kuTumbadalli eshTu jana iddaare?|
+> |there are four of us.|naavu naalku jana|
 
 > [!later]- For later, the wider family and a family introduced
 > |English|Kannada|
@@ -802,9 +1018,9 @@ Note `ivaru` and `iddaare` for one person. An elder always takes the plural verb
 > |what is its name?|adara hesaru Enu?|
 > |our names are Divya, Sunita and Raj.|namma hesarugaLu Divya, Sunita, mattu Raj|
 
-## Lesson 12 — Numbers 1 to 100
+## Lesson 12 — Numbers and Prices
 
-Numbers are `sankhyegaLu`. Learn one to ten and the eight tens, and the other eighty-one build themselves.
+Count to ten. Next, learn the tens by hearing prices. Leave the full list closed and practise 15 versus 50 and 16 versus 60. Point to a price, say it, then check.
 
 |Number|Kannada|Number|Kannada|
 |---|---|---|---|
@@ -814,7 +1030,7 @@ Numbers are `sankhyegaLu`. Learn one to ten and the eight tens, and the other ei
 |4|naalku|9|ombattu|
 |5|aidu|10|hattu|
 
-Every ten is its unit from the first table, shortened, plus a form of `hattu`. The ending shifts between `-vattu`, `-pattu` and `-battu` to suit the sound before it.
+Learn these tens as short chunks. Notice the endings `-vattu`, `-pattu` and `-battu`.
 
 |Number|Kannada|Built from|
 |---|---|---|
@@ -827,16 +1043,35 @@ Every ten is its unit from the first table, shortened, plus a form of `hattu`. T
 |80|em-battu|enTu|
 |90|tom-battu|ombattu|
 
-Eleven and twelve are `han-` plus the unit. Thirteen through eighteen are `hadi-` plus the unit, `hadin-` before a vowel. Nineteen breaks both patterns and is `hattombattu`, ten plus nine, the same shape as `ippattombattu` for twenty-nine. From twenty-one up, every number is the ten plus the unit, in that order, with the units keeping the forms from the first table.
+Learn `hannondu` (11) and `hanneraDu` (12) as whole words. For the next few listen for `hadi-` or `hadin-`, as in `hadimooru` (13) and `hadinaidu` (15). From 20, put the tens first. `ippattu` plus `aidu` gives `ippattaidu` (25).
 
-The ten drops one `t` before `mooru` and before `naalku` — `ippatmooru`, `nalavatnaalku` — and keeps both everywhere else. Forty is also heard as `nalvattu` and four as `naaku`.
+Listen for a shorter `t` in `ippatmooru` (23) and `nalavatnaalku` (44). Forty is also heard as `nalvattu` and four as `naaku`.
+
+|English|Kannada|
+|---|---|
+|fifteen rupees|hadinaidu roopaayi|
+|fifty rupees.|aivattu rupaayi|
+|sixteen rupees|hadinaaru roopaayi|
+|sixty rupees|aravattu roopaayi|
+
+You’ll hear both `rupaayi` and `roopaayi` for rupees. Listen to the number first. A short `alvaa?` at the end asks for confirmation.
+
+> [!listen] Checking a price
+> Which price is correct, fifty or sixty?
+>
+> [Play Checking a price](audio/practice-12.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `aivattu roopaayi, alvaa?` — Fifty rupees, right?
+> > - `alla. aravattu roopaayi.` — No. Sixty rupees.
+> >
+> > Sixty. Say `aravattu roopaayi, alvaa?` to check again.
 
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |one to ten|ondu, eraDu, mooru, naalku, aidu, aaru, ELu, enTu, ombattu, hattu|
->
-> Count out loud on the way somewhere, then backwards.
+> |how much is this?|idu eshTu?|
+> |fifty rupees, right?|aivattu rupaayi, alva?|
 
 > [!later]- For later, every number to a hundred, and first, second, third
 > |Number|Kannada|Number|Kannada|
@@ -901,7 +1136,7 @@ The ten drops one `t` before `mooru` and before `naalku` — `ippatmooru`, `nala
 > |third|mooranE|
 > |the first bus|modalanE bus|
 
-## Lesson 13 — Hundreds, Thousands and Money
+## Lesson 13 — Quantities, Money and Change
 
 |Number|Kannada|English|
 |---|---|---|
@@ -913,7 +1148,7 @@ The ten drops one `t` before `mooru` and before `naalku` — `ippatmooru`, `nala
 |1,00,000|laksha|hundred thousand, one lakh|
 |1,00,00,000|kOTi|ten million, one crore|
 
-The digits are grouped the Indian way above one thousand: two at a time, not three. `laksha` and `kOTi` have no single English word, which is why Indian English uses lakh and crore.
+Read 1,00,000 as one lakh and 1,00,00,000 as one crore. For shopping, focus on the first four rows.
 
 |English|Kannada|
 |---|---|
@@ -926,7 +1161,24 @@ The digits are grouped the Indian way above one thousand: two at a time, not thr
 |I do not have change.|nanna hattira chillare illa|
 |how much in total?|oTTu eshTu?|
 
-Bangalore says prices and phone numbers in English as often as in Kannada, so both `aivattu rupaayi` and *fifty rupees* are normal. Lesson 84 has the rest of that habit.
+In Bengaluru you may hear prices in either language. Both `aivattu rupaayi` and *fifty rupees* are normal. Lesson 84 has the rest of that habit.
+
+**At a fruit stall.** `sEbu haNNu` is an apple. You can shorten it to `sEbu` here. `koDi` is a polite request to give you something.
+
+|English|Kannada|
+|---|---|
+|how much are apples per kilo?|sEbu kilO eshTu?|
+|a hundred rupees per kilo.|kilOge nooru roopaayi|
+|a quarter kilo|kaalu kilO|
+|half a kilo|ardha kilO|
+|one and a half kilos|ondoovare kilO|
+|please give me half a kilo.|ardha kilO koDi|
+|how much for five kilos of apples?|aidu kilo sEbu haNNu eshTu?|
+
+At ₹100 a kilo, what do you pay for a quarter, half and one and a half kilos? Pay for the last order with ₹200. Ask for your change.
+
+> [!example]- Check your bill
+> ₹25 (`ippattaidu`), ₹50 (`aivattu`) and ₹150 (`noora aivattu`). The seller owes you ₹50. Try `aivattu roopaayi chillare koDi` (please give me fifty rupees in change).
 
 > [!listen] Catch the number
 > Listen to a Kannada speaker read a speed. What number do you hear, and what does it measure?
@@ -946,44 +1198,55 @@ Bangalore says prices and phone numbers in English as often as in Kannada, so bo
 >
 > Both from this lesson: the two lines a ride or a shop so often ends on.
 
-## Lesson 14 — Commands and Requests
+## Lesson 14 — Ordering Breakfast and Making Requests
 
-The root verb by itself is the command. One suffix on the root raises or lowers the register.
-
-|Level|Form|Example|English|
-|---|---|---|---|
-|informal singular|the root verb|maaDu|do|
-|formal or plural|root plus `-i`|maaDi|please do|
-|slang|root plus `-O`|maaDO|do|
-
-The slang form is for very close relations only. It is rude anywhere else. Default to the `-i` form with everybody; nobody has ever been offended by too much respect. Put `dayaviTTu`, please, in front to soften it further.
-
-The formal ending follows the last sound of the root.
-
-|Root ends in|Formal ending|Example|
-|---|---|---|
-|u|change the `u` to `i`|maaDu → maaDi|
-|i|add `-yiri`|kuDi → kuDiyiri|
-|O|add `-Li`|tagO → tagOLi|
-
-`baa` is the exception. Come is `banni`, not `baai`.
-
-A negative command takes `-bEDa` for the informal and `-bEDi` for the formal or plural. The root drops its last vowel before the ending in most words.
-
-|English|Root|Negative, informal|Negative, formal|
-|---|---|---|---|
-|do|maaDu|maaD-bEDa|maaD-bEDi|
-|go|hOgu|hOg-bEDa|hOg-bEDi|
-|come|baa|bar-bEDa|bar-bEDi|
+Start with `koDi` (please give) for an order. For other requests, compare the short form you use with a friend with the polite form for a stranger.
 
 |English|Kannada|
 |---|---|
-|drink water.|neeru kuDi|
-|do not go.|hOg-bEDa|
-|do not go. Respectful.|hOg-bEDi|
-|do not go anywhere.|elloo hOg-bEDi|
+|one dosa, please.|ondu dOse koDi|
+|please give me some water.|swalpa neeru koDi|
+|tea, please.|chaa koDi|
+|no more, thank you.|saaku, dhanyavaada|
 
-Welcoming a guest is four polite imperatives and nothing else.
+> [!later]- For later, how to form polite commands
+> |Level|Form|Example|English|
+> |---|---|---|---|
+> |informal singular|*the root verb*|maaDu|do|
+> |formal or plural|root plus `-i`|maaDi|please do|
+> |slang|root plus `-O`|maaDO|do|
+>
+> Use `maaDi` when you’re unsure. The familiar `maaDO` can sound abrupt outside close relationships. Add `dayaviTTu` (please) for a more formal request.
+>
+> The formal ending follows the last sound of the root.
+>
+> |Root ends in|Formal ending|Example|
+> |---|---|---|
+> |u|change the `u` to `i`|maaDu → maaDi|
+> |i|add `-yiri`|kuDi → kuDiyiri|
+> |O|add `-Li`|tagO → tagOLi|
+
+Compare `baa` (come, familiar) with `banni` (come, polite). For “do”, use `maaDu` with a close friend or `maaDi` with a visitor.
+
+For “please don’t go”, say `hOg-bEDi`. To a friend, try `hOg-bEDa`.
+
+> [!later]- For later, more negative commands
+> A negative command takes `-bEDa` for the informal and `-bEDi` for the formal or plural. For `maaDu` and `hOgu`, drop the final `u`. Use the stem `bar-` for come.
+>
+> |English|Root|Negative, informal|Negative, formal|
+> |---|---|---|---|
+> |do|maaDu|maaD-bEDa|maaD-bEDi|
+> |go|hOgu|hOg-bEDa|hOg-bEDi|
+> |come|baa|bar-bEDa|bar-bEDi|
+>
+> |English|Kannada|
+> |---|---|
+> |drink water.|neeru kuDi|
+> |do not go.|hOg-bEDa|
+> |do not go. Respectful.|hOg-bEDi|
+> |do not go anywhere.|elloo hOg-bEDi|
+
+Try these requests when welcoming a guest.
 
 |English|Kannada|
 |---|---|
@@ -994,17 +1257,26 @@ Welcoming a guest is four polite imperatives and nothing else.
 
 `Enaadroo` is something or anything, and Lesson 74 has the rest of that family.
 
-Tacking `-ri` onto a plain command softens it too: `barri`, `hELri`, `kELri`, `swalpa irri`.
+You may also hear `hELri`, `kELri` or `swalpa irri`. Use `hELi`, `kELi` and `swalpa iri` as your first choices.
+
+> [!listen] At the breakfast counter
+> Does the customer order coffee? What do they want instead?
+>
+> [Play At the breakfast counter](audio/practice-14.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `kaapi bEkaa?` — Would you like coffee?
+> > - `bEDa. ondu dOse koDi.` — No thanks. One dosa, please.
+> >
+> > They order a dosa. Change the order to two with `eraDu dOse koDi`.
 
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |please come in!|banni|
-> |please have a seat!|kootukOLi|
->
-> For anyone at your door.
+> |one dosa, please.|ondu dOse koDi|
+> |please give me some water.|swalpa neeru koDi|
 
-> [!later]- For later, more negative commands and sentences
+> [!later]- For later, more examples to practise
 > |English|Root|Negative, informal|Negative, formal|
 > |---|---|---|---|
 > |say|hELu|hEL-bEDa|hEL-bEDi|
@@ -1019,9 +1291,9 @@ Tacking `-ri` onto a plain command softens it too: `barri`, `hELri`, `kELri`, `s
 > |read the newspaper. Respectful.|newspaper Odi|
 > |have lunch.|ooTa maaDu|
 
-## Lesson 15 — Root Verbs
+## Lesson 15 — Offering Food and Using Everyday Verbs
 
-Use the root to build other verb forms. Practise each pair as two requests, one to a friend and one to someone you have just met.
+Start with `banni` (come), `hOgi` (go), `koDi` (give) and `iri` (wait). Ask for water, then take the host’s part and offer a seat. Notice how the first column of Kannada changes for a polite request.
 
 |English|Root|Polite|
 |---|---|---|
@@ -1061,6 +1333,14 @@ The three rows after the first are a noun plus `maaDu`, and that is a pattern ra
 >
 > `iri` is the polite form of `iru`, the last row above, and `swalpa` is a little. The line is from Lesson 65.
 
+> [!practice] Speaking check · Order breakfast
+> Order two dosas and water. Decline coffee. The bill is ₹70 and you pay ₹100. Ask for the correct change.
+>
+> > [!example]- One possible answer
+> > `eraDu dOse koDi. swalpa neeru koDi. kaapi bEDa. moovattu roopaayi chillare koDi.` Two dosas, please. Some water, please. No coffee. Please give me thirty rupees in change.
+> >
+> > Did you get ₹30? Repeat with a ₹60 bill. Review Lessons 12 and 13 for the prices.
+
 > [!later]- For later, more verbs and polite requests
 > |English|Root|Polite|
 > |---|---|---|
@@ -1079,7 +1359,7 @@ The three rows after the first are a noun plus `maaDu`, and that is a pattern ra
 > |run|ODu|ODi|
 > |drive|ODisu|ODisi|
 > |hit|hoDi|hoDiyiri|
-> |throw|esi|esiyiri|
+> |throw|ese|eseyiri|
 > |jump|jigi|jigiyiri|
 > |hold, catch|hiDi|hiDiyiri|
 > |fly|haaru|haari|
@@ -1099,7 +1379,22 @@ The three rows after the first are a noun plus `maaDu`, and that is a pattern ra
 > |cooking|aDige|
 > |dance|nrutya|
 
-## Lesson 16 — The maaDi Trick
+## Lesson 16 — Taking an Auto and Using maaDi
+
+**In an auto.** Start with a destination. If the driver agrees, give just one direction at a time. Listen for `illi` (here) and `alli` (there).
+
+|English|Kannada|
+|---|---|
+|will you go to Jayanagar? The opening line.|Jayanagara-kke bartIraa?|
+|please use the meter.|meter haaki|
+|go straight.|nEra hOgi|
+|turn left.|eDagaDe tirugi|
+|turn right.|balagaDe tirugi|
+|a little ahead|swalpa munde|
+|stop here.|illi nillisi|
+|please stop here.|illi stop maaDi|
+
+If you hear `illi nillisalaa?` (shall I stop here?), say `houdu, illi nillisi`. If you’re short of the gate, try `innu swalpa munde` (a little farther).
 
 In Bengaluru you’ll hear familiar English words paired with `maaDi` to make requests. Start with the combinations in the table. A new combination is easiest to understand when the other person already uses the English word.
 
@@ -1111,51 +1406,63 @@ In Bengaluru you’ll hear familiar English words paired with `maaDi` to make re
 |bill it|bill maaDi|
 |e-mail it|e-mail maaDi|
 
-The same trick runs through every tense. Hang the English word on `maaDu` and conjugate `maaDu`.
+> [!later]- For later, past and future examples
+> The same trick runs through every tense. Hang the English word on `maaDu` and conjugate `maaDu`.
+>
+> |English|Kannada|
+> |---|---|
+> |I am exercising.|naanu exercise maaD-taa iddEne|
+> |I will call you.|naanu call maaDtEne|
+> |I booked the ticket.|naanu ticket book maaDde|
+> |charge the phone.|phone charge maaDi|
+>
+> There is a second half to the trick. For something that happens to you rather than something you do, use `aagu`, to become, in place of `maaDu`.
+>
+> |English|Kannada|
+> |---|---|
+> |it is not working.|work aagtilla|
+> |it got cancelled.|cancel aaytu|
+> |we got late.|late aaytu|
+>
+> Lesson 84 has the rest of this, including which words stay English and which stay Kannada.
 
-|English|Kannada|
-|---|---|
-|I am exercising.|naanu exercise maaD-taa iddEne|
-|I will call you.|naanu call maaDtEne|
-|I booked the ticket.|naanu ticket book maaDde|
-|charge the phone.|phone charge maaDi|
-
-There is a second half to the trick. For something that happens to you rather than something you do, use `aagu`, to become, in place of `maaDu`.
-
-|English|Kannada|
-|---|---|
-|it is not working.|work aagtilla|
-|it got cancelled.|cancel aaytu|
-|we got late.|late aaytu|
-
-Lesson 84 has the rest of this, including which words stay English and which stay Kannada.
+> [!listen] Where to stop
+> Should the driver stop here or farther ahead?
+>
+> [Play Where to stop](audio/practice-16.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `illi nillisalaa?` — Shall I stop here?
+> > - `innu swalpa munde hOgi. alli nillisi.` — Go a little farther. Stop there.
+> >
+> > Farther ahead. `alli` points to the new stopping place.
 
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
-> |it is not working.|work aagtilla|
->
-> For anything that has stopped: the phone, the lift, the card machine.
+> |stop here.|illi nillisi|
+> |go straight.|nEra hOgi|
 
-## Lesson 17 — The Verb Iru
+## Lesson 17 — Finding Someone with Iru
 
-`iru` means to be, or to exist. English splits it into am, is and are. Kannada changes the ending of `iru` with the person, and **every other verb takes these same person endings**, so this is the key table for the rest of the note.
+Use `iru` to say where someone is. Try `naanu illi iddEne` (I’m here) and `neevu elli iddIra?` (where are you?). Add a landmark with `hattira` (near), as in `angaDi hattira` (near the shop).
 
-|Person|Kannada|English|Bangalore also says|
-|---|---|---|---|
-|naanu|iddEne|I am|iddIni|
-|naavu|iddEve|we are|iddIvi|
-|neenu|iddIya|you are, one person|—|
-|neevu|iddIra|you are, many or polite|—|
-|avanu|iddaane|he is|—|
-|avaLu|iddaaLe|she is|—|
-|avaru|iddaare|they are, or he and she politely|—|
-|adu|ide|it is|—|
-|avu|ive|they are, for things|—|
+> [!later]- For later, the other forms of `iru`
+> |Person|Kannada|English|Bangalore also says|
+> |---|---|---|---|
+> |naanu|iddEne|I am|iddIni|
+> |naavu|iddEve|we are|iddIvi|
+> |neenu|iddIya|you are, one person|—|
+> |neevu|iddIra|you are, many or polite|—|
+> |avanu|iddaane|he is|—|
+> |avaLu|iddaaLe|she is|—|
+> |avaru|iddaare|they are, or he and she politely|—|
+> |adu|ide|it is|—|
+> |avu|ive|they are, for things|—|
 
-Only the first two lines have a second form. Everything below them is the same either way.
+For now practise the first person `iddEne` and the polite `iddIra`. You may hear `iddIni` and the short question `elliddIra?`.
 
-`ide` also carries there is and, with `hattira`, I have. Kannada has no verb to have at all, and Lesson 36 has the rest of that.
+`ide` can mean there is. With `hattira` it can also express possession. Lesson 36 gives more examples.
 
 |English|Kannada|
 |---|---|
@@ -1163,7 +1470,7 @@ Only the first two lines have a second form. Everything below them is the same e
 |I have a pen.|nanna hattira ondu pen ide|
 |there are two books.|eraDu pustakagaLu ive|
 
-Saying where you are is `iru` plus `-alli`, in.
+For a location, put `-alli` on the place and follow it with the right form of `iru`.
 
 |English|Kannada|
 |---|---|
@@ -1180,12 +1487,23 @@ Speech runs the last word into the `iru` form and drops the vowel at the join.
 |naanu chennaagi iddEne|naanu chennaag-iddEne|
 |neevu elli iddIra|ell-iddIra|
 
+> [!listen] Finding a friend
+> Where is the friend waiting?
+>
+> [Play Finding a friend](audio/practice-17.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `elliddIra?` — Where are you?
+> > - `angaDi hattira iddEne.` — I’m near the shop.
+> >
+> > Near the shop. Answer with `maneyalli iddEne` if you are at home.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
 > |where are you?|neevu elli iddIra?|
 >
-> The first line of a phone call. Lesson 31 has the other question words.
+> Ask someone where they are when you’re trying to meet. Lesson 31 has the other question words.
 
 > [!later]- For later, how everyone is, and two more places
 > |English|Kannada|
@@ -1204,9 +1522,9 @@ Speech runs the last word into the `iru` form and drops the vowel at the join.
 > |he is fine.|avanu chennaagi iddaane|
 > |she is fine.|avaLu chennaagi iddaaLe|
 
-## Lesson 18 — Present Continuous
+## Lesson 18 — Saying Where You Are Going
 
-Take the root verb, drop a final `u`, add `-taa`, then an `iru` form from Lesson 17. A final `i` stays, so drink is `kuDi-taa`. `-taa` is the tense marker and works like the English `-ing`; the `iru` form carries the person. The verb itself never changes shape.
+To describe an action in progress, use the stem plus `-taa` and a form of `iru`. Start with `hOgu → hOg-taa` and `kuDi → kuDi-taa`. Many verbs drop a final `u` and keep a final `i`. Learn the stem with the verb.
 
 |English|Formula|Example|
 |---|---|---|
@@ -1224,7 +1542,7 @@ The written form of the marker is `-utta`, so `maaDutta iddEne` and `maaDtaa idd
 |go|hOgu|hOg-taa iddEne|
 |come|baa|bar-taa iddEne|
 
-Come is the odd one. `baa` becomes `bar-` before the ending, the same stem that gave `bar-bEDa` in Lesson 14.
+Two stems to practise separately are `baa → bar-` and `tinnu → tin-`. The doubled `n` shortens here. In quick speech, `hOg-taa iddEne` can sound like `hOgtidIni`.
 
 |English|Kannada|
 |---|---|
@@ -1243,6 +1561,8 @@ The negative puts `illa` in place of the `iru` form. The root and the `-taa` do 
 |I am not playing cricket.|naanu cricket aaD-taa illa|
 |not eating|tin-taa illa|
 |not drinking|kuDi-taa illa|
+
+**On the way home.** A friend asks `elli hOgtaa iddIra?` (where are you going?). Answer `manege hOgtaa iddEne`. If you hear `manege bartIraa?` (will you come home?), listen for `bar-` (come) and answer `houdu, bartEne` (yes, I will).
 
 > [!say] Say it today
 > |English|Kannada|
@@ -1296,20 +1616,21 @@ The negative puts `illa` in place of the `iru` form. The root and the `-taa` do 
 >
 > `-alli`, `-ge` and `-jote` attach to the end of the word, where English puts them in front. Lessons 35 and 36 have all of them.
 
-## Lesson 19 — Present Continuous for Every Pronoun
+## Lesson 19 — Who Is Coming Along?
 
-The verb takes `-taa`, then the form of `iru` for the person. Nothing else moves.
+Ask `neevu Enu maaDtaa iddIra?` (what are you doing?). Keep `maaDtaa` and change the ending to answer about yourself or someone else. Listen for `obbarE` (alone) and `kooDa` (too) when you ask who is going with someone.
 
-|English|Kannada|
-|---|---|
-|I am doing something|naanu, verb, `-taa iddEne`|
-|we are doing something|naavu, verb, `-taa iddEve`|
-|you are doing something. Informal.|neenu, verb, `-taa iddIya`|
-|you are doing something. Formal or plural.|neevu, verb, `-taa iddIra`|
-|he is doing something|avanu, verb, `-taa iddaane`|
-|she is doing something|avaLu, verb, `-taa iddaaLe`|
-|they are doing something|avaru, verb, `-taa iddaare`|
-|it is doing something|adu, verb, `-taa ide`|
+> [!later]- For later, all the endings together
+> |English|Kannada|
+> |---|---|
+> |I am doing something|naanu, verb, `-taa iddEne`|
+> |we are doing something|naavu, verb, `-taa iddEve`|
+> |you are doing something. Informal.|neenu, verb, `-taa iddIya`|
+> |you are doing something. Formal or plural.|neevu, verb, `-taa iddIra`|
+> |he is doing something|avanu, verb, `-taa iddaane`|
+> |she is doing something|avaLu, verb, `-taa iddaaLe`|
+> |they are doing something|avaru, verb, `-taa iddaare`|
+> |it is doing something|adu, verb, `-taa ide`|
 
 |English|Kannada|
 |---|---|
@@ -1338,6 +1659,17 @@ The negative is `-taa illa` for every pronoun, so only the pronoun changes.
 
 `haaDu` is both the noun song and the root verb sing, so the song sentence says the word twice. Murthy takes `iddaare`, the plural form, because he is an older person — the respect rule from Lesson 6 and Lesson 11.
 
+> [!listen] Who is coming?
+> Is the speaker going alone? Who is coming along?
+>
+> [Play Who is coming?](audio/practice-19.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `obbarE hOgtaa iddIraa?` — Are you going alone?
+> > - `illa. nanna akka kooDa bartaa iddaaLe.` — No. My older sister is coming too.
+> >
+> > The speaker’s older sister is joining them. Listen for `kooDa` meaning too.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1364,6 +1696,8 @@ The negative is `-taa illa` for every pronoun, so only the pronoun changes.
 
 ## Lesson 20 — Story, Geeta Explains That She Is Busy
 
+You’re in an auto when a friend calls. Say `naanu eega busy` (I’m busy now) and `aamEle phone maaDtEne` (I’ll call later). Listen for the same situation in Geeta’s story. What is she preparing for?
+
 |Kannada|English|
 |---|---|
 |eega, naanu Od-taa iddEne|I am studying now.|
@@ -1386,6 +1720,9 @@ The third line is literally *the entire syllabus is coming in the exam*, with `b
 
 `-ge` means both to and for.
 
+> [!example]- Check your answer
+> Geeta is preparing for an exam. `disturb maaD-bEDa` is for someone close. Try `swalpa samaya koDi` (give me a little time) with someone you’ve just met.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1393,7 +1730,17 @@ The third line is literally *the entire syllabus is coming in the exam*, with `b
 >
 > The negative command of Lesson 14 on an English verb, the maaDi trick of Lesson 16.
 
+> [!practice] Speaking check · Guide a driver
+> You are going home. Tell the driver to go straight and turn left. They ask `illi nillisalaa?` You need to go a little farther.
+>
+> > [!example]- One possible answer
+> > `naanu manege hOgtaa iddEne. nEra hOgi. eDagaDe tirugi. innu swalpa munde. alli nillisi.` I’m going home. Go straight. Turn left. A little farther. Stop there.
+> >
+> > Repeat with a right turn. Check the polite commands in Lesson 16.
+
 ## Lesson 21 — Story, Sunita Says What Her Family Is Doing
+
+Pick two people in Sunita’s story. After reading, say what each is doing. Change one activity to something your own family does.
 
 |Kannada|English|
 |---|---|
@@ -1412,6 +1759,17 @@ Every line is Lesson 19, and `nanna` is the possessive from Lesson 8. The dog ta
 |dog|naayi|
 |happily|santOshav-aagi|
 
+> [!listen] What are they doing?
+> Who is cooking and who is studying?
+>
+> [Play What are they doing?](audio/practice-21.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `amma Enu maaDtaa iddaare?` — What is Mum doing?
+> > - `amma aDige maaDtaa iddaare. tangi Odtaa iddaaLe.` — Mum is cooking. My younger sister is studying.
+> >
+> > Mum is cooking. Swap the two activities, keeping the person endings in place.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1423,7 +1781,7 @@ Every line is Lesson 19, and `nanna` is the possessive from Lesson 8. The dog ta
 
 Kannada uses one ending for the habit and for the future. Context decides which is meant, and a time word usually does the deciding. `naanu cricket aaDtEne` is both *I play cricket* and *I will play cricket*.
 
-Add `-tEne` to the root verb. There is no separate tense marker as in the present continuous, so the ending does the whole job. Its written form is `-uttEne`, so `maaDuttEne` and `maaDtEne` are the same word.
+Take the same short stems as in Lesson 18 and add `-tEne` for “I”. Compare `maaDuttEne` in careful speech, `maaDtEne` and the common Bengaluru `maaDtIni`. Pick one to say and listen for all three.
 
 |English|Root|Habitual and future|
 |---|---|---|
@@ -1463,7 +1821,7 @@ The same ending says where you live, where you work and where you come in from e
 |I live in Bengaluru.|naanu Bengalur-alli irtEne|
 |I work in IT.|naanu IT-alli kelsa maaDtEne|
 
-`iru` here means live or stay, where in Lesson 17 it meant am. And `bartEne` after a place is the daily trip, never where you are from. *I am from Mumbai* keeps the `bandiddEne` of Lesson 10: `naanu Mumbai-inda bandiddEne`.
+`naanu Bengalur-alli irtEne` tells someone where you live. `nanna ooru Bengaluru` gives your hometown. `naanu Bengalur-inda bandiddEne` says you’ve come from Bengaluru. Add `dina` (every day) to make a regular trip clear.
 
 The negative is `-olla`, and you will also hear and see it written `-alla`. `maaDolla` and `maaDalla` are both *I do not do*. There is no person suffix, so one form serves every pronoun.
 
@@ -1551,18 +1909,21 @@ The negative is `-olla`, and you will also hear and see it written `-alla`. `maa
 > |tea|chaa, tea|
 > |book|pustaka|
 
-## Lesson 23 — Habitual and Future for Every Pronoun
+## Lesson 23 — Checking a Bus Route and Talking About Habits
 
-|English|Pronoun|Ending|
-|---|---|---|
-|I do, I will do|naanu|-tEne|
-|we do|naavu|-tEve|
-|you do. Informal.|neenu|-tIya|
-|you do. Formal or plural.|neevu|-tIra|
-|he does|avanu|-taane|
-|she does|avaLu|-taaLe|
-|they do|avaru|-taare|
-|it does|adu|-utte|
+Ask a conductor `ee bassu Majestic-ge hOguttaa?` (does this bus go to Majestic?). A yes sounds like `houdu, hOgutte`. If you hear `illa, mundina bassu` (no, the next bus), wait. Now ask about the person travelling. `neevu Majestic-ge hOgtIraa?` means “Are you going to Majestic?”
+
+> [!later]- For later, habitual endings
+> |English|Pronoun|Ending|
+> |---|---|---|
+> |I do, I will do|naanu|-tEne|
+> |we do|naavu|-tEve|
+> |you do. Informal.|neenu|-tIya|
+> |you do. Formal or plural.|neevu|-tIra|
+> |he does|avanu|-taane|
+> |she does|avaLu|-taaLe|
+> |they do|avaru|-taare|
+> |it does|adu|-utte|
 
 The neuter ending is `-utte`. It keeps the `u` of the stem where the other endings drop it, and its written form is `-uttade`. Two verbs squeeze it further in fast speech: `barutte` comes out as `baratte` and `aagutte` as `aagatte`. Lesson 68 has the rest of the reductions.
 
@@ -1590,7 +1951,7 @@ Murthy takes `-taare` out of respect and the bus takes the neuter `-utte`. Majes
 > |---|---|
 > |the bus goes to Majestic.|bassu Majestic-ge hOgutte|
 >
-> With your own stop in place of Majestic. Lesson 30 turns it into the question to ask at the bus door.
+> Try your own destination in place of Majestic. Use the question from the start of this lesson to check before boarding.
 
 > [!later]- For later, two more verbs through every pronoun
 > |English|Kannada|
@@ -1622,6 +1983,8 @@ Murthy takes `-taare` out of respect and the bus takes the neuter `-utte`. Majes
 
 ## Lesson 24 — Story, a Day in the Life of Geeta
 
+Listen for a time. `gaNTege` means at the stated hour. `ELtEne` and `eddELtEne` can both mean I get up. Read just the morning lines first, then change the time to yours.
+
 |Kannada|English|
 |---|---|
 |nanna hesaru Geeta|My name is Geeta.|
@@ -1646,6 +2009,17 @@ Every verb in it takes the one ending from Lesson 22 that carries both a habit a
 |rise, get up|eddELu|
 |daily|dina|
 
+> [!listen] Morning routine
+> What does the speaker do every morning, and at what time?
+>
+> [Play Morning routine](audio/practice-24.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `neevu dina yaavaaga ELtIra?` — When do you get up each day?
+> > - `dina beLigge aaru gaNTege ELtEne.` — I get up at six every morning.
+> >
+> > Six in the morning. `dina` tells you this is a routine.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1654,6 +2028,8 @@ Every verb in it takes the one ending from Lesson 22 that carries both a habit a
 > Geeta's line, and very likely yours.
 
 ## Lesson 25 — Story, Raj Will Go to Agra Tomorrow
+
+Arrange a meeting before Raj leaves. Ask `naaLe yaavaaga sigONa?` (when shall we meet tomorrow?). Suggest `beLigge aidu gaNTege` (at five in the morning). Read on and decide whether Raj will be awake.
 
 |Kannada|English|
 |---|---|
@@ -1669,7 +2045,7 @@ Every verb in it takes the one ending from Lesson 22 that carries both a habit a
 |naanu sanje train-alli mane-ge bartEne|I will come home by train in the evening.|
 |naanu raatri mane-alli ooTa maaDtEne|At night, I will eat dinner at home.|
 
-The ending is the same as in Lesson 24. Only `naaLe` makes the story a future one. `obba vidyaarthi` is the *a* for a person from Lesson 2, and `photo-gaLu` is an English word taking the plural of Lesson 7. A photo is taken with `tegi`, take out, and never with the `tagO` of Lesson 15, which is take for yourself.
+The time word `naaLe` sets the story in the future. Five is too early for Raj, who plans to get up at six. Try suggesting a different day. For taking a photo, learn the phrase `photo tegi`.
 
 |English|Kannada|
 |---|---|
@@ -1683,9 +2059,17 @@ The ending is the same as in Lesson 24. Only `naaLe` makes the story a future on
 >
 > With wherever you are going: tomorrow's plan, told to someone today.
 
+> [!practice] Speaking check · Change your plans
+> Say what you do every morning. Someone asks `ivattu bartIraa?` Decline and suggest tomorrow morning at seven.
+>
+> > [!example]- One possible answer
+> > `naanu dina beLigge yOga maaDtEne. ivattu baralla. naaLe beLigge ELu gaNTege bartEne.` I do yoga every morning. I won’t come today. I’ll come tomorrow morning at seven.
+> >
+> > Could the listener tell a routine from a plan? Listen for `dina` and `naaLe` in Lesson 22.
+
 ## Lesson 26 — Past Tense
 
-Add `-de` to the root verb. It is the `-ed` of English. The written form is `-ide`, so `maaDide` and `maaDde` are the same word, and the short one is what you hear.
+Start with “I” and learn each everyday verb with its past form. For many verbs like `maaDu`, drop the final `u` and add `-ide`. In conversation `maaDide` often shortens to `maaDde`. For `kuDi` (drink), keep `i` and add `-de` to get `kuDide`.
 
 |English|Root|Past|
 |---|---|---|
@@ -1695,9 +2079,9 @@ Add `-de` to the root verb. It is the `-ed` of English. The written form is `-id
 |come|baa|bande|
 |give|koDu|koTTe|
 |be, live, stay|iru|idde|
-|happen, become|aagu|aaytu|
+|become|aagu|aade|
 
-Four break the rule. Come is `bande` and not `baade`, give is `koTTe` and not `koDde`, go drops its `g` — `hOde` and not `hOgde` — and be is `idde` and not `irde`. `aagu` is given in its *it* form, `aaytu`, it happened, because that is the one you will say most.
+Learn these as pairs. `tinnu → tinde`, `baa → bande`, `hOgu → hOde`, `koDu → koTTe` and `iru → idde`. In `ooTa aaytu` (the meal is over), `aaytu` means “it happened” or “it’s done”. Compare that with `aade` (I became).
 
 |English|Kannada|
 |---|---|
@@ -1717,16 +2101,22 @@ The negative puts `-lilla` after the root in place of `-de`. Its written form is
 |he did not come.|avanu bandilla|
 |I did not eat breakfast.|naanu tinDi tindilla|
 
-The last two lines have no `l`. That is a second negative, the chained verb of Lesson 43 plus `illa` — strictly *have not*, and Lesson 47 has it. Bangalore uses it for *did not* about as often as `-lilla`, so learn to say one and to hear both: `barlilla` and `bandilla`, `tinlilla` and `tindilla`.
+Notice two ways to answer. `barlilla` means “didn’t come” and `bandilla` can mean “hasn’t come”. Likewise `tinlilla` and `tindilla`. Both pairs can overlap in conversation. Use `nenne` (yesterday) for a finished occasion and `innu` (still) for “not yet”. Lesson 47 compares them.
 
 Watch the pair `-lilla` makes with Lesson 22. `maaDolla` is *I do not*, and `maaDlilla` is *I did not*. Only the `o` against the `li` separates them.
 
-Say what you did yesterday. Put a past verb in each blank.
+Say what you did yesterday. Finish `naanu beLigge …` (in the morning I …) with a whole phrase, such as `kaafi kuDide` (drank coffee). Try again with `sanje` (evening) and `manege bande` (came home).
 
-- naanu beLigge ___ -de
-- naanu madhyaana ___ -de
-- naanu sanje ___ -de
-- naanu raatri ___ -de
+> [!listen] Yesterday’s trip
+> Did the speaker go to school yesterday? Where did they go?
+>
+> [Play Yesterday’s trip](audio/practice-26.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nenne shaalege hOdraa?` — Did you go to school yesterday?
+> > - `illa. angaDige hOde.` — No. I went to the shop.
+> >
+> > The speaker went to the shop. Ask again using the correct destination.
 
 > [!say] Say it today
 > |English|Kannada|
@@ -1774,18 +2164,19 @@ Say what you did yesterday. Put a past verb in each blank.
 
 ## Lesson 27 — Past Tense for Every Pronoun
 
-|English|Pronoun|Ending|
-|---|---|---|
-|I did|naanu|-de|
-|we did|naavu|-dvi|
-|you did. Informal.|neenu|-de|
-|you did. Formal or plural.|neevu|-dri|
-|he did|avanu|-da|
-|she did|avaLu|-daLu|
-|they did|avaru|-dru|
-|it did|adu|-itu|
+> [!later]- For later, past endings with maaDu
+> |English|Pronoun|Ending|
+> |---|---|---|
+> |I did|naanu|-de|
+> |we did|naavu|-dvi|
+> |you did. Informal.|neenu|-de|
+> |you did. Formal or plural.|neevu|-dri|
+> |he did|avanu|-da|
+> |she did|avaLu|-daLu|
+> |they did|avaru|-dru|
+> |it did|adu|-itu|
 
-`naanu` and `neenu` share `-de`, so only the pronoun separates them.
+Ask `nenne Enu maaDdri?` (what did you do yesterday?) politely. Answer `naanu kelsa maaDde` (I worked). With `maaDu`, `naanu` and informal `neenu` share the same past form. The pronoun or context tells you who did it.
 
 Hold the `-da` of *he did* short. Lengthen it and you have asked a question instead, because Lesson 30 builds a yes-or-no question by stretching that same final vowel. `avanu maaDda` is he did, and `avanu maaDdaa?` is did he do it. That one length carries the whole difference.
 
@@ -1870,6 +2261,17 @@ Every ending comes from Lesson 27. `koTTe` is the give exception from Lesson 26,
 |cat|bekku|
 |milk|haalu|
 
+> [!listen] An evening out
+> Who went out and who stayed home?
+>
+> [Play An evening out](audio/practice-28.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `neevu nenne ellige hOdri?` — Where did you go yesterday?
+> > - `naanu sinimaage hOde. amma maneyalli iddru.` — I went to a film. Mum was at home.
+> >
+> > The speaker went out. Mum was home. Listen again for the respectful final verb.
+
 > [!say] Say it today
 > |English|Kannada|
 > |---|---|
@@ -1915,7 +2317,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 > [!later]- For later, the endings on their own and nine verbs in all three tenses
 > The endings, with no verb attached.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Ending|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|-de|-taa iddEne|-tEne|
 > |we|-dvi|-taa iddEve|-tEve|
@@ -1927,15 +2329,15 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 > |it|-itu|-taa ide|-utte|
 > |negative, every pronoun|-lilla|-taa illa|-olla|
 >
-> The third column carries the future and the habit together. The negative row has no person suffix, so one form serves all eight pronouns, and in the past column it is always the `-lilla` of Lesson 26.
+> Compare the last two columns to hear “I’m doing” versus “I do” or “I will do”. The last row shows one common negative in each tense.
 >
-> Now the same three columns on nine verbs. Four of them are irregular and they are the four you use most.
+> Pick just one verb to drill today. Say its name before you begin. The other tables are here for review.
 >
 > **Do**
 >
 > The root verb is `maaDu`.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Do|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|maaDde|maaD-taa iddEne|maaDtEne|
 > |we|maaDdvi|maaD-taa iddEve|maaDtEve|
@@ -1951,7 +2353,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `tinnu`. The double `n` shortens before a consonant — `tinde`, `tintEne` — and stays before a vowel: `tinnutte`, `tinnolla`.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Eat|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|tinde|tin-taa iddEne|tintEne|
 > |we|tindvi|tin-taa iddEve|tintEve|
@@ -1967,7 +2369,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `maataaDu`.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Speak|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|maataaDde|maataaD-taa iddEne|maataaDtEne|
 > |we|maataaDdvi|maataaD-taa iddEve|maataaDtEve|
@@ -1983,7 +2385,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `nODu`.
 >
-> |English|Past|Present|Future or Habit|
+> |English — See or Watch|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|nODde|nOD-taa iddEne|nODtEne|
 > |we|nODdvi|nOD-taa iddEve|nODtEve|
@@ -1999,7 +2401,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `hOgu`. The past drops the `g` and the other two tenses keep it.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Go|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|hOde|hOg-taa iddEne|hOgtEne|
 > |we|hOdvi|hOg-taa iddEve|hOgtEve|
@@ -2015,7 +2417,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `kuDi`.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Drink|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|kuDide|kuDi-taa iddEne|kuDitEne|
 > |we|kuDidvi|kuDi-taa iddEve|kuDitEve|
@@ -2031,7 +2433,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `tagO`. The stem is `tagon-` in the past and `tagOL-` in the other two tenses.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Take|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|tagonDe|tagOL-taa iddEne|tagOLtEne|
 > |we|tagonDvi|tagOL-taa iddEve|tagOLtEve|
@@ -2047,7 +2449,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `baa`. The stem is `ban-` in the past and `bar-` in the other two tenses.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Come|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|bande|bar-taa iddEne|bartEne|
 > |we|bandvi|bar-taa iddEve|bartEve|
@@ -2063,7 +2465,7 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The root verb is `iru`. The stem is `id-` in the past and `ir-` in the other two tenses.
 >
-> |English|Past|Present|Future or Habit|
+> |English — Be or Stay|Past|Present|Future or Habit|
 > |---|---|---|---|
 > |I|idde|ir-taa iddEne|irtEne|
 > |we|iddvi|ir-taa iddEve|irtEve|
@@ -2077,9 +2479,9 @@ With coffee, practise two different negatives. *I do not drink coffee* describes
 >
 > The neuter past is the past stem plus `-itu`, so it follows whatever the stem does: `maaDitu`, `maataaDitu` and `nODitu`, then `tinditu`, `kuDiditu`, `tagonDitu` and `banditu` on the stems that end in `d`. Go squeezes to `hOytu`, come is as often `bantu`, and `iru` is the one true exception, `ittu`. Keep the single `t`: `nODittu` is a different tense, *it had seen*.
 
-## Lesson 30 — Yes and No Questions
+## Lesson 30 — Checking Plans with Yes or No Questions
 
-There are two ways to ask a question. This is the easy one: take the plain sentence, change nothing in it, and put `-aa` on the very end. The word order stays, and the tense stays.
+You’ve already asked `nimage neeru bEkaa?`. Now turn a statement into a yes-or-no question. Keep the word order and listen for a long `aa` at the end.
 
 |English|Kannada|
 |---|---|
@@ -2090,7 +2492,7 @@ There are two ways to ask a question. This is the easy one: take the plain sente
 |he is a doctor|avanu doctor|
 |is he a doctor?|avanu doctor-aa?|
 
-The `-aa` replaces the last vowel of the verb, so `iddIra` becomes `iddIraa`, `taane` becomes `taanaa` and `maaDdru` becomes `maaDdraa`. Watch the third person past from Lesson 27, where the statement already ends in that vowel: `maaDda` is he did and `maaDdaa` is did he do it, and only the length separates them. After an English noun the noun stays whole and the ending hangs off the end — `Indian-aa`, `doctor-aa`.
+Compare `iddIra → iddIraa?`, `taane → taanaa?` and `maaDdru → maaDdraa?`. The last vowel can change or lengthen. Other words need a linking sound, as in `pustaka → pustakavaa?`. With an English noun try `doctor-aa?`.
 
 |English|Kannada|
 |---|---|
@@ -2102,7 +2504,7 @@ The `-aa` replaces the last vowel of the verb, so `iddIra` becomes `iddIraa`, `t
 
 The ending glues onto the last vowel: `sari` becomes `sariyaa`, `ide` becomes `ideyaa`, `bEku` becomes `bEkaa`.
 
-Answers are short. Nobody repeats the verb.
+A short answer is often enough. You can also repeat the key verb. `bartIraa?` (will you come?) can be answered with `bartEne` (I will) or `barolla` (I won’t).
 
 |English|Kannada|
 |---|---|
@@ -2112,7 +2514,18 @@ Answers are short. Nobody repeats the verb.
 |I do not know|gottilla|
 |okay|sari|
 
-One rule saves you from the commonest learner mistake: **a question that already has a question word never takes `-aa`.** It is `neevu elli iddIra?` and never `iddIraa?`.
+For an ordinary information question keep the question word and leave off the yes-or-no ending. Compare `neevu elli iddIra?` (where are you?) and `neevu illi iddIraa?` (are you here?).
+
+> [!listen] Is the shop open?
+> Can you shop now? When should you come back?
+>
+> [Play Is the shop open?](audio/practice-30.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `angaDi teredideyaa?` — Is the shop open?
+> > - `illa. sanje banni.` — No. Come in the evening.
+> >
+> > Come back in the evening. Replace `sanje` with `beLigge` to move the visit to the morning.
 
 > [!say] Say it today
 > |English|Kannada|
@@ -2120,6 +2533,14 @@ One rule saves you from the commonest learner mistake: **a question that already
 > |do you know Kannada?|nimage Kannada gottaa?|
 >
 > Ask it first, and Lesson 4's `nanage Kannada gottilla` is ready for the answer you will give back.
+
+> [!practice] Speaking check · Three days
+> Say where you went yesterday, where you are now and where you’ll go tomorrow. Ask whether your friend will come too.
+>
+> > [!example]- One possible answer
+> > `nenne angaDige hOde. eega maneyalli iddEne. naaLe maisoorige hOgtEne. neevu kooDa bartIraa?` Yesterday I went to the shop. Now I’m at home. Tomorrow I’ll go to Mysuru. Will you come too?
+> >
+> > Change yesterday’s destination. Check the past form in Lesson 26 and the question ending in Lesson 30.
 
 > [!later]- For later, more questions and the tags
 > |English|Kannada|
@@ -2143,9 +2564,9 @@ One rule saves you from the commonest learner mistake: **a question that already
 > |this is your house, isn't it?|idu nimma mane taane?|
 > |it is done, right?|aaytu alva?|
 
-## Lesson 31 — Question Words
+## Lesson 31 — Question Words and a Delivery at the Gate
 
-The other way to ask. The question word stands where the answer would stand — in most sentences just before the verb, and at the end where the answer is a noun on its own.
+Ask for the missing detail. Start with the answer and replace the detail with a question word. Compare `naanu illi iddEne` (I’m here) and `neevu elli iddIra?` (where are you?).
 
 |English|Kannada|
 |---|---|
@@ -2190,6 +2611,18 @@ The job question takes the habitual `maaDtIra` and the doing-now question takes 
 |how much is this?|idu eshTu?|
 |why are you going?|neevu yaake hOg-taa iddIra?|
 |which restaurant is good here?|illi yaava hoTel chennaag-ide?|
+
+**A delivery at the gate.** Take the resident’s part, then reverse roles. If you miss the building name, ask for it again.
+
+|Speaker|English|Kannada|
+|---|---|---|
+|Security guard|Who is it for?|yaarige?|
+|Courier|For Ravi. Where is his house?|Ravi-ge. avara mane elli ide?|
+|Security guard|Which building?|yaava building?|
+|Courier|The one near the shop.|angaDi hattira iro building|
+|Resident|Please leave the parcel at the gate.|parcel gate hattira iDi|
+
+Now the guard says `avaru illi illa` (they’re not here). Ask `yaavaaga bartaare?` (when will they come?).
 
 > [!say] Say it today
 > |English|Kannada|
@@ -2265,7 +2698,7 @@ The job question takes the habitual `maaDtIra` and the doing-now question takes 
 > |which is our room?|namma room yaavudu?|
 > |hello everyone.|ellarigoo namaskaara|
 >
-> `yaaru` itself never changes, so the verb ending carries who is asked about. The age question is literally *how many is your age*. The full word `yaavudu` goes at the end of a sentence and the short `yaava` goes in front of a noun, as an adjective.
+> `yaaru` stays the same for “who” regardless of gender. Its form changes with the job it does. Compare `yaaranna` (whom), `yaarige` (to whom) and `yaaradu` (whose). `yaava` goes before a noun. `yaavudu` means “which one?”.
 >
 > Each question word has a matching pair of answer words. The near answer has an `i` where the far one has an `a`, and the rest of the word barely moves.
 >
@@ -2277,7 +2710,7 @@ The job question takes the habitual `maaDtIra` and the doing-now question takes 
 > |how much|eshTu|this much, that much|ishTu, ashTu|
 > |why|yaake|this is why, that is why|idakkE, adakkE|
 > |which|yaavudu|this, that|idu, adu|
-> |who|yaaru|him, her, them|the personal pronouns|
+> |who|yaaru|he, she, they|avanu, avaLu, avaru|
 >
 > |English|Kannada|
 > |---|---|
@@ -2306,7 +2739,7 @@ The job question takes the habitual `maaDtIra` and the doing-now question takes 
 > |room|room|
 > |rent|rent|
 
-## Lesson 32 — Directions
+## Lesson 32 — Giving Directions and Correcting a Turn
 
 |English|Kannada|
 |---|---|
@@ -2321,7 +2754,28 @@ The job question takes the habitual `maaDtIra` and the doing-now question takes 
 |near|hattira|
 |way, road|daari|
 
-Lesson 60 puts these in an auto, and Lesson 36 hangs them on a noun.
+**Give a route from memory.** `dEvasthaanakke hEge hOgabEku?` means “How do I get to the temple?” Take the driver’s part and ask for confirmation at the turn.
+
+|Speaker|English|Kannada|
+|---|---|---|
+|Passenger|Go straight, please.|nEra hOgi|
+|Driver|Should I turn right here?|illi balagaDe tirugalaa?|
+|Passenger|No, turn left.|alla, eDagaDe tirugi|
+|Driver|Shall I stop here?|illi nillisalaa?|
+|Passenger|A little farther. Stop near the shop.|innu swalpa munde. angaDi hattira nillisi|
+
+Change the turn and the stopping place. If you hear `daari gottilla` (I don’t know the way), ask `yaaranna kELabEku?` (whom should I ask?).
+
+> [!listen] On the way to the temple
+> Do you turn right first or go straight? Which way is the turn?
+>
+> [Play On the way to the temple](audio/practice-32.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `dEvasthaanakke hEge hOgabEku?` — How do I get to the temple?
+> > - `nEra hOgi. aamEle eDagaDe tirugi.` — Go straight. Then turn left.
+> >
+> > Straight first, then left. Trace the route with a finger as you repeat it.
 
 > [!say] Say it today
 > |English|Kannada|
@@ -2384,11 +2838,11 @@ The English column is shuffled. Pair each word before you open the answers.
 2. this phone is mine.
 3. how much is 5 kg of apples?
 4. this is our house.
-5. this car is ours.
+5. this car is ours. — `kaaru` means car.
 6. that is a pen.
 7. I want a chocolate.
 8. where are you?
-9. we are Indians.
+9. we are Indians. — Use the plural of `Bharatiya`.
 10. this is our group. — `gumpu` is group.
 11. I am going home.
 12. she is not coming today.
@@ -2432,7 +2886,7 @@ Introduce yourself to a new neighbour. Give your name, say what you are doing no
 > [!example]- One possible exchange
 > `namaskaara. nanna hesaru Ravi. naanu kannaDa kali-taa iddEne. neevu elli vaasa maaDtIra?` Hello. My name is Ravi. I’m learning Kannada. Where do you live? The neighbour might reply `naanu Bengalur-alli vaasa maaDtEne` (I live in Bengaluru).
 >
-> Check that the name is yours, your current activity has an `iddEne` ending, and your question addresses the neighbour politely. Revisit Lesson 10 for introductions or Lesson 18 for ongoing actions.
+> Check for your own name, a current activity with `iddEne` and a polite question. `neevu elli irtIra?` works too. Review Lesson 10 for where you live or Lesson 18 for ongoing actions.
 
 # Intermediate
 
@@ -2442,7 +2896,7 @@ Lessons 66 to 68 prepare you for polite replies and fast speech. In Lesson 69 yo
 
 ## Lesson 34 — Negation, the Three Noes
 
-Kannada has three separate noes, and picking the wrong one is the mistake that marks a beginner. You have met all three inside the tenses; here is when each one applies.
+Compare three ways to say no. Which one would you use if a neighbour offered you tea?
 
 |Kannada|Use|Example|
 |---|---|---|
@@ -2471,19 +2925,24 @@ The three tense negatives sound alike, so drill them as a set: `maaDolla` I do n
 
 > [!say] Try it aloud
 > Turn down water, say there is no water, then say what you are holding is not water. Check which of `bEDa`, `illa` and `alla` you used each time.
+>
+> > [!example]- Compare your answer
+> > `neeru bEDa. neeru illa. idu neeru alla.`
+> >
+> > No water for me. There’s no water. This isn’t water.
 
 ## Lesson 35 — Noun Cases
 
-English puts *to*, *from*, *with*, *by* and *in* in front of the noun. Kannada puts the same words after the noun, hung on the end of it. That is the whole difference, and the endings that do it are the cases. Lesson 9 already did this for pronouns.
+Start with a route. `manege` is to the house, `maneyinda` is from the house and `maneyalli` is in the house. Listen to what follows the noun.
 
-Strip a sentence to bare words, then add the endings, and nothing moves.
+Listen for `-ge` after the destination, `-alli` after the transport and `jote` after the companion.
 
 |English|Kannada|
 |---|---|
-|Raj went school bus Pooja|Raj school bassu Pooja hOda|
+|Raj went to school.|Raj school-ge hOda|
 |Raj went to school by bus, with Pooja|Raj school-ge bass-alli Pooja jote hOda|
 
-`mane` means house. Every ordinary noun takes these six shapes.
+Here are six useful forms of `mane` (house).
 
 |Case|Kannada|English|
 |---|---|---|
@@ -2501,7 +2960,7 @@ Strip a sentence to bare words, then add the endings, and nothing moves.
 |the door of the house|maneya baagilu|
 |who is in the house?|mane-alli yaaru iddaare?|
 
-**The dative, `-ge`.** This is the ending you will reach for most, and it comes in three shapes. After `-e` or `-i` it is `-ge`, after `-u` it is `-ige`, and after `-a` it is `-kke`. An English word usually just takes `-ge`: `office-ge`.
+**The dative.** For places and things, start with `mane → manege`, `ooru → oorige` and `pustaka → pustakakke`. People can take a different stem. Compare `maga → maganige` (to the son) with `pustaka → pustakakke` (to the book). You’ll often hear `-ge` with names and English words, as in `Geeta-ge` and `office-ge`.
 
 |English|Kannada|
 |---|---|
@@ -2556,14 +3015,27 @@ The last sentence carries two endings at once and keeps them in the English orde
 |my college is in Hebbal.|nanna kaalEju Hebbal-alli ide|
 |I work at Google.|naanu Google-alli kelsa maaDtEne|
 
-A noun ending in `a` takes a `d` before `-alli`, `-inda` and `-a` — `baNNa-dalli` in the colour, `kuTumba-dalli` in the family, `pustaka-dinda` from the book.
+Many words for things ending in `a` take a `d` before `-alli`, `-inda` and `-a` — `baNNa-dalli` in the colour, `kuTumba-dalli` in the family, `pustaka-dinda` from the book.
 
 > [!say] Try it aloud
 > Choose a real place. Say you are going there, you are there, and you are coming from there. Check the three endings against the case table.
+>
+> > [!example]- Compare your answer
+> > `manege hOgtaa iddEne. maneyalli iddEne. maneyinda bartaa iddEne.`
+> >
+> > I’m going home. I’m at home. I’m coming from home.
+
+> [!practice] Speaking check · Find your book
+> Say the book is at home. Correct someone who calls it a pen. Say there is no pen in the house.
+>
+> > [!example]- One possible answer
+> > `pustaka maneyalli ide. idu pen alla. maneyalli pen illa.` The book is at home. This isn’t a pen. There’s no pen at home.
+> >
+> > Did you use both `alla` and `illa`? Review Lesson 34.
 
 ## Lesson 36 — Postpositions
 
-Three more words follow the noun the way the cases do, but stay separate words.
+Look for these words after a noun. In the examples, `tanna` means his or her own. Lesson 37 explains whose things they are.
 
 |English|Kannada|Follows|
 |---|---|---|
@@ -2574,15 +3046,15 @@ Three more words follow the noun the way the cases do, but stay separate words.
 |English|Kannada|
 |---|---|
 |Geeta goes to school with Pooja.|Geeta Pooja jote school-ge hOgtaaLe|
-|John spoke with his friend.|John avana friend-jote maataaDda|
+|John spoke with his own friend.|John tanna friend-jote maataaDda|
 |eat the chutney with the dosa.|chutney-anna dOse-jote tinni|
 |Elton sang a song for Diana.|Elton Diana-gOskara haaDu haaDda|
 |Raj is waiting for me.|Raj nana-gOskara kaay-taa iddaane|
-|Geeta went to Delhi for her internship.|Geeta avaLa internship-gOskara Delhi-ge hOdaLu|
+|Geeta went to Delhi for her own internship.|Geeta tanna internship-gOskara Delhi-ge hOdaLu|
 
 Kannada also has the benefactive `-aagi` for *for*, built straight on the dative — `nanagaagi` for me, `avanigaagi` for him. Both are correct and `gOskara` is the more common in speech.
 
-**Kannada has no verb to have.** `hattira` does the job, and the sentence reads *the thing is near the person*.
+**Expressing possession.** `hattira` does the job, and the sentence reads *the thing is near the person*.
 
 |English|Kannada|
 |---|---|
@@ -2621,10 +3093,15 @@ Nine more words behave the same way and follow the noun.
 
 > [!say] Try it aloud
 > Give directions to a shop you know. Place it near one landmark and opposite another. Trace the route with your finger as you speak.
+>
+> > [!example]- Compare your answer
+> > `angaDi shaale hattira ide. dEvasthaanada eduru ide.`
+> >
+> > The shop is near the school. It’s opposite the temple.
 
-## Lesson 37 — Pronouns in Every Case
+## Lesson 37 — Pronouns and Whose Things They Are
 
-Lesson 9 gave the seven pronoun endings as a formula sheet. Here they are again as one lookup table, with the postpositions of Lesson 36 beside them. The object column is written `-annu` and said `-anna`.
+Look up one row at a time. Start with `naanu` and `neevu`. Compare `nanage` (to me), `nannanna` (me, as the object) and `nanna jote` (with me).
 
 |Pronoun|to — `-ge`|object — `-anna`|from — `-inda`|in — `-alli`|
 |---|---|---|---|---|
@@ -2656,12 +3133,27 @@ English changes `I` to `me` and stops there. Kannada changes every pronoun for e
 |come with me.|nanna jote banni|
 |I have the book.|nanna hattira pustaka ide|
 
+**Whose book?** Use `tanna` to point back to the person doing the action and `tamma` for a group or someone referred to respectfully. The same spelling `tamma` can also mean younger brother (Lesson 11).
+
+|English|Kannada|
+|---|---|
+|Ravi took his own book.|Ravi tanna pustaka tagonDa|
+|Ravi took my book.|Ravi nanna pustaka tagonDa|
+|they took their own books.|avaru tamma pustakagaLu tagonDru|
+
+Go back to Lesson 36. Whose friend did John speak to? `tanna` tells you it was John’s own friend.
+
 > [!say] Try it aloud
 > Someone is holding your book. Ask them to give it to you, then invite them to come with you. Compare the two forms of “me” in the examples.
+>
+> > [!example]- Compare your answer
+> > `nanna pustaka nanage koDi. nanna jote banni.`
+> >
+> > Give me my book. Come with me.
 
 ## Lesson 38 — Wants, Likes and Knowledge
 
-These all put the person in the dative — `nanage`, `ninage`, `avanige` — and never in the subject. Kannada says *to me this is wanted* where English says *I want this*. It feels backwards and it is the single most useful pattern in the language.
+For these expressions, start with the person who feels the need or knows the answer. Use `nanage` (to me), `ninage` (to you, familiar) or `avanige` (to him). In fast speech, listen for `nange`.
 
 |English|Kannada|
 |---|---|
@@ -2689,8 +3181,24 @@ In conversation, you can drop `nanage` and say `Kannada gottilla` when it’s cl
 
 `-Odu` on a verb makes it a noun, and Lesson 44 has the rest of that ending.
 
+> [!listen] What did you understand?
+> Did the listener catch everything? What are they asking for?
+>
+> [Play What did you understand?](audio/practice-38.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `artha aaytaa?` — Did you understand?
+> > - `swalpa artha aaytu. innondu sala hELi.` — I understood a little. Please say it again.
+> >
+> > Only a little. Replay the question and give a different answer.
+
 > [!say] Try it aloud
 > Order a drink you like. Now imagine the server offers a different drink. Say whether you like it and whether you want it.
+>
+> > [!example]- Compare your answer
+> > `ondu kaapi koDi. nanage chaa ishTa, aadre eega bEDa.`
+> >
+> > One coffee, please. I like tea, but I don’t want any now.
 
 ## Lesson 39 — Can, May and Must
 
@@ -2729,14 +3237,19 @@ The root drops its final `-u` before the suffix. A root ending in `-i` keeps it,
 |it will not work out.|aagolla|
 |it is done.|aaytu|
 
-`bEku` is want in Lesson 38 and must here. The difference is only whether a verb sits in front of it: `neeru bEku` is I want water, `maaD-bEku` is I must do.
+With a thing, `bEku` expresses a want or need. With an action, it can express a desire or an obligation. Context helps you decide whether `hOg-bEku` means “want to go” or “have to go”.
 
-`bEku` takes either subject. `naanu hOg-bEku` and `nanage hOg-bEku` both mean I have to go. Use the dative one when the need is put on you rather than chosen, which is how Lesson 60 says I have to go to Jayanagar.
+You’ll hear both `naanu hOg-bEku` and `nanage hOg-bEku`. For a destination try `nanage Jayanagara-kke hOg-bEku` (I need to go to Jayanagar).
 
-`-bahudu` only ever grants permission or allows a possibility, so it cannot say can in the sense of a skill. For that, put the person in the dative and use the verb come, as Lesson 38 does: `nanage Kannada barutte`, Kannada comes to me. And for can in the sense of able to, Lesson 44 has `-Oke aagutte`: `nanage bar-Oke aagolla`, I cannot come.
+Use `-bahudu` for permission and possibility. For a learned skill, try `nanage Kannada barutte` (I can speak Kannada). For whether you can manage something now, try `nanage bar-Oke aagolla` (I can’t come), from Lesson 44.
 
 > [!say] Try it aloud
 > You reach a closed door. Ask permission to come in. In your next sentence, explain something you have to do today.
+>
+> > [!example]- Compare your answer
+> > `oLage barabahudaa? ivattu naanu office-ge hOgbEku.`
+> >
+> > May I come in? I have to go to the office today.
 
 ## Lesson 40 — Conditionals
 
@@ -2754,12 +3267,36 @@ Add `-re` to the past stem to get if.
 
 The negative if is `-adidre`: `neevu baradidre`, if you do not come, and `maaDadidre`, if you do not do it.
 
+> [!listen] A rainy day
+> What will the second speaker do if it rains?
+>
+> [Play A rainy day](audio/practice-40.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `maLe bandre Enu maaDtIra?` — What will you do if it rains?
+> > - `maLe bandre maneyalli irtEne.` — If it rains I’ll stay at home.
+> >
+> > They will stay home. Listen for `bandre` before the plan.
+
 > [!say] Try it aloud
 > Make two plans for tomorrow, one if it rains and one if it stays dry. Say the condition first and check the verb at the end of each plan.
+>
+> > [!example]- Compare your answer
+> > `naaLe maLe bandre maneyalli irtEne. maLe baradidre horage hOgtEne.`
+> >
+> > Tomorrow if it rains I’ll stay home. If it doesn’t, I’ll go out.
+
+> [!practice] Speaking check · Make a backup plan
+> Ask a friend to come tomorrow. If it rains, ask them to call instead.
+>
+> > [!example]- One possible answer
+> > `naaLe banni. maLe bandre nanage phone maaDi.` Come tomorrow. If it rains, call me.
+> >
+> > Swap roles and say what you’ll do if it rains. Review Lesson 40 for `bandre`.
 
 ## Lesson 41 — Joining Sentences
 
-A conjunction joins two sentences into one. Kannada puts it between the two halves, exactly where English does, and neither half changes. `anta` is the one exception, and Lesson 42 is about it.
+Start with two short thoughts. Decide whether you want to add a detail, give a choice, explain a reason or change direction. Practise one example of each.
 
 |English|Kannada|
 |---|---|
@@ -2813,10 +3350,15 @@ The joined question repeats `bEkaa` in both halves and drops the second `nimage`
 
 > [!say] Try it aloud
 > Give a plan and a reason. Now give the same plan and an obstacle. Listen to the difference between “so” and “but” as you say both versions.
+>
+> > [!example]- Compare your answer
+> > `naaLe raje, adakke bartEne. bartEne, aadre swalpa tadavaagi.`
+> >
+> > Tomorrow is a holiday, so I’ll come. I’ll come, but a little late.
 
 ## Lesson 42 — Reported Speech with Anta
 
-`anta` closes a quote. It comes after the words that were said, never before them, so the whole order flips: Kannada gives what was said, then `anta`, then who said it.
+`anta` comes after the words you are reporting. You can name the speaker first or put the name just before `hELida` (he said). Listen for the words immediately before `anta`.
 
 |English|Kannada|
 |---|---|
@@ -2833,10 +3375,15 @@ The rule no table can show: **the quoted part keeps the speaker's own person.** 
 
 > [!say] Try it aloud
 > Say “I’ll come tomorrow” as yourself. A moment later, report those words as something a friend said. Keep the friend’s original words before `anta`.
+>
+> > [!example]- Compare your answer
+> > `naaLe bartEne. Ravi naaLe bartEne anta hELida.`
+> >
+> > I’ll come tomorrow. Ravi said he’d come tomorrow.
 
 ## Lesson 43 — Chained Verbs
 
-English joins two actions with *and*. Kannada has no *and* for verbs. The first verb changes shape instead, and only the last verb in the line carries the tense and the person. This one habit is what turns a page of short sentences into normal speech.
+Where English links two actions with *and*, try chaining the Kannada verbs. The first verb changes shape instead, and only the last verb in the line carries the tense and the person. This one habit is what turns a page of short sentences into normal speech.
 
 |Verb|Chained form|English|
 |---|---|---|
@@ -2882,6 +3429,11 @@ Do not mix it up with `-taa` from Lesson 18. `maataaD-taa bande` is I came while
 
 > [!say] Try it aloud
 > Describe the first three things you did today in one breath. Check that the last action tells the listener when they happened.
+>
+> > [!example]- Compare your answer
+> > `beLigge eddu, snaana maaDi, tinDi tinde.`
+> >
+> > I got up in the morning, bathed and ate breakfast.
 
 ## Lesson 44 — Verbal Nouns and the to Form
 
@@ -2935,6 +3487,11 @@ Two endings turn a verb into something a sentence can carry around.
 
 > [!say] Try it aloud
 > Name one thing you like doing. Now say you came here in order to do it. Compare the ends of the two action words.
+>
+> > [!example]- Compare your answer
+> > `nanage cricket aaDOdu ishTa. cricket aaDOke bande.`
+> >
+> > I like playing cricket. I came to play cricket.
 
 ## Lesson 45 — Describing with a Verb
 
@@ -2960,6 +3517,19 @@ Read `naanu nODida sinima` word by word and it is *I saw film*. Nothing marks wh
 
 > [!say] Try it aloud
 > Imagine two books on a table. Ask for the one you read yesterday, then for the one you are reading now. Put each description before the noun.
+>
+> > [!example]- Compare your answer
+> > `naanu nenne Odida pustaka koDi. eega naanu Odtaa iro pustaka koDi.`
+> >
+> > Give me the book I read yesterday. Give me the book I’m reading now.
+
+> [!practice] Speaking check · Pass on a message
+> Ravi says `naaLe bartEne`. Tell a friend what he said, then ask them to call before coming by saying “call and come”.
+>
+> > [!example]- One possible answer
+> > `Ravi naaLe bartEne anta hELida. phone maaDi banni.` Ravi said he’ll come tomorrow. Call and come.
+> >
+> > Keep Ravi’s words inside the quote. Check `anta` in Lesson 42 and the order of actions in Lesson 43.
 
 ## Lesson 46 — The KoLLu Ending
 
@@ -2995,12 +3565,28 @@ Now the mirror of it. Chain `koDu` instead and the action goes outward, done for
 
 So `maaDkoLLi` is do it for yourself and `maaDi koDi` is do it for me. One chained helper flips the whole sentence. `hELi koDi`, *tell for me*, has set hard into one meaning, teach me, which is why Lesson 15 lists `hELi-koDu` as teach.
 
+> [!listen] Help with a name
+> Is the speaker asking for a name to be spoken or written?
+>
+> [Play Help with a name](audio/practice-46.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nimma hesaru illi bardu koDi.` — Please write your name here.
+> > - `sari. illE baribEkaa?` — Okay. Should I write it right here?
+> >
+> > Written. `koDi` here asks someone to do something for another person.
+
 > [!say] Try it aloud
 > Invite a close friend to sit down. Now offer a seat to an older visitor. Check how the fast form changes when you make it polite.
+>
+> > [!example]- Compare your answer
+> > `kootukO. dayaviTTu kootukOLi.`
+> >
+> > Sit down. Please take a seat.
 
 ## Lesson 47 — Perfect and Past Continuous
 
-Two more shapes of time, both built from a chained verb plus an `iru` form from Lesson 17.
+Compare a finished action that matters now with an action that was happening earlier. Both use a form of `iru`.
 
 The perfect is chained verb plus `iddEne`. It says the thing is done and still counts now.
 
@@ -3056,6 +3642,11 @@ The same past `iru` gives you *wanted* and *had to*, by sitting behind `bEku` fr
 
 > [!say] Try it aloud
 > Answer a lunch invitation twice. First say you have eaten. Then imagine the phone rang during the meal and say what you were doing.
+>
+> > [!example]- Compare your answer
+> > `naanu ooTa maaDiddEne. phone bandaaga ooTa maaDtaa idde.`
+> >
+> > I’ve had lunch. When the call came, I was eating.
 
 ## Lesson 48 — Comparatives
 
@@ -3072,8 +3663,29 @@ Put the thing you are comparing against in the dative of Lesson 35 and add `-int
 |very, a lot|tumba, tumbaa|
 |enough|saaku|
 
+|English|Kannada|
+|---|---|
+|this is smaller than that.|idu adakkinta chikkadu|
+|a smaller bag, please.|adakkinta chikka cheela koDi|
+
+> [!listen] Choosing a bag
+> Which bag does the shopper choose?
+>
+> [Play Choosing a bag](audio/practice-48.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `ee cheela bEkaa?` — Do you want this bag?
+> > - `adakkinta chikka cheela koDi.` — Please give me a smaller bag than that.
+> >
+> > A smaller one. Substitute `doDDa` if you need a bigger one.
+
 > [!say] Try it aloud
 > Pick two things in the room. Say which is bigger, then reverse the comparison and say which is smaller.
+>
+> > [!example]- Compare your answer
+> > `idu adakkinta doDDadu. adu idakkinta chikkadu.`
+> >
+> > This one is bigger than that one. That one is smaller than this one.
 
 ## Lesson 49 — Colours
 
@@ -3090,10 +3702,15 @@ The word for colour is `baNNa`, and the plural is `baNNagaLu`.
 |yellow|haLadi|
 |orange|kittaLe|
 
-`kittaLe` is the fruit orange as well, and Lesson 50 lists it again there. An adjective sits straight in front of its noun and never changes shape: `kempu baNNa` red colour, `neeli kaaru` a blue car.
+`kittaLe` is the fruit orange as well, and Lesson 50 lists it again there. These adjectives go before the noun: `kempu baNNa` red colour, `neeli kaaru` a blue car.
 
 > [!say] Try it aloud
 > Pick an object without naming it. Describe its colour in Kannada, then give the name and colour together.
+>
+> > [!example]- Compare your answer
+> > `idu kempu. idu kempu cheela.`
+> >
+> > It’s red. This is a red bag.
 
 ## Lesson 50 — Fruits
 
@@ -3128,6 +3745,19 @@ Four names usually go without `haNNu` — `kittaLe`, `anaanas`, `draakshi` and `
 
 > [!say] Try it aloud
 > Order two different fruits. Ask the price per kilo and choose how much to buy. Repeat the order with a different quantity.
+>
+> > [!example]- Compare your answer
+> > `sEbu kilO eshTu? ardha kilO sEbu, ondu kilO draakshi koDi.`
+> >
+> > How much are apples per kilo? Half a kilo of apples and a kilo of grapes, please.
+
+> [!practice] Speaking check · Shop for fruit
+> Ask for the price of apples. You hear `kilOge nooru roopaayi`. Order half a kilo and check the total.
+>
+> > [!example]- One possible answer
+> > `sEbu kilO eshTu? ardha kilO koDi. aivattu roopaayi, alvaa?` How much per kilo of apples? Half a kilo, please. Fifty rupees, right?
+> >
+> > Switch to a quarter kilo. Revisit Lesson 13 if you need the amount.
 
 ## Lesson 51 — Vegetables
 
@@ -3154,6 +3784,11 @@ Six names end in `kaayi`. It is the same `kaayi` as in `tengina kaayi`, coconut,
 
 > [!say] Try it aloud
 > Build a shopping list for a dish you make. Ask for each vegetable by name, then tell the seller which one you have enough of.
+>
+> > [!example]- Compare your answer
+> > `eeruLLi koDi. aaloogaDDe kooDa koDi. eeruLLi saaku.`
+> >
+> > Onions, please. Potatoes too, please. That’s enough onions.
 
 ## Lesson 52 — Food Items
 
@@ -3177,10 +3812,26 @@ Food items are `aahaara padaartha`.
 |salt|uppu|
 |sugar|sakkare|
 
-Three of the four dals name the pulse first and put `bELe` after it. `bELe` on its own is the dal. `akki` is the raw grain and `anna` is the cooked rice, and the two words are never swapped.
+Three of the four dals name the pulse first and put `bELe` after it. `bELe` on its own is the dal. `akki` is raw rice and `anna` is cooked rice.
+
+> [!listen] Another helping
+> What does the diner refuse and what do they ask for?
+>
+> [Play Another helping](audio/practice-52.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `innu swalpa anna bEkaa?` — Would you like some more rice?
+> > - `anna saaku. swalpa mosaru koDi.` — That’s enough rice. Please give me some curd.
+> >
+> > They have enough rice and want curd. Try the reply with `neeru`.
 
 > [!say] Try it aloud
 > Describe one meal you ate today. Decide whether the rice in your sentence is `akki` or `anna`, and say what you drank.
+>
+> > [!example]- Compare your answer
+> > `ivattu anna tinde. neeru kuDide.`
+> >
+> > Today I ate cooked rice and drank water.
 
 ## Lesson 53 — Animals
 
@@ -3208,8 +3859,13 @@ Animals are `praaNigaLu`.
 
 > [!say] Try it aloud
 > Imagine opening your door and seeing an animal. Name it, then change your sentence so there are two of them.
+>
+> > [!example]- Compare your answer
+> > `alli ondu naayi ide. alli eraDu naayigaLu ive.`
+> >
+> > There’s one dog there. There are two dogs there.
 
-## Lesson 54 — Parts of the Body
+## Lesson 54 — Body Parts and Describing Pain
 
 The parts of the body are `dEhada bhaagagaLu`. `dEha` is the body.
 
@@ -3235,12 +3891,19 @@ The parts of the body are `dEhada bhaagagaLu`. `dEha` is the body.
 
 Lips and teeth carry the `-gaLu` plural because they come in sets. `tale` and `hoTTe` come back in Lesson 64, and half the list comes back in the idioms of Lesson 85.
 
+`nOvu` means pain. Join it to the body part and add `ide`. For example, `nanage tale nOvu ide` (I have a headache) and `nanage hoTTe nOvu ide` (I have a stomach ache). Ask `elli nOvu ide?` (where does it hurt?).
+
 > [!say] Try it aloud
 > Point to your head, hand and leg in a different order each time. Then explain where something hurts using `nOvu`.
+>
+> > [!example]- Compare your answer
+> > `kai, kaalu, tale. nanage tale nOvu ide.`
+> >
+> > Hand, leg, head. I have a headache.
 
 ## Lesson 55 — Adjectives
 
-Adjectives are `vishEshaNagaLu`. An adjective sits straight in front of its noun and never changes shape: `doDDa mane` a big house, `hosa pustaka` a new book, `bisi kaapi` hot coffee.
+Adjectives are `vishEshaNagaLu`. These adjectives go before the noun: `doDDa mane` a big house, `hosa pustaka` a new book, `bisi kaapi` hot coffee.
 
 |English|Kannada|English|Kannada|
 |---|---|---|---|
@@ -3262,8 +3925,33 @@ Adjectives are `vishEshaNagaLu`. An adjective sits straight in front of its noun
 
 Five words end in `-vaada`. `apavitravaada` is `pavitravaada` with the `a-` prefix for not, and `balavaada` and `balaheena` both hold `bala`, strength. `ruchikara` holds `ruchi`, taste, which comes back in `tumba ruchiyaagide`, it is very tasty.
 
+> [!listen] Which colour?
+> Which object should you hand over?
+>
+> [Play Which colour?](audio/practice-55.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `kempu pustaka koDi.` — Please give me the red book.
+> > - `doDDadaa, chikkadaa?` — The big one or the small one?
+> > - `chikkadu.` — The small one.
+> >
+> > The small red book. Say all three words together, `chikka kempu pustaka`.
+
 > [!say] Try it aloud
 > Choose two everyday objects. Describe each with an adjective so someone could tell which one you mean.
+>
+> > [!example]- Compare your answer
+> > `idu doDDa cheela. adu chikka pustaka.`
+> >
+> > This is a big bag. That’s a small book.
+
+> [!practice] Speaking check · Choose by description
+> Ask for a red bag. The seller offers a large one. Ask for a smaller bag, then say that is enough.
+>
+> > [!example]- One possible answer
+> > `kempu cheela koDi. adakkinta chikka cheela koDi. ishTE saaku.` A red bag, please. A smaller one than that, please. This much is enough.
+> >
+> > Change colour and size. Review Lessons 48 and 49.
 
 ## Lesson 56 — Days, Months and Seasons
 
@@ -3312,6 +4000,11 @@ Everyday speech uses the English month names with Kannada sounds.
 
 > [!say] Try it aloud
 > Arrange to meet on a specific day of the week. Move the meeting to the following day and say the new day aloud.
+>
+> > [!example]- Compare your answer
+> > `sOmavaara sigONa. sOmavaara aagalla. mangaLavaara sigONa.`
+> >
+> > Let’s meet on Monday. Monday won’t work. Let’s meet on Tuesday.
 
 ## Lesson 57 — Clock Time
 
@@ -3334,7 +4027,7 @@ Everyday speech uses the English month names with Kannada sounds.
 |now|eega|
 |later|aamEle|
 
-There is no am or pm. You put `beLigge`, `madhyaana`, `sanje` or `raatri` from Lesson 5 in front of the hour instead. The `-ge` on `gaNTe-ge` is the dative from Lesson 35 — *at* seven o'clock.
+To make the time clear, put `beLigge`, `madhyaana`, `sanje` or `raatri` from Lesson 5 in front of the hour instead. The `-ge` on `gaNTe-ge` is the dative from Lesson 35 — *at* seven o'clock.
 
 `kaalu` is a quarter here, the same word as leg in Lesson 54, and quarter to three is literally *a quarter less than three*. The `-oovare` of `eraDoovare` is and a half on any number — `ondoovare`, one and a half — and `-oo kaalu` is and a quarter the same way.
 
@@ -3351,6 +4044,11 @@ There is no am or pm. You put `beLigge`, `madhyaana`, `sanje` or `raatri` from L
 
 > [!say] Try it aloud
 > A friend suggests a time you cannot make. Say so and offer another. Pause after your reply and check that someone could put it in a calendar.
+>
+> > [!example]- Compare your answer
+> > `sanje naalku gaNTege aagalla. aidu gaNTege sigONa.`
+> >
+> > Four in the evening won’t work. Let’s meet at five.
 
 ## Lesson 58 — Market Kannada
 
@@ -3382,8 +4080,26 @@ There is no am or pm. You put `beLigge`, `madhyaana`, `sanje` or `raatri` from L
 
 Ask the seller to slow down with `swalpa nidhaanavaagi maataaDi`. Use the prices in Lesson 13 and the fruit and vegetables from Lessons 50 and 51. Replay [the fruit stall](#lesson-50-listen) and calculate the shopper’s total before checking the answer.
 
+> [!listen] Change at the market
+> How much does the customer hand over? How much is returned?
+>
+> [Play Change at the market](audio/practice-58.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `eshTu aaytu?` — How much is it altogether?
+> > - `eppattu roopaayi.` — Seventy rupees.
+> > - `nooru roopaayi tagoLLi.` — Here’s a hundred rupees.
+> > - `idu moovattu roopaayi chillare.` — Here’s thirty rupees in change.
+> >
+> > One hundred paid, thirty back. Repeat the total before handing over the money.
+
 > [!say] Try it aloud
 > You hear a price too quickly. Ask to hear it again, repeat it back for confirmation, then say how much you want.
+>
+> > [!example]- Compare your answer
+> > `innondu sala hELi. aivattu roopaayi, alvaa? ondu kilO koDi.`
+> >
+> > Please repeat that. Fifty rupees, right? Give me a kilo.
 
 ## Lesson 59 — Conversation, the Saree Shop
 
@@ -3423,8 +4139,13 @@ Three words end a purchase and this conversation leaves them out: `koDi` give me
 
 > [!say] Try it aloud
 > You like the green saree but want to see it in red. Ask to see the other colour, check the price and decide whether to buy.
+>
+> > [!example]- Compare your answer
+> > `kempu baNNadalli tOrisi. eshTu? sari, idanna koDi.`
+> >
+> > Show me the red one. How much? Okay, I’ll take this one.
 
-## Lesson 60 — Autos and Directions
+## Lesson 60 — Autos, Buses and Directions
 
 This is Lesson 32 put to work.
 
@@ -3446,10 +4167,45 @@ This is Lesson 32 put to work.
 |where do I get down?|naanu elli iLi-bEku?|
 |slowly|nidhaanavaagi|
 
-The opening line asks whether the driver will *come*, `bartIraa`, not go, since the driver is coming with you. `meter mEle` is the Bangalore haggle — how much on top of the meter — and asking it first saves the argument at the end.
+The opening line asks whether the driver will *come*, `bartIraa`, since the driver is coming with you. `meter mEle` is the Bangalore haggle — how much on top of the meter — and asking it first saves the argument at the end.
+
+**On a bus.** Ask before boarding. Listen for the first word of the reply.
+
+|Speaker|English|Kannada|
+|---|---|---|
+|You|Does this bus go to Majestic?|ee bassu Majestic-ge hOguttaa?|
+|Conductor|No, take the next bus.|illa, mundina bassu hattiri|
+|You|When will it arrive?|adu yaavaaga barutte?|
+|Conductor|In ten minutes.|hattu nimishadalli|
+
+Once on the right bus, ask for a ticket with `Majestic-ge ondu ticket koDi`. When you hear `mundina stop-alli iLiyiri` (get off at the next stop), get ready. Contrast `hattiri` (get on) with `iLiyiri` (get off).
+
+> [!listen] At the bus door
+> Should you board this bus? What does the conductor suggest?
+>
+> [Play At the bus door](audio/practice-60.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `ee bassu jayanagarakke hOguttaa?` — Does this bus go to Jayanagar?
+> > - `illa. mundina bassu hattiri.` — No. Take the next bus.
+> >
+> > Wait for the next bus. `hattiri` means get on.
 
 > [!say] Try it aloud
 > Give a driver a destination, then two directions near the end of the trip. Finish by asking to stop at the right place.
+>
+> > [!example]- Compare your answer
+> > `Jayanagara-kke hOgbEku. nEra hOgi. eDagaDe tirugi. illi nillisi.`
+> >
+> > I need to go to Jayanagar. Go straight. Turn left. Stop here.
+
+> [!practice] Speaking check · Catch the right bus
+> Ask whether this bus goes to Majestic. The conductor says `illa, mundina bassu hattiri`. Ask when it comes, then buy a ticket on that bus.
+>
+> > [!example]- One possible answer
+> > `ee bassu Majestic-ge hOguttaa? adu yaavaaga barutte? Majestic-ge ondu ticket koDi.` Does this bus go to Majestic? When will it come? One ticket to Majestic, please.
+> >
+> > Did you wait for the next bus? Review Lesson 60 for getting on and off.
 
 ## Lesson 61 — Conversation, a Trip to Hampi
 
@@ -3473,7 +4229,7 @@ One conversation in two scenes — a hotel desk in Hampi, then a taxi at the tem
 
 Two endings from Lesson 35 carry the whole conversation. `-ge` and `-kke` are to — `Hampi-ge` to Hampi, `dEvasthaana-kke` to the temple. `-inda` is from, so `ill-inda` is from here.
 
-Both kinds of question are here and they never mix. A question that already has a question word takes no ending — `hEge naDi-taa ide?`, `plaan Enu?`, `daari elli ide?`. The one question without a question word takes the `-aa` of Lesson 30, `kareetIraa?`.
+Compare the two kinds of question here. A question that already has a question word takes no ending — `hEge naDi-taa ide?`, `plaan Enu?`, `daari elli ide?`. The taxi question takes the `-aa` of Lesson 30, `kareetIraa?`.
 
 `naDi-taa ide` is the present continuous with a thing as its subject, so the verb ends in `ide`. `naDi` is walk, so *how is your trip going* reads word for word as *how is your trip walking*.
 
@@ -3483,6 +4239,11 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 
 > [!say] Try it aloud
 > Take the tourist’s part at the hotel desk. Ask for a taxi and for directions. Switch roles and give a route with one turn.
+>
+> > [!example]- Compare your answer
+> > `taxi kareetIraa? dEvasthaanakke daari elli ide?` — `nEra hOgi, balagaDe tirugi.`
+> >
+> > Could you call a taxi? Which way to the temple? — Go straight and turn right.
 
 ## Lesson 62 — Restaurant and Food
 
@@ -3507,8 +4268,24 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 |spoon|chamacha|
 |hotel, restaurant|hoTel|
 
+> [!listen] Eat here or take away?
+> Where will the customer eat? How many dosas do they order?
+>
+> [Play Eat here or take away?](audio/practice-62.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `illE tintIraa?` — Will you eat here?
+> > - `illa. eraDu dOse kaTTi koDi.` — No. Please pack two dosas.
+> >
+> > Two dosas to take away. Listen for `kaTTi koDi` and practise saying it.
+
 > [!say] Try it aloud
 > Order breakfast and water. Imagine the server offers another helping. Say yes to one item and politely decline another.
+>
+> > [!example]- Compare your answer
+> > `ondu dOse, swalpa neeru koDi. innu swalpa neeru koDi. dOse bEDa, dhanyavaada.`
+> >
+> > One dosa and some water, please. A little more water, please. No more dosa, thank you.
 
 ## Lesson 63 — Office Kannada
 
@@ -3528,8 +4305,13 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 
 > [!say] Try it aloud
 > A colleague asks whether your work is finished. Give a status update, then say when you expect to finish.
+>
+> > [!example]- Compare your answer
+> > `innu aagilla. ivattu sanje mugistEne.`
+> >
+> > It’s not done yet. I’ll finish this evening.
 
-## Lesson 64 — Health and the Doctor
+## Lesson 64 — At the Clinic and Pharmacy
 
 |English|Kannada|
 |---|---|
@@ -3554,6 +4336,17 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 |for two days.|eraDu dina-dinda|
 |get well soon.|bEga guNa aagali|
 
+**At the pharmacy.** Take a prescription to the counter. Ask about availability and check the price.
+
+|Speaker|English|Kannada|
+|---|---|---|
+|You|Do you have this medicine?|ee aushadhi ideyaa?|
+|Pharmacist|We don’t have it now.|eega illa|
+|You|When will it be available?|yaavaaga sigutte?|
+|Pharmacist|Tomorrow morning.|naaLe beLigge|
+
+If the answer is `ide` instead, ask `eshTu aagutte?` (how much will it be?).
+
 > [!listen] At the clinic
 > A patient reports a symptom. What hurts, and when did it start? Pause before the last line and answer for yourself.
 >
@@ -3569,8 +4362,13 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 
 > [!say] Try it aloud
 > Give a symptom and say how long you have had it. Switch roles and ask the two questions that would get those details.
+>
+> > [!example]- Compare your answer
+> > `nanage eraDu dinadinda hoTTe nOvu ide.` — `elli nOvu ide? yaavaaginda?`
+> >
+> > I’ve had a stomach ache for two days. — Where does it hurt? Since when?
 
-## Lesson 65 — Phone Calls
+## Lesson 65 — Phone Calls and Home Repairs
 
 |English|Kannada|
 |---|---|
@@ -3583,12 +4381,38 @@ The taxi driver’s line chains two actions as in Lesson 43. `hOgi` gives the fi
 |wrong number|tappu number|
 |the line is not clear.|line sariyaagilla|
 
+**Calling your landlord.** Try `maneyalli neeru baruttilla` (there’s no water coming to the house). Ask `yaavaaga sari maaDtIra?` (when will you fix it?). They reply `sanje bartaare` (they’ll come this evening). You need a time, so ask `eshTu gaNTege?` (at what time?). Read the other part and choose a time from Lesson 57.
+
+> [!listen] A broken connection
+> Can the caller hear? When will they call back?
+>
+> [Play A broken connection](audio/practice-65.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `nanna maatu kELisuttaa?` — Can you hear me?
+> > - `sariyaagi kEListilla. aidu nimisha aadmEle phone maaDtEne.` — I can’t hear clearly. I’ll call in five minutes.
+> >
+> > The line is unclear. Expect a call in five minutes.
+
 > [!say] Try it aloud
 > Pretend a call breaks up. Tell the caller you cannot hear, ask them to repeat, then arrange to call back.
+>
+> > [!example]- Compare your answer
+> > `nanage kELtilla. innondu sala hELi. aamEle phone maaDtEne.`
+> >
+> > I can’t hear. Please repeat that. I’ll call later.
 
-## Lesson 66 — Politeness and Registers
+> [!practice] Speaking check · Call the pharmacy
+> Ask whether a medicine is available. The line breaks up. Ask for a repeat. If you hear `eega illa`, ask when to come.
+>
+> > [!example]- One possible answer
+> > `ee aushadhi ideyaa? nanage kELtilla. innondu sala hELi. yaavaaga barabEku?` Do you have this medicine? I can’t hear. Please repeat that. When should I come?
+> >
+> > If you hear `ide`, ask the price instead. Review Lessons 64 and 65.
 
-Kannada marks respect inside the verb, so the wrong ending is heard at once.
+## Lesson 66 — Polite Requests at Home and at the Salon
+
+For a new acquaintance, start with the polite form. Listen to how people address each other before trying a more familiar one.
 
 |Level|You|Verb|Example|
 |---|---|---|---|
@@ -3610,8 +4434,17 @@ With someone you have just met, `neevu` and the polite verb endings are a good s
 
 Tacking `-ri` onto a plain word softens it the same way: `barri`, `hELri`, `kELri`. `-avaru` after a name does the same job for a person: `Murthy-avaru`, `doctor-avaru`, and both pull the plural verb.
 
+**Arranging help at home.** Ask `naaLe beLigge barOke aaguttaa?` (can you come tomorrow morning?). If the person helping at home says `beLigge aagalla` (morning won’t work), ask `nimage yaavaaga anukoola?` (when is convenient for you?). Confirm with `sari, sanje sigONa` (okay, see you this evening) if they suggest the evening.
+
+**At the salon.** Ask `swalpa maatra kattarisi` (trim just a little). If the stylist asks `innu swalpa?` (a little more?), choose between `houdu, swalpa` and `bEDa, ishTE saaku` (no, this much is enough).
+
 > [!say] Try it aloud
 > Invite a close friend to come in. Give the same invitation to a visitor you have just met. Compare the verb endings.
+>
+> > [!example]- Compare your answer
+> > `oLage baa. oLage banni.`
+> >
+> > Come inside, first to a friend and then to a visitor.
 
 ## Lesson 67 — Small Words and Fillers
 
@@ -3648,8 +4481,24 @@ These carry ordinary conversation more than vocabulary does.
 
 `hoon` is the yes you will hear most, and `aaytu`, it happened, is the everyday okay — `aaytu, bartEne`, okay, I will come.
 
+> [!listen] More or enough?
+> Is the guest asking for more?
+>
+> [Play More or enough?](audio/practice-67.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `innu swalpa koDalaa?` — Shall I give you a little more?
+> > - `saaku saaku. tumbaa chennaagittu.` — That’s enough. It was very good.
+> >
+> > They decline politely and compliment the food. Try accepting instead.
+
 > [!say] Try it aloud
 > Imagine someone serving food. Use a small word to ask for a little more, and a different one to tell them when to stop.
+>
+> > [!example]- Compare your answer
+> > `innu swalpa koDi. saaku, dhanyavaada.`
+> >
+> > A little more, please. That’s enough, thanks.
 
 ## Lesson 68 — Hearing Fast Speech
 
@@ -3693,6 +4542,11 @@ Two habits make this easier. Listen to the last two syllables of the verb rather
 
 > [!say] Try it aloud
 > Say a question in its full form, then in the shorter form in the table. Look away and answer it as if someone had just asked you.
+>
+> > [!example]- Compare your answer
+> > `elli iddIra? ellidIra?` — `maneyalli iddEne.`
+> >
+> > Where are you? The second version is faster. — I’m at home.
 
 ## Lesson 69 — Intermediate Checkpoint
 
@@ -3738,7 +4592,7 @@ Say each line in Kannada, then open the answers below.
 > 16. kootukonDu ooTa maaDi.
 > 17. naanu Mysur-ige hOgiddEne.
 > 18. naanu kelsa maaD-taa idde.
-> 19. naanu office-ge hOg-bEku — or `hOg-lE bEku`, if there is no way out of it.
+> 19. naanu office-ge hOg-bEku.
 > 20. Raj-hattira nanna pustaka ide.
 
 > [!listen] Choose the right bus
@@ -3752,7 +4606,7 @@ Say each line in Kannada, then open the answers below.
 > > - `adu eshTu gaNTege barutte?` — What time does it arrive?
 > > - `hattu gaNTege. illi kaayiri.` — At ten. Wait here.
 > >
-> > Wait here. This bus goes to Mandya and the Mysuru bus arrives at ten. Ask the time back to check you heard correctly. Review Lesson 34 for `innoo bandilla` and Lesson 57 for the time.
+> > Wait here. This bus goes to Mandya and the Mysuru bus arrives at ten. Ask the time back to check you heard correctly. Review Lesson 47 for `innoo bandilla` and Lesson 57 for the time.
 
 ### Buy something and check the total
 
@@ -3771,7 +4625,7 @@ The idioms and proverbs in Lessons 85 and 86 vary by family and district. Start 
 
 ## Lesson 70 — Compound Verbs with BiDu
 
-`biDu` on its own means leave it or let go. Chained behind another verb, from Lesson 43, it stops meaning that and says the action went all the way through, usually with a shrug or a sting attached. It is the commonest helper in the language and it is in almost every spoken sentence about a finished action.
+`biDu` on its own means leave it or let go. Chained behind another verb, from Lesson 43, it stops meaning that and says the action went all the way through, usually with a shrug or a sting attached. Listen for it when someone wants to stress that an action is over.
 
 |Kannada|English|
 |---|---|
@@ -3795,6 +4649,19 @@ In speech the helper glues onto the verb and the two become one word: `maretbiTT
 
 > [!say] Try it aloud
 > Tell someone that a friend left. Say it again using `biDu` to convey that the friend has already gone.
+>
+> > [!example]- Compare your answer
+> > `avanu hOda. avanu hOgi biTTa.`
+> >
+> > He went. He’s already left.
+
+> [!practice] Speaking check · Explain a missed visit
+> Explain that you forgot the visit. Apologise and suggest tomorrow.
+>
+> > [!example]- One possible answer
+> > `maretu biTTe. kshamisi. naaLe baralaa?` I completely forgot. Sorry. Shall I come tomorrow?
+> >
+> > Say the first line again without the helper, `marete`. Compare the emphasis in Lesson 70.
 
 ## Lesson 71 — Two More Helper Verbs
 
@@ -3815,7 +4682,7 @@ In speech the helper glues onto the verb and the two become one word: `maretbiTT
 |maaDi iDi.|get it done and keep it ready.|
 |tandu iTTiddEne.|I brought it and kept it.|
 
-Put the three helpers side by side on one verb and the difference is easy to hear.
+Try the three new helpers and the two you know from Lesson 46. Listen for what changes after the first verb.
 
 |Kannada|English|
 |---|---|
@@ -3825,7 +4692,7 @@ Put the three helpers side by side on one verb and the difference is easy to hea
 |hELkonDe.|I told them about myself.|
 |hELi koTTe.|I taught them.|
 
-The last two are `koLLu` and `koDu` from Lesson 46. Five helpers, one verb, five different sentences, and the verb itself never changed.
+The last two use `koLLu` and `koDu`. Compare talking about yourself with teaching somebody else.
 
 > [!listen] Where are the keys?
 > Listen for what was put away and where. Which verb tells you the speaker left it there ready for later?
@@ -3840,6 +4707,11 @@ The last two are `koLLu` and `koDu` from Lesson 46. Five helpers, one verb, five
 
 > [!say] Try it aloud
 > Ask someone to write a reminder down and keep it ready for later. Choose a helper from the lesson for each part of the request.
+>
+> > [!example]- Compare your answer
+> > `samaya bardu haaki. adanna illi iDi.`
+> >
+> > Write down the time. Leave it here.
 
 ## Lesson 72 — Motion Verbs as Helpers
 
@@ -3865,10 +4737,15 @@ The last two are `koLLu` and `koDu` from Lesson 46. Five helpers, one verb, five
 |nODi banni.|go have a look and come back.|
 |kELi bande.|I asked and came back.|
 
-`tagonDu banni` and `karkonDu banni` are worth memorising whole. They are how anybody in Bangalore says bring a thing and bring a person, and neither uses a verb that means bring.
+`tagonDu banni` and `karkonDu banni` are worth memorising whole. Use the first for bringing a thing and the second for bringing a person along.
 
 > [!say] Try it aloud
 > You left a book in the next room. Ask a friend to go and have a look, then to bring it back. Use the direction of movement to choose your verbs.
+>
+> > [!example]- Compare your answer
+> > `alli nODi banni. pustaka tagonDu banni.`
+> >
+> > Go and look there. Bring the book back.
 
 ## Lesson 73 — Time Clauses
 
@@ -3898,8 +4775,24 @@ Keep both apart from Lesson 40. `-dre` is if, and leaves it open. `-aaga` is whe
 
 Every ending here but one sits on a describing form from Lesson 45 — `barO`, `maaDida`, `banda`. `munche` is the exception and takes the `-Oke` of Lesson 44 instead, so before going is `hOgOke munche`.
 
+> [!listen] Before or after?
+> When should the listener call?
+>
+> [Play Before or after?](audio/practice-73.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `eega phone maaDalaa?` — Shall I call now?
+> > - `ooTa maaDida mEle phone maaDi.` — Call after eating.
+> >
+> > After the meal. Change it to `ooTa maaDOke munche` for before the meal.
+
 > [!say] Try it aloud
 > Describe one thing you do before breakfast and one thing you do after it. Say the time clause first each time.
+>
+> > [!example]- Compare your answer
+> > `tinDi tinnOke munche snaana maaDtEne. tinDi tinda mEle office-ge hOgtEne.`
+> >
+> > Before breakfast I bathe. After breakfast I go to the office.
 
 ## Lesson 74 — Even If and Even Though
 
@@ -3914,7 +4807,7 @@ Swap the final `e` of Lesson 40's if for `-oo`, the also of Lesson 75, and if be
 |maLe bandroo, naanu bartEne.|even if it rains, I will come.|
 |naanu hELidroo avanu kELlilla.|even though I told him, he did not listen.|
 
-Hold that `oo` long. `bandru`, with a short `u`, is *they came* from Lesson 27, and only the vowel length separates the two — a Lesson 1 pair hiding in the grammar.
+Hold that `oo` long. `bandru`, with a short `u`, is *they came* from Lesson 27, and only the vowel length separates the two — a sound contrast like those in Lesson 1.
 
 The same ending on `aagu`, to become — `aadroo`, even if it is — builds the any words, and these come up constantly.
 
@@ -3931,6 +4824,11 @@ The same ending on `aagu`, to become — `aadroo`, even if it is — builds the 
 
 > [!say] Try it aloud
 > You have promised to visit. Say what you’ll do if it rains, then make a promise that still holds even if it rains.
+>
+> > [!example]- Compare your answer
+> > `maLe bandre bus-alli bartEne. maLe bandroo bartEne.`
+> >
+> > If it rains, I’ll come by bus. Even if it rains, I’ll come.
 
 ## Lesson 75 — Emphasis Endings
 
@@ -3967,12 +4865,25 @@ English carries emphasis with the voice. Kannada carries it with two endings, an
 
 > [!say] Try it aloud
 > Say you will come today. Say it again emphasising *you*, then again emphasising *today*. Move the ending to the word you mean.
+>
+> > [!example]- Compare your answer
+> > `naanu ivattu bartEne. naanE ivattu bartEne. naanu ivattE bartEne.`
+> >
+> > I’ll come today. I’ll come myself today. I’ll come today itself.
+
+> [!practice] Speaking check · Make a firm promise
+> Say you’ll come today even if it rains. Emphasise today. Ask your friend to wait until you arrive.
+>
+> > [!example]- One possible answer
+> > `maLe bandroo ivattE bartEne. naanu barO tanaka iri.` Even if it rains I’ll come today itself. Wait until I come.
+> >
+> > Move the emphasis to yourself with `naanE`. Review Lessons 73 to 75.
 
 ## Lesson 76 — Echo Words and Doubling
 
 Two habits do more for how native you sound than any amount of vocabulary.
 
-An echo word repeats the noun with its first syllable swapped for `gi` and means *and things like it*. English has nothing like it. Kannada uses it constantly, and a learner who never does is instantly audible.
+An echo word repeats the noun with its first syllable swapped for `gi` and means *and things like it*. Listen for it in relaxed offers and casual questions.
 
 |Word|Echo|Meaning|
 |---|---|---|
@@ -4001,12 +4912,28 @@ Doubling a word means more of it, repeatedly, or one at a time.
 |ondondu|one at a time|
 |dina dina|every single day|
 
+> [!listen] An open offer
+> Does the visitor want coffee or something else?
+>
+> [Play An open offer](audio/practice-76.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `kaapi geepi kuDitIraa?` — Would you like coffee or something?
+> > - `swalpa neeru saaku.` — A little water is enough.
+> >
+> > Just water. The echo makes the offer open to other drinks.
+
 > [!say] Try it aloud
 > Use one echo expression from the table in a casual question. Answer the same question naming the exact thing you want.
+>
+> > [!example]- Compare your answer
+> > `ooTa geeTa aaytaa?` — `ooTa aaytu. kaapi bEku.`
+> >
+> > Have you eaten or anything? — I’ve eaten. I’d like coffee.
 
 ## Lesson 77 — Sound Words with Anta
 
-Kannada names a sound and then puts `anta` after it, and the pair works as a description. There is no English habit like it and it is everywhere in ordinary speech.
+Kannada names a sound and then puts `anta` after it, and the pair works as a description. Try one sound at a time.
 
 |Kannada|English|
 |---|---|
@@ -4028,6 +4955,11 @@ You do not have to produce these. You do have to recognise them, because a speak
 
 > [!say] Try it aloud
 > Describe something falling and something stopping suddenly. Choose a sound from the examples and connect it to the action with `anta`.
+>
+> > [!example]- Compare your answer
+> > `pustaka dhaDaar anta bittu. bassu thaTT anta nintu hOytu.`
+> >
+> > The book fell with a bang. The bus stopped suddenly.
 
 ## Lesson 78 — The Rest of Anta
 
@@ -4078,6 +5010,11 @@ Reason and purpose. Put the thought in front and `anta` after it.
 
 > [!say] Try it aloud
 > Imagine you hear a new word at lunch. Ask what it means, then switch roles and explain what the dish is called.
+>
+> > [!example]- Compare your answer
+> > `dOse andre Enu?` — `idakke dOse anta hELtaare.`
+> >
+> > What does dose mean? — This is what they call a dosa. Point to the dish as you answer.
 
 ## Lesson 79 — Asking Without Asking
 
@@ -4124,6 +5061,11 @@ You invite another friend. He says `nODONa, aamEle hELtEne` (*let’s see, I’l
 
 > [!say] Try it aloud
 > Ask for some water from a close friend, then from someone you have just met. Leave a pause for the other person to answer.
+>
+> > [!example]- Compare your answer
+> > `swalpa neeru koDu. swalpa neeru koDtIraa?`
+> >
+> > Give me some water. Could you give me some water?
 
 ## Lesson 80 — Agreeing and Disagreeing
 
@@ -4153,10 +5095,34 @@ A flat contradiction is rude here in a way it is not in English. The soft forms 
 |you are right, but …|nimma maatu sari, aadre …|
 |I feel it is not quite like that.|haage alla anisutte.|
 
-`anisutte` comes out as `ansutte` at full speed, and you will hear the short one far more often.
+`anisutte` comes out as `ansutte` at full speed, so practise recognising the short form.
+
+> [!listen] Agreeing on a time
+> Does the second speaker agree to six? What is their alternative?
+>
+> [Play Agreeing on a time](audio/practice-80.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `aaru gaNTege sigONavaa?` — Shall we meet at six?
+> > - `aaru gaNTege swalpa kashTa. ELu gaNTege sigONa.` — Six is a bit difficult. Let’s meet at seven.
+> >
+> > Seven. `swalpa kashTa` gently turns down six.
 
 > [!say] Try it aloud
 > Imagine someone suggests meeting at six. Agree once, then disagree gently and offer a different time.
+>
+> > [!example]- Compare your answer
+> > `sari, aaru gaNTege sigONa.` — `aaru gaNTege swalpa kashTa. ELu gaNTege aaguttaa?`
+> >
+> > Okay, let’s meet at six. — Six is a little difficult. Would seven work?
+
+> [!practice] Speaking check · Decline gently
+> Someone suggests meeting at six. Agree to meet but ask if seven is possible instead.
+>
+> > [!example]- One possible answer
+> > `sari, aadre aaru gaNTege swalpa kashTa. ELu gaNTege aaguttaa?` Okay, but six is a little difficult. Would seven work?
+> >
+> > Try accepting six instead. Review Lessons 79 and 80.
 
 ## Lesson 81 — Opinions and Guesses
 
@@ -4179,6 +5145,11 @@ The whole area runs on two words. `anisutte` is it seems, and `irabOdu` is it mi
 
 > [!say] Try it aloud
 > A friend asks where someone is. Answer once as a guess and once as something you know. Choose an ending that matches your certainty.
+>
+> > [!example]- Compare your answer
+> > `avanu maneyalli irabOdu. avanu maneyalli iddaane.`
+> >
+> > He might be at home. He’s at home.
 
 ## Lesson 82 — Complaint and Feeling
 
@@ -4204,10 +5175,15 @@ The whole area runs on two words. `anisutte` is it seems, and `irabOdu` is it mi
 |fear|bhaya|
 |I am scared.|nanage bhaya aagtide.|
 
-`bEjaaru` and `bEsara` overlap, and Bangalore says `bEjaaru` for bored and fed up far more often than anything else on this list. If you learn one word from this lesson, learn that one.
+`bEjaaru` and `bEsara` overlap, and you may hear `bEjaaru` for bored or fed up. If you learn one word from this lesson, learn that one.
 
 > [!say] Try it aloud
 > Tell a friend how you feel after a long day. Name a reason, then imagine how your reply would change after some good news.
+>
+> > [!example]- Compare your answer
+> > `ivattu tumba kelsa ittu. adakke sustaagide. eega tumba khushi.`
+> >
+> > There was a lot of work today. That’s why I’m tired. Now I’m very happy.
 
 ## Lesson 83 — Telling a Story in the Past
 
@@ -4232,8 +5208,23 @@ Yesterday morning I got up early, bathed, ate breakfast and went to the office. 
 
 Look at the first sentence. Three chained verbs — `eddu`, `maaDi`, `tindu` — and one tensed verb at the end. English needs four full verbs and an *and* to say the same thing.
 
+> [!listen] A change on the way
+> Which happened first, leaving home or the rain? What did the speaker do next?
+>
+> [Play A change on the way](audio/practice-83.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `naanu maneyinda horaTe. ashTaralli maLe bantu. adakke manege vaapas bande.` — I set out from home. Just then it rained. So I came back home.
+> >
+> > The speaker left first and returned because of the rain. Retell it starting with `modalu`.
+
 > [!say] Try it aloud
 > Retell yesterday in three sentences. Use a time word to start each one and see whether the order still makes sense when you hear it back.
+>
+> > [!example]- Compare your answer
+> > `modalu angaDige hOde. aamEle ooTa maaDde. konege manege bande.`
+> >
+> > First I went to the shop. Then I ate. Finally I came home.
 
 ## Lesson 84 — Bangalore Code-Mixing
 
@@ -4263,6 +5254,11 @@ One thing to expect. A shopkeeper will switch to English the moment your Kannada
 
 > [!say] Try it aloud
 > Give a colleague an update about a phone call or meeting. Keep the English work term and give the surrounding sentence a Kannada verb ending.
+>
+> > [!example]- Compare your answer
+> > `meeting cancel aaytu. naaLe call maaDtEne.`
+> >
+> > The meeting got cancelled. I’ll call tomorrow.
 
 ## Lesson 85 — Everyday Idioms
 
@@ -4282,8 +5278,32 @@ Recognition first, use second. An idiom that is off by one word lands worse than
 |daari tappu|to miss the road|to go astray|
 |baayi mucchu|shut the mouth|be quiet, and it is rude|
 
+> [!listen] After dinner
+> What does the guest mean by mentioning their stomach?
+>
+> [Play After dinner](audio/practice-85.mp3)
+>
+> > [!example]- Transcript and answer
+> > - `innu ondu dOse bEkaa?` — Would you like another dosa?
+> > - `bEDa. hoTTe tumbitu.` — No thanks. I’m full.
+> >
+> > The guest has had enough. Offer water instead.
+
 > [!say] Try it aloud
 > Someone says `hoTTe tumbitu` as you offer a second helping. Answer as the host, then use the expression yourself to finish the meal.
+>
+> > [!example]- Compare your answer
+> > `sari, neeru bEkaa?` — `saaku, hoTTe tumbitu.`
+> >
+> > Okay, would you like water? — That’s enough, I’m full.
+
+> [!practice] Speaking check · Retell a meal
+> Tell a friend where you went and what you ate. Explain how you declined another helping.
+>
+> > [!example]- One possible answer
+> > `modalu hoTel-ge hOde. aamEle dOse tinde. hoTTe tumbitu anta hELde.` First I went to a restaurant. Then I ate dosa. I said I was full.
+> >
+> > Did the time words make the order clear? Try a new dish and review Lessons 83 and 85.
 
 ## Lesson 86 — Proverbs You Will Hear
 
@@ -4300,6 +5320,11 @@ These come up in family conversation, not with an auto driver. Six is enough to 
 
 > [!say] Try it aloud
 > A friend wants to buy something far beyond their budget. Choose a proverb from the table that fits. Explain the same advice in your own simpler words.
+>
+> > [!example]- Compare your answer
+> > `haasige iddashTu kaalu chaachu. ninna hattira eshTu duDDu ideyO ashTE kharchu maaDu.`
+> >
+> > Stretch your legs only as far as the bed. Spend only as much money as you have.
 
 ## Lesson 87 — Registers You Will Hear
 
@@ -4333,6 +5358,11 @@ Try the same invitation in two settings. Say it to a close friend, then to someo
 
 > [!say] Try it aloud
 > Give a direction first to a close friend, then to a stranger. Keep the destination the same and change how you address the listener.
+>
+> > [!example]- Compare your answer
+> > `angaDi hattira nillu. angaDi hattira nilli.`
+> >
+> > Stop near the shop. The second request is polite.
 
 ## Lesson 88 — Listening to a Change of Plan
 
@@ -4362,10 +5392,17 @@ Take the part of the friend who suggests meeting today. First listen for the rea
 > [!later]- About the recordings
 > The dialogues, stories and sound drill use synthesized Kannada voices. The clips in Lessons 13 and 87 are human readings from the [OpenSLR Kannada collection](https://www.openslr.org/79/), © 2018–2019 Google, Inc., recorded by volunteer speakers. The source clips are knf_06123_00597698373 and knf_00557_00807271887, converted to MP3. These recordings are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 >
-> The other clips were generated from the lesson transcripts with the [Piper Kannada voice](https://huggingface.co/rhasspy/piper-voices/tree/main/kn/kn_IN/google/medium), trained on the same collection. The generated clips are also available under CC BY-SA 4.0.
+> The other clips were generated from the Kannada lines in the transcripts with the [Piper Kannada voice](https://huggingface.co/rhasspy/piper-voices/tree/main/kn/kn_IN/google/medium), trained on the same collection. The generated clips are also available under CC BY-SA 4.0.
+
+**Words to catch in the final story.** `nildaaNa` is a station or stop. `talupuvashTaralli` means “by the time someone reaches”. `horaTu hOgittu` means “had already left”. Try `naanu talupuvashTaralli avaru horaTu hOgidru` (by the time I arrived, they had left).
 
 > [!say] Try it aloud
 > Answer the invitation in the recording with a new time and place. Take the other role and repeat both details to confirm.
+>
+> > [!example]- Compare your answer
+> > `ELu gaNTege shaale hattira sigONavaa?` — `sari, ELu gaNTege shaale hattira sigONa.`
+> >
+> > Shall we meet at seven near the school? — Okay, let’s meet at seven near the school.
 
 ## Lesson 89 — Advanced Checkpoint
 
@@ -4462,7 +5499,7 @@ Look up an ending you heard, then follow its lesson number for more examples. Mo
 |`-de`|past|maaDde|26|
 |`-lilla`|did not|maaDlilla|26|
 |`-aa`|turns a sentence into a yes-or-no question|maaDdraa?|30|
-|`-bahudu`|may and might, never ability|maaD-bahudu|39, 81|
+|`-bahudu`|may and might, as in asking permission|maaD-bahudu|39, 81|
 |`-bEku`|must, should|maaD-bEku|39|
 |`-lE bEku`|have to, no way out|maaD-lE bEku|39|
 |`-bEkittu`|had to|hOg-bEkittu|47|

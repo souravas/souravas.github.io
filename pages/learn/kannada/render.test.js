@@ -90,6 +90,35 @@ test('the note itself renders with nothing to warn about', () => {
   assert.ok(Object.keys(cards.cards).length > 1000)
 })
 
+test('speaking tasks have lines for beginners, folded models later and a check every fifth lesson', () => {
+  const { html, cards } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
+  for (const lesson of html.split('<section class="lesson">').slice(1)) {
+    const n = Number(lesson.match(/<h3 id="lesson-(\d+)"/)[1])
+    if (n <= 32) assert.ok(cards.say[n]?.length >= 1 && cards.say[n].length <= 2, `Say it today in lesson ${n}`)
+    else if (![33, 69, 89].includes(n)) assert.match(lesson, /<summary>Compare your answer<\/summary>/)
+    assert.equal(lesson.includes(`id="lesson-${n}-practice"`), n % 5 === 0, `Speaking check in lesson ${n}`)
+    if (n % 5 === 0) assert.match(lesson, /<details class="callout callout-example"><summary>One possible answer<\/summary>/)
+  }
+})
+
+test('drills exclude English annotations and name the verb for each tense table', () => {
+  const { cards: { cards, drills, decks } } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
+  for (const [, answer] of Object.values(cards)) {
+    assert.doesNotMatch(String(answer), /^(the root verb|the personal pronouns)$/i)
+  }
+  const lesson = ([key]) => key.startsWith('29.')
+  const tables = Object.entries(drills).filter(lesson)
+  assert.equal(tables.length, 10)
+  const examples = tables.flatMap(([, ids]) => ids.map((id) => cards[id]))
+  assert.equal(examples.find(([, kn]) => kn === 'tinde')?.[2], 'eat · past')
+  for (const [, ids] of tables) {
+    for (const id of ids) assert.match(cards[id][2], /^.+ · (past|present|future or habit)$/)
+  }
+  for (const [, ids] of Object.entries(decks).filter(lesson)) {
+    for (const id of ids) assert.notEqual(cards[id][0], 'I')
+  }
+})
+
 test('the index links to every lesson and listening exercise in its level, in order', () => {
   const { html } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
   for (const level of ['beginner', 'intermediate', 'advanced']) {
@@ -107,7 +136,7 @@ test('the index links to every lesson and listening exercise in its level, in or
 
 test('listening practice opens from day one and each player has a local MP3 and a folded transcript', () => {
   const { html } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
-  assert.match(html, /id="lesson-1-listen"/)
+  for (let n = 1; n <= 17; n++) assert.ok(html.includes(`id="lesson-${n}-listen"`))
   for (const lesson of html.split('<section class="lesson">').slice(1)) {
     if (!lesson.includes('class="callout callout-listen"')) continue
     const n = lesson.match(/^\s*<h3 id="lesson-(\d+)"/)[1]
