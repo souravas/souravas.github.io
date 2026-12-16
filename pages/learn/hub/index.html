@@ -10,7 +10,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
   <title>Hope</title>
-  <meta name="description" content="Study Python for coding interviews, practise Kannada, explore system design courses, and read book summaries and quotes." />
+  <meta name="description" content="Explore Python, system design, finance and spoken Kannada, or read the quote of the day." />
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
@@ -26,68 +26,75 @@
 <body>
   <header class="page-nav">
     <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <a class="back" href="/books/" id="books">Books</a>
     <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
   </header>
 
   <main>
-    <h1>Hope</h1>
+    <h1>
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path fill-rule="evenodd" d="M12 2a10 10 0 0 0 0 20 5 5 0 0 1 0-10 5 5 0 0 0 0-10ZM12 5.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z"/>
+        <circle cx="12" cy="17" r="1.7"/>
+      </svg>
+      Hope
+    </h1>
     <nav aria-label="Learning resources">
       <!-- The book or course last left unfinished: resume.js fills it in. -->
-      <section class="group" id="continue" aria-labelledby="continue-title" hidden>
+      <section id="continue" aria-labelledby="continue-title" hidden>
         <h2 id="continue-title">Continue</h2>
-        <a class="resource">
+        <a class="entry">
           <div>
             <h3></h3>
             <p></p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
         </a>
       </section>
       <!--resume-->
       <ul class="resources" role="list">
         <li>
-          <a class="resource" href="/code/">
+          <a class="entry" href="/code/">
+            <img src="/pages/learn/hub/code.svg?no-inline" alt="" width="200" height="220" />
             <div>
               <h2>Code</h2>
-              <p>Python interview prep with algorithm patterns and a syntax cheatsheet.</p>
+              <p>Python syntax and patterns for coding interviews.</p>
             </div>
-            <span class="arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a class="resource" href="/kannada/">
-            <div>
-              <h2>Kannada</h2>
-              <p>Practise speaking and listening with lessons, audio, and review cards.</p>
-            </div>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource" href="/systemdesign/">
+          <a class="entry" href="/systemdesign/">
+            <img src="/pages/learn/hub/systems.svg?no-inline" alt="" width="200" height="220" />
             <div>
               <h2>System Design</h2>
-              <p>Four courses on architecture, design patterns, and object-oriented design interviews.</p>
+              <p>Four courses on architecture and object-oriented design.</p>
             </div>
-            <span class="arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a class="resource" href="/books/" id="books">
+          <a class="entry" href="https://zerodha.com/varsity/">
+            <img src="/pages/learn/hub/finance.svg?no-inline" alt="" width="200" height="220" />
             <div>
-              <h2>Books</h2>
-              <p>Browse chapter-by-chapter summaries and pick up where you left off.</p>
+              <h2>Finance</h2>
+              <p>Learn to invest with Zerodha Varsity.</p>
             </div>
-            <span class="arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a class="resource" href="/quotes/">
+          <a class="entry" href="/kannada/">
+            <img src="/pages/learn/hub/kannada.svg?no-inline" alt="" width="200" height="220" />
+            <div>
+              <h2>Kannada</h2>
+              <p>Spoken Kannada lessons, audio and review cards.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="/quotes/">
+            <img src="/pages/learn/hub/quotes.svg?no-inline" alt="" width="200" height="220" />
             <div>
               <h2>Quotes</h2>
-              <p>Read the quote of the day or browse the collection by section.</p>
+              <p>Read today’s quote or browse by category.</p>
             </div>
-            <span class="arrow" aria-hidden="true">→</span>
           </a>
         </li>
       </ul>

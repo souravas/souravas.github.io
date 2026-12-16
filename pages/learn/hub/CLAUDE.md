@@ -1,7 +1,8 @@
 # /hope
 
 - Add, reorder, or update the learning links and short descriptions in [index.html](index.html). Use public URLs for the study pages so their routes can stay the same when their source folders move.
-- The Books card opens [the library](../books/CLAUDE.md) at /books. Its categories and filters live there.
+- Finance opens Zerodha Varsity. The Books link in the header opens [the library](../books/CLAUDE.md) at /books.
+- The illustrated links share [directory.css](../directory.css) with System Design. Keep `?no-inline` on the SVG covers so Vite emits files the page's CSP allows and the service worker can cache.
 - [style.css](style.css) uses the shared personal-page styles. [main.js](main.js) loads the shared Settings dialog, which saves appearance under `learn-settings` (every Learn page shares it), and registers the service worker for `/hope` in production. The former `/learn` redirects here.
 - The Continue group at the top is hidden until a book or a course has been left unfinished. [shared/resume.js](../../../shared/resume.js), inlined at `<!--resume-->` straight after it so the page never shifts, fills it with the one read last.
 - The Hope key in the Learn group on [/start](../../launchers/start/CLAUDE.md) opens this page. The `l` shortcut in Start's prompt opens Spoken Kannada directly.

@@ -24,32 +24,24 @@
   <script type="module" src="/pages/learn/systemdesign/hub.js"></script>
 </head>
 <body>
-  <div class="hub">
-    <header class="hub-nav">
-      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
-      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
-    </header>
+  <header class="page-nav">
+    <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <a class="back" href="/hope/">Hope</a>
+    <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
+  </header>
 
-    <main class="hub-main">
-      <div class="intro">
-        <h1>System Design</h1>
-        <p>Course notes on architecture, design patterns, and interview problems.</p>
-        <div class="schematic" aria-hidden="true">
-          <div class="schematic-network">
-            <span class="schematic-node"></span>
-            <span class="schematic-node"></span>
-            <span class="schematic-node"></span>
-            <span class="schematic-node"></span>
-            <span class="schematic-center"></span>
-          </div>
-        </div>
-      </div>
-      <nav class="course-directory" id="courses" aria-label="Courses">
-        <!--courses-->
-      </nav>
-      <!--resume-->
-    </main>
-  </div>
+  <main>
+    <h1>
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="m1 7 11-5 11 5-11 5zM1 12l3-1.4 8 3.7 8-3.7 3 1.4-11 5zM1 17l3-1.4 8 3.7 8-3.7 3 1.4-11 5z"/>
+      </svg>
+      System Design
+    </h1>
+    <nav id="courses" aria-label="Courses">
+      <!--courses-->
+    </nav>
+    <!--resume-->
+  </main>
 
   <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+  <path fill="#b6a4f2" d="M0 0h220v220H0z"/>
+  <g transform="translate(38 28)">
+    <g id="unit">
+      <path fill="#282044" d="M0 0h48A48 48 0 0 1 0 48z"/>
+      <path fill="#fff0cf" d="M0 0h24A24 24 0 0 1 0 24z"/>
+    </g>
+    <g id="petal">
+      <path fill="#f66541" d="M48 0a48 48 0 0 0 48 48H48zM96 0H48a48 48 0 0 0 48 48z" fill-rule="evenodd"/>
+      <circle cx="72" cy="24" r="11" fill="#242145"/>
+    </g>
+    <use href="#unit" transform="translate(144) rotate(90)"/>
+    <use href="#petal" transform="translate(144) rotate(90)"/>
+    <use href="#unit" transform="translate(144 144) rotate(180)"/>
+    <use href="#petal" transform="translate(144 144) rotate(180)"/>
+    <use href="#unit" transform="translate(0 144) rotate(270)"/>
+    <use href="#petal" transform="translate(0 144) rotate(270)"/>
+    <path fill="#ffca53" d="M48 48h48v48H48z"/>
+    <path fill="#292046" d="M48 48q24 0 24 24-24 0-24-24m48 0q0 24-24 24 0-24 24-24m0 48q-24 0-24-24 24 0 24 24m-48 0q0-24 24-24 0 24-24 24"/>
+  </g>
+</svg>

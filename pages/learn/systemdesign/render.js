@@ -9,13 +9,13 @@ const COURSE_GROUPS = [
         path: 'systemdesign/mastery',
         file: 'note.md',
         title: 'System Design Mastery',
-        description: 'Architecture, scalability, and distributed systems through worked designs.',
+        description: 'Design a URL shortener and explore how distributed systems scale.',
       },
       {
         path: 'systemdesign/beginners',
         file: 'beginners/Neetcode System Design for Beginners.md',
         title: 'System Design for Beginners',
-        description: 'Start with how computers work, then cover networks, APIs, caches, and storage.',
+        description: 'Follow a request through networks, APIs, caches and storage.',
       },
     ],
   },
@@ -26,13 +26,13 @@ const COURSE_GROUPS = [
         path: 'systemdesign/design-patterns',
         file: 'design-patterns/NeetCode Object-Oriented Design Patterns.md',
         title: 'Object-Oriented Design Patterns',
-        description: 'Learn seventeen design patterns through UML, Python examples, and trade-offs.',
+        description: 'Compare 17 design patterns with UML diagrams and Python examples.',
       },
       {
         path: 'systemdesign/ood-interview',
         file: 'ood-interview/NeetCode Object-Oriented Design Interview.md',
         title: 'Object-Oriented Design Interview',
-        description: 'Work through ten interview problems, including Connect Four, elevator scheduling, chess, and an LRU cache.',
+        description: 'Solve 10 interview problems, from chess to elevator scheduling.',
       },
     ],
   },
@@ -55,13 +55,13 @@ export function renderCourseList(timeOf) {
 function renderCourseLink({ path, title, description }, time) {
   return `
     <li>
-      <a class="course-link" href="/${path}/">
+      <a class="entry" href="/${path}/">
+        <img src="/pages/learn/${path}/cover.svg?no-inline" alt="" width="220" height="200" />
         <div class="course-info">
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(description)}</p>
           <p class="course-time">${escapeHtml(time)}<span class="read" data-read="/${path}/"></span></p>
         </div>
-        <span class="course-arrow" aria-hidden="true">→</span>
       </a>
     </li>`
 }

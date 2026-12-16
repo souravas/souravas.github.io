@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+  <path fill="#81cfc6" d="M0 0h220v220H0z"/>
+  <circle cx="106" cy="99" r="81" fill="#aff0d0"/>
+  <circle cx="148" cy="55" r="30" fill="#fff3ba"/>
+  <path fill="#4ca6a3" d="M0 121l20-11V88l23-11 19 10v-9l109-7 15-7 15 6v22l19-9v120H0z"/>
+  <g id="tower">
+    <path fill="#12344c" d="m58 49 35-17 35 17v181H58z"/>
+    <path fill="#237081" d="m58 49 35 17v164H58z"/>
+    <path fill="#fff9cd" d="m58 49 35-17 35 17-35 17z"/>
+    <path fill="#f48650" d="m74 49 19-9 19 9-19 9z"/>
+    <path stroke="#16374a" stroke-width="3" d="M65 58v160m7-157v157m7-154v154m7-150v150"/>
+    <path stroke="#ffe3a3" stroke-width="3" stroke-dasharray="5 6" d="M100 68v148m7-151v132m7-135v124m7-127v136"/>
+  </g>
+  <use href="#tower" x="-55" y="64"/>
+  <use href="#tower" x="72" y="58"/>
+  <use href="#tower" x="9" y="101"/>
+  <path d="M93 49V17M38 113V81m127 26V75m-63 75v-32" stroke="#16374a" stroke-width="2"/>
+  <path d="M38 81V55L93 28l72 35v12m-63 43V92l63-29" fill="none" stroke="#16374a" stroke-width="2" stroke-dasharray="4 4"/>
+  <g fill="#ff7649" stroke="#15394a" stroke-width="2">
+    <circle cx="93" cy="17" r="5"/><circle cx="38" cy="81" r="5"/>
+    <circle cx="165" cy="75" r="5"/><circle cx="102" cy="118" r="5"/>
+  </g>
+</svg>
