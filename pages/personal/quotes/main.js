@@ -10,8 +10,9 @@
 // pool. Choosing a section shows its quote of the day, and the choice is
 // saved under "quotes" (by name, so it survives a reordered note) for
 // the next visit. A day's quote still on screen at midnight gives way to
-// the next day's. Every quote, by section, is in the list at the foot.
+// the next day's. The searchable directory below has its own selection.
 import "../../../shared/theme-dialog.js";
+import { directory, createSearch } from "./browse.js";
 
 const { sections, quotes, dayOf, pool, ofDay, paint } = self.quotes;
 const stage = document.getElementById("stage");
@@ -68,7 +69,7 @@ select.addEventListener("change", () => {
 
 document.addEventListener("keydown", (event) => {
   if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target.closest?.("a, button, input, select, summary, textarea, dialog")) return;
+  if (event.target.closest?.("a, button, input, select, textarea, dialog, #browse")) return;
   if (stage.getBoundingClientRect().bottom <= 0) return;
   if (event.key === " " || event.key === "ArrowRight") {
     event.preventDefault();
@@ -110,33 +111,126 @@ checkDay();
 window.addEventListener("pageshow", checkDay);
 document.addEventListener("visibilitychange", checkDay);
 
-// Every quote, by section, for reading through or finding one.
-const all = document.getElementById("all");
-all.append(...sections.map((name, s) => {
-  const part = document.createElement("section");
-  const heading = document.createElement("h2");
-  const count = document.createElement("span");
-  const list = document.createElement("ul");
-  count.className = "count";
-  count.textContent = pool(s).length;
-  heading.append(name, " ", count);
-  list.setAttribute("role", "list");
-  list.append(...pool(s).map((index) => {
-    const [words, by] = quotes[index];
-    const item = document.createElement("li");
-    const quote = document.createElement("blockquote");
-    const text = document.createElement("p");
-    const who = document.createElement("p");
-    text.textContent = words;
-    who.className = "by";
-    who.textContent = by;
-    quote.append(text);
-    item.append(quote, who);
-    return item;
-  }));
-  part.append(heading, list);
-  return part;
-}));
+// Browsing never changes the saved pool for Today and Another.
+const browse = document.getElementById("browse");
+const title = document.getElementById("browse-title");
+const count = document.getElementById("count");
+const categories = document.getElementById("categories");
+const search = document.getElementById("search");
+const hint = search.placeholder;
+const searchLabel = search.getAttribute("aria-label");
+const directoryList = document.getElementById("directory");
+const results = document.getElementById("results");
+const empty = document.getElementById("empty");
+const pages = document.getElementById("pages");
+const previous = document.getElementById("previous");
+const next = document.getElementById("next");
+const position = document.getElementById("position");
+const find = createSearch(sections, quotes);
+const pageSize = 10;
+
+let category = -1;
+let matches = [];
+let page = 0;
+let opener;
+
+function result([words, by, s]) {
+  const item = document.createElement("li");
+  const quote = document.createElement("blockquote");
+  const who = document.createElement("p");
+  quote.textContent = words;
+  who.textContent = by;
+  if (category < 0) {
+    const source = document.createElement("span");
+    source.textContent = ` · ${sections[s]}`;
+    who.append(source);
+  }
+  item.append(quote, who);
+  return item;
+}
+
+function showPage(number) {
+  page = number;
+  const start = page * pageSize;
+  const end = Math.min(start + pageSize, matches.length);
+  results.replaceChildren(...matches.slice(start, end).map(result));
+  pages.hidden = matches.length <= pageSize;
+  previous.disabled = page === 0;
+  next.disabled = end === matches.length;
+  position.textContent = `${start + 1}–${end} of ${matches.length}`;
+}
+
+function refresh() {
+  const browsing = category === -1 && !search.value.trim();
+  title.textContent = category < 0 ? "Browse" : sections[category];
+  search.placeholder = category < 0 ? hint : "Search this category";
+  search.setAttribute("aria-label", category < 0 ? searchLabel : "Search this category");
+  categories.hidden = category < 0;
+  directoryList.hidden = !browsing;
+  results.hidden = browsing;
+  matches = browsing ? [] : find(search.value, category);
+  const total = browsing ? quotes.length : matches.length;
+  count.textContent = total === 1 ? "1 quote" : `${total} quotes`;
+  empty.hidden = total > 0;
+  showPage(0);
+}
+
+function readFromTop() {
+  title.focus({ preventScroll: true });
+  browse.scrollIntoView();
+}
+
+for (const [group, names] of directory(sections)) {
+  const heading = document.createElement("h3");
+  heading.textContent = group;
+  const links = document.createElement("div");
+  links.className = "categories";
+  for (const name of names) {
+    const s = sections.indexOf(name);
+    const button = document.createElement("button");
+    const size = document.createElement("span");
+    button.type = "button";
+    size.textContent = pool(s).length;
+    const label = name.replace(/^(On|From) /, "");
+    button.append(label[0].toUpperCase() + label.slice(1), size);
+    button.addEventListener("click", () => {
+      opener = button;
+      category = s;
+      refresh();
+      readFromTop();
+    });
+    links.append(button);
+  }
+  directoryList.append(heading, links);
+}
+
+categories.addEventListener("click", () => {
+  category = -1;
+  search.value = "";
+  refresh();
+  opener.focus({ preventScroll: true });
+  opener.scrollIntoView({ block: "center" });
+});
+search.addEventListener("input", () => {
+  refresh();
+  // A search started in the sticky header halfway down the directory
+  // should still show the first match.
+  if (browse.getBoundingClientRect().top < 0) browse.scrollIntoView();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  search.value = "";
+  refresh();
+  search.focus();
+});
+previous.addEventListener("click", () => {
+  showPage(page - 1);
+  readFromTop();
+});
+next.addEventListener("click", () => {
+  showPage(page + 1);
+  readFromTop();
+});
+refresh();
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/quotes" }).catch(() => {});

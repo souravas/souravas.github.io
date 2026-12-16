@@ -10,7 +10,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
   <title>Quotes</title>
-  <meta name="description" content="A quote a day from a collection kept by section, another at a tap, and every quote below." />
+  <meta name="description" content="A quote a day, another at a tap. Browse by category or search for a quote, author or source." />
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
@@ -30,6 +30,7 @@
       <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
       <div class="title-row">
         <h1>Quotes</h1>
+        <a class="browse-link" href="#browse">Browse <span aria-hidden="true">↓</span></a>
         <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
       </div>
     </header>
@@ -45,7 +46,8 @@
 
     <div class="controls">
       <div class="pick">
-        <select id="section" aria-label="Quotes from">
+        <label for="section">Daily</label>
+        <select id="section">
           <option value="">All quotes (<!--count-->)</option>
           <!--sections-->
         </select>
@@ -57,10 +59,29 @@
     </div>
     <!--quotes-->
 
-    <details class="all">
-      <summary>All <!--count--> quotes</summary>
-      <div class="all-list" id="all"></div>
-    </details>
+    <section id="browse" aria-labelledby="browse-title">
+      <div class="browse-head">
+        <div class="title-row">
+          <h2 id="browse-title" tabindex="-1">Browse</h2>
+          <button id="categories" type="button" hidden>All categories</button>
+          <span id="count" role="status"><!--count--> quotes</span>
+        </div>
+        <label class="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <input id="search" type="search" aria-label="Search quotes, authors or categories" placeholder="Quote, author or category" autocomplete="off" />
+        </label>
+      </div>
+      <div id="directory"></div>
+      <ul id="results" role="list" hidden></ul>
+      <p id="empty" hidden>No quotes found. <button id="clear" type="button">Clear search</button></p>
+      <nav id="pages" aria-label="Quote results" hidden>
+        <button class="action" id="previous" type="button">Previous</button>
+        <span id="position"></span>
+        <button class="action" id="next" type="button">Next</button>
+      </nav>
+    </section>
   </main>
   <script type="module" src="/pages/personal/quotes/main.js"></script>
   <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
