@@ -18,7 +18,7 @@ import { openTabs, visitCandidate } from "./launch.js";
    where the query has to start a word: its site's name ("gemini" finds
    AI) or another word in the address, including the sites a page
    opens ("kite" finds Invest). The hidden list after the groups
-   keeps Books, Quotes and Spoken Kannada searchable.
+   keeps Books, Quotes and Kannada searchable.
    An alias, a space and a query ("y lofi") opens that link's
    data-search, a URL with %s where the query goes. A data-search-<alias>
    attribute can supply a URL for a specific alias. Candidates are that

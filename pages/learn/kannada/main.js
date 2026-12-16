@@ -22,7 +22,8 @@ import { initToday } from "./today.js";
   if (!bar || !strip || !button || !jump || !label) return;
 
   const parts = [...document.querySelectorAll(".part > h2[id]")];
-  const lessons = [...document.querySelectorAll(".lesson > h3[id]")];
+  // The index and the ending sheet have no current lesson.
+  const lessonsByPart = new Map(parts.map((part) => [part, [...part.parentElement.querySelectorAll(".lesson > h3[id]")]]));
   const links = new Map([...strip.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
   const chips = new Map([...jump.querySelectorAll("ol a")].map((a) => [a.hash.slice(1), a]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,7 +55,7 @@ import { initToday } from "./today.js";
     const nextPart = today ? null : lastAbove(parts, line);
     const nextLesson = today
       ? document.getElementById(`lesson-${root.dataset.viewing}`)
-      : lastAbove(lessons, line, (heading) => heading.parentElement);
+      : lastAbove(lessonsByPart.get(nextPart) ?? [], line, (heading) => heading.parentElement);
     if (nextPart !== part) {
       links.get(part?.id)?.removeAttribute("aria-current");
       part = nextPart;

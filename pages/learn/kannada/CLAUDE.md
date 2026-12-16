@@ -1,6 +1,7 @@
 # /kannada
 
 - The course content lives in [note.md](note.md).
+- The Lesson Index groups the lessons by level and topic. Keep each lesson number and each listening link (`#lesson-N-listen`) in its topic row, with each checkpoint on a row of its own. The Ending Sheet follows the final checkpoint.
 - Settings beside the Start link opens the shared theme picker. The page keeps its appearance in `learn-settings`, which every Learn page shares, and lesson progress in `kannada`.
 - **Course scope**: 89 lessons in speaking and listening, with oral checkpoints at 33, 69 and 89. Examples and cards use English-letter pronunciation cues. Beginner lessons (1–32) put look-up tables and extra examples under a `> [!later]- For later` fold and give a short English/Kannada table in `[!say]`. Later teaching lessons use a prose `[!say] Try it aloud` prompt. Today reads both forms directly from the lesson. Checkpoints include solo tasks, folded model answers and targeted review links.
 - **Listening**: a lesson’s `[!listen]` callout contains a question, a standalone `[Play name](audio/name.mp3)` link and a nested folded transcript with pronunciation cues, English meanings and feedback. Keep one listening callout per participating lesson. Today links to the latest one at or before the current lesson. The renderer gives it the stable anchor `lesson-N-listen` and emits a native audio player. Vite bundles the MP3s from [audio/](audio/) and the service worker caches them with the page, including byte-range playback. Learners can complete the routine on this site alone.

@@ -16,7 +16,7 @@ const LESSON_HEADING = /^Lesson (\d+) — (.+)$/
 // which is set in the mono face (it tells the I of iddIra from an l)
 // and hidden by the Cover button.
 const ENGLISH_COLUMNS = new Set([
-  'Meaning', 'What it means', 'Word for word', 'Use', 'Run', 'Who', 'What changes',
+  'Meaning', 'What it means', 'Word for word', 'Use', 'Topic', 'Listen', 'Who', 'What changes',
   'What happened', 'Which one this note uses', 'Sound', 'Speaker', 'Case', 'Level',
   'Time', 'Register', 'Language', 'Order', 'Follows', 'Formula', 'Number', 'Letter',
   'Lesson', 'Lessons',
@@ -475,7 +475,8 @@ function lessonLinks(text, ctx) {
   const links = []
   for (const [all, target, alias, n] of text.matchAll(/\[\[#([^\]|]+)\|([^\]]+)\]\]|\b(\d+)\b/g)) {
     const id = target ? headingId(target, ctx) : ctx.lessons.has(Number(n)) && `lesson-${n}`
-    links.push(id ? `<a class="chip" href="#${id}">${escapeHtml(alias ?? n)}</a>` : escapeHtml(alias ?? all))
+    const label = escapeHtml(target ?? `Lesson ${n} — ${ctx.lessons.get(Number(n))}`)
+    links.push(id ? `<a class="chip" href="#${id}" aria-label="${label}" title="${label}">${escapeHtml(alias ?? n)}</a>` : escapeHtml(alias ?? all))
   }
   return links.length ? `<span class="chips">${links.join('')}</span>` : inline(text, ctx)
 }
@@ -565,8 +566,8 @@ function renderJump(parts) {
 
 /* ---------- The note ----------
    Each top-level heading opens a <section class="part">, each lesson a
-   <section class="lesson">, and each other second-level heading (the
-   Ending Sheet's two halves) a <section class="sub">. */
+   <section class="lesson">, and each other second-level heading a
+   <section class="sub">. */
 export function renderNote(markdown, { warn = () => {} } = {}) {
   const text = markdown.replace(/\r\n?/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '')
   const blocks = parseBlocks(text.split('\n'))
@@ -574,7 +575,7 @@ export function renderNote(markdown, { warn = () => {} } = {}) {
   const { byText, parts } = assignIds(blocks)
   const ctx = {
     ids: byText,
-    lessons: new Set(parts.flatMap((part) => part.lessons.map((l) => l.n))),
+    lessons: new Map(parts.flatMap((part) => part.lessons.map((l) => [l.n, l.title]))),
     lexicon: collectKannada(blocks),
     warn,
     // Where the renderer is: the lesson, the subheading inside it, and

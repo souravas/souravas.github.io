@@ -10,23 +10,28 @@ created: 2026-08-19
 
 # Overview
 
-Start with Lesson 1 to practise everyday spoken Kannada in Bengaluru. Each listening exercise gives you a question to answer aloud. Play the clip, try your answer, then check it against the model.
+Start with Lesson 1 to practise everyday Kannada in Bengaluru. You’ll listen for the difference between `haalu` (milk) and `haaLu` (ruined), then learn how to ask someone to repeat what they said.
 
-- **Beginner, Lessons 1 to 33.** Introduce yourself, understand a price, ask for directions and talk about yesterday and tomorrow.
-- **Intermediate, Lessons 34 to 69.** Handle a purchase, a phone call or a change of plan. Practise asking for clarification when a reply comes too fast.
-- **Advanced, Lessons 70 to 89.** Follow connected speech, retell what someone said and explain an event in your own words.
+- **[[#Beginner lessons|Beginner]]** · Introduce yourself, understand a price and ask for directions. Try meeting a new neighbour in Lesson 33.
+- **[[#Intermediate lessons|Intermediate]]** · Make a phone call and ask for clarification when a reply comes too fast. Try buying fruit and checking the bill in Lesson 69.
+- **[[#Advanced lessons|Advanced]]** · Follow a conversation and report what someone said. Retell a change of plan in Lesson 89.
 
-The examples use English letters as pronunciation cues. When someone hands you something, you might hear `tagOLi` (here you go). Say it yourself as you pass something back.
+For daily practice, follow the [[#Daily Routine|twenty-minute routine]]. To review a particular topic or replay a recording, use the [[#Lesson Index|lesson index]].
 
 # Pronunciation guide
 
-The English-letter spelling keeps the same case anywhere in a sentence. A word like `Enu` (what) starts with a capital even in the middle of a line because its vowel is long. Names and English words keep their usual capitals.
+The examples use English letters to show how Kannada sounds. Capitals keep their meaning anywhere in a sentence, so `Enu` (what) starts with a long vowel even in the middle of a line.
 
-A capital `L`, `D`, `T` or `N` inside a word is retroflex. A capital `E`, `I` or `O` is a long vowel, and so is a doubled `aa`, `ee` or `oo` — `I` and `ee` are the same sound. So `naaLe`, `koDi`, `enTu`, `hEge` and `iddIra` are not typos. Lesson 1 has the whole set. Names keep their usual English spelling, which hides two sounds you will say every day: Kannada is said `kannaDa`, with a retroflex `D`, and Bengaluru is said `bengaLooru`, with a retroflex `L` and a long `oo`.
+- **Curled tongue.** Curl the tip of your tongue back for `L`, `D`, `T` and `N`, as in `naaLe`, `koDi` and `enTu`.
+- **Long vowels.** Hold `E`, `I`, `O`, `aa`, `ee` and `oo` for twice as long. The `I` in `iddIra` sounds like the `ee` in `neeru`.
+- **Doubled consonants.** Hold the consonant longer in `katte` (donkey) than in `kate` (story).
+- **Names.** Names keep their English spelling. Say Kannada as `kannaDa` and Bengaluru as `bengaLooru`.
 
 A hyphen inside a Kannada word marks the join between a root and an ending — `maaD-taa iddEne`, `mane-ge`, `ell-inda`. Say the parts together. Where a vowel meets a vowel at the join, a `y` slides in to bridge it, so `mane-alli` sounds like `maneyalli`. After a final `a` the bridge is usually a `d`, and this note writes that one in — `baNNa-dalli`, said `baNNadalli` — because nothing in the sound predicts it.
 
-Three pairs of endings mean the same thing, and you will meet both halves of each pair.
+## Endings you may hear
+
+When you reach the verb lessons, listen for these shorter forms. The [[#Ending Sheet|ending sheet]] lists the meanings and links back to each lesson.
 
 |Form|Also said as|Which one this note uses|
 |---|---|---|
@@ -45,124 +50,71 @@ Allow about twenty minutes. A short session can be one review, one listening que
 3. **Listen.** Play the clip in the daily plan with the transcript closed. Answer the question, open the transcript to check, then replay the part you missed. Begin with [[#Lesson 1 — Sounds That Change the Meaning|the sounds in Lesson 1]].
 4. **Speak.** Take one side of an exchange. Say your reply during a pause, then play the model. Change one detail so the reply is true for you. You can also try it with someone.
 
-A longer lesson, such as 12, 29 or 37, can take two days. If you miss a day, start again with the review. Mark each lesson done when you finish it.
+Give yourself two days for Lessons 12, 29 and 37 if you need them. Mark each lesson done when you finish it. If you miss a day, start again with the review.
 
-At each checkpoint, try the speaking task before opening its model answer. The review links there point back to the lesson for each skill.
+At the checkpoints in Lessons 33, 69 and 89, try the speaking task before opening its model answer. Follow the review links for any part you found difficult.
 
 # Lesson Index
 
-Lessons run in order, one a day, and every number below is a link to its lesson, so today's, yesterday's and last week's are each one click away. The runs are for the other question — you have a topic and you want the lesson that holds it.
+Choose a number to open a lesson or a recording title to go straight to the listening question. Each level ends with a speaking checkpoint.
 
-|Lessons|Run|
-|---|---|
-|[[#Lesson 1 — Sounds That Change the Meaning\|1]] · [[#Lesson 2 — Word Order and the Missing Verb\|2]]|The sounds, and word order|
-|[[#Lesson 3 — Greetings\|3]] · [[#Lesson 4 — Yes, No, Please and Sorry\|4]] · [[#Lesson 5 — Parts of the Day and Days Around Today\|5]]|Greetings, yes and no, parts of the day|
-|[[#Lesson 6 — Pronouns, Far and Near\|6]] · [[#Lesson 7 — Plurals\|7]] · [[#Lesson 8 — Possessives\|8]] · [[#Lesson 9 — The Possessive Formula Sheet\|9]]|Pronouns, plurals, possessives, the formula sheet|
-|[[#Lesson 10 — Introduce Yourself\|10]] · [[#Lesson 11 — Family and Kinship\|11]]|Introduce yourself, family and kinship|
-|[[#Lesson 12 — Numbers 1 to 100\|12]] · [[#Lesson 13 — Hundreds, Thousands and Money\|13]]|Numbers and money|
-|[[#Lesson 14 — Commands and Requests\|14]] · [[#Lesson 15 — Root Verbs\|15]] · [[#Lesson 16 — The maaDi Trick\|16]]|Commands, the root verbs, the maaDi trick|
-|[[#Lesson 17 — The Verb Iru\|17]] · [[#Lesson 18 — Present Continuous\|18]] · [[#Lesson 19 — Present Continuous for Every Pronoun\|19]] · [[#Lesson 20 — Story, Geeta Explains That She Is Busy\|20]] · [[#Lesson 21 — Story, Sunita Says What Her Family Is Doing\|21]]|Iru, present continuous, two stories|
-|[[#Lesson 22 — Habitual and Future\|22]] · [[#Lesson 23 — Habitual and Future for Every Pronoun\|23]] · [[#Lesson 24 — Story, a Day in the Life of Geeta\|24]] · [[#Lesson 25 — Story, Raj Will Go to Agra Tomorrow\|25]]|Habitual and future, two stories|
-|[[#Lesson 26 — Past Tense\|26]] · [[#Lesson 27 — Past Tense for Every Pronoun\|27]] · [[#Lesson 28 — Story, Murthy Says What His Family Did Yesterday\|28]] · [[#Lesson 29 — All Three Tenses Side by Side\|29]]|Past tense, one story, all three tenses side by side|
-|[[#Lesson 30 — Yes and No Questions\|30]] · [[#Lesson 31 — Question Words\|31]]|The two ways to ask a question|
-|[[#Lesson 32 — Directions\|32]] · [[#Lesson 33 — Beginner Checkpoint\|33]]|Directions, and the Beginner checkpoint|
-|[[#Lesson 34 — Negation, the Three Noes\|34]] · [[#Lesson 35 — Noun Cases\|35]] · [[#Lesson 36 — Postpositions\|36]] · [[#Lesson 37 — Pronouns in Every Case\|37]]|Negation, noun cases, postpositions, pronouns in every case|
-|[[#Lesson 38 — Wants, Likes and Knowledge\|38]] · [[#Lesson 39 — Can, May and Must\|39]] · [[#Lesson 40 — Conditionals\|40]]|Wants and likes, can and must, conditionals|
-|[[#Lesson 41 — Joining Sentences\|41]] · [[#Lesson 42 — Reported Speech with Anta\|42]] · [[#Lesson 43 — Chained Verbs\|43]] · [[#Lesson 44 — Verbal Nouns and the to Form\|44]]|Joining sentences, anta, chained verbs, verbal nouns|
-|[[#Lesson 45 — Describing with a Verb\|45]] · [[#Lesson 46 — The KoLLu Ending\|46]] · [[#Lesson 47 — Perfect and Past Continuous\|47]] · [[#Lesson 48 — Comparatives\|48]]|Describing with a verb, koLLu, perfect and past continuous, comparatives|
-|[[#Lesson 49 — Colours\|49]] · [[#Lesson 50 — Fruits\|50]] · [[#Lesson 51 — Vegetables\|51]] · [[#Lesson 52 — Food Items\|52]] · [[#Lesson 53 — Animals\|53]] · [[#Lesson 54 — Parts of the Body\|54]] · [[#Lesson 55 — Adjectives\|55]] · [[#Lesson 56 — Days, Months and Seasons\|56]] · [[#Lesson 57 — Clock Time\|57]]|The word lists, colours through the clock|
-|[[#Lesson 58 — Market Kannada\|58]] · [[#Lesson 59 — Conversation, the Saree Shop\|59]] · [[#Lesson 60 — Autos and Directions\|60]] · [[#Lesson 61 — Conversation, a Trip to Hampi\|61]] · [[#Lesson 62 — Restaurant and Food\|62]] · [[#Lesson 63 — Office Kannada\|63]] · [[#Lesson 64 — Health and the Doctor\|64]] · [[#Lesson 65 — Phone Calls\|65]]|Market, saree shop, autos, Hampi, restaurant, office, doctor, phone|
-|[[#Lesson 66 — Politeness and Registers\|66]] · [[#Lesson 67 — Small Words and Fillers\|67]] · [[#Lesson 68 — Hearing Fast Speech\|68]] · [[#Lesson 69 — Revision and Self Test\|69]]|Politeness, fillers, fast speech, the Intermediate test|
-|[[#Lesson 70 — Compound Verbs with BiDu\|70]] · [[#Lesson 71 — Two More Helper Verbs\|71]] · [[#Lesson 72 — Motion Verbs as Helpers\|72]]|The five helper verbs|
-|[[#Lesson 73 — Time Clauses\|73]] · [[#Lesson 74 — Even If and Even Though\|74]] · [[#Lesson 75 — Emphasis Endings\|75]]|Time clauses, even if, the emphasis endings|
-|[[#Lesson 76 — Echo Words and Doubling\|76]] · [[#Lesson 77 — Sound Words with Anta\|77]] · [[#Lesson 78 — The Rest of Anta\|78]]|Echo words, sound words, the rest of anta|
-|[[#Lesson 79 — Asking Without Asking\|79]] · [[#Lesson 80 — Agreeing and Disagreeing\|80]] · [[#Lesson 81 — Opinions and Guesses\|81]] · [[#Lesson 82 — Complaint and Feeling\|82]]|Asking, agreeing, opinions, complaint|
-|[[#Lesson 83 — Telling a Story in the Past\|83]] · [[#Lesson 84 — Bangalore Code-Mixing\|84]] · [[#Lesson 85 — Everyday Idioms\|85]] · [[#Lesson 86 — Proverbs You Will Hear\|86]]|Telling a story, code-mixing, idioms, proverbs|
-|[[#Lesson 87 — Registers You Will Hear\|87]] · [[#Lesson 88 — Listening to a Change of Plan\|88]] · [[#Lesson 89 — Decoding Drill and Final Test\|89]]|Registers, listening to a conversation, the final test|
+[[#Beginner lessons|Beginner]] · [[#Intermediate lessons|Intermediate]] · [[#Advanced lessons|Advanced]] · [[#Ending Sheet|Ending sheet]]
 
-# Ending Sheet
+## Beginner lessons
 
-Skip this on the first pass. Come back to it when you have an ending in your ear and no idea which lesson taught it. Most examples use `maaDu`, do, so the endings line up against each other. The person endings for all three tenses are one table in Lesson 29 and are not repeated here.
+|Lessons|Topic|Listen|
+|---|---|---|
+|[[#Lesson 1 — Sounds That Change the Meaning\|1]] · [[#Lesson 2 — Word Order and the Missing Verb\|2]]|Sounds and word order|[Milk or village?](#lesson-1-listen)|
+|[[#Lesson 3 — Greetings\|3]] · [[#Lesson 4 — Yes, No, Please and Sorry\|4]] · [[#Lesson 5 — Parts of the Day and Days Around Today\|5]]|Greetings, polite replies and time of day||
+|[[#Lesson 6 — Pronouns, Far and Near\|6]] · [[#Lesson 7 — Plurals\|7]]|Pronouns and plurals||
+|[[#Lesson 8 — Possessives\|8]] · [[#Lesson 9 — The Possessive Formula Sheet\|9]]|Saying who owns what|[Whose book?](#lesson-8-listen)|
+|[[#Lesson 10 — Introduce Yourself\|10]] · [[#Lesson 11 — Family and Kinship\|11]]|Introducing yourself and your family||
+|[[#Lesson 12 — Numbers 1 to 100\|12]] · [[#Lesson 13 — Hundreds, Thousands and Money\|13]]|Numbers and prices|[Catch the number](#lesson-13-listen)|
+|[[#Lesson 14 — Commands and Requests\|14]] · [[#Lesson 15 — Root Verbs\|15]] · [[#Lesson 16 — The maaDi Trick\|16]]|Commands and polite requests|[A glass of water](#lesson-15-listen)|
+|[[#Lesson 17 — The Verb Iru\|17]] · [[#Lesson 18 — Present Continuous\|18]] · [[#Lesson 19 — Present Continuous for Every Pronoun\|19]]|Describing what’s happening now||
+|[[#Lesson 20 — Story, Geeta Explains That She Is Busy\|20]] · [[#Lesson 21 — Story, Sunita Says What Her Family Is Doing\|21]]|Stories about work and family||
+|[[#Lesson 22 — Habitual and Future\|22]] · [[#Lesson 23 — Habitual and Future for Every Pronoun\|23]] · [[#Lesson 24 — Story, a Day in the Life of Geeta\|24]] · [[#Lesson 25 — Story, Raj Will Go to Agra Tomorrow\|25]]|Habits and future plans|[Today or tomorrow?](#lesson-22-listen)|
+|[[#Lesson 26 — Past Tense\|26]] · [[#Lesson 27 — Past Tense for Every Pronoun\|27]] · [[#Lesson 28 — Story, Murthy Says What His Family Did Yesterday\|28]]|Talking about yesterday||
+|[[#Lesson 29 — All Three Tenses Side by Side\|29]]|Comparing all three tenses|[One place, two tenses](#lesson-29-listen)|
+|[[#Lesson 30 — Yes and No Questions\|30]] · [[#Lesson 31 — Question Words\|31]] · [[#Lesson 32 — Directions\|32]]|Asking questions and finding your way||
+|[[#Lesson 33 — Beginner Checkpoint\|33]]|**Checkpoint** · Introduce yourself to a neighbour|[Meet a new neighbour](#lesson-33-listen)|
 
-## Verb Endings
+## Intermediate lessons
 
-|Ending|Meaning|Example|Lesson|
-|---|---|---|---|
-|the bare root|command, informal|maaDu|14|
-|`-i`|command, polite|maaDi|14|
-|`-O`|command, slang|maaDO|14|
-|`-bEDa`, `-bEDi`|do not|maaD-bEDi|14|
-|`-ri` on a plain command|softens it|hELri|14, 66|
-|`-taa` plus an iru form|happening right now|maaD-taa iddEne|18|
-|`-taa illa`|not happening right now|maaD-taa illa|18|
-|`-tEne`|habit, and the future|maaDtEne|22|
-|`-olla`|do not, will not|maaDolla|22|
-|`-ONa`|let us|hOgONa|4, 22|
-|`-de`|past|maaDde|26|
-|`-lilla`|did not|maaDlilla|26|
-|`-aa`|turns a sentence into a yes-or-no question|maaDdraa?|30|
-|`-bahudu`|may and might, never ability|maaD-bahudu|39, 81|
-|`-bEku`|must, should|maaD-bEku|39|
-|`-lE bEku`|have to, no way out|maaD-lE bEku|39|
-|`-bEkittu`|had to|hOg-bEkittu|47|
-|`-dre`|if|maaDidre|40|
-|`-adidre`|if not|maaDadidre|40|
-|`-droo`, `-aadroo`|even if, even though|hELidroo|74|
-|a chained form such as `maaDi` or `tindu`|and then|maaDi bande|43|
-|`-Odu`|the doing of it, as a noun|maaD-Odu|44|
-|`-Oke`|in order to|maaD-Oke|44|
-|`-Oke aagutte`|can, be able to|maaD-Oke aagutte|44|
-|`-ida`|the thing that was done|maaDida kelsa|45|
-|`-O`|the thing that does|hOgO bus|45|
-|`-taa iro`|the thing going on now|Od-taa iro pustaka|45|
-|`-ada`|the thing that did not happen|tinnada ooTa|45|
-|`-bEkaada`|the thing that has to happen|maaD-bEkaada kelsa|45|
-|`-kO`, `-koLLu`|done for yourself|maaDkO|46|
-|`koDu` behind a chained verb|done for somebody else|maaDi koDi|46|
-|a chained verb plus `iddEne`|done, and it still counts now|tindiddEne|47|
-|a chained verb plus `illa`|have not, not yet, and in speech did not|maaDilla|47|
-|`-taa` plus the past of iru|was doing|maaD-taa idde|47|
-|`biDu` behind a chained verb|all the way through|maaDi biTTe|70|
-|`haaku` behind a chained verb|offhand, done and dusted|maaDi haaki|71|
-|`iDu` behind a chained verb|done now, ready later|maaDi iDi|71|
-|`hOgu` behind a chained verb|away, or a state that tipped over|maretu hOytu|72|
-|`baa` behind a chained verb|toward the speaker|tagonDu banni|72|
-|`-Ovaaga`|when, while|barOvaaga|73|
-|`-idaaga`|when, once it has happened|bandaaga|73|
-|`-Oke munche`|before|hOgOke munche|73|
-|`-ida mEle`|after|maaDida mEle|73|
-|`-O tanaka`|until|barO tanaka|73|
-|`-ida takshaNa`|the moment that|banda takshaNa|73|
-|`anta`|closes a quote, names a thing, gives a reason|bartEne anta hELida|42, 78|
+|Lessons|Topic|Listen|
+|---|---|---|
+|[[#Lesson 34 — Negation, the Three Noes\|34]]|Three ways to say no||
+|[[#Lesson 35 — Noun Cases\|35]] · [[#Lesson 36 — Postpositions\|36]] · [[#Lesson 37 — Pronouns in Every Case\|37]]|Cases, postpositions and pronouns|[Find the shop](#lesson-36-listen)|
+|[[#Lesson 38 — Wants, Likes and Knowledge\|38]] · [[#Lesson 39 — Can, May and Must\|39]] · [[#Lesson 40 — Conditionals\|40]]|Wants, abilities, obligations and conditions||
+|[[#Lesson 41 — Joining Sentences\|41]] · [[#Lesson 42 — Reported Speech with Anta\|42]] · [[#Lesson 43 — Chained Verbs\|43]] · [[#Lesson 44 — Verbal Nouns and the to Form\|44]]|Joining actions and reporting speech|[Before leaving](#lesson-43-listen)|
+|[[#Lesson 45 — Describing with a Verb\|45]] · [[#Lesson 46 — The KoLLu Ending\|46]] · [[#Lesson 47 — Perfect and Past Continuous\|47]] · [[#Lesson 48 — Comparatives\|48]]|Descriptions, verb endings and comparisons||
+|[[#Lesson 49 — Colours\|49]] · [[#Lesson 50 — Fruits\|50]] · [[#Lesson 51 — Vegetables\|51]] · [[#Lesson 52 — Food Items\|52]]|Colours, fruit, vegetables and food|[At the fruit stall](#lesson-50-listen)|
+|[[#Lesson 53 — Animals\|53]] · [[#Lesson 54 — Parts of the Body\|54]] · [[#Lesson 55 — Adjectives\|55]]|Animals, body parts and adjectives||
+|[[#Lesson 56 — Days, Months and Seasons\|56]] · [[#Lesson 57 — Clock Time\|57]]|Dates, seasons and clock time|[Fix a time](#lesson-57-listen)|
+|[[#Lesson 58 — Market Kannada\|58]] · [[#Lesson 59 — Conversation, the Saree Shop\|59]]|Shopping at a market or saree shop||
+|[[#Lesson 60 — Autos and Directions\|60]] · [[#Lesson 61 — Conversation, a Trip to Hampi\|61]]|Taking an auto and planning a trip||
+|[[#Lesson 62 — Restaurant and Food\|62]] · [[#Lesson 63 — Office Kannada\|63]]|Eating out and talking at work||
+|[[#Lesson 64 — Health and the Doctor\|64]] · [[#Lesson 65 — Phone Calls\|65]]|Visiting a doctor and making calls|[At the clinic](#lesson-64-listen)|
+|[[#Lesson 66 — Politeness and Registers\|66]] · [[#Lesson 67 — Small Words and Fillers\|67]] · [[#Lesson 68 — Hearing Fast Speech\|68]]|Politeness, fillers and fast speech||
+|[[#Lesson 69 — Intermediate Checkpoint\|69]]|**Checkpoint** · Buy something and check the total|[Choose the right bus](#lesson-69-listen)|
 
-## Noun and Pronoun Endings
+## Advanced lessons
 
-|Ending|Meaning|Example|Lesson|
-|---|---|---|---|
-|`-gaLu`|plural, for things|pustakagaLu|7|
-|`-ru`|plural, for people|huDugaru|7|
-|`-du`|mine, yours, the standalone possessive|nannadu|8|
-|`-anE`|ordinal|modalanE|12|
-|`-annu`, `-anna`|marks the object|idanna|35|
-|`-ge`, `-ige`, `-kke`|to, and for|mane-ge|35|
-|`-a`|of|maneya baagilu|35|
-|`-inda`|from|mane-inda|35|
-|`-alli`|in, at|mane-alli|35|
-|`-aagi`|for, and it also makes an adverb|nanagaagi, chennaagi|9, 61|
-|`jote`|with|nanna jote|36|
-|`gOskara`|for|nana-gOskara|36|
-|`hattira`|near, and it is how you say have|nanna hattira|36|
-|`-inta` on the dative|than|adakkinta|48|
-|`-aadroo`|any, some|Enaadroo|74|
-|`-E`|that one exactly|naanE|75|
-|`-oo`|also, and doubled it is both|naanoo|75|
-|`-O`|or, and doubled it is whether or not; on a question word, some-|yaarO, bartaanO illvO|75|
-|`gi` in place of the first syllable|and things like it|ooTa geeTa|76|
-|`-avaru`|polite, after a name or a job word|Murthy-avaru|35, 66|
+|Lessons|Topic|Listen|
+|---|---|---|
+|[[#Lesson 70 — Compound Verbs with BiDu\|70]] · [[#Lesson 71 — Two More Helper Verbs\|71]] · [[#Lesson 72 — Motion Verbs as Helpers\|72]]|Helper verbs and movement|[Where are the keys?](#lesson-71-listen)|
+|[[#Lesson 73 — Time Clauses\|73]] · [[#Lesson 74 — Even If and Even Though\|74]] · [[#Lesson 75 — Emphasis Endings\|75]]|Timing, exceptions and emphasis||
+|[[#Lesson 76 — Echo Words and Doubling\|76]] · [[#Lesson 77 — Sound Words with Anta\|77]] · [[#Lesson 78 — The Rest of Anta\|78]]|Repeated words, sounds and `anta`|[Pass on a message](#lesson-78-listen)|
+|[[#Lesson 79 — Asking Without Asking\|79]] · [[#Lesson 80 — Agreeing and Disagreeing\|80]] · [[#Lesson 81 — Opinions and Guesses\|81]] · [[#Lesson 82 — Complaint and Feeling\|82]]|Requests, disagreements and opinions||
+|[[#Lesson 83 — Telling a Story in the Past\|83]] · [[#Lesson 84 — Bangalore Code-Mixing\|84]]|Telling a story and mixing languages||
+|[[#Lesson 85 — Everyday Idioms\|85]] · [[#Lesson 86 — Proverbs You Will Hear\|86]]|Idioms and proverbs||
+|[[#Lesson 87 — Registers You Will Hear\|87]]|Recognising different speaking styles|[Follow a speaker at reading pace](#lesson-87-listen)|
+|[[#Lesson 88 — Listening to a Change of Plan\|88]]|Changing plans with a friend|[A change of plan](#lesson-88-listen)|
+|[[#Lesson 89 — Advanced Checkpoint\|89]]|**Checkpoint** · Retell a change of plan|[Follow a story about a missed bus](#lesson-89-listen)|
 
 # Beginner
 
-Lesson 1 to Lesson 33. The sounds, the words and the three tenses. At the end of this block you can introduce yourself, ask and answer a question, and say what you did yesterday and what you will do tomorrow.
+Start with sounds and greetings, then practise talking about yesterday, today and tomorrow. In Lesson 33 you’ll introduce yourself, say what you’re doing and ask a neighbour where they live.
 
 Each beginner lesson gives you a line to say today. Several come from the market and auto conversations in Lessons 58 and 60. Learn the whole phrase now. Later you’ll be able to change the destination, the amount or the request.
 
@@ -2484,9 +2436,9 @@ Introduce yourself to a new neighbour. Give your name, say what you are doing no
 
 # Intermediate
 
-Lesson 34 to Lesson 69. The Beginner block is enough to greet people, buy vegetables and say what you did yesterday. This block is the grammar that turns words into sentences, then the vocabulary and the situations you actually stand in.
+Practise saying no, asking for what you need and joining ideas in Lessons 34 to 48. Use the vocabulary in Lessons 49 to 57 to try the conversations in Lessons 58 to 65.
 
-Lessons 34 to 48 are the grammar, 49 to 57 are the word lists, 58 to 67 are the places you will use them, and 68 is the sounds, because you cannot decode a sentence nobody ever says in full.
+Lessons 66 to 68 prepare you for polite replies and fast speech. In Lesson 69 you’ll order fruit, check the total and ask the seller to repeat the price.
 
 ## Lesson 34 — Negation, the Three Noes
 
@@ -3742,7 +3694,7 @@ Two habits make this easier. Listen to the last two syllables of the verb rather
 > [!say] Try it aloud
 > Say a question in its full form, then in the shorter form in the table. Look away and answer it as if someone had just asked you.
 
-## Lesson 69 — Revision and Self Test
+## Lesson 69 — Intermediate Checkpoint
 
 Say each line in Kannada, then open the answers below.
 
@@ -3813,9 +3765,9 @@ Play [the fruit stall](#lesson-50-listen). At the quoted price, order two kilos,
 
 # Advanced
 
-Lessons 70 to 89 cover how speakers signal that something happened suddenly, put emphasis on a word, soften a refusal and string events into a story. Listen for those choices in the examples, then try making the same point in two different ways.
+Listen for how speakers signal that something happened suddenly, put emphasis on a word or soften a refusal. Try making the same point in two different ways.
 
-The idioms and proverbs in Lessons 85 and 86 vary by family and district. Start by recognising them. In Lesson 88 you’ll follow two people changing their plans and take a turn in their conversation.
+The idioms and proverbs in Lessons 85 and 86 vary by family and district. Start by recognising them. In Lesson 88 you’ll take a turn in a conversation about changing plans. In Lesson 89 you’ll explain the new plan to a third person and tell a story of your own.
 
 ## Lesson 70 — Compound Verbs with BiDu
 
@@ -4415,7 +4367,7 @@ Take the part of the friend who suggests meeting today. First listen for the rea
 > [!say] Try it aloud
 > Answer the invitation in the recording with a new time and place. Take the other role and repeat both details to confirm.
 
-## Lesson 89 — Decoding Drill and Final Test
+## Lesson 89 — Advanced Checkpoint
 
 ### Part A — Decode
 
@@ -4486,3 +4438,85 @@ Listen to [the change of plan](#lesson-88-listen) with the transcript closed. Te
 > `nenne maLe bantu. adakke avaru sigalilla. ivattu aaru gaNTege angaDi hattira sigONa anta hELidru.` Yesterday it rained, so they didn’t meet. They said, “Let’s meet today at six near the shop.”
 >
 > Could a listener recover the reason, day, time and meeting place from your account? Try again in different words. Review Lesson 41 if the link between events was unclear, Lesson 42 for reporting someone’s words, or Lesson 57 for time.
+
+# Ending Sheet
+
+Look up an ending you heard, then follow its lesson number for more examples. Most rows use `maaDu` (do) so you can compare the endings. For all three tenses by person, see Lesson 29.
+
+[[#Verb Endings|Verbs]] · [[#Noun and Pronoun Endings|Nouns and pronouns]] · [[#Lesson Index|Back to the lesson index]]
+
+## Verb Endings
+
+|Ending|Meaning|Example|Lesson|
+|---|---|---|---|
+|the bare root|command, informal|maaDu|14|
+|`-i`|command, polite|maaDi|14|
+|`-O`|command, slang|maaDO|14|
+|`-bEDa`, `-bEDi`|do not|maaD-bEDi|14|
+|`-ri` on a plain command|softens it|hELri|14, 66|
+|`-taa` plus an iru form|happening right now|maaD-taa iddEne|18|
+|`-taa illa`|not happening right now|maaD-taa illa|18|
+|`-tEne`|habit, and the future|maaDtEne|22|
+|`-olla`|do not, will not|maaDolla|22|
+|`-ONa`|let us|hOgONa|4, 22|
+|`-de`|past|maaDde|26|
+|`-lilla`|did not|maaDlilla|26|
+|`-aa`|turns a sentence into a yes-or-no question|maaDdraa?|30|
+|`-bahudu`|may and might, never ability|maaD-bahudu|39, 81|
+|`-bEku`|must, should|maaD-bEku|39|
+|`-lE bEku`|have to, no way out|maaD-lE bEku|39|
+|`-bEkittu`|had to|hOg-bEkittu|47|
+|`-dre`|if|maaDidre|40|
+|`-adidre`|if not|maaDadidre|40|
+|`-droo`, `-aadroo`|even if, even though|hELidroo|74|
+|a chained form such as `maaDi` or `tindu`|and then|maaDi bande|43|
+|`-Odu`|the doing of it, as a noun|maaD-Odu|44|
+|`-Oke`|in order to|maaD-Oke|44|
+|`-Oke aagutte`|can, be able to|maaD-Oke aagutte|44|
+|`-ida`|the thing that was done|maaDida kelsa|45|
+|`-O`|the thing that does|hOgO bus|45|
+|`-taa iro`|the thing going on now|Od-taa iro pustaka|45|
+|`-ada`|the thing that did not happen|tinnada ooTa|45|
+|`-bEkaada`|the thing that has to happen|maaD-bEkaada kelsa|45|
+|`-kO`, `-koLLu`|done for yourself|maaDkO|46|
+|`koDu` behind a chained verb|done for somebody else|maaDi koDi|46|
+|a chained verb plus `iddEne`|done, and it still counts now|tindiddEne|47|
+|a chained verb plus `illa`|have not, not yet, and in speech did not|maaDilla|47|
+|`-taa` plus the past of iru|was doing|maaD-taa idde|47|
+|`biDu` behind a chained verb|all the way through|maaDi biTTe|70|
+|`haaku` behind a chained verb|offhand, done and dusted|maaDi haaki|71|
+|`iDu` behind a chained verb|done now, ready later|maaDi iDi|71|
+|`hOgu` behind a chained verb|away, or a state that tipped over|maretu hOytu|72|
+|`baa` behind a chained verb|toward the speaker|tagonDu banni|72|
+|`-Ovaaga`|when, while|barOvaaga|73|
+|`-idaaga`|when, once it has happened|bandaaga|73|
+|`-Oke munche`|before|hOgOke munche|73|
+|`-ida mEle`|after|maaDida mEle|73|
+|`-O tanaka`|until|barO tanaka|73|
+|`-ida takshaNa`|the moment that|banda takshaNa|73|
+|`anta`|closes a quote, names a thing, gives a reason|bartEne anta hELida|42, 78|
+
+## Noun and Pronoun Endings
+
+|Ending|Meaning|Example|Lesson|
+|---|---|---|---|
+|`-gaLu`|plural, for things|pustakagaLu|7|
+|`-ru`|plural, for people|huDugaru|7|
+|`-du`|mine, yours, the standalone possessive|nannadu|8|
+|`-anE`|ordinal|modalanE|12|
+|`-annu`, `-anna`|marks the object|idanna|35|
+|`-ge`, `-ige`, `-kke`|to, and for|mane-ge|35|
+|`-a`|of|maneya baagilu|35|
+|`-inda`|from|mane-inda|35|
+|`-alli`|in, at|mane-alli|35|
+|`-aagi`|for, and it also makes an adverb|nanagaagi, chennaagi|9, 61|
+|`jote`|with|nanna jote|36|
+|`gOskara`|for|nana-gOskara|36|
+|`hattira`|near, and it is how you say have|nanna hattira|36|
+|`-inta` on the dative|than|adakkinta|48|
+|`-aadroo`|any, some|Enaadroo|74|
+|`-E`|that one exactly|naanE|75|
+|`-oo`|also, and doubled it is both|naanoo|75|
+|`-O`|or, and doubled it is whether or not; on a question word, some-|yaarO, bartaanO illvO|75|
+|`gi` in place of the first syllable|and things like it|ooTa geeTa|76|
+|`-avaru`|polite, after a name or a job word|Murthy-avaru|35, 66|

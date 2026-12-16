@@ -1,6 +1,6 @@
 /* ============================================================
    SOURAV — /kannada
-   The Spoken Kannada note as one long page. Kannada is set
+   The Kannada note as one long page. Kannada is set
    in JetBrains Mono, which tells the I of iddIra from an l (Inter
    Tight draws them alike), and English in Inter Tight. Wider
    screens put each lesson's number in a 120px left gutter.
@@ -32,6 +32,14 @@
 
 .bar-links::-webkit-scrollbar {
   display: none;
+}
+
+/* Leave room for Endings beside the lesson number on wide screens. */
+@media (min-width: 760px) {
+  .bar-links a {
+    padding-inline: 6px;
+    letter-spacing: 0.08em;
+  }
 }
 
 #review-button {
@@ -291,10 +299,14 @@ summary .kn {
 }
 
 .index td:first-child {
-  width: 50%;
+  width: 35%;
 }
 
-/* Phones: each run's lessons in a row of their own, its topics below. */
+.index td:last-child {
+  width: 30%;
+}
+
+/* Phones: put the topic above its lesson numbers and any listening link. */
 @media (max-width: 759px) {
   .index thead {
     display: none;
@@ -308,10 +320,24 @@ summary .kn {
   }
 
   .index td,
-  .index td:first-child {
+  .index td:first-child,
+  .index td:last-child {
     width: auto;
     padding: 0;
     border: 0;
+  }
+
+  .index td:nth-child(2) {
+    grid-row: 1;
+  }
+
+  .index td:empty {
+    display: none;
+  }
+
+  .index td:last-child a::before {
+    content: 'Listen · ';
+    color: var(--muted);
   }
 
   .index .chip {

@@ -22,7 +22,7 @@ npm test          # the *.test.js files beside the modules they test (node --tes
 | `/start` | [`pages/launchers/start/`](pages/launchers/start/CLAUDE.md) | bookmarks dashboard, the browser homepage, *Keypad*: every bookmark a key |
 | `/hope` | [`pages/learn/hub/`](pages/learn/hub/CLAUDE.md) | links to Code, System Design, Finance, Kannada and Quotes, with Books in the header. The former `/learn` redirects here |
 | `/books`, `/books/<book>` | [`pages/learn/books/`](pages/learn/books/CLAUDE.md) | searchable library of book summaries, each a chapter-by-chapter page rendered from its `note.md` (`/learn/books…` redirects here, from `public/_redirects`); the `/booksummary` skill ([.claude/skills/booksummary/](.claude/skills/booksummary/SKILL.md)) reads a book from Sourav's Pending folder and writes, commits and pushes its summary |
-| `/kannada` | [`pages/learn/kannada/`](pages/learn/kannada/CLAUDE.md) | *Spoken Kannada*, a course rendered from its `note.md` |
+| `/kannada` | [`pages/learn/kannada/`](pages/learn/kannada/CLAUDE.md) | *Kannada*, a speaking and listening course rendered from its `note.md` |
 | `/code` | [`pages/learn/code/`](pages/learn/code/CLAUDE.md) | Python interview references rendered from its Markdown files |
 | `/systemdesign` | [`pages/learn/systemdesign/`](pages/learn/systemdesign/CLAUDE.md) | course hub for *System Design Mastery*, *System Design for Beginners*, *Object-Oriented Design Patterns* and *Object-Oriented Design Interview* |
 | `/quotes` | [`pages/personal/quotes/`](pages/personal/quotes/CLAUDE.md) | a quote a day from the collection in its `note.md`, another at a tap, and every quote by section |

@@ -90,6 +90,21 @@ test('the note itself renders with nothing to warn about', () => {
   assert.ok(Object.keys(cards.cards).length > 1000)
 })
 
+test('the index links to every lesson and listening exercise in its level, in order', () => {
+  const { html } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
+  for (const level of ['beginner', 'intermediate', 'advanced']) {
+    const index = html.split(`id="${level}-lessons"`)[1].split('</table>')[0]
+    const lessons = html.split(`id="${level}"`)[1].split('<section class="part">')[0]
+    const targets = [...lessons.matchAll(/id="(lesson-\d+(?:-listen)?)"/g)].map((m) => m[1])
+    const links = [...index.matchAll(/href="#(lesson-\d+(?:-listen)?)"/g)].map((m) => m[1])
+    for (const listening of [false, true]) {
+      const matches = (id) => id.endsWith('-listen') === listening
+      assert.deepEqual(links.filter(matches), targets.filter(matches), level)
+    }
+    assert.doesNotMatch(index, /<td class="kn/)
+  }
+})
+
 test('listening practice opens from day one and each player has a local MP3 and a folded transcript', () => {
   const { html } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
   assert.match(html, /id="lesson-1-listen"/)
