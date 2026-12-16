@@ -9,7 +9,7 @@
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
-  <title>Books</title>
+  <title>Library · Books</title>
   <meta name="description" content="Chapter-by-chapter summaries of the books Sourav has read, by category." />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -24,23 +24,67 @@
   <script type="module" src="/pages/learn/books/main.js"></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" class="art">
+    <symbol id="art-hills" viewBox="0 0 160 110">
+      <circle cx="96" cy="43" r="34" fill="#f75932"/>
+      <path fill="#e49455" d="M0 41Q20 32 50 50T160 38V110H0"/>
+      <path fill="#788778" d="M0 64C55 84 88 29 160 46V110H0"/>
+      <path fill="#366061" d="M0 54Q34 56 86 77T160 69V110H0"/>
+      <path fill="#143b42" d="M0 103C54 74 112 83 160 55V110H0"/>
+    </symbol>
+    <symbol id="art-voices" viewBox="0 0 160 110">
+      <path fill="#fff1d6" d="M22 36a32 30 0 1 1 64 0 32 30 0 0 1-32 30L32 79l4-18Q22 53 22 36"/>
+      <path fill="#322750" d="M55 61a41 36 0 1 1 73 23l7 24-32-12Q55 100 55 61"/>
+      <path fill="#f67046" d="M55 66Q53 35 85 26Q93 58 55 66"/>
+    </symbol>
+    <symbol id="art-eye" viewBox="0 0 160 110">
+      <g stroke="#183b36" fill="none" stroke-width="1.6">
+        <circle cx="80" cy="58" r="55"/><circle cx="80" cy="58" r="49"/>
+        <circle cx="80" cy="58" r="43"/><circle cx="80" cy="58" r="37"/>
+        <path fill="#fff3d9" d="M9 58Q80-12 151 58Q80 128 9 58Z"/>
+      </g>
+      <circle cx="80" cy="58" r="32" fill="#184b40"/>
+      <circle cx="80" cy="58" r="16" fill="#101c1f"/>
+      <circle cx="91" cy="46" r="6" fill="#fff3d9"/>
+    </symbol>
+    <symbol id="art-rings" viewBox="0 0 160 110">
+      <g fill="none" stroke-width="15" transform="rotate(-35 80 55)">
+        <circle cx="54" cy="55" r="36" stroke="#571c31"/>
+        <circle cx="106" cy="55" r="36" stroke="#ffdfb7"/>
+        <path stroke="#571c31" d="M54 19a36 36 0 0 1 36 36"/>
+      </g>
+    </symbol>
+    <symbol id="art-stairs" viewBox="0 0 160 110">
+      <circle cx="109" cy="34" r="25" fill="#f8cf7b"/>
+      <path fill="#151c34" d="M0 110V4H94V110"/>
+      <path fill="#f1e0be" d="M14 110V99H30V88H46V77H62V66H78V55H94V110"/>
+      <path fill="#bd643e" d="M94 55h66v55H94z"/>
+      <path fill="#603d39" d="M94 55l66 55H94z"/>
+    </symbol>
+    <symbol id="art-tiles" viewBox="0 0 160 110">
+      <g transform="translate(80 56)">
+        <path fill="#161d37" d="M-50-50H0A50 50 0 0 1-50 0ZM0 0h50v50A50 50 0 0 1 0 0"/>
+        <path fill="#f25c33" d="M0-50A50 50 0 0 1 50 0H0V50H-50A50 50 0 0 1 0 0"/>
+        <circle cx="23" cy="-22" r="12" fill="#fff4db"/>
+      </g>
+    </symbol>
+  </svg>
   <header class="page-nav">
     <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <a class="back" href="/learn/">Learn</a>
     <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
   </header>
-
   <main>
-    <h1>Books</h1>
-    <p class="lead">Chapter-by-chapter summaries, each written to stand in for the book.</p>
-    <nav aria-label="Books">
-      <!--shelf-->
-    </nav>
-    <!--resume-->
+    <div class="masthead">
+      <h1><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M3 5h6v31H3zM12 10h6v26h-6zM20 6l6-2 11 30-6 2z"/></svg>Library</h1>
+      <label class="search" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="query" type="search" aria-label="Search library" placeholder="Title, author or topic" autocomplete="off" />
+        <kbd>/</kbd>
+      </label>
+    </div>
+    <!--shelf-->
   </main>
-
-  <footer class="foot">
-    <a class="back" href="/learn/"><span aria-hidden="true">‹ </span>Learn</a>
-  </footer>
 
   <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->

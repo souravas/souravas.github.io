@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { renderNote } from './pages/learn/kannada/render.js'
 import { DOCS as CODE_DOCS, escapeHtml, noteTime, renderDocs, renderNotebook } from './pages/learn/code/render.js'
 import { COURSES, renderCourseList, renderSystem } from './pages/learn/systemdesign/render.js'
-import { byline, findBooks, renderLearnBooks, renderShelf } from './pages/learn/books/shelf.js'
+import { byline, findBooks, readMetadata, recentlyAdded, renderShelf } from './pages/learn/books/shelf.js'
 import { renderQuotes } from './pages/personal/quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
@@ -537,33 +537,42 @@ const quotesNote = () => {
 // /books and its book pages. Each book page renders its note.md into
 // book.html, the template they share (the book's own index.html is a
 // one-line stub for Vite to build from), with the note's front matter in
-// the masthead. /books' <!--shelf--> and /learn's <!--books--> list the
-// books by category. The front matter is read again for each page, so
-// dev shows an edit to it; a new book needs a restart (see BOOKS). An
-// in-page link to no id warns in dev and fails the build.
+// the masthead. Reuse the metadata collected for routing in production.
+// In dev, invalidate only the entry whose source changed.
 const BOOK_TEMPLATE = 'pages/learn/books/book.html'
 
 const books = () => {
   const found = problems('books')
+  const dirty = new Set()
+  let readers, notes
   let root = process.cwd()
   return {
     name: 'books',
     configResolved(config) {
       root = config.root
       found.configure(config)
+      readers = new Map(BOOKS.map((book) => [resolve(root, pageSource(book.route)), book]))
+      notes = new Map(BOOKS.map((book) => [resolve(root, book.dir, 'note.md'), book]))
     },
     configureServer(server) {
-      watchReferences(server, [BOOK_TEMPLATE, ...BOOKS.map(({ dir }) => `${dir}/note.md`)].map((file) => resolve(root, file)))
+      server.watcher.on('change', (file) => {
+        const book = notes.get(resolve(file))
+        if (book) dirty.add(book)
+      })
+      watchReferences(server, [resolve(root, BOOK_TEMPLATE), ...notes.keys()])
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
         const file = resolve(ctx.filename)
-        const shelf = findBooks(BOOKS_DIR)
-        if (file === resolve(root, pageSource('books'))) return html.replace('<!--shelf-->', () => renderShelf(shelf))
-        if (file === resolve(root, pageSource('learn'))) return html.replace('<!--books-->', () => renderLearnBooks(shelf))
-        const book = shelf.find(({ dir }) => file === resolve(root, dir, 'index.html'))
-        if (!book) return html
+        const library = file === resolve(root, pageSource('books'))
+        const book = readers.get(file)
+        if (!library && !book) return html
+        for (const entry of dirty) {
+          Object.assign(entry, readMetadata(resolve(root, entry.dir, 'note.md')))
+          dirty.delete(entry)
+        }
+        if (library) return html.replace('<!--shelf-->', () => renderShelf(BOOKS, recentlyAdded(BOOKS, root)))
         const note = `${book.dir}/note.md`
         const page = readFileSync(resolve(root, BOOK_TEMPLATE), 'utf8')
           .replaceAll('<!--book-title-->', () => escapeHtml(book.title))
@@ -651,7 +660,7 @@ const openerSites = () => {
 
 // Inline shared/<name>.js where a page has <!--name-->, for what has to
 // run before first paint: theme-head restores the saved colours, and
-// resume shows how far each book and course has been read.
+// resume fills Continue on /learn and progress on the system design hub.
 const inlineScript = (name) => ({
   name,
   transformIndexHtml: {

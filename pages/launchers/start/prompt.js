@@ -43,8 +43,12 @@ import { openTabs, visitCandidate } from "./launch.js";
   const retry = document.getElementById("retry-tabs");
   const settings = document.getElementById("settings");
   if (!input || !hint) return;
-  // Touch screens have no keyboard to type "anywhere" with.
-  if (matchMedia("(hover: none)").matches) input.placeholder = "search";
+  // Leave room for the shortcut icons even in a narrow desktop window.
+  const compact = matchMedia("(hover: none), (max-width: 440px)");
+  const hintText = input.placeholder;
+  const fitHint = () => { input.placeholder = compact.matches ? "search" : hintText; };
+  compact.addEventListener("change", fitHint);
+  fitHint();
 
   // Where a word starts in a label: after a space or hyphen, or at a
   // capital inside a word ("NeetCode" has words at 0 and 4). Each match
@@ -87,7 +91,8 @@ import { openTabs, visitCandidate } from "./launch.js";
     for (const alias of aliases) {
       const template = a.getAttribute(`data-search-${alias}`) ?? a.dataset.search;
       if (!template) continue;
-      const host = new URL(template.replace("%s", "")).hostname.replace(/^www\./, "");
+      const url = new URL(template.replace("%s", ""), location.href);
+      const host = url.origin === location.origin ? label : url.hostname.replace(/^www\./, "");
       searches.set(alias, { template, host });
     }
     return { a, name, label, key: label.toLowerCase(), site, words, aliases, starts, initials, hrefs, searches, marks: [] };

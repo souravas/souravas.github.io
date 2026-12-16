@@ -491,8 +491,9 @@ const minutes = (words) => `${Math.max(1, Math.round(words / WORDS_A_MINUTE))} m
 // "25 min", or from an hour up, to the nearest half: "3½ hours".
 function readingTime(words) {
   const halves = Math.round(words / WORDS_A_MINUTE / 30)
-  if (halves < 2) return minutes(words)
-  return `${Math.floor(halves / 2)}${halves % 2 ? '½' : ''} ${halves === 2 ? 'hour' : 'hours'}`
+  if (halves < 2) return { time: minutes(words), minutes: Math.max(1, Math.round(words / WORDS_A_MINUTE)) }
+  const time = `${Math.floor(halves / 2)}${halves % 2 ? '½' : ''} ${halves === 2 ? 'hour' : 'hours'}`
+  return { time, minutes: halves * 30 }
 }
 
 /* ---------- The page ---------- */
@@ -515,12 +516,17 @@ export function renderDocs(sources, { warn = () => {} } = {}) {
 const noteBlocks = (source) =>
   parseBlocks(source.replace(/\r\n?/g, '\n').replace(/^\uFEFF?---\n[\s\S]*?\n---(?=\n|$)/, '').split('\n'))
 
-// How long a note takes to read: "3 hours". Each note is counted once,
-// since every page of a build asks for the whole shelf (findBooks).
-const times = new Map()
-export function noteTime(source) {
-  if (!times.has(source)) times.set(source, readingTime(wordsIn(noteBlocks(source))))
-  return times.get(source)
+export const noteTime = (source) => readingTime(wordsIn(noteBlocks(source))).time
+
+// Keep the library's duration filters aligned with the rounded byline.
+export function noteDetails(source) {
+  const blocks = noteBlocks(source)
+  const words = wordsIn(blocks)
+  const chapters = blocks.filter((block) => block.type === 'heading' && block.level === 1)
+  return {
+    ...readingTime(words),
+    topics: chapters.map((block) => stripInline(block.text)).join(' '),
+  }
 }
 
 // A book's parts are top-level headings like its chapters, and divide

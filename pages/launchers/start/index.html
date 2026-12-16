@@ -72,13 +72,14 @@
 
     <!-- Quick launch: type anywhere to filter the links below in place,
          jump by alias, search a site by keyword, open a URL, or search
-         Google. Pomodoro and Settings sit at the end of the row. The
-         prompt finds Pomodoro through the hidden list after the groups. -->
+         Google. The prompt finds the shortcuts at the end of the row
+         through the hidden list after the groups. -->
     <div class="prompt">
       <span class="prompt-mark" aria-hidden="true">›</span>
       <input class="prompt-input" id="q" type="text" placeholder="type anywhere to search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Search bookmarks, open a URL, or search Google" aria-describedby="hint" />
       <output class="prompt-hint" id="hint"></output>
       <div class="prompt-actions">
+        <a class="prompt-action" href="/books/" title="Books (b)" aria-label="Books"><svg aria-hidden="true"><use href="#icon-book-open" /></svg></a>
         <a class="prompt-action" href="/quotes/" title="Quotes (q)" aria-label="Quotes"><svg aria-hidden="true"><use href="#mdi-format-quote-close" /></svg></a>
         <a class="prompt-action" href="/pomodoro/" title="Pomodoro (p)" aria-label="Pomodoro"><svg aria-hidden="true"><use href="#mdi-timer-outline" /></svg></a>
         <button class="prompt-action" id="open-settings" type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings" hidden><svg aria-hidden="true"><use href="#mdi-cog-outline" /></svg></button>
@@ -150,12 +151,13 @@
     </section>
 
     <!-- Pages without a key, which the prompt finds here by name or
-         alias. Quotes's and Pomodoro's visible links are the icons in the
+         alias. Books, Quotes and Pomodoro have icons in the
          prompt's row. -->
     <ul class="links" hidden>
       <li><a href="/kannada/" data-alias="l language"><span class="name">Spoken Kannada</span></a></li>
       <li><a href="/pomodoro/" data-alias="p"><span class="name">Pomodoro</span></a></li>
       <li><a href="/quotes/" data-alias="q"><span class="name">Quotes</span></a></li>
+      <li><a href="/books/" data-alias="b" data-search="/books/?q=%s"><span class="name">Books</span></a></li>
     </ul>
   </main>
   <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>

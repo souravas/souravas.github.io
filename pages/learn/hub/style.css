@@ -52,7 +52,6 @@ h1 {
 }
 
 /* The text size in Settings is for what is read, not the page's title. */
-.lead,
 nav {
   zoom: var(--text-size);
 }
@@ -86,28 +85,6 @@ nav > .group:first-child {
   content: '';
 }
 
-/* A label that opens a page of its own: Books opens /books. */
-.group h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.group h2 .arrow-inline {
-  color: var(--accent);
-}
-
-.group h2 a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-@media (hover: hover) {
-  .group h2 a:hover {
-    color: var(--accent);
-  }
-}
-
 .resource :is(h2, h3) {
   margin: 0;
   color: var(--text);
@@ -135,11 +112,6 @@ nav > .group:first-child {
 .resource:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* How far a book has been read, filled in by shared/resume.js. */
-.read {
-  color: var(--accent);
 }
 
 @media (hover: hover) {

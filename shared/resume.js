@@ -1,4 +1,4 @@
-// Inlined into /learn, /books and the system design hub at <!--resume-->,
+// Inlined into /learn and the system design hub at <!--resume-->,
 // after the cards it fills, so it runs before first paint. A reader notes
 // where each of its pages was left as learn-reading (document-reader.js):
 // { "/books/platonic/": { title, section, percent, at, … } }. This puts

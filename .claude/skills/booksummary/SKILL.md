@@ -137,7 +137,7 @@ The renderer in [pages/learn/code/render.js](../../../pages/learn/code/render.js
 
 ## 7. Category and folder
 
-- **Category.** The categories are the folders in `pages/learn/books/`: each is a group on /books and a card in /learn's Books group. Put the book in the one that fits its main subject; make a new one only when none does. A category is a broad shelf that will hold several books, one or two lowercase words joined by a hyphen: `social`, `habits`, `money`, `health`, `productivity`, `psychology`, `career`, `leadership`, `philosophy`. Not a narrow topic (`introversion`) or a genre (`nonfiction`).
+- **Category.** The categories are the folders in `pages/learn/books/`: each appears in the category filter on /books. Put the book in the one that fits its main subject; make a new one only when none does. A category is a broad shelf that will hold several books, one or two lowercase words joined by a hyphen: `social`, `habits`, `money`, `health`, `productivity`, `psychology`, `career`, `leadership`, `philosophy`. Not a narrow topic (`introversion`) or a genre (`nonfiction`).
 - **Folder.** The main title in lowercase words joined by hyphens, without subtitle or author: `platonic`, `atomic-habits`, `how-to-win-friends-and-influence-people`. It is the URL, `/books/<folder>/`, so it must differ from every other book's in every category (the build checks).
 - In `pages/learn/books/<category>/<folder>/`, create `note.md` and an `index.html` of exactly this one line:
 
@@ -145,13 +145,13 @@ The renderer in [pages/learn/code/render.js](../../../pages/learn/code/render.js
   <!-- Rendered from ../../book.html by the books plugin in vite.config.js. -->
   ```
 
-  Nothing else. The route, the card on /books and the card on /learn all come from the folder; a new category needs no other change either.
+  Nothing else. The folder supplies the route, library listing and category filter automatically.
 
 ## 8. Check it
 
 - Read the finished note once from the top against `toc.md`: every section there and in order, every list complete, an `## In practice` closing each chapter, the opening and closing sections written, nothing left as a placeholder. Fill any gap by reading that part of the book again.
 - `npm test` and `npm run build` must both pass. The build fails on a broken in-page link or bad front matter: fix it and run it again.
-- Look at it: start `.claude/launch.json`'s `preview` entry and open `/books/<folder>/` (Contents lists every chapter; the masthead shows the title, author and year) and `/books/` (the book under its category). Stop the server afterwards.
+- Look at it: start `.claude/launch.json`'s `preview` entry and open `/books/<folder>/` (Contents lists every chapter; the masthead shows the title, author and year) and `/books/` (the book listed when its category is selected). Stop the server afterwards.
 
 ## 9. Commit, push, file the book
 
