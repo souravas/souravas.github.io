@@ -1,21 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
-  <path fill="#b6a4f2" d="M0 0h220v220H0z"/>
-  <g transform="translate(38 28)">
-    <g id="unit">
-      <path fill="#282044" d="M0 0h48A48 48 0 0 1 0 48z"/>
-      <path fill="#fff0cf" d="M0 0h24A24 24 0 0 1 0 24z"/>
+  <path fill="#b6a4f2" d="M0 0h220v200H0z"/>
+  <circle cx="110" cy="100" r="84" fill="#d9caff"/>
+  <defs>
+    <path id="piece" d="M-58-64H0v25c0 5 6-2 12-2a9 9 0 1 1 0 18c-6 0-12-7-12-2V0h-25c-5 0 2-6 2-12a9 9 0 1 0-18 0c0 6 7 12 2 12H-64v-58q0-6 6-6Z"/>
+    <g id="puzzle">
+      <use href="#piece"/>
+      <use href="#piece" transform="rotate(-90)"/>
+      <use href="#piece" transform="rotate(180)"/>
     </g>
-    <g id="petal">
-      <path fill="#f66541" d="M48 0a48 48 0 0 0 48 48H48zM96 0H48a48 48 0 0 0 48 48z" fill-rule="evenodd"/>
-      <circle cx="72" cy="24" r="11" fill="#242145"/>
+  </defs>
+  <g transform="translate(103 109) rotate(-10) scale(.85)">
+    <use href="#puzzle" x="5" y="15" fill="#8567cc"/>
+    <g stroke="#282044" stroke-width="3" stroke-linejoin="round">
+      <use href="#puzzle" y="8" fill="#523d88"/>
+      <use href="#piece" fill="#ff7952"/>
+      <use href="#piece" transform="rotate(-90)" fill="#fff0cf"/>
+      <use href="#piece" transform="rotate(180)" fill="#63c8ba"/>
+      <g transform="translate(31 -36) rotate(15 32 -32)">
+        <use href="#piece" transform="translate(0 7) rotate(90)" fill="#e58039"/>
+        <use href="#piece" transform="rotate(90)" fill="#ffca53"/>
+      </g>
     </g>
-    <use href="#unit" transform="translate(144) rotate(90)"/>
-    <use href="#petal" transform="translate(144) rotate(90)"/>
-    <use href="#unit" transform="translate(144 144) rotate(180)"/>
-    <use href="#petal" transform="translate(144 144) rotate(180)"/>
-    <use href="#unit" transform="translate(0 144) rotate(270)"/>
-    <use href="#petal" transform="translate(0 144) rotate(270)"/>
-    <path fill="#ffca53" d="M48 48h48v48H48z"/>
-    <path fill="#292046" d="M48 48q24 0 24 24-24 0-24-24m48 0q0 24-24 24 0-24 24-24m0 48q-24 0-24-24 24 0 24 24m-48 0q0-24 24-24 0 24-24 24"/>
   </g>
+  <path fill="#fff9de" d="M31 98q1 14 12 16-11 2-12 16-2-14-12-16 10-2 12-16m155-14q1 14 12 16-11 2-12 16-2-14-12-16 10-2 12-16M69 18l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
 </svg>
