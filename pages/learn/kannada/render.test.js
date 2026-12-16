@@ -134,16 +134,19 @@ test('the index links to every lesson and listening exercise in its level, in or
   }
 })
 
-test('listening practice opens from day one and each player has a local MP3 and a folded transcript', () => {
+test('every lesson has its own local recording and folded transcript', () => {
   const { html } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
-  for (let n = 1; n <= 17; n++) assert.ok(html.includes(`id="lesson-${n}-listen"`))
+  const files = new Set()
   for (const lesson of html.split('<section class="lesson">').slice(1)) {
-    if (!lesson.includes('class="callout callout-listen"')) continue
     const n = lesson.match(/^\s*<h3 id="lesson-(\d+)"/)[1]
-    assert.ok(lesson.includes(`id="lesson-${n}-listen"`))
+    assert.equal(lesson.match(/class="callout callout-listen"/g)?.length, 1, `listening exercises in lesson ${n}`)
+    assert.ok(lesson.includes(`id="lesson-${n}-listen"`), `listening link in lesson ${n}`)
+    assert.equal(lesson.match(/<audio /g)?.length, 1, `players in lesson ${n}`)
     const clip = lesson.match(/<audio controls preload="none" aria-label="[^"]+" src="\/pages\/learn\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/)
     assert.ok(clip, `missing player in lesson ${n}`)
+    assert.ok(!files.has(clip[1]), `reused recording in lesson ${n}`)
+    files.add(clip[1])
     assert.ok(readFileSync(new URL(clip[1], import.meta.url)).length > 0)
-    assert.match(lesson.slice(clip.index), /<details[^>]*><summary>Transcript and answer<\/summary>/)
+    assert.match(lesson.slice(clip.index + clip[0].length), /^\s*<details class="callout callout-example"><summary>Transcript and answer<\/summary>/)
   }
 })

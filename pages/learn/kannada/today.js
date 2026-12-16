@@ -55,13 +55,6 @@ const el = (tag, className, text) => {
 const heading = (n) => document.getElementById(`lesson-${n}`);
 const section = (n) => heading(n)?.closest(".lesson");
 
-// Revisit the newest listening exercise introduced by this lesson.
-const listening = Array.from(document.querySelectorAll(".callout-listen"), (box) => ({
-  lesson: Number(box.id.split("-")[1]),
-  id: box.id,
-  title: box.querySelector(".callout-title").textContent,
-}));
-
 // "Yes, No, Please and Sorry", from the lesson's heading.
 const title = (n) => heading(n)?.textContent.replace(/^Lesson \d+\s*\u2014\s*/, "").trim() ?? "";
 
@@ -173,14 +166,11 @@ function plan(n) {
     }),
   );
 
-  const clip = listening.findLast((item) => item.lesson <= n);
+  const clip = document.getElementById(`lesson-${n}-listen`);
   if (clip) {
-    const play = el("a", null, clip.title);
+    const play = el("a", null, clip.querySelector(".callout-title").textContent);
     play.href = `#${clip.id}`;
-    const task = clip.lesson === n
-      ? "Play the clip, answer aloud, then open the transcript."
-      : "Replay this earlier clip. Pause after the first line and give a different reply.";
-    list.append(step(n, "listen", "Listen and answer", noteOf(play, " — ", task)));
+    list.append(step(n, "listen", "Listen and answer", noteOf(play, " — Play the clip, answer aloud, then open the transcript.")));
   }
 
   const lines = sayLines(n);
