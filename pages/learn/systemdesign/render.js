@@ -41,12 +41,12 @@ const COURSE_GROUPS = [
 export const COURSES = COURSE_GROUPS.flatMap(({ courses }) => courses)
 
 // timeOf gives how long a course takes to read. shared/resume.js fills a
-// card's data-read with how far it has been read.
+// link's data-read with how far it has been read.
 export function renderCourseList(timeOf) {
   return COURSE_GROUPS.map(({ title, courses }) => `
     <section class="course-group">
       <h2>${escapeHtml(title)}</h2>
-      <ul class="course-list" role="list">
+      <ul role="list">
         ${courses.map((course) => renderCourseLink(course, timeOf(course))).join('\n')}
       </ul>
     </section>`).join('\n')
@@ -56,12 +56,9 @@ function renderCourseLink({ path, title, description }, time) {
   return `
     <li>
       <a class="entry" href="/${path}/">
-        <img src="/pages/learn/${path}/cover.svg?no-inline" alt="" width="220" height="200" />
-        <div class="course-info">
-          <h3>${escapeHtml(title)}</h3>
-          <p>${escapeHtml(description)}</p>
-          <p class="course-time">${escapeHtml(time)}<span class="read" data-read="/${path}/"></span></p>
-        </div>
+        <h3>${escapeHtml(title)}</h3>
+        <p>${escapeHtml(description)}</p>
+        <span class="course-time">${escapeHtml(time)}<span class="read" data-read="/${path}/"></span></span>
       </a>
     </li>`
 }

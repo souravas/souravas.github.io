@@ -1,8 +1,34 @@
 @import '../directory.css';
 
-@container (width >= 54rem) {
-  .resources { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.resources { border-top: 1px solid var(--rule); }
+.resources .entry {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: clamp(.7rem, 4cqw, 1.25rem);
 }
+.entry svg {
+  width: clamp(1.5rem, 7cqw, 1.9rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.entry :is(h2, h3) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+}
+.entry :is(h2, h3)::after {
+  content: '→' / '';
+  color: var(--body);
+  font: 1.2rem/1 system-ui, sans-serif;
+}
+.entry[href^="https"] h2::after { content: '↗' / ''; }
+.entry:is(:hover, :focus-visible) svg,
+.entry:is(:hover, :focus-visible) :is(h2, h3)::after { color: var(--accent); }
+.entry p { margin-top: .35rem; }
 
 #continue {
   margin-bottom: 2rem;

@@ -1,16 +1,14 @@
 @import '../directory.css';
 
-#courses { display: flex; flex-wrap: wrap; gap: var(--gap); }
-.course-group { width: 100%; }
+.course-group + .course-group { margin-top: 1.5rem; }
 
 .course-group h2 {
   display: flex;
   align-items: center;
   gap: .9rem;
-  margin-bottom: 1.25rem;
-  color: var(--text);
-  font-size: 1.45rem;
-  font-weight: 560;
+  color: var(--heading);
+  font-size: 1.125rem;
+  font-weight: 500;
   letter-spacing: -.02em;
 }
 .course-group h2::after {
@@ -18,13 +16,19 @@
   flex: 1;
   border-top: 1px solid var(--rule);
 }
-.course-info { display: flex; flex-direction: column; }
-.course-info .course-time { margin-top: auto; padding-top: .9rem; font-size: .875rem; }
+.entry { grid-template-columns: 1fr auto; align-items: baseline; }
+.entry p { grid-column: 1 / -1; }
+.course-time {
+  grid-area: 1 / 2;
+  font: 400 .8125rem/1.4 var(--font-mono);
+  white-space: nowrap;
+}
 .course-time::before {
   content: '';
   display: inline-block;
   width: .9em;
   height: .9em;
+  vertical-align: -.05em;
   margin-right: .4em;
   border: 1px solid;
   border-radius: 50%;
@@ -32,11 +36,11 @@
               linear-gradient(currentColor 0 0) 68% 50% / 25% 1px no-repeat;
 }
 .read { color: var(--accent); }
-@container (width >= 54rem) {
-  .course-group { width: calc((100% - var(--gap)) / 2); }
-  .course-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Leave enough room for long titles when progress is shown or text is enlarged. */
+@container (width < 33rem) {
+  .entry:has(.read:not(:empty)) .course-time { grid-area: auto / 1 / auto / -1; }
 }
-@container (width < 54rem) {
-  .course-group h2 { font-size: 1.2rem; margin-bottom: 0; }
-  .course-info .course-time { padding-top: .45rem; }
+@container (width < 18rem) {
+  .course-time { grid-area: auto / 1 / auto / -1; }
 }
