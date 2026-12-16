@@ -1,9 +1,9 @@
-// Inlined into /learn and the system design hub at <!--resume-->,
+// Inlined into /hope and the system design hub at <!--resume-->,
 // after the cards it fills, so it runs before first paint. A reader notes
 // where each of its pages was left as learn-reading (document-reader.js):
 // { "/books/platonic/": { title, section, percent, at, … } }. This puts
 // how far on each card (data-read), and the latest one left unfinished in
-// /learn's Continue.
+// /hope's Continue.
 (() => {
   const KEY = "learn-reading";
 

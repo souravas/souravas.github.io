@@ -30,7 +30,7 @@ const PAGES = new Map(Object.entries({
   chess: 'pages/apps/chess',
   fit: 'pages/apps/fit',
   pomodoro: 'pages/apps/pomodoro',
-  learn: 'pages/learn/hub',
+  hope: 'pages/learn/hub',
   books: 'pages/learn/books',
   ...Object.fromEntries(BOOKS.map(({ route, dir }) => [route, dir])),
   code: 'pages/learn/code',
@@ -41,6 +41,7 @@ const PAGES = new Map(Object.entries({
   cloud: 'pages/launchers/cloud',
   downloads: 'pages/launchers/downloads',
   invest: 'pages/launchers/invest',
+  ipo: 'pages/launchers/ipo',
   start: 'pages/launchers/start',
 }))
 const pageSource = (route, file = 'index.html') => `${PAGES.get(route)}/${file}`
@@ -97,7 +98,7 @@ const capitalize = (s) => s[0].toUpperCase() + s.slice(1)
 // Inline the built stylesheet into <head> in place of its <link>, removing
 // the one render-blocking request. Must run before csp-inline-hashes so the
 // resulting <style> body gets a style-src hash. Pages whose CSS is the same
-// (the ones that only import shared/opener.css: /cloud and /invest)
+// (the ones that only import shared/opener.css: /cloud, /invest and /ipo)
 // share one emitted file, so the inlined files leave the bundle only after
 // every page is written (generateBundle, order 'post', runs after Vite's
 // HTML plugin has called this for each page).
@@ -660,7 +661,7 @@ const openerSites = () => {
 
 // Inline shared/<name>.js where a page has <!--name-->, for what has to
 // run before first paint: theme-head restores the saved colours, and
-// resume fills Continue on /learn and progress on the system design hub.
+// resume fills Continue on /hope and progress on the system design hub.
 const inlineScript = (name) => ({
   name,
   transformIndexHtml: {

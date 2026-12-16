@@ -16,10 +16,9 @@ import { openTabs, visitCandidate } from "./launch.js";
    Algo Monster) or the starts of its words in order ("sys des" finds
    System Design), which beat the inside of a word, then on its addresses,
    where the query has to start a word: its site's name ("gemini" finds
-   AI), or any other word in
-   them ("kannada" finds Language), including
-   the sites a page of this site opens ("kite" finds Invest). The
-   hidden list after the groups provides Pomodoro's name and alias.
+   AI) or another word in the address, including the sites a page
+   opens ("kite" finds Invest). The hidden list after the groups
+   keeps Books, Quotes and Spoken Kannada searchable.
    An alias, a space and a query ("y lofi") opens that link's
    data-search, a URL with %s where the query goes. A data-search-<alias>
    attribute can supply a URL for a specific alias. Candidates are that
@@ -43,7 +42,7 @@ import { openTabs, visitCandidate } from "./launch.js";
   const retry = document.getElementById("retry-tabs");
   const settings = document.getElementById("settings");
   if (!input || !hint) return;
-  // Leave room for the shortcut icons even in a narrow desktop window.
+  // Leave room for Settings even in a narrow desktop window.
   const compact = matchMedia("(hover: none), (max-width: 440px)");
   const hintText = input.placeholder;
   const fitHint = () => { input.placeholder = compact.matches ? "search" : hintText; };

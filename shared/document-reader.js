@@ -198,7 +198,7 @@ const now = { section: "", percent: 0 };
    A book or a course also keeps the place in localStorage, as
    learn-reading, with how far through it is. So opened again, however
    much later, it opens there, unless the address names a heading or the
-   page had been read to its end; and /learn, /books and the system design
+   page had been read to its end; and /hope, /books and the system design
    hub say how far each has been read (resume.js). The contents above the
    first chapter are no place, so looking at them keeps the last one. */
 (() => {

@@ -10,5 +10,5 @@
 - Recently added shows up to twelve summaries by Git addition order, with uncommitted additions first. The build job checks out full history. Without Git history the section is omitted. The illustrated covers use SVG symbols in index.html and a stable design per slug from shelf.js.
 - A book's parts are `#` headings like its chapters. `isPart` in [../code/render.js](../code/render.js) tells them apart, and they show as a panel between chapters, a heading in Contents and a label in the rail.
 - [style.css](style.css) imports the shared base and appearance styles. /books and the book pages are `learn` for appearance (`learn-settings`). None of them registers the service worker.
-- /learn/books and anything under it redirect (301) to the same place under /books, by [public/_redirects](../../../public/_redirects); /learn's Books card links to /books directly.
+- /learn/books and anything under it redirect (301) to the same place under /books, by [public/_redirects](../../../public/_redirects); /hope's Books card links to /books directly.
 - /social, the hub of the social-skills books, gave way to /books and its categories on 6 December 2026.

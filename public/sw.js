@@ -1,5 +1,5 @@
 /* Service worker for the pages that should open without a network:
-   /start, the browser homepage, /pomodoro, /learn, /kannada, /code,
+   /start, the browser homepage, /pomodoro, /hope, /kannada, /code,
    /systemdesign and /quotes. Each page registers this file with its own scope, and
    each registration is a worker of its own that keeps one page, with
    the script and fonts it loads, in a cache named after it.
@@ -18,10 +18,8 @@ const SCOPE = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const PAGE = `${SCOPE}/`;
 const CACHE = SCOPE.slice(1);
 const INSTANT = SCOPE === "/start";
-// Retire registrations of pages that are gone: /system (moved to
-// /systemdesign) and /habits (deleted), so a browser that kept one stops
-// opening its old copy from the cache.
-const RETIRED = SCOPE === "/system" || SCOPE === "/habits";
+// Retire old scopes so a cached copy cannot outlive a move or deletion.
+const RETIRED = ["/system", "/habits", "/learn"].includes(SCOPE);
 
 // How long the others wait for the network before opening from cache.
 const PATIENCE = 3000;

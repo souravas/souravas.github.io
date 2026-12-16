@@ -16,8 +16,7 @@
    The rest is the layout's (see it below): --key is a key's
    height, the gaps are between keys, between the groups of a row
    and between the rows, --cols is how many columns of keys the
-   page has. --daily, --learn and --misc set those groups' widths.
-   Code and Design always use two columns. */
+   page has. Each group sets its own number of keys per row. */
 :root {
   --face: #0b0b0b;
   --face-hover: #121212;
@@ -30,9 +29,6 @@
   --group-gap: 16px;
   --row-gap: 28px;
   --cols: 4;
-  --daily: 4;
-  --learn: 2;
-  --misc: 2;
 }
 
 body {
@@ -65,25 +61,9 @@ svg {
 }
 
 /* ---------- Layout ----------
-   One grid, --cols columns of keys wide. The prompt spans it, and a
-   group takes as many columns as it sets keys to a row. The
-   arrangement depends on the window's shape:
-
-     under 360px            2 columns   each group a row of its own
-     phones, tall windows   4 columns   Daily / Code Design / Learn Misc
-     from 760px and 1:1     6 columns   Daily Code Design / Learn Misc
-     or wider
-     short wide windows     9 columns   all five in one row
-     (from 930px; below)
-
-   Code and Design are each two by two. Daily is one row of four
-   in the four-column layout, and Misc is one row of four in the
-   six-column layout. Learn is one row of two except in the
-   nine-column layout, where it is one by two.
-
-   Under 760px the page scrolls. From there it fits the window when
-   the keys can be sized within their limits (see Fit). The layouts
-   count on each group having four links, except Learn, which has two. */
+   Daily (4 keys), Learn (8) and Misc (6) stack on phones and tall
+   windows. On wider screens Daily and Learn sit above Misc. Short,
+   wide windows fit all three groups side by side. */
 .page {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -94,16 +74,19 @@ svg {
   padding: 16px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
-.prompt {
+.prompt,
+.group {
   grid-column: 1 / -1;
 }
 
-/* Narrow phones (320px) would leave a key 64px, too narrow for
-   "Downloads": one group to a row there. */
+/* Misc keeps Invest and IPO together in the second row. */
+.group-misc {
+  --span: 3;
+}
+
 @media (width < 360px) {
   :root {
     --cols: 2;
-    --daily: 2;
   }
 }
 
@@ -116,27 +99,16 @@ svg {
    rows of keys in all, the page is 0.6 + 0.3 × rows + 1.1 × key rows
    keys tall, plus its text at its largest (47px of prompt, 24px a
    heading), and --across keys wide while its narrowest keys are
-   square: its columns, the gaps between them and the page's padding,
-   0.35 + 1.175 × cols: a key of a group two columns wide is a
-   column wide and half the difference between the group and key
-   gaps (0.075 of a key). In six columns Misc spans four columns
-   and gives its keys a little more. In nine columns Learn is one
-   column wide and its keys exactly a column, the narrowest,
-   so there it is 0.35 + 1.25 × cols. A key may be a quarter
-   wider than tall and no more, or 100px wide when that is more: that
-   is the page's max-width. A window too small for the smallest keys
-   scrolls.
-
-   The smallest key is 80px, the least that holds a name on two
-   lines: nine columns start where their keys are that wide
-   (930px), and six reach it only in windows under 455px tall.
-   In four columns, used only in tall windows where keys are wide and
-   no name wraps, it is 72px. */
+   square. For stacked groups, count the key gaps and padding.
+   Side by side, Daily's pair is the narrowest. Each key gets half
+   the difference between a group gap and a key gap (0.075 of a key)
+   in addition to its column. Keys can grow a quarter wider than tall,
+   or to 100px wide when that is more. */
 @media (width >= 760px) {
   :root {
     --rows: 3;
     --key-rows: 5;
-    --across: calc(0.35 + 1.175 * var(--cols));
+    --across: calc(0.5 + 1.1 * var(--cols));
     --key-min: 72px;
     --key: clamp(
       var(--key-min),
@@ -161,38 +133,44 @@ svg {
 @media (width >= 760px) and (aspect-ratio >= 1/1) {
   :root {
     --cols: 6;
-    --daily: 2;
-    --misc: 4;
     --rows: 2;
     --key-rows: 3;
     --key-min: 80px;
+    --across: calc(0.35 + 1.175 * var(--cols));
+  }
+
+  .group-daily {
+    --span: 2;
+    grid-column: span 2;
+  }
+
+  .group-learn {
+    --span: 4;
+    grid-column: span 4;
+  }
+
+  .group-misc {
+    --span: 6;
   }
 }
 
-/* ---------- Nine columns ----------
-   Nine columns give a key more height in a wide window, but stretch
-   the page into a band from edge to edge with the height above and
-   below it empty, which looked wrong on an ultra-wide screen. So they
-   are kept for windows short as well as wide: under 770px tall and
-   3:1 or wider, where their keys come out at least a fifth larger in
-   area than six columns', and under 455px tall, where six columns'
-   smallest keys (80px: 4.5 keys and 95px of text) no longer fit and
-   the page would scroll. A 21:9 screen's maximised window (2560 ×
-   945) gets six columns of 200 × 160px keys, the cap, in a page that
-   fills its height instead of its width. */
+/* Use nine columns where six would scroll, or in short windows
+   wide enough for the extra columns to give the keys more room. */
 @media (width >= 930px) and (height < 455px), (width >= 930px) and (aspect-ratio >= 3) and (height < 770px) {
   :root {
     --cols: 9;
-    --learn: 1;
-    --misc: 2;
     --rows: 1;
     --key-rows: 2;
-    --across: calc(0.35 + 1.25 * var(--cols));
+  }
+
+  .group-misc {
+    --span: 3;
+    grid-column: span 3;
   }
 }
 
 /* ---------- Prompt ----------
-   The mark, what you type, the hint and the actions. On phones the
+   The mark, what you type, the hint and Settings. On phones the
    hint has a line of its own so the keys stay put as the hint changes. */
 .prompt {
   display: grid;
@@ -263,7 +241,7 @@ svg {
     line-height: 1.5;
   }
 
-  .prompt-actions {
+  .prompt-action {
     grid-area: 1 / 3;
   }
 }
@@ -286,15 +264,9 @@ svg {
   cursor: pointer;
 }
 
-/* The icons' vertical padding stays outside the prompt's row height. */
-.prompt-actions {
-  display: flex;
-  margin: 0 -0.35em 0 0.5em;
-}
-
 .prompt-action {
   display: flex;
-  margin: -0.35em 0;
+  margin: -0.35em -0.35em -0.35em 0.5em;
   padding: 0.35em;
   border: 0;
   border-radius: 8px;
@@ -332,29 +304,13 @@ svg {
 }
 
 /* ---------- Groups ----------
-   A group: its name, then its keys, --span to a row, which is also
-   how many of the page's columns it takes. The name is a button
-   that opens the whole group (prompt.js puts it in the h2). */
+   Each heading opens the group. The links default to one key per
+   page column unless the group sets --span. */
 .group {
-  --span: 2;
-
   display: flex;
-  grid-column: span var(--span);
   flex-direction: column;
   gap: var(--key-gap);
   min-width: 0;
-}
-
-.group-daily {
-  --span: var(--daily);
-}
-
-.group-learn {
-  --span: var(--learn);
-}
-
-.group-misc {
-  --span: var(--misc);
 }
 
 .group h2 {
@@ -405,23 +361,11 @@ svg {
 
 .links {
   display: grid;
-  grid-template-columns: repeat(var(--span), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--span, var(--cols)), minmax(0, 1fr));
   gap: var(--key-gap);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* Daily spans all four columns in this layout. A spacer between
-   its second and third keys aligns the pairs with Code and Design. */
-@media (360px <= width < 760px), (width >= 760px) and (aspect-ratio < 1/1) {
-  .group-daily .links {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc(var(--group-gap) - 2 * var(--key-gap)) minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .group-daily li:nth-child(3) {
-    grid-column: 4;
-  }
 }
 
 /* The pages with no key (index.html), which only the prompt finds;

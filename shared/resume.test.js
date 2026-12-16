@@ -7,7 +7,7 @@ import { runInNewContext } from "node:vm";
 
 const script = readFileSync(new URL("./resume.js", import.meta.url), "utf8");
 
-// Runs resume.js on a page with these cards, /learn's Continue if it has
+// Runs resume.js on a page with these cards, /hope's Continue if it has
 // one, and this saved as learn-reading.
 function run(saved, { cards = [], hub = false } = {}) {
   const slots = cards.map((path) => ({ dataset: { read: path }, textContent: "" }));
@@ -36,7 +36,7 @@ test("each card says how far it has been read", () => {
   assert.deepEqual(read, [" · 39% read", " · Finished", " · 1% read", ""]);
 });
 
-test("/learn continues the one last left unfinished", () => {
+test("/hope continues the one last left unfinished", () => {
   const saved = JSON.stringify({
     "/books/talk/": place({ at: 10 }),
     "/books/platonic/": place({ title: "Platonic", section: "3 › Initiative", percent: 12, at: 20 }),
