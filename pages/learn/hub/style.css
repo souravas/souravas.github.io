@@ -1,5 +1,8 @@
 @import '../directory.css';
 
+/* The lotus takes the heading's colour, not the accent, like the list's icons. */
+h1 svg { color: inherit; }
+
 .resources { border-top: 1px solid var(--rule); }
 .resources .entry {
   grid-template-columns: auto 1fr;
