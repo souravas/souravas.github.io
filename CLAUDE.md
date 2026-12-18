@@ -20,7 +20,7 @@ npm test          # the *.test.js files beside the modules they test (node --tes
 | `/v1`, `/v2` | [`pages/portfolio/v1/`](pages/portfolio/v1/CLAUDE.md), [`pages/portfolio/v2/`](pages/portfolio/v2/CLAUDE.md) | portfolio designs: Editorial and Systems Ledger |
 | `/v3`, `/v4` | [`pages/portfolio/v3/`](pages/portfolio/v3/CLAUDE.md), [`pages/portfolio/v4/`](pages/portfolio/v4/CLAUDE.md) | portfolio designs: Postmark and Sunday |
 | `/start` | [`pages/launchers/start/`](pages/launchers/start/CLAUDE.md) | bookmarks dashboard, the browser homepage, *Keypad*: every bookmark a key |
-| `/hope` | [`pages/learn/hub/`](pages/learn/hub/CLAUDE.md) | links to Code, System Design, Finance, Kannada and Quotes, with Books in the header. The former `/learn` redirects here |
+| `/hope` | [`pages/learn/hub/`](pages/learn/hub/CLAUDE.md) | links to Books, Code, System Design, Kannada, Finance and Quotes. The former `/learn` redirects here |
 | `/books`, `/books/<book>` | [`pages/learn/books/`](pages/learn/books/CLAUDE.md) | searchable library of book summaries, each a chapter-by-chapter page rendered from its `note.md` (`/learn/books…` redirects here, from `public/_redirects`); the `/booksummary` skill ([.claude/skills/booksummary/](.claude/skills/booksummary/SKILL.md)) reads a book from Sourav's Pending folder and writes, commits and pushes its summary |
 | `/kannada` | [`pages/learn/kannada/`](pages/learn/kannada/CLAUDE.md) | *Kannada*, a speaking and listening course rendered from its `note.md` |
 | `/code` | [`pages/learn/code/`](pages/learn/code/CLAUDE.md) | Python interview references rendered from its Markdown files |
