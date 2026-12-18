@@ -56,6 +56,11 @@
   padding-bottom: 96px;
 }
 
+/* Let prose and lists use the same column as the lesson tables. */
+:where(.page) :is(p, ul, ol) {
+  max-width: none;
+}
+
 .part {
   padding-top: 48px;
 }
@@ -292,7 +297,6 @@ summary .kn {
 /* ---------- Answers ----------
    The note's folded callouts: closed until you have tried. */
 .callout {
-  max-width: 68ch;
   margin: 4px 0 20px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -377,10 +381,8 @@ summary .kn {
 }
 
 /* Say it today: the one line to use on a real person, lit in the
-   accent so the lesson ends on it. It holds a table, so it takes the
-   text column's width, as the tables do. */
+   accent so the lesson ends on it. */
 .callout-say {
-  max-width: none;
   border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
@@ -388,10 +390,8 @@ summary .kn {
   color: var(--accent);
 }
 
-/* For later: a lesson's look-up material, folded. It holds the wide
-   tables, so it takes the whole text column. */
+/* For later: a lesson's look-up material, folded. */
 .callout-later {
-  max-width: none;
   border-style: dashed;
 }
 
@@ -479,7 +479,6 @@ summary .kn {
 }
 
 .today-note {
-  max-width: 68ch;
   margin: 12px 0 0;
 }
 
@@ -574,7 +573,6 @@ summary .kn {
 
 /* The plan: a tick, the step and what it asks, and a button to start it. */
 .plan {
-  max-width: none;
   margin: 20px 0 0;
   padding: 0;
   border-top: 1px solid var(--line);
