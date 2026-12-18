@@ -2,15 +2,10 @@
    SOURAV — /kannada
    The Kannada note as one long page. Kannada is set
    in JetBrains Mono, which tells the I of iddIra from an l (Inter
-   Tight draws them alike), and English in Inter Tight. Wider
-   screens put each lesson's number in a 120px left gutter.
+   Tight draws them alike), and English in Inter Tight.
    ============================================================ */
 
 @import '../../../shared/reader.css';
-
-:root {
-  --gutter: 120px;
-}
 
 /* ---------- Masthead ---------- */
 .masthead p {
@@ -56,10 +51,7 @@
 }
 
 /* ---------- The note ----------
-   Phones: every block in one column, a lesson's number above its
-   title. Wider: the part titles span the gutter, the lesson numbers
-   and the small headings inside a lesson sit in it, and the rest
-   keeps to the text column. */
+   One column at every width, with each lesson's number above its title. */
 .page {
   padding-bottom: 96px;
 }
@@ -103,14 +95,10 @@ h3 {
   contain-intrinsic-block-size: auto 1500px;
 }
 
-/* That also keeps a lesson's last margin inside it. On phones it used
-   to fold into the 56px gap after the lesson, so drop it there to keep
-   the gap; wider screens lay a lesson out as a grid, which never
-   folded it. */
-@media (max-width: 759px) {
-  .lesson > :last-child {
-    margin-bottom: 0;
-  }
+/* Containment keeps the last margin inside the lesson. Keep the gap
+   between lessons at 56px. */
+.lesson > :last-child {
+  margin-bottom: 0;
 }
 
 .lesson > h3,
@@ -186,60 +174,13 @@ summary .kn {
 }
 
 @media (min-width: 760px) {
-  .part,
-  .lesson,
-  .sub {
-    display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
-    align-items: baseline;
-  }
-
-  .part > *,
-  .lesson > *,
-  .sub > * {
-    grid-column: 2;
-  }
-
-  .part > h2,
-  .part > .lesson,
-  .part > .sub {
-    grid-column: 1 / -1;
-  }
-
-  .lesson {
-    margin-inline: -40px;
-    padding-inline: 40px;
-  }
-
   .part > h2 {
     font-size: 30px;
   }
 
-  .lesson > h3 {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
-    align-items: baseline;
-    font-size: 22px;
-  }
-
+  .lesson > h3,
   .sub > h3 {
     font-size: 22px;
-  }
-
-  .num {
-    margin: 0;
-  }
-
-  /* A heading inside a lesson (Do, Eat, Part A) shares a row with the
-     block after it. */
-  .lesson > h4 {
-    grid-column: 1;
-    margin-top: 28px;
-  }
-
-  .lesson > h4 + * {
-    margin-top: 28px;
   }
 }
 
@@ -621,14 +562,13 @@ summary .kn {
 }
 
 @media (min-width: 760px) {
-  .start {
-    display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
+  .start,
+  .today {
     padding-top: 56px;
   }
 
-  .start > * {
-    grid-column: 2;
+  .today-title {
+    font-size: 30px;
   }
 }
 
@@ -692,22 +632,6 @@ summary .kn {
 
 .step.is-ticked .step-name {
   color: var(--muted);
-}
-
-@media (min-width: 760px) {
-  .today {
-    display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
-    padding-top: 56px;
-  }
-
-  .today > * {
-    grid-column: 2;
-  }
-
-  .today-title {
-    font-size: 30px;
-  }
 }
 
 /* ---------- Actions ----------
