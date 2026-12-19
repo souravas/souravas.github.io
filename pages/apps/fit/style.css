@@ -1,5 +1,6 @@
 @import '../../../shared/base.css';
 @import '../../../shared/appearance.css';
+@import '../../../shared/week.css';
 
 .fit-title {
   display: flex;
@@ -286,3 +287,30 @@ h2 {
     opacity: 1;
   }
 }
+
+
+.workout-progress,.consistency { display:flex; flex-wrap:wrap; align-items:center; gap:10px; border-radius:14px; padding:16px; background:var(--face); margin:12px 0; }
+.workout-progress strong { font-size:1.4rem; color:var(--text); }
+.workout-progress progress { width:100%; accent-color:var(--accent); height:10px; }
+.workout-progress label { font-size:15px; cursor:pointer; }
+.workout-progress input { accent-color:var(--accent); }
+#undo { margin-left:auto; }
+.checklist > li:not(.warmup) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+.checklist label { min-height:62px; }
+.checklist label:has(:checked),.warmup:has(:checked) { background:var(--soft); }
+.checklist label:has(:checked) span:first-of-type { text-decoration:line-through; }
+.checklist input { width:21px; height:21px; }
+.demo { display:grid; place-items:center; min-width:44px; height:100%; color:var(--accent); text-decoration:none; }
+.demo:hover { background:var(--hover); }
+.set-row { display:none; grid-column:1/-1; gap:6px; padding:6px 12px 12px; }
+.sets .set-row { display:flex; }
+.set-row .tool { flex:1; padding-inline:4px; }
+.set-row .tool[aria-pressed=true]::before { content:"✓"; }
+.consistency { display:block; margin-top:20px; }
+.consistency p,.consistency details { font-size:14px; margin:10px 0 0; }
+.consistency details { border-top:1px solid var(--rule); padding-top:12px; }
+.clear-checklist:disabled { opacity:.55; }
+.video .frame img { opacity:.94; }
+.video { padding:8px; background:var(--face); }
+.video .name { padding:4px; font-weight:550; color:var(--text); }
+@media(max-width:370px) { .checklist label { padding-inline:8px; gap:8px; } .target { font-size:12px; } }

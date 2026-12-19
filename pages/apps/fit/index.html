@@ -39,6 +39,12 @@
         <h2 id="daily-workout">Daily workout</h2>
         <button class="clear-checklist" type="button" hidden>Clear all</button>
       </div>
+      <div class="workout-progress">
+        <strong id="completion" role="status"></strong>
+        <progress id="workout-meter" aria-label="Workout progress"></progress>
+        <label><input type="checkbox" id="track-sets"> Track individual sets</label>
+        <button class="tool" id="undo" hidden>Undo clear</button>
+      </div>
       <ul class="checklist" role="list">
         <li class="warmup">
           <label class="warmup-check"><input type="checkbox" name="warmup" aria-labelledby="warmup-name" /></label>
@@ -52,6 +58,12 @@
         <li><label><input type="checkbox" name="pushups" /><span>Push-ups</span><span class="target">2 × 4</span></label></li>
         <li><label><input type="checkbox" name="squats" /><span>Bodyweight squats</span><span class="target">2 × 5</span></label></li>
       </ul>
+      <section class="consistency">
+        <h2>Last 7 days</h2>
+        <p id="weekly-summary"></p>
+        <ol class="week" aria-label="Completed exercises per day"></ol>
+        <details><summary>Workout history</summary><ul id="workout-history"></ul></details>
+      </section>
     </section>
 
     <details class="references">

@@ -61,12 +61,26 @@ async function getJson(url) {
 }
 
 // The chart's games: the latest GAMES across the saved months, oldest first.
-const recent = () => Object.keys(data.months ?? {}).sort().flatMap((month) => data.months[month]).slice(-GAMES);
+let days = 0;
+const recent = () => {
+  const games = Object.keys(data.months ?? {}).sort().flatMap((month) => data.months[month]);
+  return days ? games.filter(([time]) => time * 1000 >= Date.now() - days * 86400000) : games.slice(-GAMES);
+};
+for (const button of document.querySelectorAll("[data-days]")) {
+  button.onclick = () => {
+    days = Number(button.dataset.days);
+    for (const tab of button.parentElement.children) tab.setAttribute("aria-pressed", String(tab === button));
+    renderTrend();
+  };
+}
 
 function renderRatings() {
   const { rapid, best, bestAt, blitz, bullet, puzzles } = data.stats ?? {};
   $("rapid").textContent = rapid ?? "—";
   $("to-go").textContent = rapid == null ? "" : rapid < GOAL ? `${GOAL - rapid} to ${GOAL}` : `${GOAL} reached`;
+  $("goal-meter").hidden = rapid == null;
+  $("goal-meter").max = GOAL;
+  $("goal-meter").value = rapid ?? 0;
   $("best").textContent = best ? `Best ${best}, ${monthYear.format(bestAt * 1000)}` : "";
 
   const others = [];
@@ -101,9 +115,14 @@ function renderTrend() {
   const chart = $("trend");
   const caption = $("trend-caption");
   const games = recent();
+  const slider = $("inspect");
+  slider.hidden = games.length < 2;
+  chart.classList.toggle("no-games", !games.length);
+  $("outcomes").replaceChildren();
+  $("game").textContent = "";
   if (!games.length) {
     chart.replaceChildren();
-    caption.textContent = data.months ? "No rated rapid games in the last few months." : "";
+    caption.textContent = data.months ? "No rated rapid games in this range." : "";
     return;
   }
   const width = chart.clientWidth;
@@ -121,10 +140,36 @@ function renderTrend() {
     svgNode("polyline", { class: "rating-path", points: points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ") }),
     svgNode("circle", { class: "rating-dot", cx: lastX, cy: lastY, r: 3.5 }),
   );
+  slider.max = games.length - 1;
+  function inspect(index) {
+    const i = Math.min(games.length - 1, Math.max(0, index));
+    slider.value = i;
+    const [time, rating, result] = games[i];
+    const delta = rating - ratings[Math.max(0, i-1)];
+    const info = dayMonth.format(time * 1000) + " · " + result + " · " + rating + (i ? " (" + (delta > 0 ? "+" : "") + delta + ")" : "");
+    $("game").textContent = info;
+    slider.setAttribute("aria-valuetext", info);
+    const dot = chart.querySelector("circle");
+    dot.setAttribute("cx", points[i][0]);
+    dot.setAttribute("cy", points[i][1]);
+    dot.setAttribute("r", 5);
+  }
+  chart.onpointermove = chart.onpointerdown = event => {
+    const x = event.clientX - chart.getBoundingClientRect().left;
+    inspect(Math.round((x-8) * (games.length-1) / Math.max(1,width-16)));
+  };
+  slider.oninput = () => inspect(Number(slider.value));
+  inspect(games.length - 1);
   const first = new Date(games[0][0] * 1000);
   const since = (first.getFullYear() === thisYear ? dayMonth : dayMonthYear).format(first);
   const { win, loss, draw } = tally(games);
-  caption.textContent = `The last ${games.length} rated rapid games, since ${since}: ${win} won, ${loss} lost, ${draw} drawn.`;
+  for (const n of [win, loss, draw]) {
+    const segment = document.createElement("span");
+    segment.style.flexGrow = n;
+    $("outcomes").append(segment);
+  }
+  const change = ratings.at(-1) - ratings[0];
+  caption.textContent = `${win} won · ${loss} lost · ${draw} drawn · ${change > 0 ? "+" : ""}${change} since ${since}`;
 }
 
 function render() {
@@ -133,7 +178,9 @@ function render() {
 }
 
 async function refresh() {
-  const lichess = getJson(`https://lichess.org/api/user/${LICHESS}`).then(lichessPerfs);
+  $("status").textContent = data.at ? "Updating saved ratings…" : "Loading ratings…";
+  $("retry").hidden = true;
+  const lichess = getJson(`https://lichess.org/api/user/${LICHESS}`).then(lichessPerfs).catch(() => null);
   let answered = true;
   try {
     data.stats = chessComStats(await getJson(`https://api.chess.com/pub/player/${CHESS_COM}/stats`));
@@ -143,7 +190,7 @@ async function refresh() {
     const read = {};
     let count = 0;
     for (const [i, url] of [...archives].reverse().entries()) {
-      if (i === MONTHS || count >= GAMES) break;
+      if (i === MONTHS) break;
       const month = monthOf(url);
       if (data.months?.[month] && complete(month, data.read?.[month])) {
         months[month] = data.months[month];
@@ -153,6 +200,7 @@ async function refresh() {
         months[month] = rapidGames(await getJson(url), CHESS_COM);
       }
       count += months[month].length;
+      if (count >= GAMES && Date.now() - Date.parse(month.replace("/", "-") + "-01T00:00:00Z") >= 30 * 86400000) break;
     }
     data.months = months;
     data.read = read;
@@ -160,19 +208,21 @@ async function refresh() {
   } catch {
     answered = false;
   }
-  try {
-    data.lichess = await lichess;
-  } catch {
-    // The saved Lichess numbers, if any, stay.
-  }
+  const perfs = await lichess;
+  if (perfs) data.lichess = perfs;
+  $("puzzle").hidden = !perfs;
+  $("reload-board").textContent = perfs ? "Reload board" : "Try board";
   save();
   render();
-  $("status").textContent = answered ? ""
-    : data.at ? `Chess.com didn’t answer, so these are from ${stamp.format(data.at)}.`
-    : "Chess.com didn’t answer. Reload to try again.";
+  const warnings = [];
+  if (!answered) warnings.push(data.at ? "Chess.com unavailable · saved " + stamp.format(data.at) : "Chess.com unavailable.");
+  if (!perfs) warnings.push("Lichess unavailable." + (data.lichess ? " Showing saved ratings." : ""));
+  $("status").textContent = warnings.join(" ");
+  $("retry").hidden = !warnings.length;
 }
 
 render();
+$("retry").onclick = refresh;
 refresh();
 new ResizeObserver(renderTrend).observe($("trend"));
 
@@ -186,4 +236,5 @@ function framePuzzle() {
   puzzle.src = `https://lichess.org/training/frame?theme=brown&bg=${scheme}`;
 }
 framePuzzle();
+$("reload-board").onclick = () => { puzzle.hidden = false; scheme = null; framePuzzle(); };
 new MutationObserver(framePuzzle).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });

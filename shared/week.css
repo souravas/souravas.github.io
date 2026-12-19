@@ -1,0 +1,8 @@
+.week {
+  display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:8px;
+  list-style:none; padding:0; margin:14px 0 0; font:500 13px/1.5 var(--font-sans);
+  font-variant-numeric:tabular-nums; color:var(--body); text-align:center;
+}
+.week span { display:block; height:36px; margin:4px 0; border-radius:5px;
+  background:linear-gradient(to top,var(--accent) var(--fill),var(--line) var(--fill)); }
+.week li:last-child { color:var(--accent); font-weight:650; }

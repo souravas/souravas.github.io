@@ -321,3 +321,29 @@ h1 {
     color: var(--accent);
   }
 }
+
+
+.goal,.moves,.puzzle { background:var(--face); padding:clamp(14px,2vw,24px); border-radius:16px; border:1px solid var(--line); min-width:0; }
+.board .label { color:var(--heading); font:580 17px/1.3 var(--font-sans); text-transform:none; letter-spacing:0; }
+#goal-meter,#inspect { display:block; width:100%; accent-color:var(--accent); margin:12px 0; height:10px; }
+#goal-meter[hidden],#inspect[hidden],#trend.no-games,#outcomes:empty { display:none; }
+#inspect { height:24px; margin:4px 0; cursor:ew-resize; }
+#game { display:block; font-size:15px; color:var(--text); font-variant-numeric:tabular-nums; }
+.periods { display:flex; gap:6px; flex-wrap:wrap; margin-top:18px; }
+.periods button { font-size:14px; padding-inline:10px; }
+.trend [id=trend] { cursor:crosshair; }
+.trend:has(.no-games) { margin-top:0; }
+.trend figcaption:empty { display:none; }
+#outcomes { display:flex; height:8px; border-radius:4px; overflow:hidden; margin-top:18px; }
+#outcomes span { background:var(--literal); }
+#outcomes span:nth-child(2) { background:light-dark(#ad4052,#eb8895); }
+#outcomes span:last-child { background:var(--muted); }
+#retry { margin-top:12px; }
+.checks li::before { background:var(--soft); border-radius:50%; text-align:center; width:24px; height:24px; }
+.puzzle a { color:var(--accent); }
+.puzzle .when { margin-top:12px; }
+.main-col,.side-col { gap:22px; }
+@media(min-width:62rem) { .board { gap:24px; } }
+
+#puzzle[hidden] { display:none; }
+.play .action { font:550 14px var(--font-sans); text-transform:none; letter-spacing:0; }
