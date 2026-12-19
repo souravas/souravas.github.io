@@ -257,6 +257,7 @@ main .reading-list { display:flex; gap:12px; overflow:auto; scroll-snap-type:x m
 @media(max-width:660px) {
   .catalog-tools { padding:8px 0; }
   .library-top .search { padding:0 8px; gap:6px; }
+  .library-top .search input { text-overflow:ellipsis; }
   .views button { padding:10px 8px; }
   #results .book { gap:6px 10px; }
   #results .book h3 { font-size:1.06rem; }

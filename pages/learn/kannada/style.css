@@ -1311,6 +1311,8 @@ body:has(.deck[open]) {
   .guide { max-width:68ch; margin:12px 0; padding:16px; background:var(--face); border-radius:12px; }
   .guide summary { color:var(--text); font-weight:600; }
   #start-go { background:var(--accent); color:var(--bg); }
+  #start-go, .today-link, .step .action { font:550 15px var(--font-sans); text-transform:none; letter-spacing:0; }
+  .today-link { padding-block:8px; }
   .today-kicker,.deck-ask { font:550 14px/1.45 var(--font-sans); color:var(--accent); letter-spacing:0; text-transform:none; }
   .today-title { font-size:clamp(25px,4vw,34px); color:var(--text); }
   .today { padding-top:28px; }

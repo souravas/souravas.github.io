@@ -11,7 +11,7 @@ const stops = code ? sections : chapters;
 const label = el => el.dataset.name || el.querySelector("h3")?.textContent;
 const saved = readSettings(key);
 let marks = Array.isArray(saved.marks) ? saved.marks : [];
-let current, chapter, selection;
+let current, selection, previous, next;
 let previousScroll = 0;
 
 for (const nav of document.querySelectorAll(".contents")) {
@@ -219,8 +219,12 @@ document.addEventListener("keydown", e => {
 const times = new Map([...document.querySelectorAll(".toc .minutes")].map(el =>
   [decodeURIComponent(el.closest("a").hash.slice(1)), parseInt(el.textContent, 10)]));
 function navigate(delta) {
-  const target = stops[stops.indexOf(chapter) + delta];
-  if (target) location.hash = target.dataset.id;
+  const target = delta === 1 ? next : previous;
+  if (target) {
+    const heading = $(target.dataset.id);
+    location.hash = target.dataset.id;
+    heading?.scrollIntoView();
+  }
 }
 $("previous-doc").onclick = () => navigate(-1);
 $("next-doc").onclick = () => navigate(1);
@@ -240,22 +244,28 @@ export function trackReading(place) {
   }
   const target = code ? place : place?.closest(".doc");
   const index = stops.indexOf(target);
-  chapter = index < 0 ? null : target;
+  const chapter = index < 0 ? null : target;
+  previous = stops[index - 1];
+  next = stops[index + 1];
   $("previous-doc").disabled = index <= 0;
   $("next-doc").disabled = index === stops.length - 1;
   if (!chapter) {
-    const next = stops.find(s => s.getBoundingClientRect().top > 0);
-    chapter = stops[stops.indexOf(next) - 1];
+    const position = stops.findIndex(s => s.getBoundingClientRect().top > 0);
+    next = stops[position];
+    previous = position === -1 ? stops.at(-1) : stops[position - 1];
     $("chapter-info").style.removeProperty("--portion");
-    $("previous-doc").disabled = !chapter;
+    $("previous-doc").disabled = !previous;
+    $("next-doc").disabled = !next;
     $("chapter-info").textContent = code ? "Sections" : "Chapters";
+    $("chapter-info").removeAttribute("title");
     return;
   }
   const box = chapter.getBoundingClientRect();
   const fraction = Math.max(0, Math.min(1, (innerHeight / 3 - box.top) / box.height));
   const left = Math.ceil((times.get(chapter.dataset.id) || 0) * (1 - fraction));
   const info = $("chapter-info");
-  info.textContent = (index + 1) + "/" + stops.length + " · " + Math.round(fraction * 100) + "%" + (left ? " · " + left + "m left" : "");
+  const text = (index + 1) + "/" + stops.length + " · " + Math.round(fraction * 100) + "%" + (left ? " · " + left + "m left" : "");
+  if (text !== info.textContent) info.textContent = text;
   info.title = label(chapter);
   info.style.setProperty("--portion", (fraction * 100) + "%");
 }

@@ -122,3 +122,33 @@ test("timer custom colors stay readable in either mode", () => {
     }
   }
 });
+
+test("first paint honors page overrides, system light mode and timer-specific paint", () => {
+  const script = readFileSync(new URL("./theme-head.js", import.meta.url), "utf8");
+  const record = theme => {
+    const value = normalizeAppearance({ theme });
+    return { theme, paint: themePaint(value, "site"), timerPaint: themePaint(value, "pomodoro") };
+  };
+  const store = {
+    "personal-look": { ...record("graphite"), system:true, day:record("paper") },
+    "look:books/atomic-habits": record("nord"),
+    "learn-settings": { textSize:1.15 },
+  };
+  function restore(pathname, page, matches) {
+    const applied = {};
+    const root = {
+      dataset:{ appearance:page },
+      style:{ setProperty(k,v) { applied[k] = v; }, getPropertyValue(k) { return applied[k]; } },
+    };
+    runInNewContext(script, {
+      location:{ pathname }, matchMedia:() => ({ matches }),
+      document:{ documentElement:root, querySelector:() => ({}) },
+      localStorage:{ getItem:key => JSON.stringify(store[key] || null) },
+    });
+    return applied;
+  }
+  assert.deepEqual(restore("/books/", "learn", true), { ...record("paper").paint, "--text-size":1.15 });
+  assert.deepEqual(restore("/books/atomic-habits/", "learn", true), { ...record("nord").paint, "--text-size":1.15 });
+  assert.deepEqual(restore("/pomodoro/", "pomodoro", false), record("graphite").timerPaint);
+  assert.deepEqual(restore("/pomodoro", "pomodoro", true), record("paper").timerPaint);
+});

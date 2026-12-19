@@ -52,3 +52,17 @@ export function durationLabel(minutes) {
   return [minutes >= 60 && `${Math.floor(minutes / 60)}h`, minutes % 60 && `${minutes % 60}m`]
     .filter(Boolean).join(" ") || "0m";
 }
+
+// The renderer already orders the source by title. Preserve that order
+// for ties and for switching back to the default.
+export function sortBooks(books, order) {
+  return [...books].sort((a,b) => {
+    switch (order) {
+      case "author": return a.author.localeCompare(b.author);
+      case "minutes": return a.minutes - b.minutes;
+      case "progress": return b.percent - a.percent;
+      case "recent": return a.rank - b.rank;
+      default: return 0;
+    }
+  });
+}

@@ -138,6 +138,11 @@
 
 
 .diagram-view text { font-weight:500; }
+@media screen {
+  figure .diagram-view svg { width:max-content; min-width:min(100%, 540px); height:auto; }
+  .diagram-modal .diagram-view { display:flex; }
+  .diagram-modal .diagram-view svg { flex:none; margin:auto; }
+}
 .diagram .expand { display:block; margin:0 0 6px auto; }
 .diagram-modal[open] { display:flex; flex-direction:column; max-width:none; max-height:none; width:100%; height:100dvh; margin:0; padding:0; border:0; background:var(--bg); color:var(--text); }
 .diagram-modal header { display:flex; justify-content:center; gap:8px; padding:10px 6px; flex-wrap:wrap; }

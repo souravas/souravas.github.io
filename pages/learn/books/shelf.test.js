@@ -67,7 +67,7 @@ test("a book needs its stub, a folder name fit for a URL, and a route of its own
   }
 });
 
-test("the library lists every title, with category counts, chapter keywords and an independent recent shelf", () => {
+test("the library lists every title, with category counts, chapter keywords and a recent addition rank", () => {
   const books = [
     { ...TALK, time: "2 hours", minutes: 120, topics: 'What "counts"?', title: "Me & You", category: "personal-finance", slug: "me-and-you" },
     { ...TALK, time: "3½ hours", minutes: 210, topics: "Asking", category: "social", slug: "talk" },
@@ -80,6 +80,9 @@ test("the library lists every title, with category counts, chapter keywords and 
   assert.match(html, /Alison Wood Brooks · 2025/);
   assert.match(html, /class="duration">3½ hours/);
   assert.match(html, /aria-label="Talk by Alison Wood Brooks"/);
+  assert.match(html, /data-rank="0" data-category="social"/);
+  assert.match(html, /option value="recent"/);
+  assert.doesNotMatch(renderShelf(books), /option value="recent"/);
   assert.equal(categoryName("social"), "Social");
   assert.match(renderShelf([]), /No book summaries yet/);
 });

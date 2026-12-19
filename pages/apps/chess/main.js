@@ -20,7 +20,7 @@
 // games, a step across for each game, under a dashed line at the goal.
 // It is drawn at the size it is shown, again whenever that changes.
 import "../../../shared/theme-dialog.js";
-import { chartPoints, chessComStats, complete, lichessPerfs, monthOf, rapidGames, tally } from "./ratings.js";
+import { chartPoints, chessComStats, complete, lichessPerfs, monthOf, rapidGames, recentGames, tally } from "./ratings.js";
 
 const accounts = document.querySelector(".goal").dataset;
 const CHESS_COM = accounts.chesscom;
@@ -62,10 +62,7 @@ async function getJson(url) {
 
 // The chart's games: the latest GAMES across the saved months, oldest first.
 let days = 0;
-const recent = () => {
-  const games = Object.keys(data.months ?? {}).sort().flatMap((month) => data.months[month]);
-  return days ? games.filter(([time]) => time * 1000 >= Date.now() - days * 86400000) : games.slice(-GAMES);
-};
+const recent = () => recentGames(data.months, days, GAMES);
 for (const button of document.querySelectorAll("[data-days]")) {
   button.onclick = () => {
     days = Number(button.dataset.days);
@@ -210,7 +207,7 @@ async function refresh() {
   }
   const perfs = await lichess;
   if (perfs) data.lichess = perfs;
-  $("puzzle").hidden = !perfs;
+  $("puzzle").hidden = perfs === null;
   $("reload-board").textContent = perfs ? "Reload board" : "Try board";
   save();
   render();

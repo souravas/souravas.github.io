@@ -1,5 +1,5 @@
 import "../../../shared/theme-dialog.js";
-import { durationLabel, matches, normalize, progress, searchTerms } from "./library.js";
+import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } from "./library.js";
 
 const byId = (id) => document.getElementById(id);
 const sort = byId("sort");
@@ -17,6 +17,7 @@ const books = [...document.querySelectorAll("#results li")].map((row) => ({
   path: row.querySelector("a").getAttribute("href"),
   category: row.dataset.category,
   minutes: Number(row.dataset.minutes),
+  rank: Number(row.dataset.rank),
   author: normalize(row.querySelector(".byline").textContent),
   text: normalize(row.textContent + " " + row.dataset.topics),
 }));
@@ -39,15 +40,7 @@ function filter() {
 }
 
 function reorder() {
-  const sorted = [...books].sort((a,b) => {
-    switch (sort.value) {
-      case "author": return a.author.localeCompare(b.author);
-      case "minutes": return a.minutes - b.minutes;
-      case "progress": return b.percent - a.percent;
-      case "recent": return a.row.dataset.rank - b.row.dataset.rank;
-      default: return 0;
-    }
-  });
+  const sorted = sortBooks(books, sort.value);
   results.append(...sorted.map(book => book.row));
 }
 function change(event) {

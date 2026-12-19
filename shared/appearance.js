@@ -86,6 +86,7 @@ export function themePaint(settings, page) {
     return {
       "--scheme": scheme,
       "--base-bg": theme.bg,
+      "--face": blend(theme.line, theme.bg, .45),
       "--base-line": theme.line,
       "--base-rule": theme.rule,
       "--base-muted": theme.muted,

@@ -59,7 +59,7 @@ export function initAppearance(fields) {
   const reading = page === "learn";
   const meta = document.querySelector('meta[name="theme-color"]');
   const siteKey = "personal-look";
-  const localKey = "look:" + location.pathname.split("/")[1];
+  const localKey = "look:" + location.pathname.replace(/^\/|\/$/g, "");
   const favoritesKey = "favorite-themes";
   const media = matchMedia("(prefers-color-scheme: light)");
   let local, system, favorites;
@@ -79,7 +79,7 @@ export function initAppearance(fields) {
 
   function showControls() {
     if (!controlsTheme) {
-      fields.innerHTML = `<div data-theme-controls class="settings-choices"><label><input name="local" type="checkbox"><span class="settings-chip">Only this ${reading ? "section" : "page"}</span></label><label><input name="system" type="checkbox"><span class="settings-chip">Use system theme</span></label></div>
+      fields.innerHTML = `<div data-theme-controls class="settings-choices"><label><input name="local" type="checkbox"><span class="settings-chip">Only this page</span></label><label><input name="system" type="checkbox"><span class="settings-chip">Use system theme</span></label></div>
       <p class="settings-note" data-scope></p><div class="saved-themes"></div>
       ${reading ? textSizeField() : ""}<fieldset class="settings-field">
         <legend>Theme</legend>
@@ -120,7 +120,7 @@ export function initAppearance(fields) {
     }
     fields.querySelector("[name=local]").checked = local;
     fields.querySelector("[name=system]").checked = system;
-    fields.querySelector("[data-scope]").textContent = (local ? "Overrides your site theme here." : "Applies to all personal pages without an override.") + (system ? " Paper by day, Graphite at night." : "");
+    fields.querySelector("[data-scope]").textContent = (local ? "Overrides your site theme here." : "Applies to all personal pages without an override.") + (system ? " Paper for light mode, Graphite for dark." : "");
     fields.querySelector("[data-adjust]").hidden = timer
       ? settings.accent === paint["--focus"] && settings.breakColor === paint["--break"]
       : settings.accent === paint["--accent"];

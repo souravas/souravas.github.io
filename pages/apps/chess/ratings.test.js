@@ -2,7 +2,7 @@
 // `npm test`. The shapes follow real answers from both APIs.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { chartPoints, chessComStats, complete, lichessPerfs, monthOf, outcome, rapidGames, tally } from './ratings.js'
+import { chartPoints, chessComStats, complete, lichessPerfs, monthOf, outcome, rapidGames, recentGames, tally } from './ratings.js'
 
 const game = (end, white, black, extra = {}) => ({
   end_time: end, rated: true, rules: 'chess', time_class: 'rapid', white, black, ...extra,
@@ -92,4 +92,14 @@ test('keeps the goal inside the chart, above ratings below it and below ratings 
 
   const one = chartPoints([843], 1000, 600, 120)
   assert.deepEqual(one.points.map(([x]) => x), [8])
+})
+
+test('chart windows span archive boundaries and count games independently of dates', () => {
+  const now = Date.UTC(2026, 1, 3)
+  const games = [31, 8, 7, 3, 1, 0].map(days => [now / 1000 - days * 86400, 720, 'win'])
+  const months = { '2026/02': games.slice(-2), '2026/01': games.slice(0, 4) }
+  assert.deepEqual(recentGames(months, 7, 2, now), games.slice(-4))
+  assert.deepEqual(recentGames(months, 30, 2, now), games.slice(1))
+  assert.deepEqual(recentGames(months, 0, 2, now), games.slice(-2))
+  assert.deepEqual(recentGames(undefined, 0, 100, now), [])
 })

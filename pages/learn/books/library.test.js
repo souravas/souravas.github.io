@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { durationLabel, matches, normalize, progress, searchTerms } from "./library.js";
+import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } from "./library.js";
 
 test("a full author name stays together, other keywords can match across fields", () => {
   const books = [{ author: "james clear" }, { author: "david allen" }];
@@ -42,4 +42,16 @@ test("continue and statistics only use saved progress for current books", () => 
   assert.deepEqual(books.map((book) => book.status), ["reading", "completed", "reading", "unread"]);
   assert.deepEqual(progress(books, null), { completed: 0, minutes: 0, reading: [] });
   assert.ok(books.every((book) => !book.label && book.status === "unread"));
+});
+
+test("each sort keeps title order for ties and leaves the original index intact", () => {
+  const a = { author:"bob", minutes:60, percent:45, rank:1 };
+  const b = { author:"amy", minutes:30, percent:20, rank:2 };
+  const c = { author:"amy", minutes:45, percent:100, rank:0 };
+  const books = Object.freeze([a,b,c]);
+  assert.deepEqual(sortBooks(books, "author"), [b,c,a]);
+  assert.deepEqual(sortBooks(books, "minutes"), [b,c,a]);
+  assert.deepEqual(sortBooks(books, "progress"), [c,a,b]);
+  assert.deepEqual(sortBooks(books, "recent"), [c,a,b]);
+  assert.deepEqual(sortBooks(books, "title"), [a,b,c]);
 });

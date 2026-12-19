@@ -87,3 +87,10 @@ export function chartPoints(ratings, goal, width, height, pad = 8) {
     goal: y(goal),
   }
 }
+
+// A time window includes every game in the window, even when there are
+// more games than the default chart shows.
+export function recentGames(months = {}, days, count, now = Date.now()) {
+  const games = Object.keys(months).sort().flatMap(month => months[month])
+  return days ? games.filter(([time]) => time * 1000 >= now - days * 86400000) : games.slice(-count)
+}

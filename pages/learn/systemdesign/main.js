@@ -29,10 +29,15 @@ document.body.append(modal);
 const canvas = modal.lastElementChild;
 let width, height, scale, source;
 function zoom(value) {
-  scale = Math.max(.04, Math.min(5, value));
+  const x = (canvas.scrollLeft + canvas.clientWidth / 2) / canvas.scrollWidth;
+  const y = (canvas.scrollTop + canvas.clientHeight / 2) / canvas.scrollHeight;
+  scale = Math.max(.01, Math.min(5, value));
   const svg = canvas.firstElementChild;
   svg.style.width = width * scale + "px";
   svg.style.height = height * scale + "px";
+  canvas.scrollLeft = x * canvas.scrollWidth - canvas.clientWidth / 2;
+  canvas.scrollTop = y * canvas.scrollHeight - canvas.clientHeight / 2;
+  reset.textContent = "Fit · " + Math.round(scale * 100) + "%";
 }
 function fit() {
   zoom(Math.min((canvas.clientWidth - 8)/width, (canvas.clientHeight - 8)/height, 1.6));

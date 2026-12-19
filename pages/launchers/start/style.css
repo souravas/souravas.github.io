@@ -557,7 +557,14 @@ svg {
 .group .links a:is(:hover,.is-selected,:focus-visible) { background:var(--soft); border-color:var(--accent); }
 .group .links a:active { box-shadow:none; }
 .brand .group .icon { color:color-mix(in srgb,var(--brand) 82%,var(--text)); }
-.dense .links a { --key: clamp(78px, 11dvh, 102px); }
+.dense .links a { --key:clamp(78px,11dvh,102px); --between:5px; }
+@media (360px <= width < 400px) {
+  .dense .links a:has(.name-school) { --key:84px; --mark:20px; padding-top:10px; }
+  .dense .group-learn .links a { --key:84px; }
+}
+@media(width >= 760px) and (height < 455px) {
+  .dense .links a { --key:80px; }
+}
 .dense { --row-gap:18px; --key-gap:8px; }
 @media(width >= 760px) { .dense main { max-width:min(100%, calc(var(--cols) * 156px)); } }
 @media(pointer:coarse) { .group h2 button { min-height:38px; } }
