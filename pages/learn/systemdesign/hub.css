@@ -44,3 +44,12 @@
 @container (width < 18rem) {
   .course-time { grid-area: auto / 1 / auto / -1; }
 }
+
+
+.course-group ul { margin-top:16px; }
+.course-group .entry { display:flex; flex-direction:column; align-items:stretch; gap:.8rem; }
+.course-group .course-time { margin-top:auto; font:500 .92rem var(--font-sans); white-space:normal; }
+.course-group .entry::after { content:"Start course →"; color:var(--accent); font-weight:570; }
+.course-group .entry:has(.read:not(:empty))::after { content:"Continue →"; }
+.course-group .entry:has(.finished)::after { content:"Read again →"; }
+.course-group progress { width:100%; height:6px; accent-color:var(--accent); }

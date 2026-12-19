@@ -60,3 +60,10 @@ nav li .entry { padding-block: clamp(1rem, 3cqw, 1.25rem); }
 .entry p { font-size: clamp(.94rem, 2.4cqw, 1rem); line-height: 1.45; text-wrap: pretty; }
 .entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .entry:is(:hover, :focus-visible) :is(h2, h3) { color: var(--accent); }
+
+
+nav ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+nav li, nav li + li { border:1px solid var(--line); background:var(--face); border-radius:16px; }
+nav li .entry { height:100%; padding:clamp(16px,3cqw,24px); }
+nav li:has(.entry:is(:hover,:focus-visible)) { border-color:var(--edge); background:var(--hover); }
+@container(max-width:36rem) { nav ul { grid-template-columns:1fr; gap:10px; } }

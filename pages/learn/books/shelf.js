@@ -96,13 +96,15 @@ export function recentlyAdded(books, root) {
   const rank = new Map()
   for (const file of files) if (!rank.has(file)) rank.set(file, rank.size)
   const order = (book) => rank.get(`${book.dir}/note.md`) ?? -1
-  return [...books].sort((a, b) => order(a) - order(b)).slice(0, 12)
+  return [...books].sort((a, b) => order(a) - order(b))
 }
 
 // A series of illustrated jackets. The slug keeps each design stable
 // across reordering and new additions. Symbols are shared by all sizes.
-const designs = ['hills', 'voices', 'eye', 'rings', 'stairs', 'tiles']
+const designs = ['hills', 'voices', 'eye', 'rings', 'stairs', 'tiles', 'arch', 'orbit', 'peaks']
 const jackets = {
+  'the-art-of-thinking-clearly': 'orbit', 'the-art-of-gathering': 'arch', 'the-art-of-learning': 'hills',
+  'the-7-habits-of-highly-effective-people': 'peaks', 'the-art-of-spending-money': 'voices',
   outlive: 'hills', 'nonviolent-communication': 'voices', mindwise: 'eye',
   'mating-in-captivity': 'rings', 'mans-search-for-meaning': 'stairs', 'make-it-stick': 'tiles',
 }
@@ -119,26 +121,10 @@ function cover({ slug, title, author }, small = false) {
   </span>`
 }
 
-function recentShelf(recent) {
-  if (!recent.length) return ''
-  return `<section id="recent" aria-labelledby="recent-title">
-    <div class="section-head">
-      <h2 id="recent-title">Recently added</h2>
-      <div class="controls" hidden>
-        <button type="button" aria-label="Previous books"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-        <button type="button" aria-label="Next books"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-      </div>
-    </div>
-    <ul class="jackets" role="list">${recent.map((book) => `<li>
-      <a href="/books/${book.slug}/" aria-label="${escapeHtml(book.title)} by ${escapeHtml(book.author)}">${cover(book)}</a>
-    </li>`).join('')}</ul>
-  </section>`
-}
-
-function row(book) {
+function row(book, rank) {
   const { title, author, year, time, minutes, summary, topics, category, slug } = book
-  return `<li data-category="${category}" data-minutes="${minutes}" data-topics="${escapeHtml(topics)}">
-    <a class="book" href="/books/${slug}/">
+  return `<li data-rank="${rank}" data-category="${category}" data-minutes="${minutes}" data-topics="${escapeHtml(topics)}">
+    <a class="book" href="/books/${slug}/" aria-label="${escapeHtml(title)} by ${escapeHtml(author)}">
       ${cover(book, true)}
       <div>
         <h3>${escapeHtml(title)}</h3>
@@ -159,18 +145,24 @@ export function renderShelf(books, recent = []) {
   const options = [...categories].map(([key, count]) =>
     `<option value="${key}">${categoryName(key)} (${count})</option>`)
   const sorted = [...books].sort((a, b) => a.title.localeCompare(b.title))
-  return `<div class="stats">
+  const ranks = new Map(recent.map(({slug}, i) => [slug, i]))
+  return `<details class="statistics"><summary>Reading statistics</summary><div class="stats">
     <span><b>${books.length}</b> books</span>
     <span><b>${categories.size}</b> categories</span>
     <span hidden><b id="finished"></b> completed</span>
     <span hidden><b id="estimate"></b> estimated reading time so far</span>
-  </div>
+    <progress id="completion" aria-label="Library completed" max="${books.length}" value="0"></progress>
+  </div></details>
   <section id="reading" hidden>
     <h2>Continue reading</h2>
     <ul class="reading-list" role="list"></ul>
   </section>
-  ${recentShelf(recent)}
+
   <section id="catalog" aria-labelledby="all-title">
+    <div class="catalog-tools">
+      <div class="library-top">
+        <div class="views" hidden><button data-view="index">Index</button><button data-view="shelf">Shelf</button></div>
+      </div>
     <div class="section-head">
       <h2 id="all-title">All books</h2>
       <span id="count" role="status"></span>
@@ -183,17 +175,25 @@ export function renderShelf(books, recent = []) {
         <button data-status="reading" aria-pressed="false">Reading</button>
         <button data-status="completed" aria-pressed="false">Completed</button>
       </div>
+      <select id="sort" aria-label="Sort books">
+        <option value="title">Title A–Z</option>
+        <option value="author">Author</option>
+        <option value="minutes">Shortest</option>
+        ${recent.length ? '<option value="recent">Newest</option>' : ''}
+        <option value="progress">Progress</option>
+      </select>
       <select aria-label="Category" id="category">
-        <option value="">All categories</option>${options.join('')}
+        <option value="">Category</option>${options.join('')}
       </select>
       <select aria-label="Reading time" id="duration">
-        <option value="">Reading time</option>
+        <option value="">Length</option>
         <option value="short">Up to 2 hours</option>
         <option value="medium">Over 2 to 3 hours</option>
         <option value="long">Over 3 hours</option>
       </select>
     </div>
-    <ul id="results" role="list">${sorted.map(row).join('')}</ul>
+    </div>
+    <ul id="results" role="list">${sorted.map(book => row(book, ranks.get(book.slug) ?? books.length)).join('')}</ul>
     <p id="empty" hidden>No books match these filters.</p>
   </section>`
 }

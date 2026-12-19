@@ -2,7 +2,8 @@ import "../../../shared/theme-dialog.js";
 import { durationLabel, matches, normalize, progress, searchTerms } from "./library.js";
 
 const byId = (id) => document.getElementById(id);
-const recent = byId("recent");
+const sort = byId("sort");
+const results = byId("results");
 const query = byId("query");
 const category = byId("category");
 const duration = byId("duration");
@@ -31,21 +32,34 @@ function filter() {
   for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.status === status);
   const active = Boolean(query.value || status || category.value || duration.value);
   clear.hidden = !active;
-  if (recent) recent.hidden = active;
+  byId("all-title").textContent = active ? "Results" : sort.value === "recent" ? "Recently added" : "All books";
   reading.hidden = active || !reading.querySelector("li");
   byId("empty").hidden = count > 0;
   byId("count").textContent = active ? `${count} of ${books.length}` : String(count);
 }
 
+function reorder() {
+  const sorted = [...books].sort((a,b) => {
+    switch (sort.value) {
+      case "author": return a.author.localeCompare(b.author);
+      case "minutes": return a.minutes - b.minutes;
+      case "progress": return b.percent - a.percent;
+      case "recent": return a.row.dataset.rank - b.row.dataset.rank;
+      default: return 0;
+    }
+  });
+  results.append(...sorted.map(book => book.row));
+}
 function change(event) {
+  if (event?.target === sort) reorder();
   filter();
-  if (event?.target !== query && byId("catalog").getBoundingClientRect().top < 0) {
+  if (byId("catalog").getBoundingClientRect().top < 0) {
     byId("catalog").scrollIntoView();
   }
   // Keep filters when returning from the reader, including a full reload.
   const url = new URL(location.href);
   url.hash = "";
-  for (const [key, value] of Object.entries({ q: query.value, status, category: category.value, time: duration.value })) {
+  for (const [key, value] of Object.entries({ q: query.value, status, category: category.value, time: duration.value, sort: sort.value === "title" ? "" : sort.value })) {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
@@ -60,6 +74,9 @@ function restore() {
   category.value = location.hash.slice(1) || params.get("category") || "";
   duration.value = params.get("time") || "";
   for (const select of [category, duration]) if (select.selectedIndex < 0) select.selectedIndex = 0;
+  sort.value = params.get("sort") || "title";
+  if (!sort.value) sort.value = "title";
+  reorder();
   filter();
 }
 
@@ -67,7 +84,12 @@ function refresh() {
   let saved;
   try { saved = JSON.parse(localStorage.getItem("learn-reading")); } catch {}
   const stats = progress(books, saved);
-  for (const book of books) book.row.querySelector(".progress").textContent = book.label;
+  for (const book of books) {
+    book.percent = Math.min(100, Number(saved?.[book.path]?.percent) || 0);
+    book.row.querySelector(".progress").textContent = book.label;
+  }
+  byId("completion").value = stats.completed;
+  if (sort.value === "progress") reorder();
   byId("finished").textContent = stats.completed;
   byId("estimate").textContent = durationLabel(stats.minutes);
   for (const stat of document.querySelectorAll(".stats span")) stat.hidden = false;
@@ -82,7 +104,7 @@ function refresh() {
     bar.max = 100;
     bar.value = place.percent;
     bar.setAttribute("aria-label", title.textContent);
-    link.append(title, detail, bar);
+    link.append(book.row.querySelector(".cover").cloneNode(true), title, detail, bar);
     item.append(link);
     return item;
   });
@@ -91,7 +113,22 @@ function refresh() {
 }
 
 if (books.length) {
-  document.querySelector(".search").hidden = false;
+  const search = document.querySelector(".search");
+  document.querySelector(".library-top").prepend(search);
+  search.hidden = false;
+  document.querySelector(".views").hidden = false;
+  const viewButtons = document.querySelectorAll("[data-view]");
+  function layout(view) {
+    results.classList.toggle("shelf", view === "shelf");
+    for (const button of viewButtons) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  }
+  layout("index");
+  try { if (localStorage.getItem("library-layout") === "shelf") layout("shelf"); } catch {}
+  for (const button of viewButtons) button.onclick = () => {
+    layout(button.dataset.view);
+    try { localStorage.setItem("library-layout", button.dataset.view); } catch {}
+  };
+  sort.addEventListener("change", change);
   document.querySelector(".filters").hidden = false;
   refresh();
   restore();
@@ -119,21 +156,4 @@ if (books.length) {
   addEventListener("storage", (event) => {
     if (event.key === "learn-reading" || event.key === null) refresh();
   });
-}
-
-if (recent) {
-  const rail = recent.querySelector("ul");
-  const controls = recent.querySelector(".controls");
-  const [prev, next] = controls.children;
-  function update() {
-    controls.hidden = rail.scrollWidth <= rail.clientWidth;
-    prev.disabled = rail.scrollLeft <= 1;
-    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
-  }
-  for (const button of [prev, next]) button.addEventListener("click", () => {
-    rail.scrollBy({ left: rail.clientWidth * (button === prev ? -1 : 1) });
-  });
-  rail.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(rail);
-  update();
 }

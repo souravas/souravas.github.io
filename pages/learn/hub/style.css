@@ -46,3 +46,12 @@ h1 svg { color: inherit; }
   color: var(--accent);
 }
 #continue p { margin-top: .25rem; }
+
+
+.resources { border:0; }
+.resources .entry { align-items:start; }
+.resources svg { color:var(--accent); }
+.resources small:not(:empty) { display:block; color:var(--accent); margin-top:12px; font-size:.88rem; }
+#activity { margin:-8px 0 22px; color:var(--body); line-height:1.6; }
+#continue { background:var(--soft); padding:1.4rem; border-radius:0 14px 14px 0; margin-bottom:18px; }
+#continue h3 { font-size:1.6rem; }
