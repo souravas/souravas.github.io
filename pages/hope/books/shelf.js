@@ -49,9 +49,9 @@ const folders = (dir) =>
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
 
-// Every book under `dir` (pages/learn/books), sorted by category and then
+// Every book under `dir` (pages/hope/books), sorted by category and then
 // title. `base` is that folder relative to the project, for the routes map.
-export function findBooks(dir, base = 'pages/learn/books') {
+export function findBooks(dir, base = 'pages/hope/books') {
   const books = []
   for (const category of folders(dir)) {
     for (const slug of folders(join(dir, category))) {
@@ -88,7 +88,7 @@ export const byline = (book) => `${book.author} · ${book.year} · ${book.time}`
 export function recentlyAdded(books, root) {
   let files
   try {
-    files = execFileSync('git', ['log', '--format=', '--name-only', '--diff-filter=A', '--', 'pages/learn/books/*/*/note.md'],
+    files = execFileSync('git', ['log', '--format=', '--name-only', '--diff-filter=A', '--', 'pages/hope/books/*/*/note.md'],
       { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split(/\r?\n/)
   } catch {
     return [] // Source archive without Git history.

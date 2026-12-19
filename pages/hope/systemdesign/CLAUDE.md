@@ -1,7 +1,8 @@
 # /systemdesign
 
-- [index.html](index.html), [hub.css](hub.css) and [hub.js](hub.js) make the four-course hub. [render.js](render.js) defines the hub's course groups and derives the reader routes from them. Old links to headings on the hub route carry their fragments to `/systemdesign/mastery/`.
-- The hub shares [directory.css](../directory.css) with Hope. Each course is a text link with its reading time and saved progress. [hub.css](hub.css) moves these below the description when space is tight.
+- [index.html](index.html), [groups.css](../groups.css) and [hub.js](hub.js) make the four-course hub. [render.js](render.js) defines the hub's course groups and derives the reader routes from them. Old links to headings on the hub route carry their fragments to `/systemdesign/mastery/`.
+- The hub's styles, [groups.css](../groups.css), are shared with the /code hub and /courses, and build on [directory.css](../directory.css), which Hope uses too. Each course is a text link with its reading time and saved progress; groups.css moves these below the description when space is tight.
+- **Practice**: after the courses, index.html lists the sites to practise on (Hello Interview, AlgoMaster, System Design School), which moved there from /start in December 2026. Add or reorder a site there; a card for another site shows "Open ↗". **Hello Interview** opens Sourav's offline copy of the site, never hellointerview.com (their choice, November 2026): `http://localhost:8765/`, served on their Windows PC by `C:\Users\sourav\Downloads\Learn\HelloInterview\_offline\serve.py`, which a shortcut in the Startup folder starts at login. A `file://` link can't be used: browsers refuse to open one from a web page. On other devices the card doesn't open.
 - Each reader is built directly from one Markdown file. Keep the study content in those files. The reader's **Source Markdown** link downloads the complete original, including its YAML frontmatter. Each `#` heading starts a module, each `##` heading starts a topic, and deeper headings stay nested under that topic.
 
 | Reader route | Course source |

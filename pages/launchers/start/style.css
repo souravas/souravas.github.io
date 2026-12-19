@@ -28,7 +28,7 @@
   --key-gap: 8px;
   --group-gap: 16px;
   --row-gap: 28px;
-  --cols: 4;
+  --cols: 3;
 }
 
 body {
@@ -61,9 +61,10 @@ svg {
 }
 
 /* ---------- Layout ----------
-   Daily (4 keys), Learn (8) and Misc (6) stack on phones and tall
-   windows. On wider screens Daily and Learn sit above Misc. Short,
-   wide windows fit all three groups side by side. */
+   Daily and Misc, six keys each, three to a row: stacked on phones
+   and tall windows (3 × 4 keys in all), side by side from 760px at
+   1:1 or wider (6 × 2), and in a window four times as wide as it is
+   tall each group is one row, side by side (12 × 1). */
 .page {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -79,17 +80,6 @@ svg {
   grid-column: 1 / -1;
 }
 
-/* Misc keeps Invest and IPO together in the second row. */
-.group-misc {
-  --span: 3;
-}
-
-@media (width < 360px) {
-  :root {
-    --cols: 2;
-  }
-}
-
 /* ---------- Fit ----------
    From 760px the page is centred and --key is the tallest key at
    which the arrangement fits the window both ways, between --key-min
@@ -98,17 +88,19 @@ svg {
    the page three tenths. So with --rows rows of groups, --key-rows
    rows of keys in all, the page is 0.6 + 0.3 × rows + 1.1 × key rows
    keys tall, plus its text at its largest (47px of prompt, 24px a
-   heading), and --across keys wide while its narrowest keys are
-   square. For stacked groups, count the key gaps and padding.
-   Side by side, Daily's pair is the narrowest. Each key gets half
-   the difference between a group gap and a key gap (0.075 of a key)
-   in addition to its column. Keys can grow a quarter wider than tall,
-   or to 100px wide when that is more. */
+   heading), and --across keys wide while its keys are square.
+   Stacked, count the key gaps and padding: 1.1 a key, less a gap,
+   and 0.6. Side by side, a group of n keys spans n page columns, so
+   it shares out n − 1 group gaps where it has n − 1 key gaps: each
+   column is 0.15 × (n − 1) / n of a key narrower than a key, which
+   makes 1.15 a key with its gap for groups of three and 1.125 for
+   groups of six, plus 0.35 for the padding less a gap. Keys can grow
+   a quarter wider than tall, or to 100px wide when that is more. */
 @media (width >= 760px) {
   :root {
     --heading-height: 24px;
-    --rows: 3;
-    --key-rows: 5;
+    --rows: 2;
+    --key-rows: 4;
     --across: calc(0.5 + 1.1 * var(--cols));
     --key-min: 72px;
     --key: clamp(
@@ -134,39 +126,31 @@ svg {
 @media (width >= 760px) and (aspect-ratio >= 1/1) {
   :root {
     --cols: 6;
-    --rows: 2;
-    --key-rows: 3;
+    --rows: 1;
+    --key-rows: 2;
     --key-min: 80px;
-    --across: calc(0.35 + 1.175 * var(--cols));
+    --across: calc(0.35 + 1.15 * var(--cols));
   }
 
-  .group-daily {
-    --span: 2;
-    grid-column: span 2;
-  }
-
-  .group-learn {
-    --span: 4;
-    grid-column: span 4;
-  }
-
-  .group-misc {
-    --span: 6;
+  .group {
+    --span: 3;
+    grid-column: span 3;
   }
 }
 
-/* Use nine columns where six would scroll, or in short windows
-   wide enough for the extra columns to give the keys more room. */
-@media (width >= 930px) and (height < 480px), (width >= 930px) and (aspect-ratio >= 3) and (height < 770px) {
+/* One row of keys where the window is so wide and short that two
+   rows would leave the keys smaller: from about 4:1, the width that
+   twelve keys need is all there. */
+@media (width >= 1160px) and (aspect-ratio >= 4/1) {
   :root {
-    --cols: 9;
-    --rows: 1;
-    --key-rows: 2;
+    --cols: 12;
+    --key-rows: 1;
+    --across: calc(0.35 + 1.125 * var(--cols));
   }
 
-  .group-misc {
-    --span: 3;
-    grid-column: span 3;
+  .group {
+    --span: 6;
+    grid-column: span 6;
   }
 }
 
@@ -432,21 +416,6 @@ svg {
   overflow-wrap: break-word;
 }
 
-/* The school name can need three lines in the narrow four-column grid. */
-@media (360px <= width < 400px) {
-  .links a:has(.name-school) {
-    --mark: 22px;
-
-    gap: 5px;
-    padding-top: 12px;
-  }
-
-  .name-school {
-    line-height: 1.05;
-    -webkit-line-clamp: 3;
-  }
-}
-
 .name mark {
   background: none;
   color: var(--accent);
@@ -559,10 +528,6 @@ svg {
 .group .links a:active { box-shadow:none; }
 .brand .group .icon { color:color-mix(in srgb,var(--brand) 82%,var(--text)); }
 .dense .links a { --key:clamp(78px,11dvh,102px); --between:5px; }
-@media (360px <= width < 400px) {
-  .dense .links a:has(.name-school) { --key:84px; --mark:20px; padding-top:10px; }
-  .dense .group-learn .links a { --key:84px; }
-}
 @media(width >= 760px) and (height < 455px) {
   .dense .links a { --key:80px; }
 }
@@ -571,13 +536,6 @@ svg {
 @media(pointer:coarse) {
   :root { --heading-height:38px; }
   .group h2 button { min-height:38px; }
-}
-@media (min-width:760px) and (max-width:929px) and (max-height:480px) {
-  .page { padding-block:10px; row-gap:10px; }
-  .group { gap:6px; }
-  .group .links { gap:6px; }
-  .group .links a { --key:clamp(72px,calc((100dvh - 182px) / 3),90px); --between:4px; }
-  .group h2 button { min-height:28px; }
 }
 .key-layout { padding-block:14px; border-bottom:1px solid var(--rule); }
 .key-layout summary { font-weight:600; }

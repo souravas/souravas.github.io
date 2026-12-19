@@ -15,20 +15,20 @@ Running this skill is Sourav's request for all of it, including the commit and t
 |---|---|
 | Books waiting | `C:\Users\sourav\Downloads\books\Pending\*.epub` |
 | Books finished | `C:\Users\sourav\Downloads\books\Done\` |
-| Summaries on the site | `pages/learn/books/<category>/<book>/note.md`, served at `https://souravas.com/books/<book>/`; read [pages/learn/books/CLAUDE.md](../../../pages/learn/books/CLAUDE.md) before writing there |
+| Summaries on the site | `pages/hope/books/<category>/<book>/note.md`, served at `https://souravas.com/books/<book>/`; read [pages/hope/books/CLAUDE.md](../../../pages/hope/books/CLAUDE.md) before writing there |
 | EPUB to text | [scripts/extract_epub.py](scripts/extract_epub.py) |
 
 ## 1. Get ready
 
 - Be on `main` (`git branch --show-current`). Run `git pull --ff-only` so the push at the end does not collide; if it cannot fast-forward, stop and tell Sourav.
-- `git status --porcelain`. The run commits only its own book folder, so other changes can stay as they are. But a new, uncommitted book folder under `pages/learn/books/` means an earlier run stopped part-way: carry on with that book (its `.epub` is still in Pending) from the first section its `note.md` lacks, instead of picking another.
+- `git status --porcelain`. The run commits only its own book folder, so other changes can stay as they are. But a new, uncommitted book folder under `pages/hope/books/` means an earlier run stopped part-way: carry on with that book (its `.epub` is still in Pending) from the first section its `note.md` lacks, instead of picking another.
 
 ## 2. Pick the book
 
 - List the `.epub` files in Pending. None: tell Sourav the Pending folder is empty and stop.
 - With an argument, match it case-insensitively against the file names: one match is the book; several, list them and ask which; none, say so and list what is pending.
 - Without one, take the first file in alphabetical order.
-- If `pages/learn/books/*/*/note.md` already has this book (same `title:` and `author:`), stop and tell Sourav where its summary is rather than writing it twice.
+- If `pages/hope/books/*/*/note.md` already has this book (same `title:` and `author:`), stop and tell Sourav where its summary is rather than writing it twice.
 - Say in one line which book you are starting.
 
 ## 3. Extract it
@@ -121,7 +121,7 @@ There is no word budget and no upper limit. A note is as long as covering everyt
 
 ### What the page renders
 
-The renderer in [pages/learn/code/render.js](../../../pages/learn/code/render.js) supports a subset of Markdown:
+The renderer in [pages/hope/code/render.js](../../../pages/hope/code/render.js) supports a subset of Markdown:
 
 - After the front matter the note must begin with a `#` heading. `#` is an entry in Contents, `##` a topic in the Sections sheet and rail, `###` and deeper a heading inside a topic. A part of the book (`# Part One: …`, or an unnumbered `#` heading that leads straight into a numbered chapter) shows as a panel between its chapters, so give it no `##` topics.
 - Paragraphs, `**bold**`, `*italic*`, `- ` and `1. ` lists, `> ` quotes (each one paragraph), tables (`| a | b |` with a `|---|---|` row under the header) and code fences.
@@ -137,9 +137,9 @@ The renderer in [pages/learn/code/render.js](../../../pages/learn/code/render.js
 
 ## 7. Category and folder
 
-- **Category.** The categories are the folders in `pages/learn/books/`: each appears in the category filter on /books. Put the book in the one that fits its main subject; make a new one only when none does. A category is a broad shelf that will hold several books, one or two lowercase words joined by a hyphen: `social`, `habits`, `money`, `health`, `productivity`, `psychology`, `career`, `leadership`, `philosophy`. Not a narrow topic (`introversion`) or a genre (`nonfiction`).
+- **Category.** The categories are the folders in `pages/hope/books/`: each appears in the category filter on /books. Put the book in the one that fits its main subject; make a new one only when none does. A category is a broad shelf that will hold several books, one or two lowercase words joined by a hyphen: `social`, `habits`, `money`, `health`, `productivity`, `psychology`, `career`, `leadership`, `philosophy`. Not a narrow topic (`introversion`) or a genre (`nonfiction`).
 - **Folder.** The main title in lowercase words joined by hyphens, without subtitle or author: `platonic`, `atomic-habits`, `how-to-win-friends-and-influence-people`. It is the URL, `/books/<folder>/`, so it must differ from every other book's in every category (the build checks).
-- In `pages/learn/books/<category>/<folder>/`, create `note.md` and an `index.html` of exactly this one line:
+- In `pages/hope/books/<category>/<folder>/`, create `note.md` and an `index.html` of exactly this one line:
 
   ```html
   <!-- Rendered from ../../book.html by the books plugin in vite.config.js. -->
@@ -155,7 +155,7 @@ The renderer in [pages/learn/code/render.js](../../../pages/learn/code/render.js
 
 ## 9. Commit, push, file the book
 
-- Stage only the book's folder: `git add pages/learn/books/<category>/<folder>`. Never `git add -A`.
+- Stage only the book's folder: `git add pages/hope/books/<category>/<folder>`. Never `git add -A`.
 - Commit in the repository's style: a subject like `Add the Atomic Habits summary under Habits`, and a body of a sentence or two on what the note covers (its chapters and length, and the new category if it made one), ending with the session's `Co-Authored-By` trailer.
 - `git push origin main`. If it is rejected because `main` moved, `git pull --rebase origin main`, run `npm run build` again, and push again. Never force-push. If it still fails, say so in the report; the commit is safe locally.
 - Once the commit exists, move the book to Done:

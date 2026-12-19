@@ -1,4 +1,8 @@
-@import '../directory.css';
+/* The hubs that list their pages and sites as cards in named groups:
+   /systemdesign (its courses), /code (its reference) and /courses, with
+   the sites each one practises on. Built on directory.css, which Hope's
+   own list uses too. */
+@import './directory.css';
 
 .course-group + .course-group { margin-top: 1.5rem; }
 
@@ -53,3 +57,9 @@
 .course-group .entry:has(.read:not(:empty))::after { content:"Continue →"; }
 .course-group .entry:has(.finished)::after { content:"Read again →"; }
 .course-group progress { width:100%; height:6px; accent-color:var(--accent); }
+
+/* A card with no reading time keeps its label at the bottom. The reference
+   is read rather than taken, and a card for another site opens it. */
+.course-group .entry:not(:has(.course-time))::after { margin-top:auto; }
+.course-group .entry.reference::after { content:"Read →"; }
+.course-group .entry[href^="http"]::after { content:"Open ↗"; }

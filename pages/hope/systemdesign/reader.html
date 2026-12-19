@@ -9,8 +9,8 @@
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
-  <title><!--book-title--> · Books</title>
-  <meta name="description" content="<!--book-summary-->" />
+  <title><!--course-title--></title>
+  <meta name="description" content="<!--course-description-->" />
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
@@ -19,29 +19,30 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
 
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
+
   <!--theme-head-->
-  <link rel="stylesheet" href="/pages/learn/books/book.css" />
-  <script type="module" src="/pages/learn/books/book.js"></script>
+  <link rel="stylesheet" href="/pages/hope/systemdesign/style.css" />
+  <script type="module" src="/pages/hope/systemdesign/main.js"></script>
 </head>
 <body>
   <header class="masthead" id="top">
     <div class="masthead-nav">
-      <a class="back" href="/books/"><span aria-hidden="true">‹ </span>Books</a>
+      <a class="back" href="/systemdesign/"><span aria-hidden="true">‹ </span>All courses</a>
       <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
     </div>
-    <h1><!--book-title--></h1>
-    <p class="byline"><!--book-byline--> to read</p>
-    <p><!--book-summary--></p>
+    <h1><!--course-title--></h1>
+    <p class="byline"><!--course-time--> to read</p>
   </header>
 
   <nav class="bar" aria-label="Note navigation">
     <div class="bar-inner">
       <ul class="bar-links">
-        <li><a href="#contents">Contents</a></li>
+        <li><a href="#modules">Modules</a></li>
       </ul>
       <button class="bar-button bar-where" id="jump-button" type="button" popovertarget="jump">Sections</button>
       <p class="bar-percent" id="percent" title="How far through you are" hidden>0%</p>
-      <button class="bar-button" id="search-button" type="button" hidden>Search</button>
+      <button class="bar-button" id="search-button" type="button" title="Search the note, or just start typing" hidden>Search</button>
     </div>
   </nav>
 
@@ -55,8 +56,8 @@
     </nav>
 
     <main class="page" id="content">
-      <nav class="contents" aria-labelledby="contents">
-        <h2 class="label" id="contents">Contents</h2>
+      <nav class="contents" aria-labelledby="modules">
+        <h2 class="label" id="modules">Modules</h2>
         <!--modules-->
       </nav>
       <!--docs-->
@@ -64,7 +65,7 @@
   </div>
 
   <footer class="foot">
-    <a href="/books/#<!--book-category-->">Back to Books</a>
+    <a href="<!--course-source-->" download>Source Markdown</a>
     <a href="#top">Top</a>
   </footer>
 
@@ -73,7 +74,7 @@
       <input class="find-input" id="find-input" type="search" placeholder="Search" aria-label="Search" aria-controls="find-results" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
       <button class="bar-button" id="find-close" type="button">Close</button>
     </div>
-    <p class="find-status" id="find-status" role="status">Search headings and text in this summary.</p>
+    <p class="find-status" id="find-status" role="status">Search headings, code and text in this course.</p>
     <ol class="find-results" id="find-results"></ol>
   </dialog>
   <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>

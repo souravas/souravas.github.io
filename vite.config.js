@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { renderNote } from './pages/learn/kannada/render.js'
-import { DOCS as CODE_DOCS, escapeHtml, noteTime, renderDocs, renderNotebook } from './pages/learn/code/render.js'
-import { COURSES, renderCourseList, renderSystem } from './pages/learn/systemdesign/render.js'
-import { byline, findBooks, readMetadata, recentlyAdded, renderShelf } from './pages/learn/books/shelf.js'
+import { renderNote } from './pages/hope/kannada/render.js'
+import { DOCS as CODE_DOCS, escapeHtml, noteTime, renderDocs, renderNotebook } from './pages/hope/code/render.js'
+import { COURSES, renderCourseList, renderSystem } from './pages/hope/systemdesign/render.js'
+import { byline, findBooks, readMetadata, recentlyAdded, renderShelf } from './pages/hope/books/shelf.js'
 import { renderQuotes } from './pages/personal/quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
@@ -15,9 +15,9 @@ import { designCookie, pick } from './worker/design.js'
 const SITE_ORIGIN = 'https://souravas.com'
 
 // The book summaries, each a folder in its category's folder under
-// pages/learn/books/ (see shelf.js). Read when the config loads, so a
+// pages/hope/books/ (see shelf.js). Read when the config loads, so a
 // new book needs the dev server restarted.
-const BOOKS_DIR = fileURLToPath(new URL('./pages/learn/books/', import.meta.url))
+const BOOKS_DIR = fileURLToPath(new URL('./pages/hope/books/', import.meta.url))
 const BOOKS = findBooks(BOOKS_DIR)
 
 // Public route (without slashes at the ends) to source directory. The
@@ -30,13 +30,15 @@ const PAGES = new Map(Object.entries({
   chess: 'pages/apps/chess',
   fit: 'pages/apps/fit',
   pomodoro: 'pages/apps/pomodoro',
-  hope: 'pages/learn/hub',
-  books: 'pages/learn/books',
+  hope: 'pages/hope/hub',
+  books: 'pages/hope/books',
   ...Object.fromEntries(BOOKS.map(({ route, dir }) => [route, dir])),
-  code: 'pages/learn/code',
-  kannada: 'pages/learn/kannada',
-  systemdesign: 'pages/learn/systemdesign',
-  ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/learn/${path}`])),
+  code: 'pages/hope/code',
+  'code/python': 'pages/hope/code/python',
+  courses: 'pages/hope/courses',
+  kannada: 'pages/hope/kannada',
+  systemdesign: 'pages/hope/systemdesign',
+  ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/hope/${path}`])),
   quotes: 'pages/personal/quotes',
   cloud: 'pages/launchers/cloud',
   downloads: 'pages/launchers/downloads',
@@ -414,13 +416,16 @@ function fillReference(html, docs, found) {
   return out
 }
 
-// Render Markdown into a reference page and its navigation.
-const referenceDocs = (page, files, render) => {
+// Render Markdown into a reference page and its navigation. The documents
+// live in the folder of the hub that links to the reference (/code, for
+// /code/python), whose <!--reference-time--> gets their reading time.
+const referenceDocs = (hub, page, files, render) => {
   let root = process.cwd()
-  const name = `${page}-docs`
+  const name = `${hub}-docs`
   const found = problems(name)
   const { warn } = found
-  const path = (file) => resolve(root, pageSource(page, file))
+  const path = (file) => resolve(root, pageSource(hub, file))
+  const read = () => Object.fromEntries(files.map((file) => [file, readFileSync(path(file), 'utf8')]))
   return {
     name,
     configResolved(config) {
@@ -433,9 +438,12 @@ const referenceDocs = (page, files, render) => {
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        if (resolve(ctx.filename) !== path('index.html')) return html
-        const sources = Object.fromEntries(files.map((file) => [file, readFileSync(path(file), 'utf8')]))
-        return fillReference(html, render(sources, { warn }), found)
+        const file = resolve(ctx.filename)
+        if (file === path('index.html')) {
+          return html.replace('<!--reference-time-->', () => noteTime(Object.values(read()).join('\n\n')))
+        }
+        if (file !== resolve(root, pageSource(page))) return html
+        return fillReference(html, render(read(), { warn }), found)
       },
     },
   }
@@ -540,7 +548,7 @@ const quotesNote = () => {
 // one-line stub for Vite to build from), with the note's front matter in
 // the masthead. Reuse the metadata collected for routing in production.
 // In dev, invalidate only the entry whose source changed.
-const BOOK_TEMPLATE = 'pages/learn/books/book.html'
+const BOOK_TEMPLATE = 'pages/hope/books/book.html'
 
 const books = () => {
   const found = problems('books')
@@ -759,7 +767,7 @@ export default defineConfig({
     portfolio(),
     buildStamps(),
     kannadaNote(),
-    referenceDocs('code', CODE_DOCS.map(({ file }) => file), renderDocs),
+    referenceDocs('code', 'code/python', CODE_DOCS.map(({ file }) => file), renderDocs),
     quotesNote(),
     openerSites(),
     jsonLdMinify(),

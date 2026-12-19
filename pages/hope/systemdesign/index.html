@@ -1,0 +1,74 @@
+<!doctype html>
+<html data-appearance="learn" lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark light" />
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
+
+  <title>System Design Courses</title>
+  <meta name="description" content="Four courses on system architecture, design patterns, and object-oriented design interviews." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
+  <link rel="icon" href="/favicon-32x32.png?v=4" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
+  <!--theme-head-->
+  <link rel="stylesheet" href="/pages/hope/groups.css" />
+  <script type="module" src="/pages/hope/systemdesign/hub.js"></script>
+</head>
+<body>
+  <header class="page-nav">
+    <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <a class="back" href="/hope/">Hope</a>
+    <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
+  </header>
+
+  <main>
+    <h1>
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="m1 7 11-5 11 5-11 5zM1 12l3-1.4 8 3.7 8-3.7 3 1.4-11 5zM1 17l3-1.4 8 3.7 8-3.7 3 1.4-11 5z"/>
+      </svg>
+      System Design
+    </h1>
+    <nav id="courses" aria-label="Courses">
+      <!--courses-->
+      <!-- Sites to practise on. Hello Interview is the offline copy served
+           on Sourav's PC (CLAUDE.md), so it opens only there. -->
+      <section class="course-group">
+        <h2>Practice</h2>
+        <ul role="list">
+          <li>
+            <a class="entry" href="http://localhost:8765/">
+              <h3>Hello Interview</h3>
+              <p>System design guides and walkthroughs, from the offline copy on my PC.</p>
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="https://algomaster.io/">
+              <h3>AlgoMaster</h3>
+              <p>System design and DSA lessons, with problems to practise.</p>
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="https://systemdesignschool.io/">
+              <h3>System Design School</h3>
+              <p>Practice problems, from a URL shortener to a news feed.</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </nav>
+    <!--resume-->
+  </main>
+
+  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -142,7 +142,7 @@ test('every lesson has its own local recording and folded transcript', () => {
     assert.equal(lesson.match(/class="callout callout-listen"/g)?.length, 1, `listening exercises in lesson ${n}`)
     assert.ok(lesson.includes(`id="lesson-${n}-listen"`), `listening link in lesson ${n}`)
     assert.equal(lesson.match(/<audio /g)?.length, 1, `players in lesson ${n}`)
-    const clip = lesson.match(/<audio controls preload="none" aria-label="[^"]+" src="\/pages\/learn\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/)
+    const clip = lesson.match(/<audio controls preload="none" aria-label="[^"]+" src="\/pages\/hope\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/)
     assert.ok(clip, `missing player in lesson ${n}`)
     assert.ok(!files.has(clip[1]), `reused recording in lesson ${n}`)
     files.add(clip[1])

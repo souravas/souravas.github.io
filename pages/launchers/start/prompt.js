@@ -10,15 +10,16 @@ import { openTabs, visitCandidate } from "./launch.js";
 /* ---------- Quick launch ----------
    Type or paste anywhere (or press /) to fill the prompt. The links
    filter in place: matches stay lit with the typed text highlighted,
-   the rest dim. A link matches on an alias (its data-alias: "n" finds
-   NeetCode), then on its name, where the start of a word ("Interview"
-   in Hello Interview) beats the name's initials ("am" finds
-   Algo Monster) or the starts of its words in order ("sys des" finds
+   the rest dim. A link matches on an alias (its data-alias: "t" finds
+   Tasks), then on its name, where the start of a word ("Music"
+   in YouTube Music) beats the name's initials ("ym" finds
+   YouTube Music) or the starts of its words in order ("sys des" finds
    System Design), which beat the inside of a word, then on its addresses,
    where the query has to start a word: its site's name ("gemini" finds
    AI) or another word in the address, including the sites a page
    opens ("kite" finds Invest). The hidden list after the groups
-   keeps Books, Quotes and Kannada searchable.
+   keeps Books, Quotes, Kannada, Code, System Design and Courses
+   searchable.
    An alias, a space and a query ("y lofi") opens that link's
    data-search, a URL with %s where the query goes. A data-search-<alias>
    attribute can supply a URL for a specific alias. Candidates are that
@@ -50,7 +51,7 @@ import { openTabs, visitCandidate } from "./launch.js";
   fitHint();
 
   // Where a word starts in a label: after a space or hyphen, or at a
-  // capital inside a word ("NeetCode" has words at 0 and 4). Each match
+  // capital inside a word ("YouTube" has words at 0 and 3). Each match
   // is the character before the start, if any; lookahead rather than
   // lookbehind, which Safari only reads from 16.4 on.
   const WORD_START = /(?:^|[^\p{L}\p{N}])(?=[\p{L}\p{N}])|\p{Ll}(?=\p{Lu})/gu;
@@ -76,7 +77,7 @@ import { openTabs, visitCandidate } from "./launch.js";
     // vite.config.js). Matched as addresses are, never opened from here.
     const opens = (a.dataset.opens ?? "").split(/\s+/).filter(Boolean).map((host) => `https://${host}/`);
     // The other words in all of those addresses, which a query has to
-    // start, so "forward" doesn't find TuF: each host's labels but the TLD
+    // start, so "gle" doesn't find Mail: each host's labels but the TLD
     // ("docs" in docs.google.com, "chatgpt" from AI's data-also, "kite"
     // from Invest's data-opens), and for a page on this site the first
     // segment of its path ("kannada"). www, app and web name no site.
@@ -179,7 +180,7 @@ import { openTabs, visitCandidate } from "./launch.js";
     button.title = `Open all ${hrefs.length} in new tabs`;
     const glyph = document.createElement("span");
     glyph.setAttribute("aria-hidden", "true");
-    glyph.textContent = { Daily: "☀", Learn: "▤", Misc: "✦" }[title];
+    glyph.textContent = { Daily: "☀", Misc: "✦" }[title];
     button.append(glyph, ...heading.childNodes, Object.assign(document.createElement("small"), { textContent: "Open all ↗" }));
     button.addEventListener("click", () => openAll(hrefs));
     heading.replaceChildren(button);
