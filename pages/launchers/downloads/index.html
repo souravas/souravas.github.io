@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html data-appearance="downloads" lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="color-scheme" content="dark" />
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
   <title>Downloads</title>
   <meta name="description" content="Opens a list of sites kept in this browser, each in its own tab." />
@@ -21,6 +21,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
 
+  <!--theme-head-->
   <link rel="stylesheet" href="/pages/launchers/downloads/style.css" />
   <script type="module" src="/pages/launchers/downloads/main.js"></script>
 </head>
@@ -29,6 +30,7 @@
     <header class="head">
       <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
       <h1>Downloads</h1>
+      <button class="settings-chip" id="open-settings" type="button" hidden>Settings</button>
     </header>
 
     <div class="content">
@@ -49,16 +51,17 @@
       <form class="edit" id="edit" hidden>
         <p>The sites are kept in this browser only, never on the server: each browser needs its own copy, and clearing souravas.com's site data deletes it. Keep a copy elsewhere. Change the list later at <a href="#edit">souravas.com/downloads#edit</a>.</p>
         <label class="field-label" for="urls">Sites, one address per line, in the order they open</label>
-        <textarea class="urls" id="urls" rows="10" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://example.com/"></textarea>
+        <textarea class="urls" id="urls" rows="5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://example.com/"></textarea>
         <div class="actions">
           <button class="retry" type="submit">Save</button>
-          <label class="retry import">Import a bookmarks file<input id="import" type="file" accept=".html,.htm,text/html" /></label>
+          <label class="retry import">Import Downloads folder<input id="import" type="file" accept=".html,.htm,text/html" /></label>
         </div>
         <p class="status" id="status" role="status"></p>
         <p class="note">A bookmarks file is what the browser exports (Brave, Chrome: Bookmarks, then Export bookmarks). The links in its folder named Downloads fill the box; Save keeps them. The file never leaves this page.</p>
       </form>
     </div>
   </main>
+  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

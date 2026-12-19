@@ -1,3 +1,4 @@
+import "../../../shared/theme-dialog.js";
 /* ============================================================
    /downloads: opens a list of sites as /cloud and /invest
    do (../../../shared/opener.js), but the list is kept in this
@@ -86,13 +87,49 @@ const edit = () => {
   blocked.hidden = true
   box.value = load().join('\n')
   form.hidden = false
+  validate()
 }
+
+const preview = document.createElement("ol")
+preview.className = "preview"
+box.after(preview)
+function validate() {
+  const rows = box.value.split("\n").map(line => line.trim()).filter(Boolean)
+  let errors = 0
+  preview.replaceChildren(...rows.map((line, i) => {
+    const li = document.createElement("li")
+    const [href] = clean([line])
+    if (!href) errors++
+    li.textContent = href ? new URL(href).host : "Invalid address on row " + (i+1)
+    for (const step of [-1,1]) {
+      const button = document.createElement("button")
+      button.className = "tool"
+      button.type = "button"
+      button.disabled = !rows[i + step]
+      button.textContent = step === 1 ? "↓" : "↑"
+      button.setAttribute("aria-label", "Move row " + (i+1) + (step === 1 ? " down" : " up"))
+      button.onclick = () => {
+        rows.splice(i,1)
+        rows.splice(i+step,0,line)
+        box.value = rows.join("\n")
+        validate()
+        preview.children[i+step].querySelector("button:enabled").focus()
+      }
+      li.append(button)
+    }
+    return li
+  }))
+  box.setAttribute("aria-invalid", String(errors > 0))
+  status.textContent = errors ? "Correct the invalid addresses before saving." : plural(rows.length) + " ready to save."
+  return !errors
+}
+box.addEventListener("input", validate)
 
 form.addEventListener('submit', (event) => {
   event.preventDefault()
+  if (!validate()) return box.focus()
   const lines = box.value.split('\n').filter((line) => line.trim())
   const sites = clean(lines)
-  const skipped = lines.length - sites.length
   box.value = sites.join('\n')
   if (!save(sites)) {
     status.textContent = 'This browser would not keep the list: a private window, or site data blocked for souravas.com.'
@@ -102,8 +139,7 @@ form.addEventListener('submit', (event) => {
   // it, a reload opens the sites, as the line below says.
   if (location.hash === '#edit') history.replaceState(null, '', location.pathname + location.search)
   status.textContent =
-    (sites.length ? `Saved ${plural(sites.length)}. They open the next time this page loads.` : 'Saved an empty list.') +
-    (skipped ? ` Left out ${skipped} line${skipped === 1 ? '' : 's'} that ${skipped === 1 ? 'was not a web address' : 'were not web addresses'}.` : '')
+    (sites.length ? `Saved ${plural(sites.length)}. They open the next time this page loads.` : 'Saved an empty list.')
 })
 
 // A bookmarks export (the Netscape format every browser writes): a
@@ -122,6 +158,7 @@ file.addEventListener('change', async () => {
   }
   const sites = clean([...links.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')))
   box.value = sites.join('\n')
+  validate()
   status.textContent = `Found ${plural(sites.length)} in Downloads. Save keeps them.`
 })
 

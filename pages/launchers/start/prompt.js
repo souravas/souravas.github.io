@@ -171,7 +171,10 @@ import { openTabs, visitCandidate } from "./launch.js";
     const button = document.createElement("button");
     button.type = "button";
     button.title = `Open all ${hrefs.length} in new tabs`;
-    button.append(...heading.childNodes);
+    const glyph = document.createElement("span");
+    glyph.setAttribute("aria-hidden", "true");
+    glyph.textContent = { Daily: "☀", Learn: "▤", Misc: "✦" }[title];
+    button.append(glyph, ...heading.childNodes, Object.assign(document.createElement("small"), { textContent: "Open all ↗" }));
     button.addEventListener("click", () => openAll(hrefs));
     heading.replaceChildren(button);
     return { section, title, key: title.toLowerCase(), hrefs };
@@ -195,7 +198,35 @@ import { openTabs, visitCandidate } from "./launch.js";
     link.marks = marks;
   };
 
+  const menu = document.createElement("div");
+  menu.id = "matches";
+  menu.setAttribute("role", "listbox");
+  menu.setAttribute("aria-label", "Launch results");
+  menu.hidden = true;
+  input.parentElement.append(menu);
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-controls", menu.id);
+  input.setAttribute("aria-expanded", "false");
   const paint = () => {
+    menu.hidden = !candidates.length;
+    input.setAttribute("aria-expanded", String(!menu.hidden));
+    menu.replaceChildren(...candidates.map((item, i) => {
+      const option = document.createElement("div");
+      option.id = "match-" + i;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(i === selected));
+      const hint = document.createElement("kbd");
+      hint.textContent = (item.link?.aliases[0] || "") + (i === selected ? " ↵" : "");
+      option.append(item.label, hint);
+      option.onclick = e => launch(i, e);
+      return option;
+    }));
+    if (menu.hidden) input.removeAttribute("aria-activedescendant");
+    else {
+      const active = menu.children[selected];
+      input.setAttribute("aria-activedescendant", active.id);
+      active.scrollIntoView({ block: "nearest" });
+    }
     const current = candidates[selected];
     for (const link of links) link.a.classList.toggle("is-selected", current?.link === link);
     for (const group of groups) group.section.classList.toggle("is-selected", current?.group === group);
@@ -249,6 +280,16 @@ import { openTabs, visitCandidate } from "./launch.js";
     input.blur();
   };
 
+  function launch(i, e) {
+    const { hrefs } = candidates[i];
+    if (!hrefs.length) return;
+    reset();
+    if (hrefs.length === 1 && !e.ctrlKey && !e.metaKey) location.assign(hrefs[0]);
+    else openAll(hrefs);
+  }
+  document.addEventListener("pointerdown", e => {
+    if (input.value && !input.parentElement.contains(e.target)) reset();
+  });
   document.addEventListener("keydown", (e) => {
     if (settings.open || e.target === input || e.defaultPrevented || e.isComposing) return;
     // A click on the page takes the prompt's focus but leaves its query
@@ -285,14 +326,7 @@ import { openTabs, visitCandidate } from "./launch.js";
       paint();
     } else if (e.key === "Enter" && candidates.length) {
       e.preventDefault();
-      const { hrefs } = candidates[selected];
-      if (!hrefs.length) return;
-      // Back returns to an empty prompt.
-      reset();
-      // One link replaces this page, as a browser's new tab page would;
-      // Ctrl/⌘+Enter opens it in a new tab instead.
-      if (hrefs.length === 1 && !e.ctrlKey && !e.metaKey) location.assign(hrefs[0]);
-      else openAll(hrefs);
+      launch(selected, e);
     } else if (e.key === "Escape") {
       if (input.value) {
         input.value = "";

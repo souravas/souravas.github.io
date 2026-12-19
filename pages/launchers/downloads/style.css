@@ -101,3 +101,11 @@
   color: var(--muted);
   font-size: 13px;
 }
+
+.preview { padding:0; }
+.preview li { display:flex; align-items:center; gap:6px; padding:4px 0; overflow-wrap:anywhere; border-bottom:1px solid var(--line); }
+.preview button:first-of-type { margin-left:auto; }
+.preview button:disabled { opacity:.4; }
+#urls { font-size:16px; height:9em; }
+#urls[aria-invalid=true] { border-color:var(--accent); }
+#status { color:var(--accent); }

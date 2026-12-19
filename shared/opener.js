@@ -23,6 +23,11 @@
 const [here, ...others] = document.querySelectorAll(".sites a");
 const blocked = document.getElementById("blocked");
 let waiting = others;
+const retry = document.getElementById("retry");
+for (const link of [here, ...others].filter(Boolean)) {
+  link.dataset.initial = new URL(link.href).hostname.replace(/^(www|app)\./, "")[0].toUpperCase();
+  link.dataset.state = link === here ? "This tab" : "Waiting";
+}
 
 const open = () => {
   // window.open only reports a blocked tab (null) without noopener,
@@ -31,14 +36,17 @@ const open = () => {
     const tab = window.open(a.href, "_blank");
     if (!tab) return true;
     tab.opener = null;
-    a.dataset.opened = "";
+    a.dataset.state = "Opened ✓";
     return false;
   });
-  if (waiting.length) blocked.hidden = false;
+  if (waiting.length) {
+    blocked.hidden = false;
+    retry.textContent = "Open remaining tabs (" + waiting.length + ")";
+  }
   else location.replace(here.href);
 };
 
-document.getElementById("retry").addEventListener("click", open);
+retry.addEventListener("click", open);
 
 if (here) {
   if (document.prerendering) document.addEventListener("prerenderingchange", open, { once: true });

@@ -10,3 +10,5 @@ The first of the four opener pages, and where their shared behaviour is written 
 - No service worker: offline there is nothing to open. It loads the analytics beacon like every built page.
 - **Shared**: the script and styles are [../../../shared/opener.js](../../../shared/opener.js) and [../../../shared/opener.css](../../../shared/opener.css), which each opener page's `main.js` and `style.css` only import (/downloads fills its list first and adds its editor), so a change there shows on all of them.
 - **Another such page** needs only its own `index.html` with its `ol.sites`, those two one-line files, its route and source directory in vite.config.js's `PAGES`, and its `CLAUDE.md` and row in the root's Pages table (steps 2 to 4 of the root's *Adding a page*, and step 5 if it gets a key on /start). A link on /start lets the prompt find the page by the sites it opens.
+
+The shared appearance dialog supports a site theme or a local override. Blocked launches show the remaining count and each host’s status.

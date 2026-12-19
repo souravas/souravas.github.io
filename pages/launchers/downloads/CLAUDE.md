@@ -6,3 +6,7 @@
 - The list is per browser and per device, and clearing souravas.com's site data deletes it; the editor says so.
 - Pop-ups, prerendering and the layout are /cloud's (see its notes): [style.css](style.css) imports [../../../shared/opener.css](../../../shared/opener.css) and adds only the editor's styles.
 - No service worker; it loads the analytics beacon like every built page.
+
+The shared appearance dialog supports a site theme or a local override. Blocked launches show the remaining count and each host’s status.
+
+The local preview validates typed addresses before saving. Reordering updates the textarea and leaves storage untouched until Save.
