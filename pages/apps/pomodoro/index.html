@@ -34,7 +34,10 @@
     <header class="head">
       <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
       <h1><svg class="app-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6M12 9v5l3 1M18 6l2-2M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg>Pomodoro</h1>
-      <button class="head-button" type="button" popovertarget="settings">Settings</button>
+      <div class="timer-actions">
+        <button class="head-button" id="expand" type="button" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+        <button class="head-button" type="button" popovertarget="settings">Settings</button>
+      </div>
     </header>
 
     <!-- One dial for every timer. Focus, Break and Long break each keep
@@ -99,6 +102,12 @@
       <button class="head-button" type="button" popovertarget="settings" popovertargetaction="hide">Close</button>
     </div>
 
+    <details class="focus-log">
+      <summary>Focus history</summary>
+      <p>Focus minutes over the last 7 days</p>
+      <ol class="week" aria-label="Daily focus minutes"></ol>
+      <ol id="history"></ol>
+    </details>
     <section class="group" aria-labelledby="timer-title">
       <h3 id="timer-title">Timer</h3>
       <fieldset class="field">
@@ -124,11 +133,16 @@
       </fieldset>
       <label class="check"><input type="checkbox" name="autoBreak" /><span>Start breaks on their own</span></label>
       <label class="check"><input type="checkbox" name="autoFocus" /><span>Start focus on its own after a break</span></label>
+    </section>
+    <section class="group" aria-labelledby="notification-title">
+      <h3 id="notification-title">Notifications</h3>
+      <label class="check"><input type="checkbox" name="notify" /><span>Notify me when a background timer ends</span></label>
+      <p class="field-note" id="permission"></p>
       <label class="check" id="wake-row" hidden><input type="checkbox" name="wake" /><span>Keep the screen on while a timer runs</span></label>
     </section>
 
     <section class="group" aria-labelledby="colours-title">
-      <h3 id="colours-title">Colours</h3>
+      <h3 id="colours-title">Appearance</h3>
       <div class="appearance" id="appearance"></div>
     </section>
 

@@ -39,7 +39,10 @@ const EXTRA = 5
 const CAP = 120
 const LABEL = { focus: 'Focus', break: 'Break', long: 'Long break' }
 
+import { week } from '../../../shared/week.js'
+
 const SETTINGS = {
+  notify: true,
   start: 'wind',
   alarm: 'chime',
   alarmVolume: 70,
@@ -139,7 +142,7 @@ const remaining = () =>
 // the foot of this file) shows it, and brings the page back on a tap.
 
 const askToNotify = () => {
-  if (state.asked || !('Notification' in window)) return
+  if (!settings.notify || state.asked || !('Notification' in window)) return
   state.asked = true
   save()
   try {
@@ -148,7 +151,7 @@ const askToNotify = () => {
 }
 
 const notify = (title, body) => {
-  if (document.hasFocus()) return
+  if (!settings.notify || document.hasFocus()) return
   // The app's own dial, as the installed app shows it (pomodoro.webmanifest).
   const options = { body, tag: 'pomodoro', icon: '/icon-pomodoro-192.png', silent: true }
   try {
@@ -278,10 +281,33 @@ const schedule = () => {
 // and hands over to a break; a break hands back to Focus. The next one
 // starts from the moment the last ended, if Settings say it starts on
 // its own and the end was caught in time. Only the last end is rung.
+function rememberDay() {
+  if (!state.done) return
+  // Store the day's cumulative total. Two tabs finishing together must not add it twice.
+  saveSettings('pomodoro-history', { [state.day]: { minutes: state.minutes, sessions: state.done } })
+}
+
+function historyView() {
+  const records = readSettings('pomodoro-history')
+  const days = Object.keys(records).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse()
+  const minutes = Object.fromEntries(days.map(day => [day, records[day]?.minutes || 0]))
+  week(sheet.querySelector('.week'), minutes, { describe: n => n + ' focus minutes' })
+  const log = $('history')
+  log.replaceChildren(...days.map(day => {
+    const item = document.createElement('li')
+    const count = records[day]?.sessions
+    item.textContent = day + ' · ' + count + (count === 1 ? ' session · ' : ' sessions · ') + hours(minutes[day])
+    return item
+  }))
+  if (!days.length) log.textContent = 'Finish a focus session to start your history.'
+}
+
 const settle = () => {
   const completion = advanceTimer(state, settings, Date.now())
   if (completion) {
     save()
+    rememberDay()
+    if (sheet.matches(':popover-open')) historyView()
     if (!completion.late) {
       const ended = completion.mode
       const [title, body] =
@@ -520,6 +546,8 @@ sheet.addEventListener('input', (event) => {
 
 sheet.addEventListener('toggle', (event) => {
   if (event.newState === 'open') {
+    historyView()
+    $('permission').textContent = 'Notification' in window ? 'Browser permission · ' + Notification.permission : 'Notifications unavailable in this browser.'
     appearance.showControls()
     showSettings()
   }
@@ -675,7 +703,40 @@ addEventListener('storage', (event) => {
   if (event.key === KEY || event.key === SETTINGS_KEY || event.key === null) render()
 })
 
+// Separate groups keep timer, notification, appearance and sound controls close at hand.
+for (const group of sheet.querySelectorAll('.group')) {
+  const fold = document.createElement('details')
+  const summary = document.createElement('summary')
+  const title = group.querySelector('h3')
+  summary.textContent = title.textContent
+  summary.id = title.id
+  fold.className = 'group'
+  fold.open = title.id === 'timer-title'
+  title.remove()
+  fold.append(summary, ...group.childNodes)
+  group.replaceWith(fold)
+}
+const page = document.querySelector('.page')
+function focusMode(on) {
+  page.classList.toggle('expanded', on)
+  $('expand').textContent = on ? 'Exit' : '⛶'
+  $('expand').setAttribute('aria-label', on ? 'Exit fullscreen' : 'Fullscreen')
+  $('expand').title = $('expand').getAttribute('aria-label')
+}
+$('expand').onclick = async () => {
+  const on = !page.classList.contains('expanded')
+  focusMode(on)
+  try {
+    if (on) await page.requestFullscreen()
+    else if (document.fullscreenElement) await document.exitFullscreen()
+  } catch { /* In-page mode still works without the Fullscreen API. */ }
+}
+document.addEventListener('fullscreenchange', () => focusMode(document.fullscreenElement === page))
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.fullscreenElement) focusMode(false)
+})
 showSettings()
+rememberDay()
 saveSettings(SETTINGS_KEY, settings)
 settle()
 
