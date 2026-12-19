@@ -1,10 +1,15 @@
-// The personal pages' original palettes and editor themes. Black is the
+// The personal pages' original palettes and editor themes. Graphite is the
 // first-visit default. Light palettes declare their native colour scheme.
 // bg is the page, line the track and quiet borders, rule the ticks and
 // stronger borders, and edge the hover border. Each palette's starting
 // Focus and Break colours read at 4.5:1 on its ground and their own tints.
 
 export const THEMES = {
+  graphite: {
+    name: 'Graphite', bg: '#131418', line: '#27282f', rule: '#393b45', edge: '#626575',
+    text: '#f6f6fa', body: '#c0c1cb', muted: '#9799a8', focus: '#bcb4ff', break: '#8cdaba',
+    colors: [['Iris', '#bcb4ff'], ['Sky', '#91caff'], ['Mint', '#8cdaba'], ['Peach', '#ffb795'], ['Rose', '#ff9ab4']],
+  },
   black: {
     name: 'Black',
     bg: '#000000',

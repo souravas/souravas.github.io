@@ -93,11 +93,11 @@ body > .page {
   padding-bottom: 20px;
 }
 
+.masthead-nav .settings-chip { margin-left: auto; }
 .masthead-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 18px;
   margin-bottom: 8px;
 }
 

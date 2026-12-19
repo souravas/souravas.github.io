@@ -36,7 +36,9 @@
    accent. Three borders: --line is a quiet rule, --rule a
    stronger one, and --edge a border under the pointer. */
 :root {
-  --bg: #000;
+  --bg: #131418;
+  --face: #1c1d22;
+  --soft: color-mix(in srgb, var(--accent) 12%, var(--bg));
   --line: #1c1c1c;
   --rule: #2a2a2a;
   --edge: #3a3a3a;
@@ -46,7 +48,7 @@
   --body: #a3a3a3;
   --muted: #767676;
   --accent: #b8b1ff;
-  --radius: 6px;
+  --radius: 9px;
   --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -82,12 +84,8 @@ body {
   display: inline-block;
   padding: 4px 0;
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 20px;
-  letter-spacing: 0.14em;
+  font: 540 14px/22px var(--font-sans);
   text-decoration: none;
-  text-transform: uppercase;
   transition: color 0.12s ease;
 }
 
@@ -108,3 +106,27 @@ body {
     padding: 0;
   }
 }
+
+
+:where(button, a, summary, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:where(button, summary, select) { cursor: pointer; }
+:where(button, a, summary) { transition: background-color .16s, color .16s, border-color .16s, box-shadow .16s; }
+button:active:not(:disabled) { filter: brightness(.9); }
+button:disabled { cursor: default; }
+@media (pointer: coarse) { .back { padding-block: 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { transition-duration: 0s !important; scroll-behavior: auto !important; }
+}
+.tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  padding: .55rem .8rem; border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--face); color: var(--text); font: 540 14px/1.35 var(--font-sans);
+  text-decoration: none; min-height: 38px;
+}
+.tool:hover, .tool[aria-pressed=true], .tool.current { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+.tool[hidden] { display: none; }
+@media (pointer: coarse) { .tool { min-height: 44px; } }
+
+
+.app-mark { width: 1.18em; height: 1.18em; margin-right: .4em; vertical-align: -.2em; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.head h1:has(.app-mark) { font-weight: 600; letter-spacing: -.025em; }

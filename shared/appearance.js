@@ -25,7 +25,7 @@ export const TEXT_SIZES = new Map([[0.9, "Small"], [1, "Normal"], [1.15, "Large"
 export function normalizeAppearance(saved) {
   const theme = typeof saved?.theme === "string" && Object.hasOwn(THEMES, saved.theme)
     ? saved.theme
-    : "black";
+    : "graphite";
   return {
     theme,
     accent: color(saved?.accent ?? saved?.focusColor, THEMES[theme].focus),
@@ -73,6 +73,16 @@ export function themePaint(settings, page) {
   // The dial switches between Focus and Break without changing the saved
   // appearance. Its stylesheet tints these base colours with the active mode.
   if (page === "pomodoro") {
+    // Check both modes against the brighter (or darker) of the two tints.
+    function safe(value) {
+      for (let i = 0; i <= 20; i++) {
+        const ink = blend(theme.text, value, i / 20);
+        const grounds = [theme.bg];
+        if (settings.background === "tint") grounds.push(...[ink, theme.focus, theme.break, accent, settings.breakColor].map(c => blend(c, theme.bg, .12)));
+        if (grounds.every(bg => readableColor(ink, bg, theme.text) === ink)) return ink;
+      }
+      return theme.text;
+    }
     return {
       "--scheme": scheme,
       "--base-bg": theme.bg,
@@ -82,8 +92,8 @@ export function themePaint(settings, page) {
       "--edge": theme.edge,
       "--text": theme.text,
       "--body": theme.body,
-      "--focus": accent,
-      "--break": settings.breakColor,
+      "--focus": safe(accent),
+      "--break": safe(settings.breakColor),
     };
   }
   const tinted = settings.background === "tint";

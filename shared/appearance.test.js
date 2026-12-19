@@ -111,3 +111,14 @@ test("light and dark palettes keep readable accents and adjust low-contrast cust
     }
   }
 });
+
+test("timer custom colors stay readable in either mode", () => {
+  for (const [theme, { bg }] of Object.entries(THEMES)) {
+    for (const background of ["plain", "tint"]) {
+      const p = themePaint(normalizeAppearance({ theme, accent: bg, breakColor: bg, background }), "pomodoro");
+      for (const ink of [p["--focus"], p["--break"]]) {
+        assert.ok(contrast(ink, background === "plain" ? bg : blend(ink, bg, .12)) >= 4.5, theme);
+      }
+    }
+  }
+});

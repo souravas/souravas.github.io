@@ -3,15 +3,21 @@
   try {
     const root = document.documentElement;
     const page = root.dataset.appearance;
-    const saved = JSON.parse(localStorage.getItem(`${page}-settings`));
+    const read = key => JSON.parse(localStorage.getItem(key));
+    const legacy = read(page + "-settings");
+    const scope = globalThis.location?.pathname.split("/")[1] || page;
+    const choice = read("look:" + scope) || read("personal-look") || legacy;
+    const light = choice?.system && globalThis.matchMedia?.("(prefers-color-scheme: light)").matches;
+    const saved = light ? choice.day : choice;
+    const paint = page === "pomodoro" ? saved?.timerPaint ?? saved?.paint : saved?.paint;
     if (page === "pomodoro") {
       const timer = JSON.parse(localStorage.getItem("pomodoro"));
       if (timer?.mode === "break" || timer?.mode === "long") root.dataset.mode = timer.mode;
       if (saved?.background === "tint") root.dataset.bg = "tint";
     }
-    if (page === "learn" && saved?.textSize >= 0.5 && saved.textSize <= 2) root.style.setProperty("--text-size", saved.textSize);
+    if (page === "learn" && legacy?.textSize >= 0.5 && legacy.textSize <= 2) root.style.setProperty("--text-size", legacy.textSize);
     const tokens = /^--(?:bg|line|rule|edge|text|heading|body|muted|accent|hover|face|face-hover|face-line|face-lip|icon|legend|code-bg|comment|literal|base-bg|base-line|base-rule|base-muted|focus|break)$/;
-    for (const [key, value] of Object.entries(saved?.paint ?? {})) {
+    for (const [key, value] of Object.entries(paint ?? {})) {
       const valid = key === "--scheme"
         ? value === "light" || value === "dark"
         : tokens.test(key) && typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
