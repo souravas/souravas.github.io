@@ -1,1 +1,11 @@
 @import '../../../shared/document-reader.css';
+
+
+@media (max-width:759px) {
+  :root { --bar:92px; }
+  .bar-inner { flex-wrap:wrap; align-content:center; }
+  .bar-links { display:flex; flex:1 0 100%; margin:0; }
+  .bar-links li { flex:1; text-align:center; }
+}
+.bar-links a { color:var(--body); }
+.bar-links { gap:4px; }

@@ -18,3 +18,5 @@
 - [style.css](style.css) and [main.js](main.js) import the same reader as /code, with search, a section sheet on phones and a rail on wide screens. The hub and readers keep their appearance in `learn-settings`, which every Learn page shares. In production [offline.js](offline.js) registers [/sw.js](../../../public/sw.js) separately for the hub and each reader so each visited page can reopen offline.
 
 Course cards include a progress meter and Start, Continue or Read again based on the reader's saved percentage.
+
+Expand diagram moves the original SVG to a viewport dialog so markers stay unique. Closing restores its natural dimensions. The source remains searchable only via rendered diagram labels.

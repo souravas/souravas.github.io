@@ -1,0 +1,265 @@
+import { readSettings, saveSettings } from "./appearance.js";
+
+const $ = id => document.getElementById(id);
+const body = document.body;
+const code = Boolean($("cover"));
+const key = "reader:" + location.pathname.replace(/\/$/, "");
+const preference = code ? "reference-layout" : "reading-layout";
+const chapters = [...document.querySelectorAll(".doc:not(.part)")];
+const sections = [...document.querySelectorAll(".sec")];
+const stops = code ? sections : chapters;
+const label = el => el.dataset.name || el.querySelector("h3")?.textContent;
+const saved = readSettings(key);
+let marks = Array.isArray(saved.marks) ? saved.marks : [];
+let current, chapter, selection;
+let previousScroll = 0;
+
+for (const nav of document.querySelectorAll(".contents")) {
+  const list = nav.querySelector(".toc");
+  if (!list) continue;
+  const button = document.createElement("button");
+  const heading = nav.querySelector(".label");
+  button.className = "tool";
+  const set = open => {
+    list.hidden = !open;
+    button.textContent = heading.textContent + (open ? "  −" : "  +");
+    button.setAttribute("aria-expanded", String(open));
+  };
+  button.onclick = () => set(list.hidden);
+  button.id = heading.id;
+  heading.removeAttribute("id");
+  heading.hidden = true;
+  heading.after(button);
+  set(false);
+  for (const a of document.querySelectorAll(".bar-links a")) {
+    if (a.hash === "#" + button.id) a.onclick = e => {
+      e.preventDefault();
+      set(true);
+      nav.scrollIntoView();
+    };
+  }
+}
+
+const dock = document.createElement("nav");
+dock.className = "reader-dock";
+dock.setAttribute("aria-label", "Reading tools");
+dock.innerHTML = `
+  <button id="previous-doc" aria-label="Previous" class="tool">←</button>
+  <button id="chapter-info" class="tool" aria-label="Chapter navigation"></button>
+  <button id="next-doc" aria-label="Next" class="tool">→</button>
+  <button id="reader-options" class="tool">Tools</button>
+  <button id="focus-reading" class="tool" aria-label="Focus mode"><span aria-hidden="true">⛶</span></button>`;
+const panel = document.createElement("dialog");
+panel.className = "settings-sheet reader-panel";
+panel.innerHTML = `<header class="settings-head"><h2>Reading tools</h2><button class="tool" autofocus>Close</button></header>
+  <div class="read-options">
+    <button class="tool" id="pin-place">Bookmark section</button>
+    <button class="tool" id="save-selection">Highlight selection</button>
+  </div>
+  <p id="mark-status" role="status"></p>
+  <div class="read-options">
+    ${code ? "" : '<label>Typeface <select class="tool" name="face"><option value="sans">Sans</option><option value="serif">Serif</option></select></label>'}
+    <label>Spacing <select class="tool" name="spacing"><option value="normal">Normal</option><option value="open">Relaxed</option></select></label>
+    <label>Width <select class="tool" name="width"><option value="normal">Normal</option><option value="narrow">Narrow</option><option value="wide">Wide</option></select></label>
+    <button class="tool" id="type-size">Text size & theme</button>
+    ${document.querySelector(".py") ? '<label><input type="checkbox" name="numbers"> Line numbers</label><label><input type="checkbox" name="scroll"> Scroll long lines</label>' : ""}
+  </div>
+  <div id="frequent"></div>
+  <h3>Saved in this browser</h3><div id="saved-places"></div>`;
+panel.setAttribute("aria-label","Reading tools");
+body.append(dock, panel);
+panel.querySelector("button").onclick = () => panel.close();
+$("type-size").onclick = () => { panel.close(); $("open-settings").click(); };
+
+const prefs = readSettings(preference);
+for (const field of panel.querySelectorAll("[name]")) {
+  const name = field.name;
+  const check = field.type === "checkbox";
+  if (check) field.checked = Boolean(prefs[name]);
+  else if ([...field.options].some(o => o.value === prefs[name])) field.value = prefs[name];
+  const apply = () => {
+    body.dataset[name] = check ? String(field.checked) : field.value;
+  };
+  apply();
+  field.onchange = () => {
+    apply();
+    saveSettings(preference, { [name]: check ? field.checked : field.value });
+    dispatchEvent(new CustomEvent("textsize", { detail: 1 }));
+  };
+}
+
+// Save text offsets within a heading's section. Refuse a stale match after an edit.
+function locate(mark) {
+  const root = $(mark.id)?.closest(".sec,.doc");
+  if (!root || !mark.quote) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const range = new Range();
+  let pos = 0;
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const end = pos + node.length;
+    if (pos <= mark.start && mark.start < end) range.setStart(node, mark.start - pos);
+    if (mark.end <= end) {
+      range.setEnd(node, mark.end - pos);
+      if (range.toString() === mark.quote) return range;
+      return;
+    }
+    pos = end;
+  }
+}
+function capture() {
+  const selected = getSelection();
+  if (!selected.rangeCount || selected.isCollapsed) return null;
+  const range = selected.getRangeAt(0);
+  const root = range.startContainer.parentElement.closest(".sec,.doc");
+  if (!root || !root.contains(range.endContainer) || range.toString().length > 2000) return null;
+  const before = new Range();
+  before.selectNodeContents(root);
+  before.setEnd(range.startContainer, range.startOffset);
+  const start = before.toString().length;
+  const quote = range.toString();
+  return { id: root.dataset.id, start, end: start + quote.length, quote };
+}
+function drawMarks() {
+  const list = $("saved-places");
+  list.replaceChildren();
+  const ranges = [];
+  for (const mark of marks) {
+    const row = document.createElement("div");
+    const link = document.createElement("a");
+    link.textContent = mark.quote || mark.title;
+    link.href = "#" + encodeURIComponent(mark.id);
+    const range = locate(mark);
+    if (range) ranges.push(range);
+    link.onclick = e => {
+      panel.close();
+      if (range) {
+        e.preventDefault();
+        range.startContainer.parentElement.scrollIntoView({ block: "center" });
+      }
+    };
+    const remove = document.createElement("button");
+    remove.className = "tool";
+    remove.textContent = "Remove";
+    remove.onclick = () => { marks = marks.filter(m => m !== mark); store(); };
+    row.append(link, remove);
+    list.append(row);
+  }
+  if (!marks.length) list.textContent = "Select a passage in one section, then open Tools to highlight it.";
+  if (CSS.highlights) CSS.highlights.set("saved", new Highlight(...ranges));
+}
+function store() {
+  saveSettings(key, { marks });
+  drawMarks();
+  $("mark-status").textContent = JSON.stringify(readSettings(key).marks) === JSON.stringify(marks)
+    ? "Saved" : "Storage unavailable. Changes last for this visit.";
+}
+$("pin-place").onclick = () => {
+  const target = current || stops[0];
+  if (!target) return;
+  marks = marks.filter(m => m.quote || m.id !== target.dataset.id);
+  marks.unshift({ id: target.dataset.id, title: label(target) });
+  store();
+};
+$("save-selection").onclick = () => {
+  if (!selection) return;
+  marks.unshift(selection);
+  store();
+  $("save-selection").disabled = true;
+};
+$("reader-options").onpointerdown = () => { selection = capture(); };
+$("reader-options").onclick = () => {
+  selection ??= capture();
+  $("save-selection").disabled = !selection;
+  $("mark-status").textContent = "";
+  panel.showModal();
+};
+panel.onclose = () => { selection = null; };
+drawMarks();
+
+if (code) {
+  const visited = saved.visited || {};
+  const showFrequent = () => {
+    const frequent = $("frequent");
+    frequent.replaceChildren();
+    const top = sections.filter(item => visited[item.dataset.id])
+      .sort((a,b) => visited[b.dataset.id] - visited[a.dataset.id]).slice(0,5);
+    if (top.length) frequent.append(Object.assign(document.createElement("h3"), { textContent: "Frequently visited" }));
+    for (const item of top) {
+      const link = document.createElement("a");
+      link.href = "#" + item.dataset.id;
+      link.textContent = label(item);
+      link.onclick = () => panel.close();
+      frequent.append(link);
+    }
+  };
+  showFrequent();
+  let timer;
+  addEventListener("scroll", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!current?.matches(".sec")) return;
+      const id = current.dataset.id;
+      visited[id] = (visited[id] || 0) + 1;
+      saveSettings(key, { visited });
+      showFrequent();
+    }, 4000);
+  }, { passive:true });
+}
+
+$("focus-reading").onclick = () => {
+  const on = body.classList.toggle("quiet-reading");
+  $("focus-reading").textContent = on ? "Exit focus" : "⛶";
+  $("focus-reading").setAttribute("aria-pressed", String(on));
+  dispatchEvent(new CustomEvent("textsize", { detail: 1 }));
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && body.classList.contains("quiet-reading") && !document.querySelector("dialog[open]")) $("focus-reading").click();
+});
+const times = new Map([...document.querySelectorAll(".toc .minutes")].map(el =>
+  [decodeURIComponent(el.closest("a").hash.slice(1)), parseInt(el.textContent, 10)]));
+function navigate(delta) {
+  const target = stops[stops.indexOf(chapter) + delta];
+  if (target) location.hash = target.dataset.id;
+}
+$("previous-doc").onclick = () => navigate(-1);
+$("next-doc").onclick = () => navigate(1);
+$("chapter-info").onclick = () => {
+  if (matchMedia("(min-width:1180px)").matches) {
+    const rail = $("jump");
+    const item = rail.querySelector("[aria-current]") || rail.querySelector("a");
+    item?.focus({ preventScroll: true });
+    if (item) rail.scrollTop = item.offsetTop - 50;
+  } else $("jump-button").click();
+};
+export function trackReading(place) {
+  current = place;
+  if (Math.abs(scrollY - previousScroll) > 12) {
+    dock.classList.toggle("retracted", scrollY > previousScroll && scrollY > innerHeight / 2);
+    previousScroll = scrollY;
+  }
+  const target = code ? place : place?.closest(".doc");
+  const index = stops.indexOf(target);
+  chapter = index < 0 ? null : target;
+  $("previous-doc").disabled = index <= 0;
+  $("next-doc").disabled = index === stops.length - 1;
+  if (!chapter) {
+    const next = stops.find(s => s.getBoundingClientRect().top > 0);
+    chapter = stops[stops.indexOf(next) - 1];
+    $("chapter-info").style.removeProperty("--portion");
+    $("previous-doc").disabled = !chapter;
+    $("chapter-info").textContent = code ? "Sections" : "Chapters";
+    return;
+  }
+  const box = chapter.getBoundingClientRect();
+  const fraction = Math.max(0, Math.min(1, (innerHeight / 3 - box.top) / box.height));
+  const left = Math.ceil((times.get(chapter.dataset.id) || 0) * (1 - fraction));
+  const info = $("chapter-info");
+  info.textContent = (index + 1) + "/" + stops.length + " · " + Math.round(fraction * 100) + "%" + (left ? " · " + left + "m left" : "");
+  info.title = label(chapter);
+  info.style.setProperty("--portion", (fraction * 100) + "%");
+}
+document.addEventListener("selectionchange", () => {
+  if (!getSelection().isCollapsed) dock.classList.remove("retracted");
+});
+$("content").addEventListener("click", () => dock.classList.remove("retracted"));

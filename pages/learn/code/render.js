@@ -368,8 +368,8 @@ function renderBlock(block, ctx, topic) {
 // its indent. Text counts as it reads, without link targets or markup, and
 // a diagram by its drawn height. Each page comes within a few percent of
 // its real length at either size.
-const WIDE = { line: 27.2, chars: 88, itemChars: 84, row: 17, rowLine: 21.75, rowChars: 100, headChars: 100, code: 50, codeLine: 21, codeChars: Infinity, figure: 57, tocChars: 110 }
-const NARROW = { line: 25.6, chars: 48, itemChars: 44, row: 17, rowLine: 20.3, rowChars: 35, headChars: 30, code: 47, codeLine: 20, codeChars: 44, figure: 77, tocChars: 45 }
+const WIDE = { line: 27.2, chars: 88, itemChars: 84, row: 17, rowLine: 21.75, rowChars: 100, headChars: 100, code: 86, codeLine: 21, codeChars: Infinity, figure: 95, tocChars: 110 }
+const NARROW = { line: 25.6, chars: 48, itemChars: 44, row: 17, rowLine: 20.3, rowChars: 35, headChars: 30, code: 83, codeLine: 20, codeChars: 44, figure: 115, tocChars: 45 }
 
 const linesOf = (text, chars) => Math.max(1, Math.ceil(text.length / chars))
 

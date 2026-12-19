@@ -3,12 +3,76 @@ import "../../../shared/document-reader.js";
 import "./offline.js";
 
 const diagramObserver = new ResizeObserver((entries) => {
-  for (const { target: view } of entries) {
-    const hint = view.previousElementSibling;
-    hint.hidden = view.scrollWidth <= view.clientWidth;
-  }
+  requestAnimationFrame(() => {
+    for (const { target: view } of entries) {
+      const hint = view.previousElementSibling;
+      hint.hidden = view.scrollWidth <= view.clientWidth;
+    }
+  });
 });
 
 for (const view of document.querySelectorAll(".diagram-view")) {
   diagramObserver.observe(view);
+}
+
+
+const modal = document.createElement("dialog");
+modal.className = "diagram-modal";
+modal.setAttribute("aria-label","Diagram viewer");
+modal.innerHTML = `<header>
+  <button class="tool" aria-label="Zoom out">−</button>
+  <button class="tool">Fit</button>
+  <button class="tool" aria-label="Zoom in">+</button>
+  <button class="tool">Close</button>
+</header><div class="diagram-view" tabindex="0"></div>`;
+document.body.append(modal);
+const canvas = modal.lastElementChild;
+let width, height, scale, source;
+function zoom(value) {
+  scale = Math.max(.04, Math.min(5, value));
+  const svg = canvas.firstElementChild;
+  svg.style.width = width * scale + "px";
+  svg.style.height = height * scale + "px";
+}
+function fit() {
+  zoom(Math.min((canvas.clientWidth - 8)/width, (canvas.clientHeight - 8)/height, 1.6));
+}
+const [minus, reset, plus, close] = modal.querySelectorAll("button");
+minus.onclick = () => zoom(scale / 1.35);
+plus.onclick = () => zoom(scale * 1.35);
+reset.onclick = fit;
+close.onclick = () => modal.close();
+modal.onclose = () => {
+  const svg = canvas.firstElementChild;
+  svg.style.removeProperty("width");
+  svg.style.removeProperty("height");
+  source.append(svg);
+  source.style.removeProperty("height");
+};
+addEventListener("resize", () => { if (modal.open) fit(); });
+canvas.onpointerdown = e => {
+  if (e.pointerType !== "mouse" || e.button) return;
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  canvas.onpointermove = event => canvas.scrollBy(-event.movementX, -event.movementY);
+};
+canvas.onlostpointercapture = () => { canvas.onpointermove = null; };
+for (const view of document.querySelectorAll("figure .diagram-view")) {
+  const button = document.createElement("button");
+  button.className = "tool expand";
+  button.textContent = "Expand diagram ↗";
+  view.previousElementSibling.before(button);
+  button.onclick = () => {
+    source = view;
+    const svg = view.querySelector("svg");
+    width = Number(svg.getAttribute("width"));
+    height = Number(svg.getAttribute("height"));
+    view.style.height = view.offsetHeight + 'px';
+    canvas.append(svg);
+    modal.showModal();
+    fit();
+  };
+}
+for (const paragraph of document.querySelectorAll(".sec p")) {
+  if (/^(example|scenario|walkthrough|for example)\b/i.test(paragraph.textContent.trim())) paragraph.classList.add("example");
 }

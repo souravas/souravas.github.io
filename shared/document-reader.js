@@ -1,3 +1,4 @@
+import { trackReading } from "./reading-tools.js";
 import { initSearch } from "./document-search.js";
 
 /* ---------- How long the page is ----------
@@ -21,6 +22,12 @@ function estimateHeights() {
   }
 }
 estimateHeights();
+let measuredWidth = innerWidth;
+addEventListener("resize", () => {
+  if (measuredWidth === innerWidth) return;
+  measuredWidth = innerWidth;
+  estimateHeights();
+});
 
 /* ---------- How far through ----------
    What the section tracker below last found, for the place it keeps: the
@@ -117,6 +124,7 @@ const now = { section: "", percent: 0 };
       now.section = name;
       if (rail.matches) centre(link);
     }
+    trackReading(place);
     if (percent) {
       const end = document.documentElement.scrollHeight - innerHeight;
       const read = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 0;
@@ -167,7 +175,7 @@ const now = { section: "", percent: 0 };
   const observer = new ResizeObserver((entries) => {
     for (const { target: table } of entries) {
       const box = table.parentElement;
-      const wide = box.scrollWidth > box.clientWidth;
+      const wide = box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight;
       if (wide === box.hasAttribute("tabindex")) continue;
       if (wide) {
         const topic = box.closest(".sec")?.querySelector("h3")?.textContent.trim();
@@ -346,11 +354,14 @@ const now = { section: "", percent: 0 };
 })();
 
 /* ---------- Copy ----------
-   Where a pointer can hover, a code block offers its text. A block's text
-   is its source, line for line (see render.js). Phones go without. */
+   Keep controls outside the source text for copying and search. */
 (() => {
-  if (!matchMedia("(hover: hover)").matches || !navigator.clipboard) return;
   for (const block of document.querySelectorAll(".code")) {
+    const head = document.createElement("div");
+    head.className = "code-tools";
+    head.textContent = block.closest(".diagram-source") ? "Mermaid" : block.matches(".py") ? "Python" : block.matches(".plain") ? "Text" : "Console";
+    block.prepend(head);
+    if (!navigator.clipboard) continue;
     const button = document.createElement("button");
     button.className = "copy";
     button.type = "button";
@@ -369,7 +380,7 @@ const now = { section: "", percent: 0 };
         button.textContent = "Copy";
       }, 1400);
     });
-    block.append(button);
+    head.append(button);
   }
 })();
 

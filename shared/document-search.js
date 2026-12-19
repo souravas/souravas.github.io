@@ -172,6 +172,20 @@ export function initSearch({ onJump }) {
   let index = null;
   let results = [];
   let active = 0;
+  let limit = LIMIT;
+  const more = document.createElement("button");
+  more.className = "tool";
+  more.hidden = true;
+  more.textContent = "Show more results";
+  list.after(more);
+  more.onclick = () => {
+    const previous = limit;
+    limit += LIMIT;
+    update();
+    active = previous;
+    paintActive();
+    input.focus();
+  };
 
   const paintActive = () => {
     [...list.children].forEach((li, i) => {
@@ -191,6 +205,7 @@ export function initSearch({ onJump }) {
     list.replaceChildren();
     results = [];
     active = 0;
+    more.hidden = true;
     if (!query) {
       status.textContent = hint;
       return;
@@ -203,9 +218,11 @@ export function initSearch({ onJump }) {
     }
     // Array.prototype.sort is stable, so equal scores stay in page order.
     scored.sort((a, b) => b[0] - a[0]);
-    results = scored.slice(0, LIMIT).map(([, entry]) => entry);
+    more.hidden = scored.length <= limit;
+    results = scored.slice(0, limit).map(([, entry]) => entry);
     const total = scored.length;
-    status.textContent = !total ? `Nothing for "${input.value.trim()}"` : total > LIMIT ? `First ${LIMIT} of ${total}` : `${total} ${total === 1 ? "result" : "results"}`;
+    status.textContent = !total ? `Nothing for "${input.value.trim()}"` : total > limit ? `First ${limit} of ${total}` : `${total} ${total === 1 ? "result" : "results"}`;
+    let group;
     for (const entry of results) {
       const li = document.createElement("li");
       const hit = document.createElement("a");
@@ -221,6 +238,9 @@ export function initSearch({ onJump }) {
         path.textContent = entry.path.join(" · ");
         hit.append(path);
       }
+      const category = ({ heading: "Headings", name: "Definitions", code: "Code", prose: "Text", diagram: "Diagrams" })[entry.kind];
+      if (group !== category) li.dataset.group = category;
+      group = category;
       li.append(hit);
       list.append(li);
     }
@@ -240,7 +260,7 @@ export function initSearch({ onJump }) {
 
   open.addEventListener("click", show);
   close.addEventListener("click", () => dialog.close());
-  input.addEventListener("input", update);
+  input.addEventListener("input", () => { limit = LIMIT; update(); });
 
   // A click outside the panel, on wider screens, closes it.
   dialog.addEventListener("click", (e) => {
