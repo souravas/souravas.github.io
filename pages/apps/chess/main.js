@@ -118,6 +118,7 @@ function renderTrend() {
   $("outcomes").replaceChildren();
   $("game").textContent = "";
   if (!games.length) {
+    chart.onpointermove = chart.onpointerdown = slider.oninput = null;
     chart.replaceChildren();
     caption.textContent = data.months ? "No rated rapid games in this range." : "";
     return;
@@ -130,7 +131,7 @@ function renderTrend() {
   const label = svgNode("text", { class: "goal-label", x: width - 8, y: goal - 6, "text-anchor": "end" });
   label.textContent = GOAL;
   chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  chart.setAttribute("aria-label", `Rapid rating over these games, from ${ratings[0]} to ${ratings.at(-1)}, below a line at ${GOAL}`);
+  chart.setAttribute("aria-label", `Rapid rating over these games, from ${ratings[0]} to ${ratings.at(-1)}, with a goal of ${GOAL}`);
   chart.replaceChildren(
     svgNode("line", { class: "goal-line", x1: 0, x2: width, y1: goal, y2: goal }),
     label,
@@ -207,8 +208,9 @@ async function refresh() {
   }
   const perfs = await lichess;
   if (perfs) data.lichess = perfs;
-  $("puzzle").hidden = perfs === null;
-  $("reload-board").textContent = perfs ? "Reload board" : "Try board";
+  // Keep the board available independently when just one ratings API is down.
+  $("puzzle").hidden = !navigator.onLine || (!answered && !perfs);
+  $("reload-board").textContent = $("puzzle").hidden ? "Try board" : "Reload board";
   save();
   render();
   const warnings = [];
@@ -233,5 +235,10 @@ function framePuzzle() {
   puzzle.src = `https://lichess.org/training/frame?theme=brown&bg=${scheme}`;
 }
 framePuzzle();
-$("reload-board").onclick = () => { puzzle.hidden = false; scheme = null; framePuzzle(); };
+$("reload-board").onclick = () => {
+  puzzle.hidden = false;
+  $("reload-board").textContent = "Reload board";
+  scheme = null;
+  framePuzzle();
+};
 new MutationObserver(framePuzzle).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });

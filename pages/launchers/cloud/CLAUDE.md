@@ -12,3 +12,4 @@ The first of the four opener pages, and where their shared behaviour is written 
 - **Another such page** needs only its own `index.html` with its `ol.sites`, those two one-line files, its route and source directory in vite.config.js's `PAGES`, and its `CLAUDE.md` and row in the root's Pages table (steps 2 to 4 of the root's *Adding a page*, and step 5 if it gets a key on /start). A link on /start lets the prompt find the page by the sites it opens.
 
 The shared appearance dialog supports a site theme or a local override. Blocked launches show the remaining count and each host’s status.
+Opening a waiting link directly with a plain click also removes that tab from retries. Opener icons are local, with a hostname initial for unknown sites.

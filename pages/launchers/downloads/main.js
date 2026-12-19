@@ -148,7 +148,13 @@ file.addEventListener('change', async () => {
   const chosen = file.files[0]
   file.value = ''
   if (!chosen) return
-  const doc = new DOMParser().parseFromString(await chosen.text(), 'text/html')
+  let html
+  try { html = await chosen.text() }
+  catch {
+    status.textContent = 'Unable to read the bookmarks file. Your list is unchanged.'
+    return
+  }
+  const doc = new DOMParser().parseFromString(html, 'text/html')
   const folder = [...doc.querySelectorAll('h3')].find((h3) => h3.textContent.trim().toLowerCase() === 'downloads')
   let links = folder?.nextElementSibling
   while (links && links.tagName !== 'DL') links = links.nextElementSibling
@@ -157,6 +163,10 @@ file.addEventListener('change', async () => {
     return
   }
   const sites = clean([...links.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')))
+  if (!sites.length) {
+    status.textContent = 'No web addresses found in Downloads. Your list is unchanged.'
+    return
+  }
   box.value = sites.join('\n')
   validate()
   status.textContent = `Found ${plural(sites.length)} in Downloads. Save keeps them.`

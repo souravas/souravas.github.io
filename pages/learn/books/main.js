@@ -115,10 +115,14 @@ if (books.length) {
     results.classList.toggle("shelf", view === "shelf");
     for (const button of viewButtons) button.setAttribute("aria-pressed", String(button.dataset.view === view));
   }
-  layout("index");
-  try { if (localStorage.getItem("library-layout") === "shelf") layout("shelf"); } catch {}
+  function restoreLayout() {
+    try { layout(localStorage.getItem("library-layout") === "shelf" ? "shelf" : "index"); }
+    catch { layout("index"); }
+  }
+  restoreLayout();
   for (const button of viewButtons) button.onclick = () => {
     layout(button.dataset.view);
+    if (byId("catalog").getBoundingClientRect().top < 0) byId("catalog").scrollIntoView();
     try { localStorage.setItem("library-layout", button.dataset.view); } catch {}
   };
   sort.addEventListener("change", change);
@@ -143,10 +147,11 @@ if (books.length) {
     query.focus();
   });
   addEventListener("pageshow", (event) => {
-    if (event.persisted) refresh();
+    if (event.persisted) { restoreLayout(); refresh(); }
   });
   addEventListener("hashchange", restore);
   addEventListener("storage", (event) => {
+    if (event.key === "library-layout" || event.key === null) restoreLayout();
     if (event.key === "learn-reading" || event.key === null) refresh();
   });
 }

@@ -94,12 +94,15 @@ const now = { section: "", percent: 0 };
   let place = null;
   let doc = null;
   const update = () => {
+    const end = document.documentElement.scrollHeight - innerHeight;
+    const atEnd = end > 0 && end - scrollY <= 1;
     const line = bar.offsetHeight + innerHeight / 3;
     let next = null;
     for (const candidate of places) {
       if (candidate.getBoundingClientRect().top > line) break;
       next = candidate;
     }
+    if (atEnd) next = places.at(-1);
     const nextDoc = next?.closest(".doc") ?? null;
     if (nextDoc !== doc) {
       const chapter = () => sheetLinks.get(doc?.dataset.id)?.closest("section");
@@ -124,11 +127,10 @@ const now = { section: "", percent: 0 };
       now.section = name;
       if (rail.matches) centre(link);
     }
-    trackReading(place);
+    trackReading(place, atEnd);
     if (percent) {
-      const end = document.documentElement.scrollHeight - innerHeight;
       const read = end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 0;
-      now.percent = Math.round(read * 100);
+      now.percent = atEnd ? 100 : Math.min(99, Math.round(read * 100));
       const shown = `${now.percent}%`;
       if (percent.textContent !== shown) percent.textContent = shown;
       bar.style.setProperty("--read", read.toFixed(4));
@@ -146,6 +148,8 @@ const now = { section: "", percent: 0 };
   };
   addEventListener("scroll", soon, { passive: true });
   addEventListener("resize", soon);
+  // Folding the overview or changing typography can move chapters without scrolling.
+  new ResizeObserver(soon).observe(document.getElementById("content"));
   update();
 
   // A browser without popovers has no such state to ask about.

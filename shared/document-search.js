@@ -294,6 +294,7 @@ export function initSearch({ onJump }) {
     e.preventDefault();
     if (!dialog.open) dialog.showModal();
     input.value = e.key === "/" ? "" : e.key;
+    limit = LIMIT;
     input.focus();
     update();
   });

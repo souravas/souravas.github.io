@@ -696,6 +696,7 @@ addEventListener('storage', (event) => {
     Object.assign(state, loadState())
     schedule()
   }
+  if ((event.key === 'pomodoro-history' || event.key === null) && sheet.matches(':popover-open')) historyView()
   if (event.key === SETTINGS_KEY || event.key === null) {
     Object.assign(settings, loadSettings())
     showSettings()

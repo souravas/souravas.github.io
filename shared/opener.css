@@ -110,10 +110,11 @@ h1 {
 }
 
 .sites a { align-items:center; overflow-wrap:anywhere; }
-.sites a::before {
-  content:attr(data-initial) / ''; display:grid; place-items:center; width:34px; height:34px;
+.sites a span {
+  display:grid; place-items:center; width:34px; height:34px;
   flex:none; background:var(--soft); color:var(--accent); border-radius:10px; font-weight:650;
 }
+.sites a svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; }
 .sites a::after { content:attr(data-state); margin-left:auto; font-size:13px; white-space:nowrap; }
 .sites a[data-state^="Opened"]::after { color:var(--accent); }
 .head { display:grid; grid-template-columns:1fr auto; align-items:center; }

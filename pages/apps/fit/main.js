@@ -3,7 +3,6 @@ import { localDate, week } from "../../../shared/week.js";
 import { readSettings, saveSettings } from "../../../shared/appearance.js";
 
 const boxes = [...document.querySelectorAll(".checklist input")];
-const videos = document.querySelectorAll(".video");
 const clear = document.querySelector(".clear-checklist");
 const undo = document.getElementById("undo");
 const toggle = document.getElementById("track-sets");
@@ -44,7 +43,7 @@ for (const [index, box] of boxes.entries()) {
     return button;
   });
   rows.set(box, buttons);
-  const video = videos[[0,1,2,4][index-1]];
+  const video = document.querySelector(`.video[data-exercise="${box.name}"]`);
   const link = document.createElement("a");
   link.href = video.href;
   link.className = "demo";
@@ -146,5 +145,9 @@ addEventListener("pageshow", restore);
 addEventListener("focus", restore);
 document.addEventListener("visibilitychange", restore);
 addEventListener("storage", e => {
+  if (!e.key || e.key === "fit-options") {
+    toggle.checked = readSettings("fit-options").sets === true;
+    showSets();
+  }
   if (!e.key || e.key.startsWith("fit-")) restore();
 });

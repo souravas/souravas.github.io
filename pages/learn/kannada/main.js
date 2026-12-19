@@ -417,8 +417,19 @@ for (const audio of document.querySelectorAll(".callout-listen audio")) {
   const speed = actions.querySelector("select");
   speed.onchange = () => { audio.playbackRate = parseFloat(speed.value); };
   actions.querySelector("button").onclick = async () => {
-    audio.currentTime = 0;
-    try { await audio.play(); } catch { actions.lastChild.textContent = "Recording unavailable"; }
+    actions.lastChild.textContent = "";
+    try {
+      audio.currentTime = 0;
+      await audio.play();
+    } catch (error) {
+      if (error.name !== "AbortError") actions.lastChild.textContent = "Recording unavailable";
+    }
   };
+  audio.addEventListener("play", () => {
+    actions.lastChild.textContent = "";
+    for (const other of document.querySelectorAll(".callout-listen audio")) {
+      if (audio !== other && !other.paused) other.pause();
+    }
+  });
   audio.after(actions);
 }

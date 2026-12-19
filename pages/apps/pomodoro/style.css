@@ -505,10 +505,10 @@ h1 {
 
 /* ---------- Short windows ----------
    A laptop with its browser chrome, or a phone on its side: tighter
-   spacing, so more of the height goes to the dial. Up to 720px tall,
+   spacing, so more of the height goes to the dial. Up to 760px tall,
    because the roomy spacing above takes 706px with a full dial on a
    wide window (673px on a phone) before the page has to scroll. */
-@media (max-height: 720px) {
+@media (max-height: 760px) {
   .page {
     padding-top: 16px;
     padding-bottom: 16px;
@@ -520,7 +520,7 @@ h1 {
   }
 
   .dial {
-    width: min(340px, 100%, max(180px, 100dvh - 300px));
+    width: min(340px, 100%, max(156px, 100dvh - 322px));
   }
 }
 
@@ -838,12 +838,12 @@ kbd {
   #go { min-width:100px; }
 }
 @media(max-width:370px) { .timer .mode { padding:0 6px; } }
-@media(max-height:600px) {
+@media(max-height:680px) {
   .timer { gap:10px; padding:8px 0 0; }
   .head { padding-bottom:6px; }
   .head .back { padding-block:2px; }
 }
 @media(max-height:480px) and (min-width:520px) {
   .timer { gap:6px; }
-  .timer .dial { width:min(100%, 270px, 100dvh - 102px); }
+  .timer .dial { width:min(100%, 270px, 100dvh - 112px); }
 }

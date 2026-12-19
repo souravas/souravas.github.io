@@ -2,6 +2,7 @@ import { readSettings, saveSettings } from "../../../shared/appearance.js";
 
 const key = "keypad";
 const prefs = readSettings(key);
+const restorers = [];
 const panel = document.createElement("details");
 panel.className = "key-layout";
 panel.innerHTML = `<summary>Keypad layout</summary>
@@ -16,6 +17,10 @@ for (const input of panel.querySelectorAll("input")) {
     document.body.classList.toggle(input.name, input.checked);
   }
   apply();
+  restorers.push(next => {
+    input.checked = next[input.name] === true;
+    apply();
+  });
   input.onchange = () => {
     apply();
     saveSettings(key, { [input.name]: input.checked });
@@ -31,11 +36,14 @@ for (const group of document.querySelectorAll(".group")) {
   const items = [...list.children];
   const name = item => item.querySelector(".name").textContent.trim();
   for (const item of items) item.style.setProperty("--brand", colors[index++]);
-  const order = prefs[title];
-  if (Array.isArray(order)) {
-    for (const item of items) if (!order.includes(name(item))) order.push(name(item));
+  const original = items.slice();
+  function restore(next) {
+    const order = Array.isArray(next[title]) ? [...next[title]] : [];
+    for (const item of original) if (!order.includes(name(item))) order.push(name(item));
     items.sort((a,b) => order.indexOf(name(a)) - order.indexOf(name(b)));
     list.append(...items);
+    group.dispatchEvent(new Event("keyorder"));
+    render();
   }
   const editor = document.createElement("div");
   panel.append(Object.assign(document.createElement("strong"), { textContent: title }), editor);
@@ -54,15 +62,25 @@ for (const group of document.querySelectorAll(".group")) {
           items.splice(i, 1);
           items.splice(i + direction, 0, item);
           list.append(...items);
+          group.dispatchEvent(new Event("keyorder"));
           saveSettings(key, { [title]: items.map(name) });
           render();
           const moved = editor.children[i + direction];
-          (moved.querySelector("button:enabled")).focus();
+          const sameDirection = moved.children[direction === -1 ? 0 : 1];
+          (sameDirection.disabled ? moved.querySelector("button:enabled") : sameDirection).focus();
         };
         row.append(button);
       }
       editor.append(row);
     });
   }
-  render();
+  restorers.push(restore);
+  restore(prefs);
 }
+
+function sync() {
+  const next = readSettings(key);
+  for (const restore of restorers) restore(next);
+}
+addEventListener("storage", e => { if (!e.key || e.key === key) sync(); });
+addEventListener("pageshow", e => { if (e.persisted) sync(); });

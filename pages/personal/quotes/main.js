@@ -22,11 +22,14 @@ const anotherButton = document.getElementById("another");
 
 const daily = document.getElementById("daily");
 const exit = document.getElementById("exit-display");
-let favorites = new Set();
-try {
-  const list = JSON.parse(localStorage.getItem("favorite-quotes"));
-  if (Array.isArray(list)) favorites = new Set(list);
-} catch {}
+function savedFavorites() {
+  try {
+    const list = JSON.parse(localStorage.getItem("favorite-quotes"));
+    return new Set(Array.isArray(list) ? list : []);
+  } catch { return new Set(); }
+}
+let favorites = savedFavorites();
+let temporary = false;
 const favoriteView = () => location.hash === "#favorites";
 
 function actions([words, by], featured = false) {
@@ -43,14 +46,20 @@ function actions([words, by], featured = false) {
   }
   const saved = favorites.has(words);
   const star = action(saved ? "★ Saved" : "☆ Save", () => {
+    if (!temporary) favorites = savedFavorites();
     if (saved) favorites.delete(words);
     else favorites.add(words);
-    let stored = true;
     try { localStorage.setItem("favorite-quotes", JSON.stringify([...favorites])); }
-    catch { stored = false; }
-    if (favoriteView()) refresh();
-    else row.replaceWith(actions([words, by], featured));
-    if (!stored) document.getElementById("quote-status").textContent = "This visit only";
+    catch {
+      temporary = true;
+      document.getElementById("quote-status").textContent = "Favorites are available for this visit only.";
+    }
+    if (favoriteView()) refresh(true);
+    else {
+      const replacement = actions([words, by], featured);
+      row.replaceWith(replacement);
+      replacement.firstElementChild.focus({ preventScroll:true });
+    }
   });
   star.setAttribute("aria-pressed", String(saved));
   const copy = action("Copy", async () => {
@@ -89,6 +98,7 @@ const todays = () => ofDay(pool(section), day);
 function show() {
   const today = trail[at] === todays();
   paint(trail[at], today);
+  if (daily.classList.contains("display-mode")) daily.scrollTop = 0;
   document.getElementById("quote-actions").replaceChildren(actions(quotes[trail[at]], true));
   todayButton.disabled = today;
 }
@@ -128,7 +138,9 @@ select.addEventListener("change", () => {
 
 document.addEventListener("keydown", (event) => {
   if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target.closest?.("a, button, input, select, textarea, dialog, #browse")) return;
+  const displaying = daily.classList.contains("display-mode");
+  if (event.target.closest?.("a, button, input, select, textarea, dialog, #browse") &&
+      !(displaying && ["ArrowLeft","ArrowRight"].includes(event.key))) return;
   if (stage.getBoundingClientRect().bottom <= 0) return;
   if (event.key === " " || event.key === "ArrowRight") {
     event.preventDefault();
@@ -219,7 +231,7 @@ function showPage(number) {
   position.textContent = `${start + 1}–${end} of ${matches.length}`;
 }
 
-function refresh() {
+function refresh(keepPage = false) {
   const browsing = !favoriteView() && category === -1 && !search.value.trim();
   title.textContent = favoriteView() ? "Favorites" : category < 0 ? "Browse" : sections[category];
   search.placeholder = category < 0 ? hint : "Search this category";
@@ -232,7 +244,7 @@ function refresh() {
   const total = browsing ? quotes.length : matches.length;
   count.textContent = total === 1 ? "1 quote" : `${total} quotes`;
   empty.hidden = total > 0;
-  showPage(0);
+  showPage(keepPage ? Math.min(page, Math.max(0, Math.ceil(matches.length / pageSize) - 1)) : 0);
 }
 
 function readFromTop() {
@@ -296,6 +308,7 @@ function view() {
     if (link.hash === target) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   }
+  if (target !== "#daily" && daily.classList.contains("display-mode")) collapse();
   daily.hidden = target !== "#daily";
   browse.hidden = !daily.hidden;
   category = -1;
@@ -304,6 +317,14 @@ function view() {
   else show();
   scrollTo(0,0);
 }
+function syncFavorites() {
+  if (temporary) return;
+  favorites = savedFavorites();
+  if (daily.hidden) refresh(true);
+  else show();
+}
+addEventListener("storage", e => { if (!e.key || e.key === "favorite-quotes") syncFavorites(); });
+addEventListener("pageshow", e => { if (e.persisted) syncFavorites(); });
 addEventListener("hashchange", view);
 view();
 

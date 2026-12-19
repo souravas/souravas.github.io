@@ -106,6 +106,7 @@ svg {
    or to 100px wide when that is more. */
 @media (width >= 760px) {
   :root {
+    --heading-height: 24px;
     --rows: 3;
     --key-rows: 5;
     --across: calc(0.5 + 1.1 * var(--cols));
@@ -113,7 +114,7 @@ svg {
     --key: clamp(
       var(--key-min),
       min(
-        (100dvh - 47px - 24px * var(--rows)) / (0.6 + 0.3 * var(--rows) + 1.1 * var(--key-rows)),
+        (100dvh - 47px - var(--heading-height) * var(--rows)) / (0.6 + 0.3 * var(--rows) + 1.1 * var(--key-rows)),
         100vw / var(--across)
       ),
       160px
@@ -156,7 +157,7 @@ svg {
 
 /* Use nine columns where six would scroll, or in short windows
    wide enough for the extra columns to give the keys more room. */
-@media (width >= 930px) and (height < 455px), (width >= 930px) and (aspect-ratio >= 3) and (height < 770px) {
+@media (width >= 930px) and (height < 480px), (width >= 930px) and (aspect-ratio >= 3) and (height < 770px) {
   :root {
     --cols: 9;
     --rows: 1;
@@ -567,7 +568,17 @@ svg {
 }
 .dense { --row-gap:18px; --key-gap:8px; }
 @media(width >= 760px) { .dense main { max-width:min(100%, calc(var(--cols) * 156px)); } }
-@media(pointer:coarse) { .group h2 button { min-height:38px; } }
+@media(pointer:coarse) {
+  :root { --heading-height:38px; }
+  .group h2 button { min-height:38px; }
+}
+@media (min-width:760px) and (max-width:929px) and (max-height:480px) {
+  .page { padding-block:10px; row-gap:10px; }
+  .group { gap:6px; }
+  .group .links { gap:6px; }
+  .group .links a { --key:clamp(72px,calc((100dvh - 182px) / 3),90px); --between:4px; }
+  .group h2 button { min-height:28px; }
+}
 .key-layout { padding-block:14px; border-bottom:1px solid var(--rule); }
 .key-layout summary { font-weight:600; }
 .key-layout label { display:inline-flex; gap:6px; padding:14px 10px 0 0; }

@@ -168,6 +168,12 @@ import { openTabs, visitCandidate } from "./launch.js";
     const heading = section.querySelector("h2");
     const title = heading.textContent.trim();
     const hrefs = links.filter(({ a }) => section.contains(a)).flatMap((link) => link.hrefs);
+    // Update in place so a blocked launch can still retry the same group.
+    section.addEventListener("keyorder", () => {
+      links.sort((x,y) => x.a.compareDocumentPosition(y.a) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+      hrefs.splice(0, hrefs.length, ...links.filter(({a}) => section.contains(a)).flatMap(link => link.hrefs));
+      if (input.value) update();
+    });
     const button = document.createElement("button");
     button.type = "button";
     button.title = `Open all ${hrefs.length} in new tabs`;
@@ -318,6 +324,12 @@ import { openTabs, visitCandidate } from "./launch.js";
   });
 
   input.addEventListener("input", update);
+  input.addEventListener("keydown", e => {
+    if (e.key === "Tab" && input.value) {
+      input.value = "";
+      update();
+    }
+  });
   input.addEventListener("keydown", (e) => {
     if (e.isComposing) return;
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && candidates.length) {

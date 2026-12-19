@@ -10,7 +10,13 @@ const sections = [...document.querySelectorAll(".sec")];
 const stops = code ? sections : chapters;
 const label = el => el.dataset.name || el.querySelector("h3")?.textContent;
 const saved = readSettings(key);
-let marks = Array.isArray(saved.marks) ? saved.marks : [];
+function validMarks(value) {
+  return Array.isArray(value) ? value.filter(m => m && typeof m.id === "string"
+    && (typeof m.title === "string" || (typeof m.quote === "string"
+      && Number.isInteger(m.start) && m.start >= 0 && m.end === m.start + m.quote.length))) : [];
+}
+let marks = validMarks(saved.marks);
+let temporary = false;
 let current, selection, previous, next;
 let previousScroll = 0;
 
@@ -111,7 +117,8 @@ function capture() {
   const selected = getSelection();
   if (!selected.rangeCount || selected.isCollapsed) return null;
   const range = selected.getRangeAt(0);
-  const root = range.startContainer.parentElement.closest(".sec,.doc");
+  const startNode = range.startContainer;
+  const root = (startNode.nodeType === Node.TEXT_NODE ? startNode.parentElement : startNode).closest(".sec,.doc");
   if (!root || !root.contains(range.endContainer) || range.toString().length > 2000) return null;
   const before = new Range();
   before.selectNodeContents(root);
@@ -141,7 +148,11 @@ function drawMarks() {
     const remove = document.createElement("button");
     remove.className = "tool";
     remove.textContent = "Remove";
-    remove.onclick = () => { marks = marks.filter(m => m !== mark); store(); };
+    remove.onclick = () => {
+      syncMarks();
+      marks = marks.filter(m => m.id !== mark.id || m.start !== mark.start || m.end !== mark.end);
+      store();
+    };
     row.append(link, remove);
     list.append(row);
   }
@@ -151,18 +162,21 @@ function drawMarks() {
 function store() {
   saveSettings(key, { marks });
   drawMarks();
-  $("mark-status").textContent = JSON.stringify(readSettings(key).marks) === JSON.stringify(marks)
-    ? "Saved" : "Storage unavailable. Changes last for this visit.";
+  temporary = JSON.stringify(readSettings(key).marks) !== JSON.stringify(marks);
+  $("mark-status").textContent = temporary ? "Storage unavailable. Changes last for this visit." : "Saved";
 }
 $("pin-place").onclick = () => {
   const target = current || stops[0];
   if (!target) return;
+  syncMarks();
   marks = marks.filter(m => m.quote || m.id !== target.dataset.id);
   marks.unshift({ id: target.dataset.id, title: label(target) });
   store();
 };
 $("save-selection").onclick = () => {
   if (!selection) return;
+  syncMarks();
+  marks = marks.filter(m => m.id !== selection.id || m.start !== selection.start || m.end !== selection.end);
   marks.unshift(selection);
   store();
   $("save-selection").disabled = true;
@@ -177,8 +191,18 @@ $("reader-options").onclick = () => {
 panel.onclose = () => { selection = null; };
 drawMarks();
 
+function syncMarks() {
+  if (temporary) return;
+  const next = validMarks(readSettings(key).marks);
+  if (JSON.stringify(next) === JSON.stringify(marks)) return;
+  marks = next;
+  drawMarks();
+}
+addEventListener("storage", e => { if (!e.key || e.key === key) syncMarks(); });
+addEventListener("pageshow", e => { if (e.persisted) syncMarks(); });
+
 if (code) {
-  const visited = saved.visited || {};
+  const visited = { ...saved.visited };
   const showFrequent = () => {
     const frequent = $("frequent");
     frequent.replaceChildren();
@@ -200,7 +224,8 @@ if (code) {
     timer = setTimeout(() => {
       if (!current?.matches(".sec")) return;
       const id = current.dataset.id;
-      visited[id] = (visited[id] || 0) + 1;
+      Object.assign(visited, readSettings(key).visited);
+      visited[id] = (Number(visited[id]) || 0) + 1;
       saveSettings(key, { visited });
       showFrequent();
     }, 4000);
@@ -236,10 +261,11 @@ $("chapter-info").onclick = () => {
     if (item) rail.scrollTop = item.offsetTop - 50;
   } else $("jump-button").click();
 };
-export function trackReading(place) {
+export function trackReading(place, atEnd) {
+  if (atEnd) dock.classList.remove("retracted");
   current = place;
   if (Math.abs(scrollY - previousScroll) > 12) {
-    dock.classList.toggle("retracted", scrollY > previousScroll && scrollY > innerHeight / 2);
+    dock.classList.toggle("retracted", scrollY > previousScroll && scrollY > innerHeight / 2 && !atEnd);
     previousScroll = scrollY;
   }
   const target = code ? place : place?.closest(".doc");
@@ -258,15 +284,18 @@ export function trackReading(place) {
     $("next-doc").disabled = !next;
     $("chapter-info").textContent = code ? "Sections" : "Chapters";
     $("chapter-info").removeAttribute("title");
+    $("chapter-info").setAttribute("aria-label", "Open sections");
     return;
   }
   const box = chapter.getBoundingClientRect();
-  const fraction = Math.max(0, Math.min(1, (innerHeight / 3 - box.top) / box.height));
+  const fraction = atEnd ? 1 : Math.max(0, Math.min(1, (innerHeight / 3 - box.top) / box.height));
   const left = Math.ceil((times.get(chapter.dataset.id) || 0) * (1 - fraction));
   const info = $("chapter-info");
-  const text = (index + 1) + "/" + stops.length + " · " + Math.round(fraction * 100) + "%" + (left ? " · " + left + "m left" : "");
+  const percent = fraction < 1 ? Math.min(99, Math.round(fraction * 100)) : 100;
+  const text = (index + 1) + "/" + stops.length + " · " + percent + "%" + (left ? " · " + left + "m left" : "");
   if (text !== info.textContent) info.textContent = text;
   info.title = label(chapter);
+  info.setAttribute("aria-label", label(chapter) + " · " + text + " · Open sections");
   info.style.setProperty("--portion", (fraction * 100) + "%");
 }
 document.addEventListener("selectionchange", () => {

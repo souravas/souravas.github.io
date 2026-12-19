@@ -105,6 +105,7 @@ const designs = ['hills', 'voices', 'eye', 'rings', 'stairs', 'tiles', 'arch', '
 const jackets = {
   'the-art-of-thinking-clearly': 'orbit', 'the-art-of-gathering': 'arch', 'the-art-of-learning': 'hills',
   'the-7-habits-of-highly-effective-people': 'peaks', 'the-art-of-spending-money': 'voices',
+  'a-little-more-social': 'voices',
   outlive: 'hills', 'nonviolent-communication': 'voices', mindwise: 'eye',
   'mating-in-captivity': 'rings', 'mans-search-for-meaning': 'stairs', 'make-it-stick': 'tiles',
 }

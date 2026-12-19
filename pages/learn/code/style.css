@@ -9,3 +9,7 @@
 }
 .bar-links a { color:var(--body); }
 .bar-links { gap:4px; }
+@media (760px <= width < 1180px) {
+  .bar-links { flex:none; }
+  .bar-where { flex:1; }
+}
