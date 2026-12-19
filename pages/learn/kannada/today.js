@@ -258,6 +258,16 @@ function render() {
       nodes.push(plan(day), el("p", "today-hint", "Done is at the end of the lesson."));
     }
   }
+  const progress = el("progress", "course-progress");
+  progress.max = LAST_LESSON;
+  progress.value = Object.keys(done).length;
+  progress.setAttribute("aria-label", "Lessons completed");
+  const stats = el("div", "course-stats");
+  stats.append(el("span", "", progress.value + " of " + LAST_LESSON + " complete"), progress);
+  const map = el("button", "tool", "Roadmap");
+  map.setAttribute("popovertarget", "jump");
+  stats.append(map);
+  nodes.splice(2, 0, stats);
   panel.replaceChildren(...nodes);
   if (focused) document.getElementById(focused)?.focus({ preventScroll: true });
 }
@@ -347,6 +357,9 @@ function syncDone() {
     const n = Number(chip.hash.replace("#lesson-", ""));
     chip.classList.toggle("is-done", Boolean(done[n]));
     chip.classList.toggle("is-next", n === current);
+    const checkpoint = [33, 69, 89].includes(n);
+    chip.classList.toggle("checkpoint", checkpoint);
+    chip.setAttribute("aria-label", [n, chip.title, checkpoint && "Checkpoint", done[n] && "Done", n === current && "Current"].filter(Boolean).join(", "));
   }
 }
 

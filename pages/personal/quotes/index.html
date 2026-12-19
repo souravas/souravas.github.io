@@ -30,10 +30,16 @@
       <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
       <div class="title-row">
         <h1><svg class="app-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h6v7l-4 5H4l2-5H4ZM14 6h6v7l-4 5h-2l2-5h-2Z"/></svg>Quotes</h1>
-        <a class="browse-link" href="#browse">Browse <span aria-hidden="true">↓</span></a>
         <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
       </div>
+      <nav class="quote-tabs" aria-label="Quotes">
+        <a href="#daily">Today</a>
+        <a href="#browse">Explore</a>
+        <a href="#favorites">Favorites</a>
+      </nav>
     </header>
+    <div id="quote-status" role="status"></div>
+    <div id="daily">
 
     <!-- today.js, inlined below by the quotes-note plugin, fills the
          stage and sets the picker before first paint; main.js takes
@@ -56,6 +62,9 @@
         <button class="action" id="today" type="button" disabled>Today</button>
         <button class="action action-main" id="another" type="button" title="Space or →, and ← to go back">Another</button>
       </div>
+    </div>
+    <div id="quote-actions"></div>
+    <button id="exit-display" class="tool" hidden>Exit fullscreen</button>
     </div>
     <!--quotes-->
 

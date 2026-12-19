@@ -22,3 +22,5 @@
 - **Tests**: `script.test.js`, `render.test.js` and `store.test.js`, run by `npm test`.
 - **First paint**: an inline script in the head adds `is-today` to the root before paint, and the note stays invisible until today.js adds `is-ready` (CSS shows it after 3s if the script fails).
 - **`content-visibility: auto`** is set on each lesson. Measuring anything inside a skipped lesson forces it to lay out, so main.js finds the lesson on screen by measuring the `section.lesson` elements, never their headings.
+
+The first visit offers Start Lesson 1 and the roadmap before the expandable guides. The Lessons sheet marks each checkpoint. Playback rate and replay act on each native recording independently.

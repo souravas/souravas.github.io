@@ -20,6 +20,64 @@ const select = document.getElementById("section");
 const todayButton = document.getElementById("today");
 const anotherButton = document.getElementById("another");
 
+const daily = document.getElementById("daily");
+const exit = document.getElementById("exit-display");
+let favorites = new Set();
+try {
+  const list = JSON.parse(localStorage.getItem("favorite-quotes"));
+  if (Array.isArray(list)) favorites = new Set(list);
+} catch {}
+const favoriteView = () => location.hash === "#favorites";
+
+function actions([words, by], featured = false) {
+  const row = document.createElement("div");
+  row.className = "quote-actions";
+  const text = words + " — " + by;
+  function action(name, handle) {
+    const button = document.createElement("button");
+    button.className = "tool";
+    button.textContent = name;
+    button.onclick = handle;
+    row.append(button);
+    return button;
+  }
+  const saved = favorites.has(words);
+  const star = action(saved ? "★ Saved" : "☆ Save", () => {
+    if (saved) favorites.delete(words);
+    else favorites.add(words);
+    let stored = true;
+    try { localStorage.setItem("favorite-quotes", JSON.stringify([...favorites])); }
+    catch { stored = false; }
+    if (favoriteView()) refresh();
+    else row.replaceWith(actions([words, by], featured));
+    if (!stored) document.getElementById("quote-status").textContent = "This visit only";
+  });
+  star.setAttribute("aria-pressed", String(saved));
+  const copy = action("Copy", async () => {
+    try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Copy failed"; }
+    setTimeout(() => copy.textContent = "Copy", 1600);
+  });
+  if (navigator.share) action("Share", async () => {
+    try { await navigator.share({ text }); } catch {}
+  });
+  if (featured) action("Fullscreen", async () => {
+    daily.classList.add("display-mode");
+    exit.hidden = false;
+    try { await daily.requestFullscreen(); } catch {}
+    exit.focus();
+  });
+  return row;
+}
+function collapse() {
+  daily.classList.remove("display-mode");
+  exit.hidden = true;
+  if (document.fullscreenElement === daily) document.exitFullscreen();
+}
+exit.onclick = collapse;
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) collapse(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") collapse(); });
+
 let section = self.quotes.section;
 let day = self.quotes.day;
 // The quotes this visit has shown, and which of them is on the stage.
@@ -31,6 +89,7 @@ const todays = () => ofDay(pool(section), day);
 function show() {
   const today = trail[at] === todays();
   paint(trail[at], today);
+  document.getElementById("quote-actions").replaceChildren(actions(quotes[trail[at]], true));
   todayButton.disabled = today;
 }
 
@@ -145,7 +204,7 @@ function result([words, by, s]) {
     source.textContent = ` · ${sections[s]}`;
     who.append(source);
   }
-  item.append(quote, who);
+  item.append(quote, who, actions([words, by]));
   return item;
 }
 
@@ -161,14 +220,15 @@ function showPage(number) {
 }
 
 function refresh() {
-  const browsing = category === -1 && !search.value.trim();
-  title.textContent = category < 0 ? "Browse" : sections[category];
+  const browsing = !favoriteView() && category === -1 && !search.value.trim();
+  title.textContent = favoriteView() ? "Favorites" : category < 0 ? "Browse" : sections[category];
   search.placeholder = category < 0 ? hint : "Search this category";
   search.setAttribute("aria-label", category < 0 ? searchLabel : "Search this category");
   categories.hidden = category < 0;
   directoryList.hidden = !browsing;
   results.hidden = browsing;
   matches = browsing ? [] : find(search.value, category);
+  if (favoriteView()) matches = matches.filter(([words]) => favorites.has(words));
   const total = browsing ? quotes.length : matches.length;
   count.textContent = total === 1 ? "1 quote" : `${total} quotes`;
   empty.hidden = total > 0;
@@ -230,7 +290,22 @@ next.addEventListener("click", () => {
   showPage(page + 1);
   readFromTop();
 });
-refresh();
+function view() {
+  const target = ["#favorites","#browse"].includes(location.hash) ? location.hash : "#daily";
+  for (const link of document.querySelectorAll(".quote-tabs a")) {
+    if (link.hash === target) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
+  daily.hidden = target !== "#daily";
+  browse.hidden = !daily.hidden;
+  category = -1;
+  search.value = "";
+  if (daily.hidden) refresh();
+  else show();
+  scrollTo(0,0);
+}
+addEventListener("hashchange", view);
+view();
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/quotes" }).catch(() => {});

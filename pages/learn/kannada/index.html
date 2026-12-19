@@ -90,7 +90,12 @@
       <h2 class="today-title" id="start-title">One lesson a day, about twenty minutes</h2>
       <p class="today-note">Start with the difference between two words, then build up to buying food, finding your way and telling a story in Kannada. Each day opens on your current lesson. The listening clips, transcripts and answers are all here.</p>
 
-      <h3 class="start-heading">Pronunciation</h3>
+      <div class="today-actions">
+        <button class="action" id="start-go" type="button">Start Lesson 1</button>
+        <button class="tool" type="button" popovertarget="jump">Roadmap</button>
+        <a class="today-link" href="#lesson-index">Browse lessons by topic</a>
+      </div>
+      <details class="guide"><summary>Pronunciation</summary>
       <p class="today-note">The examples use English letters to show how Kannada sounds. Listen to a line, pause, and say it back.</p>
       <ol class="start-rules">
         <li><strong>A capital <i class="kn">T</i>, <i class="kn">D</i>, <i class="kn">N</i> or <i class="kn">L</i></strong>: curl the tongue back to touch the roof of the mouth. <i class="kn">haaLu</i> is ruined, <i class="kn">haalu</i> is milk.</li>
@@ -99,18 +104,16 @@
       </ol>
       <p class="today-note">Say the parts on either side of a hyphen together. For example, <i class="kn">maaD-taa</i> sounds like <i class="kn">maaDtaa</i>. See the <a href="#pronunciation-guide">pronunciation guide</a> for more examples.</p>
 
-      <h3 class="start-heading">How a day goes</h3>
+      </details>
+      <details class="guide"><summary>How a day goes</summary>
       <p class="today-note">Review any cards due, say the new phrases aloud and try the quiz. Cover hides the Kannada answers in the tables. Play the day’s clip and answer before opening the transcript. Leave For later closed on your first pass.</p>
       <p class="today-note">Every fifth lesson gives you a short speaking check. Try it in your own words, then compare with the example. Choose Done at the end of the lesson to save your place.</p>
       <p class="today-note">Your progress stays in this browser, on this device.</p>
+      </details>
       <p class="today-note" id="backup-note" hidden>To keep a copy of your progress, or to carry on in another browser, <button class="inline" id="backup-save" type="button">save it as a file</button>, and <button class="inline" id="backup-open" type="button">restore it</button> from that file. <span id="backup-status" role="status"></span></p>
       <input id="backup-file" type="file" accept=".json,application/json" aria-label="A saved copy of your progress" hidden />
       <p class="today-note" id="voice-note"></p>
 
-      <div class="today-actions">
-        <button class="action" id="start-go" type="button">Start Lesson 1</button>
-        <a class="today-link" href="#lesson-index">Browse lessons by topic</a>
-      </div>
     </section>
 
     <!-- The day's plan, above the day's lesson. today.js fills it. -->
@@ -129,6 +132,7 @@
       <p class="jump-label" id="jump-label">Lessons</p>
       <button class="bar-button" type="button" popovertarget="jump" popovertargetaction="hide">Close</button>
     </div>
+    <p class="map-key">✓ Completed · ● Current · ◆ Checkpoint</p>
     <!--lessons-->
   </nav>
 

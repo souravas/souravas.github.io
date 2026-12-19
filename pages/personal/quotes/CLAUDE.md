@@ -9,3 +9,5 @@
 - The stage keeps a height that holds all but the longest quotes, so Another stays put from one quote to the next. Check a long quote at phone width after changing the quote's type size.
 - main.js registers the shared [/sw.js](../../../public/sw.js) with scope `/quotes`, so the page opens without a network.
 - The Quotes card on [/hope](../../learn/hub/CLAUDE.md) opens this page. The hidden list on /start keeps it searchable by name and alias `q`.
+
+Today, Explore and Favorites use hash navigation. `favorite-quotes` stores the words so reordering the collection keeps favorites. Sharing uses the native share sheet when available. Fullscreen falls back to an in-page view.

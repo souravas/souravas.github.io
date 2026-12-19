@@ -419,3 +419,30 @@ select:focus-visible,
     text-decoration: underline;
   }
 }
+
+
+@font-face { font-family:"Instrument Serif"; src:url("/fonts/instrument-serif.woff2") format("woff2"); font-display:swap; }
+.quote-tabs,.quote-actions { display:flex; gap:8px; max-width:var(--column); margin:16px auto 0; flex-wrap:wrap; }
+.quote-tabs a { color:var(--body); text-decoration:none; padding:11px 14px; border-radius:10px; font-weight:540; }
+.quote-tabs [aria-current] { color:var(--accent); background:var(--soft); }
+.stage-meta { color:var(--accent); font:520 14px var(--font-sans); letter-spacing:.02em; text-transform:none; }
+.stage-text { font:400 clamp(1.95rem,4vw,3.2rem)/1.13 "Instrument Serif",Georgia,serif; overflow-wrap:anywhere; }
+.stage-text::before,.stage-text::after { color:var(--accent); }
+.stage-text::before { content:"“" / ""; }
+.stage-text::after { content:"”" / ""; }
+.quote-actions { margin-top:10px; }
+#quote-status { max-width:var(--column); margin:10px auto; }
+#browse[hidden],#daily[hidden] { display:none; }
+#directory .categories { background:var(--face); border-radius:12px; padding:4px 14px; }
+#directory h3 { font:600 16px var(--font-sans); text-transform:none; letter-spacing:0; margin:20px 0 10px; }
+#results .quote-actions button { font-size:13px; }
+.display-mode { position:fixed; inset:0; z-index:10; padding:60px 7vw; background:var(--bg); overflow:auto; }
+.display-mode .stage { min-height:calc(100dvh - 120px); max-width:56rem; }
+.display-mode .stage-text { font-size:clamp(2rem,5vw,4.75rem); }
+.display-mode :is(.controls,#quote-actions) { display:none; }
+#exit-display { position:fixed; right:16px; top:12px; }
+body:has(.display-mode) { overflow:hidden; }
+@media(max-width:370px) { .quote-tabs a { padding-inline:9px; } .quote-actions .tool { padding-inline:8px; } }
+
+#daily .action { font:550 15px var(--font-sans); text-transform:none; letter-spacing:0; }
+#daily .action-main { color:var(--bg); background:var(--accent); }

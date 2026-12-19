@@ -407,3 +407,18 @@ initBackup();
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/kannada" }).catch(() => {});
 }
+
+// Native controls keep seeking and keyboard access. Extra actions apply only to this lesson.
+for (const audio of document.querySelectorAll(".callout-listen audio")) {
+  const actions = document.createElement("div");
+  actions.className = "listen-tools";
+  actions.innerHTML = `<button type="button" class="tool">Replay</button>
+    <label>Speed <select class="tool"><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select></label><span role="status"></span>`;
+  const speed = actions.querySelector("select");
+  speed.onchange = () => { audio.playbackRate = parseFloat(speed.value); };
+  actions.querySelector("button").onclick = async () => {
+    audio.currentTime = 0;
+    try { await audio.play(); } catch { actions.lastChild.textContent = "Recording unavailable"; }
+  };
+  audio.after(actions);
+}
