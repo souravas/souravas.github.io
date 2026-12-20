@@ -1,4 +1,4 @@
-@import '../groups.css';
+@import './groups.css';
 
 #courses {
   display: grid;

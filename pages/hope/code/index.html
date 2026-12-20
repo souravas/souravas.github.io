@@ -10,7 +10,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
 
   <title>Code</title>
-  <meta name="description" content="Python references for coding interviews, and the sites to practise on." />
+  <meta name="description" content="Practise coding interviews with NeetCode 150 and review patterns with AlgoMonster." />
   <meta name="robots" content="noindex, nofollow" />
 
   <link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />
@@ -20,7 +20,7 @@
 
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
   <!--theme-head-->
-  <link rel="stylesheet" href="/pages/hope/groups.css" />
+  <link rel="stylesheet" href="/pages/hope/study-order.css" />
   <script type="module" src="/pages/hope/code/hub.js"></script>
 </head>
 <body>
@@ -37,37 +37,44 @@
       </svg>
       Code
     </h1>
-    <nav id="courses" aria-label="Code">
-      <section class="course-group">
-        <h2>Practice</h2>
-        <ul class="destinations" role="list">
-          <li>
-            <a class="entry" href="https://neetcode.io/practice/practice/neetcode150">NeetCode</a>
-          </li>
-          <li>
-            <a class="entry" href="https://algo.monster/dashboard">Algo Monster</a>
-          </li>
-          <li>
-            <a class="entry" href="https://takeuforward.org/dashboard">TuF</a>
-          </li>
-          <li>
-            <a class="entry" href="https://leetcode.com/">LeetCode</a>
-          </li>
-        </ul>
-      </section>
-      <section class="course-group">
-        <h2>Reference</h2>
+    <nav aria-label="Coding courses and resources">
+      <ol id="courses" role="list" aria-label="Courses in study order">
+        <li>
+          <a class="entry" href="https://neetcode.io/practice/practice/neetcode150">
+            <div>
+              <h2>NeetCode 150</h2>
+              <p>Daily practice</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="https://algo.monster/dashboard">
+            <div>
+              <h2>AlgoMonster</h2>
+              <p>Pattern review</p>
+            </div>
+          </a>
+        </li>
+      </ol>
+      <details class="others">
+        <summary>Others</summary>
         <ul role="list">
           <li>
-            <!-- The reference, rendered from the Markdown in this folder at
-                 /code/python/; the code-docs plugin fills in its reading time. -->
-            <a class="entry reference" href="/code/python/">
-              <h3>Python Coding Interview Prep</h3>
-              <span class="course-time"><!--reference-time--></span>
+            <a class="entry" href="https://takeuforward.org/dashboard"><h2>TuF</h2></a>
+          </li>
+          <li>
+            <a class="entry" href="https://leetcode.com/"><h2>LeetCode</h2></a>
+          </li>
+          <li>
+            <a class="entry" href="/code/python/">
+              <div>
+                <h2>Python Coding Interview Prep</h2>
+                <p><!--reference-time--></p>
+              </div>
             </a>
           </li>
         </ul>
-      </section>
+      </details>
     </nav>
   </main>
 
