@@ -9,6 +9,7 @@ const mastery = {
 }
 
 const beginners = {
+  provider: 'NeetCode',
   path: 'systemdesign/beginners',
   file: 'beginners/Neetcode System Design for Beginners.md',
   title: 'System Design for Beginners',
@@ -16,6 +17,7 @@ const beginners = {
 }
 
 const patterns = {
+  provider: 'NeetCode',
   path: 'systemdesign/design-patterns',
   file: 'design-patterns/NeetCode Object-Oriented Design Patterns.md',
   title: 'Object-Oriented Design Patterns',
@@ -23,6 +25,7 @@ const patterns = {
 }
 
 const ood = {
+  provider: 'NeetCode',
   path: 'systemdesign/ood-interview',
   file: 'ood-interview/NeetCode Object-Oriented Design Interview.md',
   title: 'Object-Oriented Design Interview',
@@ -58,19 +61,39 @@ const STUDY_ORDER = [
   },
 ]
 
+const OTHERS = [
+  mastery,
+  { title: 'Hello Interview', provider: 'Offline', href: 'http://localhost:8765/' },
+  { title: 'AlgoMaster', href: 'https://algomaster.io/' },
+  { title: 'System Design School', href: 'https://systemdesignschool.io/' },
+]
+
 export function renderCourseList(timeOf) {
-  return STUDY_ORDER.map((course) => {
+  return `
+    <ol id="courses" role="list" aria-label="Courses in study order">
+      ${renderLinks(STUDY_ORDER, timeOf)}
+    </ol>
+    <details class="others">
+      <summary>Others</summary>
+      <ul role="list">
+        ${renderLinks(OTHERS, timeOf)}
+      </ul>
+    </details>`
+}
+
+function renderLinks(courses, timeOf) {
+  return courses.map((course) => {
     const { title, path, href, provider } = course
     const url = href ?? `/${path}/`
-    const details = path
-      ? `NeetCode · ${escapeHtml(timeOf(course))}<span class="read" data-read="${url}"></span>`
-      : escapeHtml(provider)
+    const details = []
+    if (provider) details.push(escapeHtml(provider))
+    if (path) details.push(`${escapeHtml(timeOf(course))}<span class="read" data-read="${url}"></span>`)
     return `
       <li>
         <a class="entry${path ? ' course' : ''}" href="${escapeHtml(url)}">
           <div>
             <h2>${escapeHtml(title)}</h2>
-            <p>${details}</p>
+            ${details.length ? `<p>${details.join(' · ')}</p>` : ''}
           </div>
         </a>
       </li>`
