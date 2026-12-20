@@ -3,7 +3,6 @@
 /* The lotus takes the heading's colour, not the accent, like the list's icons. */
 h1 svg { color: inherit; }
 
-
 #activity { margin: -6px 0 16px; font-size: .9rem; line-height: 1.5; }
 #continue {
   padding: 1rem 1.2rem;
@@ -19,29 +18,21 @@ h1 svg { color: inherit; }
   letter-spacing: .12em;
   margin-bottom: .5rem;
 }
+#continue .entry { grid-template-columns: 1fr auto; }
 #continue h3 { font-size: 1.5rem; }
-#continue p { margin: .25rem 0 .7rem; }
+#continue p { margin: .25rem 0 .7rem; line-height: 1.4; }
 #continue progress { display: block; width: 100%; height: 7px; }
-.resources li { border-bottom: 1px solid var(--line); }
-.resources .entry { grid-template-columns: 30px 1fr; align-items: center; padding: 15px 2px; }
-.entry svg {
-  width: 25px;
+.resources li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.resources .entry { grid-template-columns: auto 1fr auto; }
+.resources .entry::after { grid-area: 1 / 3; }
+.resources small { grid-column: 2; color: var(--accent); margin-top: .3rem; font-size: .85rem; }
+.resources small:empty { display: none; }
+.resources svg {
+  width: 1.5rem;
   color: var(--accent);
   stroke: currentColor;
   stroke-width: 1.55;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
-}
-.entry :is(h2, h3) { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-.entry :is(h2, h3)::after { content: '→' / ''; color: var(--muted); font: 18px system-ui, sans-serif; }
-.entry[href^="https"] h2::after { content: '↗' / 'External site'; }
-.entry p { margin-top: .25rem; }
-.resources small:not(:empty) { display: block; color: var(--accent); margin-top: 5px; font-size: .85rem; }
-#descriptions { display: none; }
-@container (max-width: 36rem) {
-  #continue[hidden] + #descriptions:not([hidden]) { margin-top: -12px; }
-  .resources .entry { padding: 12px 2px; gap: 10px; }
-  #descriptions:not([hidden]) { display: flex; margin-left: auto; padding: 0; min-height: var(--control); align-items: center; background: none; color: var(--body); border: none; font: 540 14px var(--font-sans); }
-  #descriptions[aria-pressed=false] + .resources p { display: none; }
 }

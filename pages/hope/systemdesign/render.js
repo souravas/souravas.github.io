@@ -52,12 +52,11 @@ export function renderCourseList(timeOf) {
     </section>`).join('\n')
 }
 
-function renderCourseLink({ path, title, description }, time) {
+function renderCourseLink({ path, title }, time) {
   return `
     <li>
-      <a class="entry" href="/${path}/">
+      <a class="entry course" href="/${path}/">
         <h3>${escapeHtml(title)}</h3>
-        <p>${escapeHtml(description)}</p>
         <span class="course-time">${escapeHtml(time)}<span class="read" data-read="/${path}/"></span></span>
       </a>
     </li>`

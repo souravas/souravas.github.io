@@ -1,5 +1,5 @@
 # /courses
 
 - The online courses Sourav is taking, as cards in [index.html](index.html): Udemy, then two Coursera courses (How to Learn and Well-Being). Add a course or a platform there as another `<li>` like it; when they want sorting, give the list `section.course-group`s with an `h2` each, as /code and /systemdesign have.
-- It is the Courses card on [/hope](../hub/CLAUDE.md). It shares compact external rows with the practice sites on Code and System Design. Keep them in a list with class `destinations`.
+- It is the Courses card on [/hope](../hub/CLAUDE.md). It shares a grid of external links with the practice sites on Code and System Design. Keep them in a list with class `destinations`.
 - [main.js](main.js) only loads the shared Settings dialog, which keeps the appearance in `learn-settings` like every Hope page. It has no service worker: it only links to other sites.

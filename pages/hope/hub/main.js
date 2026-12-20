@@ -6,26 +6,18 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 
 import { readSettings } from "../../../shared/appearance.js";
 
-const toggle = document.getElementById("descriptions");
-toggle.setAttribute("aria-controls", "resources");
-toggle.hidden = false;
-toggle.onclick = () => {
-  const show = toggle.getAttribute("aria-pressed") === "false";
-  toggle.setAttribute("aria-pressed", String(show));
-  toggle.textContent = show ? "Hide descriptions" : "Show descriptions";
-};
-
 function dashboard() {
   const entries = Object.entries(readSettings("learn-reading")).filter(([, item]) => Number.isFinite(item?.percent));
   const language = readSettings("kannada");
+  const lessons = Object.keys(language.done ?? {}).length;
   let inProgress = 0;
   for (const path of ["books", "systemdesign", "kannada"]) {
-    const link = document.querySelector('.resources a[href="/' + path + '/"] div');
+    const link = document.querySelector('.resources a[href="/' + path + '/"]');
     const meta = link.querySelector("small") || document.createElement("small");
     const places = entries.filter(([url]) => url.startsWith("/" + path + "/"));
     const done = places.filter(([, p]) => p.percent >= 100).length;
     inProgress += places.length - done;
-    meta.textContent = path === "kannada" ? Object.keys(language.done ?? {}).length + " of 89 lessons complete"
+    meta.textContent = path === "kannada" ? (lessons ? lessons + " of 89 lessons complete" : "")
       : places.length ? (places.length - done) + " in progress · " + done + " finished" : "";
     link.append(meta);
   }

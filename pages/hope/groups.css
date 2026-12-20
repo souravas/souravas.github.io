@@ -2,56 +2,33 @@
 
 .course-group + .course-group { margin-top: 1.5rem; }
 .course-group h2 { color: var(--accent); font-size: .95rem; font-weight: 590; margin-bottom: .8rem; }
-.course-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.course-group li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.course-group .entry {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
-  padding: clamp(16px, 3cqw, 24px);
-  border: 1px solid var(--line);
-  border-radius: var(--panel-radius);
-  background: var(--face);
+
+.destinations .entry { grid-template-columns: 1fr auto; }
+@container (min-width: 34rem) {
+  .destinations:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .destinations .entry { font-size: 1.125rem; }
 }
-.course-group .entry:is(:hover, :focus-visible) { border-color: var(--edge); background: var(--hover); }
-.course-time { margin-top: auto; font-size: .92rem; }
+
+.course-time { font-size: .92rem; }
 .course-time::before { content: '◷ ' / ''; }
 .read { color: var(--accent); }
-.entry::after { content: "Start course →"; color: var(--accent); font-weight: 570; }
-.entry:has(.read:not(:empty))::after { content: "Continue →"; }
-.entry:has(.finished)::after { content: "Read again →"; }
-.course-group progress { width: 100%; height: 6px; }
-
-.course-group .entry.reference {
-  background: var(--soft);
-  display: grid;
+.entry.reference {
   grid-template-columns: 1fr auto;
-  gap: 6px 12px;
-  align-items: center;
+  row-gap: .35rem;
+  background: var(--soft);
 }
-.reference::before { content: "Python"; text-transform: uppercase; font: 12px var(--font-mono); letter-spacing: .12em; color: var(--accent); }
-.reference .course-time { grid-area: 1 / 2; }
-.reference::after { content: "Read →"; grid-area: 2 / 2; justify-self: end; }
-.reference p { grid-column: 1 / -1; }
+.reference .course-time { grid-column: 1; }
+.reference::after { grid-area: 1 / 2 / 3; }
+.course-group li:only-child { grid-column: 1 / -1; }
 
-/* Practice links and external courses have no reading state. */
-.course-group .destinations { display: block; border-block: 1px solid var(--rule); }
-.destinations li + li { border-top: 1px solid var(--line); }
-.destinations .entry {
-  display: grid;
-  background: transparent;
-  grid-template-columns: 12rem 1fr 24px;
-  align-items: center;
-  gap: 4px 12px;
-  padding: 18px 2px;
-  border: none;
-  border-radius: 0;
+.course {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .65rem;
 }
-.destinations .entry::after { content: "↗" / "External site"; color: var(--body); font-size: 20px; justify-self: center; }
-@container (max-width: 36rem) {
-  .course-group ul { grid-template-columns: 1fr; }
-  .destinations .entry { grid-template-columns: 1fr 24px; padding-block: 12px; }
-  .destinations .entry::after { grid-area: 1 / 2 / 3; }
-  .destinations p { font-size: .9rem; line-height: 1.4; }
-}
+.course h3 { flex-basis: 100%; margin-bottom: auto; }
+.course progress { order: 1; flex-basis: 100%; min-width: 0; height: 6px; }
+.course::after { content: "Start course →"; color: var(--accent); font: 570 .94rem var(--font-sans); }
+.course:has(.read:not(:empty))::after { content: "Continue →"; }
+.course:has(.read.finished)::after { content: "Read again →"; }
