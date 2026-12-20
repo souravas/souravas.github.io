@@ -35,7 +35,7 @@ const ood = {
 // Keep all reader routes available, including bookmarks into Mastery.
 export const COURSES = [mastery, beginners, patterns, ood]
 
-const STUDY_ORDER = [
+const HIGH_LEVEL = [
   beginners,
   {
     title: 'System Design Fundamentals',
@@ -52,6 +52,9 @@ const STUDY_ORDER = [
     provider: 'System Design School',
     href: 'https://systemdesignschool.io/problems',
   },
+]
+
+const LOW_LEVEL = [
   patterns,
   ood,
   {
@@ -70,18 +73,29 @@ const OTHERS = [
 
 export function renderCourseList(timeOf) {
   return `
-    <ol id="courses" role="list" aria-label="Courses in study order">
-      ${renderLinks(STUDY_ORDER, timeOf)}
-    </ol>
+    <div id="courses" class="study-paths">
+      <section>
+        <h2 id="high-level">High-level design</h2>
+        <ol class="steps" role="list" aria-labelledby="high-level">
+          ${renderLinks(HIGH_LEVEL, timeOf, 'h3')}
+        </ol>
+      </section>
+      <section>
+        <h2 id="low-level">Low-level design</h2>
+        <ol class="steps" start="${HIGH_LEVEL.length + 1}" role="list" aria-labelledby="low-level">
+          ${renderLinks(LOW_LEVEL, timeOf, 'h3')}
+        </ol>
+      </section>
+    </div>
     <details class="others">
       <summary>Others</summary>
       <ul role="list">
-        ${renderLinks(OTHERS, timeOf)}
+        ${renderLinks(OTHERS, timeOf, 'h2')}
       </ul>
     </details>`
 }
 
-function renderLinks(courses, timeOf) {
+function renderLinks(courses, timeOf, heading) {
   return courses.map((course) => {
     const { title, path, href, provider } = course
     const url = href ?? `/${path}/`
@@ -92,7 +106,7 @@ function renderLinks(courses, timeOf) {
       <li>
         <a class="entry${path ? ' course' : ''}" href="${escapeHtml(url)}">
           <div>
-            <h2>${escapeHtml(title)}</h2>
+            <${heading}>${escapeHtml(title)}</${heading}>
             ${details.length ? `<p>${details.join(' · ')}</p>` : ''}
           </div>
         </a>

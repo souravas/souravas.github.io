@@ -15,7 +15,7 @@ function showProgress() {
     const bar = link.querySelector("progress") || document.createElement("progress");
     bar.max = 100;
     bar.value = Number(places[target.dataset.read]?.percent) || 0;
-    bar.setAttribute("aria-label", link.querySelector("h2").textContent);
+    bar.setAttribute("aria-label", link.querySelector("h2, h3").textContent);
     target.classList.toggle("finished", bar.value === 100);
     link.append(bar);
   }

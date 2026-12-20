@@ -1,4 +1,4 @@
-# 🐍 Python Coding Interview Prep
+# Code
 
 | | |
 | --- | --- |
