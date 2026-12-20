@@ -194,7 +194,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--scroll-padding, 88px);
+  scroll-padding-top: 88px;
 }
 
 body {

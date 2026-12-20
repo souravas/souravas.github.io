@@ -242,7 +242,7 @@ export function mobileNav({ links: selector, query }) {
 // progress bar (a selector) fills, the back-to-top button (#back-to-top)
 // gets is-visible past `backToTopAfter`, and the nav link (in `links`) of
 // the section being read is marked current. Anchors stop below the
-// header: its height goes to --scroll-padding.
+// header: its height sets scroll-padding-top.
 //
 // A sticky header can keep only part of itself in view (`keep`, a
 // selector inside it, such as the nav): when that part sits below what
@@ -257,61 +257,60 @@ export function scrollState({ header: headerSel, progress: progressSel, links: l
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   const keep = keepSel && header ? header.querySelector(keepSel) : null;
 
-  let headerOffset = 0;
-  const publishOffset = () => {
+  // Measure after layout, including the initial layout and font swaps.
+  // Keep all geometry reads ahead of style and class changes.
+  let headerOffset = 88;
+  const update = () => {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    // The current section is the last whose top has entered the upper
+    // third of the view below the header, so a short last section
+    // (Contact) lights up once it fills the screen, even when the page
+    // can't scroll its top up to the header.
+    const threshold = headerOffset + Math.max(80, (window.innerHeight - headerOffset) / 3);
+    let current = "";
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= threshold) current = section.id;
+    }
+    header?.classList.toggle("is-scrolled", y > 8);
+    backToTop?.classList.toggle("is-visible", y > backToTopAfter);
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    for (const a of navLinks) {
+      const active = a.getAttribute("href") === `#${current}`;
+      a.classList.toggle("is-active", active);
+      if (active) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    }
+  };
+
+  const measureHeader = () => {
+    const height = header.offsetHeight;
     let lift = 0;
     const above = keep?.previousElementSibling;
     if (above) {
       const top = header.getBoundingClientRect().top;
       const bottom = above.getBoundingClientRect().bottom;
       if (bottom <= keep.getBoundingClientRect().top + 1) lift = Math.floor(bottom - top);
-      header.style.setProperty("--header-lift", `${-lift}px`);
     }
-    headerOffset = (header?.offsetHeight ?? 64) - lift + 24;
-    root.style.setProperty("--scroll-padding", `${headerOffset}px`);
+    headerOffset = height - lift + 24;
+    update();
+    if (above) header.style.setProperty("--header-lift", `${-lift}px`);
+    root.style.scrollPaddingTop = `${headerOffset}px`;
   };
-  publishOffset();
 
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const y = window.scrollY;
-      header?.classList.toggle("is-scrolled", y > 8);
-      backToTop?.classList.toggle("is-visible", y > backToTopAfter);
-      if (progress) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-      }
-      // The current section is the last whose top has entered the upper
-      // third of the view below the header, so a short last section
-      // (Contact) lights up once it fills the screen, even when the page
-      // can't scroll its top up to the header.
-      const threshold = headerOffset + Math.max(80, (window.innerHeight - headerOffset) / 3);
-      let current = "";
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= threshold) current = section.id;
-      }
-      for (const a of navLinks) {
-        const active = a.getAttribute("href") === `#${current}`;
-        a.classList.toggle("is-active", active);
-        if (active) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      }
       ticking = false;
+      update();
     });
   };
   window.addEventListener("scroll", onScroll, { passive: true });
-  let resizeTimer = 0;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      publishOffset();
-      onScroll();
-    }, 100);
-  });
-  onScroll();
+  window.addEventListener("resize", onScroll);
+  if (header) new ResizeObserver(measureHeader).observe(header);
+  else onScroll();
 }
 
 /* ---------- Count-up ---------- */
@@ -345,7 +344,7 @@ export function countUp(selector, { duration = 1000, delay = 0 } = {}) {
       const m = el.textContent.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
       if (!m) continue;
       const decimals = (m[2].split(".")[1] || "").length;
-      el.style.minWidth = `${el.offsetWidth}px`;
+      el.style.minWidth = `${Math.ceil(entry.boundingClientRect.width)}px`;
       el.textContent = m[1] + (0).toFixed(decimals) + m[3];
       setTimeout(() => run(el, m[1], parseFloat(m[2]), decimals, m[3]), delay);
     }

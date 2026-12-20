@@ -42,6 +42,22 @@ test('every marker in every design is filled', () => {
   }
 })
 
+test('each portrait preload and image select the same existing candidate', () => {
+  for (const design of DESIGNS) {
+    const { out } = page(design)
+    const preload = out.match(/<link rel="preload" as="image"[^>]+>/)[0]
+    const image = out.match(/<img [^>]*src="\/assets\/profile\.webp"[^>]*>/)[0]
+    const sources = image.match(/srcset="([^"]+)"/)[1]
+    const sizes = image.match(/sizes="([^"]+)"/)[1]
+    assert.ok(preload.includes(`imagesrcset="${sources}"`), design.page)
+    assert.ok(preload.includes(`imagesizes="${sizes}"`), design.page)
+    for (const candidate of sources.split(', ')) {
+      const [path] = candidate.split(' ')
+      assert.ok(readFileSync(new URL(`../../public${path}`, import.meta.url)).length)
+    }
+  }
+})
+
 test('every design shows the whole résumé', () => {
   const plain = (s) => s.replace(/\*\*|\*|\[|\]/g, '')
   for (const design of DESIGNS) {

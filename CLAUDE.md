@@ -69,6 +69,10 @@ To add the appearance dialog to another page, follow /fit. Set `data-appearance`
 
 ## Build ([vite.config.js](vite.config.js))
 
+**Portfolio assets.** The portrait and its responsive preload share the `portrait-sources` and `portrait-sizes` markers in [render.js](shared/portfolio/render.js). Update the sizes there when a design's photo width changes. The 160, 256 and 400px WebPs come from the 640px original (quality 83). Keep the original in structured data and give replacement images new names. The Newsreader core faces in [portfolio-type.css](shared/portfolio-type.css) contain the common characters. The existing files supply the rest, preserving the original combined Unicode coverage and metrics.
+
+**Reader startup.** [reader-head.js](shared/reader-head.js) applies the outline layout before paint on books, courses and the Python reference. The body takes over when reading-tools.js runs. Keep the inline contents available for print, fragment links and missing scripts.
+
 Plugins, in order:
 
 - `html-routes`: dev maps public URLs to the source folders in `PAGES`. After Vite transforms the HTML, the build emits it at the public route, such as `dist/start/index.html`. Preview serves those built paths. Both local servers also route the stubs in `STUBS`, follow `public/_redirects` and use the Worker’s design pick and cookie for `/`. The `cloudflare` launch entry checks the production routing and headers.

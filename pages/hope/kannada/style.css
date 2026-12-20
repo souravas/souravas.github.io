@@ -1377,3 +1377,14 @@ body:has(.deck[open]) {
   .step .action { grid-column: 2; grid-row: auto; margin-top: 8px; justify-self: start; }
   .step { column-gap: 10px; }
 }
+
+.offline-audio {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-block: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}

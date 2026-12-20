@@ -13,9 +13,9 @@
 
   <!--portfolio:head-->
 
-  <link rel="preload" as="image" href="/assets/profile.webp" fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-italic.woff2" crossorigin />
+  <link rel="preload" as="image" imagesrcset="<!--portfolio:portrait-sources-->" imagesizes="<!--portfolio:portrait-sizes-->" fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-core.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-italic-core.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin />
   <link rel="stylesheet" href="/pages/portfolio/v4/style.css" />
   <script type="module" src="/pages/portfolio/v4/main.js"></script>
@@ -47,7 +47,7 @@
         <div class="actions"><a href="#contact">Start a conversation</a><a href="/assets/resume.pdf" download="Sourav-resume.pdf">Download résumé</a></div>
       </div>
       <figure class="sunday-photo">
-        <div class="print"><img src="/assets/profile.webp" fetchpriority="high" width="640" height="640" alt="Portrait of Sourav"></div>
+        <div class="print"><img src="/assets/profile.webp" srcset="<!--portfolio:portrait-sources-->" sizes="<!--portfolio:portrait-sizes-->" fetchpriority="high" width="640" height="640" alt="Portrait of Sourav"></div>
         <figcaption><span><!--portfolio:name--></span><span><!--portfolio:current--></span></figcaption>
       </figure>
     </section>

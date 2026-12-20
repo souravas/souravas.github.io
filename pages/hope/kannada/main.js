@@ -1,5 +1,6 @@
 import "../../../shared/theme-dialog.js";
 import { initBackup } from "./backup.js";
+import { initOfflineAudio } from "./offline-audio.js";
 import { loadCards, preloadCards, shuffle } from "./cards.js";
 import { deckMessage, openDeck } from "./deck.js";
 import { dueCards, enter, markReviewed, onProgress, progress, schedule, setStep } from "./store.js";
@@ -409,7 +410,10 @@ document.addEventListener("click", (e) => {
 initBackup();
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js", { scope: "/kannada" }).catch(() => {});
+  navigator.serviceWorker.register("/sw.js", { scope: "/kannada" })
+    .then(() => navigator.serviceWorker.ready)
+    .then(initOfflineAudio)
+    .catch(() => {}); // Online playback still works without local storage.
 }
 
 // Native controls keep seeking and keyboard access. Extra actions apply only to this lesson.

@@ -794,6 +794,7 @@ export default defineConfig({
     systemdesignDocs(),
     books(),
     inlineScript('theme-head'),
+    inlineScript('reader-head'),
     inlineScript('resume'),
     portfolio(),
     buildStamps(),

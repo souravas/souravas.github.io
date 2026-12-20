@@ -69,7 +69,10 @@ async function fetchPage(cached) {
 async function store(cache, response, keep = new Set()) {
   const wanted = assetsOf(await response.clone().text());
   const held = (await cache.keys()).map((request) => new URL(request.url).pathname);
-  const missing = [...wanted].filter((path) => !held.includes(path));
+  // Kannada downloads audio on request. Keep existing and partial downloads
+  // in wanted so refreshes retain them while the lesson still uses them.
+  const missing = [...wanted].filter((path) =>
+    !held.includes(path) && !(SCOPE === "/kannada" && path.endsWith(".mp3")));
   const unhashed = [...wanted].filter((path) => held.includes(path) && !hashed(path));
   await Promise.all([cache.addAll(missing), ...unhashed.map((path) => revalidate(cache, path))]);
   await cache.put(PAGE, response);
@@ -133,6 +136,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  if (SCOPE === "/kannada") event.waitUntil(self.clients.claim());
   if (RETIRED) event.waitUntil(Promise.all([caches.delete(CACHE), self.registration.unregister()]));
 });
 

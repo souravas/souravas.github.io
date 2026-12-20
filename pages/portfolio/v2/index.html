@@ -13,12 +13,11 @@
 
   <!--portfolio:head-->
 
-  <link rel="preload" as="image" href="/assets/profile.webp" fetchpriority="high" />
+  <link rel="preload" as="image" imagesrcset="<!--portfolio:portrait-sources-->" imagesizes="<!--portfolio:portrait-sizes-->" fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/big-shoulders-display.woff2" crossorigin fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader.woff2" crossorigin fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-italic.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-core.woff2" crossorigin fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-italic-core.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/ibm-plex-mono-400.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/ibm-plex-mono-500.woff2" crossorigin />
 
   <link rel="stylesheet" href="/pages/portfolio/v2/style.css" />
   <script type="module" src="/pages/portfolio/v2/main.js"></script>
@@ -89,7 +88,7 @@
 
         <figure class="hero-fig">
           <div class="fig-frame">
-            <img class="fig-photo" src="/assets/profile.webp" alt="<!--portfolio:name--> — <!--portfolio:title-->, headshot" width="320" height="320" loading="eager" fetchpriority="high" decoding="async" />
+            <img class="fig-photo" src="/assets/profile.webp" srcset="<!--portfolio:portrait-sources-->" sizes="<!--portfolio:portrait-sizes-->" alt="<!--portfolio:name--> — <!--portfolio:title-->, headshot" width="320" height="320" loading="eager" fetchpriority="high" decoding="async" />
             <!--portfolio:available--><span class="stamp" aria-hidden="true">Open to<br />new work</span><!--portfolio:/available-->
           </div>
           <figcaption class="mono">Fig. 1 — The engineer. <!--portfolio:whereabouts-->.</figcaption>

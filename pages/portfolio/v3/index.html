@@ -13,9 +13,9 @@
 
   <!--portfolio:head-->
 
-  <link rel="preload" as="image" href="/assets/profile.webp" fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-italic.woff2" crossorigin />
+  <link rel="preload" as="image" imagesrcset="<!--portfolio:portrait-sources-->" imagesizes="<!--portfolio:portrait-sizes-->" fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-core.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/newsreader-italic-core.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin />
   <link rel="stylesheet" href="/pages/portfolio/v3/style.css" />
   <script type="module" src="/pages/portfolio/v3/main.js"></script>
@@ -40,7 +40,7 @@
     <section class="cover shell" aria-label="Introduction">
       <div class="postcard">
         <div class="address">
-          <div class="postage"><div class="stamp"><img src="/assets/profile.webp" fetchpriority="high" width="128" height="142" alt="Portrait of Sourav"></div>
+          <div class="postage"><div class="stamp"><img src="/assets/profile.webp" srcset="<!--portfolio:portrait-sources-->" sizes="<!--portfolio:portrait-sizes-->" fetchpriority="high" width="128" height="142" alt="Portrait of Sourav"></div>
             <div class="postseal" aria-hidden="true">INDIA<br><span>✳</span></div>
             <div class="cancel-waves" aria-hidden="true"></div>
           </div>

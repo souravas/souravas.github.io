@@ -211,6 +211,14 @@ const themeHead = () => readFileSync(new URL('./theme-head.js', import.meta.url)
 // A profile link as written out: "github.com/souravas".
 export const bareUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
+// Keep each preload and its portrait on the same candidate at every width.
+const portraitSizes = {
+  v1: '(max-width: 1024px) min(90vw, 326px), 346px',
+  v2: '(max-width: 720px) min(88vw, 400px), min(36vw, 480px)',
+  v3: '(max-width: 44rem) 4.35rem, 7.35rem',
+  v4: '(max-width: 44rem) 5rem, min(29vw, 22rem)',
+}
+
 // Every block a design's page can mark, by name: the shared ones, then
 // the design's own (which may replace a shared one). `url` is the
 // design's own address, /vN/, though / may serve it too (worker/).
@@ -219,6 +227,8 @@ export function renderPortfolio(design, { designs, origin, r = resume }) {
   const companies = new Set(r.jobs.map((job) => job.org)).size
   return {
     head: head({ r, origin }),
+    'portrait-sizes': portraitSizes[design.page] ?? '100vw',
+    'portrait-sources': '/assets/profile-160.webp 160w, /assets/profile-256.webp 256w, /assets/profile-400.webp 400w, /assets/profile.webp 640w',
     jsonld: jsonLd(url, { r, origin }),
     theme: `<script>\n${themeHead()}\n</script>`,
     switcher: switcher(design.page, designs),

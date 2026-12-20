@@ -52,7 +52,7 @@
   --display: var(--serif);
   --gutter: clamp(1.15rem, 5.3vw, 6rem);
   /* Anchors stop below the sticky masthead (main.js measures it). */
-  scroll-padding-top: var(--scroll-padding, 5rem);
+  scroll-padding-top: 5rem;
   color-scheme: light;
 }
 @media screen {
