@@ -1,65 +1,80 @@
 import { renderMermaidSVG } from 'beautiful-mermaid'
 import { escapeHtml, renderNotebook } from '../code/render.js'
 
-const COURSE_GROUPS = [
+const mastery = {
+  path: 'systemdesign/mastery',
+  file: 'note.md',
+  title: 'System Design Mastery',
+  description: 'Design a URL shortener and explore how distributed systems scale.',
+}
+
+const beginners = {
+  path: 'systemdesign/beginners',
+  file: 'beginners/Neetcode System Design for Beginners.md',
+  title: 'System Design for Beginners',
+  description: 'Follow a request through networks, APIs, caches and storage.',
+}
+
+const patterns = {
+  path: 'systemdesign/design-patterns',
+  file: 'design-patterns/NeetCode Object-Oriented Design Patterns.md',
+  title: 'Object-Oriented Design Patterns',
+  description: 'Compare 17 design patterns with UML diagrams and Python examples.',
+}
+
+const ood = {
+  path: 'systemdesign/ood-interview',
+  file: 'ood-interview/NeetCode Object-Oriented Design Interview.md',
+  title: 'Object-Oriented Design Interview',
+  description: 'Solve 10 interview problems, from chess to elevator scheduling.',
+}
+
+// Keep all reader routes available, including bookmarks into Mastery.
+export const COURSES = [mastery, beginners, patterns, ood]
+
+const STUDY_ORDER = [
+  beginners,
   {
-    title: 'System architecture',
-    courses: [
-      {
-        path: 'systemdesign/mastery',
-        file: 'note.md',
-        title: 'System Design Mastery',
-        description: 'Design a URL shortener and explore how distributed systems scale.',
-      },
-      {
-        path: 'systemdesign/beginners',
-        file: 'beginners/Neetcode System Design for Beginners.md',
-        title: 'System Design for Beginners',
-        description: 'Follow a request through networks, APIs, caches and storage.',
-      },
-    ],
+    title: 'System Design Fundamentals',
+    provider: 'AlgoMaster',
+    href: 'https://algomaster.io/learn/system-design/course-introduction',
   },
   {
-    title: 'Object-oriented design',
-    courses: [
-      {
-        path: 'systemdesign/design-patterns',
-        file: 'design-patterns/NeetCode Object-Oriented Design Patterns.md',
-        title: 'Object-Oriented Design Patterns',
-        description: 'Compare 17 design patterns with UML diagrams and Python examples.',
-      },
-      {
-        path: 'systemdesign/ood-interview',
-        file: 'ood-interview/NeetCode Object-Oriented Design Interview.md',
-        title: 'Object-Oriented Design Interview',
-        description: 'Solve 10 interview problems, from chess to elevator scheduling.',
-      },
-    ],
+    title: 'System Design Course',
+    provider: 'Hello Interview · Offline',
+    href: 'http://localhost:8765/1%20System%20Design/00%20System%20Design%20Course.html',
+  },
+  {
+    title: 'System Design Mock Interviews',
+    provider: 'System Design School',
+    href: 'https://systemdesignschool.io/problems',
+  },
+  patterns,
+  ood,
+  {
+    title: 'Low-Level Design',
+    provider: 'Hello Interview · Offline',
+    href: 'http://localhost:8765/#low-level-design',
   },
 ]
 
-export const COURSES = COURSE_GROUPS.flatMap(({ courses }) => courses)
-
-// timeOf gives how long a course takes to read. shared/resume.js fills a
-// link's data-read with how far it has been read.
 export function renderCourseList(timeOf) {
-  return COURSE_GROUPS.map(({ title, courses }) => `
-    <section class="course-group">
-      <h2>${escapeHtml(title)}</h2>
-      <ul role="list">
-        ${courses.map((course) => renderCourseLink(course, timeOf(course))).join('\n')}
-      </ul>
-    </section>`).join('\n')
-}
-
-function renderCourseLink({ path, title }, time) {
-  return `
-    <li>
-      <a class="entry course" href="/${path}/">
-        <h3>${escapeHtml(title)}</h3>
-        <span class="course-time">${escapeHtml(time)}<span class="read" data-read="/${path}/"></span></span>
-      </a>
-    </li>`
+  return STUDY_ORDER.map((course) => {
+    const { title, path, href, provider } = course
+    const url = href ?? `/${path}/`
+    const details = path
+      ? `NeetCode · ${escapeHtml(timeOf(course))}<span class="read" data-read="${url}"></span>`
+      : escapeHtml(provider)
+    return `
+      <li>
+        <a class="entry${path ? ' course' : ''}" href="${escapeHtml(url)}">
+          <div>
+            <h2>${escapeHtml(title)}</h2>
+            <p>${details}</p>
+          </div>
+        </a>
+      </li>`
+  }).join('\n')
 }
 
 // The custom properties the renderer paints a diagram with. style.css sets
