@@ -12,6 +12,7 @@ The site is a Cloudflare Worker: the files in `dist/`, and one script, [index.js
 - **Wrangler is locked**: `deploy/package.json` names its exact version and `deploy/package-lock.json` every package under it, and the job installs them with `npm ci --ignore-scripts`, so nothing published after the lockfile, and no install script, runs where the token is. launch.json's `cloudflare` entry runs that same copy (`npm ci --prefix deploy` once). Move Wrangler up with `npm install --prefix deploy wrangler@<version>`, or by merging Dependabot's PR for `/deploy`, after checking the site under the new one with that entry: CI builds such a PR but never deploys it.
 - Every action in the workflows is pinned to a commit, with its version in a comment, so a moved tag can't change what runs. Dependabot updates both.
 - [.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) starts that workflow on the 1st of each month, so the build-time values roll over without a push. It is its own file because GitHub switches off a scheduled workflow after 60 days without repository activity, and that must never stop deploys on push.
+- The build job runs `npm run lint` before tests and the production build on both pushes and pull requests. Oxlint stays in the build job, separate from the deploy token.
 - Dependabot opens weekly npm (the site's and `/deploy`'s) and Actions update PRs.
 
 ## Cloudflare

@@ -183,7 +183,7 @@ export function initAppearance(fields) {
 
   function persist() {
     function record(value) {
-      const { textSize, ...colors } = value;
+      const { textSize: _textSize, ...colors } = value;
       return { ...colors, paint: themePaint(value, "site"), timerPaint: themePaint(value, "pomodoro") };
     }
     const value = system ? normalizeAppearance() : settings;

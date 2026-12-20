@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "lint": "oxlint --deny-warnings .",
     "test": "node --test"
   },
   "devDependencies": {
     "beautiful-mermaid": "^1.1.3",
+    "oxlint": "^1.98.0",
     "vite": "^8.4.4"
   }
 }

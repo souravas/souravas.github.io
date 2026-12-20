@@ -406,7 +406,25 @@ function watchReferences(server, files) {
   })
 }
 
+// Vite needs the template early to find scripts and styles. Insert the long
+// chapters and inline SVGs after its HTML parser, before CSP and minification.
+// Generated content must use final URLs, since Vite won't rewrite them here.
+function readerContent(name, render) {
+  return {
+    name: `${name}-content`,
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        return render(html, resolve(ctx.filename))
+      },
+    },
+  }
+}
+
 function fillReference(html, docs, found) {
+  for (const marker of docs.contents == null ? ['docs', 'sections'] : ['docs', 'sections', 'modules']) {
+    if (!html.includes(`<!--${marker}-->`)) throw new Error(`Missing reader marker <!--${marker}-->`)
+  }
   const out = html
     .replace('<!--docs-->', () => docs.html)
     .replace('<!--sections-->', () => docs.sections)
@@ -436,7 +454,7 @@ const referenceDocs = (hub, page, files, render) => {
       watchReferences(server, files.map(path))
     },
     transformIndexHtml: {
-      order: 'pre',
+      order: 'post',
       handler(html, ctx) {
         const file = resolve(ctx.filename)
         if (file === path('index.html')) {
@@ -460,7 +478,7 @@ const systemdesignDocs = () => {
   let root
   let build
   let readers
-  return {
+  const templates = {
     name,
     configResolved(config) {
       root = config.root
@@ -482,14 +500,11 @@ const systemdesignDocs = () => {
         if (!course) return html
 
         const markdown = sourceFile(course)
-        const source = readFileSync(resolve(root, markdown), 'utf8')
         const sourceUrl = build ? sourceAsset(course) : markdown.split('/').map(encodeURIComponent).join('/')
-        const reader = readFileSync(resolve(root, template), 'utf8')
+        return readFileSync(resolve(root, template), 'utf8')
           .replaceAll('<!--course-title-->', () => escapeHtml(course.title))
           .replace('<!--course-description-->', () => escapeHtml(course.description))
           .replace('<!--course-source-->', () => `/${sourceUrl}`)
-          .replace('<!--course-time-->', () => noteTime(source))
-        return fillReference(reader, renderSystem(source, { file: markdown, warn: found.warn }), found)
       },
     },
     generateBundle() {
@@ -498,6 +513,15 @@ const systemdesignDocs = () => {
       }
     },
   }
+  const content = readerContent(name, (html, file) => {
+    const course = readers.get(file)
+    if (!course) return html
+    const markdown = sourceFile(course)
+    const source = readFileSync(resolve(root, markdown), 'utf8')
+    const reader = html.replace('<!--course-time-->', () => noteTime(source))
+    return fillReference(reader, renderSystem(source, { file: markdown, warn: found.warn }), found)
+  })
+  return [templates, content]
 }
 
 // /quotes keeps its collection in note.md. Its renderer reads
@@ -555,7 +579,7 @@ const books = () => {
   const dirty = new Set()
   let readers, notes
   let root = process.cwd()
-  return {
+  const templates = {
     name: 'books',
     configResolved(config) {
       root = config.root
@@ -582,16 +606,22 @@ const books = () => {
           dirty.delete(entry)
         }
         if (library) return html.replace('<!--shelf-->', () => renderShelf(BOOKS, recentlyAdded(BOOKS, root)))
-        const note = `${book.dir}/note.md`
-        const page = readFileSync(resolve(root, BOOK_TEMPLATE), 'utf8')
+        return readFileSync(resolve(root, BOOK_TEMPLATE), 'utf8')
           .replaceAll('<!--book-title-->', () => escapeHtml(book.title))
           .replaceAll('<!--book-summary-->', () => escapeHtml(book.summary))
           .replace('<!--book-byline-->', () => escapeHtml(byline(book)))
           .replace('<!--book-category-->', () => book.category)
-        return fillReference(page, renderNotebook(readFileSync(resolve(root, note), 'utf8'), { file: note, warn: found.warn }), found)
       },
     },
   }
+  const content = readerContent('books', (html, file) => {
+    const book = readers.get(file)
+    if (!book) return html
+    const note = `${book.dir}/note.md`
+    const source = readFileSync(resolve(root, note), 'utf8')
+    return fillReference(html, renderNotebook(source, { file: note, warn: found.warn }), found)
+  })
+  return [templates, content]
 }
 
 // The portfolio's designs (v1–v4) show one résumé, kept in
@@ -725,6 +755,7 @@ const htmlMinify = () => ({
         .replace(/<(pre|textarea|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, (m) => stash(m))
         .replace(/<!--(?!\s*\[if)[\s\S]*?-->/g, '')
         .replace(/\s+/g, ' ')
+        // oxlint-disable-next-line no-control-regex -- Restore the NUL-delimited placeholders created by stash.
         .replace(/\x00(\d+)\x00/g, (_, i) => guards[+i])
       return out.trim()
     },

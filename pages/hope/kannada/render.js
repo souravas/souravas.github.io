@@ -239,7 +239,7 @@ const keepEndings = (html) => html.replace(ENDING, '$1<span class="nw">$2</span>
 function plain(text, ctx, links) {
   let html = keepEndings(escapeHtml(text))
   if (links) {
-    html = html.replace(LESSON_REF, (all, one, many) => {
+    html = html.replace(LESSON_REF, (all, one) => {
       if (one) return ctx.lessons.has(Number(one)) ? `<a href="#lesson-${one}">${all}</a>` : all
       return all.replace(/\d+/g, (n) => (ctx.lessons.has(Number(n)) ? `<a href="#lesson-${n}">${n}</a>` : n))
     })

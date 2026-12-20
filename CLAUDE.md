@@ -7,6 +7,7 @@ npm install
 npm run dev       # dev server on http://localhost:5173
 npm run build     # production build → dist/
 npm run preview   # the production build on http://localhost:4173
+npm run lint      # Oxlint, with warnings treated as failures locally and in CI
 npm test          # the *.test.js files beside the modules they test (node --test)
 ```
 
@@ -75,6 +76,7 @@ Plugins, in order:
 - `build-stamps` (dev too): fills `__BUILD_DATE__`, `__BUILD_YEAR__`, the whole years since `CAREER_START` (June 2019) as `__YEARS__`, `__YEARS_00__`, `__YEARS_WORD__` and `__YEARS_WORD_CAP__`, and the year of service in progress, one more than the whole years, as `__SERVICE_YEAR_00__` and `__SERVICE_YEAR_ORDINAL_CAP__` (v2's volume number and "… year of service", beside its count of years). **Write these tokens, never the number**, wherever copy states the years. The social card (`public/assets/og-cover.jpg`/`.webp`) is an image, so it states no count at all and never needs redrawing for one.
 - `kannada-note`, `code-docs`, `books`, `systemdesign-docs` and `quotes-note` render the Markdown pages in dev and production. A broken heading link or a quote out of format warns in dev and **fails the build**. See the guides for [Kannada](pages/hope/kannada/CLAUDE.md), [Code](pages/hope/code/CLAUDE.md), [Books](pages/hope/books/CLAUDE.md), [System Design](pages/hope/systemdesign/CLAUDE.md) and [Quotes](pages/personal/quotes/CLAUDE.md).
 - `opener-sites` reads the hosts from a linked page's `ol.sites` and adds them as `data-opens` to the link on /start in dev and production. This lets the prompt find Invest by "kite".
+- The reader templates expose their scripts and styles to Vite first. `books-content`, `systemdesign-docs-content` and `code-docs` insert chapters, diagrams and navigation after Vite parses the HTML, before CSP hashing and minification. Keep asset imports in the templates. URLs generated in reader content must already resolve as written.
 - `json-ld-minify`, `inline-css` (each page's CSS bundle is inlined as a `<style>`, so there is no render-blocking stylesheet request), `csp-inline-hashes`, `html-minify`.
 - `sitemap` (lists only `/`, with the build date as `lastmod`), `security-txt` (`Expires` 364 days out, since RFC 9116 wants under a year; contact `SECURITY_CONTACT`).
 
