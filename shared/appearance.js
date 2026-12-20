@@ -103,22 +103,31 @@ export function themePaint(settings, page) {
   const line = tinted ? blend(accent, theme.line, 0.14) : theme.line;
   const rule = tinted ? blend(accent, theme.rule, 0.16) : theme.rule;
   const muted = tinted ? blend(theme.body, theme.muted, 0.6) : theme.muted;
-  const face = black ? "#0b0b0b" : blend(line, bg, 0.45);
+  const face = black ? "#0b0b0b" : blend(line, bg, scheme === "light" ? 0.36 : 0.5);
   const faceHover = black ? "#121212" : blend(line, bg, 0.82);
   const text = readableColor(theme.text, faceHover, scheme === "light" ? "#000000" : "#ffffff");
+  // Selection fills use the adjusted accent. Check ink against both the
+  // hover surface and that fill, including a second tint on tinted pages.
+  let active = readableColor(accent, faceHover, text);
+  let soft = blend(active, bg, .12);
+  for (let i = 1; i <= 20 && readableColor(active, soft, text) !== active; i++) {
+    active = readableColor(blend(text, accent, i / 20), faceHover, text);
+    soft = blend(active, bg, .12);
+  }
+  const onSurface = color => readableColor(readableColor(color, face, text), soft, text);
   const legend = black ? "#7d7d7d" : blend(theme.body, muted, 0.52);
 
   return {
     "--scheme": scheme,
     "--bg": bg,
     "--line": line,
-    "--rule": rule,
+    "--rule": blend(theme.text, rule, 0.055),
     "--edge": theme.edge,
     "--text": text,
     "--heading": black ? "#d4d4d4" : theme.text,
-    "--body": readableColor(theme.body, face, text),
-    "--muted": readableColor(muted, bg, text),
-    "--accent": readableColor(accent, faceHover, text),
+    "--body": onSurface(theme.body),
+    "--muted": onSurface(muted),
+    "--accent": active,
     "--hover": black ? "#0f0f0f" : faceHover,
     "--face": face,
     "--face-hover": faceHover,

@@ -32,7 +32,7 @@ import { openTabs, visitCandidate } from "./launch.js";
    Enter open in this tab, since /start is the browser's homepage; a
    link with data-also opens its href and
    those URLs in new tabs, on a click or a middle click, and clicking a
-   group's heading opens all of its links in new tabs.
+   group's Open all button opens all of its links in new tabs.
    Set https://souravas.com/start/?q=%s as a search engine and the
    address bar takes the same queries: the page opens what Enter would,
    except an address, which waits in the prompt for Enter. */
@@ -181,9 +181,11 @@ import { openTabs, visitCandidate } from "./launch.js";
     const glyph = document.createElement("span");
     glyph.setAttribute("aria-hidden", "true");
     glyph.textContent = { Daily: "☀", Misc: "✦" }[title];
-    button.append(glyph, ...heading.childNodes, Object.assign(document.createElement("small"), { textContent: "Open all ↗" }));
+    button.textContent = "Open " + hrefs.length + " tabs ↗";
+    button.setAttribute("aria-label", "Open all " + hrefs.length + " tabs in " + title);
     button.addEventListener("click", () => openAll(hrefs));
-    heading.replaceChildren(button);
+    heading.prepend(glyph);
+    heading.append(button);
     return { section, title, key: title.toLowerCase(), hrefs };
   });
 

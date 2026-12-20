@@ -97,7 +97,11 @@ import { initToday } from "./today.js";
     label.textContent = describe(chips.get(lesson?.id));
   };
   jump.addEventListener("toggle", (e) => {
-    if (e.newState === "open") rest();
+    if (e.newState === "open") {
+      rest();
+      const current = jump.querySelector("[aria-current]") ?? jump.querySelector(".is-next");
+      if (current) jump.scrollTop = current.offsetTop - jump.clientHeight / 2;
+    }
   });
   jump.addEventListener("pointerover", (e) => {
     const chip = e.target.closest("ol a");

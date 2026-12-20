@@ -100,8 +100,14 @@ function validate() {
     const li = document.createElement("li")
     const [href] = clean([line])
     if (!href) errors++
-    li.textContent = href ? new URL(href).host : "Invalid address on row " + (i+1)
-    for (const step of [-1,1]) {
+    const number = document.createElement("span")
+    number.textContent = i + 1
+    number.setAttribute("aria-hidden", "true")
+    const name = document.createElement("span")
+    name.textContent = href ? new URL(href).host : "Invalid address · use a web address or https:// URL"
+    li.classList.toggle("invalid", !href)
+    li.append(number, name)
+    for (const step of [-1, 1]) {
       const button = document.createElement("button")
       button.className = "tool"
       button.type = "button"
@@ -120,7 +126,7 @@ function validate() {
     return li
   }))
   box.setAttribute("aria-invalid", String(errors > 0))
-  status.textContent = errors ? "Correct the invalid addresses before saving." : plural(rows.length) + " ready to save."
+  status.textContent = errors ? errors + (errors === 1 ? " invalid address." : " invalid addresses.") + " Check the numbered rows before saving." : plural(rows.length) + " ready to save."
   return !errors
 }
 box.addEventListener("input", validate)

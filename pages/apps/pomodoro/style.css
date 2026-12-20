@@ -826,9 +826,13 @@ kbd {
 .expanded .timer-actions { position:absolute; right:14px; top:14px; z-index:2; }
 .expanded .timer { display:flex; }
 .expanded .dial { width:min(100%, 65dvh, 580px); }
-.sheet details summary { font:570 17px var(--font-sans); color:var(--text); }
-.sheet details[open] summary { margin-bottom:16px; color:var(--accent); }
-.focus-log { padding-block:16px; }
+.settings-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 0; }
+.settings-nav .tool { flex: 1; padding: 8px 6px; font-size: 14px; }
+.sheet [hidden] { display: none; }
+.sheet .focus-log { padding-block: 16px; }
+@media (max-width: 380px) {
+  .settings-nav { display: grid; grid-template-columns: 1fr 1fr; }
+}
 .focus-log p,#history { font-size:14px; }
 #history { list-style:none; padding:0; }
 #history li { border-bottom:1px solid var(--line); padding:8px 0; }

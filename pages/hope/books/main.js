@@ -18,6 +18,7 @@ const books = [...document.querySelectorAll("#results li")].map((row) => ({
   category: row.dataset.category,
   minutes: Number(row.dataset.minutes),
   rank: Number(row.dataset.rank),
+  name: row.querySelector("a").getAttribute("aria-label"),
   author: normalize(row.querySelector(".byline").textContent),
   text: normalize(row.textContent + " " + row.dataset.topics),
 }));
@@ -32,7 +33,27 @@ function filter() {
   }
   for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.status === status);
   const active = Boolean(query.value || status || category.value || duration.value);
-  clear.hidden = !active;
+  clear.hidden = !active && sort.value === "title";
+  const chips = [];
+  function chip(text, reset) {
+    const button = document.createElement("button");
+    button.textContent = text + " ×";
+    button.setAttribute("aria-label", "Remove " + text);
+    button.onclick = () => {
+      reset();
+      change();
+      byId("filter-button").focus({ preventScroll: true });
+    };
+    chips.push(button);
+  }
+  if (status) chip(buttons.find(b => b.dataset.status === status).textContent, () => { status = ""; });
+  for (const field of [sort, category, duration]) {
+    if (field.selectedIndex > 0) chip(field.selectedOptions[0].textContent, () => {
+      field.selectedIndex = 0;
+      if (field === sort) reorder();
+    });
+  }
+  byId("applied").replaceChildren(...chips);
   byId("all-title").textContent = active ? "Results" : sort.value === "recent" ? "Recently added" : "All books";
   reading.hidden = active || !reading.querySelector("li");
   byId("empty").hidden = count > 0;
@@ -80,6 +101,11 @@ function refresh() {
   for (const book of books) {
     book.percent = Math.min(100, Number(saved?.[book.path]?.percent) || 0);
     book.row.querySelector(".progress").textContent = book.label;
+    const link = book.row.querySelector("a");
+    link.setAttribute("aria-label", [book.name, book.label].filter(Boolean).join(" · "));
+    const cover = link.querySelector(".cover");
+    cover.style.setProperty("--read", book.percent + "%");
+    cover.dataset.badge = book.percent >= 100 ? "✓ Finished" : book.percent ? book.percent + "%" : "";
   }
   byId("completion").value = stats.completed;
   if (sort.value === "progress") reorder();
@@ -126,7 +152,11 @@ if (books.length) {
     try { localStorage.setItem("library-layout", button.dataset.view); } catch {}
   };
   sort.addEventListener("change", change);
-  document.querySelector(".filters").hidden = false;
+  const sheet = byId("filter-sheet");
+  const open = byId("filter-button");
+  open.hidden = false;
+  open.onclick = () => sheet.showModal();
+  byId("filter-done").onclick = () => sheet.close();
   refresh();
   restore();
   query.addEventListener("input", change);
@@ -138,11 +168,14 @@ if (books.length) {
   });
   clear.addEventListener("click", () => {
     query.value = category.value = duration.value = status = "";
+    sort.value = "title";
+    reorder();
+    sheet.close();
     change();
     query.focus();
   });
   addEventListener("keydown", (event) => {
-    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.target === query || byId("settings").open) return;
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.target === query || sheet.open || byId("settings").open) return;
     event.preventDefault();
     query.focus();
   });

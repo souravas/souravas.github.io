@@ -2,7 +2,7 @@
 
 - [index.html](index.html), [groups.css](../groups.css) and [hub.js](hub.js) make the four-course hub. [render.js](render.js) defines the hub's course groups and derives the reader routes from them. Old links to headings on the hub route carry their fragments to `/systemdesign/mastery/`.
 - The hub's styles, [groups.css](../groups.css), are shared with the /code hub and /courses, and build on [directory.css](../directory.css), which Hope uses too. Each course is a text link with its reading time and saved progress; groups.css moves these below the description when space is tight.
-- **Practice**: before the courses (since 20 December 2026), index.html lists the sites to practise on (Hello Interview, Algo Master, System Design School), which moved there from /start in December 2026. Add or reorder a site there; a card for another site shows "Open ↗". **Hello Interview** opens Sourav's offline copy of the site, never hellointerview.com (their choice, November 2026): `http://localhost:8765/`, served on their Windows PC by `C:\Users\sourav\Downloads\Learn\HelloInterview\_offline\serve.py`, which a shortcut in the Startup folder starts at login. A `file://` link can't be used: browsers refuse to open one from a web page. On other devices the card doesn't open.
+- **Practice**: before the courses (since 20 December 2026), index.html lists the sites to practise on (Hello Interview, Algo Master, System Design School), which moved there from /start in December 2026. Keep external links in the `destinations` list. Courses retain their own progress cards. **Hello Interview** opens Sourav's offline copy of the site, never hellointerview.com (their choice, November 2026): `http://localhost:8765/`, served on their Windows PC by `C:\Users\sourav\Downloads\Learn\HelloInterview\_offline\serve.py`, which a shortcut in the Startup folder starts at login. A `file://` link can't be used: browsers refuse to open one from a web page. On other devices the card doesn't open.
 - Each reader is built directly from one Markdown file. Keep the study content in those files. The reader's **Source Markdown** link downloads the complete original, including its YAML frontmatter. Each `#` heading starts a module, each `##` heading starts a topic, and deeper headings stay nested under that topic.
 
 | Reader route | Course source |
@@ -21,3 +21,5 @@
 Course cards include a progress meter and Start, Continue or Read again based on the reader's saved percentage.
 
 Expand diagram moves the original SVG to a viewport dialog so markers stay unique. Closing restores its natural dimensions. The source remains searchable only via rendered diagram labels.
+
+The expanded diagram accepts plus, minus and zero for zoom and fit. Keep keyboard panning on the focused diagram canvas.

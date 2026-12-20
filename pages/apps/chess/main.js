@@ -73,6 +73,7 @@ for (const button of document.querySelectorAll("[data-days]")) {
 
 function renderRatings() {
   const { rapid, best, bestAt, blitz, bullet, puzzles } = data.stats ?? {};
+  document.querySelector(".goal").classList.toggle("no-rating", rapid == null);
   $("rapid").textContent = rapid ?? "—";
   $("to-go").textContent = rapid == null ? "" : rapid < GOAL ? `${GOAL - rapid} to ${GOAL}` : `${GOAL} reached`;
   $("goal-meter").hidden = rapid == null;
@@ -116,6 +117,8 @@ function renderTrend() {
   slider.hidden = games.length < 2;
   chart.classList.toggle("no-games", !games.length);
   $("outcomes").replaceChildren();
+  $("scorecard").replaceChildren();
+  document.querySelector(".periods").hidden = !data.months;
   $("game").textContent = "";
   if (!games.length) {
     chart.onpointermove = chart.onpointerdown = slider.oninput = null;
@@ -161,13 +164,17 @@ function renderTrend() {
   const first = new Date(games[0][0] * 1000);
   const since = (first.getFullYear() === thisYear ? dayMonth : dayMonthYear).format(first);
   const { win, loss, draw } = tally(games);
-  for (const n of [win, loss, draw]) {
+  for (const [label, n] of [["Wins", win], ["Losses", loss], ["Draws", draw]]) {
+    const metric = document.createElement("div");
+    metric.append(Object.assign(document.createElement("dt"), { textContent: label }),
+      Object.assign(document.createElement("dd"), { textContent: n }));
+    $("scorecard").append(metric);
     const segment = document.createElement("span");
     segment.style.flexGrow = n;
     $("outcomes").append(segment);
   }
   const change = ratings.at(-1) - ratings[0];
-  caption.textContent = `${win} won · ${loss} lost · ${draw} drawn · ${change > 0 ? "+" : ""}${change} since ${since}`;
+  caption.textContent = `${games.length} ${games.length === 1 ? "game" : "games"} · ${change > 0 ? "+" : ""}${change} rating since ${since}`;
 }
 
 function render() {
@@ -176,6 +183,7 @@ function render() {
 }
 
 async function refresh() {
+  $("status").classList.add("loading");
   $("status").textContent = data.at ? "Updating saved ratings…" : "Loading ratings…";
   $("retry").hidden = true;
   const lichess = getJson(`https://lichess.org/api/user/${LICHESS}`).then(lichessPerfs).catch(() => null);
@@ -216,6 +224,7 @@ async function refresh() {
   const warnings = [];
   if (!answered) warnings.push(data.at ? "Chess.com unavailable · saved " + stamp.format(data.at) : "Chess.com unavailable.");
   if (!perfs) warnings.push("Lichess unavailable." + (data.lichess ? " Showing saved ratings." : ""));
+  $("status").classList.remove("loading");
   $("status").textContent = warnings.join(" ");
   $("retry").hidden = !warnings.length;
 }

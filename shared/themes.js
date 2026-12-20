@@ -291,4 +291,34 @@ export const THEMES = {
       ['Mulberry', '#664056'],
     ],
   },
-}
+  midnight: {
+    name: 'Midnight', bg: '#0b1120', line: '#202c42', rule: '#374663', edge: '#687fa8',
+    text: '#edf4ff', body: '#c1cee3', muted: '#92a3c0', focus: '#93c5fd', break: '#67e8c9',
+    colors: [['Sky', '#93c5fd'], ['Lagoon', '#67e8c9'], ['Lilac', '#c4b5fd'], ['Coral', '#ffa6a0']],
+  },
+  espresso: {
+    name: 'Espresso', bg: '#1c1714', line: '#362b24', rule: '#534138', edge: '#91786a',
+    text: '#fff3e1', body: '#dfcbb9', muted: '#b09b8b', focus: '#e7b98a', break: '#b9cf96',
+    colors: [['Caramel', '#e7b98a'], ['Pistachio', '#b9cf96'], ['Rose', '#eeaaaa'], ['Cream', '#fff3e1']],
+  },
+  ink: {
+    name: 'Ink', bg: '#101010', line: '#262626', rule: '#424242', edge: '#777777',
+    text: '#fafafa', body: '#cecece', muted: '#a0a0a0', focus: '#e8e8e8', break: '#bcbcbc',
+    colors: [['Silver', '#e8e8e8'], ['Grey', '#bcbcbc'], ['White', '#ffffff']],
+  },
+  porcelain: {
+    name: 'Porcelain', scheme: 'light', bg: '#f7f8fa', line: '#dce2ed', rule: '#bac4d6', edge: '#7a8ba7',
+    text: '#172236', body: '#394960', muted: '#58677d', focus: '#3659b8', break: '#196652',
+    colors: [['Blue', '#3659b8'], ['Jade', '#196652'], ['Plum', '#744689'], ['Wine', '#953255']],
+  },
+  sage: {
+    name: 'Sage', scheme: 'light', bg: '#f1f5ef', line: '#d4e1d3', rule: '#b7c9b8', edge: '#73917a',
+    text: '#192e22', body: '#394f42', muted: '#536956', focus: '#356448', break: '#804224',
+    colors: [['Forest', '#356448'], ['Clay', '#804224'], ['Slate', '#395071'], ['Berry', '#843852']],
+  },
+  sandstone: {
+    name: 'Sandstone', scheme: 'light', bg: '#f4efe6', line: '#dfd2bf', rule: '#c7b39e', edge: '#967b62',
+    text: '#36261c', body: '#584637', muted: '#705e50', focus: '#91502d', break: '#2d605b',
+    colors: [['Copper', '#91502d'], ['Patina', '#2d605b'], ['Umber', '#674334'], ['Ocean', '#365273']],
+  },
+};

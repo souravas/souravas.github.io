@@ -30,6 +30,7 @@
     if (!latest) return;
     const [path, place] = latest;
     group.querySelector("a").href = path;
+    group.querySelector("progress").value = place.percent;
     group.querySelector("h3").textContent = place.title;
     group.querySelector("p").textContent = `${place.section} · ${far(place)}`;
   }

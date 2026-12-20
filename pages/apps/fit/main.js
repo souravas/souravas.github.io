@@ -16,13 +16,44 @@ let day;
 let resetTimer;
 let persistent = true;
 const rows = new Map();
-const showSets = () => document.querySelector(".checklist").classList.toggle("sets", toggle.checked);
+const showAll = document.getElementById("show-sets");
+let all = readSettings("fit-options").all === true;
+let active;
+
+function showSets() {
+  showAll.hidden = !toggle.checked;
+  showAll.textContent = all ? "One exercise" : "Show all sets";
+  for (const [box, buttons] of rows) {
+    const li = box.closest("li");
+    const expander = li.querySelector(".expand-sets");
+    const open = toggle.checked && (all || box === active);
+    expander.hidden = !toggle.checked || all;
+    expander.setAttribute("aria-expanded", String(open));
+    const count = sets[box.name]?.filter(Boolean).length || 0;
+    expander.textContent = (count ? count + "/" + buttons.length : "") + (open ? " ⌃" : " ⌄");
+    expander.setAttribute("aria-label", li.querySelector("label span").textContent + ", " + count + " of " + buttons.length + " sets");
+    li.classList.toggle("active", open && !all);
+    li.querySelector(".set-row").hidden = !open;
+  }
+}
+
+function advance(box) {
+  if (!rows.has(box)) return;
+  active = box.checked ? boxes.slice(1).find(item => !item.checked) : box;
+}
+showAll.onclick = () => {
+  all = !all;
+  active ??= boxes.slice(1).find(item => !item.checked);
+  showSets();
+  saveSettings("fit-options", { all });
+};
 
 for (const [index, box] of boxes.entries()) {
   box.onchange = () => {
     if (day !== localDate()) return restore();
     const buttons = rows.get(box);
     if (buttons) sets[box.name] = buttons.map(() => box.checked);
+    advance(box);
     update();
   };
   if (!index) continue;
@@ -38,7 +69,9 @@ for (const [index, box] of boxes.entries()) {
       if (day !== localDate()) return restore();
       sets[box.name][i] = !sets[box.name][i];
       box.checked = sets[box.name].every(Boolean);
+      advance(box);
       update();
+      if (!all && box.checked) (active?.closest("li").querySelector(".expand-sets") ?? box).focus({ preventScroll:true });
     };
     return button;
   });
@@ -50,7 +83,15 @@ for (const [index, box] of boxes.entries()) {
   link.textContent = "▶";
   link.setAttribute("aria-label", "Watch " + video.querySelector(".name").textContent);
   controls.append(...buttons);
-  li.append(link, controls);
+  controls.id = "sets-" + box.name;
+  const expander = document.createElement("button");
+  expander.className = "expand-sets";
+  expander.setAttribute("aria-controls", controls.id);
+  expander.onclick = () => {
+    active = active === box ? null : box;
+    showSets();
+  };
+  li.append(expander, link, controls);
 }
 
 function paint() {
@@ -60,9 +101,13 @@ function paint() {
     box.indeterminate = !box.checked && sets[box.name].some(Boolean);
     partial ||= box.indeterminate;
   }
+  if (active === undefined) active = boxes.slice(1).find(b => sets[b.name].some(Boolean) && !b.checked)
+    ?? boxes.slice(1).find(b => !b.checked);
+  showSets();
   const done = boxes.filter(b => b.checked).length;
   meter.max = boxes.length;
   meter.value = done;
+  meter.parentElement.classList.toggle("complete", done === boxes.length);
   const label = done === boxes.length ? "Workout complete ✓" : done + " of " + boxes.length + " exercises";
   document.getElementById("completion").textContent = label;
   clear.disabled = !done && !partial;
@@ -95,7 +140,7 @@ function update() {
 function restore() {
   const now = new Date();
   const changed = day !== localDate(now);
-  if (changed) snapshot = null;
+  if (changed) { snapshot = null; active = undefined; }
   day = localDate(now);
   const record = readSettings("fit-sets");
   if (persistent) history = readSettings(historyKey);
@@ -121,6 +166,7 @@ toggle.onchange = () => {
   saveSettings("fit-options", { sets:toggle.checked });
 };
 clear.onclick = () => {
+  active = undefined;
   snapshot = { checks: boxes.map(b => b.checked), sets };
   sets = {};
   for (const box of boxes) {
@@ -138,6 +184,7 @@ undo.onclick = () => {
     box.checked = sets[box.name].every(Boolean);
   });
   snapshot = null;
+  active = undefined;
   update();
 };
 restore();
@@ -146,6 +193,7 @@ addEventListener("focus", restore);
 document.addEventListener("visibilitychange", restore);
 addEventListener("storage", e => {
   if (!e.key || e.key === "fit-options") {
+    all = readSettings("fit-options").all === true;
     toggle.checked = readSettings("fit-options").sets === true;
     showSets();
   }

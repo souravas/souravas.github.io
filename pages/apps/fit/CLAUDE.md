@@ -6,3 +6,5 @@
 - Fit has no service worker. The videos and thumbnails are hosted by YouTube.
 
 `fit-sets` holds today's individual sets alongside the original exercise checks. `fit-history` stores local calendar dates and completed exercise counts. Direct demo links match the video’s `data-exercise` to the checkbox name so rearranging references keeps them correct. Clear has a same-day undo.
+
+Set tracking expands one exercise by default. The arrow opens a particular set row and Show all sets persists the circuit layout under fit-options. Keep that preference separate from the daily checks.

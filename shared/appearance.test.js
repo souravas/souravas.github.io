@@ -152,3 +152,19 @@ test("first paint honors page overrides, system light mode and timer-specific pa
   assert.deepEqual(restore("/pomodoro/", "pomodoro", false), record("graphite").timerPaint);
   assert.deepEqual(restore("/pomodoro", "pomodoro", true), record("paper").timerPaint);
 });
+
+test("text and accents stay readable on cards and selected controls", () => {
+  for (const [theme, palette] of Object.entries(THEMES)) {
+    for (const background of ["plain", "tint"]) {
+      for (const accent of [palette.focus, palette.bg, "#ff0000", "#888888"]) {
+        const p = themePaint(normalizeAppearance({ theme, background, accent }), "site");
+        const selected = blend(p["--accent"], p["--bg"], .12);
+        for (const ink of ["--accent", "--body", "--muted"]) {
+          for (const surface of [p["--face"], selected]) {
+            assert.ok(contrast(p[ink], surface) >= 4.5, [theme, background, accent, ink, surface].join(" "));
+          }
+        }
+      }
+    }
+  }
+});

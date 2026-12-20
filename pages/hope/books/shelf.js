@@ -101,11 +101,12 @@ export function recentlyAdded(books, root) {
 
 // A series of illustrated jackets. The slug keeps each design stable
 // across reordering and new additions. Symbols are shared by all sizes.
-const designs = ['hills', 'voices', 'eye', 'rings', 'stairs', 'tiles', 'arch', 'orbit', 'peaks']
+const designs = ['hills', 'voices', 'eye', 'rings', 'stairs', 'tiles', 'arch', 'orbit', 'peaks', 'eclipse', 'tide', 'weave']
 const jackets = {
   'the-art-of-thinking-clearly': 'orbit', 'the-art-of-gathering': 'arch', 'the-art-of-learning': 'hills',
   'the-7-habits-of-highly-effective-people': 'peaks', 'the-art-of-spending-money': 'voices',
   'a-little-more-social': 'voices',
+  'atomic-habits': 'rings', 'how-to-change': 'eclipse',
   outlive: 'hills', 'nonviolent-communication': 'voices', mindwise: 'eye',
   'mating-in-captivity': 'rings', 'mans-search-for-meaning': 'stairs', 'make-it-stick': 'tiles',
 }
@@ -162,38 +163,47 @@ export function renderShelf(books, recent = []) {
   <section id="catalog" aria-labelledby="all-title">
     <div class="catalog-tools">
       <div class="library-top">
+        <button id="filter-button" aria-haspopup="dialog" aria-controls="filter-sheet" hidden>Filters</button>
+      </div>
+      <div class="section-head">
+        <h2 id="all-title">All books</h2>
+        <span id="count" role="status"></span>
         <div class="views" hidden><button data-view="index">Index</button><button data-view="shelf">Shelf</button></div>
       </div>
-    <div class="section-head">
-      <h2 id="all-title">All books</h2>
-      <span id="count" role="status"></span>
-      <button id="clear" hidden>Clear filters</button>
+      <div id="applied"></div>
     </div>
-    <div class="filters" hidden>
-      <div role="group" aria-label="Reading status">
-        <button data-status="" aria-pressed="true">All</button>
-        <button data-status="unread" aria-pressed="false">Unread</button>
-        <button data-status="reading" aria-pressed="false">Reading</button>
-        <button data-status="completed" aria-pressed="false">Completed</button>
+    <dialog class="settings-sheet" id="filter-sheet" aria-labelledby="filter-title">
+      <header class="settings-head"><h2 id="filter-title">Sort and filter</h2><button id="filter-done" autofocus>Done</button></header>
+      <div class="filters">
+        <strong>Reading status</strong>
+        <div role="group" aria-label="Reading status">
+          <button data-status="" aria-pressed="true">All</button>
+          <button data-status="unread" aria-pressed="false">Unread</button>
+          <button data-status="reading" aria-pressed="false">Reading</button>
+          <button data-status="completed" aria-pressed="false">Completed</button>
+        </div>
+        <label for="sort">Sort by</label>
+        <select id="sort" aria-label="Sort books">
+          <option value="title">Title A–Z</option>
+          <option value="author">Author</option>
+          <option value="minutes">Shortest</option>
+          ${recent.length ? '<option value="recent">Newest</option>' : ''}
+          <option value="progress">Progress</option>
+        </select>
+        <label for="category">Category</label>
+        <select aria-label="Category" id="category">
+          <option value="">Category</option>${options.join('')}
+        </select>
+        <label for="duration">Reading time</label>
+        <select aria-label="Reading time" id="duration">
+          <option value="">Length</option>
+          <option value="short">Up to 2 hours</option>
+          <option value="medium">Over 2 to 3 hours</option>
+          <option value="long">Over 3 hours</option>
+        </select>
+        <button id="clear" hidden>Reset search and filters</button>
       </div>
-      <select id="sort" aria-label="Sort books">
-        <option value="title">Title A–Z</option>
-        <option value="author">Author</option>
-        <option value="minutes">Shortest</option>
-        ${recent.length ? '<option value="recent">Newest</option>' : ''}
-        <option value="progress">Progress</option>
-      </select>
-      <select aria-label="Category" id="category">
-        <option value="">Category</option>${options.join('')}
-      </select>
-      <select aria-label="Reading time" id="duration">
-        <option value="">Length</option>
-        <option value="short">Up to 2 hours</option>
-        <option value="medium">Over 2 to 3 hours</option>
-        <option value="long">Over 3 hours</option>
-      </select>
-    </div>
-    </div>
+    </dialog>
     <ul id="results" role="list">${sorted.map(book => row(book, ranks.get(book.slug) ?? books.length)).join('')}</ul>
     <p id="empty" hidden>No books match these filters.</p>
   </section>`

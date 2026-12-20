@@ -6,6 +6,15 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 
 import { readSettings } from "../../../shared/appearance.js";
 
+const toggle = document.getElementById("descriptions");
+toggle.setAttribute("aria-controls", "resources");
+toggle.hidden = false;
+toggle.onclick = () => {
+  const show = toggle.getAttribute("aria-pressed") === "false";
+  toggle.setAttribute("aria-pressed", String(show));
+  toggle.textContent = show ? "Hide descriptions" : "Show descriptions";
+};
+
 function dashboard() {
   const entries = Object.entries(readSettings("learn-reading")).filter(([, item]) => Number.isFinite(item?.percent));
   const language = readSettings("kannada");

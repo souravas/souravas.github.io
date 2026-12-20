@@ -1,65 +1,57 @@
-/* The hubs that list their pages and sites as cards in named groups:
-   /systemdesign (its courses), /code (its reference) and /courses, with
-   the sites each one practises on. Built on directory.css, which Hope's
-   own list uses too. */
 @import './directory.css';
 
 .course-group + .course-group { margin-top: 1.5rem; }
-
-.course-group h2 {
+.course-group h2 { color: var(--accent); font-size: .95rem; font-weight: 590; margin-bottom: .8rem; }
+.course-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.course-group li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.course-group .entry {
+  height: 100%;
   display: flex;
-  align-items: center;
-  gap: .9rem;
-  color: var(--heading);
-  font-size: 1.125rem;
-  font-weight: 500;
-  letter-spacing: -.02em;
+  flex-direction: column;
+  gap: .75rem;
+  padding: clamp(16px, 3cqw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: var(--face);
 }
-.course-group h2::after {
-  content: '';
-  flex: 1;
-  border-top: 1px solid var(--rule);
-}
-.entry { grid-template-columns: 1fr auto; align-items: baseline; }
-.entry p { grid-column: 1 / -1; }
-.course-time {
-  grid-area: 1 / 2;
-  font: 400 .8125rem/1.4 var(--font-mono);
-  white-space: nowrap;
-}
-.course-time::before {
-  content: '';
-  display: inline-block;
-  width: .9em;
-  height: .9em;
-  vertical-align: -.05em;
-  margin-right: .4em;
-  border: 1px solid;
-  border-radius: 50%;
-  background: linear-gradient(currentColor 0 0) 50% 24% / 1px 32% no-repeat,
-              linear-gradient(currentColor 0 0) 68% 50% / 25% 1px no-repeat;
-}
+.course-group .entry:is(:hover, :focus-visible) { border-color: var(--edge); background: var(--hover); }
+.course-time { margin-top: auto; font-size: .92rem; }
+.course-time::before { content: '◷ ' / ''; }
 .read { color: var(--accent); }
+.entry::after { content: "Start course →"; color: var(--accent); font-weight: 570; }
+.entry:has(.read:not(:empty))::after { content: "Continue →"; }
+.entry:has(.finished)::after { content: "Read again →"; }
+.course-group progress { width: 100%; height: 6px; }
 
-/* Leave enough room for long titles when progress is shown or text is enlarged. */
-@container (width < 33rem) {
-  .entry:has(.read:not(:empty)) .course-time { grid-area: auto / 1 / auto / -1; }
+.course-group .entry.reference {
+  background: var(--soft);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
 }
-@container (width < 18rem) {
-  .course-time { grid-area: auto / 1 / auto / -1; }
+.reference::before { content: "Python"; text-transform: uppercase; font: 12px var(--font-mono); letter-spacing: .12em; color: var(--accent); }
+.reference .course-time { grid-area: 1 / 2; }
+.reference::after { content: "Read →"; grid-area: 2 / 2; justify-self: end; }
+.reference p { grid-column: 1 / -1; }
+
+/* Practice links and external courses have no reading state. */
+.course-group .destinations { display: block; border-block: 1px solid var(--rule); }
+.destinations li + li { border-top: 1px solid var(--line); }
+.destinations .entry {
+  display: grid;
+  background: transparent;
+  grid-template-columns: 12rem 1fr 24px;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 18px 2px;
+  border: none;
+  border-radius: 0;
 }
-
-
-.course-group ul { margin-top:16px; }
-.course-group .entry { display:flex; flex-direction:column; align-items:stretch; gap:.8rem; }
-.course-group .course-time { margin-top:auto; font:500 .92rem var(--font-sans); white-space:normal; }
-.course-group .entry::after { content:"Start course →"; color:var(--accent); font-weight:570; }
-.course-group .entry:has(.read:not(:empty))::after { content:"Continue →"; }
-.course-group .entry:has(.finished)::after { content:"Read again →"; }
-.course-group progress { width:100%; height:6px; accent-color:var(--accent); }
-
-/* A card with no reading time keeps its label at the bottom. The reference
-   is read rather than taken, and a card for another site opens it. */
-.course-group .entry:not(:has(.course-time))::after { margin-top:auto; }
-.course-group .entry.reference::after { content:"Read →"; }
-.course-group .entry[href^="http"]::after { content:"Open ↗"; }
+.destinations .entry::after { content: "↗" / "External site"; color: var(--body); font-size: 20px; justify-self: center; }
+@container (max-width: 36rem) {
+  .course-group ul { grid-template-columns: 1fr; }
+  .destinations .entry { grid-template-columns: 1fr 24px; padding-block: 12px; }
+  .destinations .entry::after { grid-area: 1 / 2 / 3; }
+  .destinations p { font-size: .9rem; line-height: 1.4; }
+}

@@ -97,18 +97,16 @@ body > .page {
 .masthead-nav {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   margin-bottom: 8px;
 }
 
-.masthead-nav .back {
-  padding: 4px 0;
-}
+.masthead-nav .back { display: inline-flex; gap: 3px; align-items: center; min-height: var(--control); }
 
 .masthead h1 {
   margin: 0;
   color: var(--text);
-  font-size: 30px;
+  font-size: clamp(30px, 4vw, 40px);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -120,9 +118,6 @@ body > .page {
     padding-bottom: 28px;
   }
 
-  .masthead h1 {
-    font-size: 40px;
-  }
 }
 
 /* ---------- Bar ----------

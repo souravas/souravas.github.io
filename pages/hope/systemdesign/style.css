@@ -1,8 +1,7 @@
 @import '../../../shared/document-reader.css';
 
-#modules {
-  margin-top: 40px;
-}
+.doc > h2 { max-width: 34ch; }
+.sec > h3 { border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
 
 .page blockquote {
   margin: 0 0 16px;
@@ -12,7 +11,10 @@
 }
 
 .diagram {
-  margin: 4px 0 20px;
+  margin: 12px 0 24px;
+  padding: 12px;
+  background: var(--face);
+  border-radius: var(--panel-radius);
 }
 
 .diagram-hint {
@@ -29,7 +31,7 @@
   border-radius: 8px;
   background: var(--code-bg);
   scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
+  scrollbar-color: var(--edge) transparent;
 }
 
 .diagram-view:focus-visible,
@@ -41,6 +43,7 @@
 /* On a phone, a band from edge to edge, as a code block is, which gives a
    wide diagram the most room and spares a narrow one its scrollbar. */
 @media (max-width: 759px) {
+  .diagram { padding-inline: 0; }
   .diagram-view {
     margin-inline: calc(-1 * var(--side)) calc(-1 * var(--side-end));
     border-inline: 0;
@@ -151,5 +154,6 @@
 body:has(.diagram-modal[open]) { overflow:hidden; }
 .page blockquote { padding:16px; background:var(--soft); border-radius:0 10px 10px 0; }
 .page h4 { color:var(--accent); }
-.page .example { border-left:3px solid var(--literal); padding-left:14px; }
+.page .example { border-left: 3px solid var(--literal); padding: 10px 14px; background: var(--face); border-radius: 0 var(--radius) var(--radius) 0; }
+.diagram-modal header { padding-top: max(10px, env(safe-area-inset-top)); }
 @media print { .expand { display:none !important; } }

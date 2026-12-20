@@ -43,6 +43,15 @@ function fit() {
   zoom(Math.min((canvas.clientWidth - 8)/width, (canvas.clientHeight - 8)/height, 1.6));
 }
 const [minus, reset, plus, close] = modal.querySelectorAll("button");
+modal.addEventListener("keydown", event => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === "+" || event.key === "=") zoom(scale * 1.35);
+  else if (event.key === "-") zoom(scale / 1.35);
+  else if (event.key === "0") fit();
+  else return;
+  event.preventDefault();
+});
+canvas.setAttribute("aria-label", "Diagram. Use plus and minus to zoom, zero to fit and arrow keys to pan.");
 minus.onclick = () => zoom(scale / 1.35);
 plus.onclick = () => zoom(scale * 1.35);
 reset.onclick = fit;
@@ -66,6 +75,7 @@ for (const view of document.querySelectorAll("figure .diagram-view")) {
   const button = document.createElement("button");
   button.className = "tool expand";
   button.textContent = "Expand diagram ↗";
+  button.setAttribute("aria-haspopup", "dialog");
   view.previousElementSibling.before(button);
   button.onclick = () => {
     source = view;
@@ -75,6 +85,7 @@ for (const view of document.querySelectorAll("figure .diagram-view")) {
     view.style.height = view.offsetHeight + 'px';
     canvas.append(svg);
     modal.showModal();
+    canvas.focus();
     fit();
   };
 }

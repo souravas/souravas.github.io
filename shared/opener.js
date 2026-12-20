@@ -24,6 +24,12 @@ const [here, ...others] = document.querySelectorAll(".sites a");
 const blocked = document.getElementById("blocked");
 let waiting = others;
 const retry = document.getElementById("retry");
+const progress = document.createElement("progress");
+progress.max = others.length || 1;
+progress.setAttribute("aria-label", "New tabs opened");
+const summary = document.createElement("strong");
+summary.setAttribute("role", "status");
+blocked.prepend(summary, progress);
 // Local artwork avoids sending a user's private host list to a favicon service.
 const symbols = new Map([
   ["drive.google.com", "M9 4h6l7 12-3 5H5l-3-5z M9 4l7 12M15 4 5 21M2 16h20"],
@@ -63,6 +69,8 @@ const open = (only) => {
   });
   if (waiting.length) {
     blocked.hidden = false;
+    progress.value = others.length - waiting.length;
+    summary.textContent = progress.value + " of " + others.length + " new tabs opened";
     retry.textContent = waiting.length === 1 ? "Open last tab" : "Open remaining tabs (" + waiting.length + ")";
   }
   else location.replace(here.href);

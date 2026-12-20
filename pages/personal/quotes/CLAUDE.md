@@ -11,3 +11,5 @@
 - The Quotes card on [/hope](../../hope/hub/CLAUDE.md) opens this page. The hidden list on /start keeps it searchable by name and alias `q`.
 
 Today, Explore and Favorites use hash navigation. `favorite-quotes` stores the words so reordering the collection keeps favorites. Sharing uses the native share sheet when available. Fullscreen falls back to an in-page view.
+
+Today keeps Save and Another visible, with Copy, Share and Fullscreen in the overflow popover. Search result categories lead directly to the matching group. Empty Favorites links back to Explore.

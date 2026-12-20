@@ -14,7 +14,7 @@ function launcher(prerendering = false) {
     return link;
   });
   const retry = new EventTarget();
-  const blocked = { hidden: true };
+  const blocked = { hidden: true, prepend(summary, progress) { this.summary = summary; this.progress = progress; } };
   const document = Object.assign(new EventTarget(), {
     prerendering,
     querySelectorAll: () => links,
@@ -40,11 +40,14 @@ test("a manual launch is excluded from retry, and the first site stays in the or
   const { links, attempts, destinations, retry, blocked, allow } = launcher();
   const [a, b, c, d] = links;
   assert.equal(blocked.hidden, false);
+  assert.equal(blocked.progress.max, 3);
+  assert.equal(blocked.progress.value, 0);
   assert.deepEqual(attempts, [b.href, c.href, d.href]);
   assert.deepEqual(destinations, []);
   allow();
   const click = new Event("click", { cancelable: true });
   c.dispatchEvent(click);
+  assert.equal(blocked.progress.value, 1);
   assert.equal(click.defaultPrevented, true);
   assert.equal(retry.textContent, "Open remaining tabs (2)");
   retry.dispatchEvent(new Event("click"));

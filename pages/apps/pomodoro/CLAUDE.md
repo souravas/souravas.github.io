@@ -12,3 +12,5 @@
 - The page must fit without scrolling. Below 721px of height the tighter spacing applies. Short landscape screens put the controls beside the dial. Check the fit with a visible daily tally after adding anything to the page.
 
 Focus history stores each day's cumulative sessions and minutes in `pomodoro-history`. Never increment the history separately in each tab. Fullscreen falls back to the in-page focus view. The Notifications setting gates the browser request as well as delivery.
+
+The settings selector groups notifications under Timer. Sound, Appearance and History each have their own panel. Keep fields mounted across switches so the same event handlers and sound previews work.

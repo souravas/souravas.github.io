@@ -54,7 +54,11 @@ function actions([words, by], featured = false) {
       temporary = true;
       document.getElementById("quote-status").textContent = "Favorites are available for this visit only.";
     }
-    if (favoriteView()) refresh(true);
+    if (favoriteView()) {
+      const index = [...results.children].indexOf(row.closest("li"));
+      refresh(true);
+      (results.children[index]?.querySelector("button") ?? results.lastElementChild?.querySelector("button") ?? title).focus();
+    }
     else {
       const replacement = actions([words, by], featured);
       row.replaceWith(replacement);
@@ -71,11 +75,16 @@ function actions([words, by], featured = false) {
     try { await navigator.share({ text }); } catch {}
   });
   if (featured) action("Fullscreen", async () => {
+    document.getElementById("more-options").hidePopover();
     daily.classList.add("display-mode");
     exit.hidden = false;
     try { await daily.requestFullscreen(); } catch {}
     exit.focus();
   });
+  if (featured) {
+    const extra = document.getElementById("more-options");
+    extra.replaceChildren(...Array.from(row.children).slice(1));
+  }
   return row;
 }
 function collapse() {
@@ -100,7 +109,8 @@ function show() {
   paint(trail[at], today);
   if (daily.classList.contains("display-mode")) daily.scrollTop = 0;
   document.getElementById("quote-actions").replaceChildren(actions(quotes[trail[at]], true));
-  todayButton.disabled = today;
+  todayButton.hidden = today;
+  anotherButton.disabled = pool(section).length < 2;
 }
 
 function go(index) {
@@ -121,7 +131,10 @@ function back() {
 }
 
 anotherButton.addEventListener("click", another);
-todayButton.addEventListener("click", () => go(todays()));
+todayButton.addEventListener("click", () => {
+  go(todays());
+  anotherButton.focus({ preventScroll: true });
+});
 
 select.addEventListener("change", () => {
   section = select.value === "" ? -1 : Number(select.value);
@@ -214,7 +227,20 @@ function result([words, by, s]) {
   if (category < 0) {
     const source = document.createElement("span");
     source.textContent = ` · ${sections[s]}`;
-    who.append(source);
+    if (favoriteView()) who.append(source);
+    else {
+      const link = document.createElement("button");
+      link.className = "source-link";
+      link.textContent = sections[s];
+      link.onclick = () => {
+        category = s;
+        search.value = "";
+        opener = [...directoryList.querySelectorAll("button")].find(b => Number(b.dataset.category) === s);
+        refresh();
+        readFromTop();
+      };
+      who.append(" · ", link);
+    }
   }
   item.append(quote, who, actions([words, by]));
   return item;
@@ -244,6 +270,11 @@ function refresh(keepPage = false) {
   const total = browsing ? quotes.length : matches.length;
   count.textContent = total === 1 ? "1 quote" : `${total} quotes`;
   empty.hidden = total > 0;
+  const noFavorites = favoriteView() && !search.value.trim();
+  document.getElementById("empty-message").textContent = noFavorites
+    ? "Save a quote with the star to see it here." : "No quotes match this search.";
+  document.getElementById("find-quotes").hidden = !noFavorites;
+  document.getElementById("clear").hidden = noFavorites;
   showPage(keepPage ? Math.min(page, Math.max(0, Math.ceil(matches.length / pageSize) - 1)) : 0);
 }
 
@@ -262,6 +293,7 @@ for (const [group, names] of directory(sections)) {
     const button = document.createElement("button");
     const size = document.createElement("span");
     button.type = "button";
+    button.dataset.category = s;
     size.textContent = pool(s).length;
     const label = name.replace(/^(On|From) /, "");
     button.append(label[0].toUpperCase() + label.slice(1), size);
@@ -280,8 +312,8 @@ categories.addEventListener("click", () => {
   category = -1;
   search.value = "";
   refresh();
-  opener.focus({ preventScroll: true });
-  opener.scrollIntoView({ block: "center" });
+  (opener ?? search).focus({ preventScroll: true });
+  (opener ?? search).scrollIntoView({ block: "center" });
 });
 search.addEventListener("input", () => {
   refresh();

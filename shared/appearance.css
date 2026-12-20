@@ -10,10 +10,6 @@
   color-scheme: var(--scheme, dark);
 }
 
-::selection {
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
-  color: var(--text);
-}
 
 .settings-sheet {
   inset: auto 0 0;
@@ -82,7 +78,7 @@
 .settings-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--control);
   padding: 0 10px;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -195,18 +191,18 @@
 .appearance .settings-choices { align-items: center; }
 .settings-chip:hover, .settings-choices input:checked + .settings-chip { background: var(--soft); }
 .settings-head h2 { font-size: 19px; }
-.appearance .theme-face { height: 68px; flex-direction: column; justify-content: center; align-items: stretch; gap: 7px; padding: 10px; }
-.appearance .theme-dots { height: 20px; align-items: start; gap: 5px; border-left: 6px solid var(--t-focus); padding-left: 6px;
-  background: linear-gradient(var(--t-rule) 0 0) 6px 11px / 80% 3px no-repeat,linear-gradient(var(--t-rule) 0 0) 6px 17px / 55% 3px no-repeat; }
-.appearance .theme-dots i { width: 32%; height: 6px; border-radius: 2px; box-shadow: none; }
-.appearance .theme-dots i + i { width: 12%; margin: 0; }
-.appearance .theme-name { text-align: left; }
-.appearance .themes { gap: 12px; }
-.appearance .theme input:checked + .theme-face { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
-.appearance .saved-themes { display:flex; gap:8px; flex-wrap:wrap; margin-block:12px; }
-.appearance .saved-themes:empty { display:none; }
-@media (pointer:coarse) { .settings-chip { min-height:44px; } }
-
-
-.appearance [data-theme-controls] { margin: 16px 0 8px; }
+.appearance .saved-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 12px;
+  margin: 16px 4px;
+}
+.appearance button.theme { padding: 0; border: 0; border-radius: var(--radius); background: none; font: inherit; }
+.appearance .split { flex-wrap: nowrap; padding: 3px; gap: 3px; background: var(--face); border-radius: var(--radius); }
+.split label { flex: 1; }
+.split .settings-chip { width: 100%; justify-content: center; border: 0; text-align: center; padding: 4px; }
+.appearance .palette-gallery { margin-top: 16px; border-block: 1px solid var(--line); padding: 0 4px; }
+.appearance .palette-gallery[open] { padding-bottom: 16px; }
+.appearance .palette-gallery summary { padding: 14px 0; color: var(--accent); font: 550 15px var(--font-sans); }
+.appearance [data-reset] { margin-top: 16px; }
 .settings-sheet .settings-head { z-index: 3; }

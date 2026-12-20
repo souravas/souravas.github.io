@@ -13,4 +13,4 @@
 - /learn/books and anything under it redirect (301) to the same place under /books, by [public/_redirects](../../../public/_redirects). The Books entry at the top of /hope's list opens /books directly.
 - /social, the hub of the social-skills books, gave way to /books and its categories on 6 December 2026.
 
-Index is the default. `library-layout` remembers Shelf. Recently added is a sort over the full catalog using Git addition order (omitted when history is absent). The sticky catalog controls keep sort and filters in the URL.
+Index is the default. `library-layout` remembers Shelf. Recently added is a sort over the full catalog using Git addition order (omitted when history is absent). The sticky toolbar opens a sort and filter dialog. Removable chips reflect the URL, and the Index clamps descriptions to two lines while keeping the full text searchable. Shelf badges and meters use the same progress as Continue. Keep each cover design in sync across shelf.js, index.html and style.css.

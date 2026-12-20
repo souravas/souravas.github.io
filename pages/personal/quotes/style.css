@@ -1,17 +1,10 @@
-@import '../../../shared/base.css';
-@import '../../../shared/appearance.css';
+@import '../../../shared/app-frame.css';
 
 /* ---------- Page ----------
    One column, 40rem at most. From 52rem the back link moves into a
    gutter left of the title, where the column leaves room for it. */
 .page {
   --column: 40rem;
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: clamp(1rem, 4vw, 3rem)
-    max(1rem, env(safe-area-inset-right))
-    max(2rem, env(safe-area-inset-bottom))
-    max(1rem, env(safe-area-inset-left));
 }
 
 .head,
@@ -22,37 +15,8 @@
   margin-inline: auto;
 }
 
-.head {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.5rem;
-  font-weight: 550;
-  line-height: 1.25;
-}
-
 @media (width >= 52rem) {
-  .head {
-    position: relative;
-  }
-
-  .head .back {
-    position: absolute;
-    inset-block-start: 0.3125rem;
-    inset-inline-end: calc(100% + 1rem);
-    white-space: nowrap;
-  }
+  .head .back { position: absolute; }
 }
 
 /* ---------- The quote ----------
@@ -446,3 +410,36 @@ body:has(.display-mode) { overflow:hidden; }
 
 #daily .action { font:550 15px var(--font-sans); text-transform:none; letter-spacing:0; }
 #daily .action-main { color:var(--bg); background:var(--accent); }
+
+#daily .actions { align-items: center; }
+#quote-actions .quote-actions { margin: 0; }
+#quote-actions .tool, #more-actions { min-height: 44px; min-width: 44px; }
+#more-actions { anchor-name: --more-actions; }
+#more-options {
+  background: var(--face);
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  padding: 6px;
+  box-shadow: 0 8px 30px #0003;
+}
+#more-options:popover-open { display: grid; gap: 4px; }
+#more-options .tool { justify-content: start; border: 0; min-width: 144px; }
+@supports (position-anchor: --more-actions) {
+  #more-options {
+    position-anchor: --more-actions;
+    inset: auto anchor(right) calc(anchor(top) + 6px) auto;
+    margin: 0;
+    position-try-fallbacks: flip-block;
+  }
+}
+#today { margin: 0 auto; }
+.display-mode #today { display: none; }
+#results blockquote { font: 400 clamp(1.4rem, 3vw, 1.8rem)/1.3 "Instrument Serif", Georgia, serif; text-wrap: pretty; }
+#results li { padding-block: 1.6rem; }
+.source-link, #find-quotes { color: var(--accent); font: inherit; padding: 0; border: none; background: none; text-decoration: underline; text-underline-offset: 3px; }
+#empty { padding: 20px; border-radius: var(--panel-radius); background: var(--face); line-height: 1.65; }
+@media (max-width: 510px) {
+  #quote-actions { flex: 1; }
+  #quote-actions .tool { width: 100%; }
+  #another { padding-inline: 6px; }
+}

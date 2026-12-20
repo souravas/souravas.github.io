@@ -11,7 +11,7 @@ const script = readFileSync(new URL("./resume.js", import.meta.url), "utf8");
 // one, and this saved as learn-reading.
 function run(saved, { cards = [], hub = false } = {}) {
   const slots = cards.map((path) => ({ dataset: { read: path }, textContent: "" }));
-  const parts = { a: {}, h3: {}, p: {} };
+  const parts = { a: {}, h3: {}, p: {}, progress: {} };
   const group = { hidden: true, querySelector: (name) => parts[name] };
   runInNewContext(script, {
     addEventListener() {},
@@ -21,7 +21,7 @@ function run(saved, { cards = [], hub = false } = {}) {
     },
     localStorage: { getItem: (key) => (key === "learn-reading" ? saved : null) },
   });
-  return { read: slots.map(({ textContent }) => textContent), hidden: group.hidden, href: parts.a.href, title: parts.h3.textContent, text: parts.p.textContent };
+  return { read: slots.map(({ textContent }) => textContent), hidden: group.hidden, progress: parts.progress.value, href: parts.a.href, title: parts.h3.textContent, text: parts.p.textContent };
 }
 
 const place = (fields) => ({ title: "Talk", section: "2 › Asking", percent: 39, at: 1, ...fields });
@@ -42,8 +42,9 @@ test("/hope continues the one last left unfinished", () => {
     "/books/platonic/": place({ title: "Platonic", section: "3 › Initiative", percent: 12, at: 20 }),
     "/books/quiet/": place({ title: "Quiet", percent: 100, at: 30 }),
   });
-  const { hidden, href, title, text } = run(saved, { hub: true });
+  const { hidden, progress, href, title, text } = run(saved, { hub: true });
   assert.equal(hidden, false);
+  assert.equal(progress, 12);
   assert.deepEqual([href, title, text], ["/books/platonic/", "Platonic", "3 › Initiative · 12% read"]);
 });
 

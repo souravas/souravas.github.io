@@ -20,30 +20,14 @@ let temporary = false;
 let current, selection, previous, next;
 let previousScroll = 0;
 
-for (const nav of document.querySelectorAll(".contents")) {
-  const list = nav.querySelector(".toc");
-  if (!list) continue;
-  const button = document.createElement("button");
-  const heading = nav.querySelector(".label");
-  button.className = "tool";
-  const set = open => {
-    list.hidden = !open;
-    button.textContent = heading.textContent + (open ? "  −" : "  +");
-    button.setAttribute("aria-expanded", String(open));
+// Keep the generated outline for print, direct fragment links and no-script reading.
+// The normal screen view uses the rail or its mobile sheet.
+body.classList.add("has-outline");
+for (const a of document.querySelectorAll(".bar-links a")) {
+  if ($(a.hash.slice(1))?.closest(".contents")) a.onclick = event => {
+    event.preventDefault();
+    openOutline();
   };
-  button.onclick = () => set(list.hidden);
-  button.id = heading.id;
-  heading.removeAttribute("id");
-  heading.hidden = true;
-  heading.after(button);
-  set(false);
-  for (const a of document.querySelectorAll(".bar-links a")) {
-    if (a.hash === "#" + button.id) a.onclick = e => {
-      e.preventDefault();
-      set(true);
-      nav.scrollIntoView();
-    };
-  }
 }
 
 const dock = document.createElement("nav");
@@ -53,7 +37,7 @@ dock.innerHTML = `
   <button id="previous-doc" aria-label="Previous" class="tool">←</button>
   <button id="chapter-info" class="tool" aria-label="Chapter navigation"></button>
   <button id="next-doc" aria-label="Next" class="tool">→</button>
-  <button id="reader-options" class="tool">Tools</button>
+  <button id="reader-options" class="tool">Aa · Tools</button>
   <button id="focus-reading" class="tool" aria-label="Focus mode"><span aria-hidden="true">⛶</span></button>`;
 const panel = document.createElement("dialog");
 panel.className = "settings-sheet reader-panel";
@@ -203,11 +187,17 @@ addEventListener("pageshow", e => { if (e.persisted) syncMarks(); });
 
 if (code) {
   const visited = { ...saved.visited };
+  const shortcuts = document.createElement("details");
+  shortcuts.className = "shortcuts";
+  shortcuts.append(Object.assign(document.createElement("summary"), { textContent: "Frequent sections" }));
+  $("jump").querySelector(".jump-head").after(shortcuts);
   const showFrequent = () => {
     const frequent = $("frequent");
     frequent.replaceChildren();
+    shortcuts.querySelectorAll("a").forEach(link => link.remove());
     const top = sections.filter(item => visited[item.dataset.id])
       .sort((a,b) => visited[b.dataset.id] - visited[a.dataset.id]).slice(0,5);
+    shortcuts.hidden = top.length === 0;
     if (top.length) frequent.append(Object.assign(document.createElement("h3"), { textContent: "Frequently visited" }));
     for (const item of top) {
       const link = document.createElement("a");
@@ -215,6 +205,7 @@ if (code) {
       link.textContent = label(item);
       link.onclick = () => panel.close();
       frequent.append(link);
+      shortcuts.append(link.cloneNode(true));
     }
   };
   showFrequent();
@@ -253,14 +244,23 @@ function navigate(delta) {
 }
 $("previous-doc").onclick = () => navigate(-1);
 $("next-doc").onclick = () => navigate(1);
-$("chapter-info").onclick = () => {
+$("chapter-info").onclick = openOutline;
+function openOutline() {
   if (matchMedia("(min-width:1180px)").matches) {
     const rail = $("jump");
-    const item = rail.querySelector("[aria-current]") || rail.querySelector("a");
+    const item = rail.querySelector("[aria-current]") || rail.querySelector("section a");
     item?.focus({ preventScroll: true });
     if (item) rail.scrollTop = item.offsetTop - 50;
   } else $("jump-button").click();
-};
+}
+for (const link of document.querySelectorAll("#jump h2 a")) {
+  const minutes = times.get(decodeURIComponent(link.hash.slice(1)));
+  if (minutes) {
+    link.dataset.time = minutes + " min";
+    link.setAttribute("aria-label", link.textContent + ", " + minutes + " minutes");
+  }
+}
+
 export function trackReading(place, atEnd) {
   if (atEnd) dock.classList.remove("retracted");
   current = place;
@@ -292,10 +292,12 @@ export function trackReading(place, atEnd) {
   const left = Math.ceil((times.get(chapter.dataset.id) || 0) * (1 - fraction));
   const info = $("chapter-info");
   const percent = fraction < 1 ? Math.min(99, Math.round(fraction * 100)) : 100;
-  const text = (index + 1) + "/" + stops.length + " · " + percent + "%" + (left ? " · " + left + "m left" : "");
+  const text = (index + 1) + "/" + stops.length + " · " + (left ? left + "m left" : percent + "%");
   if (text !== info.textContent) info.textContent = text;
   info.title = label(chapter);
-  info.setAttribute("aria-label", label(chapter) + " · " + text + " · Open sections");
+  const unit = code ? "Section" : "Chapter";
+  const remaining = left ? ", " + left + " minutes left" : "";
+  info.setAttribute("aria-label", `${unit} ${index + 1} of ${stops.length}, ${info.title}, ${percent}% read${remaining}. Open sections`);
   info.style.setProperty("--portion", (fraction * 100) + "%");
 }
 document.addEventListener("selectionchange", () => {

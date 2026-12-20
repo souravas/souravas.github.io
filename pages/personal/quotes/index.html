@@ -59,11 +59,13 @@
         </select>
       </div>
       <div class="actions">
-        <button class="action" id="today" type="button" disabled>Today</button>
-        <button class="action action-main" id="another" type="button" title="Space or →, and ← to go back">Another</button>
+        <div id="quote-actions"></div>
+        <button class="action action-main" id="another" type="button" title="Space or →, and ← to go back">Another →</button>
+        <button class="tool" id="more-actions" aria-label="More quote actions" popovertarget="more-options">•••</button>
+        <div popover id="more-options"></div>
       </div>
     </div>
-    <div id="quote-actions"></div>
+    <button class="tool" id="today" type="button" hidden>Back to today</button>
     <button id="exit-display" class="tool" hidden>Exit fullscreen</button>
     </div>
     <!--quotes-->
@@ -84,7 +86,7 @@
       </div>
       <div id="directory"></div>
       <ul id="results" role="list" hidden></ul>
-      <p id="empty" hidden>No quotes found. <button id="clear" type="button">Clear search</button></p>
+      <p id="empty" hidden><span id="empty-message">No quotes found.</span> <a href="#browse" hidden id="find-quotes">Explore quotes →</a><button id="clear" type="button">Clear search</button></p>
       <nav id="pages" aria-label="Quote results" hidden>
         <button class="action" id="previous" type="button">Previous</button>
         <span id="position"></span>

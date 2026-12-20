@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-display: swap;
+}
+.page-nav {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-height: 4rem;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--rule);
+}
+.page-nav button { margin-left: auto; }
+.page-nav .back { color: var(--body); }
+.page-nav .back:hover { color: var(--text); }
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: .24em;
+  margin: clamp(1.2rem, 3vw, 2rem) 0;
+  font: 400 clamp(2.7rem, 13vw, 4.25rem)/1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -.035em;
+  color: var(--text);
+}
+h1 svg { flex: none; width: .66em; color: var(--accent); fill: currentColor; }

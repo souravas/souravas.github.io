@@ -1,5 +1,4 @@
-@import '../../../shared/base.css';
-@import '../../../shared/appearance.css';
+@import '../../../shared/app-frame.css';
 
 /* ---------- Page ----------
    One column on phones. From 62rem the checks and the puzzle stand
@@ -8,45 +7,12 @@
    70rem, where the page leaves room for it. */
 .page {
   max-width: 60rem;
-  margin: 0 auto;
-  padding: clamp(1rem, 4vw, 3rem)
-    max(1rem, env(safe-area-inset-right))
-    max(2rem, env(safe-area-inset-bottom))
-    max(1rem, env(safe-area-inset-left));
 }
 
-.head {
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.5rem;
-  font-weight: 550;
-  line-height: 1.25;
-}
+.head { margin-bottom: 1.5rem; }
 
 @media (width >= 70rem) {
-  .head {
-    position: relative;
-  }
-
-  .head .back {
-    position: absolute;
-    inset-block-start: 0.3125rem;
-    inset-inline-end: calc(100% + 1rem);
-    white-space: nowrap;
-  }
+  .head .back { position: absolute; }
 }
 
 .board {
@@ -347,3 +313,18 @@ h1 {
 
 #puzzle[hidden] { display:none; }
 .play .action { font:550 14px var(--font-sans); text-transform:none; letter-spacing:0; }
+
+.goal:not(.no-rating) { border-top: 3px solid var(--accent); }
+.no-rating :is(.headline, .best), .periods[hidden], .scorecard:empty { display: none; }
+.periods { background: var(--bg); padding: 4px; border-radius: var(--panel-radius); }
+.periods button { flex: 1; white-space: nowrap; padding-inline: 5px; border: none; background: transparent; }
+.periods [aria-pressed=true] { background: var(--soft); color: var(--accent); }
+.scorecard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; }
+.scorecard div { border-left: 2px solid var(--rule); padding-left: 10px; }
+.scorecard dt { color: var(--body); font-size: 14px; }
+.scorecard dd { color: var(--text); font-size: 21px; font-weight: 600; margin: 3px 0 0; }
+#status:not(:empty) { padding: 12px; border-radius: var(--radius); background: var(--bg); color: var(--body); }
+#status.loading { color: var(--accent); }
+#retry { background: var(--accent); color: var(--bg); }
+.ratings div { background: var(--face); }
+@media (pointer: coarse) { #inspect { height: 40px; } }

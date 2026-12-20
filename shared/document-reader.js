@@ -158,7 +158,11 @@ const now = { section: "", percent: 0 };
   };
 
   jump.addEventListener("toggle", (e) => {
-    if (e.newState === "open") centre(sheetLinks.get(place?.dataset.id));
+    if (e.newState === "open") {
+      const link = sheetLinks.get(place?.dataset.id);
+      if (link) centre(link);
+      else jump.scrollTop = 0;
+    }
   });
   // Picking a section closes the sheet on the way to it, and a window that
   // grows wide enough for the rail has no use for the sheet.
@@ -179,13 +183,15 @@ const now = { section: "", percent: 0 };
   const observer = new ResizeObserver((entries) => {
     for (const { target: table } of entries) {
       const box = table.parentElement;
-      const wide = box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight;
-      if (wide === box.hasAttribute("tabindex")) continue;
+      const sideways = box.scrollWidth > box.clientWidth + 1;
+      box.classList.toggle("sideways", sideways);
+      const wide = sideways || box.scrollHeight > box.clientHeight;
+      if (!wide && !box.hasAttribute("tabindex")) continue;
       if (wide) {
         const topic = box.closest(".sec")?.querySelector("h3")?.textContent.trim();
         box.tabIndex = 0;
         box.setAttribute("role", "group");
-        box.setAttribute("aria-label", topic ? `Table in ${topic}` : "Table");
+        box.setAttribute("aria-label", (topic ? `Table in ${topic}` : "Table") + (sideways ? ", scroll horizontally" : ""));
       } else {
         for (const name of ["tabindex", "role", "aria-label"]) box.removeAttribute(name);
       }

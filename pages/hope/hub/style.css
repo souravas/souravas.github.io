@@ -3,55 +3,45 @@
 /* The lotus takes the heading's colour, not the accent, like the list's icons. */
 h1 svg { color: inherit; }
 
-.resources { border-top: 1px solid var(--rule); }
-.resources .entry {
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  column-gap: clamp(.7rem, 4cqw, 1.25rem);
+
+#activity { margin: -6px 0 16px; font-size: .9rem; line-height: 1.5; }
+#continue {
+  padding: 1rem 1.2rem;
+  background: var(--soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: var(--panel-radius);
+  margin-bottom: 12px;
 }
+#continue-title {
+  color: var(--accent);
+  font: 12px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: .5rem;
+}
+#continue h3 { font-size: 1.5rem; }
+#continue p { margin: .25rem 0 .7rem; }
+#continue progress { display: block; width: 100%; height: 7px; }
+.resources li { border-bottom: 1px solid var(--line); }
+.resources .entry { grid-template-columns: 30px 1fr; align-items: center; padding: 15px 2px; }
 .entry svg {
-  width: clamp(1.5rem, 7cqw, 1.9rem);
-  fill: none;
+  width: 25px;
+  color: var(--accent);
   stroke: currentColor;
   stroke-width: 1.55;
   stroke-linecap: round;
   stroke-linejoin: round;
+  fill: none;
 }
-.entry :is(h2, h3) {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .5rem;
+.entry :is(h2, h3) { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.entry :is(h2, h3)::after { content: '→' / ''; color: var(--muted); font: 18px system-ui, sans-serif; }
+.entry[href^="https"] h2::after { content: '↗' / 'External site'; }
+.entry p { margin-top: .25rem; }
+.resources small:not(:empty) { display: block; color: var(--accent); margin-top: 5px; font-size: .85rem; }
+#descriptions { display: none; }
+@container (max-width: 36rem) {
+  #continue[hidden] + #descriptions:not([hidden]) { margin-top: -12px; }
+  .resources .entry { padding: 12px 2px; gap: 10px; }
+  #descriptions:not([hidden]) { display: flex; margin-left: auto; padding: 0; min-height: var(--control); align-items: center; background: none; color: var(--body); border: none; font: 540 14px var(--font-sans); }
+  #descriptions[aria-pressed=false] + .resources p { display: none; }
 }
-.entry :is(h2, h3)::after {
-  content: '→' / '';
-  color: var(--body);
-  font: 1.2rem/1 system-ui, sans-serif;
-}
-.entry[href^="https"] h2::after { content: '↗' / ''; }
-.entry:is(:hover, :focus-visible) svg,
-.entry:is(:hover, :focus-visible) :is(h2, h3)::after { color: var(--accent); }
-.entry p { margin-top: .35rem; }
-
-#continue {
-  margin-bottom: 2rem;
-  border-left: 3px solid var(--accent);
-  padding-left: 1rem;
-}
-#continue-title {
-  margin-bottom: .5rem;
-  font: 400 .75rem/1.4 var(--font-mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-#continue p { margin-top: .25rem; }
-
-
-.resources { border:0; }
-.resources .entry { align-items:start; }
-.resources svg { color:var(--accent); }
-.resources small:not(:empty) { display:block; color:var(--accent); margin-top:12px; font-size:.88rem; }
-#activity { margin:-8px 0 22px; color:var(--body); line-height:1.6; }
-#continue { background:var(--soft); padding:1.4rem; border-radius:0 14px 14px 0; margin-bottom:18px; }
-#continue h3 { font-size:1.6rem; }

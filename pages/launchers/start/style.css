@@ -98,7 +98,7 @@ svg {
    a quarter wider than tall, or to 100px wide when that is more. */
 @media (width >= 760px) {
   :root {
-    --heading-height: 24px;
+    --heading-height: 36px;
     --rows: 2;
     --key-rows: 4;
     --across: calc(0.5 + 1.1 * var(--cols));
@@ -161,15 +161,17 @@ svg {
   display: grid;
   grid-template-columns: 1.75em minmax(0, 1fr) auto auto;
   align-items: center;
-  padding-bottom: clamp(12px, calc(var(--key) * 0.11), 16px);
-  border-bottom: 1px solid var(--line);
+  padding: 6px 12px;
+  background: var(--face);
+  border-radius: var(--panel-radius);
+  border: 1px solid var(--rule);
   font-family: var(--font-mono);
   font-size: clamp(16px, calc(var(--key) * 0.14), 20px);
   transition: border-color 0.15s ease;
 }
 
 .prompt:focus-within {
-  border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .prompt-mark {
@@ -289,7 +291,7 @@ svg {
 }
 
 /* ---------- Groups ----------
-   Each heading opens the group. The links default to one key per
+   The dedicated action beside each heading opens its group. The links default to one key per
    page column unless the group sets --span. */
 .group {
   display: flex;
@@ -309,20 +311,16 @@ svg {
 }
 
 .group h2 button {
-  padding: 0;
-  border: 0;
+  min-height: var(--heading-height, 40px);
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  transition: color 0.12s ease;
+  color: var(--body);
+  font: 520 13px var(--font-sans);
 }
-
-@media (hover: hover) {
-  .group h2 button:hover {
-    color: var(--text);
-  }
-}
+.group h2 button:hover { color: var(--accent); background: var(--soft); }
 
 .group h2 button:focus-visible {
   border-radius: 2px;
@@ -515,10 +513,13 @@ svg {
 #matches [role=option]:hover { background:var(--hover); }
 #matches [aria-selected=true] { color:var(--accent); background:var(--soft); }
 .prompt:has(#matches:not([hidden])) ~ .group .links a:not(.is-selected) { opacity:.25; }
-.group h2 button { width:100%; display:flex; align-items:center; gap:.5em; }
-.group h2 button span { color:var(--accent); }
-.group h2 small { font-size:12px; margin-left:auto; color:var(--body); font-weight:450; }
-.group h2 button:hover small { color:var(--accent); }
+.group h2 { display: flex; align-items: center; gap: .5em; font-weight: 590; }
+.group h2 span { color: var(--accent); }
+.group .links a .name { font-weight: 520; color: var(--text); }
+.group .links a[data-alias]::before { color: var(--accent); font-size: clamp(11px, 1.45dvh, 13px); }
+@media (max-width: 759px) {
+  .page { --key: clamp(72px, 12dvh, 110px); --row-gap: clamp(12px, 3dvh, 26px); }
+}
 .group .links a {
   background:linear-gradient(160deg,color-mix(in srgb,var(--text) 3%,var(--face)),var(--face));
   border-color:color-mix(in srgb,var(--rule) 68%,var(--face));
@@ -534,8 +535,7 @@ svg {
 .dense { --row-gap:18px; --key-gap:8px; }
 @media(width >= 760px) { .dense main { max-width:min(100%, calc(var(--cols) * 156px)); } }
 @media(pointer:coarse) {
-  :root { --heading-height:38px; }
-  .group h2 button { min-height:38px; }
+  :root { --heading-height:44px; }
 }
 .key-layout { padding-block:14px; border-bottom:1px solid var(--rule); }
 .key-layout summary { font-weight:600; }
@@ -544,3 +544,11 @@ svg {
 .key-layout > div > div { display:flex; gap:6px; align-items:center; padding:4px 0; }
 .key-layout button:first-of-type { margin-left:auto; }
 .key-layout button:disabled { opacity:.35; }
+
+/* Two groups side by side on a landscape phone. */
+@media (520px <= width < 760px) and (height <= 480px) {
+  .page { --cols: 6; --row-gap: 8px; --group-gap: 12px; --key-gap: 6px; padding: 8px 10px; }
+  .group { --span: 3; grid-column: span 3; }
+  .group .links a { --key: clamp(72px, 24dvh, 100px); --name: 12px; --between: 5px; }
+  .group .name { text-wrap: balance; }
+}

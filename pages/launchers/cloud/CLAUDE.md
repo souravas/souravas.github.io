@@ -13,3 +13,5 @@ The first of the four opener pages, and where their shared behaviour is written 
 
 The shared appearance dialog supports a site theme or a local override. Blocked launches show the remaining count and each host’s status.
 Opening a waiting link directly with a plain click also removes that tab from retries. Opener icons are local, with a hostname initial for unknown sites.
+
+Blocked launches show the number of new tabs opened. The site that will replace the current tab is excluded from both numbers.

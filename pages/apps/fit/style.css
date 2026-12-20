@@ -1,22 +1,8 @@
-@import '../../../shared/base.css';
-@import '../../../shared/appearance.css';
+@import '../../../shared/app-frame.css';
 @import '../../../shared/week.css';
-
-.fit-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
 
 .page {
   --workout-width: 36rem;
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: clamp(1rem, 4vw, 3rem)
-    max(1rem, env(safe-area-inset-right))
-    max(2rem, env(safe-area-inset-bottom))
-    max(1rem, env(safe-area-inset-left));
 }
 
 .head,
@@ -26,25 +12,13 @@
   margin-inline: auto;
 }
 
-.head {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-}
+.head { margin-bottom: 1.5rem; }
 
-h1,
 h2 {
   margin: 0;
   color: var(--text);
   font-weight: 550;
   line-height: 1.25;
-}
-
-h1 {
-  font-size: 1.5rem;
-}
-
-h2 {
   font-size: 1.125rem;
 }
 
@@ -69,16 +43,7 @@ h2 {
 }
 
 @media (width >= 47.5rem) {
-  .head {
-    position: relative;
-  }
-
-  .head .back {
-    position: absolute;
-    inset-block-start: 0.3125rem;
-    inset-inline-end: calc(100% + 1rem);
-    white-space: nowrap;
-  }
+  .head .back { position: absolute; }
 }
 
 .checklist,
@@ -295,15 +260,29 @@ h2 {
 .workout-progress label { font-size:15px; cursor:pointer; }
 .workout-progress input { accent-color:var(--accent); }
 #undo { margin-left:auto; }
-.checklist > li:not(.warmup) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
-.checklist label { min-height:62px; }
+.checklist > li:not(.warmup) { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; }
+.checklist label { min-height:58px; }
 .checklist label:has(:checked),.warmup:has(:checked) { background:var(--soft); }
 .checklist label:has(:checked) span:first-of-type { text-decoration:line-through; }
 .checklist input { width:21px; height:21px; }
 .demo { display:grid; place-items:center; min-width:44px; height:100%; color:var(--accent); text-decoration:none; }
 .demo:hover { background:var(--hover); }
-.set-row { display:none; grid-column:1/-1; gap:6px; padding:6px 12px 12px; }
-.sets .set-row { display:flex; }
+.set-row { display:flex; grid-column:1/-1; gap:6px; padding:6px 12px 12px; }
+.set-row[hidden] { display: none; }
+.checklist li.active { background: var(--face); box-shadow: inset 3px 0 var(--accent); }
+.expand-sets { min-width: 44px; min-height: 44px; font: 540 14px var(--font-sans); border: 0; color: var(--accent); background: none; }
+.expand-sets:hover { background: var(--soft); }
+.checklist li:not(.warmup) label { min-width: 0; overflow-wrap: anywhere; }
+.checklist li:not(.warmup) label input { flex-shrink: 0; }
+.checklist .set-row .tool[aria-pressed=true] { color: var(--bg); background: var(--accent); }
+.workout-progress label { min-height: var(--control); display: inline-flex; align-items: center; gap: 6px; }
+#show-sets { margin-left: auto; }
+@media (max-width: 460px) {
+  .workout-progress { padding: 10px 12px; gap: 6px; }
+  .workout-progress strong { font-size: 18px; }
+  .checklist li:not(.warmup) label { gap: 6px; padding: 10px; }
+  .checklist .target { font-size: 12px; }
+}
 .set-row .tool { flex:1; padding-inline:4px; }
 .set-row .tool[aria-pressed=true]::before { content:"✓"; }
 .consistency { display:block; margin-top:20px; }
@@ -314,3 +293,10 @@ h2 {
 .video { padding:8px; background:var(--face); }
 .video .name { padding:4px; font-weight:550; color:var(--text); }
 @media(max-width:370px) { .checklist label { padding-inline:8px; gap:8px; } .target { font-size:12px; } }
+
+.workout-progress.complete { background: var(--soft); }
+.workout-progress.complete strong { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .workout-progress, .checklist label, .checklist li { transition: background-color .16s ease; }
+  .active .set-row { animation: reveal .15s ease-out; }
+}

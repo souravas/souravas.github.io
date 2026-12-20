@@ -704,19 +704,35 @@ addEventListener('storage', (event) => {
   if (event.key === KEY || event.key === SETTINGS_KEY || event.key === null) render()
 })
 
-// Separate groups keep timer, notification, appearance and sound controls close at hand.
-for (const group of sheet.querySelectorAll('.group')) {
-  const fold = document.createElement('details')
-  const summary = document.createElement('summary')
-  const title = group.querySelector('h3')
-  summary.textContent = title.textContent
-  summary.id = title.id
-  fold.className = 'group'
-  fold.open = title.id === 'timer-title'
-  title.remove()
-  fold.append(summary, ...group.childNodes)
-  group.replaceWith(fold)
+// Keep the original fields and handlers mounted when switching panels.
+const groupFor = id => $(id).closest('.group')
+const notifications = groupFor('notification-title')
+const historyPanel = sheet.querySelector('.focus-log')
+const settingsNav = document.createElement('nav')
+settingsNav.className = 'settings-nav'
+settingsNav.setAttribute('aria-label', 'Settings categories')
+historyPanel.open = true
+historyPanel.querySelector('summary').hidden = true
+sheet.querySelector('.sheet-head').after(settingsNav)
+const panels = [groupFor('timer-title'), groupFor('sound-title'), groupFor('colours-title'), historyPanel]
+const labels = ['Timer', 'Sound', 'Appearance', 'History']
+function showPanel(index) {
+  panels.forEach((panel, i) => {
+    panel.hidden = i !== index
+    settingsNav.children[i].setAttribute('aria-pressed', String(i === index))
+  })
+  notifications.hidden = index !== 0
+  sheet.scrollTop = 0
 }
+labels.forEach((name, i) => {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'tool'
+  button.textContent = name
+  button.onclick = () => showPanel(i)
+  settingsNav.append(button)
+})
+showPanel(0)
 const page = document.querySelector('.page')
 function focusMode(on) {
   page.classList.toggle('expanded', on)

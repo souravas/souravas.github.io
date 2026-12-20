@@ -14,7 +14,7 @@
 .themes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
 }
 
 @media (min-width: 420px) {
@@ -44,8 +44,10 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
-  height: 44px;
-  padding: 0 12px;
+  min-height: 58px;
+  flex-wrap: wrap;
+  padding-block: 9px;
+  padding-inline: 10px;
   border: 1px solid var(--t-rule);
   border-radius: var(--radius);
   background: var(--t-bg);
@@ -78,8 +80,9 @@
   background: var(--t-break);
 }
 
+.theme[aria-pressed=true] .theme-face,
 .theme input:checked + .theme-face {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }
 
 .theme input:focus-visible + .theme-face {

@@ -10,3 +10,5 @@
 The shared appearance dialog supports a site theme or a local override. Blocked launches show the remaining count and each host’s status.
 
 The local preview validates typed addresses before saving. Reordering updates the textarea and leaves storage untouched until Save.
+
+Preview numbers count nonblank rows. The import help is expandable. Keep validation and previews local.

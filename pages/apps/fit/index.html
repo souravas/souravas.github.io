@@ -28,7 +28,7 @@
   <main class="page">
     <header class="head">
       <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
-      <div class="fit-title">
+      <div class="title-row">
         <h1><svg class="app-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10"/></svg>Fit</h1>
         <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
       </div>
@@ -43,6 +43,7 @@
         <strong id="completion" role="status"></strong>
         <progress id="workout-meter" aria-label="Workout progress"></progress>
         <label><input type="checkbox" id="track-sets"> Track individual sets</label>
+        <button class="tool" id="show-sets" hidden>Show all sets</button>
         <button class="tool" id="undo" hidden>Undo clear</button>
       </div>
       <ul class="checklist" role="list">

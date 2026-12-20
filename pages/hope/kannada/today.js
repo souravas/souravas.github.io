@@ -121,6 +121,39 @@ function sayLines(n) {
 
 function plan(n) {
   const list = el("ol", "plan");
+  const summary = el("div", "step-summary");
+  const count = el("span", "");
+  count.setAttribute("role", "status");
+  const next = actionButton("Open lesson", () => {
+    const step = list.querySelector(".step:not(.is-ticked)");
+    const action = step?.querySelector("button:not([hidden]), a[href^='#lesson-']");
+    if (action?.hash && action.hash === location.hash) return document.getElementById(action.hash.slice(1))?.scrollIntoView();
+    if (action) return action.click();
+    const key = step?.querySelector("input")?.id;
+    const lesson = section(n);
+    const target = !step ? lesson.querySelector("[data-done]")
+      : key === "step-say" ? lesson.querySelector(".callout-say, .callout-practice")
+      : key === "step-quiz" ? lesson.querySelector("[data-check]")
+      : null;
+    const destination = target ?? heading(n);
+    destination.tabIndex = -1;
+    destination.focus({ preventScroll: true });
+    destination.scrollIntoView({ block: "start" });
+  }, false);
+  next.id = "next-step";
+  summary.append(count, next);
+  function updatePlan() {
+    const first = list.querySelector(".step:not(.is-ticked)");
+    for (const item of list.children) item.classList.toggle("is-current", item === first);
+    count.textContent = list.querySelectorAll(".is-ticked").length + " of " + list.children.length + " activities";
+    next.textContent = first ? ({
+      "step-review": reviewButton.hidden ? "Open lesson" : "Review cards",
+      "step-read": "Read lesson",
+      "step-quiz": quizButton ? "Start quiz" : "Open test",
+      "step-listen": "Listen",
+      "step-say": "Speaking practice",
+    })[first.querySelector("input").id] : "Go to finish";
+  }
   const reviewNote = noteOf("Counting the cards due…");
   const reviewButton = actionButton("Review", () => hooks.startReview?.());
   reviewButton.hidden = true;
@@ -130,6 +163,8 @@ function plan(n) {
   hooks.dueCount?.().catch(() => undefined).then((due) => {
     if (due === undefined) {
       reviewNote.textContent = "The cards did not load. The Review button tries again.";
+      reviewButton.hidden = false;
+      updatePlan();
       return;
     }
     if (due === null) {
@@ -145,6 +180,7 @@ function plan(n) {
       box.checked = true;
       review.classList.add("is-ticked");
     }
+    updatePlan();
   });
 
   const first = canSpeak() ? "Tap a line to hear it first. " : "";
@@ -195,7 +231,11 @@ function plan(n) {
     sayNote.append(el("br"), link);
   }
   list.append(step(n, "say", "Your turn to speak", sayNote));
-  return list;
+  updatePlan();
+  if (finishedToday(n)) return list;
+  const planView = el("div", "activities");
+  planView.append(summary, list);
+  return planView;
 }
 
 /* ---------- The panel ---------- */
@@ -360,6 +400,16 @@ function syncDone() {
     const checkpoint = [33, 69, 89].includes(n);
     chip.classList.toggle("checkpoint", checkpoint);
     chip.setAttribute("aria-label", [n, chip.title, checkpoint && "Checkpoint", done[n] && "Done", n === current && "Current"].filter(Boolean).join(", "));
+  }
+  for (const group of document.querySelectorAll(".jump section")) {
+    const links = group.querySelectorAll("ol a");
+    const count = group.querySelectorAll(".is-done").length;
+    const checkpoint = group.querySelector(".checkpoint");
+    const summary = group.querySelector(".level-progress") ?? el("p", "level-progress");
+    summary.textContent = count + " of " + links.length + " complete" +
+      (checkpoint ? " · ◆ Checkpoint " + checkpoint.textContent : "");
+    group.classList.toggle("current-level", Boolean(group.querySelector(".is-next")));
+    group.querySelector("h2").after(summary);
   }
 }
 

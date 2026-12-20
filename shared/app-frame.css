@@ -1,0 +1,35 @@
+/* Daily tools share a title row. Each page chooses when the Start link
+   has enough space in its gutter. */
+@import './base.css';
+@import './appearance.css';
+
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem)
+    max(1rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+.head {
+  position: relative;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.head h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.head .back {
+  inset-block-start: .3125rem;
+  inset-inline-end: calc(100% + 1rem);
+  white-space: nowrap;
+}

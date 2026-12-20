@@ -1,47 +1,19 @@
 @import '../../shared/base.css';
 @import '../../shared/appearance.css';
 
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/instrument-serif.woff2') format('woff2');
-  font-display: swap;
-}
+@import './navigation.css';
 
 .page-nav, main {
   width: min(46rem, 100% - max(1.15rem, env(safe-area-inset-left)) - max(1.15rem, env(safe-area-inset-right)));
   margin-inline: auto;
 }
-.page-nav {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  min-height: 4rem;
-  padding-top: env(safe-area-inset-top);
-  border-bottom: 1px solid var(--rule);
-}
-.page-nav button { margin-left: auto; }
-.page-nav .back { color: var(--body); }
-.page-nav .back:hover { color: var(--text); }
-
 main { padding-bottom: max(3rem, env(safe-area-inset-bottom)); }
-h1 {
-  display: flex;
-  align-items: center;
-  gap: .24em;
-  margin: clamp(1.6rem, 4vw, 2.25rem) 0;
-  font: 400 clamp(2.7rem, 13vw, 4.25rem)/1 'Instrument Serif', Georgia, serif;
-  letter-spacing: -.035em;
-  color: var(--text);
-}
-h1 svg { flex: none; width: .66em; color: var(--accent); fill: currentColor; }
 nav {
   zoom: var(--text-size);
   container-type: inline-size;
 }
 nav :is(h2, h3, p, ul) { margin: 0; }
 nav ul { list-style: none; padding: 0; }
-nav li + li { border-top: 1px solid var(--rule); }
-nav li .entry { padding-block: clamp(1rem, 3cqw, 1.25rem); }
 .entry {
   display: grid;
   gap: .35rem 1rem;
@@ -61,11 +33,4 @@ nav li .entry { padding-block: clamp(1rem, 3cqw, 1.25rem); }
 .entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .entry:is(:hover, :focus-visible) :is(h2, h3) { color: var(--accent); }
 
-
-nav ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-nav li, nav li + li { border:1px solid var(--line); background:var(--face); border-radius:16px; }
-nav li .entry { height:100%; padding:clamp(16px,3cqw,24px); }
-nav li:has(.entry:is(:hover,:focus-visible)) { border-color:var(--edge); background:var(--hover); }
-/* An odd card out at the end takes the whole row rather than half of it. */
-nav li:last-child:nth-child(odd) { grid-column:1 / -1; }
-@container(max-width:36rem) { nav ul { grid-template-columns:1fr; gap:10px; } }
+.entry:is(:hover, :focus-visible) { background: var(--hover); }

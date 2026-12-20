@@ -12,3 +12,5 @@
 - /start's Chess key (alias `ch`) opens this page, the user's choice in December 2026; before, it opened Lichess practice and Chess.com, which the Play links here now do. The prompt finds the key by "chess" but no longer by "lichess", as it matches only the address a key opens.
 
 Chart windows use 7 days, 30 days or the most recent 100 games. Fetch monthly archives sequentially until both windows are covered, up to the existing four-month limit. The slider and pointer inspect individual games. The external puzzle has a separate reload and direct link.
+
+The scorecard and outcome strip use the same tally as the active chart window. Hide periods while there are no archives and preserve saved stats during a failed refresh.

@@ -24,3 +24,5 @@
 - **`content-visibility: auto`** is set on each lesson. Measuring anything inside a skipped lesson forces it to lay out, so main.js finds the lesson on screen by measuring the `section.lesson` elements, never their headings.
 
 The first visit offers Start Lesson 1 and the roadmap before the expandable guides. The Lessons sheet marks each checkpoint. Playback rate and replay act on each native recording independently.
+
+Today derives its active step and next action from the existing plan. Its review count can resolve asynchronously. The roadmap summarizes progress per level and centers the lesson being viewed.
