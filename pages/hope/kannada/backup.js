@@ -5,7 +5,7 @@
    reads one back in place of what this browser has, after saying what
    would replace what. The page then loads again from it. */
 
-import { LAST_LESSON, progress, readSnapshot, restore, snapshot, summary } from "./store.js";
+import { LAST_LESSON, progress, readSnapshot, resetProgress, restore, snapshot, summary } from "./store.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -37,6 +37,17 @@ export function initBackup() {
   });
 
   open.addEventListener("click", () => file.click());
+
+  document.getElementById("backup-reset").onclick = () => {
+    if (!confirm("Reset Kannada to Lesson 1? This clears completed lessons, daily activity and card reviews in this browser. Save a file first if you want to keep a copy.")) return;
+    if (!resetProgress()) {
+      status.textContent = "This browser couldn’t reset your progress.";
+      return;
+    }
+    history.replaceState(null, "", location.pathname);
+    scrollTo(0, 0);
+    location.reload();
+  };
 
   file.addEventListener("change", async () => {
     const [picked] = file.files;

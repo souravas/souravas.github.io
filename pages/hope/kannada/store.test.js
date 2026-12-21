@@ -12,6 +12,7 @@ Object.defineProperty(globalThis, 'localStorage', {
   value: {
     getItem: (key) => kept.get(key) ?? null,
     setItem: (key, value) => kept.set(key, String(value)),
+    removeItem: (key) => kept.delete(key),
   },
 })
 globalThis.addEventListener ??= () => {}
@@ -28,6 +29,13 @@ const byId = (...cards) => new Map(cards.map((c) => [c.id, c]))
 // Each test starts from progress of its own.
 const begin = (progress = {}) => store.restore({ v: 1, cards: {}, ...progress })
 beforeEach(() => begin())
+
+test('reset starts Kannada at lesson one and clears reviews and activity', () => {
+  begin({ lesson: 2, started: true, done: { 1: day }, cards: { [A.id]: [2, day] }, active: [day] })
+  assert.equal(store.resetProgress(), true)
+  assert.deepEqual(store.progress(), { v: 1, cards: {} })
+  assert.equal(kept.has('kannada'), false)
+})
 
 test('a card new to the review is due tomorrow, right or wrong', () => {
   store.schedule([{ card: A, correct: true }, { card: B, correct: false }])

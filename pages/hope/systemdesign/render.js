@@ -109,7 +109,9 @@ function renderLinks(courses, timeOf, heading) {
             <${heading}>${escapeHtml(title)}</${heading}>
             ${details.length ? `<p>${details.join(' · ')}</p>` : ''}
           </div>
+          ${path ? `<progress max="100" value="0" aria-label="${escapeHtml(title)}"></progress>` : ''}
         </a>
+        ${path ? `<button class="reset-progress" type="button" aria-label="Reset progress for ${escapeHtml(title)}" hidden>Reset progress</button>` : ''}
       </li>`
   }).join('\n')
 }

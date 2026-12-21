@@ -8,3 +8,5 @@
 - The Hope key in the Daily group on [/start](../../launchers/start/CLAUDE.md) opens this page. The `l` shortcut in Start's prompt opens Kannada directly.
 
 The directory reads saved places and Kannada completion locally. Activity counts distinct titles last visited in seven days and Kannada active days, not reading sessions.
+
+Reset progress on Continue removes just the displayed title from `learn-reading`. [shared/reading-progress.js](../../../shared/reading-progress.js) sends `readingreset` so Continue and the dashboard refresh in this tab. Other tabs receive the storage event. Continue then shows the next unfinished title or hides.

@@ -45,6 +45,7 @@ panel.innerHTML = `<header class="settings-head"><h2>Reading tools</h2><button c
   <div class="read-options">
     <button class="tool" id="pin-place">Bookmark section</button>
     <button class="tool" id="save-selection">Highlight selection</button>
+    <button class="tool" id="reset-reading">${code ? "Back to start" : "Reset progress"}</button>
   </div>
   <p id="mark-status" role="status"></p>
   <div class="read-options">

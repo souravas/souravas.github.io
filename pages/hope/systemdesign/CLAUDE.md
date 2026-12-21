@@ -20,6 +20,8 @@
 
 Course cards include a progress meter and Start, Continue or Read again based on the reader's saved percentage. Narrow cards show an arrow in place of the action text.
 
+Reset progress appears beside the meter for started and finished courses. Keep the button outside the course link. It clears the same saved position as Reset progress in the reader’s Tools and on Hope, preserving bookmarks and highlights.
+
 Expand diagram moves the original SVG to a viewport dialog so markers stay unique. Closing restores its natural dimensions. The source remains searchable only via rendered diagram labels.
 
 The expanded diagram accepts plus, minus and zero for zoom and fit. Keep keyboard panning on the focused diagram canvas.

@@ -26,3 +26,5 @@
 The first visit offers Start Lesson 1 and the roadmap before the expandable guides. The Lessons sheet marks each checkpoint. Playback rate and replay act on each native recording independently.
 
 Today derives its active step and next action from the existing plan. Its review count can resolve asynchronously. The roadmap summarizes progress per level and centers the lesson being viewed.
+
+Start here offers Reset progress beside the backup controls. After confirmation it clears the browser’s `kannada` record, including reviews and activity, and opens Lesson 1. Downloaded audio stays available.

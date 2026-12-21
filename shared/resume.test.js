@@ -4,27 +4,74 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
+import { resetReading } from "./reading-progress.js";
 
 const script = readFileSync(new URL("./resume.js", import.meta.url), "utf8");
 
 // Runs resume.js on a page with these cards, /hope's Continue if it has
 // one, and this saved as learn-reading.
 function run(saved, { cards = [], hub = false } = {}) {
-  const slots = cards.map((path) => ({ dataset: { read: path }, textContent: "" }));
+  const slots = cards.map((path) => {
+    const parts = { progress: {}, ".reset-progress": {} };
+    return {
+      dataset: { read: path }, textContent: "", parts,
+      classList: { toggle() {} },
+      closest: () => ({ querySelector: (name) => parts[name] }),
+    };
+  });
   const parts = { a: {}, h3: {}, p: {}, progress: {} };
   const group = { hidden: true, querySelector: (name) => parts[name] };
+  const listeners = {};
   runInNewContext(script, {
-    addEventListener() {},
+    addEventListener(name, callback) { listeners[name] = callback; },
     document: {
       querySelectorAll: () => slots,
       getElementById: () => (hub ? group : null),
     },
     localStorage: { getItem: (key) => (key === "learn-reading" ? saved : null) },
   });
-  return { read: slots.map(({ textContent }) => textContent), hidden: group.hidden, progress: parts.progress.value, href: parts.a.href, title: parts.h3.textContent, text: parts.p.textContent };
+  return {
+    refresh(next) { saved = next; listeners.readingreset(); },
+    slots, group, parts,
+    read: slots.map(({ textContent }) => textContent), hidden: group.hidden, progress: parts.progress.value,
+    href: parts.a.href, title: parts.h3.textContent, text: parts.p.textContent,
+  };
 }
 
 const place = (fields) => ({ title: "Talk", section: "2 › Asking", percent: 39, at: 1, ...fields });
+
+test("reset clears only the selected card and Continue falls back or disappears", (t) => {
+  const course = "/systemdesign/beginners/";
+  const book = "/books/talk/";
+  const finished = "/systemdesign/mastery/";
+  const initial = JSON.stringify({ [course]: place({ at: 2 }), [book]: place(), [finished]: place({ percent: 100 }) });
+  let saved = initial;
+  let confirmed = false;
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: {
+    getItem: () => saved,
+    setItem(key, value) { assert.equal(key, "learn-reading"); saved = value; },
+  } });
+  globalThis.confirm = () => confirmed;
+  t.after(() => { delete globalThis.localStorage; delete globalThis.confirm; });
+  const page = run(saved, { cards: [course, finished], hub: true });
+  assert.equal(page.href, course);
+  assert.equal(resetReading(course, "Beginners"), false);
+  assert.equal(saved, initial);
+  confirmed = true;
+  assert.equal(resetReading(course, "Beginners"), true);
+  page.refresh(saved);
+  const [first, second] = page.slots;
+  assert.equal(first.textContent, "");
+  assert.equal(first.parts.progress.value, 0);
+  assert.equal(first.parts[".reset-progress"].hidden, true);
+  assert.equal(second.textContent, " · Finished");
+  assert.equal(second.parts[".reset-progress"].hidden, false);
+  assert.equal(page.parts.a.href, book);
+  resetReading(book, "Talk");
+  page.refresh(saved);
+  assert.equal(page.group.hidden, true);
+  assert.deepEqual(JSON.parse(saved), { [finished]: place({ percent: 100 }) });
+});
 
 test("each card says how far it has been read", () => {
   const saved = JSON.stringify({

@@ -1,4 +1,5 @@
 import "../../../shared/theme-dialog.js";
+import { initProgressResets } from "../../../shared/reading-progress.js";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/hope" }).catch(() => {});
@@ -29,6 +30,8 @@ function dashboard() {
   activity.hidden = !(inProgress || week || days);
   activity.textContent = "Last 7 days · " + week + (week === 1 ? " title" : " titles") + " visited · Kannada on " + days + (days === 1 ? " day" : " days");
 }
+initProgressResets();
 dashboard();
+addEventListener("readingreset", dashboard);
 addEventListener("storage", dashboard);
 addEventListener("pageshow", dashboard);

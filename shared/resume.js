@@ -21,6 +21,10 @@
     for (const slot of document.querySelectorAll("[data-read]")) {
       const place = byPath.get(slot.dataset.read);
       slot.textContent = place ? ` · ${far(place)}` : "";
+      slot.classList.toggle("finished", place?.percent >= 100);
+      const card = slot.closest("li");
+      card.querySelector("progress").value = place?.percent ?? 0;
+      card.querySelector(".reset-progress").hidden = !place;
     }
 
     const group = document.getElementById("continue");
@@ -36,6 +40,7 @@
   }
 
   show();
+  addEventListener("readingreset", show);
   // Coming back from a book brings this page back as it was left.
   addEventListener("pageshow", (event) => {
     if (event.persisted) show();

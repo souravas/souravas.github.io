@@ -51,6 +51,16 @@ nav ul {
 }
 .entry[href^="http"]::after { content: '↗' / 'External site'; }
 .entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.reset-progress {
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--body);
+  padding: .5rem;
+  min-height: var(--control);
+  font: 520 .875rem/1.2 var(--font-sans);
+}
+.reset-progress:is(:hover, :focus-visible) { color: var(--accent); background: var(--hover); }
 .entry:is(:hover, :focus-visible) { border-color: var(--edge); background: var(--hover); }
 .entry:is(:hover, :focus-visible) :is(h2, h3),
 .entry:is(:hover, :focus-visible)::after,

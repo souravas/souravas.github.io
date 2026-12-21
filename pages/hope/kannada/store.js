@@ -35,6 +35,17 @@ const listeners = new Set();
 
 export const progress = () => state;
 
+export function resetProgress() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    return false;
+  }
+  state = fresh();
+  for (const listener of listeners) listener();
+  return true;
+}
+
 export function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));

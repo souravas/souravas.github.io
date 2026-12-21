@@ -1,4 +1,5 @@
 import { trackReading } from "./reading-tools.js";
+import { READING_KEY as KEY, resetReading } from "./reading-progress.js";
 import { initSearch } from "./document-search.js";
 
 /* ---------- How long the page is ----------
@@ -223,7 +224,6 @@ const now = { section: "", percent: 0 };
   const bar = document.querySelector(".bar");
   if (!bar) return;
   const places = [...document.querySelectorAll(".doc, .sec")];
-  const KEY = "learn-reading";
   const path = location.pathname.replace(/(?:index\.html)?$/, "").replace(/\/?$/, "/");
   const keeps = document.getElementById("percent") !== null;
   const kept = () => {
@@ -300,11 +300,37 @@ const now = { section: "", percent: 0 };
     again(stay);
   });
 
+  // A pending save or a cached tab must not put a reset title back in Continue.
+  let moved = false;
+  function startOver() {
+    moved = true;
+    clearTimeout(timer);
+    history.replaceState({ ...history.state, reading: null }, "", location.pathname + location.search);
+    scrollTo({ top: 0, behavior: "instant" });
+  }
+  const reset = document.getElementById("reset-reading");
+  reset.onclick = () => {
+    if (keeps && !resetReading(path, document.querySelector("h1").textContent)) return;
+    reset.closest("dialog").close();
+    startOver();
+  };
+  if (keeps) {
+    addEventListener("storage", (event) => {
+      if (event.key === KEY && event.oldValue && !kept()[path]) {
+        try {
+          if (JSON.parse(event.oldValue)?.[path]) startOver();
+        } catch {}
+      }
+    });
+    addEventListener("pageshow", (event) => {
+      if (event.persisted && history.state?.reading && !kept()[path]) startOver();
+    });
+  }
+
   const noted = history.state && "reading" in history.state;
   const last = keeps && !noted && !location.hash ? kept()[path] : null;
   const saved = noted ? history.state.reading : last?.percent < 100 ? last : null;
   if (!saved) return;
-  let moved = false;
   for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
     addEventListener(type, () => { moved = true; }, { once: true, passive: true });
   }

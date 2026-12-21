@@ -11,12 +11,18 @@ h1 svg { color: inherit; }
   border-radius: var(--panel-radius);
   margin-bottom: 12px;
 }
+.continue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: -.6rem -.5rem .25rem 0;
+}
 #continue-title {
   color: var(--accent);
   font: 12px/1.4 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: .12em;
-  margin-bottom: .5rem;
 }
 #continue .entry { grid-template-columns: 1fr auto; }
 #continue h3 { font-size: 1.5rem; }

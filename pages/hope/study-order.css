@@ -45,6 +45,20 @@ nav p { margin-top: .2rem; font-size: .94rem; }
 .steps progress { grid-column: 2 / -1; }
 nav progress { width: 100%; accent-color: var(--accent); }
 
+/* Keep Reset outside the link, beside the end of the meter. */
+nav li:has(> .course) { position: relative; }
+nav .reset-progress {
+  position: absolute;
+  bottom: .25rem;
+  right: .5rem;
+}
+nav .course:has(.read:not(:empty)) {
+  grid-template-rows: 1fr var(--control);
+  padding-bottom: .25rem;
+  row-gap: 0;
+}
+nav .course:has(.read:not(:empty)) progress { width: calc(100% - 7rem); }
+
 @container (min-width: 40rem) {
   /* Share the heading row and the four rows of the longer list. */
   .study-paths {
