@@ -35,6 +35,8 @@ const ood = {
 // Keep all reader routes available, including bookmarks into Mastery.
 export const COURSES = [mastery, beginners, patterns, ood]
 
+const HELLO_INTERVIEW = 'http://192.168.0.7:8765/'
+
 const HIGH_LEVEL = [
   beginners,
   {
@@ -44,8 +46,8 @@ const HIGH_LEVEL = [
   },
   {
     title: 'System Design Course',
-    provider: 'Hello Interview · Offline',
-    href: 'http://localhost:8765/1%20System%20Design/00%20System%20Design%20Course.html',
+    provider: 'Hello Interview',
+    href: `${HELLO_INTERVIEW}1%20System%20Design/00%20System%20Design%20Course.html`,
   },
   {
     title: 'System Design Mock Interviews',
@@ -59,14 +61,14 @@ const LOW_LEVEL = [
   ood,
   {
     title: 'Low-Level Design',
-    provider: 'Hello Interview · Offline',
-    href: 'http://localhost:8765/#low-level-design',
+    provider: 'Hello Interview',
+    href: `${HELLO_INTERVIEW}#low-level-design`,
   },
 ]
 
 const OTHERS = [
   mastery,
-  { title: 'Hello Interview', provider: 'Offline', href: 'http://localhost:8765/' },
+  { title: 'Hello Interview', href: HELLO_INTERVIEW },
   { title: 'AlgoMaster', href: 'https://algomaster.io/' },
   { title: 'System Design School', href: 'https://systemdesignschool.io/' },
 ]

@@ -2,7 +2,7 @@
 
 - [index.html](index.html), [study-order.css](../study-order.css) and [hub.js](hub.js) make the numbered course hub. In [render.js](render.js), `HIGH_LEVEL` and `LOW_LEVEL` form two columns that stack on narrow screens. Numbering continues across the two lists. `OTHERS` keeps Mastery and the three site homepages in a collapsed disclosure below the lists. `COURSES` independently keeps all four Markdown readers built, including Mastery. Old links to headings on the hub route carry their fragments to `/systemdesign/mastery/`.
 - The hub imports [groups.css](../groups.css), shared with /code and /courses. Only local readers show reading time and saved progress. The `description` in render.js supplies the reader’s meta tag only.
-- All **Hello Interview** links open Sourav's offline copy at `http://localhost:8765/` on their Windows PC, served by `C:\Users\sourav\Downloads\Learn\HelloInterview\_offline\serve.py` at login. Link directly to the system design course and low-level design section. These links require the local server.
+- All **Hello Interview** links use `HELLO_INTERVIEW` in [render.js](render.js) and require access to the local network. Keep the direct links to the system design course and low-level design section.
 - Each reader is built directly from one Markdown file. Keep the study content in those files. The reader's **Source Markdown** link downloads the complete original, including its YAML frontmatter. Each `#` heading starts a module, each `##` heading starts a topic, and deeper headings stay nested under that topic.
 
 | Reader route | Course source |
