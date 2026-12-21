@@ -35,7 +35,7 @@ const ood = {
 // Keep all reader routes available, including bookmarks into Mastery.
 export const COURSES = [mastery, beginners, patterns, ood]
 
-const HELLO_INTERVIEW = 'http://192.168.0.7:8765/'
+const HELLO_INTERVIEW = 'http://hope.local:8765/'
 
 const HIGH_LEVEL = [
   beginners,
