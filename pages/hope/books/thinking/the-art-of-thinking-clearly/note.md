@@ -7,7 +7,7 @@ summary: Ninety-nine short chapters on the systematic thinking errors behind bad
 
 # The book in brief
 
-*Rolf Dobelli, The Art of Thinking Clearly (English edition 2013, translated by Nicky Griffin; first published in German as Die Kunst des klaren Denkens, 2012). A chapter-by-chapter summary of the whole book, from the Introduction to the Epilogue, with the useful asides from its Note on Sources folded into the chapters they belong to. Everything in it is from the book; only the arrangement of the advice in "Putting it into practice" and one worked answer in chapter 63, marked as such, are this note's own.*
+*Rolf Dobelli, The Art of Thinking Clearly (English edition 2013, translated by Nicky Griffin; first published in German as Die Kunst des klaren Denkens, 2012). A chapter-by-chapter summary of the whole book, from the Introduction to the Epilogue, with the useful asides from its Note on Sources folded into the chapters they belong to. Everything in it is from the book, except the passages marked "Later research" and "Fact check"; the arrangement of the advice in "Putting it into practice" and one worked answer in chapter 63, marked as such, are also this note's own. The marked passages are not from the book. They were added to this note in December 2026, in Chapters 2, 3, 5, 8, 15, 21, 27, 28, 30, 32, 33, 40, 44, 46, 51, 53, 55, 56, 60, 62, 70, 72, 76, 78, 81, 85, 87, 91, 93, 94 and 99. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Rolf Dobelli, a Swiss novelist and entrepreneur, started this book as a private list. Having made some money from his novels, he wanted to stop himself making foolish decisions with it, so he began cataloguing the **cognitive errors** that psychologists had found: systematic deviations from rational thought that everyone makes, in predictable directions. The list grew into a weekly newspaper column in Germany, the Netherlands and Switzerland, talks to doctors, investors and executives, and finally this book of ninety-nine short chapters, each devoted to one error.
 
@@ -221,6 +221,8 @@ Wanting to lose weight, Taleb looked at athletes: joggers seemed scrawny and unh
 
 Harvard has many successful graduates, but that does not show it is a good school: it may simply recruit the brightest people. Dobelli found the teaching at the University of St. Gallen, a highly ranked European business school, mediocre twenty-five years earlier, yet many graduates did well, most probably because of rigorous selection. MBA schools advertise their graduates' later incomes to justify their fees, but people who take an MBA differ in many ways from those who do not, so the gap cannot be credited to the degree. The sources add Thomas Sowell's point that the proper comparison would be between people admitted to Harvard who went and those admitted who chose a lesser college, though such samples are too small to analyse, and a remark quoted in Jim Collins's *Good to Great* that the Marines do not so much instil values as recruit people who already share them. If you study further, do it for reasons other than a bigger salary.
 
+> **Later research.** Economists have since found a way to make this comparison, and it largely supports Dobelli. A [2011 study](https://www.nber.org/papers/w17159) compared the earnings of people who had applied to similarly selective American colleges. Going to a more selective one then made little or no difference on average, though it did help Black and Hispanic students and those whose parents had less education. At the very top there is more to it. A [later study](https://www.nber.org/papers/w31492) of applicants on waiting lists found that going to an Ivy League or similar college, rather than a leading public university, raised the chance of reaching the top 1 percent of earners by half.
+
 ## Happy people and self-help
 
 Asked why they are content, happy people often say you must see the glass as half full, as if they had chosen their outlook. Research, including Dan Gilbert's at Harvard, suggests cheerfulness is largely a stable personality trait; David Lykken and Auke Tellegen went so far as to say that trying to become happier is as pointless as trying to become taller. So the illusion can be about oneself. It turns harmful when born optimists write self-help books whose advice will not help most readers, a fact hidden because the unhappy do not write books about their failures.
@@ -243,6 +245,8 @@ In 1957 the Swedish opera singer Friedrich Jorgensen bought a tape recorder to r
 ## Patterns in markets and dice
 
 A friend of Dobelli's believed that multiplying the Dow's percentage change by the oil price's predicted gold's move two days later. It worked for a few weeks; then he bet ever larger sums and lost his savings. Psychologist Thomas Gilovich showed hundreds of people the sequence oxxxoxxxoxxoooxooxxoo and asked whether it was random; most insisted some rule must govern it. People struggle to accept that, say, a die can land on the same number four times running by chance. Gilovich, Robert Vallone and Amos Tversky's study of the "hot hand" in basketball, cited in the sources, upset many athletes and commentators by showing that apparent shooting streaks fit chance.
+
+> **Later research.** The "hot hand" is a poor example now. In 2018 Joshua Miller and Adam Sanjurjo [proved](https://doi.org/10.3982/ECTA14943) that the usual way of counting what follows a streak is biased against finding one. Once that is corrected, the conclusion of the original basketball study is reversed: its players did have hot streaks. The chapter's main point, that people see patterns in pure chance, does not depend on this case.
 
 ## The V1 rockets over London
 
@@ -297,6 +301,8 @@ Investors often refuse to sell a share because they have lost so much on it, anc
 ## The Concorde effect
 
 Britain and France kept pouring money into the supersonic Concorde long after both knew it would never pay, largely to avoid admitting defeat, which is why the fallacy is also called the **Concorde effect**. The United States prolonged the Vietnam War partly on the reasoning that it had already sacrificed too much to quit. In the sources Dobelli describes Hal Arkes and Catherine Blumer's classic study: people who had bought non-refundable tickets for a $100 ski trip to Michigan and a $50 trip to Wisconsin on the same day mostly chose Michigan, though told they preferred Wisconsin, because it had cost more. He also notes the odd finding that animals and young children do not seem to commit the fallacy; people learn it as they grow older.
+
+> **Later research.** Animals do seem to fall for it. In [matching experiments in 2018](https://pubmed.ncbi.nlm.nih.gov/30002252/), mice, rats and people all became less willing to give up waiting for a reward the longer they had already waited. The authors note that earlier reports on animals disagreed with one another, so the question is not closed, but this error may be older than human pride or the wish to look consistent.
 
 ## In practice
 
@@ -371,6 +377,8 @@ Business journalists suffer most. They form an easy theory ("Google succeeds bec
 ## The internet's echo chamber
 
 Online, we read sites that mirror our existing values, many sites tailor content to our interests and history so that divergent views vanish, and we end up in communities of the like-minded that strengthen our convictions further.
+
+> **Later research.** Echo chambers exist, but they are much rarer than this suggests. A [2022 review of the research](https://reutersinstitute.politics.ox.ac.uk/echo-chambers-filter-bubbles-and-polarisation-literature-review) by the Reuters Institute at Oxford found that most people get news from fairly varied sources. British studies put 6 to 8 percent of the public in politically partisan online echo chambers. Search engines and social media generally led people to slightly more varied news, not less. The people who do end up in echo chambers are mostly a strongly partisan few who choose them, which fits the chapter's point about confirmation bias.
 
 ## Murder your darlings
 
@@ -575,6 +583,8 @@ Hardly any big project finishes faster or cheaper than forecast; the Airbus A400
 
 Overconfidence is not driven by incentives; it is raw and innate. There is no opposite "underconfidence" effect to balance it. It is stronger in men than in women, and even self-described pessimists overrate themselves, only less. In the sources Dobelli adds that even predictions about one's own future actions are overconfident; that Roy Baumeister suggests overconfidence may have paid off for men in evolution; that some argue an inflated self-image benefits health; and that confidence has a place, as in an emergency doctor whose calm steadies everyone. He also cites Chabris and Simons's point that in the small communities where our brains evolved, confidence was a fair signal of ability, whereas among the many strangers we meet today it is a weak one.
 
+> **Fact check.** Underconfidence does exist. In [experiments published in 1999](https://pubmed.ncbi.nlm.nih.gov/10474208/), people rated themselves above average at things most people do well, but below average at things most people find hard. A [2008 review](https://pubmed.ncbi.nlm.nih.gov/18426301/) found the same split: on hard tasks people overestimate their own score yet think they did worse than others, and on easy tasks the reverse. The kind of overconfidence that opens this chapter, being too sure that an estimate is right, is the most persistent, so the advice to widen your ranges stands.
+
 ## In practice
 
 - Assume you know less than you think, and widen your estimates accordingly.
@@ -728,6 +738,8 @@ Dobelli's sister, building a house, has talked of nothing for two months but bat
 1. **Paralysis.** A supermarket offered tastings of 24 kinds of jelly (jam) with a discount on purchases; the next day it offered only six. It sold ten times as much on the second day, because with 24 options customers could not decide and bought nothing. Repeated with other products, the result was always the same.
 2. **Worse decisions.** Asked what matters in a partner, young people list intelligence, manners, warmth, listening, humour and looks. In the past a young man in an average village chose among perhaps twenty girls he had grown up with, knowing them and their families, and decided on several well-known qualities. With millions of options online, the stress is so great that, research shows, the male brain reduces the choice to a single criterion: physical attractiveness, with familiar consequences.
 3. **Discontent.** Among two hundred options you can never be sure you chose right, so the more choice you have, the less sure and the less satisfied you are afterwards.
+
+> **Fact check.** The results were not always the same. A [2010 review](https://doi.org/10.1086/651235) combined 50 experiments with 5,036 people and found that, on average, having more options made practically no difference: some studies found harm and others found a benefit. A [2015 review](https://doi.org/10.1016/j.jcps.2014.08.002) showed when too much choice does hurt: when the options are complex, the decision is hard, people are unsure what they like, or they want to decide with little effort. That supports the advice below to settle what you want first. It does not show that fewer options are better in general.
 
 The sources add that making decisions drains the energy later needed to restrain impulses; that people value autonomy but dislike making highly consequential decisions; that job-seekers who hunt for the "best" job end up less satisfied; and Baumeister's point that letting people believe they have some choice is a powerful way to win compliance.
 
@@ -903,6 +915,8 @@ The same friend sells property part time. When a buyer hesitates, she calls to s
 - **Sales tactics.** "While stocks last", "today only", and gallery owners' red "sold" dots under most paintings make the remaining works seem rare and urgent. We collect stamps the post office no longer accepts, coins banks will not take and vintage cars no longer allowed on the road, purely because they are scarce.
 - **The posters.** Students ranked ten posters, being promised one to keep. Five minutes later they were told their third favourite was no longer available, and asked to rank them again; the unavailable poster now came first. This is **reactance**: when an option is taken away, we find it more attractive, as an act of defiance. It is also called the **Romeo and Juliet effect**, since forbidden love knows no bounds. It need not be romantic: Dobelli notes that US student parties, where alcohol is banned under 21, are full of desperately drunk teenagers, which he does not see in Europe, where the limit is eighteen. (The sources add that the poster result holds for music records too.)
 
+> **Fact check.** The last two examples in this list do not hold up. When researchers [repeated the study](https://doi.org/10.1027/1864-9335/a000181) that gave the Romeo and Juliet effect its name, in 2014, they found no sign that parents' interference deepens a couple's love. Nor is heavy teenage drinking an American speciality. A [comparison of school surveys from 2003](https://ojp.gov/ncjrs/virtual-library/abstracts/youth-drinking-rates-and-problems-comparison-european-countries-and) found that young Europeans drank more than young Americans and had more problematic drinking patterns.
+
 ## In practice
 
 - Judge things only on price and benefit, ignoring how fast they are selling or who else is interested.
@@ -925,6 +939,8 @@ A migraine can signal a viral infection or a brain tumour, but infections are fa
 ## Business plans and Buffett
 
 People in business rarely get such training. Dobelli catches himself thinking a brilliant entrepreneur could be the next Google, until he recalls that only about 20 percent of firms survive five years, and the chance of one becoming a global corporation is almost nil. Warren Buffett explained his avoidance of biotech companies by asking how many of them reach revenues of several hundred million dollars: almost none; most hover in the middle. That is base-rate thinking. Survivorship bias ([[#1. Why You Should Visit Cemeteries: Survivorship Bias|chapter 1]]) feeds the neglect: we see the successes and not the unreported failures.
+
+> **Fact check.** The survival figure is too low, at least for the United States. Of new American businesses with employees, [48.9 percent lasted five years](https://advocacy.sba.gov/wp-content/uploads/2023/03/Frequently-Asked-Questions-About-Small-Business-March-2023-508c.pdf) on average between 1994 and 2020, and about a third lasted ten. The chance of becoming the next Google is still close to nil, but plain survival is nearer a coin toss than one in five.
 
 ## The blind wine tasting
 
@@ -980,8 +996,10 @@ Asked when Abraham Lincoln was born, you might reason that he was president duri
 
 - **Social Security numbers.** A professor put a bottle of wine on the table and had students write the last two digits of their Social Security numbers and say whether they would pay that amount for it. In the auction, students with high numbers bid nearly twice as much as those with low ones.
 - **The wheel of fortune.** Amos Tversky had people spin a wheel and then estimate the number of United Nations member states; those who spun high numbers guessed highest.
-- **Attila.** Edward Russo and Paul Shoemaker asked students the year of Attila the Hun's crushing defeat in Europe after having them note digits of their phone numbers; higher numbers produced later years. (The answer is 453.)
+- **Attila.** Edward Russo and Paul Shoemaker asked students the year of Attila the Hun's crushing defeat in Europe after having them note digits of their phone numbers; higher numbers produced later years. (Attila's demise, Dobelli adds, came in 453.)
 - **House values.** Students and professional estate agents toured a house and estimated its value after seeing a randomly generated listing price. Both groups were swayed by it. The more uncertain a thing's value (property, shares, art), the more even experts are anchored.
+
+> **Later research.** The Social Security experiment has not repeated well. When economists [tried the same method](https://doi.org/10.1257/mic.4.2.131) in 2012 with ordinary goods, the random number had only a very weak effect on what people would pay, and with simple gambles it had none. A [2022 study](https://pubmed.ncbi.nlm.nih.gov/34986164/) found that anchors clearly moved prices when the question was hypothetical, but not when people were really buying. This concerns prices for things we might buy, not the other examples in the list.
 
 ## Anchors in commerce and grading
 
@@ -1033,6 +1051,8 @@ Rate how you feel today from 1 to 10. What would raise you to a 10? A Caribbean 
 
 To convince someone, stress the losses they will avoid rather than the gains they will make. In a breast self-examination campaign, one leaflet said women who examine themselves have a better chance of finding a tumour early, when it is more treatable; another said women who do not examine themselves have a lower chance of finding it early. The second, framed as a loss, produced significantly more awareness and self-examination. (In the sources Dobelli notes that more recent studies show less clear-cut results.) A home-insulation firm will sell more by telling customers how much they lose without insulation than how much they would save with it, though the amount is the same.
 
+> **Later research.** Both parts of this example have weakened. A [2012 review](https://pubmed.ncbi.nlm.nih.gov/21993844/) of 94 studies found no advantage for either wording in messages that encourage people to look for illness, and a small advantage for stressing the *gains* in messages about preventing it. The self-examination itself has also disappointed. In a [trial of 266,064 women in Shanghai](https://pubmed.ncbi.nlm.nih.gov/12359854/), half were carefully taught to do it. After about ten years there were 135 deaths from breast cancer among them and 131 among the rest, and the taught group had more harmless lumps diagnosed.
+
 ## Paper losses and cautious employees
 
 Investors ignore paper losses because an unrealised loss hurts less than a realised one, so they hold on even when recovery is unlikely and further decline probable. A multimillionaire Dobelli met was badly upset at losing a $100 bill, though his portfolio swung by more than that every second. In big companies, management gurus urge staff to be bold and entrepreneurial, but employees are rationally risk averse: a risk brings at best a bonus and at worst the sack, and protecting one's career outweighs any reward. When employees do take big risks, it is often when they can hide behind group decisions (see [[#33. Why Teams Are Lazy: Social Loafing|chapter 33]]).
@@ -1067,6 +1087,8 @@ The idea that teams achieve more than individuals may come from Japan: thirty ye
 ## Diffusion of responsibility and risky shift
 
 In groups we also hold back on accountability: nobody wants the blame for a group's bad decision, as seen at the Nuremberg trials and, less dramatically, on any board or management team. This is **diffusion of responsibility**. For the same reason, groups take bigger risks than their members would alone, since each assumes he will not be blamed alone if it goes wrong: the **risky shift**. It is especially dangerous among corporate and pension-fund strategists with billions at stake, or defence officials deciding on nuclear weapons.
+
+> **Fact check.** Groups do not always become bolder. Later studies found that discussion can also make a group more cautious. What it does is push people [further in the direction they already leaned](https://www.chicagobooth.edu/review/one-reason-groups-fail-polarization), which is now called group polarisation. A board inclined to gamble will probably gamble more after talking it over, and a timid one will become more timid. The question below about taking the risk alone is still a good one, but it catches only half of the problem.
 
 ## In practice
 
@@ -1262,6 +1284,8 @@ Experts face few consequences. A lucky hit brings publicity, consulting work and
 
 Some things are fairly predictable: Dobelli roughly knows what he will weigh in a year. But the more complex the system and the longer the horizon, the blurrier the view. Global warming, oil prices and exchange rates are almost impossible to foresee, and inventions are entirely unpredictable, since if we knew what we would invent, we would already have invented it.
 
+> **Fact check.** Global warming does not belong in this list. When researchers [checked climate models published between 1970 and 2007](https://www.giss.nasa.gov/pubs/abs/ha08910q.html) against what then happened, most had predicted the rise in temperature well, especially once actual emissions and other influences were taken into account. Experts can also do better than the chapter allows. In [forecasting tournaments](https://pubmed.ncbi.nlm.nih.gov/25987508/) run later, in which Tetlock took part, a small group of "superforecasters" stayed accurate over hundreds of questions about world events. They were partly found and partly trained, which supports the advice to ask for a track record.
+
 ## In practice
 
 - Meet every prediction with a smile and two questions: what incentive does the forecaster have, and what is his track record?
@@ -1370,6 +1394,8 @@ The law reflects the same moral distortion: active euthanasia is a crime even at
 - Failing to insulate your house feels more acceptable than burning the fuel you saved for fun.
 - Not declaring income feels less immoral than forging tax documents, though the state loses either way.
 
+> **Fact check.** It is not true of every vaccine that an immune person cannot infect anyone. In a [2014 experiment](https://pubmed.ncbi.nlm.nih.gov/24277828/), baboons given the modern whooping cough vaccine were protected from severe illness, but they still caught the infection and passed it on. How far a vaccine protects other people differs from one to the next. The case for vaccinating the child, which is what the chapter argues from, is not affected.
+
 ## Not the opposite of action bias
 
 The action bias ([[#43. Why Watching and Waiting Is Torture: Action Bias|chapter 43]]) appears when a situation is fuzzy or contradictory and we cover the uncertainty with pointless activity. The omission bias appears when a situation is clear: we know action could prevent a future misfortune, but that knowledge does not move us as it should. It is very hard to spot, because action is more visible than inaction. The 1960s student movements had a slogan for it: if you are not part of the solution, you are part of the problem.
@@ -1419,6 +1445,8 @@ Harvard psychologist Dan Gilbert found that lottery winners' extra happiness fad
 ## Bad events fade too
 
 We also overestimate the duration and intensity of grief from negative events such as a spinal injury or the loss of a friend. When a relationship ends, people are sure they will never be happy again, yet after about three months they are dating again. The sources add that big life dramas have little long-term effect on happiness, that life satisfaction is very stable over time, and Lykken and Tellegen's finding that status, education, income, marriage and religion together explain no more than about 3 percent of the differences in people's well-being, much of the rest being genetic.
+
+> **Later research.** We adapt less than this chapter says. A [2020 study of Swedish lottery players](https://doi.org/10.1093/restud/rdaa006) found that people who won large prizes were more satisfied with their lives for over ten years, with no sign of fading, though their day-to-day happiness changed much less. That also sits badly with the remark in [[#84. Why Money Is Not Naked: House-Money Effect|chapter 84]] that many winners end up worse off. For bad events, [two long surveys](https://pubmed.ncbi.nlm.nih.gov/17469954/) followed people before and after a lasting disability. Their happiness dropped by a moderate to large amount and recovered little over the following years. Lykken himself later called the comparison in [[#2. Does Harvard Make You Smarter?: Swimmer's Body Illusion|chapter 2]], between trying to be happier and trying to be taller, [mistaken](https://www.bps.org.uk/psychologist/happiness-stuck-what-youve-got).
 
 ## Three rules for better choices
 
@@ -1562,6 +1590,8 @@ Would you prefer $1,000 in a year or $1,100 in thirteen months? Most wait the ex
 
 The pull of immediacy is a remnant of our animal past. Rats can never be trained to give up one piece of cheese today for two tomorrow; squirrels store food, but by pure instinct, not impulse control. In Walter Mischel's 1960s experiment, four-year-olds were given a marshmallow and told they would get a second if they waited a few minutes; very few could wait. Mischel later found that the ability to delay gratification reliably predicted later career success. With age and self-control we wait more easily (thirteen months instead of twelve for an extra $100), but an immediate reward must be very large for us to forgo it, which is why banks can charge exorbitant interest on credit cards and short-term personal loans.
 
+> **Later research.** The marshmallow test predicts much less than was thought. A [2018 study](https://pubmed.ncbi.nlm.nih.gov/29799765/) found a link with school achievement at fifteen only half as strong as in the original, and weaker by another two-thirds once family background and early ability were allowed for. [Others](https://pubmed.ncbi.nlm.nih.gov/31850833/) dispute how big the gap between the two studies really is. But when the same children were [followed up at 26](https://pubmed.ncbi.nlm.nih.gov/39073534/), the test did not reliably predict achievement, health or behaviour. Rats, for their part, can learn some patience: [after weeks of waiting for their food](https://pubmed.ncbi.nlm.nih.gov/32642864/), they more often chose a larger, later reward over a small one now.
+
 ## In practice
 
 - When choosing between something now and more later, imagine both options pushed a year into the future, and choose consistently.
@@ -1609,6 +1639,8 @@ You have prepared a career-deciding presentation to the chief executive for week
 
 Roy Baumeister and Jean Twenge covered a table with hundreds of cheap items (tennis balls, candles, T-shirts, chewing gum, Coke cans) and split students into "deciders", who chose between random pairs believing their choices would decide which item they took home, and "non-deciders", who merely wrote their thoughts on each item. Then each student held a hand in ice-cold water as long as possible, a classic test of willpower. The deciders pulled out much sooner: deciding had drained their willpower, as many other experiments have confirmed. Anyone who has configured a laptop online or planned a long trip (flights, hotels, activities, restaurants, weather) knows the exhaustion that follows.
 
+> **Later research.** The idea of willpower as a battery has not held up well. When [23 laboratories](https://pubmed.ncbi.nlm.nih.gov/27474142/) ran the same test in 2016, the average effect was too small to tell apart from zero, and [36 laboratories](https://pubmed.ncbi.nlm.nih.gov/34520296/) found none in their planned analysis in 2021. A [12-laboratory study](https://pubmed.ncbi.nlm.nih.gov/34113424/) did find one, but a small one. The part about blood sugar is weaker still: a [2016 review](https://pubmed.ncbi.nlm.nih.gov/27485134/) advised drawing no conclusions from it. The same doubts apply to the cookies and radishes in [[#85. Why New Year's Resolutions Don't Work: Procrastination|chapter 85]]. People do get tired, but these experiments are poor evidence that deciding uses up a store of willpower.
+
 ## Why it is dangerous, and how IKEA uses it
 
 Tired of deciding, consumers become more open to advertising and impulse purchases, and decision-makers more open to seduction. Willpower recharges with a break, relaxation and food; it collapses when blood sugar is low. IKEA knows its maze of showrooms and warehouse shelves exhausts shoppers, so it puts its restaurants in the middle of the stores, sacrificing some margin so you can top up your blood sugar before resuming the hunt for candlesticks. The sources add that supermarkets place gum and sweets at the checkout, the finishing line of a decision marathon.
@@ -1616,6 +1648,8 @@ Tired of deciding, consumers become more open to advertising and impulse purchas
 ## The Israeli parole judges
 
 Four prisoners in an Israeli jail sought early release: at 8:50 a.m. an Arab serving thirty months for fraud; at 1:27 p.m. a Jew serving sixteen months for assault; at 3:10 p.m. a Jew serving sixteen months for assault; at 4:35 p.m. an Arab serving thirty months for fraud. The first two were granted, the last two refused. What mattered was not the prisoners' background or crime but the judges' fatigue: early in a session, with blood sugar up from breakfast or lunch, they could face the risk of a release; later they took the easy option, the status quo. A study of hundreds of rulings found that within a session the share of favourable decisions falls from 65 percent to almost zero, and returns to 65 percent after a break.
+
+> **Later research.** The cause of this pattern is disputed. [Critics](https://pubmed.ncbi.nlm.nih.gov/21987788/) replied in the same year as the study that the cases were not in random order: prisoners without a lawyer usually came last in a session, and they are less likely to succeed. A [later simulation](https://doi.org/10.1017/S1930297500004812) showed that a judge who is not tired at all, but avoids starting a long case just before a break, would produce much the same curve. The authors stand by their finding, but it is not firm proof that hungry judges are harsher.
 
 ## In practice
 
@@ -1658,6 +1692,8 @@ Fifty people ride a bus. If the heaviest man in America boards, the average weig
 
 The average UV exposure on a June day is harmless, but a summer in a dark office followed by a week lying unprotected in the Barbados sun will burn you, though your summer average is no higher than someone who was regularly outdoors. A glass of red wine every evening is fine, often recommended by doctors; no alcohol all year and the whole year's ration, some sixty bottles, on New Year's Eve is not, though the average is the same.
 
+> **Later research.** The daily glass of wine is no longer thought of as harmless. A [2023 review of 107 studies](https://pubmed.ncbi.nlm.nih.gov/37000449/) with 4.8 million people found that light drinkers do not live significantly longer than people who have never drunk, once flaws in the older studies are corrected. In the same year the [World Health Organization](https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health) said that no amount can be called safe, because alcohol can cause cancer and no harmless level is known. It also said that the less you drink, the lower the risk. Dobelli's point about averages still holds: sixty bottles in one night is far worse.
+
 ## Power laws
 
 In more and more areas we see the Bill Gates phenomenon. There is no average website: a handful (the *New York Times*, Facebook, Google) take most visits and countless others get few. This is a **power law**. Cities follow one: one city, Tokyo, has more than thirty million people, eleven have twenty to thirty million, fifteen have ten to twenty million, forty-eight have five to ten million, and thousands have one to five million. A few extremes dominate, and the average is worthless. The same goes for the average company size, city population, war (in deaths or length), daily move in the Dow, construction cost overrun, book sales, hurricane damage, banker's bonus, marketing campaign's success, iPhone app downloads and actor's income. Since a handful of actors earn over $10 million a year while thousands barely scrape by, you would hopefully not encourage your child into acting because the average pay is decent.
@@ -1681,6 +1717,8 @@ Does money always motivate? Often it does the opposite. **Motivation crowding** 
 - **Late fees at nurseries.** Day-care centres everywhere struggle with parents who collect children after closing time, leaving staff no choice but to wait. Many introduced late fees, and lateness rose: the fee turned a personal relationship into a monetary one and in effect licensed lateness. (A draconian fine of $500 an hour might work, as might $1 million per villager, but that is not the point: small payments crowd out other motives.)
 
 The sources add a study in which students who collect charity donations door to door, earning social approval for it, collected 36 percent less when offered 1 percent of the takings, and a caveat: in some settings pay for performance can increase people's sense of autonomy and enjoyment.
+
+> **Later research.** Money crowds out goodwill sometimes, not as a rule. A [2014 review](https://pubmed.ncbi.nlm.nih.gov/24491020/) of forty years of studies, covering more than 212,000 people, found that rewards and inner motivation can work side by side. Rewards did more for how much people did, and inner motivation more for how well they did it. The crowding out was real, but strongest when pay was tied directly to performance. Even with giving blood, a clear case of goodwill, a [field experiment in Argentina](https://pubmed.ncbi.nlm.nih.gov/24331901/) found that larger rewards brought in more donors, with no loss in the safety of the blood.
 
 ## Where bonuses fit and where they do not
 
@@ -1782,6 +1820,8 @@ Groups use effort justification to bind members, through initiation rites: gangs
 
 A mild form is the **IKEA effect**: furniture we assemble ourselves seems worth more than expensive designer pieces, and hand-knitted socks are hard to throw away however worn. Managers who spent weeks on a strategy proposal cannot judge it objectively, nor can designers, copywriters and product developers who labour over their work. When instant cake mixes appeared in the 1950s, housewives disliked them because they made baking too easy; manufacturers made preparation slightly harder (adding an egg yourself), which raised the sense of achievement and the products' appeal.
 
+> **Fact check.** The cake-mix story is mostly a [marketing legend](https://www.snopes.com/business/genius/cakemix.asp). Sales did not flop at the start: they doubled between 1947 and 1953 and levelled off only later. Whether to leave out the dried egg was argued over from the beginning, and fresh eggs simply made a better cake. A consultant did tell one manufacturer in the 1950s that baking felt too easy, but the food historian Laura Shapiro judges that his part in the success of the mixes is unclear.
+
 ## In practice
 
 - Whenever you have invested heavily in something, step back and judge only the result.
@@ -1825,9 +1865,13 @@ To escape analysts' tyranny, some companies began publishing their own forecasts
 
 Expectations can also do good. In 1965 the psychologist Robert Rosenthal told teachers of a (fake) new test that identified "bloomers", pupils about to make an intellectual leap; 20 percent of pupils were picked at random and labelled as such. A year later, they had gained much more in IQ than a control group. This is the **Rosenthal effect** or **Pygmalion effect**. Unlike executives deliberately managing to expectations, the teachers acted unconsciously, probably giving the "bloomers" more time, and they credited them not only with better grades but with better personalities.
 
+> **Later research.** The effect is real but usually small. A [2005 review](https://pubmed.ncbi.nlm.nih.gov/15869379/) of 35 years of research concluded that teachers' expectations do shape pupils a little, that the effect tends to fade rather than build up, and that it is still unclear whether it changes intelligence at all. Teachers' expectations often come true because they were accurate in the first place. The effect may be stronger for pupils from groups that face prejudice.
+
 ## The placebo effect
 
 Our own expectations matter too. The **placebo effect**, in which treatments unlikely to help do help, appears in about a third of patients. How it works is poorly understood, except that expectations change the brain's biochemistry and so the whole body. Alzheimer's patients do not benefit, because the disease damages the brain region that handles expectations.
+
+> **Fact check.** The figure of a third goes back to a paper from 1955. When it was [re-examined in 1997](https://pubmed.ncbi.nlm.nih.gov/9449934/), the improvements in the trials it used could be explained in other ways, such as people getting better by themselves or regression to the mean, the error in [[#19. The Dubious Efficacy of Doctors, Consultants, and Psychotherapists: Regression to Mean|chapter 19]]. Trials that compare a placebo with no treatment are the fair test. A [large review](https://pubmed.ncbi.nlm.nih.gov/20091554/) of them found no important effects in general, but a possible benefit for what patients report themselves, above all pain and nausea.
 
 ## In practice
 
@@ -2033,6 +2077,8 @@ In the Second World War every nation made propaganda films to fill citizens, esp
 
 The best explanation is that the memory of the source fades faster than the memory of the argument. You soon forget the message came from a propaganda department, while the message itself (war is necessary and noble) fades slowly or persists. So information from untrustworthy sources gains credibility with time, as the discrediting label melts away. US election campaigns are full of attack advertisements; by law each must name its sponsor, but studies show the sleeper effect works anyway, especially on undecided voters: the sponsor is forgotten and the accusations stick. It also explains why advertising works on intelligent people: weeks later, you may not remember whether a fact came from a well-researched article or a tacky advertorial. The sources add that beliefs picked up from fiction also merge into real-world knowledge, increasingly over time.
 
+> **Fact check.** The effect is real, but it needs particular conditions. The [2004 review](https://pubmed.ncbi.nlm.nih.gov/14717653/) listed in the book's own sources found that messages gained force over time when both the arguments and the reason to distrust them had made a strong impression at first. The gain was larger when people learned of the untrustworthy source *after* the message, and when they were able and willing to think about it. So propaganda does not grow stronger as a matter of course.
+
 ## In practice
 
 - Refuse unsolicited advice, even well-meant, to limit manipulation.
@@ -2082,9 +2128,13 @@ In science the bias becomes toxic. Researchers aim to publish in the most presti
 
 Start-ups are at risk too. Guy Kawasaki, Apple's "chief evangelist" for four years and now a venture capitalist, says A-players hire people better than themselves, while B-players hire C-players to feel superior, and C-players hire D-players; hire B-players and you get what Steve Jobs called the bozo explosion, sliding all the way to Z-players. Such people show the **Dunning-Kruger effect**: the incompetent are good at not seeing their incompetence, suffer from illusory superiority and make still more errors, a vicious cycle that drains an organisation's talent.
 
+> **Later research.** The usual explanation of the Dunning-Kruger effect is in doubt. The pattern itself is easy to find: the weakest performers overrate their results the most. But a [2022 study](https://pubmed.ncbi.nlm.nih.gov/36483762/) that measured people's insight directly found that poor performers were *less* confident than good ones, as they should be, and that the pattern came overwhelmingly from the scores themselves. It does not show that incompetent people are blind to their incompetence.
+
 ## Newton and Barrow
 
 When plague closed his university in 1666 and 1667, the twenty-five-year-old Isaac Newton showed his professor, Isaac Barrow, his private research. Barrow promptly gave up his professorship and became Newton's student. When did a professor last give up his post for a better candidate, or a chief executive clear his desk on finding one of his twenty thousand employees could do the job better?
+
+> **Fact check.** The story is prettier than the history. Barrow did not resign at once: he left his chair [in 1669](https://mathshistory.st-andrews.ac.uk/Biographies/Barrow/), and within a year he was a royal chaplain. He did favour Newton as his successor, but he did not become Newton's student. If anything it was the other way round, since Newton had attended Barrow's lectures.
 
 ## In practice
 
@@ -2174,6 +2224,8 @@ Does knowing something in one field help in another? Much less than we assume. *
 
 Lecturing at a medical conference on base-rate neglect, Dobelli used a medical example: in a forty-year-old with stabbing chest pain, stress is far commoner than heart trouble, so test for it first. The doctors grasped it at once, but most faltered when he switched to an economic example. Investors are the reverse: financial examples land immediately, biological ones lose them.
 
+> **Fact check.** Do not use this example as medical advice. Harmless causes of chest pain are indeed commoner, but doctors check the heart first because a missed heart attack can kill. [American guidelines](https://www.aafp.org/pubs/afp/issues/2023/0200/practice-guidelines-chest-pain-evaluation.html) say that a patient with chest pain should have a heart tracing (ECG) within 10 minutes of arriving at a clinic or emergency department. A base rate tells you what is likely. What to test first also depends on what a mistake would cost.
+
 ## Markowitz's portfolio and other cases
 
 Harry Markowitz won the 1990 Nobel Prize in economics for his theory of **portfolio selection**, which finds the best mix of investments given risk and return. For his own savings he simply split them half in shares and half in bonds. (The sources quote his explanation: rather than compute an efficient frontier, he pictured his regret if markets soared without him or crashed with him fully invested, and split his contributions evenly to minimise future regret.) Other cases:
@@ -2183,6 +2235,8 @@ Harry Markowitz won the 1990 Nobel Prize in economics for his theory of **portfo
 - A software company hires a star consumer-goods salesman who cannot transfer his skill from products to services; a presenter brilliant with small groups flops in front of a hundred; a gifted marketer promoted to chief executive turns out to lack strategic creativity.
 - Executives charismatic at work are hopeless at home; doctors, the prophets of health, smoke heavily; police officers are twice as violent at home as civilians (two to four times, per the study in the sources); literary critics' novels get the worst reviews; and couples therapists' marriages are often shakier than their clients'.
 - The mathematician Persi Diaconis, torn between staying at Stanford and moving to Harvard, was told by a friend that, as a leading decision theorist, he should list costs and benefits and estimate his expected utility; he blurted out that this was serious.
+
+> **Fact check.** The jab at doctors is out of date in some countries. In the United States, [2.3 percent of physicians](https://pubmed.ncbi.nlm.nih.gov/20937670/) smoked in 2006 and 2007, the lowest rate of all the health professions surveyed. Worldwide the picture is less flattering: a [2021 review of 246 studies](https://pubmed.ncbi.nlm.nih.gov/34948936/) put the figure at 21 percent, falling over time.
 
 The sources add Taleb's aphorisms about a businessman who has a porter carry his bags and then lifts weights in the gym, and about friends who throw away salmon skin at a French lunch but eat it at a sushi dinner. Dobelli links the effect to the brain's modular structure: skilled hands do not make for quick feet.
 
@@ -2243,6 +2297,8 @@ Surely some memories are accurate, like the moment you met your partner or where
 ## Eyewitnesses
 
 Assume that half of what you remember is wrong. Faith in memory can be harmless or lethal, as with eyewitness testimony and police line-ups: trusting them without further investigation is reckless, however certain the witness. The sources add that in 1902 the Berlin criminologist Franz von Liszt showed that even the best courtroom witnesses get at least a quarter of the facts wrong.
+
+> **Later research.** Memory loses a great deal, but what is left is better than this. In a [2020 study](https://pubmed.ncbi.nlm.nih.gov/33226299/), people described real events they had been through days to years earlier, and 93 to 95 percent of the details they gave were correct, though they had forgotten many others. An eyewitness's certainty is not worthless either. A [2017 review](https://pubmed.ncbi.nlm.nih.gov/28395650/) found that a confident identification is usually right when it is the witness's first, made at once and from a fair line-up. When the line-up is unfair, even a very sure witness can be badly wrong. So the warning still stands for the way many identifications are made.
 
 ## In practice
 
@@ -2318,6 +2374,8 @@ Faced with a wine list of obscure names (Irouléguy, Hárslevelű, Susumaniello)
 ## Nudges: insurance and organ donation
 
 In *Nudge*, economist Richard Thaler and law professor Cass Sunstein show how governments can steer citizens without restricting their freedom, by offering a few options including a default for the undecided. New Jersey and Pennsylvania both offered drivers two car-insurance policies: a cheaper one that waived some rights to compensation after an accident, and a pricier one that did not. New Jersey made the cheaper policy the default and most people took it; Pennsylvania made the dearer one the default and it became the bestseller, though drivers in the two states can hardly differ much in what they want covered or will pay. Organ donors are scarce, with only about 40 percent of people opting in. When Eric Johnson and Dan Goldstein made donation the default, so that people had to opt out actively, participation rose from 40 to over 80 percent.
+
+> **Fact check.** The rise from 40 to over 80 percent was in an experiment: people were asked what they would choose, and no organs were donated. Real donation depends on more than the form. A [comparison of 35 countries](https://pubmed.ncbi.nlm.nih.gov/31010718/) using figures for 2016 found no significant difference between those where people must opt out and those where they must opt in, either in donors after death or in transplants. A default changes what is on record more easily than what finally happens.
 
 ## Status quo and loss aversion
 
@@ -2423,6 +2481,8 @@ Beyond food and breaks, you need tricks:
 2. **Set deadlines.** Dan Ariely found deadlines set by outside authorities (a teacher, the tax office) work best. Self-imposed ones work only if the task is broken into steps, each with its own due date, which is why vague New Year's resolutions fail.
 3. **Combine them.** Dobelli's neighbour wrote her doctoral thesis in three months: she rented a tiny room with no phone or internet, set three deadlines, one per part, told everyone about them and even printed them on the back of her business cards, turning private deadlines into public commitments, and recharged at lunch and in the evenings by reading fashion magazines and sleeping a lot.
 
+> **Later research.** The deadline study has not repeated. When [other researchers](https://doi.org/10.1177/09567976261460772) ran one of its experiments again with adults at a large American university, in a paper published in 2026, changing the deadlines made almost no difference to how well people did. Evenly spaced deadlines set by someone else, the best kind in the original, did not stand out. Deadlines may still suit you, but this study is no longer good evidence that outside ones work best.
+
 ## In practice
 
 - Break a big task into parts, each with its own deadline.
@@ -2470,9 +2530,13 @@ For eighteen years the US media were barred from showing photos of fallen soldie
 
 Over a hundred thousand years of depending on groups, we developed a strong sense of what others think and feel, the **theory of mind**. In the **ultimatum game**, you get $100 to split with a stranger; if they accept your offer, it is divided that way; if they refuse, neither gets anything. Logically you should offer a dollar, since something beats nothing. But when economists ran the game in the 1980s, people offered 30 to 50 percent, and anything under 30 percent was considered unfair: we empathise with the other player. Put the players in separate rooms, so they cannot see each other, and the other becomes an abstraction; offers fall on average below 20 percent.
 
+> **Fact check.** The drop to below 20 percent does not match the research. A [review of 75 results](https://doi.org/10.1023/B:EXEC.0000026978.14316.74) from ultimatum games found that people offer 40 percent on average. Empathy is not the only reason, either: a player who offers too little risks a refusal and ends up with nothing, and in these games about 16 percent of offers were turned down.
+
 ## Rokia and the statistics
 
 Psychologist Paul Slovic gave people $5 for filling in a survey and then asked for donations. One group saw a photo of Rokia, an emaciated girl from Malawi with pleading eyes, and gave an average of $2.83. Another group saw statistics on Malawi's famine, including that over three million malnourished children were affected, and gave about half as much. Logically, knowing the scale should increase generosity, but statistics do not stir us. (The sources add Mother Teresa's remark that looking at the mass she would never act, but looking at the one she would.)
+
+> **Later research.** This result is now in doubt. A [2024 repeat](https://doi.org/10.1525/collabra.90203) of the study found that people gave no more to one named child than to a cause described in statistics. The same authors re-analysed earlier studies and found signs that failures had gone unpublished. Their repeat used imaginary donations and the original used real money, so it is not the last word. They suggest that people may simply not respond to the number of victims, which would leave Dobelli's point about statistics standing.
 
 ## Faces in the news, and the novel
 
@@ -2577,6 +2641,8 @@ Canadian psychologist Roger Buehler asked final-year students to give two dates 
 
 Planning in more detail does not help; it makes the fallacy worse by narrowing focus further and distracting you even more from the unexpected.
 
+> **Fact check.** Detail can also help. In [three experiments](https://pubmed.ncbi.nlm.nih.gov/18604961/) in 2008, people who estimated the time for each part of a task arrived at a longer total than people who estimated the whole task at once. Since most plans are too short, that pulls them the right way. What misleads is a detailed story in which everything goes well. Listing the steps and then checking the total against similar projects uses both.
+
 ## Base rates and the premortem
 
 Shift your attention from your own project to similar projects. Consult the base rate: if comparable ventures took three years and $5 million, yours probably will too, however carefully you plan. (The sources add that if you have no data, you can ask others to forecast how long it will take you, not them, to do the job.) Most important, just before deciding, hold a **premortem**, as American psychologist Gary Klein recommends: tell the assembled team to imagine it is a year later, the plan has been followed to the letter, and the result is a disaster; give them five to ten minutes to write the story of that disaster. The stories show how things could go wrong. (In the sources Dobelli notes that Klein's own description has team members independently write down every reason they can think of for the failure, especially those they would normally not mention for fear of seeming impolitic.)
@@ -2623,6 +2689,8 @@ In Berlin in 1927 a group of students and professors dined at a restaurant where
 
 Zeigarnik noticed outliers: some people stayed clear-headed with dozens of projects on the go. Roy Baumeister's team at Florida State University explained why. Students a few months from final exams were split into three groups: the first was told to think about a party this semester, the second about the exam, the third about the exam plus a detailed study plan. Then they completed word fragments under time pressure ("pa..." might become panic, party or Paris), a clever way to reveal what was on their minds. The first group was relaxed about the exam, the second could think of nothing else, and the third, though also focused on the exam, had clear, calm minds. Further experiments confirmed it: outstanding tasks gnaw at us only until we have a clear idea of how we will deal with them. Zeigarnik wrongly thought a task had to be completed to leave the mind; a good plan suffices.
 
+> **Later research.** The waiter's kind of memory has not been confirmed. A [2025 review](https://doi.org/10.1057/s41599-025-05000-w) that combined the studies found that people do not remember unfinished tasks better than finished ones. What it did find is a general tendency to go back and finish them. The advice survives, because it rests on Baumeister's side of the story: in [his experiments](https://pubmed.ncbi.nlm.nih.gov/21688924/), unfinished goals intruded on people's thoughts, and making a specific plan stopped that.
+
 ## David Allen's method
 
 David Allen, author of *Getting Things Done*, aims for a mind as clear as water. That does not require your whole life to be neatly organised, but it does require a detailed plan for the messy parts, broken into step-by-step tasks and preferably written down. "Detailed" matters: "organise my wife's birthday party" or "find a new job" are useless; Allen makes clients split such projects into twenty to fifty individual tasks.
@@ -2649,6 +2717,8 @@ Steve Jobs and Richard Branson aside, serial entrepreneurs, who build one succes
 ## Necessary but not sufficient
 
 The question is easily misread. Little is achieved without talent, and nothing without hard work, but neither is the key criterion for success; they are necessary but not sufficient. The test is simple: only when someone succeeds over a long period, and more than less-qualified people, is talent the essential factor. That is not true of founders, or most would go on to build second, third and fourth successes.
+
+> **Fact check.** The figure of less than 1 percent is far too low, and the argument leans on it. Of almost 2.3 million small retail businesses opened in Texas between 1990 and 2011, [25 percent](https://www.nber.org/papers/w20312) were started by someone who had started one before, and those with experience tended to last longer. Success also repeats itself to some degree. Among American founders backed by venture capital, those who had already taken a company public had a [30 percent chance](https://doi.org/10.1016/j.jfineco.2009.11.001) of doing it again, against 21 percent for first-timers. Part of that may be reputation rather than skill, and even proven founders failed more often than not, so luck still counts for a lot.
 
 ## Chief executives and fund advisers
 
@@ -2786,6 +2856,8 @@ Of a dozen reasons, the top three:
 1. **It distorts your picture of the world.** Our brains react strongly to scandalous, shocking, personal, loud and fast-changing information and are numbed by abstract, complex material. News producers, financed by advertisers who need their ads seen, exploit this with gripping stories, garish images and sensational "facts", systematically filtering out the subtle, complex and profound, which matters far more. The result is a distorted mental map of the risks we face.
 2. **It is irrelevant.** You have probably consumed about ten thousand news items in the past year, perhaps thirty a day. Name one that helped you make a better decision about your life, career or business. Nobody Dobelli has asked could name more than two out of ten thousand. News outlets claim their information gives you an edge; in fact it is a disadvantage. If news helped people get ahead, journalists would be at the top of the income pyramid, and they are not.
 3. **It wastes time.** The average person spends half a day a week on current affairs. After the 2008 Mumbai attacks, in which terrorists murdered two hundred people, suppose a billion people (India alone has more) spent an hour following updates and the chatter of experts and commentators: a billion hours lost, which converted into lifetimes is about two thousand lives, ten times the attack's toll, a sarcastic but accurate observation.
+
+> **Later research.** Experiments give the news a better mark. In a [2025 study](https://pubmed.ncbi.nlm.nih.gov/40579484/) with 3,395 people in France and Germany, some were asked to follow two news organisations on Instagram or WhatsApp for two weeks, and the rest followed accounts about cooking, cinema or art. The news group knew more about current affairs and were better at telling true stories from false ones. They did not *feel* better informed. This does not show that news improves anyone's decisions, which is Dobelli's main complaint, but it does more than fill the time.
 
 ## In practice
 
