@@ -7,7 +7,7 @@ summary: How the brain learns hard subjects, and the study habits, memory tricks
 
 # The book in brief
 
-*Barbara Oakley, A Mind for Numbers: How to Excel at Math and Science (Even If You Flunked Algebra) (2014). A chapter-by-chapter summary of the whole book, from the Foreword to the Afterword; everything in it is from the book.*
+*Barbara Oakley, A Mind for Numbers: How to Excel at Math and Science (Even If You Flunked Algebra) (2014). A chapter-by-chapter summary of the whole book, from the Foreword to the Afterword; everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 3, 4, 5, 6, 7, 8, 9, 11, 12, 16 and 17. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Many people decide early that they have no head for maths or science, and many others work hard at them and get nowhere. Oakley, who failed both at school and later became a professor of engineering, argues that the trouble is rarely a lack of ability. It is that nobody told them how the brain learns, so they study in ways that feel useful and are not: reading the page again, highlighting, staring hard at a problem, cramming the night before. Learning difficult things is a skill with simple techniques, and anyone can pick them up.
 
@@ -267,6 +267,8 @@ After the break, the answer often falls into place with surprising ease; even if
 
 Edison, the story goes, napped in a chair holding a ball bearing above a plate on the floor. As he drifted off, his thoughts loosened; as he fell asleep, the ball dropped, the clatter woke him, and he caught what he had been thinking. (A note admits that an Edison archivist has never found evidence for this.) The painter Salvador Dalí used the same trick, with an object falling from his hand, and called it sleeping without sleeping.
 
+> **Later research.** The trick has since passed a test. In a [2021 study](https://pubmed.ncbi.nlm.nih.gov/34878849/), 103 people worked on maths problems that had a hidden shortcut, then rested. Of those who drifted into the lightest stage of sleep for at least 15 seconds, 83 per cent found the shortcut afterwards, against 30 per cent of those who stayed awake. The gain vanished in people who went on into deeper sleep, which is just what the falling ball is meant to prevent.
+
 ## Creativity in maths and science
 
 Technical and artistic creativity are closely linked. Many people think a maths problem has one solution, but there are often several, if you have the creativity to see them: there are more than 300 known proofs of Pythagoras's theorem. Creativity is not just having skills but harnessing and extending them. People who think they are not creative are wrong, Oakley says: all of us can make new connections, and can pull from memory something that was never put there. (The researchers Liane Gabora and Apara Ranjan call this the magic of creativity.)
@@ -322,6 +324,8 @@ The book's picture is a brick wall. Focused work makes the bricks; time away let
 
 The same reasoning explains why it is wise to sleep on a big decision, and why holidays matter. It is also why curing procrastination matters so much: without time, none of this can happen.
 
+> **Later research.** Breaks do help with solving problems, but the evidence for decisions has not held up. A [review of the experiments](https://pubmed.ncbi.nlm.nih.gov/19210055/) on setting a problem aside found a real benefit, larger when people had worked on it for longer first, and smaller when the break was filled with demanding work. For decisions, the book relies on a 2006 study of people who were distracted for a short while before choosing. In 2015, [a repeat with 399 people and a review of the earlier studies](https://sjdm.org/journal/14/14321/jdm14321.pdf) found no reliable sign that a distraction leads to better choices than thinking it over. Neither tested a night's sleep, which may still help simply because you are rested.
+
 Trevor Drozd, a student and pianist, found this with a hard run on the piano: after forcing his way through it again and again, he would rest, and next day play it perfectly. He tried it on an infuriating calculus problem, and the answer came in the car, where he wrote it on a napkin.
 
 ## When you are really stumped
@@ -347,6 +351,8 @@ Moving things from one to the other takes time, and the best way is **spaced rep
 ## Sleep as study
 
 Being awake leaves toxic products in the brain. During sleep, brain cells shrink, so the gaps between them widen and fluid washes the toxins out. Too little sleep lets them build up, which is thought to be why you cannot think clearly when tired. Lack of sleep is linked with conditions from depression to Alzheimer's, and prolonged sleeplessness is deadly.
+
+> **Later research.** Whether sleep washes the brain is now disputed. The book's account comes from a [2013 study](https://pubmed.ncbi.nlm.nih.gov/24136970/) of mice. In 2024 [another team](https://pubmed.ncbi.nlm.nih.gov/38741022/) measured how dye moved and cleared in the brains of mice, and found that clearing was much slower during sleep, not faster. Researchers who support the original idea [answered in 2025](https://pubmed.ncbi.nlm.nih.gov/40069361/) that the new method did not measure waste leaving the brain, and that other studies in mice and people do point to better clearing during sleep. The case for sleeping before a test does not depend on who is right, since the book's points about memory rest on other studies.
 
 Sleep also works on what you have learned. It:
 
@@ -498,6 +504,8 @@ Write the first solution **by hand**, which seems to fix ideas better than typin
 
 Doug Rohrer, a psychologist who studies this, says that repeating one kind of problem gives diminishing returns, so students should divide their effort across several short sessions. Long sessions are fine if they do not stay too long on one skill: once you understand it, move on and come back another day.
 
+> **Later research.** This advice has since had a large test in real schools, and it held up well. In a [2020 trial](https://gwern.net/doc/psychology/spaced-repetition/2019-rohrer.pdf) by Rohrer's team, 54 seventh-grade maths classes did either mixed or one-type-at-a-time assignments for four months. On a surprise test a month after a final review, the mixed group scored 61 per cent and the other group 38.
+
 Mike Rosenthal, who teaches maths, sees students do ten identical problems in a row; after two or three they are copying rather than thinking. While doing section 9.4, he tells them, go back for one from 9.3, then a few more, then one from 9.1. And between getting a problem right and starting the next, ask: how would I know to do it this way if I met it on a test, mixed with others, with no section number to tell me?
 
 ## Paul Kruchko's story
@@ -546,6 +554,8 @@ The wrong approach is willpower. It is easy to fall into procrastination, but wi
 Training for a marathon by going for your first run at midnight the night before would be absurd. Cramming for maths and science is the same. Learning them takes short sessions that lay the bricks, and time between for the mortar to dry, so procrastination does more harm here than elsewhere. It is also extremely common: a note cites estimates that 80 to 95 per cent of college students procrastinate, almost half of them consistently and to a harmful degree, and that 15 to 20 per cent of adults do so chronically.
 
 We procrastinate about things that make us uncomfortable. When people who fear maths think about doing some, the pain centres of their brains light up. But the pain is in the *anticipation*: once they actually start, it disappears. Rita Emmett, an expert on procrastination, observes that dreading a job takes more time and energy than doing it.
+
+> **Fact check.** This is a stretch from one small study, and it was not about procrastination. The [2012 brain scans](https://pmc.ncbi.nlm.nih.gov/articles/PMC3485285/) covered 28 people, 14 of them anxious about maths. The more anxious they were, the more active a certain area became while they waited for a maths task, but not while they did it. The authors link that area to sensing threats to the body, and often to pain, so it is not a "pain centre" that lights up only when something hurts. The study shows that dread can come before the task and not during it, in people who fear maths. It does not show that the feeling always goes once you start, or that this is why people put things off.
 
 Avoiding pain seems sensible, but the long-term effects are nasty. Put off studying and the thought of it hurts more. Put off practising for a college entrance exam and you choke on the day, and the scholarship goes with it. You may give up a career you would have loved and tell people that you could not do the maths, when the truth is that you let procrastination win.
 
@@ -663,6 +673,8 @@ How long should you rest? It depends. If the deadline is weeks away, half an hou
 
 The timer brings process to the front. You stop worrying about finishing anything, and so stop judging yourself (am I getting anywhere?), and relax into the work. Oakley thinks this makes it easier to draw on the diffuse mode too. It helps with writing as much as with maths.
 
+> **Later research.** The timer has been tested on students, with modest results. In a [2023 study](https://pubmed.ncbi.nlm.nih.gov/36859717/) of 87 students, those given fixed breaks felt less tired and distracted than those who chose their own, and got about as much done in less time. A [2025 study](https://www.mdpi.com/2076-328X/15/7/861) of 94 students in a two-hour session found no overall difference in tiredness, motivation, tasks finished or flow. Both were small, and neither measured learning. If you work well without a timer, there is no good evidence that you are missing out.
+
 ## Multitasking
 
 Multitasking is like pulling up a plant again and again: ideas never take root. Each switch of attention is small but uses energy, and together they leave you tired with less to show for it. You remember less, make more mistakes and carry less of what you learn to other contexts. Students who multitask while studying or in class get consistently lower marks.
@@ -745,6 +757,8 @@ She quotes an observation by the psychologist William James from 1890: material 
 
 So give yourself **mini-tests** constantly. Testing does not only measure what you know; it changes and adds to it, and greatly improves how long you keep it. This is the **testing effect**. It seems to work by strengthening and stabilizing the neural patterns, as in Chapter 4's darkening lines. It works even if you do badly and get no feedback, though you should look for feedback: check your answers against the solutions, and work with classmates and teachers. Building chunks is full of mini-tests, which is partly why it works.
 
+> **Later research.** Testing does work, but the part about doing badly without feedback needs a correction. A [2014 review of the experiments](https://pubmed.ncbi.nlm.nih.gov/25150680/) compared testing with rereading. Tests followed by feedback gave the largest gains. Without feedback, the gain was good when people got more than three-quarters of the answers right, and close to zero when they got half or fewer. So if a self-test goes badly, looking up the answers is not an extra: it is what makes the test worth doing.
+
 Students, and even teachers, are surprisingly unaware of this. They think a self-test only checks how they are doing, when it is one of the best ways there is of learning.
 
 Her exercise widens the idea: build a mental library of solutions for life too, a rapid-access bank for emergencies. Look at where the exits are from your seat on a plane or your hotel room, for instance.
@@ -784,11 +798,15 @@ The productivity expert David Allen says that the best performers he knows have 
 
 It is *normal* to start work with some bad feelings. What differs is how you handle them. Researchers found that fast starters set them aside, telling themselves to get on with it because they will feel better once they have begun.
 
+> **Fact check.** Bannister was not as alone as the book makes him. He did train for only short periods around his medical studies. But the running writer Alex Hutchinson says that [the record involved](https://www.outsideonline.com/2286036/what-we-can-learn-roger-bannister?scope=anon) a great deal of planning, runners who set the pace for the first three laps, which was very controversial, and a coach, Franz Stampfl, whose part Bannister tended to play down. [Another account](https://www.ebsco.com/research-starters/history/bannister-beats-four-minute-mile) says that he had always trained himself, and turned to Stampfl after failing to break four minutes in 1953.
+
 Elizabeth Ploughman, who teaches physics, lets students procrastinate on three conditions: no computer, which is too engrossing; find the easiest homework problem first, without solving it; and copy its equations onto a small piece of paper to carry until you get back to work. The problem then lingers in diffuse mode, so they work on it even while avoiding it.
 
 ## Experiment on yourself
 
 Seth Roberts, a psychology professor at Berkeley, experimented on himself. A dermatologist had prescribed tetracycline for his acne, so he counted pimples at different doses. The drug made no difference, while benzoyl peroxide, which he had expected to fail, worked. Medicine took another decade to confirm that tetracycline, which has unsafe side effects, does not always help acne. He learned that self-experiment lets a non-expert check the experts and discover something new, and went on to study his mood, weight and the effect of omega-3 on his thinking. He would drop something for several weeks, then take it up for several weeks; daily measurements give a baseline that makes surprises stand out.
+
+> **Fact check.** Do not stop a prescribed acne treatment because of this story, which is one man counting his own spots. He was right about benzoyl peroxide. But antibiotics of the tetracycline family are still standard treatment: the [2024 American guidelines](https://pubmed.ncbi.nlm.nih.gov/38300170/) strongly recommend both benzoyl peroxide and one of that family, doxycycline. They also advise limiting the use of antibiotic pills, and combining them with a cream or gel.
 
 Start with procrastination. Keep notes on when you did not do what you meant to, what the cue was and how you reacted; seeing it gives you the bit of pressure to react differently. In *The Now Habit*, Neil Fiore suggests logging your daily activities in detail for a week or two. However you do it, a *written* history over several weeks seems to be the key to change. And find where you work best: some people need a busy café, others a quiet library.
 
@@ -800,6 +818,8 @@ The best way to control your habits is simple:
 
 1. From your calendar of due dates, write a **weekly list** of about twenty key items or fewer.
 2. Each **evening**, write tomorrow's **daily list** from it: five to ten items. Research suggests that writing it the night before lets your subconscious work out how to do it. Once written, do not add to it unless something unexpected and important comes up, and do not swap items out. You do not want endless lists.
+
+> **Fact check.** The study behind the evening list did not test whether the mind works out *how* to do the tasks. In that [2010 experiment](https://pubmed.ncbi.nlm.nih.gov/20519489/), people were given something to do later, and were better at *remembering* to do it after twelve hours that included sleep than after twelve hours awake. There is a newer reason to write the list, though. In a [2018 sleep-laboratory study](https://pubmed.ncbi.nlm.nih.gov/29058942/) of 57 young adults, those who spent five minutes at bedtime writing down what they had to do fell asleep faster than those who wrote about what they had already done, and the more specific the list, the faster they slept.
 
 Tasks you do not write down lurk round the edges of working memory's four slots and take up space. Writing them frees it, but only if you trust yourself completely to check the list. If not, they come swirling back.
 
@@ -899,6 +919,8 @@ The feeling that something must be right, and that you should do it now, can mis
 - **If willpower is like a muscle, should I not use it a lot to strengthen it?** It is like a muscle: it grows over time but has only so much energy at any moment. So pick only *one* difficult thing at a time that needs self-discipline.
 - **I start easily but keep peeking at Facebook, and three hours' work takes eight.** The Pomodoro timer is your all-purpose cure. You do not have to be perfect; just keep improving your process.
 - **What about the student who blames everyone else, or who insists they know the material despite failing?** If you keep thinking "it's not my fault", something is wrong. You steer your own ship. Students have often told Oakley they knew it all and just test badly; their teammates told her they had not studied. Misplaced confidence can be close to delusion. She suspects that this is why employers like people who do well in maths and science: those grades rest on objective evidence. And world-class experts say that their path was tedious and hard before they could make it look easy.
+
+> **Later research.** The idea in the willpower answer, that self-control has only so much energy and runs down with use, has done badly in large tests. Teams in [23 laboratories](https://pubmed.ncbi.nlm.nih.gov/27474142/) with about 2,100 people, and later in [36 laboratories](https://pubmed.ncbi.nlm.nih.gov/34520296/) with about 3,500, found an effect close to zero. The idea that a snack refuels it, as in Chapter 6, rests on [weak evidence](https://pubmed.ncbi.nlm.nih.gov/27485134/) too. As for growing the muscle, a [review of 33 studies](https://pubmed.ncbi.nlm.nih.gov/28846503/) found that practising self-control gave a small improvement, which shrank further once missing negative results were allowed for. Changing one habit at a time, and arranging things so that you need little willpower, are still sensible. They do not depend on this theory.
 
 Her exercise: choose something you are putting off, and find the thoughts that would help you do it. It is not so hard; it will get easier once I start; it is good to do things I do not enjoy; the reward is worth it.
 
@@ -1052,11 +1074,15 @@ William Pietro, a chemistry professor, warns against **mistaking the trick for k
 
 **Muscle memory.** Writing by hand seems to fix ideas, though the research is thin. Write out a baffling equation thoughtfully several times, and it begins to take on life. Reading problems or formulas aloud helps some people. But writing it a hundred times is a waste after the first few. Jason Dechant, the nursing instructor, tells his struggling students to stop typing their notes and write them; in every case, he says, they do better on the next section.
 
+> **Later research.** There is more research now, on lecture notes, and it is mixed. A [2021 study](https://pubmed.ncbi.nlm.nih.gov/33539228/) repeated the best-known experiment and found that students who typed did as well on a quiz straight after the lecture as those who wrote by hand; eight similar studies together gave the same picture. A [2024 review of 24 studies](https://link.springer.com/article/10.1007/s10648-024-09914-w) found a small advantage for students who took handwritten notes and then studied from them. So writing by hand may help a little, but the difference is not large or certain.
+
 **Talk to yourself.** Dina Miyoshi, a psychology teacher, tells students to talk to themselves rather than highlight and reread. They look at her as if she were mad, and come back to say it works.
 
 ## Exercise
 
 One of the best ways to boost memory and learning is regular exercise. Experiments with animals and people show that it helps new neurons and signalling pathways grow in parts of the brain used for memory. Running or walking and strength training may have slightly different effects on the brain, but both help learning about equally.
+
+> **Later research.** The benefit for healthy people is less certain than this. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/36973359/) of the trials in healthy people found a small gain in mental ability, which almost vanished once missing negative results were allowed for. A [2025 review](https://pubmed.ncbi.nlm.nih.gov/40049759/) of more than 2,700 trials, which included people with illnesses, was more positive: small gains in memory, larger in children and teenagers. Whether adults grow new neurons in the memory area at all is argued over. A [2018 study](https://pubmed.ncbi.nlm.nih.gov/29513649/) of human brains found none, while a [2025 study](https://pubmed.ncbi.nlm.nih.gov/40608919/) found the cells that make them. Exercise is worth doing for many other reasons, but it may not raise your marks.
 
 ## Memory tricks make experts faster
 
@@ -1104,9 +1130,17 @@ Are such people simply gifted? Not necessarily. Intelligence does matter, Oakley
 
 If you *cannot* hold much in mind, lose focus, daydream in lectures and need silence to think, you belong to the clan of the creative. A somewhat smaller working memory makes it easier to generalize what you learn into new combinations: because your prefrontal cortex does not lock things down so tightly, other parts of the brain can get through, including those that give us dreams and new ideas. You may have to work harder to understand something, but once you have chunked it, you can turn it inside out.
 
+> **Fact check.** The evidence points the other way, though only slightly. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/36662145/) of studies with about 3,100 people found that those with a *larger* working memory were very slightly more creative. A [second review](https://pubmed.ncbi.nlm.nih.gov/37231179/) that year, of 79 studies, found that working memory helps most with problems that have one right answer, and less with coming up with many ideas. The studies the book cites here are about adults with ADHD, about people who filter out little of what is around them, and about sleep, not about having a small working memory. The fair conclusion is that a poor working memory does not stop you being creative, not that it makes you so.
+
 Besides, some elite chess players have about average IQs, and beat cleverer people by practising more. A note adds that the physicist Richard Feynman liked to mention his relatively low IQ score of 125, though he had practised obsessively since childhood. It is **practice**, above all deliberate practice on the hardest parts, that lifts average brains into the company of the naturally gifted. You can grow mental patterns as you grow muscles, and may even enlarge your working memory: repeating longer and longer strings of digits *backwards* seems to help.
 
+> **Fact check.** The chess study is weaker support than it sounds. It was a [study of 57 children](https://gwern.net/doc/psychology/chess/2007-bilalic.pdf), and the "elite" were the best 23 of them. Their average IQ was over 130, which is far above average, though a few with scores between 108 and 116 did make the group. The book says this only in an endnote. Within that group the cleverer children did not play better, partly because they practised less. Across all 57, practice mattered most, but intelligence counted too. A [2019 study](https://pubmed.ncbi.nlm.nih.gov/31451633/) that followed chess players through their careers found that the more intelligent gained more from the same amount of practice. And a [large review](https://pubmed.ncbi.nlm.nih.gov/24986855/) found that practice explained about a quarter of the differences in skill at games, and only 4 per cent in education. Practice makes you much better than you were. It does not make everyone equal.
+
+> **Later research.** Repeating digits backwards mostly makes you better at tasks like it. A [2016 review](https://pubmed.ncbi.nlm.nih.gov/27474138/) of 87 papers on working memory training found gains on similar memory tests straight afterwards, but no convincing gain in reading, arithmetic or general reasoning. The time is better spent on the subject itself.
+
 Bill Zettler, a biology professor and adviser, has seen almost an inverse relation between high entrance scores and success in careers. Many students with the lowest scores did very well, and many of the so-called geniuses fell away. Mark Porter's school science team won its state championship eight years out of nine. He has found that top students, with perfect marks, often do worse under the pressure of competition than those who can juggle what they know, though the second group sometimes think themselves less clever. He would rather have them than students who are thrown when a question does not match what they memorized.
+
+> **Later research.** The exam Zettler meant is the GRE, for entry to graduate school in America, and the pattern he describes is not the usual one. A [2023 review of 208 studies](https://digitalcommons.usu.edu/itls_facpub/846) found that people with higher scores did slightly *better* afterwards, not worse. But the link was weak: scores explained about 2 per cent of the differences in how students got on, and most of the individual results showed no link at all. The review looked at results in graduate school, not at whole careers. A low score says little about you, and so does a high one.
 
 So-called average students, Oakley adds, can also have the edge in initiative and in getting things done.
 
@@ -1115,6 +1149,8 @@ The gifted have troubles of their own. Bullied, some learn to hide their gifts. 
 And if you fear you are a fraud whose next test will expose you, you have the **impostor phenomenon**, the feeling that success is a fluke. It is extremely common; many people around you secretly share it. Everyone has different gifts, so look for the door that is open.
 
 A short sidebar suggests that diffuse thinking may feel closer to the spiritual, with a saying of Einstein's: you can live as though nothing is a miracle, or as though everything is.
+
+> **Fact check.** There is no good evidence that Einstein said this. [Quote Investigator](https://quoteinvestigator.com/2024/05/04/everything-miracle/) traced it to a geographer's private notes, said to date from 1942 and printed in 2006, which credit Einstein without saying where he said it. It found nothing firmer, and would not put his name to it.
 
 ## Nick Appleyard: from slow learner to vice president
 
@@ -1362,6 +1398,8 @@ Others help in more ways:
 - **They are an audience.** You do not mind looking stupid in front of friends, but not *too* stupid too often, so it is like practising in public, which helps you think on your feet in exams and talks.
 - **They catch the teacher's mistakes.** Even good teachers and books make them, and friends can save you hours of trying to justify what is wrong.
 
+> **Later research.** The point about acquaintances has had a huge test, and broadly held up. A [2022 study](https://pubmed.ncbi.nlm.nih.gov/36107999/) used experiments on LinkedIn that changed which contacts were suggested to more than 20 million people over five years. Weaker ties did lead to more new jobs, but only up to a point: judged by how many contacts two people shared, *moderately* weak ties worked best, not the most distant. In less digital industries, close ties helped more.
+
 Choose companions who are at times **aggressively critical**. Research on creative teams shows that agreeable, uncritical talk is less productive than talk where criticism is accepted and even sought. Say plainly when you think something is wrong, and argue it out. Too much worry about hurt feelings kills clear thinking, because you are watching the people instead of the problem. Criticism, given or received, is *not about you*; it is about what you are trying to understand. Competition can be good too: an intense form of collaboration.
 
 But a study group that turns into a social club is useless. Keep small talk short. If yours starts five to fifteen minutes late, people have not read the material and talk keeps wandering, find another.
@@ -1437,6 +1475,8 @@ Her method is **hard start, jump to easy**:
 
 Starting hard loads the problem into your mind; leaving it lets the diffuse mode work on it. You are like a good cook, slicing tomatoes while a steak fries, then seasoning the soup and stirring the onions, so that different parts of your brain work at the same time. You do *some* work on every problem, which matters where there are marks for partial answers, and looking at a problem several times helps you avoid Einstellung.
 
+> **Later research.** The book offers no study of this method, only the reasoning. The nearest large test points to the usual advice. In an [experiment published in 2022](https://scholarworks.uark.edu/edrepub/125) with about 19,000 people on a teaching website, questions given in order from easiest to hardest led to the most correct answers and the fewest people giving up. Results from the international PISA school tests fitted this. Those people met the questions in a fixed order and were not told to glance at a hard one and move on, so the book's version remains untested. Try it on practice papers before you trust it in an exam that matters.
+
 The method asks for one thing: discipline to let go after a minute or two. That is also why, with the ordinary method, the answer comes to you just as you walk out of the room: you gave up, your attention moved, and the diffuse mode had room to work. If you fear that switching will confuse you, practise on homework first.
 
 It does not always suit. If a very hard problem carries only a few marks, spend your time elsewhere. Some computerized licensing exams do not let you go back; then breathe deeply, all the way out, and do your best. And if you are not prepared, just take what easy marks you can.
@@ -1444,6 +1484,8 @@ It does not always suit. If a very hard problem carries only a few marks, spend 
 ## Nerves
 
 Under stress the body releases chemicals such as cortisol, which give you sweaty palms, a racing heart and a knot in the stomach. But research shows that what matters is how you **interpret** them. Tell yourself not that the test frightens you but that you are excited to do your best, and you do better.
+
+> **Later research.** This holds up, but expect a small gain. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38575696/) of trials in which people were taught to see stress as useful found slightly better performance overall, with a somewhat smaller gain on written tasks than on performing in public. The authors say it is no "silver bullet", but it is cheap and easy to try.
 
 Other ways of handling nerves:
 
@@ -1473,6 +1515,8 @@ Sian Beilock, a psychologist at the University of Chicago and the author of *Cho
 - **Cut off negative self-talk**, in mid-thought if you must. If you get one or several problems wrong, turn to the next.
 - **Pause a few seconds** before you start a problem or when you hit a block. Students choke when they dive in, then realize that they have been following a dead end.
 - **Do not try to remove stress altogether.** A little helps you do your best.
+
+> **Later research.** The first tip, writing about your worries just before a test, has not held up well. The [2011 paper](https://pubmed.ncbi.nlm.nih.gov/21233387/) by Gerardo Ramirez and Beilock found clear gains, especially for anxious students. It was one of 21 studies from leading journals that [independent teams repeated](https://pubmed.ncbi.nlm.nih.gov/31346273/) with larger groups, and it is [recorded as one that failed](https://forrt.org/flora-replication-atlas/doi/10.1126/science.1199427/). In a [2021 study](https://pubmed.ncbi.nlm.nih.gov/34114117/), psychology students did the writing before some of their real exams and not others, and it changed neither their anxiety nor their marks. It costs only a few minutes, but do not count on it.
 
 ## Questions on tests
 
