@@ -7,7 +7,7 @@ summary: Why dealing with what stresses you is not enough, and how to complete t
 
 # The book in brief
 
-*Emily Nagoski and Amelia Nagoski, Burnout: The Secret to Unlocking the Stress Cycle (2019). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion. Everything in it is from the book, except that the plan in "Putting it into practice" arranges the book's advice in an order of its own.*
+*Emily Nagoski and Amelia Nagoski, Burnout: The Secret to Unlocking the Stress Cycle (2019). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion. Everything in it is from the book, except the passages marked "Later research" and "Fact check", and except that the plan in "Putting it into practice" arranges the book's advice in an order of its own. Those passages are not from the book. They were added to this note in December 2026, in the Introduction and in Chapters 1, 2, 3, 4, 5, 6, 7 and 8. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Most advice about burnout tells people to look after themselves better, and most exhausted people have already tried. The Nagoskis, identical twins (Emily a health educator, Amelia a choral conductor), start from the feeling at the centre of burnout, which is emotional exhaustion: caring too much for too long. Emotions, they say, are tunnels. Left alone, they run from a beginning to an end. We become exhausted when we get stuck inside one, because we meet it every day, or cannot find our way through, or are not allowed to feel it.
 
@@ -67,6 +67,8 @@ Everyone has heard the usual advice: exercise, green smoothies, self-compassion,
 
 The authors reject two common explanations. Women are trying, constantly, and they mostly know what they are supposed to do. The trouble is that "wellness" has become one more goal to strive for, and in the form it is sold it can be reached only by people with money, spare time and household help. So the book sets out to do two things the usual advice leaves out: work out what wellness looks like in an ordinary life, and name the barriers in the way, so that readers can find a route around them or remove them.
 
+> **Later research.** The point that trying harder at self-care is not enough has held up. A survey of 46,336 British workers found that those who took part in resilience training, mindfulness classes or wellbeing apps at work [seemed no better off](https://wellbeing.hmc.ox.ac.uk/publications/employee-well-being-outcomes-from-individual-level-mental-health-interventions-cross-sectional-evidence-from-the-united-kingdom/) than those who did not. It was a snapshot, so it cannot prove that the programmes failed. In a review of 19 studies with doctors, changes made by the organisation [cut burnout more than changes asked of the doctor](https://pubmed.ncbi.nlm.nih.gov/27918798/), though both effects were modest.
+
 ## Who wrote it, and why
 
 Emily Nagoski is a health educator with a PhD, and the author of *Come as You Are*, a bestseller about the science of sex. On tour for that book she kept hearing from readers that the part that had changed their lives was not the sex science but the sections on stress and processing emotion. She told her identical twin, Amelia, a choral conductor, who thought it obvious: nobody is taught how to feel their feelings. Amelia had been taught to feel them on a stage, as any conservatory musician is, but had no idea how to do it in real life. Learning how, she said, had probably saved her life, twice. (Chapter 1 tells that story.) Emily, remembering her sister crying in a hospital gown, proposed that they write the book Amelia could have used.
@@ -82,6 +84,8 @@ The technical term comes from Herbert Freudenberger, who in 1975 defined **burno
 3. **A decreased sense of accomplishment**: a feeling of futility, that nothing you do makes any difference.
 
 It is common. Twenty to thirty per cent of American teachers have moderately high to high levels of it, with similar rates among university professors and international aid workers, and among medical professionals it can reach 52 per cent. Almost all the research is on people whose job is helping people, though parental burnout is a growing field.
+
+> **Later research.** Treat all such percentages with caution. A review of 182 studies of doctors found [at least 142 different ways of deciding who counted as burnt out](https://pubmed.ncbi.nlm.nih.gov/30326495/), and rates from 0 to 80.5 per cent, so its authors refused to give an average. In 2019 the World Health Organization described burnout as [a result of chronic stress at work, and not a medical condition](https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases), and said the word should not be used for other parts of life. The book uses it more widely than that.
 
 Four decades of research since have found that the first component, emotional exhaustion, is the one most strongly tied to damage to health, relationships and work, and especially so for women. So the book concentrates on it. That raises two questions: what is an emotion, and how can you exhaust one?
 
@@ -129,6 +133,8 @@ Because of those limits they also lean on stories, including Disney princesses, 
 ## The owl and the cheese
 
 In one study, people were given pencil-and-paper mazes and asked to get a cartoon mouse to the other side. In one version an owl hovered over the page, hunting the mouse. In the other, a piece of cheese waited at the far end. The people moving towards cheese solved more mazes, and faster, than the people fleeing the owl, though both the reward and the threat were only drawings.
+
+> **Fact check.** The study the book cites was about something else. [Its own summary](https://pubmed.ncbi.nlm.nih.gov/11761303/) says that cues of this kind, a reward to approach or a danger to avoid, changed how creative people were: those given the hopeful cue did better at problems that need insight and at producing ideas. It reports nothing about solving more mazes, or solving them faster. Having something good to move towards may still be sound advice, but this is not evidence that it makes you quicker.
 
 When you run from a threat, it hardly matters where you end up as long as it is away; so people who hate their situation often bolt, and land somewhere not much better. A specific goal focuses effort on a single outcome. **We do best when we have something good to move towards, and not only something bad to escape.** The cheese in this book is not merely feeling less tired or ceasing to worry about being "enough". It is growing mighty: strong enough to cope with whatever the world sends.
 
@@ -184,6 +190,8 @@ People who do not know about freeze may look back at a time they were in danger 
 
 There are plenty of words for fight (irritated, angry, enraged) and flight (worried, anxious, terrified), but few for freeze: shut down, numb, immobilised, disconnected, petrified, outside of things, as though nothing matters. There is no word at all for what comes after. When the lion wanders off to fetch her cubs, the brake eases and the gazelle starts to shake and shudder, and that purges the adrenaline and cortisol just as running to safety would. All mammals do it. The book reports a cat hit by a car that lay as if dead, twitched and shook, then got up and ran; a friend coming out of anaesthesia; a child in an emergency room; someone recovering from trauma whose body went into a state that frightened them at first, because it felt like the loss of control in the trauma itself.
 
+> **Fact check.** The book gives no source for the idea that shaking clears adrenaline and cortisol from the blood, or that all mammals do it, so take it as a theory. Somatic Experiencing, a trauma therapy that also works through sensations in the body, has some support: [a 2021 review of 16 studies](https://pubmed.ncbi.nlm.nih.gov/34290845/) found early signs that it eases symptoms, but the studies were of mixed quality and the authors asked for better trials. Shaking after a fright need not alarm you, but nothing here shows that you must shake in order to recover.
+
 The authors name it **the Feels**: shaking, shuddering, muscle-stretching, involuntary release, often with waves of rage, panic or shame. It usually lasts only a few minutes and ends by itself. It follows a cycle cut off suddenly, a trauma or long, intense stress, and it is a healthy part of finishing. You need no insight into where it comes from. If you find yourself crying for no reason, notice it, tell yourself that these are some Feels, and let them go through.
 
 ## The most efficient way: move
@@ -191,6 +199,8 @@ The authors name it **the Feels**: shaking, shuddering, muscle-stretching, invol
 What do you do when a lion chases you? You run. What do you do when bureaucracy chases you? You run, or swim, dance round the living room, sweat through a Zumba class, or do anything else that gets you breathing deeply. Your body has no idea what filing taxes or talking a conflict through means. It knows what jumping up and down means.
 
 **Nothing completes the cycle more efficiently than moving your body**, because that is what tells the brain you have survived and your body is safe to live in again. Twenty to sixty minutes a day is enough for most people, on most days, since you meet stress on most days. Even standing up, breathing in, tensing every muscle for twenty seconds and shaking it out with a long breath is a good start.
+
+> **Later research.** For anger in particular, calming down works better than working it off. [A 2024 review of 154 studies](https://pubmed.ncbi.nlm.nih.gov/38518585/) with 10,189 people found that slow breathing, mindfulness and meditation clearly reduced anger, while things that raise the heart rate, such as hitting a bag or jogging, made no difference on average. That is a reason for doubt about the imagined fight in Sophie's method below, though the muscle relaxation in it is another matter. Exercise is still well worth it for mood: in [a review of 218 trials](https://pubmed.ncbi.nlm.nih.gov/38355154/), walking, jogging, yoga and strength training all eased depression, although most of the trials had weaknesses.
 
 ## Six other ways
 
@@ -201,10 +211,14 @@ What do you do when a lion chases you? You run. What do you do when bureaucracy 
 - **A big cry.** People who say crying solves nothing confuse the stress with the situation. You get home, slam the door, sob for ten minutes, blow your nose and sigh. The situation is the same, but the cycle is finished. A film that always makes you cry takes you through the whole emotion with its characters.
 - **Creative expression.** Doing something creative today brings more energy, excitement and enthusiasm tomorrow. Like sport, the arts are a place where big emotions are allowed, a loophole in a culture that tells people to be nice. A Nashville songwriter (named in the notes as Amy Speace) told the authors that those first songs were plainly about processing trauma, written at a time when the pain itself went unrecognised.
 
+> **Later research.** A cry is less dependable than the list suggests. When 97 women kept diaries of 1,004 crying episodes, [mood was unchanged after 61 per cent of them, better after 30 per cent and worse after 9 per cent](https://www.bps.org.uk/research-digest/does-crying-really-make-you-feel-better). In a laboratory study of 197 women, those who cried at a sad film [had no less of the stress hormone cortisol](https://pubmed.ncbi.nlm.nih.gov/31282699/) than those who did not, though their breathing stayed steadier. Two other items have done better. Breathing exercises [lowered stress a little in 12 trials](https://pubmed.ncbi.nlm.nih.gov/36624160/), and the finding about talking to strangers on trains [was repeated in London](https://pubmed.ncbi.nlm.nih.gov/34618536/).
+
 The two affection techniques:
 
 - **The six-second kiss**, from the relationship researcher John Gottman: kiss your partner for six unbroken seconds every day. It is awkwardly long on purpose. It is too long to kiss someone you resent or feel unsafe with, so you have to stop and notice that you like and trust this person, and that tells the body it is safe.
 - **The twenty-second hug.** Hug someone you love and trust while each of you stands over your own centre of balance, so that neither would fall if the other let go. Research suggests that twenty seconds can lower blood pressure and heart rate, improve mood and raise oxytocin, the bonding hormone. The number is not the point; the therapist Suzanne Iasenza calls it hugging until relaxed. (The chapter's closing list adds six minutes of snuggling after sex.)
+
+> **Fact check.** The study behind the twenty seconds tested more than a hug. Couples [held hands for ten minutes while watching a romantic video, and then hugged for twenty seconds](https://pubmed.ncbi.nlm.nih.gov/15206831/). Afterwards their blood pressure and heart rate rose less than other people's when they had to give a speech. A later trial with 159 people does support a hug alone, or even a hand on your own heart: both [led to lower cortisol after a stressful task](https://pubmed.ncbi.nlm.nih.gov/35757667/). They did not change heart rate or make people say that they felt less stressed.
 
 Affection is not limited to people. A few minutes of petting a cat can lower blood pressure, owners often call their pets more supportive than their human relationships, and dog walkers get exercise and affection together. For people whose lives have taught them that nobody can be trusted, therapy with horses or dogs can open the door. Spiritual connection counts as well: part of what faith gives is the feeling of being held safe by a higher power, a tribe you cannot see.
 
@@ -307,6 +321,8 @@ Pessimists find the first two easy, because they expect everything to be hard. T
 - More diverse groups find better and more original solutions, even though they feel less sure of them and find the process harder.
 - Muscles, bones and hearts grow stronger through effort.
 
+> **Later research.** The ugly font has not held up. [A review of 25 papers](https://link.springer.com/article/10.1007/s10648-018-9442-x) with 3,135 people found that hard-to-read text made no difference to what they remembered or could use. It only took longer to read and left them less sure that they had learned it. [Another team](https://pubmed.ncbi.nlm.nih.gov/33551625/) found errors in the part of that review about memory, but its own check still gave no sign of a benefit when people had to apply what they had read. Difficulty can help learning, but not simply because the page is unpleasant.
+
 Ease can mislead. When a task feels easy we are more confident and more likely to fail. Complete novices rate themselves highly (a note calls it the Dunning-Kruger effect), while real experts, who know how hard the work is, rate their confidence as only moderate.
 
 So the calm that comes with positive reappraisal is not a trick. Struggle can increase creativity and learning, build the capacity to cope with harder things and keep you working towards what matters. It shows in the brain: the dorsolateral prefrontal cortex switches on, which quiets the ventromedial prefrontal cortex, which quiets the amygdala, which lowers the stress response. There are limits. Not every stressor does you good; knowing you are being compared with other people tends to reduce creativity.
@@ -331,6 +347,8 @@ Goals that please the Monitor have six qualities:
 | Personal | It matters to you; if you do not care about Andrew, find your own |
 
 This is not the same as giving yourself treats for progress. Rewards like that are surprisingly ineffective and may do harm. A redefined win is an achievement in itself.
+
+> **Fact check.** This is harsher on rewards than the book's own source. That review, of [40 years of research with more than 200,000 people](https://pubmed.ncbi.nlm.nih.gov/24491020/), found that enjoying or caring about a task mattered more for how well it was done, while rewards mattered more for how much was done. It concluded that the two need not work against each other. A treat for getting through a dull job is reasonable, but it will not replace caring about the goal.
 
 ## The Redefine Winning worksheet
 
@@ -487,6 +505,8 @@ In stable times we need little meaning to stay well. Trouble is like turbulence 
 
 Sometimes the turbulence lasts too long or the plane crashes. You survive in an **existential vacuum**, trapped and sure that nothing you do matters. Then you have to repair the plane before flying on, which means turning inward towards the painful feelings with kindness. Disney heroines reach this point too: Moana mends her boat, Snow White sleeps, Tiana is turned into a frog and has to dig deeper. Met with compassion, adversity can even increase meaning. In a study of more than three thousand American veterans who had been through trauma, those with symptoms of post-traumatic stress were *more* likely than the others to show **post-traumatic growth**: a sense of being stronger than they had thought and a greater appreciation of life.
 
+> **Later research.** Feeling that you have grown is not always the same as having changed. In a study that questioned students before and after a trauma, 122 of whom went through one in between, [the growth they reported mostly did not match the change in their own answers](https://pubmed.ncbi.nlm.nih.gov/19515115/), and those who reported more of it had become more distressed. The veterans were asked only to look back. Seeing growth may still be a useful way to cope, but nobody should feel that they have failed if a terrible event did not make them stronger.
+
 ## The origin story exercise
 
 You can turn something terrible into meaning by rewriting the story of it around what you learned and how you survived, like the origin of Batman or Wonder Woman. The authors call this your **origin story**. Take half an hour and answer:
@@ -538,6 +558,8 @@ The authors explain with two rats, named after Ralph Fiennes and Colin Firth.
 
 The sad part comes next. Dry Colin off, put him in the shuttle box, and he does not even try the open door. He could escape, but his brain has learned that nothing he does makes a difference. This is **learned helplessness**: animals, people included, that keep finding themselves in bad situations they cannot escape stop trying even when they can. They skip frustration and go straight to the pit of despair. It is not a choice; the nervous system has been taught.
 
+> **Later research.** The scientists who discovered learned helplessness now say that they [had it backwards](https://pubmed.ncbi.nlm.nih.gov/27337390/). In a 2016 paper Steven Maier and Martin Seligman concluded that giving up is not learned. It is the brain's automatic reaction to bad things that go on for a long time. What an animal learns is that it has control, and that learning switches the reaction off. This suits the advice later in the chapter to do a thing: each small act that works teaches the brain what it was missing.
+
 You want to tell Colin the experiment is rigged. In studies of people, researchers do exactly that. In one, some participants were exposed to an annoying noise they could not turn off, and many shut down as the rats did. As soon as they were shown that it was rigged or unsolvable, the symptoms vanished. That is the purpose of this chapter. As Katniss's mentor tells her in *The Hunger Games*, remember who the real enemy is: not yourself, nor the other players, but the game.
 
 ## What the patriarchy is
@@ -551,6 +573,8 @@ Besides such acute threats there is chronic noise, like traffic in a city, so co
 
 - **Body image**, the subject of Chapter 5. By the age of six half of girls worry about being too fat, and eating disorders have the highest death rate of any mental illness.
 - **Getting a word in.** In primary school, boys call out answers eight times as often as girls. In meetings where men are the majority, women speak a third less; they speak as much as men only when they outnumber them. In Barack Obama's first term his female staff had to agree to repeat each other's points and credit the woman who made them, a tactic called **amplification**. Even a president who called himself a feminist needed the help.
+
+> **Fact check.** The figure of eight times comes from a small first study. David Sadker, one of the two researchers, [has since explained](https://sadker.org/waragainstboys.html) that boys called out eight times as often in the pilot, and that the full study, with many more classrooms, found twice as often. A gap of two to one is still a real gap.
 
 ## Chronic, mild stress
 
@@ -574,6 +598,8 @@ The syndrome assumes that women owe every minute and every drop of energy to oth
 
 - **The second shift**, the unpaid work of home and children: worldwide, forty hours a week for women and an hour and a half for men. Even in the most equal countries women do 50 per cent more; in Britain in 2016 it was twenty-six hours against sixteen.
 - **Sexual violence**, resting on the idea that men may take what they can get. This was law. In Britain a married woman could not keep her own property until 1882, keep her name until 1924 or refuse her husband sex until 1991.
+
+> **Fact check.** The worldwide figures for the second shift cannot both be right, and seem to set a week for women beside a day for men. The International Labour Organization found that women do [76 per cent of unpaid care work, a little over three times as much as men](https://www.ilo.org/resource/news/ilo-calls-urgent-action-prevent-looming-global-care-crisis), or [about 4 hours 25 minutes a day against 1 hour 23 minutes](https://www.rappler.com/world/global-affairs/225219-work-gender-parity-only-possible-if-men-do-more-at-home). The date for names is doubtful too. Taking a husband's name [was never compulsory in England](https://www.campop.geog.cam.ac.uk/blog/2024/07/11/women-husbands-surnames/), and 1924 is when a married British woman [first got a passport in her own](https://en.wikipedia.org/wiki/Helena_Normanton).
 
 It is so ingrained that it takes statistics and dates to see it. Otherwise, when a woman reports an assault, the talk turns to the man's promising career.
 
@@ -673,6 +699,8 @@ But by six about half of girls worry about being too fat; by eleven, two-thirds.
 
 Culture does this. Fiji had no television in 1994, and no eating disorders. British and American television came in 1995. By 1998, 29 per cent of girls had severe symptoms, and 13 per cent had developed them within a month of its arrival. And yet every culture has an **aspirational ideal** that women are pushed towards, and it is not always thinness. The authors' grandmother and her sisters, poor and half starved in the 1930s, saved up for "diet aids" that turned out to be sweets, and ate the month's supply in an afternoon. The Taiwanese American writer Lynn Chen was expected to eat a great deal and stay thin. Some Jamaican girls, wanting curves, have taken chicken-fattening pills that contain arsenic.
 
+> **Fact check.** [The study](https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/eating-behaviours-and-attitudes-following-prolonged-exposure-to-television-among-ethnic-fijian-adolescent-girls/44470008998A2B5155CE9C9691243D76) does not show 13 per cent falling ill within a month. That was the starting point: 8 of 63 girls already had a high score on a questionnaire about eating when they were first asked, within a month of television arriving. Three years later it was 19 of 65 different girls. A high score is a warning sign and not a diagnosis, and nobody had measured the girls in 1994. The rise is still striking, and the number who made themselves sick to control their weight went from none to seven.
+
 ## What the complex is
 
 The **Bikini Industrial Complex (BIC)** is the authors' name for the hundred-billion-dollar cluster of businesses that
@@ -684,6 +712,8 @@ The **Bikini Industrial Complex (BIC)** is the authors' name for the hundred-bil
 It is like old cat urine in the carpet: powerful, everywhere and unnoticed, because nobody remembers the house smelling otherwise. It presents thinness as not merely beautiful but healthy and virtuous. The authors doubt that anyone planned this, but there is money in it.
 
 It shapes official advice too. They say the body mass index chart and its labels were drawn up by a panel of nine, seven of whom worked for weight-loss clinics.
+
+> **Fact check.** The panel of nine did not draw up the BMI chart. The quotation comes from [a 1995 letter to a medical journal](https://jamanetwork.com/journals/jama/article-abstract/387722) about a different group, a task force that had written [a report on yo-yo dieting](https://pubmed.ncbi.nlm.nih.gov/7741844/). The letter did say that seven of its nine scientific members worked for weight-loss clinics. The labels in use now were [recommended in 1997 by a task force convened by the World Health Organization](https://www.aafp.org/pubs/afp/issues/2001/0601/p2185.html), and an American expert panel adopted them in 1998.
 
 ## Weight is not health
 
@@ -705,6 +735,10 @@ Other points in the argument:
 - People vary. Howard Schatz's photographs of Olympic athletes show the best in the world in bodies of every size.
 - BMI is only weight against height. One of Emily's students, a competitive figure skater so lean that her periods had stopped, was told she was overweight because muscle and bone are heavy. BMI also passes as healthy about half of those with ordinary weight who have the risks associated with obesity. You cannot tell by looking.
 
+> **Fact check.** The best evidence does not favour being overweight. [A 2016 review of 230 studies](https://pubmed.ncbi.nlm.nih.gov/27146380/) with 30 million people found that, among those who had never smoked, the risk of death was lowest at a BMI of 23 to 24, inside the "normal" range, and rose above it. The danger of being underweight may be exaggerated, since illness can make people thin before it kills them. The harm done by stigma, which the next section turns to, is better supported: in two American studies, people who had met discrimination over their weight [were nearly 60 per cent more likely to die](https://pubmed.ncbi.nlm.nih.gov/26420442/) during the study, even allowing for other risks.
+
+> **Later research.** There is now trial evidence that losing weight can lengthen life for some people. [A 2017 review of 54 trials](https://pubmed.ncbi.nlm.nih.gov/29138133/) in adults with obesity found 18 per cent fewer deaths among those put on weight-loss diets, or about six fewer for every 1,000 people. In a trial of 17,604 people who had heart disease and a BMI of 27 or more, the drug semaglutide [cut deaths by 19 per cent](https://pubmed.ncbi.nlm.nih.gov/39217559/) over about three years, though the drug may do more than reduce weight. For type 2 diabetes, [46 per cent of people on an intensive diet programme](https://pubmed.ncbi.nlm.nih.gov/29221645/) were in remission after a year, against 4 per cent on usual care.
+
 The lesson goes in early. Amelia's choir children, some only six, hold in their stomachs, believing that a belly ought to be flat. You cannot breathe fully that way, so she has to teach them to breathe. Relax your belly, the authors say; it is meant to be round.
 
 ## Stigma is the health hazard
@@ -716,6 +750,8 @@ What does the complex cost?
 - **Chronic stress**: living among images of the ideal and people who believe in it. Opt out and people say how nice it must be not to care, or beg you not to give up on yourself, by which they mean: I follow the rules, so get back in line. The activist Jes Baker's account is that a fat woman who says she is happy seems to have jumped the queue and made everyone else's lifetime of effort pointless.
 - **Discrimination**: larger people are paid less, bullied more at school, by teachers as well as children, and have their symptoms dismissed by doctors, so that real illness is found late.
 - **Health and life**: yo-yo dieting changes the brain and increases resistance to insulin and leptin, which causes more weight gain and real disease. Eating disorders have the highest death rate of any mental illness, 250,000 people a year.
+
+> **Fact check.** Two of the health claims here are too strong. [A review of 20 studies in people](https://pubmed.ncbi.nlm.nih.gov/25263568/) found little evidence, if any, that losing and regaining weight does harm in itself. And 250,000 deaths a year does not fit the book's own note, which gives one death every 62 minutes, or about 8,500 a year; the charity it cites [now says 10,200](https://anad.org/eating-disorder-statistic/). Eating disorders are still among the deadliest mental illnesses. In [a review covering 1.7 million patients](https://pubmed.ncbi.nlm.nih.gov/24890068/), anorexia and addiction to drugs or alcohol had the highest death rates.
 
 It falls mostly on women. Girls who play with unrealistic dolls want to be thinner. Although the risks of weight are greater for men, women get twice the criticism, even from doctors, because they are the givers with a duty to be pretty. It is built into aeroplane seats and medical tables: a friend could not have a mammogram because the machine took no more than 250 pounds, though between 5 and 10 per cent of American women over forty weigh more. So being fat is dangerous, not because of fat but because of exclusion. People may reasonably disagree about weight and health, say the authors, but there is no evidence that stigma does anything but harm.
 
@@ -730,6 +766,8 @@ At an expensive shop, Emily and Amelia overhear two women mocking Sophie's size 
 ## Your new weight-loss goal
 
 You may still want a number. There isn't one, partly because bodies have a **defended weight**, the neuroscientist Sandra Aamodt's term for the weight a body will protect. Eat more one day and you are less hungry the next. Starve for three months and you will eat like someone who has starved for three months, until you are back. It tends to rise with age and almost never falls, and only a very small fraction of people manage to lower it for good through diet and exercise. (A note cites meta-analyses in which diet and exercise kept off about eight pounds over eighteen months, and exercise five pounds over a year.)
+
+> **Later research.** New drugs have changed this picture since the book. In a trial with 1,961 adults, a weekly injection of semaglutide [took off about 15 per cent of body weight in 68 weeks](https://pubmed.ncbi.nlm.nih.gov/33567185/), against 2.4 per cent for a dummy injection, with everyone also given help with diet and exercise. But the idea of a defended weight survives: a year after stopping, people [had regained two-thirds of what they had lost](https://pubmed.ncbi.nlm.nih.gov/35441470/). Nausea and diarrhoea were common, and whether to take it is a question for a doctor.
 
 Put your body goal through the decision grid from Chapter 2, or listen to the inner voice that has probably been begging for mercy. If you go on, go on knowing how hard and slow it will be. If you let go, the BIC will be at you again within the hour. Either way you need the four strategies.
 
@@ -801,6 +839,8 @@ The therapist Sue Johnson asks clients who held them as children when they cried
 - In adults, contact regulates heart rate and breathing, the emotional brain, healing and the stress response.
 - A 2015 meta-analysis of seventy studies and more than three million people found that isolation and loneliness raised the odds of early death by 25 to 30 per cent. An insurer's medical officer, describing a 2018 study, compared loneliness to fifteen cigarettes a day. Britain set up a commission on it that year, likening it to a chronic illness such as diabetes.
 
+> **Later research.** The link is real, but fifteen cigarettes a day overstates it. A larger review in 2023, of [90 studies and 2.2 million people](https://pubmed.ncbi.nlm.nih.gov/37337095/), found that people with few social contacts were 32 per cent more likely to die during the studies, and people who felt lonely 14 per cent. Current smokers are [nearly three times as likely to die](https://pubmed.ncbi.nlm.nih.gov/23343064/) as people who never smoked. Studies like these also cannot rule out that poor health leaves people isolated, as well as the other way round.
+
 Yet the usual story is that growing up means going from dependence to independence, and needing people is immature. Human Giver Syndrome adds a twist: boys go all the way to independence, becoming human beings, while girls go some of the way and then turn to marriage and babies, becoming givers. So identity based on autonomy counts as strong and masculine, and identity based on connection as weak and feminine, and the early feminists understandably chose independence. In truth, being complete without connection is like being nourished without food. The drive for autonomy is just as natural. There is no contradiction; we oscillate.
 
 ## Connection is literal
@@ -866,6 +906,8 @@ Emily spent eight years as a health educator at Smith College, among brilliant, 
 
 The twins call this **Über-Bubble**: for a few moments, through rhythmic movement, song, play or shared effort, the barrier between people dissolves and "me" becomes "us". Choirs, teams, election-night crowds and cinema audiences all know it. It makes people cooperate. Toddlers bounced in time with an adult were much likelier to help when she dropped a pencil a few minutes later than those bounced out of time. Adults who tapped their fingers in time with a stranger were three times as likely to volunteer to help them.
 
+> **Later research.** The evidence that moving in time makes people kinder is weaker than it looked. [A 2022 review](https://pubmed.ncbi.nlm.nih.gov/36891035/) found that most of the studies did not guard against the experimenters' own expectations, and that several careful repeats had found no effect. People who were only told about such experiments, and never moved, predicted the published results, so participants may simply do what seems expected. Singing or dancing together can still be a joy, which is reason enough.
+
 ## What the butterflies knew
 
 Sophie turns down Bernard's invitations and becomes his friend, almost against her will. He listens to her in a way that helps her know herself. How inconvenient, she says; positive reappraisal, says Emily. Finally she lets herself fall. She had thought love would be like being herself, plus someone to call an ambulance. Instead she sees herself through his eyes and finds new ways to know and love herself, and him, and the thing that they are together. You do not need another person's love in order to love yourself, the authors conclude, but you need other people to teach you how to do it best.
@@ -894,6 +936,8 @@ Accepting help, Julie is recovering. The insight comes when Jeremy takes charge 
 
 In one study people did a mentally tiring task, writing down their thoughts while trying not to think of a white bear. Then half were told to relax, with Satie on the piano, and half just waited. On the next tiring task, three-digit multiplication, those who had relaxed kept going **twice as long**. We can do our best for only so long before performance, attention and motivation fall, and rest undoes the effect.
 
+> **Later research.** The idea under this study, that effort drains a store of mental energy, has done badly since. In 2021, [36 laboratories tested it together](https://pubmed.ncbi.nlm.nih.gov/34520296/) on 3,531 people, and one hard task made almost no difference to the next. So do not count on relaxing to make you last twice as long. People who said they were tired did show a slightly larger effect, and none of this counts against taking breaks. It does count against the idea that willpower is a tank to be refilled.
+
 It works because a resting brain is not idle; it uses almost as much energy waiting for a takeaway as doing your taxes. When attention is not on a task, a set of linked regions called the **default mode network** comes on, like low-level dreaming. It takes stock of the present and plans for the future, running through possibilities like a chess computer. The better balanced its connections, and the more easily you move between it and focus, the more creative, socially skilled and happy you are likely to be.
 
 The life coach Martha Beck found the same without the science: when her team is stuck, they turn off their computers and go and play, and it works every time. (Some of them, the authors add, are probably completing cycles.) Emily wrote this book in spells of an hour or two, broken by laundry and dishes. Her default mode worked on the puzzle while she folded towels, and handed her ideas when she came back. A game on her phone did just as well; what is needed is **any undemanding task**. Walking away is not quitting. It recruits the parts of your brain that do not work by effort.
@@ -914,6 +958,8 @@ Sleep makes no sense on the face of it. Every day for a third of our lives we li
 - **Learning is not complete.** Memories settle and join what you know. Revise just before bed, then sleep seven to nine hours. Motor skills are gained in the sleep after practice and not in the practice.
 - **Emotion is not complete.** You can beat your enemy in a dream and wake freed. Professionals short of sleep were rated lower on emotional intelligence by colleagues. Satisfaction in marriage goes with sleep quality, and too little sleep makes couples' quarrels worse and heightens their inflammatory response.
 
+> **Fact check.** Practice is not for nothing without sleep, at least for physical skills. [A review of 88 groups of learners](https://pubmed.ncbi.nlm.nih.gov/25822130/) found that the gain seen after a night's sleep vanished once such things as tiredness at the end of practice were allowed for. At most, sleep may stop a new skill from fading. In [a 2019 study](https://pubmed.ncbi.nlm.nih.gov/30930043/), most early improvement came in the short rests between bursts of practice, within the same session. That is one more argument for breaks. These were mostly tests of finger movements, and not of skiing or the piano.
+
 Sleep deprivation is a form of torture, and rats kept awake for two weeks die of infection from their own gut bacteria.
 
 The costs of too little:
@@ -922,6 +968,8 @@ The costs of too little:
 - **Mind.** After nineteen hours awake you are as impaired as someone legally drunk. The same is true after one night of four hours, or two weeks of six or fewer. Do nothing in that state that you would not do drunk: driving, running a meeting, raising a child.
 - **Relationships and mood.** Teams communicate worse; hostility and unethical behaviour rise. Depression and anxiety worsen sleep and are worsened by it, and insomnia predicts suicidal thoughts even without depression.
 - **Life.** In three meta-analyses covering millions of people, those sleeping under five or six hours had about a 12 per cent greater risk of death from any cause.
+
+> **Later research.** Regular hours may matter even more than long ones. In a study that tracked the sleep of [60,977 British adults with wrist monitors](https://pubmed.ncbi.nlm.nih.gov/37738616/), the fifth with the most irregular sleep did worst: the other four groups were 20 to 48 per cent less likely to die over about six years, and regularity predicted death better than hours slept. Long sleep has a link of its own, which the book leaves to a note: one of its three reviews found [a 30 per cent higher risk among long sleepers](https://pubmed.ncbi.nlm.nih.gov/20469800/), against 12 per cent for short ones. That may be because illness makes people sleep more, and not a danger of sleep itself.
 
 If you change only one thing after reading the book, they say, make it more sleep.
 
@@ -951,6 +999,8 @@ How much rest is enough? **42 per cent of your time, about ten hours in twenty-f
 | 30 minutes | **Attention to food**: shopping, cooking and eating together add up, but not while working, driving, watching or listening to anything. Treat it as meditation |
 | 30 minutes | **Wild card**: more exercise, winding down for bed, company, or a buffer for travel and changing in which you let your mind wander |
 | About 14 hours | Work, children and everything else |
+
+> **Fact check.** The book says that science gives the figure of 42 per cent, but names no study for it. It is what you get by adding up the authors' own table: eight hours of sleep, plus about two hours of talk, exercise, food and spare time. The sleep has plenty of research behind it. The rest is sensible advice and not a measured need, so there is no cause to worry if your own total comes out differently.
 
 Adjust it. The need for sleep is about 40 per cent inherited, and even identical twins differ: Emily needs seven and a half hours, Amelia nine. Exercisers, food lovers and extroverts will spread the rest differently.
 
@@ -1125,6 +1175,8 @@ The popular version, listing ten things you are grateful for, has little evidenc
 4. How it came about: the causes, and the circumstances that came together.
 
 If critical thoughts come, set them gently aside and go back to it. The research asks for three events a day for at least a week; Emily did one a day for three weeks. It taught her brain to notice not only good events but the strengths of her own, and the help from outside, that produced them.
+
+> **Fact check.** Plain gratitude lists have more behind them than the book allows. In [a well-known set of experiments from 2003](https://pubmed.ncbi.nlm.nih.gov/12585811/), people who listed what they were grateful for each week or each day felt better on several measures than those who listed hassles. The benefits of all such exercises are small, though. [A 2025 review of 145 papers](https://pubmed.ncbi.nlm.nih.gov/40627390/) with 24,804 people found only a slight rise in wellbeing, a little more when several kinds were combined. If a list makes you feel worse, as it did Emily, use another method.
 
 Sophie tells Bernard about the women in the shop. With a straight face he gives her Kirk's line, ending with the treadmill and a size six. He knows the episode. Nothing could be more romantic than someone who understands the madwoman in your attic. They have since bought a house together, his children love her, and she is surprised by how much she loves them. Whenever she meets the usual nonsense, she texts him: JANICE LESTER.
 
