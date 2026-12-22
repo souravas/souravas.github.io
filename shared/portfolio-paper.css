@@ -89,7 +89,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 
 .mast-id, .contents, .actions, .identity, .identity-stats, .socials, .footer nav { display: flex; align-items: center; }
 .mast-id { justify-content: space-between; }
-.mast-role, .mast-location, .kicker, .section-label, .t-when, .tile header .mono, .small { font: .8125rem/1.5 var(--mono); }
+.mast-role, .mast-location, .kicker, .t-when, .tile header .mono, .small { font: .8125rem/1.5 var(--mono); }
 .nameplate, .signature { text-decoration: none; font: 500 4rem/.93 var(--display); letter-spacing: -.065em; }
 .nameplate span { color: var(--accent); }
 .contents { gap: clamp(.9rem, 2.8vw, 3rem); flex-wrap: wrap; }
@@ -119,10 +119,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .identity-stats, .socials { flex-wrap: wrap; gap: .35rem 1.25rem; }
 .identity-stats b { font-family: var(--display); font-size: 1.4em; padding-right: .12em; font-weight: 500; }
 .socials a { color: var(--soft); }
-.section-title em { color: var(--accent); font-weight: 440; }
 .section { padding-block: clamp(3.6rem, 6vw, 6.5rem); border-bottom: 1px solid var(--rule); }
 .section-head { margin-bottom: 2.1rem; }
-.section-label { display: block; margin-bottom: .8rem; color: var(--accent); }
 .section-title { max-width: 24ch; font: 460 clamp(2.4rem, 4.25vw, 4.8rem)/1.04 var(--display); letter-spacing: -.055em; }
 .about-grid, .contact-wrap { display: grid; gap: clamp(1.5rem, 4vw, 4.5rem); }
 .about-grid { grid-template-columns: 1fr 1fr .9fr; }
@@ -139,16 +137,17 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .t-org h3 a:hover, .edu h4 a:hover { text-decoration: underline; }
 .t-when { display: block; margin-top: .75rem; color: var(--soft); }
 .t-bullets { padding-left: 1.15rem; max-width: 78ch; }
+.t-bullets li { text-wrap: pretty; }
 .t-bullets li + li { margin-top: .65rem; }
 /* Inline-block, so the width main.js holds while the figure counts up
    applies and the line around it never moves. */
+.with-metric { white-space: nowrap; }
 .metric { display: inline-block; color: var(--accent); font-weight: 710; }
 .tile { display: grid; align-items: center; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.5fr); gap: 2rem; border-top: 1px solid var(--rule); padding: 1.15rem 0; }
 .tile header .mono, .muted, .small { color: var(--soft); }
-.chips, .vocabulary { line-height: 1.9; }
-.chip:not(:last-child)::after, .vocabulary li:not(:last-child)::after { content: ' · '; padding-inline: .24rem; color: var(--accent); }
-.vocabulary { border-top: 1px solid var(--rule); padding: .9rem 0 0; list-style: none; color: var(--soft); }
-.vocabulary li { display: inline; }
+.chips { line-height: 1.9; }
+.chip { white-space: nowrap; }
+.chip:not(:last-child)::after { content: ' ·'; padding-inline: .24rem; color: var(--accent); }
 .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 3rem; }
 .cert, .edu { padding: 1rem 0; border-top: 1px solid var(--rule); text-decoration: none; }
 .cert h4, .edu h4 { font: 600 1.12rem/1.4 var(--sans); }

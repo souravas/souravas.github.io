@@ -15,13 +15,13 @@ export default function ledger(r) {
     '<header class="sec-head">',
     `<span class="sec-tag mono">Sec. ${pad(n)}</span>`,
     `<h2 class="sec-title">${title}</h2>`,
-    `<span class="sec-note mono">${note}</span>`,
+    note ? `<span class="sec-note mono">${note}</span>` : '',
     '</header>',
     body,
     '</section>',
-  ].join('\n')
+  ].filter(Boolean).join('\n')
 
-  const about = section(1, 'about', 'A profile of <em>the engineer</em>', 'Systems, treated as products', [
+  const about = section(2, 'about', 'A profile of the engineer', '', [
     '<div class="about-grid">',
     '<div class="prose">',
     ...r.about.map((text, i) => `<p${i === 0 ? ' class="has-dropcap"' : ''}>${inline(text)}</p>`),
@@ -33,7 +33,7 @@ export default function ledger(r) {
   ].join('\n'))
 
   const first = r.jobs.at(-1).start.slice(0, 4)
-  const work = section(2, 'work', 'Record of <em>work</em>', `${first} → present`, [
+  const work = section(1, 'work', 'Record of work', `${first} → present`, [
     '<ol class="ledger">',
     ...r.jobs.map((job, i) => [
       '<li class="entry">',
@@ -65,7 +65,7 @@ export default function ledger(r) {
   ].join('\n')
 
   let item = 0
-  const skills = section(3, 'skills', 'Bill of <em>materials</em>', 'Tools in active service', [
+  const skills = section(3, 'skills', 'Bill of materials', 'Tools in active service', [
     '<div class="bom">',
     ...r.skills.map((group) => [
       '<div class="bom-group">',
@@ -78,7 +78,7 @@ export default function ledger(r) {
     '</div>',
   ].join('\n'))
 
-  const credentials = section(4, 'credentials', 'Verified <em>records</em>', 'Certifications · education', [
+  const credentials = section(4, 'credentials', 'Verified records', 'Certifications · education', [
     '<h3 class="sub mono">Certifications</h3>',
     '<ul class="rows">',
     ...r.certifications.map((cert) => [
@@ -102,7 +102,7 @@ export default function ledger(r) {
     '</ul>',
   ].join('\n'))
 
-  const contact = section(5, 'contact', 'Open a <em>line</em>', 'All transmissions read', [
+  const contact = section(5, 'contact', 'Open a line', 'All transmissions read', [
     '<div class="contact-grid">',
     '<div class="contact-side">',
     `<p class="dek dek-sm">${inline(r.contactNote)}</p>`,
@@ -132,5 +132,5 @@ export default function ledger(r) {
     `<li><a ${external(r.linkedin.url)}>${bareUrl(r.linkedin.url).replace('.com/in', '')}&nbsp;↗</a></li>`,
   ].join('\n')
 
-  return { socials, sections: [about, work, band, skills, credentials, contact].join('\n\n') }
+  return { socials, sections: [work, band, about, skills, credentials, contact].join('\n\n') }
 }

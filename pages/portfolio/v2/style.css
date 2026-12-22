@@ -168,7 +168,6 @@
   --band: #1b1812;
   --band-ink: #f3eee3;
   --band-acc: #ff6b42;
-  --stamp-blend: multiply;
 }
 
 /* Dark is also the default, for visits without JS, where no data-theme
@@ -186,7 +185,6 @@
   --band: #eae2cf;
   --band-ink: #171511;
   --band-acc: #c23a16;
-  --stamp-blend: screen;
 }
 
 /* ---------- Reset & base ---------- */
@@ -262,10 +260,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .rails::before { left: var(--rail); }
 .rails::after { right: var(--rail); }
-/* Each note is centred on the window's height by `translate`, which
-   applies after the left note's `rotate`. A `transform` applies before
-   it, so the half-turn flipped the lift into a drop and the left note
-   hung a whole note's length low, off the foot of the window. */
+/* Each note is centred on its rail and on the window's height by
+   `translate`, which applies after the left note's `rotate`. A
+   `transform` applies before it, so the half-turn flipped the lift into a
+   drop and the left note hung a whole note's length low, off the foot of
+   the window. Its paper breaks the rail, so the line stops at the words
+   and does not run through them. */
 .rail-note {
   position: absolute;
   top: 50%;
@@ -273,13 +273,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: 0.58rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--ink-2);
-  opacity: 0.75;
+  padding-block: 1.4em;
+  background: var(--paper);
+  color: color-mix(in srgb, var(--ink-2) 80%, var(--paper));
   writing-mode: vertical-rl;
-  translate: 0 -50%;
 }
-.rail-note-l { left: var(--rail); margin-left: -0.42em; rotate: 180deg; }
-.rail-note-r { right: var(--rail); margin-right: -0.42em; }
+.rail-note-l { left: var(--rail); translate: -50% -50%; rotate: 180deg; }
+.rail-note-r { right: var(--rail); translate: 50% -50%; }
 @media (max-width: 1320px) { .rails { display: none; } }
 
 /* ---------- Scroll progress ---------- */
@@ -545,8 +545,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: 0.22em;
   text-transform: uppercase;
   text-align: center;
+  /* Solid paper, not a blend with the photo: blended, the dark theme's
+     stamp was pale on the pale photo, and the corner mark under it ran
+     through its words. */
   background: var(--paper);
-  mix-blend-mode: var(--stamp-blend);
   rotate: 7deg;
 }
 
@@ -575,15 +577,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: 0.95;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-}
-.sec-title em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 460;
-  font-size: 0.92em;
-  letter-spacing: 0;
-  text-transform: lowercase;
-  color: var(--acc);
 }
 .sec-note { padding-bottom: 0.35rem; text-align: right; }
 
@@ -673,6 +666,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: relative;
   padding-left: 1.4em;
   font-size: 1rem;
+  text-wrap: pretty;
 }
 .e-bullets li + li { margin-top: 0.7em; }
 .e-bullets li::before {
@@ -694,6 +688,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--acc);
   white-space: nowrap;
 }
+.with-metric { white-space: nowrap; }
 .m::before { content: '['; opacity: 0.55; }
 .m::after { content: ']'; opacity: 0.55; }
 
@@ -835,7 +830,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Colophon ---------- */
 .colophon { margin-top: clamp(5rem, 12vh, 8.5rem); }
-.ds-row { padding-block: 1.1rem 0; }
+.ds-row { padding-block: 1.1rem; }
 .design-switch {
   display: flex; flex-wrap: wrap; align-items: center;
   gap: .55rem;
@@ -870,9 +865,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.6rem 2rem;
-  border-top: 1px solid var(--rule);
-  margin-top: -1px;
-  padding-block: 1.1rem 2rem;
+  padding-bottom: 2rem;
 }
 .foot-links { display: flex; gap: 1.8rem; }
 .foot-links a { text-decoration: none; color: var(--ink-2); transition: color 0.16s ease; }

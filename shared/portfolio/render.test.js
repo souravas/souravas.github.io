@@ -28,6 +28,7 @@ test('marks bold, italic and outcomes, and escapes the rest', () => {
   assert.equal(inline('Rails & **Sanic** <APIs>'), 'Rails &amp; <strong>Sanic</strong> &lt;APIs&gt;')
   assert.equal(inline('building *resilient*'), 'building <em>resilient</em>')
   assert.equal(inline('[−53%] QC manpower', { metric: 'm' }), '<span class="m">−53%</span> QC manpower')
+  assert.equal(inline('errors by [25%].'), 'errors <span class="with-metric">by <span class="metric">25%</span></span>.')
 })
 
 test('writes a job\'s dates as the pages show them', () => {
@@ -124,6 +125,16 @@ test('every in-page link lands on an id', () => {
     const { out } = page(design)
     const ids = new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
     for (const [, id] of out.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), `${design.page}: #${id}`)
+  }
+})
+
+test('the nav lists the sections in the order the page has them', () => {
+  for (const design of DESIGNS) {
+    const { out } = page(design)
+    const nav = out.match(/<nav [^>]*aria-label="(?:Primary|Portfolio sections)"[\s\S]*?<\/nav>/)[0]
+    const linked = [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1])
+    const sections = [...out.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1])
+    assert.deepEqual(linked, sections, design.page)
   }
 })
 

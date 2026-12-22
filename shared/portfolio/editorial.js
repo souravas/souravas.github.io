@@ -1,10 +1,10 @@
 // The sections Editorial (v1), Postmark (v3) and Sunday (v4) share: the
 // same markup and classes, which each design's stylesheet sets its own
-// way, and the hero's contact links. The options cover where they differ:
-// v1 numbers its section heads ("01 — About"), keeps each section in a
-// .container, puts an arrow on each certification, has its own submit
-// button and gives its contact links icons; Postmark and Sunday list the
-// wider vocabulary under the skills.
+// way, and the hero's contact links. Work comes first, and a section's
+// title is its plain name, as the nav has it. The options cover where they
+// differ: v1 numbers its section heads, keeps each section in a .container,
+// puts an arrow on each certification, has its own submit button and gives
+// its contact links icons.
 
 import { LOGOS, bareUrl, contactForm, escapeHtml, external, facts, inline, jobDates } from './render.js'
 
@@ -18,10 +18,7 @@ const ICON = {
   linkedin: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.5 3h-17A1.5 1.5 0 002 4.5v15A1.5 1.5 0 003.5 21h17a1.5 1.5 0 001.5-1.5v-15A1.5 1.5 0 0020.5 3zM8 18H5.5v-9H8v9zm-1.25-10.25a1.46 1.46 0 110-2.92 1.46 1.46 0 010 2.92zM18.5 18H16v-4.74c0-1.42-.59-1.91-1.35-1.91A1.86 1.86 0 0013 13.46V18h-2.5V9H13v1.27a2.84 2.84 0 012.5-1.46c1.85 0 3 1.06 3 3.37V18z"/></svg>',
 }
 
-// Skill groups take turns at the bento's sizes: wide, narrow, narrow, wide.
-const TILES = ['tile tile-lg', 'tile', 'tile', 'tile tile-wide']
-
-export const editorial = ({ numbered = false, container = false, arrows = false, vocabulary = false, icons = false, button = '<button class="btn" type="submit">\n<span aria-live="polite">Send message</span>\n</button>' } = {}) => (r) => {
+export const editorial = ({ numbered = false, container = false, arrows = false, icons = false, button = '<button class="btn" type="submit">\n<span aria-live="polite">Send message</span>\n</button>' } = {}) => (r) => {
   // The hero's contact links: with icons and the full addresses (v1), or
   // as plain names. GitHub and LinkedIn open in a new tab, as every other
   // link that leaves the site does.
@@ -35,17 +32,17 @@ export const editorial = ({ numbered = false, container = false, arrows = false,
     : `<a href="mailto:${r.email}">${r.email}</a><a href="tel:${r.phone.tel}">${r.phone.text}</a><a ${external(r.github.url)}>GitHub</a><a ${external(r.linkedin.url)}>LinkedIn</a>`
 
   const sectionClass = container ? 'section container' : 'section'
-  const section = (n, id, label, title, body) => [
+  const section = (n, id, title, body) => [
     `<section id="${id}" class="${sectionClass}">`,
     '<div class="section-head">',
-    numbered ? `<span class="mono section-num">0${n} — ${label}</span>` : `<span class="section-label">${label}</span>`,
+    numbered ? `<span class="mono section-num" aria-hidden="true">0${n}</span>` : '',
     `<h2 class="section-title">${title}</h2>`,
     '</div>',
     body,
     '</section>',
-  ].join('\n')
+  ].filter(Boolean).join('\n')
 
-  const about = section(1, 'about', 'About', 'A backend engineer who treats systems like <em>products</em>.', [
+  const about = section(2, 'about', 'About', [
     '<div class="about-grid">',
     ...r.about.map((text) => `<p class="prose">${inline(text)}</p>`),
     '<ul class="kv">',
@@ -54,7 +51,7 @@ export const editorial = ({ numbered = false, container = false, arrows = false,
     '</div>',
   ].join('\n'))
 
-  const work = section(2, 'work', 'Work', 'Where I\'ve shipped things that <em>mattered</em>.', [
+  const work = section(1, 'work', 'Work', [
     '<ol class="timeline">',
     ...r.jobs.map((job) => [
       '<li class="t-item">',
@@ -76,19 +73,18 @@ export const editorial = ({ numbered = false, container = false, arrows = false,
     '</ol>',
   ].join('\n'))
 
-  const skills = section(3, 'skills', 'Skills', 'Tools, languages, and infrastructure I <em>reach for</em>.', [
-    '<div class="bento">',
-    ...r.skills.map((group, i) => [
-      `<article class="${TILES[i % TILES.length]}">`,
+  const skills = section(3, 'skills', 'Skills', [
+    '<div class="skill-groups">',
+    ...r.skills.map((group) => [
+      '<article class="tile">',
       `<header><span class="mono">${escapeHtml(group.label)}</span><h3>${escapeHtml(group.title)}</h3></header>`,
-      `<div class="chips">${group.items.map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join('')}</div>`,
+      `<div class="chips">${group.items.map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join(' ')}</div>`,
       '</article>',
     ].join('\n')),
     '</div>',
-    vocabulary ? `<ul class="vocabulary" aria-label="Technical interests">${r.interests.map((word) => `<li>${escapeHtml(word)}</li>`).join('')}</ul>` : '',
-  ].filter(Boolean).join('\n'))
+  ].join('\n'))
 
-  const credentials = section(4, 'credentials', 'Credentials', 'Certifications &amp; <em>education</em>.', [
+  const credentials = section(4, 'credentials', 'Credentials', [
     '<h3 class="sub-title">Certifications</h3>',
     '<div class="grid cards">',
     ...r.certifications.map((cert) => [
@@ -117,7 +113,7 @@ export const editorial = ({ numbered = false, container = false, arrows = false,
     '</div>',
   ].join('\n'))
 
-  const contact = section(5, 'contact', 'Contact', 'Let\'s build something <em>together</em>.', [
+  const contact = section(5, 'contact', 'Contact', [
     '<div class="contact-wrap">',
     '<div class="contact-side">',
     `<p class="lead">${inline(r.contactNote)}</p>`,
@@ -132,5 +128,5 @@ export const editorial = ({ numbered = false, container = false, arrows = false,
     '</div>',
   ].join('\n'))
 
-  return { socials, sections: [about, work, skills, credentials, contact].join('\n\n') }
+  return { socials, sections: [work, about, skills, credentials, contact].join('\n\n') }
 }

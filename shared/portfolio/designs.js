@@ -12,6 +12,6 @@ const SEND = '<button class="btn btn-primary" type="submit">\n<span aria-live="p
 export const DESIGNS = [
   { page: 'v1', name: 'Editorial', render: editorial({ numbered: true, container: true, arrows: true, icons: true, button: SEND }) },
   { page: 'v2', name: 'Systems Ledger', render: ledger },
-  { page: 'v3', name: 'Postmark', render: editorial({ vocabulary: true }) },
-  { page: 'v4', name: 'Sunday', render: editorial({ vocabulary: true }) },
+  { page: 'v3', name: 'Postmark', render: editorial() },
+  { page: 'v4', name: 'Sunday', render: editorial() },
 ]

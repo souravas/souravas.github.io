@@ -34,8 +34,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#about"><span class="nav-num">01</span> About</a>
-        <a href="#work"><span class="nav-num">02</span> Work</a>
+        <a href="#work"><span class="nav-num">01</span> Work</a>
+        <a href="#about"><span class="nav-num">02</span> About</a>
         <a href="#skills"><span class="nav-num">03</span> Skills</a>
         <a href="#credentials"><span class="nav-num">04</span> Credentials</a>
         <a href="#contact"><span class="nav-num">05</span> Contact</a>
@@ -46,8 +46,8 @@
           <svg class="ico sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="ico moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <a class="pill-btn" href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume (opens in a new tab)">
-          <span>Resume</span>
+        <a class="pill-btn" href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Résumé (opens in a new tab)">
+          <span>Résumé</span>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </a>
         <button id="navToggle" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false">
@@ -62,10 +62,7 @@
     <section class="hero container">
       <div class="hero-text">
         <!--portfolio:available-->
-        <div class="hero-meta">
-          <span class="status-dot"></span>
-          <span>Available for new opportunities</span>
-        </div>
+        <p class="hero-meta">Available for new opportunities</p>
         <!--portfolio:/available-->
 
         <h1 class="display">
@@ -87,13 +84,8 @@
       </div>
 
       <aside class="hero-card" aria-label="Profile">
-        <div class="hero-card-frame">
-          <img class="profile" src="/assets/profile.webp" srcset="<!--portfolio:portrait-sources-->" sizes="<!--portfolio:portrait-sizes-->" alt="<!--portfolio:name--> — <!--portfolio:title-->, headshot" width="320" height="320" loading="eager" fetchpriority="high" decoding="async" />
-          <div class="hero-card-badge">
-            <span class="badge-dot"></span>
-            <span class="mono"><!--portfolio:whereabouts--></span>
-          </div>
-        </div>
+        <img class="profile" src="/assets/profile.webp" srcset="<!--portfolio:portrait-sources-->" sizes="<!--portfolio:portrait-sizes-->" alt="<!--portfolio:name--> — <!--portfolio:title-->, headshot" width="320" height="320" loading="eager" fetchpriority="high" decoding="async" />
+        <p class="mono hero-place"><!--portfolio:whereabouts--></p>
         <ul class="hero-stats">
           <li><span class="num">__YEARS__</span><span class="lbl">Years</span></li>
           <li><span class="num"><!--portfolio:companies--></span><span class="lbl">Companies</span></li>
@@ -113,7 +105,7 @@
       <!--portfolio:switcher-->
     </div>
     <div class="container foot">
-      <p class="mono">© <span id="footer-year">__BUILD_YEAR__</span> Sourav · Crafted with care<span data-ist=" · "></span></p>
+      <p class="mono">© <span id="footer-year">__BUILD_YEAR__</span> Sourav<span data-ist=" · "></span></p>
       <div class="foot-links">
         <a href="#top" class="foot-top">
           Back to top

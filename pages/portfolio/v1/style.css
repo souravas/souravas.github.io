@@ -103,8 +103,6 @@
   --text-soft: #c3c6cf;
   --muted: #8b8f9b;
   --accent: #b8b1ff;        /* lavender */
-  --accent-2: #87e5ff;      /* cyan */
-  --accent-3: #ffd09b;      /* warm */
   --accent-ink: #08090c;
   --selection: rgba(184, 177, 255, 0.35);
 
@@ -115,9 +113,9 @@
 
   /* Layout */
   --pad-x: clamp(1.25rem, 4vw, 3rem);
-  --section-pad: clamp(4rem, 10vw, 8rem);
-  --radius: 18px;
-  --radius-sm: 10px;
+  --section-pad: clamp(3.2rem, 7vw, 5.5rem);
+  --radius: 12px;
+  --radius-sm: 8px;
   --shadow-soft: 0 1px 0 rgba(255,255,255,0.04) inset, 0 24px 60px rgba(0,0,0,0.35);
   --ease: cubic-bezier(.2,.7,.2,1);
 }
@@ -132,8 +130,6 @@
   --text-soft: #3a3a44;
   --muted: #5e5e6a;
   --accent: #5b48ff;          /* indigo */
-  --accent-2: #0a8aa7;        /* teal */
-  --accent-3: #b15a00;        /* burnt */
   --accent-ink: #ffffff;
   --selection: rgba(91, 72, 255, 0.20);
   --shadow-soft: 0 1px 0 rgba(255,255,255,0.6) inset, 0 30px 60px rgba(15,15,30,0.08);
@@ -180,7 +176,7 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
   display: block;
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .08s linear;
@@ -218,9 +214,9 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.015em; }
   text-wrap: balance;
 }
 .display .line { display: block; }
-/* The accent word: italic in the accent's one colour. */
-.display em,
-.section-title em {
+/* The accent words: italic in the accent's one colour. The headline has
+   the page's only ones. */
+.display em {
   font-style: italic;
   color: var(--accent);
 }
@@ -249,12 +245,8 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.015em; }
   font-size: clamp(1.3rem, 2.6vw, 1.8rem);
   margin: clamp(2.4rem, 4vw, 3rem) 0 1rem;
   color: var(--text);
-  display: flex; align-items: center; gap: 1rem;
 }
-.sub-title::after {
-  content: "";
-  flex: 1; height: 1px; background: var(--line);
-}
+.section-head + .sub-title { margin-top: 0; }
 
 .prose, .lead {
   color: var(--text-soft);
@@ -298,7 +290,6 @@ a:hover { color: var(--accent); }
 .brand-dot {
   width: 10px; height: 10px; border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
 }
 
 .nav-links {
@@ -344,7 +335,7 @@ a:hover { color: var(--accent); }
 .icon-btn {
   width: 38px; height: 38px;
   display: inline-grid; place-items: center;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: color-mix(in oklab, var(--bg-elev) 80%, transparent);
   color: var(--text);
@@ -366,7 +357,7 @@ a:hover { color: var(--accent); }
 .pill-btn {
   display: inline-flex; align-items: center; gap: .4rem;
   padding: .5rem .9rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: color-mix(in oklab, var(--bg-elev) 80%, transparent);
   font-size: .88rem;
@@ -390,20 +381,10 @@ a:hover { color: var(--accent); }
 }
 .hero-text { min-width: 0; }
 .hero-meta {
-  display: inline-flex; align-items: center; gap: .55rem;
-  padding: .4rem .75rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in oklab, var(--bg-elev) 70%, transparent);
+  margin: 0 0 1.4rem;
   font-family: var(--font-mono);
-  font-size: .75rem;
-  color: var(--text-soft);
-  margin-bottom: 1.8rem;
-}
-.status-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, .18);
+  font-size: .82rem;
+  color: var(--accent);
 }
 
 .hero .lead { margin-top: 1.6rem; max-width: 62ch; }
@@ -416,7 +397,7 @@ a:hover { color: var(--accent); }
 .btn {
   display: inline-flex; align-items: center; gap: .5rem;
   padding: .85rem 1.15rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: transparent;
   color: var(--text);
@@ -431,7 +412,6 @@ a:hover { color: var(--accent); }
   border-color: var(--text);
 }
 [data-theme="light"] .btn-primary { background: var(--text); color: var(--bg-elev); }
-.btn-primary:hover { box-shadow: 0 18px 40px color-mix(in oklab, var(--accent) 30%, transparent); }
 .btn-ghost { background: color-mix(in oklab, var(--bg-elev) 70%, transparent); }
 .btn-ghost:hover { border-color: var(--line-strong); color: var(--accent); }
 
@@ -440,65 +420,30 @@ a:hover { color: var(--accent); }
    nothing holds them back by the animation's length. With a 0.65s staggered
    fade, LCP ran 650ms or more behind first paint. */
 
-/* Hero side card */
-.hero-card {
-  position: relative;
-  display: grid; gap: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--bg-elev) 80%, transparent);
-  box-shadow: var(--shadow-soft);
-}
-.hero-card-frame {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.hero-card-frame::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.55));
-  pointer-events: none;
-}
+/* The photo, with where Sourav works and the two counts under it. */
+.hero-card { display: grid; }
 .profile {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center 25%;
   display: block;
+  border-radius: var(--radius);
 }
-.hero-card-badge {
-  position: absolute; left: .8rem; bottom: .8rem;
-  z-index: 2;
-  display: inline-flex; align-items: center; gap: .45rem;
-  padding: .35rem .65rem;
-  border-radius: 999px;
-  background: rgba(0,0,0,.55);
-  color: #fff;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,.18);
-}
-.hero-card-badge .mono { color: #fff; }
-.badge-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent-2);
-}
+.hero-place { margin: .9rem 0 0; }
 .hero-stats {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
-  gap: .25rem;
-  border-top: 1px dashed var(--line);
-  padding-top: .8rem;
+  list-style: none; margin: .9rem 0 0; padding: .9rem 0 0;
+  display: flex; gap: 2rem;
+  border-top: 1px solid var(--line);
 }
-.hero-stats li { display: grid; gap: .15rem; place-items: center; text-align: center; }
+.hero-stats li { display: flex; align-items: baseline; gap: .5rem; }
 .hero-stats .num {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   color: var(--text);
   line-height: 1;
 }
-.hero-stats .lbl { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
+.hero-stats .lbl { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
 
 .hero-socials {
   grid-column: 1 / -1;
@@ -522,15 +467,6 @@ a:hover { color: var(--accent); }
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.5rem, 4vw, 3rem);
 }
-.about-grid .prose:first-child { font-size: clamp(1.1rem, 1.8vw, 1.3rem); color: var(--text); }
-.about-grid .prose:first-child::first-letter {
-  font-family: var(--font-serif);
-  font-size: 3em;
-  line-height: .78;
-  float: left;
-  padding: .06em .14em 0 0;
-  color: var(--accent);
-}
 .kv {
   list-style: none; margin: 0; padding: 0;
   display: grid; gap: .6rem;
@@ -549,37 +485,31 @@ a:hover { color: var(--accent); }
 .kv li > span:last-child, .kv li > a { color: var(--text); }
 
 /* ---------- TIMELINE ---------- */
-/* A real spine: one continuous rail on the list, one node per role. The
-   current role's node is filled. Cards must not clip (no overflow:hidden)
-   so the nodes can sit out on the rail. */
+/* A real spine: one continuous rail on the list, one node per role, the
+   current role's filled. The roles are set on the page itself, not in
+   cards, with the space between them to part them. */
 .timeline {
   --rail: clamp(1.6rem, 3.5vw, 2.4rem);
   list-style: none; margin: 0;
   padding: 0 0 0 var(--rail);
   position: relative;
-  display: grid; gap: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid; gap: clamp(2.6rem, 5vw, 4rem);
 }
 .timeline::before {
   content: "";
-  position: absolute; left: 0; top: 12px; bottom: 12px;
+  position: absolute; left: 0; top: 22px; bottom: 0;
   width: 1px;
-  background: linear-gradient(180deg, var(--accent), var(--line) 35%, var(--line) 82%, transparent);
+  background: var(--line-strong);
 }
 .t-item {
   position: relative;
-  display: grid; gap: 1rem;
-  padding: clamp(1.2rem, 2.2vw, 2rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--bg-elev) 70%, transparent);
-  contain: layout style;
-  transition: transform .35s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+  display: grid; gap: 1.1rem;
 }
 .t-item::before {
   content: "";
   position: absolute;
   left: calc(0.5px - var(--rail));
-  top: 2.3rem;
+  top: 18px;
   width: 9px; height: 9px;
   border-radius: 50%;
   transform: translateX(-50%);
@@ -587,10 +517,6 @@ a:hover { color: var(--accent); }
   border: 2px solid var(--accent);
 }
 .t-item:first-child::before { background: var(--accent); }
-.t-item:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
-}
 .t-head {
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; flex-wrap: wrap;
@@ -607,136 +533,85 @@ a:hover { color: var(--accent); }
 .t-org h3 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 1.4rem;
-  margin: 0; line-height: 1.2;
+  font-size: 1.7rem;
+  margin: 0; line-height: 1.1;
 }
 .t-org h3 a:hover { color: var(--accent); }
 .t-role { margin: .15rem 0 0; color: var(--muted); font-size: .9rem; }
 .t-when { color: var(--text-soft); font-size: .8rem; }
 .t-bullets {
   list-style: none; margin: 0; padding: 0;
-  display: grid; gap: .55rem;
+  display: grid; gap: .65rem;
+  max-width: 78ch;
   color: var(--text-soft);
 }
-.t-bullets li { padding-left: 1.25rem; position: relative; }
+.t-bullets li { padding-left: 1.25rem; position: relative; text-wrap: pretty; }
 .t-bullets li::before {
   content: "›";
   position: absolute; left: 0; top: 0;
   color: var(--accent);
   font-family: var(--font-mono);
 }
-.metric {
-  display: inline-flex; align-items: center;
-  padding: .05rem .45rem;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: .82em;
-  font-weight: 500;
-  background: color-mix(in oklab, var(--accent) 16%, transparent);
-  color: var(--accent);
-  border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
-}
+/* Inline-block, so the width the count-up holds applies and the line
+   around a counting figure never moves. */
+.with-metric { white-space: nowrap; }
+.metric { display: inline-block; color: var(--accent); font-weight: 600; }
 
-/* ---------- BENTO SKILLS ---------- */
-/* Asymmetric checker: row one is wide+narrow, row two narrow+wide. */
-.bento {
+/* ---------- SKILLS ---------- */
+/* Two by two, each group ruled off at its head. */
+.skill-groups {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3rem);
 }
-.tile-lg, .tile-wide { grid-column: span 2; }
 .tile {
-  position: relative;
-  display: grid; gap: 1rem;
-  padding: clamp(1.3rem, 2.2vw, 2rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--bg-elev) 75%, transparent);
-  min-height: 220px;
-  overflow: hidden;
-  contain: layout style;
-  transition: transform .35s var(--ease), border-color .25s var(--ease);
+  display: grid; gap: .7rem;
+  align-content: start;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 1.1rem;
 }
-.tile:hover { border-color: var(--line-strong); transform: translateY(-3px); }
 .tile header { display: grid; gap: .35rem; }
 .tile h3 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
   margin: 0;
 }
-.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
-.chip {
-  display: inline-flex; align-items: center;
-  padding: .35rem .7rem;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--bg-soft) 80%, transparent);
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-size: .85rem;
-  transition: all .2s var(--ease);
-}
-.chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-1px);
-}
+.chips { color: var(--text-soft); line-height: 1.9; }
+.chip { white-space: nowrap; }
+.chip:not(:last-child)::after { content: " ·"; color: var(--accent); }
 
-/* ---------- CARDS GRID (certs + education) ---------- */
+/* ---------- CERTIFICATIONS + EDUCATION ---------- */
+/* Ruled rows, two across, so each title has room for its one line. */
 .grid.cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 4vw, 3rem);
 }
 
-.cert {
-  position: relative;
+.cert, .edu {
   display: grid;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+.cert {
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 1rem;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--bg-elev) 70%, transparent);
-  color: var(--text);
-  contain: layout style;
-  transition: all .25s var(--ease);
-  overflow: hidden;
-}
-.cert:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
   color: var(--text);
 }
-.cert-icon {
-  width: 44px; height: 44px;
-  display: grid; place-items: center;
-  border-radius: 10px;
-  background: color-mix(in oklab, var(--bg-soft) 80%, transparent);
-  border: 1px solid var(--line);
-}
-.cert-icon svg { width: 26px; height: 26px; fill: var(--accent); }
+.cert-icon { width: 44px; display: grid; place-items: center; }
+.cert-icon svg { width: 28px; height: 28px; fill: var(--accent); }
 .cert-body h4 { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
-.cert-body p { margin: .2rem 0 0; font-size: .82rem; }
+.cert-body p { margin: .2rem 0 0; font-size: .85rem; }
 .cert-arrow { color: var(--muted); transition: transform .25s var(--ease), color .25s var(--ease); }
 .cert:hover .cert-arrow { color: var(--accent); transform: translate(3px, -3px); }
 
-.edu {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1rem;
-  padding: 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--bg-elev) 70%, transparent);
-  contain: layout style;
-  transition: all .25s var(--ease);
-}
-.edu:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.edu { grid-template-columns: auto 1fr; }
 .edu img {
-  width: 48px; height: 48px;
-  border-radius: 10px;
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--bg-soft);
   padding: 4px;
@@ -746,7 +621,7 @@ a:hover { color: var(--accent); }
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   line-height: 1.25;
 }
 .edu p { margin: .2rem 0; color: var(--muted); font-size: .85rem; }
@@ -768,14 +643,8 @@ a:hover { color: var(--accent); }
 .contact-side .kv li { grid-template-columns: 110px minmax(0, 1fr); }
 .contact-side .kv li > a { overflow-wrap: anywhere; }
 
-.contact-form {
-  display: grid; gap: 1.1rem;
-  padding: clamp(1.4rem, 2.5vw, 2rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in oklab, var(--bg-elev) 70%, transparent);
-  box-shadow: var(--shadow-soft);
-}
+.contact-form { display: grid; gap: 1.1rem; }
+.contact-form .btn { justify-self: start; }
 .row { display: grid; gap: .4rem; }
 .row label {
   font-family: var(--font-mono);
@@ -785,10 +654,10 @@ a:hover { color: var(--accent); }
   text-transform: lowercase;
 }
 input, textarea {
-  background: var(--bg);
+  background: var(--bg-elev);
   color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
   padding: .8rem 1rem;
   font: inherit;
   transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
@@ -847,8 +716,6 @@ textarea { resize: vertical; min-height: 140px; }
   display: flex;
   align-items: center; justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid var(--line);
-  padding-top: 1.25rem;
 }
 .foot p { margin: 0; color: var(--muted); font-size: .8rem; }
 .foot-links { display: flex; align-items: center; gap: 1.4rem; }
@@ -914,7 +781,6 @@ textarea { resize: vertical; min-height: 140px; }
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-.chip:focus-visible,
 .social-link:focus-visible,
 .nav-links a:focus-visible {
   outline-offset: 2px;
@@ -963,8 +829,6 @@ textarea:focus-visible {
   }
   .hero-card { max-width: 360px; justify-self: start; }
   .about-grid { grid-template-columns: 1fr; }
-  .bento { grid-template-columns: 1fr 1fr; }
-  .tile-lg, .tile-wide { grid-column: 1 / -1; }
   .contact-wrap { grid-template-columns: 1fr; }
 }
 
@@ -997,7 +861,7 @@ textarea:focus-visible {
      their left. Written as the wider screens' rule is, or that rule's
      margin of 0 outranks it and the buttons sit by the name. */
   .nav-links + .nav-actions { margin-left: auto; }
-  .bento { grid-template-columns: 1fr; }
+  .skill-groups, .grid.cards { grid-template-columns: minmax(0, 1fr); }
   .t-head { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1005,9 +869,6 @@ textarea:focus-visible {
   .display { font-size: clamp(2.2rem, 11vw, 3.4rem); }
   .kv li,
   .contact-side .kv li { grid-template-columns: 1fr; gap: .25rem; }
-  .hero-stats .num { font-size: 1.3rem; }
-  .cert { grid-template-columns: auto 1fr; }
-  .cert-arrow { grid-column: 2; justify-self: end; }
   input, textarea { font-size: 16px; } /* iOS no-zoom */
   .foot { flex-direction: column; text-align: center; }
 }
@@ -1025,10 +886,7 @@ textarea:focus-visible {
    (printed dark, the text came out near-white on white paper), and none of
    what only works on a screen: the header, which a printout repeats on
    every page over the content, the progress line, the buttons, the form,
-   the design switch. Browsers print without background graphics unless
-   asked, and the photo's shading, a gradient laid over it, then prints as
-   solid white and blanks the photo, so it goes; the location badge drops
-   its dark backing, so it moves under the photo in ink. */
+   the design switch. */
 @media print {
   :root, [data-theme="light"], [data-theme="dark"] {
     --bg: #fff;
@@ -1040,8 +898,6 @@ textarea:focus-visible {
     --text-soft: #3a3a44;
     --muted: #5e5e6a;
     --accent: #5b48ff;
-    --accent-2: #0a8aa7;
-    --accent-3: #b15a00;
     --accent-ink: #fff;
     --shadow-soft: none;
     --section-pad: 2.5rem;
@@ -1050,20 +906,7 @@ textarea:focus-visible {
   .skip-link, .scroll-progress, .site-header, .back-to-top, .hero-cta,
   .contact-form, .ds-row, .foot-links { display: none; }
   main { padding-top: 0; }
-  .hero-card { max-width: 240px; }
-  .hero-card-frame::after { display: none; }
-  .hero-card-badge {
-    position: static;
-    margin-top: .6rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .hero-card-badge .mono { color: var(--muted); }
-  .badge-dot { display: none; }
-  .tile { min-height: 0; }
+  .hero-card { max-width: 290px; }
   .section-head, .sub-title { break-after: avoid; }
   .t-item, .tile, .cert, .edu { break-inside: avoid; }
 }

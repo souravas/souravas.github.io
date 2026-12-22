@@ -46,10 +46,7 @@
 .letter .actions { margin-top: 1.8rem; }
 .actions a:first-child { background: transparent; color: var(--accent); border: 0; border-bottom: 2px solid; padding: 0; }
 .identity { border-color: var(--rule); }
-.section { max-width: 66rem; }
 .section-title { font-style: italic; }
-.about-grid { grid-template-columns: 1fr 1fr; }
-.about-grid .kv { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
 
 @media (max-width: 57rem) {
   .letter { padding: 1.8rem; }
@@ -71,7 +68,6 @@
   .letter h1 { font-size: clamp(2.1rem, 8.6vw, 2.6rem); }
   .letter-intro { font-size: 1.15rem; }
   .letter .actions { margin-top: 1.25rem; }
-  .about-grid, .about-grid .kv { grid-template-columns: 1fr; }
 }
 
 /* On paper the address panel's blue is a background, which browsers leave

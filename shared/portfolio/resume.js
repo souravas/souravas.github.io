@@ -3,9 +3,10 @@
 // so a change made here reaches every design: edit it here, never in a
 // page.
 //
-// Text is plain, with three marks: **bold**, *italic* (the accent word of
-// the headline) and [−53%] for a measured outcome, which each design sets
-// as a metric. Write the build-stamp tokens (__YEARS__, __YEARS_WORD__ and
+// Text is plain, with three marks: **bold**, *italic* (the headline's
+// accent, the one place it is used) and [53%] for a measured outcome, which
+// each design sets as a metric. A bullet says what was built, then what it
+// changed. Write the build-stamp tokens (__YEARS__, __YEARS_WORD__ and
 // the rest, see vite.config.js) wherever the years are counted, never the
 // number.
 
@@ -34,11 +35,11 @@ export const resume = {
 
   // The hero's headline, in the lines v1 breaks it into; the other designs
   // run the lines together.
-  headline: ['Senior software engineer', 'building *resilient*', 'backend systems.'],
-  lead: "I'm **Sourav** — __YEARS_WORD__ years shipping REST APIs, optimizing databases, and automating backends across monoliths and microservices.",
+  headline: ['Senior software engineer', 'building backends that', 'cut *manual work*.'],
+  lead: "I'm **Sourav**. I build warehouse software at Tata 1mg: SKU tracking, stock audits and order assignment, in Ruby on Rails and Python.",
   about: [
-    '__YEARS_WORD_CAP__ years of building scalable, high-throughput systems as a backend engineer. My day-to-day lives in **REST APIs**, **database performance**, and **backend automation** across both monolithic and microservices architectures.',
-    'I lean toward clean, maintainable code and measurable outcomes — shaving turnaround times, cutting manual ops, and shipping infrastructure that scales quietly. I work the full stack of the back end: design, query plans, queues, deploys, observability.',
+    'Most of my work is **REST APIs**, **database performance** and **backend automation**, across both monoliths and microservices. I take it from design and query plans through queues and deploys to observability.',
+    'I lean toward clean, maintainable code and outcomes I can measure: shorter turnaround times, less manual work, fewer tickets.',
   ],
   // The About section's key facts, after the current role, which comes
   // from the first job.
@@ -58,11 +59,11 @@ export const resume = {
       mode: 'Hybrid',
       start: '2022-10',
       bullets: [
-        '[−1.3 h] turnaround via a QR-code SKU tracking system; [−53%] QC manpower; [₹5L/mo] savings.',
-        '[−25%] errors with real-time backend QR validation that removed manual intervention.',
-        'Led the backend of a tiered **SKU audit system** — configurable scope (single SKU → category → bin), auto-corrects minor deviations and escalates high-variance mismatches; runs on full-warehouse, high-velocity, and high-risk-category cadences.',
-        '[−40%] picker idle time through SSE-based automated order assignment.',
-        'Shipped scalable Rails & Python/Sanic REST APIs with database performance optimizations.',
+        'Designed and built a QR-code SKU tracking system for warehouse operations, cutting order turnaround time by [1.3 hours] and QC manpower by [53%], and saving [₹500,000] a month.',
+        'Built real-time backend validation for the QR codes, removing manual intervention and cutting errors by [25%].',
+        'Led the backend design of a tiered **SKU audit system** with configurable scope (SKU, category or bin). It auto-corrects minor deviations, escalates high-variance mismatches, and runs on full-warehouse, high-velocity and high-risk-category cadences.',
+        'Developed automated order assignment over Server-Sent Events (SSE), cutting picker idle time by [40%].',
+        'Built REST APIs in Ruby on Rails and Python (Sanic), and optimized database performance.',
       ],
     },
     {
@@ -74,10 +75,10 @@ export const resume = {
       start: '2021-12',
       end: '2022-09',
       bullets: [
-        '[−70%] DevOps tickets through an idempotent DB-migration tool, centralizing PostgreSQL and MySQL migrations across microservices.',
-        'Automated Git-based author tracking with email-based error notifications, improving deployment reliability.',
-        '[+10%] user visits via a rule-based mental-health module for condition diagnosis and symptom-severity classification.',
-        'Led backend work on consumer and provider platforms — microservices and API performance optimization through advanced query enhancements.',
+        'Designed and built an idempotent database-migration tool for microservices, cutting DevOps tickets by [70%] and centralizing PostgreSQL and MySQL migrations.',
+        'Built automated author tracking from Git commits, with email notifications for errors, improving deployment reliability.',
+        'Developed a rule-based mental-health module for condition diagnosis and symptom-severity classification, raising user visits by [10%].',
+        'Led backend development for the consumer and provider platforms, optimizing the microservices and improving API performance with better queries.',
       ],
     },
     {
@@ -89,9 +90,9 @@ export const resume = {
       start: '2019-06',
       end: '2021-11',
       bullets: [
-        '[−80%] manual configuration time via an internal profile-configuration interface (Angular, Spring Boot, PostgreSQL) with TDD-built REST APIs automating field creation.',
-        '[−60%] development time for a configuration-driven Core Java ETL tool enabling dynamic data transformation via flexible rule specs.',
-        'Integrated Apache Kafka for real-time data processing — modular OOP architecture for scalability and maintainability.',
+        'Developed an internal profile-configuration interface (Angular, Spring Boot, PostgreSQL) with TDD-built REST APIs that automate field creation, cutting manual configuration time by [80%].',
+        'Built a configuration-driven ETL tool in Core Java that transforms data by flexible rules, cutting development time by [60%].',
+        'Integrated Apache Kafka for real-time data processing, in a modular object-oriented design.',
       ],
     },
   ],
@@ -110,17 +111,15 @@ export const resume = {
   skills: [
     { label: 'programming · web', title: 'Languages & APIs', items: ['Python', 'Ruby on Rails', 'REST API', 'Java', 'Spring Boot', 'JavaScript', 'HTML & CSS'] },
     { label: 'cloud · infra', title: 'Cloud & Infra', items: ['AWS', 'Docker', 'Kubernetes', 'Kafka', 'Linux'] },
-    { label: 'databases', title: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'ElasticSearch'] },
+    { label: 'databases', title: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Elasticsearch'] },
     { label: 'practice · approach', title: 'How I work', short: 'Practice', items: ['System Design', 'Microservices', 'TDD', 'Query Optimization', 'Backend Automation', 'Observability'] },
   ],
-  // The wider vocabulary, which Postmark and Sunday list under the skills.
-  interests: ['rest apis', 'database performance', 'python', 'ruby on rails', 'aws', 'kubernetes', 'postgresql', 'kafka', 'docker', 'microservices', 'backend automation', 'observability'],
   // The topics the structured data lists under knowsAbout.
   knowsAbout: ['Python', 'Ruby on Rails', 'REST APIs', 'Java', 'Spring Boot', 'JavaScript', 'AWS', 'Docker', 'Kubernetes', 'Apache Kafka', 'Linux', 'PostgreSQL', 'MySQL', 'MongoDB', 'Elasticsearch', 'Backend Development', 'Microservices', 'Database Performance Optimization'],
 
   // `icon` names one of the logos in render.js.
   certifications: [
-    { title: 'AWS Solutions Architect — Associate', issuer: 'Amazon Web Services', date: 'Nov 2024 → Nov 2027', url: 'https://www.credly.com/badges/362b5b69-0043-4d71-a50d-0f904d90a381/linked_in_profile', icon: 'aws' },
+    { title: 'AWS Certified Solutions Architect — Associate', issuer: 'Amazon Web Services', date: 'Nov 2024 → Nov 2027', url: 'https://www.credly.com/badges/362b5b69-0043-4d71-a50d-0f904d90a381/linked_in_profile', icon: 'aws' },
     { title: 'Software Engineer', issuer: 'HackerRank', date: 'Jan 2025', url: 'https://www.hackerrank.com/certificates/b68104bff25e', icon: 'hackerrank' },
     { title: 'Problem Solving — Intermediate', issuer: 'HackerRank', date: 'Jan 2025', url: 'https://www.hackerrank.com/certificates/daa8afc85ee8', icon: 'hackerrank' },
     { title: 'Algorithmic Toolbox', issuer: 'Coursera', date: 'Feb 2025', url: 'https://www.coursera.org/account/accomplishments/verify/YI0FLK5Q1BNZ', icon: 'coursera' },
@@ -138,8 +137,8 @@ export const resume = {
   meta: {
     title: 'Sourav — Senior Software Engineer · Backend Systems & APIs',
     description: 'Senior Software Engineer (__YEARS__ years) shipping REST APIs, optimizing databases, and automating backends. Python · Rails · AWS · Kubernetes · PostgreSQL.',
-    summary: 'Senior Software Engineer with __YEARS__ years of experience building resilient backend systems — REST APIs, database performance, and backend automation across monoliths and microservices.',
+    summary: 'Senior Software Engineer with __YEARS__ years of experience in backend development: REST APIs, database performance, and backend automation across monoliths and microservices.',
     site: 'Portfolio of Sourav, a Senior Software Engineer specializing in backend development, REST APIs, and system optimization.',
-    imageAlt: 'Sourav — Senior Software Engineer building resilient backend systems.',
+    imageAlt: 'Sourav — Senior Software Engineer building backends that cut manual work.',
   },
 }

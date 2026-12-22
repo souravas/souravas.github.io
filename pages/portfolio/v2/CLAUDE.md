@@ -6,4 +6,4 @@ Newsreader is also used on v3 and v4. Generate each `-core.woff2` from its sibli
 
 `render.js` renders the sections from the shared résumé (`shared/portfolio/resume.js`): the ledger of work, the band of outcomes (the résumé's `outcomes`), the bill of materials, the record rows and the contact form. `index.html` has the masthead, hero and colophon. `style.css` is the design, with its fonts in `fonts/` and the stand-ins measured for them; the masthead's SOURAV has a stand-in of its own. `main.js` calls the shared menu, scroll state and count-up.
 
-On windows wider than 1320px, margin rails frame the page, each with a note set along it, centred on the window's height; `--rail` places them. The band of outcomes runs between the rails, and edge to edge where they are hidden.
+On windows wider than 1320px, margin rails frame the page, each broken by a note set along it, centred on the window's height; `--rail` places them. The stamp on the photo is solid paper: blended with the photo, it could not be read in the dark theme. The band of outcomes runs between the rails, and edge to edge where they are hidden.

@@ -14,10 +14,13 @@ import { resume } from './resume.js'
 export const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
 // Résumé text to HTML: **bold**, *italic*, and [outcome] as a metric with
-// the design's class for it.
+// the design's class for it. An outcome is set in one unbroken span with
+// the word before it ("by 25%"), so none is left alone on a line; a
+// no-break space does not hold, since the figure is an inline block.
 export const inline = (text, { metric = 'metric' } = {}) => escapeHtml(text)
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\*(.+?)\*/g, '<em>$1</em>')
+  .replace(/([^\s<>]+ )(\[.+?\])/g, '<span class="with-metric">$1$2</span>')
   .replace(/\[(.+?)\]/g, (_, value) => `<span class="${metric}">${value}</span>`)
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -213,7 +216,7 @@ export const bareUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(
 
 // Keep each preload and its portrait on the same candidate at every width.
 const portraitSizes = {
-  v1: '(max-width: 1024px) min(90vw, 326px), 346px',
+  v1: '(max-width: 1024px) min(92vw, 360px), 380px',
   v2: '(max-width: 720px) min(88vw, 400px), min(36vw, 480px)',
   v3: '(max-width: 44rem) 4.35rem, 7.35rem',
   v4: '(max-width: 44rem) 5rem, min(29vw, 22rem)',
