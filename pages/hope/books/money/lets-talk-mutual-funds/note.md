@@ -7,7 +7,7 @@ summary: How to choose and use Indian mutual funds: categories, costs, risk, tax
 
 # The book in brief
 
-*Monika Halan, Let's Talk Mutual Funds: A Systematic, Smart Way to Make Them Work for You (2023). A chapter-by-chapter summary of the whole book, from Chapter 1 to the two Appendices. Everything in it is from the book; fund data, rates and tax rules are the book's, as of early 2023, and Halan stresses that they change often.*
+*Monika Halan, Let's Talk Mutual Funds: A Systematic, Smart Way to Make Them Work for You (2023). A chapter-by-chapter summary of the whole book, from Chapter 1 to the two Appendices. Everything in it is from the book, except the passages marked "Later research" and "Fact check"; fund data, rates and tax rules are the book's, as of early 2023, and Halan stresses that they change often. The marked passages are not from the book. They were added to this note in December 2026, in Chapters 3 to 8, 10, 12 and 14. "Later research" is evidence, or a change in the rules, mostly newer than the book. "Fact check" marks a place where the book is wrong or differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim or every rate. The book gives general information and not financial advice, and so does this note.*
 
 Mutual funds have become Indians' favourite investment, yet most people who own them use them badly. They buy on tips, chase last year's top performer, mistake an SIP for a product, treat debt funds as risk-free, pile up twenty-five schemes, and sell everything in a crash. Halan, the author of *Let's Talk Money*, a former editor of *Outlook Money*, and for twelve years a member of SEBI's mutual fund advisory committee, wrote this sequel because readers who had set up that book's system asked her to explain funds properly. She refuses to name funds. Instead she teaches a process a reader can repeat for life: understand the product, cut the choice down, pick schemes on evidence, build a portfolio around your own needs, and then leave it alone apart from a yearly review.
 
@@ -208,6 +208,8 @@ Industry protests have faded as it has become clear that a product built for inv
 
 The industry has exploited every loophole, from transferring securities between schemes to the detriment of the smaller ones to treating long-term bonds as short-term on a technicality so they fit a short-duration fund. But the fact that SEBI notices and keeps changing the rules should build confidence. Other regulators are passive: the insurance regulator lets insurers keep your whole first premium if you skip the second, and take half your capital if you stop after five premiums, a loss of principal for changing your mind.
 
+> **Later research.** Insurers can no longer keep the whole first premium on newer policies. Under the insurance regulator's [June 2024 rules](https://taxguru.in/wp-content/uploads/2024/06/Master-Circular-is-issued-under-the-provisions-Of-Section-34.pdf), a policy must pay a surrender value once its first year is over and a full year's premium has been paid, and that value must be at least what the benefits already paid for are worth today. Policies that did not comply could not be sold after 30 September 2024. Leaving early still costs money, and an older policy follows its own terms, so the advice against these plans stands.
+
 By banning front commissions, SEBI has removed most of the seller's conflict of interest and made funds much harder to mis-sell; disclosures are good and independent analysts explain performance, costs and portfolios. But finance always stays a few steps ahead of its regulators and malpractice builds over time, so stick with fund houses known for good governance and for putting investors first: you want an investing partner for life, not the top return of one or two years.
 
 The chapters ahead teach you to choose schemes yourself rather than hand you a ready-made list, because a set meal chosen today may not suit you later. It is hard work, but done once it pays for the rest of your investing life.
@@ -233,6 +235,8 @@ In the film *English Vinglish*, Sridevi's character Shashi breaks down at a Manh
 
 She cites the **jam study** by Columbia Business School's **Sheena Iyengar** (2000). In an upmarket American store, a tasting counter alternated hourly between twenty-four jams and six. The big display drew 60 per cent of passing shoppers against 40 per cent, and tasters tried about the same number of jams (1.5 versus 1.4). But only 3 per cent of those at the twenty-four-jam counter bought, against 30 per cent at the six-jam counter, and later research showed that people choosing from the larger set were less satisfied, haunted by the better jam they might have missed.
 
+> **Fact check.** The jam figures are reported correctly, but the effect is less general than the book suggests. A [review of 50 experiments](https://econpapers.repec.org/RePEc:oup:jconrs:v:37:y:2010:i:3:p:409-425) with about 5,000 people, published in 2010, found that on average having more options made almost no difference: some studies found overload, and others found that people liked more choice. A [2015 review](https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/) found when it does appear: when the options are complex, the decision is hard, and people do not know what they want. Choosing among 1,200 funds fits that description well, so cutting the list down is still sensible.
+
 That is why people put off investing. A bad jam can be thrown away; a bad investment costs money for years. So people hunt for the perfect product with the best return, fail because perfection does not last, and judge by return alone while ignoring risk, liquidity, tax, cost and exit options.
 
 ## Why SEBI cut the choice set
@@ -244,6 +248,8 @@ SEBI did two things: it defined **thirty-seven categories** of open-ended fund, 
 | Equity (11) | Debt (16) | Hybrid (6) | Solution-oriented (2) | Other (2) |
 |---|---|---|---|---|
 | Multi-cap, large-cap, large- and mid-cap, mid-cap, small-cap, dividend yield, value/contra, focused, sectoral/thematic, ELSS, flexi-cap | Overnight, liquid, ultra-short duration, low duration, money market, short duration, medium duration, medium to long duration, long duration, dynamic bond, corporate bond, credit risk, banking and PSU, gilt, gilt with ten-year constant duration, floater | Conservative hybrid, balanced/aggressive hybrid, dynamic asset allocation/balanced advantage, multi-asset allocation, arbitrage, equity savings | Retirement fund, children's fund | Index funds/ETFs, fund of funds (overseas/domestic) |
+
+> **Later research.** SEBI [rewrote this list in February 2026](https://www.sebi.gov.in/legal/circulars/feb-2026/categorization-and-rationalization-of-mutual-fund-schemes_99983.html), so the count of thirty-seven is out of date. A fund house may now run both a value and a contra fund if no more than half their holdings overlap, sector debt funds are allowed, and multi-cap funds must hold at least 75 per cent in shares. There is also a new group, life cycle funds, which run for 5 to 30 years and move from shares towards debt as their end date nears. Retirement and children's funds were first scrapped, but a month later SEBI [let fund houses keep them](https://www.5paisa.com/news/sebi-allows-continuation-of-retirement-childrens-funds-with-limits-on-life-cycle-schemes). The categories Halan recommends are all still there.
 
 Learn these once, she says, and you will never again need to ask whether this is a good time to buy mutual funds.
 
@@ -376,6 +382,8 @@ Halan explains with **Saravana Bhavan**, the South Indian chain that gives the s
 
 India's two bellwether indices, the **S&P BSE Sensex** (thirty stocks) and the **Nifty 50** (fifty), have returned about 14 per cent a year over the past thirty years. Buy all their stocks and hold them, changing only when the index changes, and you earn that, which is not bad at all; a passive fund does it for you. Index funds suit people new to funds and to equity, and passive funds are also good for gold and silver (a gold ETF was among India's first ETFs; silver ETFs and index funds are new as of 2023). But passive is not automatically safe: in the US there are passive funds on crypto and blockchain indices. Use index investing to reduce equity risk, not add to it.
 
+> **Fact check.** Fourteen per cent looks too high for thirty years, and so does the 14.5 per cent given for the Sensex in Chapter 6. The Nifty 50 has now completed thirty years, and [the exchange's own figures](https://www.niftyindices.com/docs/default-source/indices/nifty-50/nifty-50-whitepaper_2026.pdf) put its return from November 1995 to February 2026 at 12.7 per cent a year with dividends, and 11.2 without. The Sensex looks similar: its [yearly average](https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22565) rose from 3,289 in 1995–96 to 58,308 in 2022–23, about 11.2 per cent a year before dividends. The gap matters over a lifetime. Rs 1 lakh grows to about Rs 51 lakh in thirty years at 14 per cent, but to about Rs 36 lakh at 12.7. The case for holding on is still strong: since 1999, no seven-year stretch of the Nifty 50 with dividends has lost money.
+
 **Index fund or ETF?** An **index fund** is an ordinary mutual fund that copies an index, bought from and sold to the AMC at the day's closing price. An **exchange-traded fund (ETF)** is an index fund listed on the stock exchange and traded all day at live prices. Halan compares them:
 
 - **Cost:** ETFs used to be cheaper, but Sensex and Nifty 50 index funds now cost as little as 15–20 basis points (0.15–0.20 per cent) a year.
@@ -504,6 +512,8 @@ Halan has an elderly uncle who loves FDs and hates the stock market, except when
 
 Nobody can predict the market's short-term path, and a war, pandemic or financial crisis can cut it sharply in weeks. Seeing Rs 7 lakh shrink to Rs 4 or 5 lakh in months is frightening, even if good funds recover. The fix is a **systematic transfer plan (STP)**: park the lump sum in a low-risk debt scheme and have a fixed amount moved into an equity scheme at intervals you choose. Had the uncle invested Rs 7 lakh at the end of March 2020, it would have been worth Rs 5 lakh by May; he sold and took a Rs 2 lakh loss. Holding to the year's end would have left him Rs 50,000 up. Staggering it as about Rs 58,000 a month over twelve months would have left him with Rs 8.3 lakh.
 
+> **Fact check.** The dates in this example do not work. By the end of March 2020 the crash had already happened. On the [Nifty 50's monthly returns](https://www.niftyindices.com/docs/default-source/indices/nifty-50/nifty-50-whitepaper_2026.pdf), Rs 7 lakh invested then would have been about Rs 7.8 lakh by the end of May and Rs 11.5 lakh by December. The story fits someone who invested at the start of 2020: about Rs 5 lakh by the end of March, and Rs 8.1 lakh by December. Monthly instalments through the year would have reached about Rs 9.1 lakh, so spreading did win in 2020. Usually it does not. In [Vanguard's study](https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf) of world shares from 1976 to 2022, investing everything at once beat spreading it over three months 68 per cent of the time, because markets rise more often than they fall. An STP is best seen as protection against bad timing and panic, usually paid for with a slightly lower return.
+
 How to set one up: choose the equity fund, then a liquid fund **from the same fund house** (growth option, low expense ratio, no exit load), and set the monthly transfer. Halan's own rookie mistake with her first STP was picking a liquid fund from one house and an equity fund from another; switches work only within one fund house.
 
 Why not keep the lump sum in the bank and run an SIP? Two reasons: big sums in a bank tend to get spent, lent or thrown into impulsive investments, whereas money in a liquid fund is out of reach of debit cards and payment apps; and a liquid fund is more flexible and easier to operate than an FD. The usual minimum is Rs 12,000 (twelve transfers of Rs 1,000 or six of Rs 2,000), with no upper limit. People use STPs for bonuses, large tax refunds, loans repaid by family or friends, proceeds of a property sale, or an inheritance.
@@ -514,10 +524,12 @@ STPs also run from equity to debt, to book profits when rebalancing or when a go
 
 Halan looks for the exit sign in every car park and cinema hall: anything that binds you blindly, whether a contract, a job, a relationship or a cult, can turn toxic. That is her objection to endowment and money-back policies, whose costly exit charges eat into capital and are not disclosed at entry.
 
-Leaving a mutual fund is cheap and fast. SEBI allows ten days to pay you, but liquid funds usually pay in one working day and other funds in three or four. You redeem through your distributor, or yourself through your bank, platform or app. There are two routes:
+Leaving a mutual fund is cheap and fast. SEBI's rules gave funds ten days to pay you, but liquid funds usually pay in one working day and other funds in three or four. You redeem through your distributor, or yourself through your bank, platform or app. There are two routes:
 
 - **Lump-sum redemption:** by number of units or, more commonly, by amount: say Rs 2 lakh from a liquid fund to pay a contractor for home repairs, or Rs 5 lakh from a Rs 50 lakh holding in an equity fund, choosing "specific amount" rather than "number of units".
 - **Systematic withdrawal plan (SWP):** a set amount redeemed on a date you choose, typically used by retired people for monthly income. Several elderly relatives of Halan's receive money at the start of every month without lifting a phone. The one rule: the withdrawal rate must not exceed the fund's growth rate, since an SWP sells units and can run them down to zero. If the corpus grows as expected, fewer units are sold each time, but a market slump can upset the plan, so retirees who depend on it should get good advice and treat it as one income source among several. You can withdraw a fixed amount or only the profit, and some funds offer trigger-based SWPs. Most equity funds charge an **exit load** for redemptions within 365 days (Chapter 6), so set up an SWP a year before you need the money.
+
+> **Fact check.** SEBI's limit for paying you is now three working days, not ten. It was [changed in November 2022](https://taxguru.in/sebi/timelines-transfer-dividend-redemption-proceeds-unitholders.html), shortly before the book came out. Funds with at least 80 per cent of their money overseas get five days, and a list of exceptional situations allows more time. A fund house that pays late owes you interest at 15 per cent a year, out of its own pocket.
 
 Having options does not mean using them; sensible fund investing narrows the ocean of choices to those that suit you.
 
@@ -599,6 +611,8 @@ Other products' limits, also cut in 2019:
 | Equity fund of funds | 2.25% (including the underlying) |
 | Other fund of funds | 2% (including the underlying) |
 
+> **Later research.** Both tables have been replaced. Under SEBI's 2026 regulations, in force since 1 April 2026, the [new ceilings](https://www.taxmann.com/post/blog/total-expense-ratio-mutual-fund-slabs) for equity schemes run from 2.10 per cent on the first Rs 500 crore down to 0.95 per cent, and for other schemes from 1.85 down to 0.70. Index funds and ETFs may charge at most 0.90 per cent. The new figures are not directly comparable with the old ones, because GST and other levies, and the cost of trading, are now added on top. A fund house must tell you at least three working days before it changes this base charge.
+
 These are only ceilings; real expense ratios can be far lower. If a scheme has over Rs 10,000 crore and still charges near the limit, look for a cheaper fund with similar risk and return.
 
 ### Why SEBI cut expenses in 2019
@@ -610,6 +624,8 @@ The numbers: the industry's profit margins rose from about 19 per cent in 2010�
 Why the odd 1.05 per cent rather than 1 per cent? Halan sat on the subcommittee, where every five basis points was fought over; the last 0.05 per cent threatened to sink months of work, so 1.05 it became, a fraction worth crores to large AMCs. She tells the story to show that rules that seem to appear suddenly come out of months of consultation and negotiation.
 
 **The lesson:** make active funds earn their higher charges. Index funds and ETFs may charge at most 1 per cent, but costs there have collapsed; the cheapest index fund costs just 0.06 per cent (ETFs are cheaper still, but add brokerage and other costs). If you hold an active fund, its manager should beat the benchmark by at least 4 to 5 percentage points; if not, use a very cheap index fund. Halan expects further cuts to expense ratios, and possibly to trail commissions, now a fat 1 per cent of assets, as the industry grows.
+
+> **Later research.** Few active funds clear even a lower bar than this. In S&P's [scorecard to June 2026](https://www.spglobal.com/spdji/en/spiva/article/spiva-india/), 74 per cent of Indian large-cap funds did worse than their benchmark over ten years, and so did 80 per cent of ELSS funds and 82 per cent of mid- and small-cap funds. Over three years mid- and small-cap funds did better, though 53 per cent still fell behind. This supports Halan's preference for index funds among large companies, and suggests more caution about the active mid- and small-cap funds she adds in Chapter 12. S&P earns money from indices, so it has an interest in the result.
 
 ## NAV
 
@@ -732,12 +748,16 @@ The rating agencies had also failed. Amtek's troubles had been in the news for m
 
 In April 2020 came the **Franklin Templeton** crisis: facing redemptions beyond what it could meet even after borrowing, the fund house froze entry and exit in six debt funds. This time the problem was liquidity, not a downgrade: India's market for lower-rated bonds is so thin that it could not find buyers.
 
+> **Later research.** Investors in the six funds got all their money back, but slowly. By August 2023 the funds had [paid out about Rs 27,508 crore](https://www.business-standard.com/amp/companies/news/liquidator-completes-franklin-templeton-s-debt-fund-asset-sale-process-123082200838_1.html), against the Rs 25,215 crore they held when they were frozen, and each fund returned between 107 and 113 per cent of its value on that day. So this was a crisis of access more than of loss. Anyone who needed the money within three years was still badly hurt, which is Halan's point about never taking such risks with money you need soon.
+
 These lessons produced the **dynamic Risk-o-Meter**, mandatory from 1 January 2021, built so that funds, not investors, track the bond portfolio continuously. Four changes:
 
 1. **Six levels:** low, low to moderate, moderate, moderately high, high and very high (levels 1 to 6); overseas funds are level 7, off the chart.
 2. **Rated on the actual portfolio,** not the category, using SEBI's formulas: debt on liquidity, interest-rate and credit risk; equity on market cap, volatility and liquidity.
 3. **Re-rated every month,** with the reading uploaded to AMFI's website.
 4. **Changes counted:** fund houses report how many times a year the rating changed, so you can spot a scheme whose risk bounces about. This matters most in debt, and short-term debt funds should show no changes at all.
+
+> **Fact check.** There is no level 7 on the Risk-o-Meter. In [SEBI's circular](https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1602580413614.pdf) the levels stop at six. Seven is the score given to foreign holdings when a fund's risk is worked out, and any total above 5 is shown as "very high". It is not the highest score either: for company size, mid-caps also score 7 and small-caps 9. So a foreign fund shows "very high", the same as many Indian equity funds, and this score is no sign that it is riskier than all of them. Halan's other reasons for keeping foreign funds to a small part of a large portfolio still apply.
 
 Does it work? Value Research applied the old and new meters to Franklin's six frozen debt funds:
 
@@ -809,6 +829,8 @@ The legal routes:
 - **Section 80C:** deducts up to Rs 1.5 lakh a year (as of April 2023) from taxable income, through various investments and spends, including **ELSS** funds. If taxable income is Rs 25 lakh, a Rs 1.5 lakh ELSS investment brings it to Rs 23.5 lakh; at an effective 31.2 per cent (30 per cent plus cess, FY24) that saves Rs 46,800. The quick way: multiply the deduction by your marginal tax rate. ELSS's three-year lock-in is a good thing, since equity needs time. On 6 April 2023 ELSS ten-year returns ran from almost 12 to 21 per cent a year, averaging about 15 per cent; at 15 per cent, Rs 1.5 lakh invested ten years earlier is now Rs 6.06 lakh, and careful choice (Chapter 10) can beat the average.
 - **The new tax regime (2020):** lower rates in exchange for giving up all deductions and rebates; most people have not found the cut attractive enough to switch.
 
+> **Later research.** This choice has turned around. The new regime is now the default, and in February 2026 the head of the tax board said [about 88 per cent of individual taxpayers](https://www.greaterkashmir.com/business/cbdt-chief-says-88-of-individual-taxpayers-have-opted-for-new-tax-regime/) were using it. Since April 2025 it has charged [no tax on income up to Rs 12 lakh](https://pib.gov.in/PressReleasePage.aspx?PRID=2098352), or Rs 12.75 lakh for salaried people, though capital gains and other income with special rates do not count towards this. The [80C deduction exists only in the old regime](https://www.taxmann.com/post/blog/deductions-under-income-tax-act), so ELSS, PPF and a term plan save no tax going in if you use the new one. ELSS then has a three-year lock-in and no tax advantage over other equity funds. Section numbers changed too: under the Income-tax Act 2025, in force since April 2026, 80C is Section 123.
+
 ## Lowering tax on income and gains from assets
 
 Savings become investments in equity, debt, gold and real estate, which produce **income** (rent, interest, dividends) and **profit** (capital gains). Halan was surprised how many able postgraduate students confused the two in a quiz. The tax on each differs by asset:
@@ -828,6 +850,8 @@ To pay nothing on a long-term property gain, use **Section 54** exemptions:
 - **Buy another home:** if you sold a residential property, putting the gain into another home bought up to one year before or within two years after the sale exempts it.
 - **Section 54EC bonds:** invest the gain (up to Rs 50 lakh a year) within six months of the sale in bonds of Rural Electrification Corporation, National Highways Authority of India, Power Finance Corporation or Indian Railway Finance Corporation. They are locked in for five years (for now) and pay low, taxable interest, but the gain is tax-free and the principal comes back untaxed.
 
+> **Later research.** Indexation has mostly gone. For sales from 23 July 2024, long-term gains on property are [taxed at 12.5 per cent without it](https://pib.gov.in/PressReleasePage.aspx?PRID=2036604). There is one exception: a resident individual or Hindu undivided family selling land or a building bought before that date [pays the lower](https://cajournal.icai.org/article-details/Indexation-Restored-or-redesigned) of the new tax and the old one, 20 per cent with indexation. In the example above the old way is still much cheaper, at Rs 9.8 lakh against Rs 18.75 lakh. Both [exemptions continue](https://www.incometaxindia.gov.in/w/various-exemptions-available-from-capital-gains%E2%80%8B), with two details to add: you have three years if you build the new home rather than buy it, and at most Rs 10 crore of its cost counts.
+
 ### REITs
 
 A **real estate investment trust (REIT)** is a fund-like product that raises money to own property and pays investors a mix of rent, dividend and profit reflected in its NAV, giving property exposure without the costs and hassle of owning it. Historical problems with Indian real estate have slowed them; Indian REITs hold only commercial property so far, whereas British ones cover malls, student housing and retirement homes. Expect returns a little above debt, not equity, and treat anything more as a bonus. Rent, interest and dividends are taxed at slab rate; units turn long-term at three years; short-term gains are taxed at 15 per cent, long-term at 10 per cent above Rs 1 lakh of tax-free gain a year.
@@ -835,6 +859,8 @@ A **real estate investment trust (REIT)** is a fund-like product that raises mon
 ### Gold
 
 Gold comes as metal, bonds and funds (ETFs and index funds). It pays no income, only a gain or loss on price, except **sovereign gold bonds**, which pay a little interest. Physical gold and gold funds turn long-term at three years; short-term gains are taxed at slab rate, long-term at 20 per cent with indexation (the book notes that the Budget has since changed indexation for some fund categories, so check). Sovereign gold bond interest is taxed at slab rate, and gains are tax-free on maturity at eight years; whether early exit at five years also qualifies was still unclear from the tax department, so plan on eight.
+
+> **Later research.** The rates for REITs and gold changed on [23 July 2024](https://pib.gov.in/PressReleasePage.aspx?PRID=2036604). REIT units now count as long-term after one year instead of three. Gains are taxed at 20 per cent before that, and after it at 12.5 per cent above Rs 1.25 lakh a year. Gold and gold funds become long-term after two years, and [gold ETFs after one](https://www.taxmann.com/post/blog/mutual-fund-taxation-in-india); the long-term rate is 12.5 per cent, without indexation. The doubt about gold bonds has also been settled. Since 1 April 2026 the gain is tax-free only if you [bought the bond when it was first issued](https://calcguru.in/sovereign-gold-sovereign-gold-bond-holder-options-have-stopped-what-an-existing-holder-should-do/) and keep it for the full eight years. Cashing in after five years is taxed, and so is a bond bought on the exchange, even if held to the end.
 
 ### Debt
 
@@ -845,9 +871,15 @@ Debt covers FDs, PF, PPF, government small savings schemes, bonds, debt funds an
 - **Debt fund IDCW** is added to income at slab rate (dividends were tax-free in investors' hands until FY20).
 - **Debt fund gains:** until FY2023–24, debt funds turned long-term at three years, with long-term gains taxed at 20 per cent with indexation. A last-minute amendment to the Finance Bill in late March 2023 removed the long/short distinction and indexation, so debt funds are now taxed much like FDs.
 
+> **Later research.** Debt funds are still taxed like FDs, but equity funds of funds and foreign funds no longer are. If less than 65 per cent of the money is in debt, gains are now [taxed at 12.5 per cent after two years](https://www.taxmann.com/post/blog/mutual-fund-taxation-in-india), and at your slab rate before that. Debt fund units bought before 1 April 2023 also get 12.5 per cent after two years, without indexation.
+
+> **Fact check.** The Provident Fund is not tax-free at every stage for high earners. Since April 2021, [interest on your own contributions above Rs 2.5 lakh a year](https://www.incometaxindia.gov.in/w/rule-9d) has been taxable. The limit is Rs 5 lakh where the employer pays nothing in. At 12 per cent of basic pay, that affects people whose basic is above about Rs 21 lakh a year, and anyone who tops up heavily. PPF on its own stays below the limit, since it accepts only Rs 1.5 lakh a year.
+
 ### Equity
 
 IDCW payouts are taxed at slab rate. Equity funds turn long-term after just one year: short-term gains are taxed at 15 per cent, and long-term gains at 10 per cent after the first Rs 1 lakh of gains each year. The 10 per cent long-term tax arrived in FY2019, ending equity's long tax-free status.
+
+> **Later research.** These are the rates most readers will need, and they have gone up. For units sold from [23 July 2024](https://pib.gov.in/PressReleasePage.aspx?PRID=2036604), short-term gains on equity funds are taxed at 20 per cent instead of 15. Long-term gains are taxed at 12.5 per cent instead of 10, and the tax-free part is Rs 1.25 lakh a year instead of Rs 1 lakh. The one-year dividing line has not changed. The [same rates apply in 2026–27](https://www.taxmann.com/post/blog/mutual-fund-taxation-in-india). Use them wherever this note says 15 or 10 per cent. Holding for over a year, and choosing growth over IDCW in the higher tax brackets, still make sense.
 
 ## Growth or IDCW, and the SWP
 
@@ -1077,6 +1109,8 @@ Two fund houses were still displaying the previous year's figures, evidence that
 
 Repeat the exercise for each of the six to ten schemes a typical portfolio needs and you will get good at it. After that, an annual audit checks for a major change in a scheme's course or its fund house; one bad year is no reason to leave. The method needs no heavy spreadsheet work, will never give you the top scheme in every period, but will give you consistent performers over ten to twenty years at reasonable risk and cost. It also helps you understand how your distributor or planner arrives at their list. Index funds are easier still to choose, but even that is getting harder (Chapter 11).
 
+> **Fact check.** The book does not say how weak a guide past returns are. A [2008 study of Indian equity funds](https://www.iimb.ac.in/imr/previous-issues/persistence-in-performance-june-2008.php) found that good results tended to last about a year and then fade, and called past performance "hardly a reliable guide". A [2019 study of 263 funds](https://www.iimb.ac.in/imr/previous-issues/persistence-june-2019.php) was kinder. It too found that results carried over mostly for short periods, and largely because bad funds stayed bad, but among older funds the winners did tend to keep winning. That gives some support to Halan's insistence on long records. There is a catch, though: a twenty-year table lists only the funds that lasted twenty years, so it makes picking a good one look easier than it was. The method is a fair way to avoid poor funds. It cannot promise good ones.
+
 Her checklist: consistency of return matters most; this year's top scheme can be next year's worst; a scheme that stays in the top quartiles is a good candidate; it must also do well on risk and on cost compared with the other shortlisted schemes; and the Risk-o-Meter is very important for debt schemes.
 
 ## In practice
@@ -1179,6 +1213,8 @@ An entry-level portfolio for someone new to funds: the shallow end of the pool, 
 
 If you have no PF (a gig worker, or a consultant though working full time), act as if 12 per cent of your average monthly income goes to retirement. In a formal job, PF is 12 per cent of basic pay matched by 12 per cent from the employer, 24 per cent of basic, and basic is usually 40–50 per cent of total pay, so 12 per cent of income is the equivalent. Replacing PF individually is hard. The **National Pension System** is a great option, except that at retirement 40 per cent of the corpus must buy an annuity from an insurer, and with India's weak annuity market you lose control of that 40 per cent. As of April 2023 Halan would still use a Nifty 50 or Sensex index fund for a retirement more than ten years off.
 
+> **Later research.** The rule Halan disliked has been halved. Since [December 2025](https://www.gconnect.in/gc22/wp-content/uploads/2025/12/Press-Release-Key-changes-Exit-Regulations-.pdf), people outside government service must use only 20 per cent of their National Pension System savings to buy an annuity, not 40, and can take up to 80 per cent as a lump sum. If the total is Rs 8 lakh or less, they can take all of it. Before relying on this, check how the lump sum is taxed: the old tax exemption covered 60 per cent. Leaving early still means putting 80 per cent into an annuity.
+
 On the equity side, an index fund is the way to start. Equity through funds is much easier than debt funds; choose your index fund carefully (Chapter 11) and keep it for your whole investing life. It is the easiest, safest and cheapest route to long-term wealth.
 
 ### Level two: adding debt funds
@@ -1212,6 +1248,8 @@ Debt is unchanged, but with active debt funds keep watching for Risk-o-Meter cha
 ### Level five: adding foreign funds
 
 For sophisticated investors whose portfolios are large enough to need geographic diversification, which reduces the **home bias** of portfolios invested only in India. Exposure to US technology, including AI, robotics, neuroscience and their convergence, is particularly useful. Two problems: most Indian fund houses use the fund of funds route, so you pay both the Indian scheme's expense ratio and the foreign fund's, and some quote a combined figure while others do not; and equity FoFs are oddly taxed as debt (reform may be coming, so check AMFI). Foreign funds sit at risk level 7, beyond the Risk-o-Meter's scale. Step out only once your fund holdings reach at least **Rs 1 crore**, and start with **10 per cent of your equity** in foreign funds.
+
+> **Later research.** The reform came: most foreign funds are no longer taxed as debt (see the note in Chapter 8). The harder problem now is getting in. Indian funds together may hold only [7 billion dollars of foreign shares](https://www.5paisa.com/blog/why-international-mutual-funds-are-shutting-doors-to-fresh-investments), a limit set in 2008 and first reached in 2022. In mid-2026 several fund houses had again stopped taking new money for some foreign funds, or capped how much each person could invest. Check that a fund is open, and that a monthly SIP into it can continue, before you plan around it.
 
 ## How many schemes?
 
@@ -1408,6 +1446,10 @@ Her advice: **never stop working.** You can quit a job, but not work, which give
 - **A multiple of annual spending at sixty:** 18 times if you plan to use up the corpus by age 100; 35 times if you want to leave it all to your children; 26 times as a middle road. Spending Rs 20 lakh a year at sixty, aim for Rs 5.2 crore.
 - **Milestones of annual income:** three times your income saved for retirement by forty, six times by fifty, eight times by sixty. The two methods give different numbers because income and spending differ; your fifties are usually your highest-earning years with the lowest share spent.
 
+> **Later research.** The lower multiples look risky. A [2024 study by Rajan Raju and Ravi Saraogi](https://www.business-standard.com/amp/finance/personal-finance/make-your-retirement-portfolio-last-longer-withdraw-funds-conservatively-124022901095_1.html), using Indian returns and inflation from 2000 to 2023, suggests that a retiree can safely spend only 3 to 3.5 per cent of the savings in the first year, raising the amount with inflation after that. That means about 29 to 33 times annual spending. A mix with 40 per cent in shares worked best; with everything in FDs the safe rate was under 2 per cent. By comparison, 26 times means spending 3.8 per cent, and 18 times means 5.6. To last forty years, 18 times would need returns of about 5 per cent a year above inflation, without a bad stretch early on. The study covers only 24 years of data, so treat it as a warning and not a precise figure.
+
+> **Fact check.** The income milestones match a guideline from Fidelity, an American fund company, though the book does not say so. [Fidelity's version](https://www.fidelity.com/viewpoints/retirement/how-much-do-i-need-to-retire) does not stop at eight times by sixty: it goes on to ten times by sixty-seven, the age at which it assumes you retire, and it counts on a US government pension as well. For someone retiring at sixty-five it suggests twelve times. So eight times your income at sixty is a point on the way, not enough to stop work on. If you plan to retire at sixty, use the multiples of spending instead.
+
 **In what?** The core is risk-free: **EPF and PPF**. Outside the formal sector you must build your own low-risk core, and PPF belongs in it either way. If market changes ever let DIY investors see a target maturity fund's expected return, these passive debt funds would also be good for long-term accumulation. The equity part mixes index, large- and mid-cap, multi-cap, mid-cap and small-cap funds: the nearer retirement, the fewer mid- and small-caps; the further away, the more risk within equity.
 
 | Retirement cell | Consistent returns | Lower risk in category | Lower expense ratio in category | Low tracking error |
@@ -1423,6 +1465,8 @@ Her advice: **never stop working.** You can quit a job, but not work, which give
 ## Cell nine: gold
 
 **No more than 10 per cent** of your portfolio. Gold hedges inflation and is a safe haven in global distress, as in the 2020 pandemic. Buy **sovereign gold bonds** or gold ETFs or **gold index funds** (which buy their own fund house's gold ETF, offering easier access and liquidity). Funds are more liquid than the bonds but carry costs the bonds do not. Use one or both: because the bonds have a lock-in, buy some each year to ladder them, and hold part of the allocation in a gold fund (growth, direct, low expense ratio).
+
+> **Later research.** You can no longer buy new sovereign gold bonds each year. [None has been issued since February 2024](https://calcguru.in/sovereign-gold-sovereign-gold-bond-holder-options-have-stopped-what-an-existing-holder-should-do/), though the government has not formally closed the scheme. Older bonds still trade on the stock exchange, but a bond bought there no longer earns the tax-free gain at maturity (see the note in Chapter 8). For new money, that leaves gold ETFs and gold index funds.
 
 ## Cell ten: real estate
 
