@@ -36,7 +36,7 @@
       <h1><svg class="app-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6M12 9v5l3 1M18 6l2-2M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg>Pomodoro</h1>
       <div class="timer-actions">
         <button class="head-button" id="expand" type="button" aria-label="Fullscreen" title="Fullscreen">⛶</button>
-        <button class="head-button" type="button" popovertarget="settings">Settings</button>
+        <button class="head-button" type="button" id="open-settings" aria-haspopup="dialog" aria-controls="settings">Settings</button>
       </div>
     </header>
 
@@ -96,10 +96,10 @@
        wider. Every change is kept at once, and a sound plays as it is
        picked, so it can be heard before a timer ends. main.js fills in the
        themes and the theme's colours, and ticks what is chosen. -->
-  <div class="sheet" id="settings" popover role="dialog" aria-labelledby="settings-title">
+  <dialog class="sheet" id="settings" closedby="any" aria-labelledby="settings-title">
     <div class="sheet-head">
       <h2 id="settings-title">Settings</h2>
-      <button class="head-button" type="button" popovertarget="settings" popovertargetaction="hide">Close</button>
+      <button class="head-button" type="button" id="close-settings" autofocus>Close</button>
     </div>
 
     <details class="focus-log">
@@ -188,7 +188,7 @@
     </section>
 
     <p class="keys"><kbd>Space</kbd> starts and pauses. <kbd>+</kbd> adds five minutes.</p>
-  </div>
+  </dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

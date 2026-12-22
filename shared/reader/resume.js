@@ -24,7 +24,7 @@
       slot.classList.toggle("finished", place?.percent >= 100);
       const card = slot.closest("li");
       card.querySelector("progress").value = place?.percent ?? 0;
-      card.querySelector(".reset-progress").hidden = !place;
+      card.querySelector(".progress-menu").hidden = !place;
     }
 
     const group = document.getElementById("continue");

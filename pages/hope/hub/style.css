@@ -7,9 +7,10 @@ h1 svg { color: inherit; }
 #continue {
   padding: 1rem 1.2rem;
   background: var(--soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-inline-start: 4px solid var(--accent);
   border-radius: var(--panel-radius);
-  margin-bottom: 12px;
+  margin-bottom: 1.5rem;
 }
 .continue-head {
   display: flex;
@@ -20,14 +21,15 @@ h1 svg { color: inherit; }
 }
 #continue-title {
   color: var(--accent);
-  font: 12px/1.4 var(--font-mono);
+  font: 550 .875rem/1.4 var(--font-sans);
   text-transform: uppercase;
-  letter-spacing: .12em;
+  letter-spacing: .08em;
 }
-#continue .entry { grid-template-columns: 1fr auto; }
+#continue .entry { grid-template-columns: minmax(0, 1fr) auto; }
+#continue .entry::after { color: var(--accent); font-size: 1.5rem; }
 #continue h3 { font-size: 1.5rem; }
 #continue p { margin: .25rem 0 .7rem; line-height: 1.4; }
-#continue progress { display: block; width: 100%; height: 7px; }
+#continue progress { display: block; width: 100%; height: 9px; }
 .resources li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .resources .entry { grid-template-columns: auto 1fr auto; }
 .resources .entry::after { grid-area: 1 / 3; }

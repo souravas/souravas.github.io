@@ -1,4 +1,4 @@
-import { readSettings, saveSettings } from "../../../shared/appearance.js";
+import { readSettings, saveSettings } from "../../../shared/appearance/appearance.js";
 
 const key = "keypad";
 const prefs = readSettings(key);

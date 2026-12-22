@@ -19,7 +19,7 @@
 // The chart draws the rating after each of the last GAMES rated rapid
 // games, a step across for each game, under a dashed line at the goal.
 // It is drawn at the size it is shown, again whenever that changes.
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";
 import { chartPoints, chessComStats, complete, lichessPerfs, monthOf, rapidGames, recentGames, tally } from "./ratings.js";
 
 const accounts = document.querySelector(".goal").dataset;

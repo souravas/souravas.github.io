@@ -11,7 +11,7 @@
 // saved under "quotes" (by name, so it survives a reordered note) for
 // the next visit. A day's quote still on screen at midnight gives way to
 // the next day's. The searchable directory below has its own selection.
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";
 import { directory, createSearch } from "./browse.js";
 
 const { sections, quotes, dayOf, pool, ofDay, paint } = self.quotes;

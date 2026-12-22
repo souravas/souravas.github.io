@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderNote } from './pages/hope/kannada/render.js'
-import { DOCS as CODE_DOCS, escapeHtml, noteTime, renderDocs, renderNotebook } from './pages/hope/code/render.js'
+import { readerTemplate } from './shared/reader/template.js'
+import { DOCS as CODE_DOCS, renderDocs } from './pages/hope/code/render.js'
+import { escapeHtml, noteTime, renderNotebook } from './shared/reader/markdown.js'
 import { COURSES, renderCourseList, renderSystem } from './pages/hope/systemdesign/render.js'
 import { byline, findBooks, readMetadata, recentlyAdded, renderShelf } from './pages/hope/books/shelf.js'
 import { renderQuotes } from './pages/personal/quotes/render.js'
@@ -100,7 +102,7 @@ const capitalize = (s) => s[0].toUpperCase() + s.slice(1)
 // Inline the built stylesheet into <head> in place of its <link>, removing
 // the one render-blocking request. Must run before csp-inline-hashes so the
 // resulting <style> body gets a style-src hash. Pages whose CSS is the same
-// (the ones that only import shared/opener.css: /cloud, /invest and /ipo)
+// (the ones that only import shared/openers/opener.css: /cloud, /invest and /ipo)
 // share one emitted file, so the inlined files leave the bundle only after
 // every page is written (generateBundle, order 'post', runs after Vite's
 // HTML plugin has called this for each page).
@@ -697,17 +699,17 @@ const openerSites = () => {
   }
 }
 
-// Inline shared/<name>.js where a page has <!--name-->, for what has to
+// Inline shared/<folder>/<name>.js where a page has <!--name-->, for what has to
 // run before first paint: theme-head restores the saved colours, and
 // resume fills Continue on /hope and progress on the system design hub.
-const inlineScript = (name) => ({
+const inlineScript = (folder, name) => ({
   name,
   transformIndexHtml: {
     order: 'pre',
     handler(html) {
       const marker = `<!--${name}-->`
       if (!html.includes(marker)) return html
-      const script = readFileSync(new URL(`./shared/${name}.js`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+      const script = readFileSync(new URL(`./shared/${folder}/${name}.js`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
       return html.replace(marker, () => `<script>${script}</script>`)
     },
   },
@@ -793,9 +795,10 @@ export default defineConfig({
     htmlRoutes(),
     systemdesignDocs(),
     books(),
-    inlineScript('theme-head'),
-    inlineScript('reader-head'),
-    inlineScript('resume'),
+    { name: 'reader-template', transformIndexHtml: { order: 'pre', handler: readerTemplate } },
+    inlineScript('appearance', 'theme-head'),
+    inlineScript('reader', 'reader-head'),
+    inlineScript('reader', 'resume'),
     portfolio(),
     buildStamps(),
     kannadaNote(),

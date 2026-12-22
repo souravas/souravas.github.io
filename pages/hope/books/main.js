@@ -1,4 +1,4 @@
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";
 import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } from "./library.js";
 
 const byId = (id) => document.getElementById(id);
@@ -132,6 +132,15 @@ function refresh() {
 }
 
 if (books.length) {
+  // Filter chips can change the height of the sticky toolbar. When tabbing
+  // backwards the browser may consider an obscured row already visible.
+  const toolbar = document.querySelector(".catalog-tools");
+  results.addEventListener("focusin", ({ target }) => {
+    if (getComputedStyle(toolbar).position !== "sticky") return;
+    const top = target.getBoundingClientRect().top;
+    const inset = toolbar.getBoundingClientRect().height + 6;
+    if (top < inset) window.scrollBy(0, top - inset);
+  });
   const search = document.querySelector(".search");
   document.querySelector(".library-top").prepend(search);
   search.hidden = false;

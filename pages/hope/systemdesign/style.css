@@ -1,4 +1,4 @@
-@import '../../../shared/document-reader.css';
+@import '../../../shared/reader/document-reader.css';
 
 .doc > h2 { max-width: 34ch; }
 .sec > h3 { border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
@@ -56,7 +56,7 @@
 }
 
 /* A diagram found by search lights its drawing for a moment, as a found
-   line lights itself (.is-found in shared/document-reader.css), and fades
+   line lights itself (.is-found in shared/reader/document-reader.css), and fades
    back to the box's own ground. */
 .diagram.is-found {
   animation: none;

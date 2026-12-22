@@ -1,11 +1,11 @@
-import "../../../shared/theme-dialog.js";
-import { initProgressResets } from "../../../shared/reading-progress.js";
+import "../../../shared/appearance/theme-dialog.js";
+import { initProgressResets } from "../../../shared/reader/reading-progress.js";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/hope" }).catch(() => {});
 }
 
-import { readSettings } from "../../../shared/appearance.js";
+import { readSettings } from "../../../shared/appearance/appearance.js";
 
 function dashboard() {
   const entries = Object.entries(readSettings("learn-reading")).filter(([, item]) => Number.isFinite(item?.percent));

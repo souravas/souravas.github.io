@@ -5,7 +5,7 @@
    Tight draws them alike), and English in Inter Tight.
    ============================================================ */
 
-@import '../../../shared/reader.css';
+@import '../../../shared/reader/reader.css';
 
 /* ---------- Masthead ---------- */
 .masthead p {
@@ -1311,7 +1311,7 @@ body:has(.deck[open]) {
   .guide summary { color:var(--text); font-weight:600; }
   #start-go { background:var(--accent); color:var(--bg); }
   #start-go, .today-link, .step .action, .deck-actions .action { font:550 15px var(--font-sans); text-transform:none; letter-spacing:0; }
-  .bar-button { height:38px; font:530 14px var(--font-sans); letter-spacing:0; text-transform:none; }
+  .bar-button { font:530 14px var(--font-sans); letter-spacing:0; text-transform:none; }
   .step .action { min-height:44px; }
   .step-note { overflow-wrap:anywhere; }
   @media (max-width:359px) {
@@ -1388,3 +1388,7 @@ body:has(.deck[open]) {
   font-size: 14px;
   border-bottom: 1px solid var(--line);
 }
+
+#backup-note button { display: flex; width: 100%; min-height: max(44px, calc(44px / var(--text-size))); margin-top: 10px; }
+#backup-status:not(:empty) { display: block; margin-top: 12px; }
+.guide summary { margin: -10px; padding: 10px; min-height: max(44px, calc(44px / var(--text-size))); }

@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm'
 
 test('readers start with the compact outline and release it if modules fail', () => {
   for (const template of ['books/book.html', 'code/python/index.html', 'systemdesign/reader.html']) {
-    const html = readFileSync(new URL(`../pages/hope/${template}`, import.meta.url), 'utf8')
+    const html = readFileSync(new URL(`../../pages/hope/${template}`, import.meta.url), 'utf8')
     assert.ok(html.split('</head>')[0].includes('<!--reader-head-->'), template)
   }
   const root = new EventTarget()

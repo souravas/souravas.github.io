@@ -30,12 +30,12 @@
     <header class="head">
       <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
       <h1>Cloud</h1>
-      <button class="settings-chip" id="open-settings" type="button" hidden>Settings</button>
+      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
     </header>
 
     <div class="content">
       <!-- The sites this page opens: the first in this tab, the rest
-           in new tabs, in order (../../../shared/opener.js). Each is named
+           in new tabs, in order (../../../shared/openers/opener.js). Each is named
            by its host. -->
       <ol class="sites">
         <li><a href="https://drive.google.com/" target="_blank">drive.google.com</a></li>

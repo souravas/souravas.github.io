@@ -1,5 +1,5 @@
 import { renderMermaidSVG } from 'beautiful-mermaid'
-import { escapeHtml, renderNotebook } from '../code/render.js'
+import { escapeHtml, renderNotebook } from '../../../shared/reader/markdown.js'
 
 const mastery = {
   path: 'systemdesign/mastery',
@@ -113,7 +113,10 @@ function renderLinks(courses, timeOf, heading) {
           </div>
           ${path ? `<progress max="100" value="0" aria-label="${escapeHtml(title)}"></progress>` : ''}
         </a>
-        ${path ? `<button class="reset-progress" type="button" aria-label="Reset progress for ${escapeHtml(title)}" hidden>Reset progress</button>` : ''}
+        ${path ? `<details class="progress-menu" hidden>
+          <summary aria-label="Reading options for ${escapeHtml(title)}">•••</summary>
+          <button class="reset-progress" type="button" aria-label="Reset progress for ${escapeHtml(title)}">Reset progress</button>
+        </details>` : ''}
       </li>`
   }).join('\n')
 }
@@ -148,7 +151,7 @@ const KINDS = {
 // attribute with two keys is written as Mermaid writes it, "PK, FK", and
 // the renderer, which splits keys on spaces, gets them that way. A diagram
 // the page could not paint warns in dev and fails the build. Its height
-// goes back with it, for its section's estimate (code/render.js).
+// goes back with it, for its section's estimate (shared/reader/markdown.js).
 function renderDiagram(source, topic, plain, n, file, warn) {
   const drawn = /^\s*erDiagram\b/.test(source) ? source.replace(/\b(PK|FK|UK)\s*,\s*(?=(?:PK|FK|UK)\b)/g, '$1 ') : source
   const svg = renderMermaidSVG(drawn, { font: 'Arial' })

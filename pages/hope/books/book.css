@@ -1,2 +1,2 @@
 /* Every book page's styles (book.html is their shared template). */
-@import '../../../shared/document-reader.css';
+@import '../../../shared/reader/document-reader.css';

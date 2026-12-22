@@ -1,8 +1,8 @@
 /* /downloads: the look of the pages that open a list of sites
-   (../../../shared/opener.css), plus the editor for the list this page
+   (../../../shared/openers/opener.css), plus the editor for the list this page
    keeps in the browser. */
 
-@import '../../../shared/opener.css';
+@import '../../../shared/openers/opener.css';
 
 /* ---------- Editor ----------
    Why the list lives here, the box of addresses, Save and the

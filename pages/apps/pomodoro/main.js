@@ -27,8 +27,8 @@
 
 import * as sound from './sound.js'
 import { advanceTimer, dayKey } from './timer.js'
-import { readSettings, saveSettings } from '../../../shared/appearance.js'
-import { initAppearance } from '../../../shared/theme-picker.js'
+import { readSettings, saveSettings } from '../../../shared/appearance/appearance.js'
+import { initAppearance } from '../../../shared/appearance/theme-picker.js'
 
 const KEY = 'pomodoro'
 const SETTINGS_KEY = 'pomodoro-settings'
@@ -39,7 +39,7 @@ const EXTRA = 5
 const CAP = 120
 const LABEL = { focus: 'Focus', break: 'Break', long: 'Long break' }
 
-import { week } from '../../../shared/week.js'
+import { week } from '../../../shared/components/week.js'
 
 const SETTINGS = {
   notify: true,
@@ -307,7 +307,7 @@ const settle = () => {
   if (completion) {
     save()
     rememberDay()
-    if (sheet.matches(':popover-open')) historyView()
+    if (sheet.open) historyView()
     if (!completion.late) {
       const ended = completion.mode
       const [title, body] =
@@ -544,14 +544,14 @@ sheet.addEventListener('input', (event) => {
   }
 })
 
-sheet.addEventListener('toggle', (event) => {
-  if (event.newState === 'open') {
-    historyView()
-    $('permission').textContent = 'Notification' in window ? 'Browser permission · ' + Notification.permission : 'Notifications unavailable in this browser.'
-    appearance.showControls()
-    showSettings()
-  }
-})
+$('open-settings').onclick = () => {
+  historyView()
+  $('permission').textContent = 'Notification' in window ? 'Browser permission · ' + Notification.permission : 'Notifications unavailable in this browser.'
+  appearance.showControls()
+  showSettings()
+  sheet.showModal()
+}
+$('close-settings').onclick = () => sheet.close()
 
 // ---------- Dial input ----------
 // The angle from twelve o'clock, in whole minutes. A drag cannot wrap
@@ -655,7 +655,7 @@ document.addEventListener(
 )
 
 document.addEventListener('keydown', (event) => {
-  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || sheet.matches(':popover-open')) return
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || sheet.open) return
   if (event.target.closest('a, input, select, textarea')) return
   const onButton = event.target.closest('button') != null
   if (event.key === ' ' && !(onButton && !pointerFocus)) {
@@ -696,7 +696,7 @@ addEventListener('storage', (event) => {
     Object.assign(state, loadState())
     schedule()
   }
-  if ((event.key === 'pomodoro-history' || event.key === null) && sheet.matches(':popover-open')) historyView()
+  if ((event.key === 'pomodoro-history' || event.key === null) && sheet.open) historyView()
   if (event.key === SETTINGS_KEY || event.key === null) {
     Object.assign(settings, loadSettings())
     showSettings()

@@ -1,5 +1,5 @@
-import "../../../shared/theme-dialog.js";
-import { initProgressResets } from "../../../shared/reading-progress.js";
+import "../../../shared/appearance/theme-dialog.js";
+import { initProgressResets } from "../../../shared/reader/reading-progress.js";
 import "./offline.js";
 
 // Old bookmarks to sections of the original /systemdesign reader.

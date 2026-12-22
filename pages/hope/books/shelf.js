@@ -15,7 +15,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { escapeHtml, noteDetails } from '../code/render.js'
+import { escapeHtml, noteDetails } from '../../../shared/reader/markdown.js'
 
 const FIELDS = ['title', 'author', 'year', 'summary']
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/

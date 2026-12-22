@@ -1,4 +1,4 @@
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";
 
 // The reference was this page until December 2026: an old link to one of
 // its headings goes on to the same heading at its new address.

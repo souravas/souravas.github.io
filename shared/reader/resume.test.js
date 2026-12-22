@@ -12,7 +12,7 @@ const script = readFileSync(new URL("./resume.js", import.meta.url), "utf8");
 // one, and this saved as learn-reading.
 function run(saved, { cards = [], hub = false } = {}) {
   const slots = cards.map((path) => {
-    const parts = { progress: {}, ".reset-progress": {} };
+    const parts = { progress: {}, ".progress-menu": {} };
     return {
       dataset: { read: path }, textContent: "", parts,
       classList: { toggle() {} },
@@ -63,9 +63,9 @@ test("reset clears only the selected card and Continue falls back or disappears"
   const [first, second] = page.slots;
   assert.equal(first.textContent, "");
   assert.equal(first.parts.progress.value, 0);
-  assert.equal(first.parts[".reset-progress"].hidden, true);
+  assert.equal(first.parts[".progress-menu"].hidden, true);
   assert.equal(second.textContent, " · Finished");
-  assert.equal(second.parts[".reset-progress"].hidden, false);
+  assert.equal(second.parts[".progress-menu"].hidden, false);
   assert.equal(page.parts.a.href, book);
   resetReading(book, "Talk");
   page.refresh(saved);

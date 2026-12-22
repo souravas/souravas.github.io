@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { DOCS, noteTime, renderDocs, renderNotebook } from './render.js'
+import { DOCS, renderDocs } from './render.js'
+import { noteTime, renderNotebook } from '../../../shared/reader/markdown.js'
 
 const PYTHON = [
   'def two_sum(nums, target):      # PATTERNS.md → Fast & Slow Pointers',

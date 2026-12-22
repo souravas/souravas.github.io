@@ -1,6 +1,6 @@
-import "../../../shared/theme-dialog.js";
-import { localDate, week } from "../../../shared/week.js";
-import { readSettings, saveSettings } from "../../../shared/appearance.js";
+import "../../../shared/appearance/theme-dialog.js";
+import { localDate, week } from "../../../shared/components/week.js";
+import { readSettings, saveSettings } from "../../../shared/appearance/appearance.js";
 
 const boxes = [...document.querySelectorAll(".checklist input")];
 const clear = document.querySelector(".clear-checklist");

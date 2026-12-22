@@ -2,7 +2,7 @@
    offline, which /sw.js serves at once, so the page opens instantly
    and without a network. Production only: in dev it would serve
    stale copies over HMR. */
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";
 import "./layout.js";
 import "./prompt.js";
 

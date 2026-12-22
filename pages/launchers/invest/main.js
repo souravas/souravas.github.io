@@ -1,2 +1,2 @@
-import "../../../shared/theme-dialog.js";
-import '../../../shared/opener.js'
+import "../../../shared/appearance/theme-dialog.js";
+import '../../../shared/openers/opener.js'

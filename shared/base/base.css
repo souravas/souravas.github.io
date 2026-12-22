@@ -79,9 +79,12 @@ body {
    Wider, the pages with a gutter (/fit, /pomodoro, /quotes, /chess and
    the ones on opener.css) set it there, on the title's line. */
 .back {
-  display: inline-block;
-  padding: 4px 0;
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: var(--control);
+  width: fit-content;
+  color: var(--body);
   font: 540 14px/22px var(--font-sans);
   text-decoration: none;
   transition: color 0.12s ease;
@@ -99,19 +102,21 @@ body {
   outline-offset: 2px;
 }
 
-@media (min-width: 760px) {
-  .back {
-    padding: 0;
-  }
+/* One navigation row across the study hubs, library and readers. */
+:where(.page-nav, .masthead-nav) {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-height: 4rem;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--rule);
 }
-
-
+:where(.page-nav, .masthead-nav) #open-settings { margin-left: auto; }
 
 :where(button, summary, select) { cursor: pointer; }
 :where(button, a, summary) { transition: background-color .16s, color .16s, border-color .16s, box-shadow .16s; }
 button:active:not(:disabled) { filter: brightness(.9); }
 button:disabled { cursor: default; }
-@media (pointer: coarse) { .back { padding-block: 10px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
@@ -134,7 +139,7 @@ button:disabled { cursor: default; }
 :where(button, a, summary) { touch-action: manipulation; }
 :where(details) > summary { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
-  details[open] > :not(summary), .settings-sheet[open], .sheet:popover-open { animation: reveal .15s ease-out; }
+  details[open] > :not(summary), .settings-sheet[open], .sheet[open] { animation: reveal .15s ease-out; }
   @keyframes reveal { from { opacity: .65; } }
 }
 

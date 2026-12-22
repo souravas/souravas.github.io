@@ -17,11 +17,27 @@ export function resetReading(path, title) {
 }
 
 export function initProgressResets() {
-  for (const button of document.querySelectorAll(".reset-progress")) {
+  const menus = document.querySelectorAll(".progress-menu");
+  document.addEventListener("click", event => {
+    for (const menu of menus) {
+      if (!menu.contains(event.target)) menu.open = false;
+    }
+  });
+  for (const menu of menus) {
+    const button = menu.querySelector(".reset-progress");
+    menu.onkeydown = event => {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    };
+    menu.onfocusout = event => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    };
     const card = button.closest("li, #continue");
     const link = card.querySelector("a");
     button.onclick = () => {
       if (!resetReading(link.pathname, link.querySelector("h2, h3").textContent)) return;
+      menu.open = false;
       // Storage events reach other tabs only. Refresh this page as well.
       dispatchEvent(new Event("readingreset"));
       (card.hidden ? document.querySelector(".resources a") : link).focus();

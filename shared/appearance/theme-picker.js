@@ -83,18 +83,18 @@ export function initAppearance(fields) {
         <legend>${title}</legend><div class="settings-choices split">
         ${labels.map((label, i) => `<label><input type="radio" name="${name}" value="${i}"><span class="settings-chip">${label}</span></label>`).join("")}
         </div></fieldset>`;
-      fields.innerHTML = `${pair("local", "Apply colors to", ["Personal pages", "Only this page"])}
+      fields.innerHTML = `<div class="saved-themes"></div>
+        <button type="button" class="settings-chip" data-star></button>
+        ${reading ? textSizeField() : ""}
+        ${pair("local", "Apply colors to", ["Personal pages", "Only this page"])}
         ${pair("system", "Theme", ["Manual", "System"])}
         <p class="settings-note" data-scope></p>
-        <div class="saved-themes"></div>
-        <button type="button" class="settings-chip" data-star></button>
         <details class="palette-gallery"><summary>Browse all ${Object.keys(THEMES).length} themes</summary>
           <p class="theme-scheme" id="dark-themes">Dark</p>
           <div class="themes" data-scheme="dark" role="group" aria-labelledby="dark-themes"></div>
           <p class="theme-scheme" id="light-themes">Light</p>
           <div class="themes" data-scheme="light" role="group" aria-labelledby="light-themes"></div>
         </details>
-        ${reading ? textSizeField() : ""}
         <details class="palette-gallery"><summary>Accent and background</summary>
           ${accentField("accent", timer ? "Focus" : "Accent")}
           ${timer ? accentField("breakColor", "Breaks") : ""}

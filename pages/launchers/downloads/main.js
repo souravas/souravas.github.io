@@ -1,7 +1,7 @@
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";
 /* ============================================================
    /downloads: opens a list of sites as /cloud and /invest
-   do (../../../shared/opener.js), but the list is kept in this
+   do (../../../shared/openers/opener.js), but the list is kept in this
    browser's localStorage, never in the page or the repository.
 
    With a list, the page writes it into .sites and loads the
@@ -185,4 +185,4 @@ addEventListener('hashchange', () => {
 const sites = load()
 render(sites)
 if (location.hash === '#edit' || !sites.length) edit()
-else import('../../../shared/opener.js')
+else import('../../../shared/openers/opener.js')

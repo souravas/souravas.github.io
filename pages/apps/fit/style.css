@@ -1,5 +1,5 @@
-@import '../../../shared/app-frame.css';
-@import '../../../shared/week.css';
+@import '../../../shared/components/app-frame.css';
+@import '../../../shared/components/week.css';
 
 .page {
   --workout-width: 36rem;
@@ -300,3 +300,5 @@ h2 {
   .workout-progress, .checklist label, .checklist li { transition: background-color .16s ease; }
   .active .set-row { animation: reveal .15s ease-out; }
 }
+
+.workout details > summary { padding-block: 14px; }

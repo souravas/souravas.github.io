@@ -1,4 +1,4 @@
-@import '../../../shared/app-frame.css';
+@import '../../../shared/components/app-frame.css';
 
 /* ---------- Page ----------
    One column on phones. From 62rem the checks and the puzzle stand
@@ -328,3 +328,25 @@
 #retry { background: var(--accent); color: var(--bg); }
 .ratings div { background: var(--face); }
 @media (pointer: coarse) { #inspect { height: 40px; } }
+
+/* With both services unavailable, pair the checks with the play links
+   and use a single row for the puzzle fallback. Keep saved data intact. */
+@media (min-width: 62rem) {
+  .board:has(.no-rating):has(#others-section[hidden]):has(#puzzle[hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .board:has(.no-rating):has(#others-section[hidden]):has(#puzzle[hidden]) .side-col {
+    display: contents;
+  }
+  .puzzle:has(#puzzle[hidden]) {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .puzzle:has(#puzzle[hidden]) :is(.label, .when) { margin: 0; }
+}
+.puzzle a { display: inline-flex; align-items: center; min-height: 44px; }

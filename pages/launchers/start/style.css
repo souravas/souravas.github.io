@@ -6,8 +6,8 @@
    markup's hooks are in CLAUDE.md.
    ============================================================ */
 
-@import '../../../shared/base.css';
-@import '../../../shared/appearance.css';
+@import '../../../shared/base/base.css';
+@import '../../../shared/appearance/appearance.css';
 
 /* ---------- Tokens ----------
    A key's face, its edge, the lip along its bottom that makes it

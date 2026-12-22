@@ -1,5 +1,5 @@
-@import '../../../shared/base.css';
-@import '../../../shared/appearance.css';
+@import '../../../shared/base/base.css';
+@import '../../../shared/appearance/appearance.css';
 
 @import '../navigation.css';
 
@@ -159,8 +159,7 @@ main a:hover h3, .progress { color: var(--accent); }
 .category, .duration, .progress { font-size: .87rem; }
 .progress { text-align: right; }
 .reading-list a { padding: 1rem; border: 1px solid var(--rule); border-radius: 10px; }
-.reading-list :is(p,h3) { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
-.reading-list p { margin-block: .5rem 1rem; }
+.reading-list p { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 progress { display: block; width: 100%; height: 5px; accent-color: var(--accent); }
 #empty { padding: 2rem 0; }
 
@@ -198,7 +197,7 @@ progress { display: block; width: 100%; height: 5px; accent-color: var(--accent)
 .orbit { --paper:#adc5ea; --ink:#192039; }
 .peaks { --paper:#a6d5cd; --ink:#163c48; }
 .statistics { margin-top:1rem; }
-.statistics summary { color:var(--body); font-weight:510; width:fit-content; }
+.statistics summary { padding-block: 12px; color:var(--body); font-weight:510; width:fit-content; }
 .statistics .stats { order:0; }
 #catalog, #reading { margin-top:1.35rem; }
 #reading h2 { font-size:1.12rem; }
@@ -207,7 +206,14 @@ main .reading-list { display:flex; gap:12px; overflow:auto; scroll-snap-type:x m
 .reading-list a { background:var(--soft); padding:12px; display:grid; grid-template-columns:42px minmax(0,1fr); gap:4px 14px; align-items:center; }
 .reading-list .cover { grid-row:span 3; padding:0; container-type:inline-size; }
 .reading-list .cover strong { margin:12cqw 8cqw; }
-.reading-list h3 { font-size:1.1rem; }
+.reading-list h3 {
+  font-size: 1.1rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
 .reading-list p { margin:0; font-size:.9rem; }
 .catalog-tools { position:sticky; top:0; background:var(--bg); z-index:2; padding:10px 0; }
 .library-top,.views:not([hidden]) { display:flex; align-items:center; gap:.7rem; }

@@ -1,7 +1,7 @@
 /* Daily tools share a title row. Each page chooses when the Start link
    has enough space in its gutter. */
-@import './base.css';
-@import './appearance.css';
+@import '../base/base.css';
+@import '../appearance/appearance.css';
 
 .page {
   max-width: 64rem;
@@ -29,7 +29,7 @@
   line-height: 1.25;
 }
 .head .back {
-  inset-block-start: .3125rem;
+  inset-block-start: 0;
   inset-inline-end: calc(100% + 1rem);
   white-space: nowrap;
 }

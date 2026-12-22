@@ -24,13 +24,13 @@ nav .entry {
   padding-block: .8rem;
 }
 .others { margin-top: 1.25rem; border-top: 1px solid var(--rule); }
-.others summary {
+.others > summary {
   padding-block: 1rem;
   color: var(--text);
   font-size: 1.125rem;
   font-weight: 590;
 }
-.others summary::marker, .others summary:hover { color: var(--accent); }
+.others > summary::marker, .others > summary:hover { color: var(--accent); }
 .others ul { grid-template-columns: 1fr; gap: .65rem; }
 .others .entry { grid-template-columns: minmax(0, 1fr) auto; }
 .others progress { grid-column: 1 / -1; }
@@ -45,9 +45,9 @@ nav p { margin-top: .2rem; font-size: .94rem; }
 .steps progress { grid-column: 2 / -1; }
 nav progress { width: 100%; accent-color: var(--accent); }
 
-/* Keep Reset outside the link, beside the end of the meter. */
+/* The options menu sits beside the meter, outside the course link. */
 nav li:has(> .course) { position: relative; }
-nav .reset-progress {
+nav .progress-menu {
   position: absolute;
   bottom: .25rem;
   right: .5rem;
@@ -57,7 +57,7 @@ nav .course:has(.read:not(:empty)) {
   padding-bottom: .25rem;
   row-gap: 0;
 }
-nav .course:has(.read:not(:empty)) progress { width: calc(100% - 7rem); }
+nav .course:has(.read:not(:empty)) progress { width: calc(100% - var(--control) - .5rem); }
 
 @container (min-width: 40rem) {
   /* Share the heading row and the four rows of the longer list. */

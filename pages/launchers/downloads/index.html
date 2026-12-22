@@ -30,14 +30,14 @@
     <header class="head">
       <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
       <h1>Downloads</h1>
-      <button class="settings-chip" id="open-settings" type="button" hidden>Settings</button>
+      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
     </header>
 
     <div class="content">
       <!-- Filled by main.js from this browser's localStorage, never
            from this file: the sites are kept out of the repository.
            The first opens in this tab, the rest in new tabs, in order
-           (../../../shared/opener.js). -->
+           (../../../shared/openers/opener.js). -->
       <ol class="sites" id="sites"></ol>
 
       <!-- Shown by opener.js when the browser blocks the new tabs. -->

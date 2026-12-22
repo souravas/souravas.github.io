@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { renderNotebook } from "../code/render.js";
+import { renderNotebook } from "../../../shared/reader/markdown.js";
 import { categoryName, findBooks, frontMatter, renderShelf } from "./shelf.js";
 
 const note = (fields, body = "# The book in brief\n\nText.\n") =>

@@ -8,9 +8,9 @@
    Focus's.
    ============================================================ */
 
-@import '../../../shared/base.css';
-@import '../../../shared/appearance.css';
-@import '../../../shared/week.css';
+@import '../../../shared/base/base.css';
+@import '../../../shared/appearance/appearance.css';
+@import '../../../shared/components/week.css';
 
 /* ---------- Tokens ----------
    The Black theme: /start's neutral greys on #000, with v1's
@@ -94,7 +94,7 @@ body {
   .head {
     grid-template-columns: var(--gutter) minmax(0, 1fr) auto;
     grid-template-areas: 'back title settings';
-    align-items: baseline;
+    align-items: center;
     padding-bottom: 14px;
   }
 }
@@ -569,6 +569,7 @@ h1 {
    /code's sheet: from the bottom on phones, in reach of a thumb; a
    panel in the middle wider. */
 .sheet {
+  max-width: none;
   inset: auto 0 0;
   width: 100%;
   max-height: min(90dvh, 820px);
@@ -810,10 +811,10 @@ kbd {
 
 .timer-actions { display:flex; grid-area:settings; gap:6px; }
 .head-button,.timer .mode,.timer .action { font:550 14px/1.1 var(--font-sans); letter-spacing:0; text-transform:none; align-items:center; }
-.head-button { height:38px; border-color:var(--rule); }
-#expand { min-width:38px; font-size:17px; }
+.head-button { height:var(--control); border-color:var(--rule); }
+#expand { min-width:var(--control); font-size:17px; }
 .timer .modes { padding:4px; background:var(--base-line); gap:2px; border-radius:14px; flex-wrap:nowrap; }
-.timer .mode { padding:0 12px; gap:5px; border:0; color:var(--body); }
+.timer .mode { min-height:var(--control); padding:0 12px; gap:5px; border:0; color:var(--body); }
 .timer .mode[aria-pressed=true] { background:var(--bg); color:var(--c); box-shadow:0 1px 4px #0002; }
 .timer .dial { background:radial-gradient(closest-side,color-mix(in srgb,var(--mode) 7%,transparent),transparent); }
 .timer .arc { stroke-linecap:round; }
@@ -822,7 +823,7 @@ kbd {
 #go:hover { filter:brightness(.94); }
 .expanded { max-width:none; background:var(--bg); }
 .expanded .head { display:contents; }
-.expanded .head :is(h1,.back,[popovertarget]),.expanded .modes,.expanded .tally { display:none; }
+.expanded .head :is(h1,.back,#open-settings),.expanded .modes,.expanded .tally { display:none; }
 .expanded .timer-actions { position:absolute; right:14px; top:14px; z-index:2; }
 .expanded .timer { display:flex; }
 .expanded .dial { width:min(100%, 65dvh, 580px); }

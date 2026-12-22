@@ -110,12 +110,13 @@
       <p class="today-note">Every fifth lesson gives you a short speaking check. Try it in your own words, then compare with the example. Choose Done at the end of the lesson to save your place.</p>
       <p class="today-note">Your progress stays in this browser, on this device.</p>
       </details>
-      <p class="today-note" id="backup-note" hidden>
-        <button class="inline" id="backup-save" type="button">Save progress to a file</button> ·
-        <button class="inline" id="backup-open" type="button">Restore from a file</button> ·
-        <button class="inline" id="backup-reset" type="button">Reset progress</button>
+      <details class="guide" id="backup-note" hidden>
+        <summary>Manage progress</summary>
+        <button class="tool" id="backup-save" type="button">Save progress to a file</button>
+        <button class="tool" id="backup-open" type="button">Restore from a file</button>
+        <button class="tool" id="backup-reset" type="button">Reset progress</button>
         <span id="backup-status" role="status"></span>
-      </p>
+      </details>
       <input id="backup-file" type="file" accept=".json,application/json" aria-label="A saved copy of your progress" hidden />
       <p class="today-note" id="voice-note"></p>
 

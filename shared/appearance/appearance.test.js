@@ -35,7 +35,7 @@ test("a text size is one of the sizes offered, or the usual one", () => {
 // learn-settings, so a theme picked on one shows on all of them.
 test("first paint restores the page's own colours, one set for all of Learn, including a Pomodoro break", () => {
   const script = readFileSync(new URL("./theme-head.js", import.meta.url), "utf8");
-  const pages = new URL("../pages/", import.meta.url);
+  const pages = new URL("../../pages/", import.meta.url);
   const learn = readdirSync(new URL("hope/", pages), { recursive: true })
     .map((file) => `hope/${file.replaceAll("\\", "/")}`)
     .filter((file) => file.endsWith(".html") && readFileSync(new URL(file, pages), "utf8").includes("<!--theme-head-->"));

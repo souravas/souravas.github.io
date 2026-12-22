@@ -3,10 +3,13 @@
 .course-group + .course-group { margin-top: 1.5rem; }
 .course-group h2 { color: var(--accent); font-size: .95rem; font-weight: 590; margin-bottom: .8rem; }
 
-.destinations .entry { grid-template-columns: 1fr auto; }
-@container (min-width: 34rem) {
-  .destinations:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .destinations .entry { font-size: 1.125rem; }
+.destinations {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+}
+.destinations .entry {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: .875rem;
 }
 
 .course-time { font-size: .92rem; }

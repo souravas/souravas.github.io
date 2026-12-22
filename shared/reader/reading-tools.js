@@ -1,4 +1,4 @@
-import { readSettings, saveSettings } from "./appearance.js";
+import { readSettings, saveSettings } from "../appearance/appearance.js";
 
 const $ = id => document.getElementById(id);
 const body = document.body;
@@ -58,7 +58,9 @@ panel.innerHTML = `<header class="settings-head"><h2>Reading tools</h2><button c
   <div id="frequent"></div>
   <h3>Saved in this browser</h3><div id="saved-places"></div>`;
 panel.setAttribute("aria-label","Reading tools");
-body.append(dock, panel);
+// Keep the controls ahead of the outline and document in keyboard order.
+document.querySelector(".bar").after(dock);
+body.append(panel);
 panel.querySelector("button").onclick = () => panel.close();
 $("type-size").onclick = () => { panel.close(); $("open-settings").click(); };
 
@@ -167,12 +169,15 @@ $("save-selection").onclick = () => {
   $("save-selection").disabled = true;
 };
 $("reader-options").onpointerdown = () => { selection = capture(); };
-$("reader-options").onclick = () => {
+function openTools() {
   selection ??= capture();
   $("save-selection").disabled = !selection;
   $("mark-status").textContent = "";
   panel.showModal();
-};
+}
+$("skip-tools").hidden = false;
+$("skip-tools").onclick = openTools;
+$("reader-options").onclick = openTools;
 panel.onclose = () => { selection = null; };
 drawMarks();
 

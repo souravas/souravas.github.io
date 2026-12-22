@@ -1,1 +1,1 @@
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";

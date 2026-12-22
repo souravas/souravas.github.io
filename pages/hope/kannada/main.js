@@ -1,4 +1,4 @@
-import "../../../shared/theme-dialog.js";
+import "../../../shared/appearance/theme-dialog.js";
 import { initBackup } from "./backup.js";
 import { initOfflineAudio } from "./offline-audio.js";
 import { loadCards, preloadCards, shuffle } from "./cards.js";

@@ -1,5 +1,5 @@
-@import '../../shared/base.css';
-@import '../../shared/appearance.css';
+@import '../../shared/base/base.css';
+@import '../../shared/appearance/appearance.css';
 
 @import './navigation.css';
 
@@ -51,10 +51,32 @@ nav ul {
 }
 .entry[href^="http"]::after { content: '↗' / 'External site'; }
 .entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.reset-progress {
-  border: 0;
+.progress-menu { position: relative; }
+.progress-menu summary {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  list-style: none;
+  color: var(--body);
   border-radius: var(--radius);
-  background: transparent;
+  letter-spacing: .08em;
+}
+.progress-menu summary::-webkit-details-marker { display: none; }
+.progress-menu[open] summary, .progress-menu summary:hover {
+  background: var(--hover);
+  color: var(--accent);
+}
+.progress-menu .reset-progress {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: calc(100% + 4px);
+  white-space: nowrap;
+  background: var(--face);
+  border: 1px solid var(--rule);
+  box-shadow: 0 6px 20px #0002;
+  border-radius: var(--radius);
   color: var(--body);
   padding: .5rem;
   min-height: var(--control);
