@@ -7,7 +7,7 @@ summary: How to invest like a business owner: know investment from speculation, 
 
 # The book in brief
 
-*Benjamin Graham, The Intelligent Investor: A Book of Practical Counsel (first published 1949; this is Graham's fourth revised edition of 1973, with commentary by Jason Zweig added in 2003). A chapter-by-chapter summary of the whole book, from Buffett's preface to the appendixes; everything in it is from the book. Topics headed Zweig come from his commentaries. Its prices, taxes and products are American and date from about 1972 (Graham) or 2003 (Zweig).*
+*Benjamin Graham, The Intelligent Investor: A Book of Practical Counsel (first published 1949; this is Graham's fourth revised edition of 1973, with commentary by Jason Zweig added in 2003). A chapter-by-chapter summary of the whole book, from Buffett's preface to the appendixes; everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction, Chapters 2 to 7, 9, 10, 14, 15 and 17 to 19, and Appendixes 1 to 3. "Later research" is evidence, and a few events, mostly newer than the book. "Fact check" marks a place where the book is wrong or incomplete, or differs from its source. They cover the clearest cases, not every claim. Topics headed Zweig come from his commentaries. Its prices, taxes and products are American and date from about 1972 (Graham) or 2003 (Zweig).*
 
 Most people who put money into stocks lose by their own behaviour. They buy when prices and spirits are high, sell when both are low, and call it investing. Graham, who taught Warren Buffett and ran a fund through the Crash and for decades after, wrote this book to give ordinary people a sound policy and the temperament to keep it. It promises no quick riches. It aims to protect you from serious mistakes and make you comfortable with what you own.
 
@@ -202,6 +202,8 @@ In the first edition Graham said that the intelligence he meant is more a trait 
 
 - **Long-Term Capital Management**, a hedge fund run by mathematicians, computer scientists and two Nobel-winning economists, lost over $2 billion in weeks in 1998 betting that the bond market would return to normal. It had borrowed so much that its collapse nearly brought down the financial system.
 - **Isaac Newton** sold his South Sea Company shares in spring 1720 with a 100 per cent profit of £7,000, remarking that he could calculate the motions of the heavens but not the madness of people. Months later, caught up in the excitement, he bought back at a much higher price and lost £20,000 (over $3 million in 2003 money). For the rest of his life nobody could mention the South Sea in his presence. By letting the crowd override his judgment, the greatest scientist alive acted like a fool.
+
+> **Fact check.** The Newton story is broadly right, but its figures need revising, and what happened was worse. Andrew Odlyzko of the University of Minnesota [went through the financial records](https://physicstoday.aip.org/features/isaac-newton-and-the-perils-of-the-financial-south-sea). Newton sold his whole holding in April 1720 and began buying back in June. By the middle of 1721 he had lost all his early profits, about £20,000, and a good deal more, and his fortune had gone from just over £30,000 before the bubble to about £20,000. The remark about the madness of people is only something he is said to have said.
 
 If you have failed at investing so far, it is not because you are stupid but because, like Newton, you have not built the emotional discipline it needs.
 
@@ -454,6 +456,10 @@ Even if his 8 per cent proves too low, that would not justify holding nothing bu
 - **Valuable things.** Diamonds, paintings, first editions, stamps and coins have sometimes soared, but many quoted prices look artificial or precarious. Paying $67,500 for a silver dollar dated 1804, but not made that year, is hard to see as investment. He admits he is out of his depth, and few readers will find it safe.
 - **Property** has long been thought sound and a fair protection against inflation. But values fluctuate widely, mistakes over place and price are easy, salesmen are tricky, and people of modest means can spread their risk only through shared ventures with hazards of their own. His advice is to be sure it is really your field before you go in.
 
+> **Fact check.** The ban on owning gold came before 1935. The [order to hand it in](https://www.presidency.ucsb.edu/documents/executive-order-6102-forbidding-the-hoarding-gold-coin-gold-bullion-and-gold-certificates) was signed in April 1933, and the ban was [lifted on 31 December 1974](https://www.archives.gov/federal-register/codification/executive-order/11825.html), soon after this edition.
+
+> **Later research.** Gold's record since then supports both Graham and his critics. Worked out from [Aswath Damodaran's yearly returns](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), gold gained about 32 per cent a year from 1973 to 1980, against 6.6 for the S&P 500 with dividends. From 1981 to 2001 it lost about 3.5 per cent a year while stocks gained about 14. Over the whole of 1975 to 2025, it returned about 6.4 per cent a year against 12.4 for stocks.
+
 ## Conclusion: some of each
 
 Because the future is uncertain, do not put all your money in one basket: not bonds, despite their record yields, and not stocks, despite inflation. The more you depend on your portfolio and its income, the more you must guard against surprises. A telephone-company bond yielding nearly 7½ per cent is much less risky than the Dow at 900. But large-scale inflation remains possible, and stocks, without certainty, should protect better than bonds. He repeats what he said in 1965 with the Dow at 892: he has no enthusiasm for stocks at this level, but defensive investors cannot do without a good share of them, if only as the lesser of two evils beside the risks of holding only bonds.
@@ -480,6 +486,8 @@ Two inflation-fighters became available after Graham wrote:
 
 - **REITs** (real estate investment trusts) own commercial and residential property and collect the rent. Held through a low-cost fund (he prefers Vanguard's REIT index fund), they give some defence without dragging down returns. The case is weaker if you own your home.
 - **TIPS** (Treasury Inflation-Protected Securities) are US government bonds, first issued in 1997, that rise in value with the Consumer Price Index. They protect against both default and inflation. The catch is that the tax authority taxes the rise each year though you have not received it, so hold them in a tax-deferred retirement account. Buy them directly or through a low-cost fund. Do not trade them, since they can swing in the short run, but treat them as a lifelong holding in place of the cash you would keep in retirement money. For most people at least 10 per cent of retirement assets is sensible.
+
+> **Later research.** TIPS had their first real test in 2022, and people who expected them to rise with inflation were disappointed. By late October, with inflation far above forecasts, they had done [hardly better than ordinary Treasuries](https://www.morningstar.com/columns/rekenthaler-report/when-inflation-surfaced-tips-flopped), and 30-year TIPS had lost about a third of their value. The rise in the price index was added as promised, but yields after inflation jumped, and that pushed prices down by more. This bears out Zweig's advice to hold them for the long term and not to trade them.
 
 ## In practice
 
@@ -594,6 +602,8 @@ Higher prices do mean more risk. They always have and always will.
 
 The claim that stocks have always beaten bonds has a fatal flaw: there are no reliable figures before 1871. The early "indexes" contain as few as seven stocks, although by 1800 there were some 300 American companies, many of them canals and turnpikes, the internet stocks of the day. Most went bust. Leaving out the failures is **survivorship bias**, and it badly overstates what real investors, who could not know which seven to buy, would have earned. Siegel's figures for 1802–70 are 7.0 per cent a year after inflation for stocks, 4.8 for bonds and 5.1 for cash. Elroy Dimson and colleagues think the stock figure is at least 2 points too high, which means stocks did no better than bonds and cash. Even the figures for 1871 to the 1920s are probably 1 to 2 points too high, since hundreds of car, aviation and radio companies vanished without trace. Nobody can say the long record proves stocks must beat bonds.
 
+> **Later research.** Newer work backs Zweig's doubts. Edward McQuarrie used digital archives to [rebuild US stock and bond returns from 1792](https://econpapers.repec.org/RePEc:taf:ufajxx:v:80:y:2024:i:1:p:12-28). Over periods of several decades, sometimes stocks did better, sometimes bonds did, and sometimes they were about equal. Figures from other countries show the same pattern.
+
 ## Zweig: every price has a limit
 
 Why should future returns equal past ones? If everybody believes stocks are bound to make money, will they not be overpriced, and how can returns then be high? The value of an investment always depends on the price you pay. The Chicago Bulls got a bargain when they paid Michael Jordan $34 million a year, but that would not have justified $340 million or $34 billion. Company profits are finite, so the price worth paying for them must be finite too.
@@ -607,6 +617,8 @@ Market returns come from three sources: **real growth** in earnings and dividend
 Robert Shiller of Yale, who credits Graham for the idea, compares the S&P 500 with its average inflation-adjusted earnings over ten years. When this ratio is well above 20, poor returns usually follow. When it is well below 10, good ones do. It was 44.2 in December 1999 and 22.8 in early 2003. The table shows that after eighteen earlier year-ends at about that level (19 to 24), the following ten years returned anywhere from −0.1 per cent a year (from 1929) to 11.1 (from 1955), with an average of 6.0. Both methods suggest about 6 per cent. That is little beside the 1990s, but slightly better than bonds and reason enough to keep stocks in a diversified portfolio.
 
 The only sure thing about any forecast is that you will probably be wrong. The future always surprises, and markets surprise most brutally those who are most certain. Humility keeps you from betting too much on one view. So lower your expectations but not your spirits: in markets, the worse the future looks, the better it usually turns out.
+
+> **Later research.** The forecast held up for ten years and then proved far too low. Worked out from [Damodaran's yearly returns](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), the S&P 500 with dividends gained about 7.0 per cent a year from 2003 to 2012, before inflation, but about 11.3 per cent a year from 2003 to 2025. Zweig's own warning, that any forecast will probably be wrong, did better than the forecast.
 
 ## In practice
 
@@ -687,6 +699,8 @@ How aggressive a portfolio should be depends less on what you own than on who yo
 
 Graham never mentions age, which goes against the usual advice (subtract your age from 100 and put that percentage in stocks; one 1999 book told everyone under 30 to hold 95 per cent). Zweig says this makes no sense. An 89-year-old with $3 million, a good pension and grandchildren who will inherit has every reason to hold stocks. A 25-year-old saving for a wedding and a house deposit must not put everything in them. At any age you could lose your job, divorce or fall ill, so everyone needs some cash. And people predict badly how they will feel: in a boom it is easy to believe you will hold for ever, and in a crash it is hard not to bail out. That is why Graham insists on at least 25 per cent in bonds. The cushion gives you the courage to keep the rest in stocks.
 
+> **Later research.** The cushion usually works, but not always. Of the 26 years from 1928 to 2025 in which US stocks fell, ten-year Treasuries rose in 21. In 2008, by [Damodaran's figures](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), the S&P 500 lost 36.6 per cent while ten-year Treasuries gained 20.1. In 2022, when interest rates rose fast, both fell together: stocks lost 18.0 per cent and ten-year Treasuries 17.8. Only cash held up, with Treasury bills returning 2.1 per cent.
+
 To judge how much risk you can take, ask:
 
 - Are you single or married, and what does your partner do for a living?
@@ -741,6 +755,8 @@ Notes on particular kinds:
 - **Preferred stock** is the worst of both worlds. Ask why a healthy company would pay a fat preferred dividend instead of issuing tax-deductible bonds. The likely answer is that it is not healthy.
 - **Dividend-paying common stock.** In early 2003, 115 of the S&P 500 yielded 3 per cent or more, some above Treasuries. Never buy a stock for its dividend alone, but adding some carefully to a bond portfolio can raise both income and potential return.
 
+> **Fact check.** One kind of mortgage security does have the government behind it. The book names Ginnie Mae among the agencies whose bonds the Treasury does not back, but Ginnie Mae's securities carry [the full faith and credit of the United States](https://ginniemae.gov/about_us/what_we_do/Annual_Reports/annual_report11.pdf). Those of Fannie Mae and Freddie Mac [do not](https://www.fidelity.com/fixed-income-bonds/individual-bonds/agency-bonds). The guarantee covers default only, so the price can still fall when interest rates rise.
+
 ## In practice
 
 - Set your stock share by your circumstances and temperament, not your age, within 25 to 75 per cent; if unsure, use 50–50.
@@ -765,6 +781,8 @@ The case rested on two advantages:
 2. They gave a higher average return, from dividends above bond yields and from prices that rose as companies reinvested their profits.
 
 But both advantages can be lost by paying too much. That happened in 1929, and the market took 25 years to climb back. (Zweig: the Dow closed at 381.17 on 3 September 1929 and did not close higher until 23 November 1954. Patient investors who reinvested dividends still made money, since yields averaged over 5.6 per cent. One dollar in US stocks in 1900 grew to $198 by 2000 if you spent the dividends and $16,797 if you reinvested them.) Since about 1957 dividends have paid less than bond interest, so one of the old advantages has gone. (Experts in 1959 said that could last only a few months. More than forty years later it had not reversed.)
+
+> **Later research.** It did reverse for a time. In November 2008, after the crash, the dividend yield on the S&P 500 [rose above the ten-year Treasury yield](https://aswathdamodaran.blogspot.com/2008/11/dividend-yield-and-tbond-rate.html) for the first time since 1958, because share prices had fallen so far.
 
 Graham has no enthusiasm for stocks at 900 on the Dow, but the defensive investor cannot do without a fair share of them, the lesser evil beside holding only bonds.
 
@@ -797,6 +815,8 @@ Have your list reviewed at least once a year. Having little expertise, use only 
 Under a monthly purchase plan you put the same number of dollars into one or more stocks every month. Lucile Tomlinson tested it on the Dow stocks over 23 ten-year buying periods ending between 1929 and 1952. Every one showed a profit either at the end or within five years after, and the average profit at the end was 21.5 per cent, not counting dividends. There were large temporary losses along the way in some cases. She concluded that no other formula can be used with so much confidence in the final result whatever happens to prices.
 
 Can people really spare the same amount each year for twenty years? As stocks become a normal part of saving, paying into them regularly need be no harder than paying for savings bonds or life insurance, which they should complement. Even small monthly sums can produce impressive results after twenty years or more.
+
+> **Later research.** Averaging suits money that arrives month by month, which is the case Graham describes. It is less good for a sum you already have. [Vanguard](https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf) found that from 1976 to 2022, investing a lump sum at once beat spreading it over three months about 68 per cent of the time. Spreading it still beat staying in cash 69 per cent of the time, and it did better than the lump sum in the worst markets, so it may suit someone who would otherwise not invest at all.
 
 ## Three investors, one answer
 
@@ -839,6 +859,8 @@ Familiarity breeds complacency. The more familiar the stock, the more homework i
 - **Do it yourself.** Low-cost online brokers can buy stocks automatically every week or month for as little as $4 a time, and many companies sell shares directly. (That $4 is 8 per cent of a $50 purchase, so watch it on small sums.) Keep meticulous tax records. Own 10 to 30 stocks and make sure they are not all in one industry. If you trade more than twice a year, or spend more than an hour or two a month on it, something has gone wrong. The defensive investor wins the race by sitting still.
 - **Get help** from a discount broker, planner or full-service broker. You can hand over the choosing, but never the job of checking whether the adviser is trustworthy and the fees are fair (Chapter 10).
 - **Farm it out** to mutual funds, best of all index funds. Like Rip Van Winkle, you could fall asleep for twenty years and wake to no nasty surprises (Chapter 9).
+
+> **Later research.** Ten stocks may be fewer than you need. John Campbell and colleagues found that single stocks became [much more volatile between the 1960s and the 1990s](https://www.nber.org/digest/jun00/individual-stocks-have-become-more-volatile) although the market as a whole did not, so it takes more of them than it used to for the same diversification. An index fund avoids the question.
 
 ## Zweig: the autopilot portfolio
 
@@ -939,9 +961,13 @@ A trader therefore needs a gain of at least 10 per cent just to break even.
 
 Brad Barber and Terrance Odean studied more than 66,000 customers of a large discount broker who made 1.9 million trades from 1991 to 1996. Before costs, they beat the market by at least half a point a year. After costs, the most active, who turned over more than 20 per cent of their holdings a month, fell 6.4 points a year behind it (their return was about 11.4 per cent, against about 18 for an index fund). The most patient, who traded 0.2 per cent a month, just beat it. Other studies found the same among professionals. So do not just do something: stand there. The term long-term investor is redundant, because there is no other kind.
 
+> **Later research.** A [study of everyone who began day trading](https://ideas.repec.org/p/fgv/eesptd/525.html) in Brazil's stock-index futures between 2013 and 2015 is harsher still. Of those who kept at it for at least 300 days, 97 per cent lost money and only 0.4 per cent earned more than a bank teller. The authors found no sign that people got better with practice.
+
 ## Zweig: IPOs
 
 An **IPO** (initial public offering) is the first sale of a company's shares to the public. A hundred Microsoft shares bought at its 1986 IPO for $2,100 had become $720,000 by early 2003. In theory, spreading $1,000 across every IPO each month from 1960 would have produced an absurd sum with 36 digits. But we judge likelihood by how vivid examples are, not how common, as Daniel Kahneman and Amos Tversky showed. For every Microsoft there are thousands of losers, and you would have had to catch every one of the rare winners. Most of the gain goes to insiders who get shares at the offering price. Those who bought the average IPO at its first closing price from 1980 to 2001 and held for three years lagged the market by more than 23 points a year.
+
+> **Fact check.** The shortfall is not 23 points *a year*. The book's source, a [review by Jay Ritter and Ivo Welch](https://repec.som.yale.edu/icfpub/publications/2356.pdf), gives 23.4 per cent as the total over the three years, which works out at roughly 6 to 8 points a year. (The link is to its working paper.) The average IPO bought at the first closing price still gained 22.6 per cent over that time, about half what the market made. Against companies of similar size and valuation, the shortfall was only 5.1 per cent, so much of the problem lay in small, expensive growth companies in general.
 
 **VA Linux** was offered at $30 on 9 December 1999, opened at $299, touched $320 and closed at $239.25, up 697.5 per cent in a day. At the peak it was valued at $12.7 billion. It had sold $44 million in its whole life and lost $25 million doing it, and it was currently losing almost 70 cents on every dollar of sales. If a neighbour offered you such a business over the fence, would you pay $13 billion? In private none of us would. In public, valuing a company becomes a popularity contest and the price seems to matter more than the business. Three years to the day later the shares closed at $1.19.
 
@@ -1095,6 +1121,8 @@ Stocks trading below working capital are now called **net nets**. To look for th
 ## Zweig: a foreign policy
 
 At the end of 1989 Japan's stocks had returned 21.2 per cent a year for ten years against 17.5 for American ones, Japanese companies were buying US landmarks, and American technology seemed to be dying. A Japanese investor would have thought it stupid to invest abroad, and then lost about two-thirds of the money over the next decade. The Japanese were wrong to keep it all at home, and so would anyone be. If you live and work in one country and are paid in its currency, you already have a large bet on it. Put up to a third of your stocks in foreign funds, including emerging markets.
+
+> **Later research.** The wait turned out to be far longer than a decade. The Nikkei index did not pass its closing peak of December 1989 [until 22 February 2024](https://www.nippon.com/en/japan-data/h01927/nikkei-index-sets-first-record-high-since-1989.html), more than 34 years later. (That is the price index, without dividends.)
 
 ## In practice
 
@@ -1371,6 +1399,8 @@ Looking back from the end of 2002, 48.9 per cent of US stock funds had beaten Va
 
 An **index fund** owns every stock in the market all the time and does not try to pick. Its costs, about 0.2 per cent in expenses and 0.1 in trading, give it an unbeatable advantage. If stocks return 7 per cent for twenty years, it will earn just under 6.7, turning $10,000 into more than $36,000. The average stock fund will be lucky to earn 3.5, making under $20,000. Its one flaw is that it is boring: you will never boast of owning the top fund. Hold one for twenty years or more, adding money every month, and you are almost certain to beat the vast majority of professionals and individuals. Graham praised index funds late in life, as Buffett does. If your retirement plan has none, get colleagues to join you in asking for one.
 
+> **Later research.** The record since has gone the same way. On [S&P's count to the end of 2024](https://ritholtz.com/2025/05/the-data-on-active-large-cap-underperformance), 84 per cent of actively managed large-company US funds had trailed the S&P 500 over ten years, and almost 90 per cent over fifteen. Fees have come down as well. The average for US stock funds, weighted by size, was [0.40 per cent in 2025](https://www.investmentnews.com/etfs/fund-fees-hold-near-record-lows-as-investors-keep-shifting-to-cheaper-options/265844).
+
 ## Zweig: choosing a fund that is not an index fund
 
 The few that do beat the index tend to share these qualities:
@@ -1390,6 +1420,8 @@ Most buyers look at past performance first, then the manager's reputation, risk,
 
 Research confirms that diversified closed-end funds at a discount tend to beat those at a premium and the average open-end fund, though few are left. Closed-end bond funds at a discount can be good, if their fees are within the limits above. **Exchange-traded funds (ETFs)** are cheap index funds traded like stocks, useful for narrow or broad markets but unsuited to regular saving, because each purchase carries a commission.
 
+> **Later research.** The objection to ETFs has mostly gone. In October 2019 the big US online brokers, Schwab, TD Ameritrade, E*Trade and Fidelity, [stopped charging commission](https://www.kiplinger.com/article/investing/T047-C008-S001-charles-schwab-commission-free-stocks-etfs-options.html) on online trades of stocks and ETFs.
+
 ## Zweig: when to sell a fund
 
 Selling after one, two or three years of underperformance makes no sense. The Sequoia Fund lagged the S&P 500 in 12 of its first 29 years and still gained more than 12,500 per cent, against 4,900 for the index. Funds usually lag because their style is out of fashion, and selling then locks in the loss and shuts you out of the recovery. Investors lost 4.7 points a year against their own funds in 1998–2001 by buying high and selling low. Sell on:
@@ -1400,6 +1432,8 @@ Selling after one, two or three years of underperformance makes no sense. The Se
 - suddenly erratic returns, even a huge gain from a conservative fund.
 
 Buy only what you would keep through at least three lean years. Patience is the fund investor's strongest ally.
+
+> **Later research.** The gap is real, but it is usually smaller than in those boom-and-bust years. [Morningstar's 2026 study](https://www.wealthmanagement.com/investing-strategies/investors-miss-out-on-12-of-fund-returns-over-decade) found that the average dollar in US funds and ETFs earned 8.7 per cent a year from 2016 to 2025, while the funds themselves returned 9.9. The gap was smallest in US stock funds and in allocation funds, which mix stocks and bonds, and widest in alternative and sector funds.
 
 **Overconfidence** makes people think they can pick winners. In a 1999 survey one in four investors said they had beaten the market, but 80 per cent of those reported returns that were lower than the market's. Drivers in hospital after crashes, some of them at fault, rated themselves better than average. Nineteen per cent of voters thought they were in the richest 1 per cent. In 1997, 74 per cent of investors expected their funds to beat the S&P 500 consistently every year. Such optimism is healthy, but not a basis for investment.
 
@@ -1461,6 +1495,8 @@ The **chartered financial analyst (CFA)** certificate, created in 1963 after Gra
 In 1969–70 many Stock Exchange firms went bankrupt or nearly so, the first time in half a century, despite strict rules, regulation, fixed commissions and huge volume. In 1969 they blamed too much business, and in 1970 too little, although volume that year was the highest ever. The real reason emerged later. Much of the firms' capital was in the partners' own common stocks, some highly speculative and carried at inflated values. They had been speculating with the money that was supposed to protect customers. Graham calls it inexcusable.
 
 So choose a reputable broker, preferably a Stock Exchange member, and until these troubles are clearly over have your bank receive and deliver your securities. (Zweig: this is no longer needed, since SIPC, the industry-funded insurance set up in 1970, covers customers' accounts if a broker fails.)
+
+> **Fact check.** The cover has limits. [SIPC](https://www.sipc.org/for-investors/what-sipc-protects) protects up to $500,000 for each customer, of which at most $250,000 can be cash. It replaces cash and securities that go missing when a member firm fails. It does not cover a fall in their value, worthless investments or bad advice.
 
 ## Investment bankers
 
@@ -1954,6 +1990,8 @@ Today's equivalent of buying the whole Dow is a total stock market index fund, t
 
 **Why diversify?** Because you cannot know in advance. The next Microsoft may turn out to be the next MicroStrategy, which went from $3,130 in March 2000 to $15.10 at the end of 2002, a 99.5 per cent loss. Diversification reduces the chance of being badly wrong, and increases the chance of being right. A few stocks turn into superstocks, up 10,000 per cent or more, and they are startlingly unpredictable. The best 30 over the 30 years to 2002 included Southwest Airlines, Worthington Steel, Dollar General and a maker of snuff. Would you have bet heavily on those in 1972? Do not look for needles; buy the whole haystack.
 
+> **Later research.** The haystack argument now has strong evidence. Hendrik Bessembinder studied [every US common stock since 1926](https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457). Most of them returned less over their lives than one-month Treasury bills. The best 4 per cent account for the whole of the market's gain over Treasury bills. If you pick a few stocks, you will probably miss them.
+
 ## Zweig: the seven tests updated
 
 | Test | Suggested today (early 2003) | How many of the S&P 500 passed |
@@ -2059,6 +2097,8 @@ It seems ridiculously simple to say that a diversified group of stocks bought fo
 | National Presto | 21½ | $27 | $31.70 | $6.15 | 45 |
 | Parker Pen | 9¼ | $9½ | $16.60 | $1.62 | 31¼ |
 | West Point Pepperell | 16¼ | $20½ | $39.40 | $1.82 | 64 |
+
+> **Later research.** Henry Oppenheimer [tested the method for 1970 to 1983](https://rpc.cfainstitute.org/research/financial-analysts-journal/1986/ben-grahams-net-current-asset-values-a-performance-update). Groups of these stocks earned more than the market on average, even after allowing for risk, and the cheapest tended to do best. Results over single 30-month holding periods varied widely, which fits Graham's advice to buy many and be patient.
 
 How can well-known brands be valued so low while other companies sell for billions above their assets? When the market does not like a company, its names, land and machines count for nothing. In good times the same market bids tiny, worthless new issues up to absurd prices, and everyone takes the collapse philosophically and swears off until next time.
 
@@ -2283,6 +2323,8 @@ An intelligent investor would ask why buying companies was so clever if it cost 
 
 In January 2000 AOL and Time Warner announced a merger valued at $156 billion. AOL had $10.3 billion of assets and $5.7 billion of revenue. Time Warner had $51.2 billion and $27.3 billion. But AOL's stock sold at 164 times earnings and Time Warner's at about 50, so in this so-called merger of equals AOL's holders got 55 per cent. Time Warner's shareholders voted for it, overlooking the investigations into AOL's accounting, and that nearly half its assets were stocks that could fall. The new company lost $4.9 billion in 2001 and $98.7 billion in 2002, the largest loss ever recorded. Its shares were down about 80 per cent.
 
+> **Later research.** The record lasted six years. The insurer AIG [lost $99.3 billion in 2008](https://fraser.stlouisfed.org/files/docs/historical/fct/aig/aig_pressrelease_20090302.pdf), slightly more in dollars of the day, though less once inflation is taken into account.
+
 ## Zweig: eToys, a worthless offering
 
 In May 1999 four leading investment banks sold eToys shares at $20. They closed the first day at $76.56, valuing it at $7.8 billion. In its 20 months it had sold $30.6 million of goods and lost $30.8 million, spending $2 for every dollar of sales. It was also paying $205 million for another money-loser, and had reserved 40.6 million shares for its managers. Toys "R" Us had sold over 70 times as much in three months, made a $27 million profit and had $8 billion in assets, yet was valued at $5.65 billion, some $2 billion less. eToys went bankrupt in March 2001, after losing over $398 million. Its last trade was at a penny.
@@ -2320,6 +2362,8 @@ Wall Street ignored the Trust and loved Equities, whose stock went from 10 to 37
 Two makers of industrial gases. At the end of 1969 **Air Products**, the newer and smaller, was more profitable (11 per cent on book value against 8.2) and growing faster, so it sold at 16.5 times earnings and 165 per cent of book value. **Air Reduction** sold at 9.1 times and only 75 per cent of book, with a yield of 4.9 per cent against 0.5 and sounder finances.
 
 Air Products had better prospects, but was it a better buy at that price? That cannot be answered for sure. Wall Street usually puts quality above quantity, and whether it is right depends on the unpredictable future. As low-multiple groups tend to do better than high ones, Air Reduction deserved preference, but only as part of a diversified group. By early 1971 it was 50 per cent above its 1969 close, against 30 for Air Products. (Zweig: a great deal of later research confirms that value stocks beat growth stocks over long periods.)
+
+> **Later research.** Value then had a long bad spell. [Robert Arnott and colleagues](https://ideas.repec.org/a/taf/ufajxx/v77y2021i1p44-67.html) found that it had lagged growth since 2007, and that its lead had shrunk by 55 per cent from the peak by the middle of 2020. They give two reasons: book value leaves out intangible assets, which matter more and more, and value stocks had become much cheaper compared with growth stocks. They argue that neither means value is dead. Still, the wait can last many years.
 
 ## Pair 3: American Home Products and American Hospital Supply
 
@@ -2501,6 +2545,8 @@ Options are meant to align managers with owners, but nearly all managers sell th
 
 So vote against any plan that would hand more than 3 per cent of the shares to managers, and against any that does not depend on a fair and lasting measure of superior results, such as beating the industry for at least five years. Nobody should become rich for producing poor results for you.
 
+> **Later research.** Both parts of this story moved on. Since about 2006 US companies have had to [count the cost of stock options as an expense](https://digital.library.unt.edu/ark:/67531/metadc822615/m2/1/high_res_d/RS21392_2005Nov15.pdf) in their reported profits, which most had left out. And Jobs never cashed in the options described here. In March 2003 he [gave up all 27.5 million of his options](https://www.apple.com/newsroom/2003/03/20Apple-Enhances-Corporate-Governance/) for 5 million restricted shares.
+
 ## In practice
 
 - Think and vote as an owner: read every proxy statement, and vote on it.
@@ -2661,6 +2707,8 @@ It would mean nothing if they had all copied one leader's calls. They did not. G
 
 What they share is that they look for gaps between the value of a business and the price of small pieces of it. They do not care about the day of the week, the month, beta or price patterns. They ask about two things only, **price and value**. Academics study price and volume because the data exist and they have learned the mathematics: to a man with a hammer, everything looks like a nail.
 
+> **Later research.** A study of Buffett's own record also finds more than luck, but adds something the essay does not mention. Andrea Frazzini and colleagues [concluded](https://econpapers.repec.org/RePEc:taf:ufajxx:v:74:y:2018:i:4:p:35-55) that his returns were a reward for holding cheap, safe, high-quality stocks with borrowed money, about 1.7 dollars invested for each dollar of his own. Someone who buys similar stocks without borrowing should not expect the same result.
+
 ## The nine records
 
 | Investor | Period | Return a year before the manager's share | Market |
@@ -2710,6 +2758,8 @@ These two short appendixes give the US tax rules for investors, first as Graham 
 | Net losses deductible from income | $1,000 a year | $3,000 a year; the rest carried forward against later gains |
 
 In both, short-term gains and losses are combined, then long-term ones, and a net short-term gain counts as ordinary income. Some municipal bonds can trigger the alternative minimum tax. Funds pay no company tax if they pass on their income and gains, and holders treat the long-term gains as their own.
+
+> **Later research.** Dividends are now taxed differently. Many of them count as [qualified](https://www.irs.gov/taxtopics/tc404) and are taxed at the lower rates for long-term gains. Those rates are [0, 15 or 20 per cent](https://www.irs.gov/taxtopics/tc409), depending on income, with higher rates for some assets such as collectibles. The $3,000 limit on losses is unchanged.
 
 ## In practice
 
