@@ -14,35 +14,36 @@ created: 2026-12-04
 
 ## Study Approach
 
-The course builds a web service from the bottom up. It starts with one computer, connects computers over a network, defines how programs talk through APIs, and then adds what lets a service grow: caches and CDNs, proxies and load balancers, databases that replicate and shard, and pipelines that do work later or in bulk. Most of those pieces sit on the path of a single request.
+You open a video page. Before you press Play, the browser needs the title of video 42. Where does that title come from?
+
+Start with three parts. The **browser** asks a question. The **app server** runs the code that answers it. The **database** keeps the saved records. Assume the browser has already connected and video 42 is public.
 
 ```mermaid
-flowchart TB
-    U["Browser or app"] -->|"Look up the name"| DNS["DNS"]
-    U -->|"Images and scripts"| CDN["CDN edge"]
-    U -->|"API requests"| LB["Load balancer"]
-    CDN -->|"Miss"| OBJ[("Object storage")]
-    LB --> APP["App servers"]
-    APP -->|"Hot reads"| C[("Cache")]
-    APP -->|"Writes and queries"| DB[("Database leader")]
-    DB -->|"Replication"| R[("Read replicas")]
-    APP -->|"Slow work"| Q["Message queue"]
-    Q --> W["Workers and batch jobs"]
+sequenceDiagram
+    participant B as Browser
+    participant A as App server
+    participant D as Database
+    B->>A: Title of video 42?
+    A->>D: Look up video 42
+    D-->>A: Morning Walk
+    A-->>B: Morning Walk
 ```
 
-**Trace one request.** A viewer opens a video page. DNS turns the hostname into an address, the CDN serves the thumbnails from a nearby edge, and the API request reaches a load balancer that picks an app server. The server answers from its cache when it can and from the database when it must. Anything slow, such as counting the view for analytics, goes onto a queue for a worker to finish after the response.
+The first arrow is a **request** and the last is its **response**. The two middle arrows show the work the server does while the viewer waits. The video file itself hasn't moved.
 
-| Piece on the map | Where the course covers it | Check that you can explain… |
-| --- | --- | --- |
-| One server's CPU, memory, and disk | [[#Computer Architecture]], [[#Design Requirements]] | Why memory is faster than disk, what a crash loses, and how availability is measured |
-| Name lookup and the network path | [[#Networking Basics]], [[#TCP and UDP]], [[#DNS]] | How a name becomes an address and how bytes arrive complete and in order |
-| API requests | [[#HTTP]], [[#WebSockets]], [[#API Paradigms]], [[#API Design]] | Which method, route, status code, and paging scheme an operation needs |
-| Cache and CDN | [[#Caching]], [[#CDNs]] | What a miss costs, which copy a write leaves stale, and what gets evicted |
-| Load balancer | [[#Proxies and Load Balancing]], [[#Consistent Hashing]] | How a request picks a server and which keys move when a server leaves |
-| Database and object storage | [[#SQL]], [[#NoSQL]], [[#Replication and Sharding]], [[#CAP Theorem]], [[#Object Storage]] | Who accepts a write and what a reader can see while a replica lags or the network splits |
-| Queue and workers | [[#Message Queues]], [[#MapReduce]] | What happens when a worker crashes after doing the work but before acknowledging it |
+**For your first session**, start at [[#Computer Architecture]] and stop at the end of Design Requirements. Then close the notes, draw these three boxes and explain what happens if the app server restarts while the database stays online. Use the table for review. Try each question aloud before following its links.
 
-For a first pass, read the modules in order, since each one assumes the vocabulary of the one before. For revision, start from the right-hand column. Answer each question aloud, then open the topic and check the example it uses.
+| Where to study | What should you be able to explain? |
+| --- | --- |
+| [[#Computer Architecture]], [[#Application Architecture]], [[#Design Requirements]] | What survives a restart? How can a server finish ten requests per second if each takes a second? |
+| [[#Networking Basics]], [[#TCP and UDP]], [[#DNS]] | How does the browser find the server and get the bytes in order? |
+| [[#HTTP]], [[#WebSockets]], [[#API Paradigms]], [[#API Design]] | How do you ask for a title? What changes for live chat or posting a comment? |
+| [[#Caching]], [[#CDNs]] | Which work can a repeat visit skip? Why might an old title still appear? |
+| [[#Proxies and Load Balancing]], [[#Consistent Hashing]] | If one app server fails, where does the next request go? |
+| [[#SQL]], [[#NoSQL]], [[#Replication and Sharding]], [[#CAP Theorem]], [[#Object Storage]] | Where do the title and video bytes live? Which copy has the latest edit? |
+| [[#Message Queues]], [[#MapReduce]] | What work can wait until after playback starts? What happens if it runs twice? |
+
+On a first pass, follow the diagrams and pause at each **Try it** question. Save the detailed timings, product walkthroughs and Python implementations for a second pass. For each new component, ask what problem it solves and what can now go wrong.
 
 ## Computer Architecture
 
@@ -65,7 +66,7 @@ Storage capacity is measured in bytes. A **bit** has two possible values, `0` an
 
 ### RAM and the Working Set
 
-**Random access memory (RAM)** holds the instructions and data that running programs need. Several open applications can occupy RAM at once, including their variables, arrays, and in-progress document edits. A program's **working set** is the portion of its code and data it is actively accessing. Main memory is typically measured in gigabytes and costs more per byte than disk, so a computer generally has much less RAM than disk space. The lesson uses 2, 4, 8, 16, and 32 GB as examples, within an illustrative range of 1 to 128 GB.
+**Random access memory (RAM)** holds the instructions and data that running programs need. Several open applications can occupy RAM at once, including their variables, arrays, and in-progress document edits. A program's **working set** is the portion of its code and data it is actively accessing. Main memory is typically measured in gigabytes and costs more per byte than disk, so a computer generally has much less RAM than disk space.
 
 RAM is **volatile**. Its contents disappear when power is lost, and programs cannot rely on recovering their working state after a restart or crash. To resume work, the application reads its last saved data from disk back into memory.
 
@@ -83,7 +84,7 @@ Reading a file line by line also involves two roles. The operating system arrang
 
 ### CPU Cache and the Memory Hierarchy
 
-Each level down the hierarchy holds more data, costs less per byte, and takes longer to reach. The CPU works from the top. A miss at one level asks the next one down.
+The CPU looks for data in small, fast memories called **caches**. Finding a copy is a **hit**. On a **miss**, the processor checks the next level. If all three caches miss, the data may still be in RAM. The operating system may need to fetch data from storage if it is absent from RAM.
 
 ```mermaid
 flowchart TB
@@ -95,15 +96,7 @@ flowchart TB
     RAM <--> HDD["Hard disk: TB, several ms, persistent"]
 ```
 
-| Layer | Rough capacity scale | Illustrative time scale | Keeps data after power loss |
-| --- | --- | --- | --- |
-| CPU cache | KB to tens of MB | Nanoseconds (ns), 10⁻⁹ seconds | No |
-| Main memory | GB | Microseconds (µs), 10⁻⁶ seconds, for an example transfer | No |
-| Disk | Hundreds of GB to TB | Milliseconds (ms), 10⁻³ seconds, for an example I/O operation | Yes, once the data is written |
-
-For the lesson's example of writing 1 MB, the RAM transfer can be on the order of microseconds and a disk write on the order of milliseconds. One millisecond equals 1,000 microseconds, and one microsecond equals 1,000 nanoseconds. These estimates illustrate how accesses can differ by orders of magnitude. The actual times and ratios depend on the operation, transfer size, device, and hardware. A single RAM access and a 1 MB memory transfer have different timings.
-
-**Rough figures worth remembering.** For a single small access, the gaps are easier to feel on a human scale. Stretch time so an L1 hit takes one second, and everything else stretches with it. Treat these as orders of magnitude, since hardware and workload move each one. [Peter Norvig's classic table of timings](https://norvig.com/21-days.html#answers)
+**How long is the wait?** One millisecond (ms) equals 1,000 microseconds (µs), and one microsecond equals 1,000 nanoseconds (ns). Imagine a hit in the closest cache (L1) takes one second. The last column stretches every other wait by the same factor. These are rough examples, and hardware and workloads vary. [Peter Norvig's classic table of timings](https://norvig.com/21-days.html#answers)
 
 | Operation | Rough time | If an L1 hit took one second |
 | --- | --- | --- |
@@ -116,7 +109,7 @@ For the lesson's example of writing 1 MB, the RAM transfer can be on the order o
 | Random read from a hard disk | About 5–10 ms | About 2–4 months |
 | Network round trip between continents | About 70–150 ms | About 2–5 years |
 
-A design that reads from RAM instead of disk, or from a nearby server instead of one across an ocean, is choosing between minutes and months on that scale. That is the reason caches, CDNs, and replicas near users appear throughout the rest of the course.
+On that scale, moving a read from a hard disk to RAM cuts months to minutes. Moving a request from across an ocean to the same data center cuts years to days. The size of the transfer matters too. Reading a single value from RAM and copying a whole megabyte are different operations.
 
 CPU caches are small, fast memories on the processor. Many CPUs use three levels. **L1** is usually the smallest and fastest, **L2** is typically larger, and **L3** is typically larger and slower again. CPU cache commonly uses **static RAM (SRAM)**. Main memory commonly uses **dynamic RAM (DRAM)**, which stores more bits per unit of chip area and needs periodic refresh. The cache's speed comes from the memory technology as well as its proximity to the CPU. [MIT OpenCourseWare on memory technology and caches](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/#19)
 
@@ -132,8 +125,6 @@ A browser can keep copies of HTML, CSS, JavaScript, and images from web response
 ### Moore's Law and Single-Machine Limits
 
 **Moore's Law** is named for Intel co-founder Gordon Moore. His 1975 revision projected that the number of transistors on an integrated circuit would roughly double every two years. If a similarly priced chip holds twice as many transistors, the cost per transistor is roughly halved. The prediction concerns transistor count. Clock speed, single-thread performance, and the price of a whole computer are separate measurements. The lesson uses slower gains in CPU speed to illustrate the limits of relying on a faster processor. [Gordon Moore's account of the prediction](https://www.intel.com/pressroom/archive/speeches/moore20030210.htm)
-
-The transistor chart plots time on the horizontal axis and transistor count on a **logarithmic** vertical axis. Equal vertical steps represent equal multiplication factors. A sequence such as 1, 2, 4, 8, and 16 at equal time intervals produces a straight line on that scale even though the underlying growth is exponential.
 
 A machine can take on more work with a larger drive or more drives, more RAM, or a processor with more cache and compute capacity. This is **vertical scaling**, and each resource has a limit on one machine. A **distributed system** combines multiple machines that cooperate on a workload. For example, a dataset that exceeds the capacity of one machine can be split across several, with each machine processing a portion. Distributed systems existed before processor speed gains slowed. The same motivation applies whenever one machine's storage, memory, or compute capacity is insufficient for the workload.
 
@@ -191,7 +182,9 @@ Serving a request can involve a browser, load balancer, application, storage, an
 
 ## Design Requirements
 
-System design starts with the workload the system must support and the trade-offs the design can afford. In an interview, describe the main components, how data moves between them, and what each major choice improves or costs. A workable architecture and clear reasoning are the focus at this stage. Implementation details matter when they affect a requirement or change a trade-off. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/2)
+Start with what someone wants to do. A **functional requirement** describes the behavior, such as “a viewer can look up a public video's title by ID.” A **nonfunctional requirement** sets a condition on that behavior, such as “at 100 requests per second, at least 95 out of every 100 lookups must finish within 200 milliseconds.”
+
+Now you can judge a design. If the database takes 300 milliseconds on every lookup, adding more app servers alone cannot meet that target. First measure where the time goes. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/2)
 
 ### Moving, Storing, and Transforming Data
 
@@ -227,9 +220,9 @@ Each additional nine cuts the downtime allowance by a factor of 10. Going from 9
 
 | Term | Meaning | Example |
 | --- | --- | --- |
-| **Service-level indicator (SLI)** | The measured quantity. | The percentage of eligible requests that succeed. |
-| **Service-level objective (SLO)** | The target for that indicator over a defined window. | A database should be usable for 99.999% of the time in its measurement window. |
-| **Service-level agreement (SLA)** | A commitment to customers that defines the covered service, its target, and the consequences of missing it. | Customers may qualify for a service credit if measured availability falls below the commitment. |
+| **Service-level indicator (SLI)** | What you measure. | Last month, 99,950 of 100,000 eligible title requests succeeded (99.95%). |
+| **Service-level objective (SLO)** | Your target for that indicator over a defined window. | At least 99.9% of eligible title requests should succeed each calendar month. |
+| **Service-level agreement (SLA)** | A commitment to customers that specifies the consequences of missing it. | Suppose the contract offers a credit below 99.5% monthly success. At 99.95%, the service meets both targets. |
 
 An SLA can cover uptime, responsiveness, and other responsibilities. For example, the Amazon EC2 Region-Level SLA states a **99.99% monthly uptime** target for qualifying deployments across availability zones, with service credits available under its terms. The target applies to that specific deployment and billing window. [Amazon Compute SLA](https://aws.amazon.com/compute/sla/) · [Google SRE on SLOs and SLAs](https://sre.google/sre-book/service-level-objectives/)
 
@@ -261,7 +254,7 @@ flowchart TB
     end
 ```
 
-The standby in the first design costs as much as the primary and does no useful work until a failure. The second design uses both servers every day, so each needs enough spare capacity to carry the other's share when one fails. Two servers running at 70% each cannot absorb a failure, because the survivor would need 140%.
+An idle standby still costs money. In the active-active design, both servers do useful work every day, but each needs enough spare capacity to carry the other's share after a failure. Two identical servers running at 70% each cannot absorb a failure because the survivor would need 140%.
 
 A surge can leave a saturated server able to respond to only some users. A **distributed denial-of-service (DDoS)** attack is a malicious flood from multiple sources that can produce that outcome. A standby can help with a single-server failure, but changing which server receives an overwhelming load can also overwhelm the standby. Redundancy is most useful when the copies can fail independently. Two servers drawing power from the same data center can both go down during a site outage. Placing copies in different sites reduces exposure to that shared failure, provided routing and storage can also survive it.
 
@@ -285,23 +278,25 @@ For a pipeline, estimate completion time using **data size ÷ throughput**. Proc
 
 **Latency** is the elapsed time for one operation. For a user request, the end-to-end interval starts when the client sends the request and ends when it receives the response. It can include sending the request over the network, waiting in a queue, processing on the server, and sending the response back. A one-way measurement answers how long one leg takes. The round-trip measurement captures the user's full wait.
 
-In the diagram below, the outbound leg is **800 ms** and the return leg is **900 ms**, giving **1,700 ms**, or **1.7 seconds**. If server processing is timed separately from those legs, add it to the total.
+Suppose the browser already has a connection. A title request spends 40 ms traveling to the server, 20 ms waiting and being processed, and 40 ms coming back. From the viewer's perspective the lookup takes **100 ms**.
 
 ```mermaid
 sequenceDiagram
     participant C as Client
     participant S as Server
-    C->>S: Request, 800 ms in transit
-    Note over S: Queueing and processing, if timed separately
-    S-->>C: Response, 900 ms in transit
-    Note over C,S: The user waits 1,700 ms plus any processing
+    C->>S: Request travels for 40 ms
+    Note over S: Wait and process for 20 ms
+    S-->>C: Response travels for 40 ms
+    Note over C,S: Total latency is 100 ms
 ```
 
-A server can complete **10 requests per second** while some individual requests take **one or two seconds** because requests can overlap. Throughput measures how much work finishes overall. Latency measures how long each unit of work takes.
+If ten requests start together and each takes one second, all ten can finish in that second. Throughput is **10 requests per second** and latency is **one second per request**. Dividing one second by ten would give the wrong wait time because the work overlaps.
 
 Latency also exists within a computer. A CPU cache hit can return data on a nanosecond scale and avoid a slower trip to main memory. Reducing that wait can increase CPU throughput when memory access is the bottleneck. In a distributed system, placing a server closer to users can shorten the network trip. Users on different continents can be routed to nearby servers instead of one distant location. A **content delivery network (CDN)** can also serve cached content from locations closer to users.
 
-The same change can affect multiple requirements. A second region can add capacity, reduce latency for nearby users, and keep traffic flowing during a regional failure. It also requires more routing and data coordination. Compare designs against the workload's peak throughput, latency target, and failure conditions, then explain which improvement is worth the added cost and complexity.
+> **Try it.** Two identical app servers can each handle 100 title requests per second. At peak, 150 arrive every second. One server restarts. Does the title disappear? Can the other server keep up?
+
+Assume the title was saved in a separate database that stays online. The title survives, but the remaining server falls short by 50 requests per second. If every excess request waits, the queue grows by 50 each second. Keeping data safe and keeping the service responsive are separate goals.
 
 # Networking
 
@@ -349,7 +344,7 @@ A **public IP address** is globally routable. An internet service provider (ISP)
 
 A **private IPv4 address** is meant for use inside a private network. A home or office **local area network (LAN)** can assign different private addresses to its devices. Separate LANs can reuse those same address ranges. The `192.168.0.0/16` block is an example of private space. The similar-looking `192.158.1.38` in the packet diagram is outside that block. [Private IPv4 address ranges](https://www.rfc-editor.org/rfc/rfc1918.html)
 
-In a typical home IPv4 setup, a router lets several private devices share a public-facing address using **network address translation (NAT)**. It tracks outbound connections so their replies can go to the right device. In the diagram, a laptop and a phone both pick source port 51000. The router gives each connection its own public port, so the two replies come back distinguishable. The public addresses are from blocks reserved for documentation. [Documentation address blocks](https://www.rfc-editor.org/rfc/rfc5737.html)
+In a typical home IPv4 setup, a router lets several private devices share a public-facing address using **network address translation (NAT)**. It tracks outbound connections so their replies can go to the right device. A port is the number that helps a computer direct traffic to the right program. In the diagram, a laptop and a phone both pick source port 51000. The router gives each connection its own public port, so the two replies come back distinguishable. The public addresses are from blocks reserved for documentation. [Documentation address blocks](https://www.rfc-editor.org/rfc/rfc5737.html)
 
 ```mermaid
 flowchart TB
@@ -380,12 +375,13 @@ An IP address gets traffic to a network interface. A **port** identifies a trans
 
 When a browser opens a connection to a server's port 443, the client OS usually chooses a temporary **ephemeral source port**, such as 7123 in the lesson. The responses come back to that client endpoint. The two IP addresses and two port numbers distinguish one TCP connection from another, so a server can handle many clients through the same listening port.
 
-The local Angular demo illustrates what happens when the address is correct and the port differs.
+Imagine a development server listening only on the IPv4 loopback address `127.0.0.1`, port 4200. Loopback traffic stays on your machine.
 
-1. Run the Angular development server with `ng serve`. The default server listens on port **4200** and the demo loads at `http://localhost:4200`.
-2. Open `http://127.0.0.1:4200` to reach the same server over IPv4. `localhost` denotes the current machine and can resolve to the IPv4 loopback address `127.0.0.1` or the IPv6 loopback address `::1`.
-3. Visit port **4201** while nothing is listening there. The request fails even though it targets the same machine.
-4. Starting a second Angular server on the same local address and TCP port conflicts with the first listener. The CLI can prompt for another port. Frontend and backend development servers commonly use separate local ports for the same reason. [Angular CLI serve reference](https://angular.dev/cli/serve)
+1. Open `http://127.0.0.1:4200` and the server can answer.
+2. Change only the port to `4201`. If nothing listens there, the connection fails even though the machine is the same.
+3. Try `http://localhost:4200`. The name `localhost` can resolve to `127.0.0.1` or its IPv6 counterpart `::1`. A client that tries only IPv6 would miss this IPv4-only server.
+
+The course demonstrates this with Angular's development server. In an Angular project, `ng serve` normally uses port 4200. [Angular CLI serve reference](https://angular.dev/cli/serve)
 
 ## TCP and UDP
 
@@ -493,7 +489,7 @@ sequenceDiagram
     Note over B: Connect to that address on port 443
 ```
 
-Only a resolver with an empty cache walks the whole chain. It usually knows the `.com` servers already, and a popular name is often answered straight from its cache. The browser and operating system keep their own caches too, so most lookups never leave the machine.
+The resolver can start from the closest useful answer it has cached. If it already knows the domain's authoritative servers, it can ask one directly. If it has a fresh address for the hostname, it can return that address without contacting any of the servers in the diagram.
 
 For example, the course uses `192.158.1.39` as the illustrative A record for `neetcode.io` and `142.251.211.238` as a sample answer for `google.com`. These are examples of returned addresses, which can change over time. The terminal demo runs `nslookup google.com` to show the resolver's answer. The instructor then pastes the returned IP into the browser and reaches Google in that demo. In general, a shared web server may need the original hostname to choose the site, and HTTPS certificates are usually issued for names.
 
@@ -526,7 +522,7 @@ For a web visit, the scheme determines how to communicate, DNS looks up the host
 
 ### Put the Pieces Together
 
-Type `https://neetcode.io/courses` into a browser with nothing cached. Every step of the networking module happens before the first byte of the page arrives.
+Suppose you open `https://neetcode.io/courses` with no cached answers or open connections. This example uses HTTP/1.1 over TCP. TLS (Transport Layer Security) lets the browser check the server's identity and set up an encrypted connection.
 
 ```mermaid
 sequenceDiagram
@@ -551,7 +547,11 @@ sequenceDiagram
 | Check the server's identity and agree on keys | TLS | [[#HTTPS, TLS, and the NeverSSL Demo]] |
 | Ask for the page and read the status | HTTP | [[#Requests, Responses, and Endpoints]] |
 
-A second visit skips most of this. The address is cached, an open connection can be reused, and many of the page's files come from the browser cache or a CDN. HTTP/3 runs over QUIC, which carries the TLS handshake inside its own connection setup, so a new connection needs fewer round trips. [Using TLS to secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html)
+A second visit can reuse a cached address or an open connection. A fresh browser cache entry can even save the web request. With HTTP/3, QUIC integrates the TLS handshake into its connection setup. [Using TLS to secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html)
+
+> **Try it.** The browser opens `https://api.example.com/videos/42` over a new TCP connection. Which part does DNS look up? Which port does the browser use? Who decides what `42` means?
+
+DNS looks up `api.example.com`. HTTPS supplies the default port `443`. The browser sends `/videos/42` in the HTTP request, and the app interprets `42` as the video ID.
 
 # APIs
 
@@ -586,7 +586,7 @@ In the demo, entering the `http` form of the YouTube URL ends up on the secure s
 
 ### Requests, Responses, and Endpoints
 
-On the wire, an HTTP/1.1 message is readable text: a start line, header fields, a blank line, and an optional body. The search from the walkthrough above would look roughly like this. HTTP/2 and HTTP/3 carry the same parts in a binary framing, which is why DevTools shows pseudo-headers such as `:path` there.
+Here is a simplified HTTP/1.1 version of the search exchange, shown before encryption. Each message starts with a line of text and header fields, followed by a blank line. The optional body can contain text or binary data. HTTP/2 and HTTP/3 encode the same information in binary frames. [HTTP/1.1 message format](https://www.rfc-editor.org/rfc/rfc9112.html#section-2.1)
 
 ```http
 GET /results?search_query=neetcode HTTP/1.1
@@ -596,10 +596,10 @@ Cookie: PREF=hl=en
 
 HTTP/1.1 200 OK
 Content-Type: text/html; charset=utf-8
-Content-Encoding: br
+Content-Length: 21
 Cache-Control: no-cache, no-store
 
-<!DOCTYPE html>…
+<title>Search</title>
 ```
 
 | Message Part | What It Tells the Receiver |
@@ -622,6 +622,7 @@ The usual CRUD mapping is **Create** with `POST`, **Read** with `GET`, **Update*
 | `GET` | Retrieve the current representation, such as the homepage or search results. Supply ordinary read parameters in the path or query. | **Safe** and **idempotent**. The client requests a read, and the data can still change between reads because of other activity. |
 | `POST` | Submit data for processing. Creating a resource is a common case. | The method offers no idempotence guarantee. Sending the same create-comment request twice can create two comments unless the API adds a deduplication mechanism. |
 | `PUT` | Set the target resource to the supplied representation. A new target can be created. | **Idempotent**. Setting the same email address repeatedly has the same intended effect as setting it once. |
+| `PATCH` | Apply a partial change to a resource. | Depends on the change. Setting a title to “Morning Walk” twice has the same effect as doing it once. Appending a word twice can change the title twice. [PATCH semantics](https://www.rfc-editor.org/rfc/rfc5789.html#section-2) |
 | `DELETE` | Remove the association with the targeted resource. | **Idempotent**. The first call might return `200` or `204` and a later call `404`. The intended end state is that the target is gone. |
 
 **Idempotence** describes the intended effect on the server after one or several identical requests. It leaves room for different response bodies or status codes, and for incidental effects such as logging. **Safety** describes the read-only operation the client asks for. A `GET` that creates an account breaks that contract, even if a server can be programmed that way. A `GET` body has no generally defined HTTP semantics and some implementations reject it. A search can safely put ordinary filter values in the query string. Credentials belong in the appropriate request body or authorization field over HTTPS because URLs are often stored in histories, logs, and other shared places. TLS provides in-transit protection for both the request target and the body. [HTTP methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9) · [Sensitive information in URIs](https://www.rfc-editor.org/rfc/rfc9110.html#section-17.9)
@@ -780,7 +781,7 @@ sequenceDiagram
     G-->>C: Video, comments, and each author's name and image only
 ```
 
-The REST client waits for each answer before it knows what to ask next, so the three steps cost at least three round trips, plus five user lookups unless it sends them in parallel. The GraphQL client describes the whole shape once. The server still has to load the same records, but it does so next to the data, where a lookup costs far less than a trip across the internet.
+Assume five different authors. This REST design makes **seven requests** for one video, one comment list and five authors. The client already knows video ID 42, so it can request the video and comments together. Once the comments reveal the author IDs, it can fetch all five authors in parallel. That takes two rounds of requests if the client can run them concurrently. The GraphQL design uses one client request, but the server may still perform all seven lookups.
 
 A REST API can offer purpose-built representations, sparse fieldsets, or optional expansion. Each option needs a documented server contract. Repeatedly adding view-specific endpoints can make that contract harder to maintain. GraphQL makes field selection and following relationships part of the query interface.
 
@@ -982,17 +983,21 @@ The two schemes in this lesson, `offset` and `limit` in the course's design and 
 | --- | --- | --- |
 | **Request** | `?offset=20&limit=10` | `?limit=10&cursor=TOKEN` |
 | **How the server finds the page** | Counts past the first 20 items in the sort order | Seeks to the position in the token, using an index on the sort key |
-| **The list changes between pages** | A new tweet shifts everything down one place, so the next page repeats an item. A deletion skips one | The next page starts after the last item seen, so inserts and deletions elsewhere cause no repeats or gaps |
+| **The list changes between pages** | Inserts or deletions before the offset can repeat or skip an item | Changes before a stable cursor leave its position intact. An item whose sort key changes can still cross the cursor |
 | **Jump to page 250** | Supported | Not directly. Follow the tokens in order |
-| **Cost deep in a long list** | Grows with the offset, since skipped rows are still read | Stays about the same for every page |
+| **Cost deep in a long list** | The database still has to compute skipped rows | With a matching index, the database can seek to the cursor and read the next page |
 
-Offset paging suits short lists, admin tables, and pages a user can jump between. Feeds and timelines that grow while someone scrolls usually use cursors. Either way, the sort needs a unique tie-breaker such as the ID, or two tweets with the same timestamp can swap places between requests.
+Try a newest-first feed of IDs `[5, 4, 3, 2, 1]` with two items per page. You read `[5, 4]`, then tweet 6 arrives. Skipping two items now returns `[4, 3]`, repeating 4. Asking for IDs below 4 still returns `[3, 2]`. Here IDs increase with time. If sorting by creation time, include the ID as a tie-breaker and use both values in the cursor. [PostgreSQL on ordering and offset cost](https://www.postgresql.org/docs/current/queries-limit.html)
 
 ### Stripe's Expandable Customer Field
 
 The instructor opens Stripe's **PaymentIntent** object to show how a REST API can offer control over related data. When a PaymentIntent has an associated customer, `customer` normally gives the customer's ID. A client retrieving the PaymentIntent can request `expand[]=customer`, or the equivalent `expand: ["customer"]` in an SDK, to receive the customer object at the same field. A consumer that only needs the identifier asks for the default representation. Expansion covers relationships the API explicitly declares as expandable. It can reduce another round trip and is one way a REST API can address the over-fetching and under-fetching trade-off. [Stripe PaymentIntent fields](https://docs.stripe.com/api/payment_intents/object) · [Stripe expansion guide](https://docs.stripe.com/expand)
 
 The lesson points to public API references as examples to study. Compare how they describe operations, resource identifiers, input placement, optional fields, response examples, and errors. The design priorities are clear endpoints, backward compatibility, and bounded, documented pagination. [Reddit API](https://www.reddit.com/dev/api/) · [Instagram API](https://developers.facebook.com/docs/instagram-platform/) · [Facebook developer docs](https://developers.facebook.com/docs/) · [Stripe API](https://docs.stripe.com/api)
+
+> **Try it.** You send `GET /videos/42` to fetch the title and `POST /videos/42/comments` to publish “Great walk!” Both responses time out. Which request could create a duplicate on retry?
+
+You can repeat the read. The comment might already be saved, so a second `POST` could create another copy. If the API supports [[#Create a Tweet and Add Replies|idempotency keys]], send the same key on the original post and every retry of that comment.
 
 # Caching Basics
 
@@ -1153,7 +1158,7 @@ assert cache.put("D", "tweet D") == "B"  # So B, not A, is evicted.
 assert cache.keys() == ["C", "A", "D"] and cache.get("B") is None
 ```
 
-Delete the `move_to_end()` call in `get()` and the same calls evict A instead, which is FIFO. A read no longer changes the order, so the cache only remembers insertion. An interviewer may ask for the list without `OrderedDict`. The structure is the same, and sentinel head and tail nodes spare every insertion and removal from special-casing an empty list.
+Remove the `move_to_end()` call in `get()` and the example evicts A. This matches FIFO for these calls. Updating an existing key with `put()` would still move it to the end.
 
 ## CDNs
 
@@ -1239,7 +1244,9 @@ An authenticated feed can contain different records for each viewer even when th
 
 Static resources are straightforward to distribute, and current CDNs also forward dynamic requests and offer edge compute. CloudFront Functions run lightweight JavaScript at the edge, for example to rewrite a request using a device or country hint. A platform may generate or select a response using device type, viewer location, or time of day and cache it where doing so is safe, with a key and freshness suited to the variants. More involved application logic can still run at the origin, and services such as Lambda@Edge support additional edge workloads. Delivering a static JavaScript file for a browser to run and running code on the edge server are separate capabilities. [CloudFront edge functions](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions.html) · [CloudFront cache keys](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html)
 
-Adding more application servers can increase throughput while leaving a distant user's network path to the application much the same. A CDN puts reusable content closer to that user, improving latency for edge hits and reducing the traffic the origin must handle. Many edge servers can also increase aggregate delivery throughput. In the lesson's example, a personalized feed can still depend on the application while its common scripts, pictures, and video come from geographically distributed caches.
+> **Try it.** The app caches the title of video 42 under `video:42`. Of 100 title requests, 95 hit this cache. Each miss makes one database query. How many queries reach the database? What if the creator renames the video?
+
+Five queries reach the database. After saving the new title, the app can invalidate `video:42` so the next miss fetches the update. If a CDN also cached the title response, that separate copy could still show the old title until it expires or is invalidated.
 
 # Proxies
 
@@ -1293,6 +1300,8 @@ flowchart TB
     X --> DB
 ```
 
+For the examples below, assume C has recovered and all three servers are healthy.
+
 | Selection Strategy | Walkthrough | When It Works Well |
 | --- | --- | --- |
 | **Round robin** | In order, the five arrivals labeled 6, 7, 8, 9, and 10 go to A, B, C, A, and B. The next arrival goes to C. The labels stand for client IPs, but position in the cycle determines the destination. | Backends have comparable capacity and the requests cost roughly the same. Equal request counts can still leave unequal work in progress. |
@@ -1339,7 +1348,7 @@ The lesson points to Google's **Maglev** paper for a distributed software load b
 
 ### Modulo Routing and Cache Affinity
 
-Pick a **routing key**, hash it to an integer, and take the remainder modulo the number of backends. Use the result as an index in a stable, ordered backend list. To keep the arithmetic visible, the lesson treats simplified IP labels as the hash results. With three backends numbered 0, 1, and 2, `6 % 3 = 0`, `7 % 3 = 1`, and `8 % 3 = 2`. Repeated requests with key 6 go to server 0 while the hash function, backend order, and count stay the same. An approximately uniform key hash can distribute distinct keys evenly. Traffic volume also depends on how frequently each key is requested.
+Pick a **routing key**, such as a video ID. A hash function turns the key into a number and gives the same result each time for the same input. The modulo operator (`%`) gives the remainder after division by the number of backends. Use the result as an index in a stable, ordered backend list. To keep the arithmetic visible, the lesson treats simplified IP labels as the hash results. With three backends numbered 0, 1, and 2, `6 % 3 = 0`, `7 % 3 = 1`, and `8 % 3 = 2`. Repeated requests with key 6 go to server 0 while the hash function, backend order, and count stay the same. An approximately uniform key hash can distribute distinct keys evenly. Traffic volume also depends on how frequently each key is requested.
 
 Suppose every API replica has its own Redis cache. The first request for key 6 misses, and server 0 fetches or computes the data and caches it. The next request for 6 can reach that warm copy. Round robin may send the next request to another replica, which does the work again and can fill its own cache with duplicate data. If all replicas use one shared cache, they can reuse that entry from any backend. A local cache can be disposable while the API remains stateless for correctness. The benefit here is faster repeat access through **cache affinity**.
 
@@ -1453,6 +1462,10 @@ With three nodes, cache-c owned 3,218 of the 10,000 keys, and removing it moved 
 
 **Rendezvous hashing**, also called **highest random weight hashing**, provides the same kind of stable affinity without a ring. Compute a deterministic score for each pair of request key and eligible node ID, then choose the node with the highest score. Adding a node changes the assignments only for keys it wins. Removing a node changes its old keys to their next-highest scoring survivor. The straightforward lookup scores all nodes, while a ring with sorted tokens can use binary search. [Thaler and Ravishankar's original rendezvous hashing paper](https://www.cs.kent.edu/~javed/DL/web/p1-thaler.pdf)
 
+> **Try it.** Three app servers each have a local cache. Server B holds the only cached copy of video 42's title. B fails. What happens when a new request reaches A? Would consistent hashing save the lookup?
+
+A misses and reads the saved title from the database. Consistent hashing limits how many *other* keys change servers. It cannot recover the copy that B held.
+
 # Storage
 
 ## SQL
@@ -1461,7 +1474,9 @@ With three nodes, cache-c owned 3,218 of the 10,000 keys, and removing it moved 
 
 ### B+ Trees and Indexes
 
-A **B+ tree** is a balanced search tree with high fan-out. An internal node with *m* children uses *m* − 1 separators to route a search. With many children per page, a lookup can descend through fewer levels and visit fewer pages than a binary tree with the same number of entries. Internal nodes hold separators and child pointers. Leaf nodes hold the data entries in key order, and links between leaves let a range scan continue without descending from the root again. A classical B-tree can also keep records or record pointers in internal nodes. [Douglas Comer's B-tree and B+ tree descriptions](https://khoury.northeastern.edu/home/pandey/courses/cs7270/fall25/papers/trees/p121-comer.pdf#page=10)
+If you need the title of video 42, you could check every row until you find it. An **index** gives the database a shortcut from a search key, such as the video ID, to the matching data. A **B+ tree** is one way to build that shortcut. The database reads the tree in blocks called **pages**.
+
+Each branch can lead to many children. This is called high fan-out. An internal node with *m* children uses *m* − 1 separators to route a search. With many children per page, a lookup can descend through fewer levels and visit fewer pages than a binary tree with the same number of entries. Internal nodes hold separators and child pointers. Leaf nodes hold the data entries in key order, and links between leaves let a range scan continue without descending from the root again. A classical B-tree can also keep records or record pointers in internal nodes. [Douglas Comer's B-tree and B+ tree descriptions](https://khoury.northeastern.edu/home/pandey/courses/cs7270/fall25/papers/trees/p121-comer.pdf#page=10)
 
 ```mermaid
 flowchart TD
@@ -1490,6 +1505,14 @@ CREATE TABLE homes (
     phone_number varchar(32) PRIMARY KEY REFERENCES people (phone_number),
     address varchar(255) NOT NULL
 );
+
+INSERT INTO people (phone_number, name) VALUES
+    ('123-456-7890', 'Alice'),
+    ('123-456-7891', 'Bob');
+
+INSERT INTO homes (phone_number, address) VALUES
+    ('123-456-7890', '134 Vine St'),
+    ('123-456-7891', '1933 Ingram Road');
 
 SELECT p.name, h.address
 FROM people AS p
@@ -1522,7 +1545,7 @@ A **transaction** groups operations into a unit. For example, `BEGIN`, two balan
 | **Isolation** | Concurrent operations observe results according to the chosen isolation level. At **Serializable**, committed outcomes match some serial order, even when work overlaps. Lower levels can allow other anomalies while still preventing dirty reads. |
 | **Durability** | Once a durable commit is acknowledged, the two balance changes survive a crash within the database's durability guarantees. Until commit, the application has no durable transfer to rely on. |
 
-The isolation walkthrough adds a separate $200 deposit to Alice. If it reads the transfer's uncommitted $500 balance, writes $700, and commits, it has depended on a **dirty read**. If the transfer aborts, the correct result for the deposit alone is $1,200 for Alice and $500 for Bob. If both transactions succeed, Alice ends with $700 and Bob with $1,000 in either serial order for these updates. A database can prevent the dirty read through visibility rules that expose committed versions, and conflicting writes may wait or require a retry. PostgreSQL's default **Read Committed** prevents dirty reads while still allowing, for example, a **nonrepeatable read**, where a second read sees a committed change, or a **phantom**, where running a predicate again returns a changed set of rows. Those are distinct from full serializability. [PostgreSQL isolation levels and anomalies](https://www.postgresql.org/docs/current/transaction-iso.html)
+Now suppose a separate transaction wants to deposit $200 into Alice's account. Imagine a database that allows a **dirty read**, where one transaction sees another's uncommitted change. The deposit reads $500 and calculates a new balance of $700. Before it saves that number, the transfer rolls back. What should Alice have after the deposit?
 
 ```mermaid
 sequenceDiagram
@@ -1532,12 +1555,14 @@ sequenceDiagram
     T1->>DB: BEGIN, set Alice to 500, not yet committed
     T2->>DB: Read Alice's balance
     DB-->>T2: 500, an uncommitted value
-    T2->>DB: Set Alice to 700 and COMMIT
-    T1->>DB: ROLLBACK
-    Note over DB: Alice keeps 700, but the right balance is 1,200
+    T1->>DB: ROLLBACK restores Alice to 1,000
+    T2->>DB: Save the calculated 700 and COMMIT
+    Note over DB: Alice has 700 instead of 1,200
 ```
 
-The diagram shows what a database that allowed dirty reads could do. Each isolation level rules out more of these anomalies, at the cost of more waiting or more transactions that must retry. A **serialization anomaly** is a result that no serial order of the same transactions could have produced.
+Only the deposit succeeded, so Alice should have $1,000 + $200 = **$1,200**. The deposit used a balance that never became final. If both transactions had succeeded, $700 would have been correct.
+
+PostgreSQL's default **Read Committed** prevents dirty reads. A **nonrepeatable read** can still occur when a second read sees a committed change to a row. A **phantom** occurs when repeating a search returns a different set of matching rows. A **serialization anomaly** is a result that no serial order of the same transactions could have produced. [PostgreSQL isolation levels and anomalies](https://www.postgresql.org/docs/current/transaction-iso.html)
 
 | Isolation level | Dirty read | Nonrepeatable read | Phantom read | Serialization anomaly |
 | --- | --- | --- | --- | --- |
@@ -1575,7 +1600,7 @@ Graph data can also live in relational tables. For example, people, addresses, a
 
 ### Follow a Write Through the Replicas
 
-Consider one leader and two followers, all holding the same logical data. The application sends a write to the leader and can direct a read to an eligible node. The diagram follows one new follower through both acknowledgement paths, with node 1 as the leader and node 2 as a follower.
+Suppose a profile shows 10 followers. Someone follows the account, raising the count to 11. Node 1 is the database **leader** that accepts the write. Node 2 is a **replica** that copies changes from the leader. When should the leader tell the writer that the update succeeded? Watch where the `OK` falls in each sequence.
 
 ```mermaid
 sequenceDiagram
@@ -1583,13 +1608,13 @@ sequenceDiagram
     participant N1 as Node 1, leader
     participant N2 as Node 2, follower
     participant R as Reader
-    alt Eventual consistency
+    alt Reply early
         W->>N1: Follow, count 10 becomes 11
         N1-->>W: OK
         R->>N2: Read the count
         N2-->>R: 10, stale
         N1->>N2: Replicate 11 shortly after
-    else Strict consistency
+    else Wait for node 2 to apply
         W->>N1: Follow, count 10 becomes 11
         N1->>N2: Replicate 11
         N2-->>N1: Applied
@@ -1601,8 +1626,8 @@ sequenceDiagram
 
 | Path | Message Order | What a Reader Can Observe |
 | --- | --- | --- |
-| **Eventual consistency** | The client writes to node 1. Node 1 acknowledges the write before node 2 is required to receive or apply it. Node 2 catches up afterward. | A request to a lagging follower can see the previous follower count after the leader has accepted a new follow. More replicas can serve timeline and profile reads. The single leader still receives every write. |
-| **Strict consistency** | Node 1 copies the change to node 2 and waits for an acknowledgement before replying to the client. | The diagram assumes the replica has applied the change before it acknowledges and is eligible to serve the later read. Waiting for a particular acknowledgement is one component of the guarantee. Read routing, apply state, and failover determine what clients can observe. |
+| **Reply early** | Node 1 replies without waiting for node 2 to apply the change. | The write can finish sooner. A reader on node 2 may still see 10 until the replica catches up. |
+| **Wait for node 2 to apply the change** | Node 2 applies the change and confirms it before node 1 replies. | A subsequent fresh read on node 2 sees 11 in this example. The writer waits longer. Another replica could still be behind. |
 
 This architecture works for both relational and nonrelational systems. An acknowledgement that the log arrived or was flushed can precede replay of that log. A guarantee such as **read your writes** can instead route a particular read to the leader or wait for an eligible replica to reach the needed position. In PostgreSQL, `remote_apply` waits until the configured synchronous standbys have replayed the commit and it is visible to their queries. [PostgreSQL synchronous commit modes](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT)
 
@@ -1766,7 +1791,9 @@ sequenceDiagram
 
 The app server handles a few small requests and never carries the video itself. Uploads can use the same idea in reverse, with a presigned `PUT` that lets the client send the file straight to the bucket.
 
-In a storage design, choose the database around the records and operations you need to query, then decide whether those records need copies, separate owners, or both. For large payloads that are normally retrieved by identifier, an object store can carry the bytes while the database handles the searchable catalogue.
+> **Try it.** The creator renames video 42. The leader confirms the edit, but the creator still sees “Morning Walk.” All caches are bypassed. How could that happen? Would moving the video file help?
+
+A read replica may still have the old title. For the creator's next read, ask the leader or wait for a replica to apply the edit. The title is in the catalogue, so the video bytes can stay where they are.
 
 # Big Data
 
@@ -1951,7 +1978,7 @@ result = dict(
 assert result == {"Advanced": 1, "Algorithms": 2, "Data": 1, "Design": 2, "System": 1}
 ```
 
-In a real cluster each map task runs on a different machine, the shuffle crosses the network, and each reducer writes its own output file. The functions stay this small, and the framework supplies the rest.
+In a cluster, one worker can run many map tasks. The shuffle moves data over the network when a reducer needs output from another machine. Each reducer typically writes its own output file.
 
 ### Coordination, Recovery, and Scaling
 
@@ -1966,3 +1993,28 @@ Three equally fast workers with equally sized splits can ideally finish the para
 Classic MapReduce fits scans, per-record transforms, and aggregations expressible as grouping by a key. A more complex pipeline can chain jobs by using one job's output as the next job's input. That adds job startup and typically materializes intermediate output in storage at each boundary. It can be costly for multi-step or iterative computations. Google publicly documented one concrete shift away from batch execution when it adopted Percolator to update its web search index incrementally. Hadoop continues to document MapReduce as a supported execution engine. [Hadoop MapReduce tutorial, job control](https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html) · [Google's Percolator paper](https://research.google/pubs/large-scale-incremental-processing-using-distributed-transactions-and-notifications/)
 
 Apache Spark is a general distributed engine for batch and streaming workloads. It can run on Hadoop YARN and read HDFS, so a Spark application can use Hadoop's resource management and storage while using Spark's execution engine. Spark Structured Streaming provides micro-batch execution by default and also offers continuous execution modes with support that depends on the query and version. Apache Flink is another distributed engine and can process bounded datasets as well as long-running, stateful streams. In a design discussion, start with whether the data is bounded, when results must be available, and where records need to move between workers. [Apache Spark FAQ](https://spark.apache.org/faq.html) · [Apache Spark Structured Streaming](https://spark.apache.org/docs/latest/streaming/index.html) · [Apache Flink architecture](https://flink.apache.org/what-is-flink/flink-architecture/)
+
+## Trace a Video Request
+
+> **Try it.** Draw the three boxes from [[#Study Approach]] from memory. Now the same public video gets thousands of requests for its title, its file is too large to send through the app efficiently, and the creator wants a daily count of playback starts. What would you add for each requirement?
+
+Here is one possible design. Follow the three numbered arrows separately.
+
+```mermaid
+flowchart TB
+    B["Browser"] -->|"1. Ask for the title"| LB["Load balancer"]
+    LB --> A["App servers"]
+    A -->|"Look up video 42"| C[("Title cache")]
+    A -->|"On a miss"| D[("Catalogue database")]
+    B -->|"2. Fetch video bytes"| E["CDN edge"]
+    E -->|"On a miss"| O[("Object storage")]
+    B -->|"3. Report playback start"| T["Analytics API"]
+    T -->|"Publish event"| Q["Message queue"]
+    Q --> W["Worker records starts"]
+```
+
+1. **Read the title.** A load balancer picks an app server. On a cache miss the server reads the catalogue, fills the cache and returns the title. A later hit skips the database.
+2. **Play the video.** The browser uses the public video URL to fetch bytes from the CDN. A nearby edge can serve many viewers after fetching the file from object storage.
+3. **Count starts.** When playback begins, the browser reports a start with a unique event ID. A worker records each ID once, even if the queue delivers it twice. A daily job can group those records by video ID and count them.
+
+**One last check.** The worker stops for ten minutes while the queue keeps accepting events. What does the viewer notice? Playback can continue. The count may lag until the worker catches up. If you can explain why, you're ready for System Design Fundamentals on the [high-level course list](https://souravas.com/systemdesign/#high-level).
