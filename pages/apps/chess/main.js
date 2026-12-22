@@ -46,6 +46,10 @@ try {
   if (saved?.user === CHESS_COM) data = saved;
 } catch {}
 
+// Until the first answers are in, whatever has no number yet keeps the
+// dash and the room index.html gives it, so nothing moves when they come.
+let settled = false;
+
 function save() {
   try {
     localStorage.setItem(STORE, JSON.stringify({ ...data, user: CHESS_COM }));
@@ -73,6 +77,7 @@ for (const button of document.querySelectorAll("[data-days]")) {
 
 function renderRatings() {
   const { rapid, best, bestAt, blitz, bullet, puzzles } = data.stats ?? {};
+  if (rapid == null && !settled) return;
   document.querySelector(".goal").classList.toggle("no-rating", rapid == null);
   $("rapid").textContent = rapid ?? "—";
   $("to-go").textContent = rapid == null ? "" : rapid < GOAL ? `${GOAL - rapid} to ${GOAL}` : `${GOAL} reached`;
@@ -89,6 +94,7 @@ function renderRatings() {
     const title = perf.provisional ? `Provisional, after ${perf.games} games` : `${perf.games} games`;
     others.push([`Lichess ${perf.name.toLowerCase()}`, `${perf.rating}${perf.provisional ? "?" : ""}`, title]);
   }
+  if (!data.lichess && !settled) others.push(["Lichess rapid", "—"]);
   $("others").replaceChildren(...others.map(([label, value, title]) => {
     const item = document.createElement("div");
     const term = document.createElement("dt");
@@ -113,8 +119,10 @@ function renderTrend() {
   const chart = $("trend");
   const caption = $("trend-caption");
   const games = recent();
+  if (!games.length && !settled) return;
   const slider = $("inspect");
   slider.hidden = games.length < 2;
+  slider.disabled = false;
   chart.classList.toggle("no-games", !games.length);
   $("outcomes").replaceChildren();
   $("scorecard").replaceChildren();
@@ -184,7 +192,7 @@ function render() {
 
 async function refresh() {
   $("status").classList.add("loading");
-  $("status").textContent = data.at ? "Updating saved ratings…" : "Loading ratings…";
+  $("status").textContent = data.at ? "Updating…" : "Loading…";
   $("retry").hidden = true;
   const lichess = getJson(`https://lichess.org/api/user/${LICHESS}`).then(lichessPerfs).catch(() => null);
   let answered = true;
@@ -220,6 +228,7 @@ async function refresh() {
   $("puzzle").hidden = !navigator.onLine || (!answered && !perfs);
   $("reload-board").textContent = $("puzzle").hidden ? "Try board" : "Reload board";
   save();
+  settled = true;
   render();
   const warnings = [];
   if (!answered) warnings.push(data.at ? "Chess.com unavailable · saved " + stamp.format(data.at) : "Chess.com unavailable.");

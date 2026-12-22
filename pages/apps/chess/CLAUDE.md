@@ -14,3 +14,5 @@
 Chart windows use 7 days, 30 days or the most recent 100 games. Fetch monthly archives sequentially until both windows are covered, up to the existing four-month limit. The slider and pointer inspect individual games. The external puzzle has a separate reload and direct link.
 
 The scorecard and outcome strip use the same tally as the active chart window. Hide periods while there are no archives and preserve saved stats during a failed refresh.
+
+index.html holds the finished layout, with a dash for each number, and nothing is hidden or removed before the first answers are in (`settled` in main.js), so the page does not move while it loads. Loading shows in the corner of the first card for the same reason. A number added to the page needs its dash in index.html.

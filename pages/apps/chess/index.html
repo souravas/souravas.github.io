@@ -31,7 +31,8 @@
 
     <div class="board">
       <div class="main-col">
-        <!-- The accounts and the goal: main.js reads all three here. -->
+        <!-- The accounts and the goal: main.js reads all three here. The
+             dashes hold the numbers' places until it has them. -->
         <section class="goal" aria-labelledby="goal-title" data-chesscom="sourav_as" data-lichess="souravas" data-goal="1000">
           <h2 class="label" id="goal-title">Rapid on <a href="https://www.chess.com/member/sourav_as">Chess.com</a></h2>
           <p class="headline">
@@ -39,7 +40,7 @@
             <span class="to-go" id="to-go"></span>
           </p>
           <p class="best" id="best"></p>
-          <progress id="goal-meter" aria-label="Rapid goal" hidden></progress>
+          <progress id="goal-meter" aria-label="Rapid goal" max="1000" value="0"></progress>
           <div class="periods" role="group" aria-label="Recent games">
             <button class="tool" data-days="7">7 days</button>
             <button class="tool" data-days="30">30 days</button>
@@ -47,19 +48,28 @@
           </div>
           <figure class="trend">
             <svg id="trend" role="img" aria-label="Rapid rating by game"></svg>
-            <input type="range" id="inspect" min="0" aria-label="Inspect game" hidden>
+            <input type="range" id="inspect" min="0" aria-label="Inspect game" disabled>
             <output for="inspect" id="game"></output>
-            <dl class="scorecard" id="scorecard"></dl>
-            <div id="outcomes" aria-hidden="true"></div>
-            <figcaption id="trend-caption"></figcaption>
+            <dl class="scorecard" id="scorecard">
+              <div><dt>Wins</dt><dd>—</dd></div>
+              <div><dt>Losses</dt><dd>—</dd></div>
+              <div><dt>Draws</dt><dd>—</dd></div>
+            </dl>
+            <div id="outcomes" aria-hidden="true"><span></span></div>
+            <figcaption id="trend-caption">&nbsp;</figcaption>
           </figure>
-          <p class="status" id="status" role="status">Updating ratings…</p>
+          <p class="status loading" id="status" role="status">Loading…</p>
           <button class="tool" id="retry" hidden>Retry</button>
         </section>
 
-        <section class="others" id="others-section" aria-labelledby="others-title" hidden>
+        <section class="others" id="others-section" aria-labelledby="others-title">
           <h2 class="label" id="others-title">And the rest</h2>
-          <dl class="ratings" id="others"></dl>
+          <dl class="ratings" id="others">
+            <div><dt>Blitz</dt><dd>—</dd></div>
+            <div><dt>Bullet</dt><dd>—</dd></div>
+            <div><dt>Puzzles, best</dt><dd>—</dd></div>
+            <div><dt>Lichess rapid</dt><dd>—</dd></div>
+          </dl>
         </section>
 
         <nav class="play" aria-label="Play">

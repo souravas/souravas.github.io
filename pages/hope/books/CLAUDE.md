@@ -14,3 +14,5 @@
 - /social, the hub of the social-skills books, gave way to /books and its categories on 6 December 2026.
 
 Index is the default. `library-layout` remembers Shelf. Recently added is a sort over the full catalog using Git addition order (omitted when history is absent). The sticky toolbar opens a sort and filter dialog. Removable chips reflect the URL, and the Index clamps descriptions to two lines while keeping the full text searchable. Shelf badges and meters use the same progress as Continue. Keep each cover design in sync across shelf.js, index.html and style.css.
+
+In the catalog a book's title is its link, stretched over the row (`.book h3 a::after`), so a screen reader hears the title alone rather than the whole row.

@@ -126,17 +126,17 @@ function cover({ slug, title, author }, small = false) {
 function row(book, rank) {
   const { title, author, year, time, minutes, summary, topics, category, slug } = book
   return `<li data-rank="${rank}" data-category="${category}" data-minutes="${minutes}" data-topics="${escapeHtml(topics)}">
-    <a class="book" href="/books/${slug}/" aria-label="${escapeHtml(title)} by ${escapeHtml(author)}">
+    <div class="book">
       ${cover(book, true)}
       <div>
-        <h3>${escapeHtml(title)}</h3>
+        <h3><a href="/books/${slug}/">${escapeHtml(title)}</a></h3>
         <p class="byline">${escapeHtml(author)} · ${year}</p>
         <p class="summary">${escapeHtml(summary)}</p>
       </div>
       <span class="category">${categoryName(category)}</span>
       <span class="duration">${time}</span>
       <span class="progress"></span>
-    </a>
+    </div>
   </li>`
 }
 

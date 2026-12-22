@@ -75,11 +75,10 @@ test("the library lists every title, with category counts, chapter keywords and 
   const html = renderShelf(books, [books[1]]);
   assert.match(html, /<option value="personal-finance">Personal Finance \(1\)<\/option>/);
   assert.match(html, /data-minutes="120" data-topics="What &quot;counts&quot;\?"/);
-  assert.match(html, /<h3>Me &amp; You<\/h3>/);
-  assert.match(html, /class="book" href="\/books\/talk\/"/);
+  assert.match(html, /<h3><a href="\/books\/me-and-you\/">Me &amp; You<\/a><\/h3>/);
+  assert.match(html, /<h3><a href="\/books\/talk\/">Talk<\/a><\/h3>/);
   assert.match(html, /Alison Wood Brooks · 2025/);
   assert.match(html, /class="duration">3½ hours/);
-  assert.match(html, /aria-label="Talk by Alison Wood Brooks"/);
   assert.match(html, /data-rank="0" data-category="social"/);
   assert.match(html, /option value="recent"/);
   assert.doesNotMatch(renderShelf(books), /option value="recent"/);

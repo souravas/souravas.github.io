@@ -299,7 +299,7 @@ function historyView() {
     item.textContent = day + ' · ' + count + (count === 1 ? ' session · ' : ' sessions · ') + hours(minutes[day])
     return item
   }))
-  if (!days.length) log.textContent = 'Finish a focus session to start your history.'
+  if (!days.length) log.append(Object.assign(document.createElement('li'), { textContent: 'Finish a focus session to start your history.' }))
 }
 
 const settle = () => {

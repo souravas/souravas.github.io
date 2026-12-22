@@ -13,6 +13,8 @@
    in lesson order, and the review lets NEW_PER_DAY of them in a day,
    so a long lesson trickles in rather than landing all at once. */
 
+import { LAST_LESSON } from "./lessons.js";
+
 const KEY = "kannada";
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];
 const TOP = INTERVALS.length - 1;
@@ -152,7 +154,7 @@ export function enter(cards) {
    days anything was done (for the streak), and which view was last
    open. */
 
-export const LAST_LESSON = 89;
+export { LAST_LESSON };
 
 export const currentLesson = () => Math.min(state.lesson ?? 1, LAST_LESSON + 1);
 export const doneLessons = () => state.done ?? {};

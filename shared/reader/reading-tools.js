@@ -292,7 +292,7 @@ export function trackReading(place, atEnd) {
     $("next-doc").disabled = !next;
     $("chapter-info").textContent = code ? "Sections" : "Chapters";
     $("chapter-info").removeAttribute("title");
-    $("chapter-info").setAttribute("aria-label", "Open sections");
+    $("chapter-info").setAttribute("aria-label", `${$("chapter-info").textContent}, open the list`);
     return;
   }
   const box = chapter.getBoundingClientRect();
@@ -304,8 +304,8 @@ export function trackReading(place, atEnd) {
   if (text !== info.textContent) info.textContent = text;
   info.title = label(chapter);
   const unit = code ? "Section" : "Chapter";
-  const remaining = left ? ", " + left + " minutes left" : "";
-  info.setAttribute("aria-label", `${unit} ${index + 1} of ${stops.length}, ${info.title}, ${percent}% read${remaining}. Open sections`);
+  // The name holds the words on the button, for speaking to it.
+  info.setAttribute("aria-label", `${unit} ${text}, ${info.title}, ${percent}% read. Open sections`);
   info.style.setProperty("--portion", (fraction * 100) + "%");
 }
 document.addEventListener("selectionchange", () => {

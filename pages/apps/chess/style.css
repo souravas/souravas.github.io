@@ -27,6 +27,10 @@
   min-width: 0;
 }
 
+.goal {
+  position: relative;
+}
+
 .goal:not(.no-rating) {
   border-top: 3px solid var(--accent);
 }
@@ -164,8 +168,16 @@
   color: var(--body);
 }
 
+/* In the corner, where coming and going moves nothing. */
 #status.loading {
+  position: absolute;
+  top: clamp(14px, 2vw, 24px);
+  right: clamp(14px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  background: none;
   color: var(--accent);
+  line-height: 22px;
 }
 
 /* ---------- The other ratings ----------
@@ -355,6 +367,8 @@
 
 #game {
   display: block;
+  min-height: 1.4em;
+  line-height: 1.4;
   font-size: 15px;
   color: var(--text);
   font-variant-numeric: tabular-nums;

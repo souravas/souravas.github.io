@@ -6,3 +6,5 @@
 .week span { display:block; height:36px; margin:4px 0; border-radius:5px;
   background:linear-gradient(to top,var(--accent) var(--fill),var(--line) var(--fill)); }
 .week li:last-child { color:var(--accent); font-weight:650; }
+/* The room its days will take, before week.js adds them. */
+.week:empty { min-height:83px; }

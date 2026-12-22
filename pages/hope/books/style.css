@@ -342,7 +342,10 @@ main h2 {
   border-top: 1px solid var(--rule);
 }
 
+/* The title is the link, stretched over its row or its cover. */
 .book {
+  position: relative;
+  isolation: isolate;
   display: grid;
   overflow-wrap: anywhere;
   grid-template-columns: 3.3rem 1fr 8rem 5rem 5.2rem;
@@ -371,8 +374,25 @@ main h3 {
 }
 
 main a:hover h3,
+.book:hover h3,
 .progress {
   color: var(--accent);
+}
+
+.book h3 a::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.book h3 a:focus-visible {
+  outline: none;
+}
+
+.book:has(a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .byline {

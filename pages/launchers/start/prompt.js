@@ -182,7 +182,7 @@ import { openTabs, visitCandidate } from "./launch.js";
     glyph.setAttribute("aria-hidden", "true");
     glyph.textContent = { Daily: "☀", Misc: "✦" }[title];
     button.textContent = "Open " + hrefs.length + " tabs ↗";
-    button.setAttribute("aria-label", "Open all " + hrefs.length + " tabs in " + title);
+    button.setAttribute("aria-label", "Open " + hrefs.length + " tabs in " + title);
     button.addEventListener("click", () => openAll(hrefs));
     heading.prepend(glyph);
     heading.append(button);

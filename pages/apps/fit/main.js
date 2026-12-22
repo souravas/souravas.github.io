@@ -30,8 +30,9 @@ function showSets() {
     expander.hidden = !toggle.checked || all;
     expander.setAttribute("aria-expanded", String(open));
     const count = sets[box.name]?.filter(Boolean).length || 0;
-    expander.textContent = (count ? count + "/" + buttons.length : "") + (open ? " ⌃" : " ⌄");
-    expander.setAttribute("aria-label", li.querySelector("label span").textContent + ", " + count + " of " + buttons.length + " sets");
+    const progress = count + "/" + buttons.length;
+    expander.textContent = count ? progress : "";
+    expander.setAttribute("aria-label", li.querySelector("label span").textContent + ", " + progress + " sets");
     li.classList.toggle("active", open && !all);
     li.querySelector(".set-row").hidden = !open;
   }

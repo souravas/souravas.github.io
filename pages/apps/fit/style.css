@@ -17,6 +17,7 @@ h2 {
 }
 
 .workout-heading {
+  min-height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -341,6 +342,14 @@ h2 {
   border: 0;
   color: var(--accent);
   background: none;
+}
+
+.expand-sets::after {
+  content: ' ⌄' / '';
+}
+
+.expand-sets[aria-expanded='true']::after {
+  content: ' ⌃' / '';
 }
 
 .expand-sets:hover {

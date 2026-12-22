@@ -1,11 +1,11 @@
 import "../../../shared/appearance/theme-dialog.js";
+import { readSettings } from "../../../shared/appearance/appearance.js";
 import { initProgressResets } from "../../../shared/reader/reading-progress.js";
+import { LAST_LESSON } from "../kannada/lessons.js";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js", { scope: "/hope" }).catch(() => {});
 }
-
-import { readSettings } from "../../../shared/appearance/appearance.js";
 
 function dashboard() {
   const entries = Object.entries(readSettings("learn-reading")).filter(([, item]) => Number.isFinite(item?.percent));
@@ -18,7 +18,7 @@ function dashboard() {
     const places = entries.filter(([url]) => url.startsWith("/" + path + "/"));
     const done = places.filter(([, p]) => p.percent >= 100).length;
     inProgress += places.length - done;
-    meta.textContent = path === "kannada" ? (lessons ? lessons + " of 89 lessons complete" : "")
+    meta.textContent = path === "kannada" ? (lessons ? lessons + " of " + LAST_LESSON + " lessons complete" : "")
       : places.length ? (places.length - done) + " in progress · " + done + " finished" : "";
     link.append(meta);
   }

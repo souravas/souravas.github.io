@@ -18,7 +18,6 @@ const books = [...document.querySelectorAll("#results li")].map((row) => ({
   category: row.dataset.category,
   minutes: Number(row.dataset.minutes),
   rank: Number(row.dataset.rank),
-  name: row.querySelector("a").getAttribute("aria-label"),
   author: normalize(row.querySelector(".byline").textContent),
   text: normalize(row.textContent + " " + row.dataset.topics),
 }));
@@ -101,9 +100,7 @@ function refresh() {
   for (const book of books) {
     book.percent = Math.min(100, Number(saved?.[book.path]?.percent) || 0);
     book.row.querySelector(".progress").textContent = book.label;
-    const link = book.row.querySelector("a");
-    link.setAttribute("aria-label", [book.name, book.label].filter(Boolean).join(" · "));
-    const cover = link.querySelector(".cover");
+    const cover = book.row.querySelector(".cover");
     cover.style.setProperty("--read", book.percent + "%");
     cover.dataset.badge = book.percent >= 100 ? "✓ Finished" : book.percent ? book.percent + "%" : "";
   }
@@ -116,7 +113,8 @@ function refresh() {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = book.path;
-    const title = book.row.querySelector("h3").cloneNode(true);
+    const title = document.createElement("h3");
+    title.textContent = book.row.querySelector("h3").textContent;
     const detail = document.createElement("p");
     detail.textContent = [book.label, place.section].filter(Boolean).join(" · ");
     const bar = document.createElement("progress");
@@ -137,7 +135,7 @@ if (books.length) {
   const toolbar = document.querySelector(".catalog-tools");
   results.addEventListener("focusin", ({ target }) => {
     if (getComputedStyle(toolbar).position !== "sticky") return;
-    const top = target.getBoundingClientRect().top;
+    const top = target.closest("li").getBoundingClientRect().top;
     const inset = toolbar.getBoundingClientRect().height + 6;
     if (top < inset) window.scrollBy(0, top - inset);
   });

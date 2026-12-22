@@ -42,10 +42,33 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Instrument Serif is a narrow face, so a title in plain Georgia can
-   take another line and jump when the font arrives. These are v1's
-   stand-ins, local fonts scaled to its width and height; v1's
-   style.css says how they were measured. */
+/* Stand-ins, local fonts scaled to the width and height of the ones
+   above, so no line breaks elsewhere and nothing moves when those
+   arrive. Inter Tight's are Postmark's and Sunday's
+   (shared/portfolio-paper.css) and Instrument Serif's are v1's; both
+   say how they were measured. */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  font-weight: 100 500;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 95.3%;
+  ascent-override: 101.7%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 94.2%;
+  ascent-override: 102.9%;
+  descent-override: 25.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
 @font-face {
   font-family: 'Instrument Serif Fallback';
   src: local('Georgia');
@@ -93,7 +116,7 @@
   --column: 46rem;
   --side: max(16px, env(safe-area-inset-left));
   --side-end: max(16px, env(safe-area-inset-right));
-  --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Inter Tight', 'Inter Tight Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-title: 'Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Noto', Georgia, serif;
 
