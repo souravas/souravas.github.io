@@ -1,17 +1,17 @@
 ---
 name: factcheck
-description: Research one finished book summary on souravas.com/books and mark, with sources, where its claims are wrong, disputed or out of date ("Later research" and "Fact check" notes), then build, commit and push it. One book per run; with no book named, the next on the list in books.md. "status" only lists what is done and what is left. Only when Sourav runs /factcheck, optionally with part of a book's title.
+description: Research one finished book summary on souravas.com/books and mark, with sources, where its claims are wrong, disputed or out of date ("Later research" and "Fact check" notes), then build and commit it, without pushing. One book per run; with no book named, the next on the list in books.md. "status" only lists what is done and what is left. Only when Sourav runs /factcheck, optionally with part of a book's title.
 argument-hint: "[part of a book's title | status]"
 disable-model-invocation: true
 ---
 
 # /factcheck
 
-One run is one book: claim it, read its summary, research the claims most likely to be wrong or dated, add sourced notes beside them, check the build, commit and push.
+One run is one book: claim it, read its summary, research the claims most likely to be wrong or dated, add sourced notes beside them, check the build and commit.
 
 The summary stays faithful to the book. A note is a separate, labelled passage that says what the book does not, so the reader can always tell the two apart.
 
-Running this skill is Sourav's request for all of it, including the commit and the push to `main` (which deploys souravas.com). Work through it without stopping to ask, except where a step says to stop. Run every command from the repository root. Book, if given: `$ARGUMENTS`
+Running this skill is Sourav's request for all of it, including the commit on `main`. **Never push, and do not offer to**: he runs this for many books and pushes them together himself, which deploys souravas.com. Work through it without stopping to ask, except where a step says to stop. Run every command from the repository root. Book, if given: `$ARGUMENTS`
 
 | What | Where |
 |---|---|
@@ -106,26 +106,24 @@ Name only the kinds the note has.
 
 **The rest of the summary stays as it is**: never trim, reword or soften what the book says. There are two exceptions, both to be reported: a mistake of the summary's own (step 3), and an `## In practice` or plan bullet that rests only on a claim now shown to be wrong, which may go, since those lists are this site's advice.
 
-## 5. Publish
+## 5. Build and commit
 
-Runs share `dist/` and git, so one publishes at a time, this skill and `/booksummary` alike. Take the turn:
+Runs share `dist/` and git, so one does this at a time, this skill and `/booksummary` alike. Take the turn:
 
 ```powershell
 New-Item -ItemType File -Path "C:\Users\sourav\Downloads\books\Processing\.publishing" -ErrorAction Stop | Out-Null
 ```
 
-If it exists, another run is publishing: wait, trying again every minute. One over 30 minutes old (`LastWriteTime`) was left by a run that stopped: remove it and take the turn. **Always remove it when you finish or stop.**
+If it exists, another run has the turn: wait, trying again every minute. One over 30 minutes old (`LastWriteTime`) was left by a run that stopped: remove it and take the turn. **Always remove it when you finish or stop.**
 
-1. `git pull --ff-only`. If it cannot, release the turn, stop and tell Sourav.
-2. If `git status` shows this book's `note.md` already changed, someone else is editing it: release the turn, stop and say so.
-3. Put the notes, the new opening line and any corrections into `note.md`.
-4. Read `git diff` for the file: only added notes, the opening line and what step 4 allows. Check that the chapters named in the opening match where the notes are.
-5. Run `npm test` and `npm run build`, at the same time if you like. Both must pass.
-   With nothing to add, the only change is the line in books.md: skip points 2 to 5, and use the subject `Record that the <title> summary needs no fact checks`.
-6. `git add` that one file, `note.md` or books.md, never `git add -A`. Commit with a subject like `Mark later research and fact checks in the Why We Sleep summary`, and a body saying how many notes there are and the main things they correct, ending with the session's `Co-Authored-By` trailer.
-7. `git push origin main`. If it is rejected because `main` moved, `git pull --rebase origin main`, build again, and push again. Never force-push, and never `--autostash`: it would move other runs' work. If it still fails, say so in the report; the commit is safe locally.
-8. Remove `.publishing`, then the working file and the extraction folder. If you had to stop before the commit, first undo your own changes to `note.md` and keep the working file, so that `/factcheck <title>` can resume.
+1. If `git status` shows this book's `note.md` already changed, someone else is editing it: release the turn, stop and say so.
+2. Put the notes, the new opening line and any corrections into `note.md`.
+3. Read `git diff` for the file: only added notes, the opening line and what section 4 allows. Check that the chapters named in the opening match where the notes are.
+4. Run `npm test` and `npm run build`, at the same time if you like. Both must pass.
+   With nothing to add, the only change is the line in books.md: skip points 1 to 4, and use the subject `Record that the <title> summary needs no fact checks`.
+5. `git add` that one file, `note.md` or books.md, never `git add -A`. Commit with a subject like `Mark later research and fact checks in the Why We Sleep summary`, and a body saying how many notes there are and the main things they correct, ending with the session's `Co-Authored-By` trailer. Stop there: no `git pull` and no `git push`. Earlier runs' commits waiting on `main` are expected.
+6. Remove `.publishing`, then the working file and the extraction folder. If you had to stop before the commit, first undo your own changes to `note.md` and keep the working file, so that `/factcheck <title>` can resume.
 
 ## 6. Report
 
-A few lines: the book; how many notes of each kind, with the two or three that matter most in a sentence each; the claims you checked that held up, or that you could not settle; anything you corrected or removed in the summary; the commit, and whether the push went through; the page's address, live once the deploy finishes. Then run the status script again and end with how many books are left, worth doing and optional, and which is next.
+A few lines: the book; how many notes of each kind, with the two or three that matter most in a sentence each; the claims you checked that held up, or that you could not settle; anything you corrected or removed in the summary; the commit, and how many commits now wait to be pushed (`git rev-list --count origin/main..main`). Then run the status script again and end with how many books are left, worth doing and optional, and which is next.
