@@ -30,7 +30,8 @@ const PATIENCE = 3000;
 // attribute or a url(), so a bookmark whose address merely contains
 // /assets/ or /fonts/ is left alone; fetching that from this origin
 // would 404 and fail every refresh.
-const ASSET = new RegExp(`["'(](/(?:assets|fonts)/[\\w.-]+|${PAGE}[\\w.-]+\\.json)`, "g");
+// Nested routes can emit nested chunks such as /assets/code/python-<hash>.js.
+const ASSET = new RegExp(`["'(](/(?:assets|fonts)/(?:[\\w-]+/)*[\\w.-]+|${PAGE}[\\w.-]+\\.json)`, "g");
 const assetsOf = (html) => new Set(Array.from(html.matchAll(ASSET), (m) => m[1]));
 
 // Vite names /assets/ files by their content, as the build does the

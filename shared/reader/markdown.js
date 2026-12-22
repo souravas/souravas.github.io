@@ -2,7 +2,7 @@
    SOURAV — Books, Code and System Design, build-time Markdown renderer
    Turns the reference documents and the system design note into
    the pages' HTML, including Python highlighting.
-   vite.config.js imports this; the browser never loads it.
+   build/documents.js imports this; the browser never loads it.
    It reads the Markdown the documents use — headings, paragraphs,
    pipe tables, lists, blockquotes, fenced code, inline code, bold,
    italics and links.
@@ -31,7 +31,7 @@ const startsBlock = (line) =>
   HEADING.test(line) || TABLE_ROW.test(line) || ORDERED.test(line) || BULLET.test(line) ||
   QUOTE.test(line) || RULE.test(line) || FENCE.test(line)
 
-const splitRow = (row) => {
+export const splitRow = (row) => {
   let s = row.trim()
   if (s.startsWith('|')) s = s.slice(1)
   if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1)

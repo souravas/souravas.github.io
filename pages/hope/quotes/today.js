@@ -1,5 +1,5 @@
 // /quotes: the day's quote, on the page at first paint. The quotes-note
-// plugin in vite.config.js inlines this file after the page's controls,
+// plugin in build/documents.js inlines this file after the page's controls,
 // with the collection in the JSON block just before it. A module script
 // runs only once the whole page is parsed, often after the browser has
 // painted, so the quote would flash in. main.js takes over through

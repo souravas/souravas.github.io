@@ -1,16 +1,16 @@
 # /pomodoro
 
-- [main.js](main.js) runs the timer and the Settings sheet. A running timer counts down to a moment (`endsAt`) and ends on one `setTimeout` set when it starts, never chained off the display's ticks, so a throttled background tab still ends on time.
-- [timer.js](timer.js) advances expired sessions and credits focus to the local date of its deadline, even if the app opens days later. A running or paused timer keeps its duration. Other modes' durations can be set in minutes in Settings.
-- [sound.js](sound.js) makes every sound with Web Audio, with no audio files. The levels were measured in the browser: at volume 100 the alarms peak near full scale without clipping, and the start sounds at about half that; match those when adding a sound. A page can only make sound after a tap or a key press.
-- The Colours section embeds the [shared appearance picker](../../../shared/appearance/theme-picker.js). Focus and Breaks each have an accent, and the tinted background follows the active mode. A palette's two starting colours must read at 4.5:1 or better on its ground and on their own tint.
-- Keep the timer in `pomodoro` and timer preferences in `pomodoro-settings`. The [shared picker](../../../shared/appearance/CLAUDE.md) saves colours separately. The page works without storage.
-- Two tabs of the page share that storage. Each takes up what the other writes (a `storage` listener), so they show one timer, and at an end only the tab that gets the `pomodoro-alarm` lock rings; a tab that cannot make sound yet does not ask for it.
-- On a phone a timer only rings while the page is on screen: a frozen page cannot. So "Keep the screen on" defaults to on where there is no hover (a touch screen), and off elsewhere. A browser that had already saved its settings keeps what it saved.
-- main.js registers the shared [/sw.js](../../../public/sw.js) with scope `/pomodoro`: the page opens without a network, and on Android, where a page cannot construct a `Notification`, the worker shows it instead.
-- **Installable**: [public/pomodoro.webmanifest](../../../public/pomodoro.webmanifest), linked in the head, makes the page an app of its own (Brave's *Install*), standalone, with the service worker's scope `/pomodoro`. Its window's title is the page's, so it shows the countdown. Its icons are the dial on a paper tile (`public/icon-pomodoro-*.png`; the `-maskable` one fills the square, its mark inside the middle 80% that launchers may crop to). The notifications show the 192px one, not the site's favicon.
-- The page must fit without scrolling. Up to 820px of height the tighter spacing applies, up to 680px the title shrinks too, and a phone on its side puts the controls beside the dial and hides the title. The heights the dial's width subtracts from `100dvh` in [style.css](style.css) are everything else on the page. Checked on 22 December 2026 at 320×640, 360×740, 390×844, 768×725, 844×390, 1280×945, 1536×725 and 2560×945. Check the fit with a visible daily tally after adding anything to the page.
+## Timing and state
 
-Focus history stores each day's cumulative sessions and minutes in `pomodoro-history`. Never increment the history separately in each tab. Fullscreen falls back to the in-page focus view. The Notifications setting gates the browser request as well as delivery.
+- [main.js](main.js) schedules one timeout against `endsAt`. Display ticks may be throttled. [timer.js](timer.js) advances expired sessions even days later. Credit focus to the deadline's local date. Preserve a running or paused session's duration when settings change.
+- Keep timer state in `pomodoro`, preferences in `pomodoro-settings` and cumulative daily sessions and minutes in `pomodoro-history`. Synchronize tabs via storage events. Never increment history independently per tab. Keep the timer usable without storage.
+- Only a tab able to play sound may request the `pomodoro-alarm` lock. Only the holder rings. [sound.js](sound.js) uses Web Audio after user interaction. At volume 100 match near-full-scale alarms without clipping and half-level starts.
+- A frozen phone tab cannot ring. Default Keep the screen on for devices without hover, respecting saved choices. Gate permission requests and delivery on Notifications. Android uses the service worker when `new Notification` is unavailable.
 
-The settings selector groups notifications under Timer. Sound, Appearance and History each have their own panel. Keep fields mounted across switches so the same event handlers and sound previews work.
+## Settings and layout
+
+Embed the [shared picker](../../../shared/appearance/CLAUDE.md). Focus and break accents must reach 4.5:1 contrast on the background and their own tint. Keep all panels mounted across switches for event handlers and sound previews. Notifications belong under Timer.
+
+Fit without scrolling even with the daily tally. [style.css](style.css) subtracts all other heights from `100dvh` for the dial. Check 320×640, landscape phones, the 680px and 820px height breakpoints, laptop and ultrawide. Landscape phones hide the title and put controls beside the dial. Fullscreen falls back to in-page focus.
+
+Keep the [standalone manifest](../../../public/pomodoro.webmanifest), offline scope `/pomodoro` and countdown in the window title. Use the 192px dial icon for notifications and keep the maskable mark inside the central 80%.

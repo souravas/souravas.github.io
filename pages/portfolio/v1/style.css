@@ -3,23 +3,9 @@
    Editorial · modern · dark-first with first-class light mode
    ============================================================= */
 
-/* ---------- FONTS (self-hosted, latin subset) ---------- */
-@font-face {
-  font-family: 'Inter Tight';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/fonts/inter-tight.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Instrument Serif';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/instrument-serif.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@import '../../../shared/base/fonts.css';
+
+/* Italics are unique to Editorial. */
 @font-face {
   font-family: 'Instrument Serif';
   font-style: italic;
@@ -28,39 +14,7 @@
   src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
-/* Stand-ins for Instrument Serif while it loads (font-display: swap shows
-   them first on a visit without the font cached). It is a narrow face:
-   set in plain Georgia the headline ran a third wider, took another line,
-   and the hero jumped up 45–84px when the real font arrived. Each stand-in
-   is a local font scaled to Instrument Serif's average width, with its
-   ascent and descent, so lines break in the same places and nothing moves
-   at the swap. Georgia is on Windows, macOS and iOS, Noto Serif on Android;
-   where neither is installed the rule matches nothing and the stack falls
-   through to the plain fallbacks, as before. Each covers exactly the
-   characters the font's files have (fewer than the range their @font-face
-   declares), so a sign they lack, such as ∞ or ₹, is still drawn full
-   size by the plain fallbacks and not at a stand-in's scale.
-   The numbers were measured in the browser against the two woff2 files,
-   the widths on the headline's first line: redo them if the font
-   changes. */
-@font-face {
-  font-family: 'Instrument Serif Fallback';
-  src: local('Georgia');
-  size-adjust: 76%;
-  ascent-override: 130.3%;
-  descent-override: 40.8%;
-  line-gap-override: 0%;
-  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
-}
 @font-face {
   font-family: 'Instrument Serif Fallback';
   font-style: italic;
@@ -71,15 +25,7 @@
   line-gap-override: 0%;
   unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
 }
-@font-face {
-  font-family: 'Instrument Serif Fallback Noto';
-  src: local('Noto Serif'), local('NotoSerif');
-  size-adjust: 69.5%;
-  ascent-override: 142.4%;
-  descent-override: 44.6%;
-  line-gap-override: 0%;
-  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
-}
+
 @font-face {
   font-family: 'Instrument Serif Fallback Noto';
   font-style: italic;

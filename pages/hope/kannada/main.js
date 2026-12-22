@@ -1,3 +1,4 @@
+import { registerOffline } from "../../../shared/components/offline.js";
 import "../../../shared/appearance/theme-dialog.js";
 import { initBackup } from "./backup.js";
 import { initOfflineAudio } from "./offline-audio.js";
@@ -409,12 +410,7 @@ document.addEventListener("click", (e) => {
    HMR. */
 initBackup();
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js", { scope: "/kannada" })
-    .then(() => navigator.serviceWorker.ready)
-    .then(initOfflineAudio)
-    .catch(() => {}); // Online playback still works without local storage.
-}
+registerOffline("/kannada", initOfflineAudio);
 
 // Native controls keep seeking and keyboard access. Extra actions apply only to this lesson.
 for (const audio of document.querySelectorAll(".callout-listen audio")) {

@@ -1,5 +1,5 @@
 // The résumé the four portfolio designs show, in one place. The portfolio
-// plugin in vite.config.js renders it into v1–v4 in dev and in the build,
+// plugin in build/documents.js renders it into v1–v4 in dev and in the build,
 // so a change made here reaches every design: edit it here, never in a
 // page.
 //
@@ -7,7 +7,7 @@
 // accent, the one place it is used) and [53%] for a measured outcome, which
 // each design sets as a metric. A bullet says what was built, then what it
 // changed. Write the build-stamp tokens (__YEARS__, __YEARS_WORD__ and
-// the rest, see vite.config.js) wherever the years are counted, never the
+// the rest, see build/metadata.js) wherever the years are counted, never the
 // number.
 
 export const resume = {

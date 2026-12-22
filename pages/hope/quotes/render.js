@@ -1,5 +1,5 @@
 // The quote collection, quotes/note.md, as the data /quotes reads. The
-// quotes-note plugin in vite.config.js runs it in dev and in the build.
+// quotes-note plugin in build/documents.js runs it in dev and in the build.
 //
 // The note is a run of sections, each a top-level heading over its
 // quotes ("# The Stoics"), and every quote is the same three lines: its
@@ -16,7 +16,7 @@
 // collection) goes to `warn`, which fails the build, so a slip in the
 // note never reaches the page as a broken quote.
 
-const escapeHtml = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+import { escapeHtml } from '../../../shared/reader/markdown.js'
 
 // Two quotes are the same if their words are, whatever the case and
 // punctuation.

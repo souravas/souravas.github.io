@@ -1,16 +1,20 @@
 # /quotes
 
-- **The page lives in Hope** since 22 December 2026 (`pages/personal/quotes/` before), and its trail goes back through it.
-- **The collection is [note.md](note.md)**, moved here from the Obsidian vault's `40 - Lists/Quotes.md` in December 2026: add, edit and reorder quotes here. Each top-level heading is a section, and every quote is three lines, its words, a bare `>`, then who said it in italics, with blank lines between quotes. Words and names are plain text; no Markdown inside them is read. [render.js](render.js) reads the note, and anything out of that format (a deeper heading, a missing attribution, a loose line, an empty section, a quote already in the collection) warns in dev and fails the build, naming the line.
-- The `quotes-note` plugin in [vite.config.js](../../../vite.config.js) writes the collection into the page as a JSON block at `<!--quotes-->`, the section picker's choices at `<!--sections-->`, and the number of quotes at each `<!--count-->`.
-- [today.js](today.js) is not a module. The plugin inlines it after the JSON block, so the day's quote and the saved section are on the page at first paint; a module script runs only after the page is parsed, and the quote would flash in. Its header comment explains which quote is the day's: the same on every device for a date, every quote once before any comes back, and a section's quotes on days far apart. It hands the collection and its helpers to [main.js](main.js) as `self.quotes`, and the build hashes it into the CSP like any inline script.
-- [main.js](main.js) adds Another (Space or →, or a tap on the quote on a touch screen), ← back through the quotes the visit has shown, Today, the daily section picker and the change at midnight. Browse has its own temporary selection and shows ten quotes per page. Search matches words, attributions and section names across the collection. Inside a section it searches words and attributions only.
-- [browse.js](browse.js) groups the note's headings for the directory. When adding or renaming a section, put its full heading in the appropriate group. Unassigned headings appear under More categories. Changing the directory order leaves the daily rotation alone.
-- Save the section by name under `quotes` so reordering the note preserves the selection. [style.css](style.css) applies the shared Learn text size to the quote, directory and results.
-- The stage keeps a height that holds all but the longest quotes, so Another stays put from one quote to the next. Check a long quote at phone width after changing the quote's type size.
-- main.js registers the shared [/sw.js](../../../public/sw.js) with scope `/quotes`, so the page opens without a network.
-- The Quotes card on [/hope](../hub/CLAUDE.md) opens this page. The hidden list on /start keeps it searchable by name and alias `q`.
+## Editing the collection
 
-Today, Explore and Favorites use hash navigation. `favorite-quotes` stores the words so reordering the collection keeps favorites. Sharing uses the native share sheet when available. Fullscreen falls back to an in-page view.
+Edit [note.md](note.md) under top-level headings. Each quote is three lines of plain text with blank lines between quotes.
 
-Today keeps Save and Another visible, with Copy, Share and Fullscreen in the overflow popover. Search result categories lead directly to the matching group. Empty Favorites links back to Explore.
+```md
+> Words
+>
+> *Attribution*
+```
+
+[render.js](render.js) reports invalid formatting, empty sections and duplicates by line. Add new or renamed headings to [browse.js](browse.js) or they appear under More categories. Directory order does not affect rotation.
+
+## Daily rotation and browsing
+
+- [Vite](../../../build/documents.js) fills `<!--quotes-->`, `<!--sections-->` and `<!--count-->`. Keep [today.js](today.js) inline after the JSON so the saved section and daily quote appear before paint. It exposes `self.quotes`. Preserve deterministic daily order across devices, a full cycle before repeats and spacing within sections.
+- Save the daily section by name under `quotes` and favourites by words under `favorite-quotes` so reordering is safe. Explore’s section is temporary. Show ten results at a time. Search words and attributions, plus section names when searching the whole collection.
+- Keep hash navigation for Today, Explore and Favorites, section links in results and an Explore link from empty Favorites. Preserve midnight rollover, Space, arrows, touch and visit history in [main.js](main.js).
+- Keep Save and Another visible. Use the overflow menu for Copy, Share and Fullscreen, native sharing where available and in-page fullscreen fallback. Check long quotes on phones with Learn text sizing so Another stays put. Register offline for `/quotes`.

@@ -1,19 +1,17 @@
 # /books
 
-- /books lists all summaries alphabetically with category, status and duration filters, and each book is a page of its own at `/books/<book>/`. The `/booksummary` skill writes them ([.claude/skills/booksummary/SKILL.md](../../../.claude/skills/booksummary/SKILL.md)), and its step 6 is the standard a summary is held to: chapter by chapter, in the book's order, detailed enough to stand in for the book. Write none unasked.
-- Some notes also carry passages that are not from the book: quoted blocks opening `> **Later research.**` or `> **Fact check.**`, each with its sources, right after the claim they concern. The note's opening line says so and names the chapters. The `/factcheck` skill ([.claude/skills/factcheck/SKILL.md](../../../.claude/skills/factcheck/SKILL.md)) adds them, one book a run, and its [books.md](../../../.claude/skills/factcheck/books.md) lists the books worth checking, in order. `/booksummary` does not add them. Keep them apart from the summary's own text, and never write one from memory.
-- Each category is a folder here (`social/`, `habits/`, …) and each book a folder inside its category, holding `note.md` (the summary, opening with front matter: `title`, `author`, `year`, `summary`) and a one-line `index.html` stub for Vite to build from. Adding a book, or a new category with it, is only that folder: there is no route, link or other note to edit.
-- [shelf.js](shelf.js) finds the books and renders the catalog at `<!--shelf-->` in [index.html](index.html). The `books` plugin in vite.config.js routes each book by its folder name (so a name is used once across all categories) and renders its note into [book.html](book.html), the template every book page shares, with [book.js](book.js) and [book.css](book.css): the shared document reader's Contents, Sections rail and search. The build reuses the metadata gathered for routing. The dev server refreshes changed notes individually. Restart it after adding a book.
-- Folder names are lowercase words joined by hyphens. A category's name on the page is its folder's, capitalized (`personal-finance` is Personal Finance).
-- [shelf.test.js](shelf.test.js) checks every book's front matter and that its note renders. The build fails on bad front matter, a missing stub, two books with one folder name, or an in-page link to no heading, as for the other notes.
-- [main.js](main.js) and [library.js](library.js) filter the catalog locally. Search covers title, author, category, year, description and chapter headings. Filter state lives in the URL. Reader footer links like `/books/#social` select a category.
-- Continue reading shows up to three unfinished books from `learn-reading`. Completed books and estimated time read come from the same saved percentages and the rounded durations in [noteDetails](../../../shared/reader/markdown.js). Only current books count. The estimate does not track elapsed time.
-- Recently added sorts all summaries by Git addition order, with uncommitted additions first. The build job checks out full history. Without Git history the section is omitted. The illustrated covers use SVG symbols in index.html and a stable design per slug from shelf.js.
-- A book's parts are `#` headings like its chapters. `isPart` in [../../../shared/reader/markdown.js](../../../shared/reader/markdown.js) tells them apart, and they show as a panel between chapters, a heading in Contents and a label in the rail.
-- [style.css](style.css) imports the shared base and appearance styles. The library and book readers have no service worker.
-- /learn/books and anything under it redirect (301) to the same place under /books, by [public/_redirects](../../../public/_redirects). The Books entry at the top of /hope's list opens /books directly.
-- /social, the hub of the social-skills books, gave way to /books and its categories on 6 December 2026.
+## Adding or editing a book
 
-Index is the default. `library-layout` remembers Shelf. The sticky toolbar opens a sort and filter dialog. Removable chips reflect the URL, and the Index clamps descriptions to two lines while keeping the full text searchable. Shelf badges and meters use the same progress as Continue. Keep each cover design in sync across shelf.js, index.html and style.css.
+Write summaries only on request. Follow [booksummary](../../../.claude/skills/booksummary/SKILL.md), especially step 6. Cover chapters in order with enough detail to stand in for the book.
 
-In the catalog a book's title is its link, stretched over the row (`.book h3 a::after`), so a screen reader hears the title alone rather than the whole row.
+- Each book needs only `<category>/<slug>/note.md`. Use lowercase words separated by hyphens. The slug must be unique across categories and sets `/books/<slug>/`. The category folder supplies its display name.
+- Open with `title`, `author`, four-digit `year` and `summary` front matter. Use `#` for chapters and parts. See `isPart` in [markdown.js](../../../shared/reader/markdown.js) for part labels and panels.
+- Keep sourced `> **Later research.**` and `> **Fact check.**` blocks separate, immediately after the claim. Name affected chapters in the opening line. Only [factcheck](../../../.claude/skills/factcheck/SKILL.md) adds these, one book per run in [priority order](../../../.claude/skills/factcheck/books.md). Never write them from memory.
+- [shelf.js](shelf.js) discovers notes. [Vite](../../../build/documents.js) generates each HTML entry in memory from [book.html](book.html). Restart dev after adding a book. Existing notes refresh individually. [Tests](shelf.test.js) render every note.
+
+## Library
+
+- [main.js](main.js) and [library.js](library.js) keep filters and search in the URL. Category fragments from reader footers select categories. Search includes chapter headings and full descriptions even when Index clamps them to two lines. Keep the title as the only accessible link text, stretching it over the row with `.book h3 a::after`.
+- Index is default. `library-layout` remembers Shelf. Keep covers stable by slug and update shelf.js, [SVG symbols](index.html) and [styles](style.css) together.
+- Continue shows up to three unfinished books. Count only current books. Use [reader progress](../../../shared/reader/CLAUDE.md) for meters, completion and estimates based on rounded durations. These are estimates of reading time, independent of elapsed time.
+- Recently added uses Git addition order with uncommitted notes first. Keep full history in CI. Hide this section without history. Library and books have no offline worker.

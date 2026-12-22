@@ -1,18 +1,16 @@
 # /chess
 
-- **The accounts and the goal** are attributes of the `.goal` section in [index.html](index.html): `data-chesscom` (also in that section's Chess.com link), `data-lichess` and `data-goal`. The goal counts Chess.com rapid, the rating the GothamChess video in the vault's chess note is about.
-- [main.js](main.js) reads the public APIs of Chess.com and Lichess from the browser, which both allow (CORS). The CSP allows them in `connect-src` (`https://api.chess.com`, `https://lichess.org`) and the puzzle in `frame-src` (`https://lichess.org`). Chess.com answers browsers, though it challenges `curl`'s default user agent. Its header comment covers the order of the requests (Chess.com's one at a time, as its API asks), what is saved, and which months are asked for again.
-- [ratings.js](ratings.js) is what the page keeps of each answer, and [ratings.test.js](ratings.test.js) tests it on the shapes of real answers: Chess.com's result codes, which games count (rated, rapid, standard chess, either colour), the ratings, and Lichess's provisional ones, printed with a `?`.
-- **Months**: a saved month is used as it is only once it was read two days or more after it ended (`complete` in ratings.js). Chess.com files a game under the month it ended in, names no time zone, and its answers can be a day old, so an earlier copy can miss the month's last games. Until December 2026 a month saved while it was the newest was kept for good once a newer month had games, which dropped the games played after the last visit of a month from the chart and the tally.
-- localStorage keeps the last answers under `chess`, with the Chess.com account they belong to and when each month was read, so the page shows them at once, and keeps showing them when Chess.com does not answer, with a line saying when they are from.
-- **The puzzle** is Lichess's embed (`/training/frame`): a board that opens the day's puzzle on Lichess, where it is solved, not in the frame. `bg=light` or `bg=dark` follows the theme's scheme, and main.js reloads the frame when the scheme changes; `theme=brown` is the board.
-- The checks before every move are the checklist from the vault's *Want to Be 1000 in Chess* note, which stays the full reference.
-- From 62rem the checks and the puzzle stand in a column beside the ratings, and a 1536 × 725 window shows everything but the foot of the puzzle. The rating tiles wrap and widen to fill their row, so any number of them leaves no empty cell.
-- /chess has no service worker: all it shows but the checklist comes from the two sites.
-- /start's Chess key (alias `ch`) opens this page, the user's choice in December 2026; before, it opened Lichess practice and Chess.com, which the Play links here now do. The prompt finds the key by "chess" but no longer by "lichess", as it matches only the address a key opens.
+Set accounts and goal on `.goal` in [index.html](index.html). Keep the Chess.com profile link in sync. The goal is Chess.com rapid. Keep the pre-move checklist aligned with the vault's *Want to Be 1000 in Chess* note. Start opens this page, with practice sites under Play.
 
-Chart windows use 7 days, 30 days or the most recent 100 games. Fetch monthly archives sequentially until both windows are covered, up to the existing four-month limit. The slider and pointer inspect individual games. The external puzzle has a separate reload and direct link.
+## Data
 
-The scorecard and outcome strip use the same tally as the active chart window. Hide periods while there are no archives and preserve saved stats during a failed refresh.
+- [main.js](main.js) fetches both public APIs from the browser. Keep the `chess` [head variant](../../../shared/components/page-html.js) for API and Lichess frame permissions. Chess.com may challenge curl's default user agent.
+- Fetch Chess.com archives sequentially until both time and game windows are covered, up to four months. A month is complete only when fetched at least two days after it ends. Time zones and stale responses can otherwise drop late games.
+- [ratings.js](ratings.js) counts rated rapid standard games for either colour and marks provisional Lichess ratings with `?`. Extend [fixtures](ratings.test.js) when changing result handling.
+- Cache account, answers and per-month fetch times under `chess`. Show saved stats immediately and retain them with their timestamp on failed refresh. No offline worker.
 
-index.html holds the finished layout, with a dash for each number, and nothing is hidden or removed before the first answers are in (`settled` in main.js), so the page does not move while it loads. Loading shows in the corner of the first card for the same reason. A number added to the page needs its dash in index.html.
+## Display
+
+Keep dash placeholders for every number and the corner loading indicator until requests settle. Hide periods without archives. Use the active 7-day, 30-day or 100-game tally for the scorecard and outcome strip. Check slider and pointer inspection.
+
+From 62rem, checks and puzzle sit beside ratings. Tiles wrap to fill rows. Keep Lichess's brown board, follow scheme changes and retain reload and direct links. Solving happens on Lichess.

@@ -12,12 +12,11 @@ const note = (fields, body = "# The book in brief\n\nText.\n") =>
 const TALK = { title: "Talk", author: "Alison Wood Brooks", year: "2025", summary: "How conversations work." };
 
 // A shelf in a temporary folder: { "category/slug": note.md or null for none }.
-function shelf(books, stub = true) {
+function shelf(books) {
   const dir = mkdtempSync(join(tmpdir(), "shelf-"));
   for (const [path, source] of Object.entries(books)) {
     mkdirSync(join(dir, path), { recursive: true });
     if (source !== null) writeFileSync(join(dir, path, "note.md"), source);
-    if (stub) writeFileSync(join(dir, path, "index.html"), "<!-- stub -->\n");
   }
   return dir;
 }
@@ -35,7 +34,7 @@ test("front matter that is missing, incomplete, unknown or out of shape is refus
   assert.throws(() => frontMatter(note(TALK).replace("author:", "- author:"), "a.md"), /is not "key: value"/);
 });
 
-test("books are found by category and title, each at /books/<folder>/", () => {
+test("books without HTML stubs are found by category and title, each at /books/<folder>/", () => {
   const dir = shelf({
     "social/talk": note(TALK),
     "social/platonic": note({ ...TALK, title: "Platonic", author: "Marisa G. Franco", year: "2022" }),
@@ -51,9 +50,8 @@ test("books are found by category and title, each at /books/<folder>/", () => {
   }
 });
 
-test("a book needs its stub, a folder name fit for a URL, and a route of its own", () => {
+test("a book needs a folder name fit for a URL and a route of its own", () => {
   const cases = [
-    [shelf({ "social/talk": note(TALK) }, false), /has a note.md but no index.html/],
     [shelf({ "social/Talk": note(TALK) }), /a book folder is lowercase words/],
     [shelf({ "Social/talk": note(TALK) }), /a category folder is lowercase words/],
     [shelf({ "social/talk": note(TALK), "work/talk": note(TALK) }), /would both be \/books\/talk\//],

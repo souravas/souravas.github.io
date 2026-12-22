@@ -1,5 +1,6 @@
 // Shared markup is inserted before Vite parses the page. Markdown fills
 // the sections, modules and docs markers later in the build.
+import { settingsDialog } from '../components/page-html.js'
 import { pageNav } from '../components/page-nav.js'
 
 const pages = {
@@ -73,5 +74,5 @@ export function readerTemplate(html) {
     <p class="find-status" id="find-status" role="status">${page.hint}</p>
     <ol class="find-results" id="find-results"></ol>
   </dialog>
-  <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>`)
+  ${settingsDialog}`)
 }

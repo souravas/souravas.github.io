@@ -1,5 +1,3 @@
 # /cloud
 
-Edit the cloud drives in `ol.sites` in [index.html](index.html). Keep the drive that should replace this tab first.
-
-This page is the template for [multi-site openers](../../../shared/openers/CLAUDE.md). Keep [main.js](main.js) and [style.css](style.css) limited to shared imports.
+Edit `ol.sites` in [index.html](index.html). The first drive replaces this tab. Keep this [opener template](../../../shared/openers/CLAUDE.md) limited to shared script and style imports.

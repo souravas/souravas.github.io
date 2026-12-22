@@ -1,3 +1,4 @@
+import { registerOffline } from "../../../shared/components/offline.js";
 // /quotes: the controls around the day's quote, which today.js (inlined
 // in the page by the quotes-note plugin) has already put on the stage,
 // and which hands over the collection and its helpers as self.quotes.
@@ -360,6 +361,4 @@ addEventListener("pageshow", e => { if (e.persisted) syncFavorites(); });
 addEventListener("hashchange", view);
 view();
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js", { scope: "/quotes" }).catch(() => {});
-}
+registerOffline("/quotes");

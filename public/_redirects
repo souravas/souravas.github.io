@@ -1,6 +1,6 @@
 # Redirects for souravas.com. Cloudflare reads this file when the site is
 # deployed and never serves it, as with _headers; the local servers read
-# it too (html-routes in vite.config.js). See worker/CLAUDE.md → Cloudflare.
+# it too (html-routes in build/routes.js). See worker/CLAUDE.md → Routing.
 # One rule a line: from, to, status. A from ending in * hands what it
 # matched to :splat in the to.
 

@@ -1,11 +1,10 @@
+import { registerOffline } from "../../../shared/components/offline.js";
 import "../../../shared/appearance/theme-dialog.js";
 import { readSettings } from "../../../shared/appearance/appearance.js";
 import { initProgressResets } from "../../../shared/reader/reading-progress.js";
 import { LAST_LESSON } from "../kannada/lessons.js";
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js", { scope: "/hope" }).catch(() => {});
-}
+registerOffline("/hope");
 
 function dashboard() {
   const entries = Object.entries(readSettings("learn-reading")).filter(([, item]) => Number.isFinite(item?.percent));

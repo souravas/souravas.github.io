@@ -1,4 +1,4 @@
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  const scope = location.pathname.replace(/(?:\/index\.html|\/)$/, "");
-  navigator.serviceWorker.register("/sw.js", { scope }).catch(() => {});
-}
+import { registerOffline } from "../../../shared/components/offline.js";
+
+const scope = location.pathname.replace(/(?:\/index\.html|\/)$/, "");
+registerOffline(scope);

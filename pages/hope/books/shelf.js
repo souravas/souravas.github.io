@@ -1,6 +1,6 @@
 // The books behind /books. Each category is a folder here (social,
 // habits, …) and each book a folder inside its category, holding the
-// summary as note.md and a one-line index.html for Vite to build from.
+// summary as note.md. Vite supplies the HTML entry in memory.
 // The note opens with front matter that names the book:
 //
 //   ---
@@ -10,7 +10,7 @@
 //   summary: One sentence for /books and the page's description.
 //   ---
 //
-// findBooks reads them all; vite.config.js gives each a route at
+// findBooks reads them all; build/routes.js gives each a route at
 // /books/<book>/ and renders the library with renderShelf.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -60,7 +60,6 @@ export function findBooks(dir, base = 'pages/hope/books') {
       if (!existsSync(note)) continue
       if (!SLUG.test(category)) throw new Error(`${base}/${category}: a category folder is lowercase words joined by hyphens`)
       if (!SLUG.test(slug)) throw new Error(`${folder}: a book folder is lowercase words joined by hyphens`)
-      if (!existsSync(join(dir, category, slug, 'index.html'))) throw new Error(`${folder}: has a note.md but no index.html`)
       books.push({ ...readMetadata(note), category, slug, route: `books/${slug}`, dir: folder })
     }
   }

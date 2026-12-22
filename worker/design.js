@@ -1,5 +1,5 @@
 // How / picks its design, shared by the Worker's script (index.js) and
-// the dev and preview servers (vite.config.js → html-routes). A module of
+// the dev and preview servers (build/routes.js → html-routes). A module of
 // its own because Wrangler takes every named export of the script itself
 // for an entrypoint.
 

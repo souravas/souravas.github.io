@@ -1,3 +1,4 @@
+import { registerOffline } from '../../../shared/components/offline.js'
 // /pomodoro: focus, break and long-break timers on one dial.
 //
 // Each mode keeps its own length, 1 to 60 minutes, set in Settings or
@@ -762,6 +763,4 @@ settle()
 // /sw.js keeps a copy of the page, so the timer opens without a network,
 // and shows the notifications on Android. Production only: in dev it
 // would serve stale copies over HMR.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js', { scope: '/pomodoro' }).catch(() => {})
-}
+registerOffline('/pomodoro')

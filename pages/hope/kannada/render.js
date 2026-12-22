@@ -1,13 +1,14 @@
 /* ============================================================
    SOURAV — /kannada, build-time renderer
    Turns the lessons in kannada/note.md into the page's HTML.
-   vite.config.js imports this; the browser never loads it.
+   build/documents.js imports this; the browser never loads it.
    It reads the Markdown the note uses — headings, paragraphs, pipe
    tables, lists, callouts, inline code, bold, italics, links and
    wiki-links — and nothing more.
    ============================================================ */
 
 import { createHash } from 'node:crypto'
+import { escapeHtml, splitRow } from '../../../shared/reader/markdown.js'
 
 // "## Lesson 12 — Numbers 1 to 100" is a lesson; its id is lesson-12.
 const LESSON_HEADING = /^Lesson (\d+) — (.+)$/
@@ -46,9 +47,6 @@ const ENGLISH_WORDS = new Set([
 ])
 const WORD = /[A-Za-z][A-Za-z'’-]*/g
 
-const escapeHtml = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-
 // Header text without its backticks, for matching ("to — `-ge`").
 const plainText = (s) => s.replace(/`/g, '').trim()
 
@@ -66,15 +64,6 @@ const BULLET = /^\s*[-*+]\s+(.*)$/
 const RULE = /^\s*([-*_])(?:\s*\1){2,}\s*$/
 const startsBlock = (line) =>
   HEADING.test(line) || TABLE_ROW.test(line) || QUOTE.test(line) || ORDERED.test(line) || BULLET.test(line) || RULE.test(line)
-
-// A row's cells. An escaped pipe (\|, as wiki-link aliases are written
-// inside tables) stays in its cell.
-const splitRow = (row) => {
-  let s = row.trim()
-  if (s.startsWith('|')) s = s.slice(1)
-  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1)
-  return s.split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, '|'))
-}
 
 function parseBlocks(lines) {
   const blocks = []

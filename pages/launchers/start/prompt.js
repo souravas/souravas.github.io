@@ -74,7 +74,7 @@ import { openTabs, visitCandidate } from "./launch.js";
     const hrefs = [a.href, ...(a.dataset.also ?? "").split(/\s+/).filter(Boolean)];
     // The sites a page of this site opens in turn (/invest opens Kite),
     // whose hosts the build writes into data-opens (opener-sites in
-    // vite.config.js). Matched as addresses are, never opened from here.
+    // build/routes.js). Matched as addresses are, never opened from here.
     const opens = (a.dataset.opens ?? "").split(/\s+/).filter(Boolean).map((host) => `https://${host}/`);
     // The other words in all of those addresses, which a query has to
     // start, so "gle" doesn't find Mail: each host's labels but the TLD

@@ -4,10 +4,11 @@
 // theme, the design switcher and the contact form.
 //
 // A design's index.html marks where its content goes with comments such
-// as <!--portfolio:sections-->. The portfolio plugin in vite.config.js
+// as <!--portfolio:sections-->. The portfolio plugin in build/documents.js
 // fills each one with renderPortfolio(): the blocks below, plus the ones
 // the design's own renderer adds (designs.js lists them).
 
+import { icons } from '../components/page-html.js'
 import { readFileSync } from 'node:fs'
 import { resume } from './resume.js'
 
@@ -84,13 +85,7 @@ export function head({ r = resume, origin } = {}) {
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:image" content="${origin}/assets/og-cover.jpg" />`,
     `<meta name="twitter:image:alt" content="${escapeHtml(meta.imageAlt)}" />`,
-    // Bump ?v= here and on every other page when the icons change.
-    '<link rel="icon" href="/favicon.ico?v=4" sizes="48x48" />',
-    '<link rel="icon" href="/favicon-16x16.png?v=4" sizes="16x16" type="image/png" />',
-    '<link rel="icon" href="/favicon-32x32.png?v=4" sizes="32x32" type="image/png" />',
-    '<link rel="icon" href="/favicon-48x48.png?v=4" sizes="48x48" type="image/png" />',
-    '<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />',
-    '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />',
+    icons(true),
     `<meta name="apple-mobile-web-app-title" content="${escapeHtml(r.name)}" />`,
     '<link rel="manifest" href="/manifest.webmanifest" />',
   ].join('\n  ')
@@ -259,7 +254,7 @@ export function renderPortfolio(design, { designs, origin, r = resume }) {
 // between <!--portfolio:available--> and <!--portfolio:/available--> (each
 // design's own way of saying Sourav is open to new roles) kept only while
 // the résumé's `available` is true. `missing` hears of a marker nothing
-// fills; the portfolio plugin in vite.config.js and the tests use this.
+// fills; the portfolio plugin in build/documents.js and the tests use this.
 export function fillPage(html, blocks, { r = resume, missing = () => {} } = {}) {
   return html
     .replace(/<!--portfolio:available-->([\s\S]*?)<!--portfolio:\/available-->/g, (_, part) => (r.available ? part : ''))

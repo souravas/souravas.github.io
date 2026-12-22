@@ -133,7 +133,7 @@ There is no word budget and no upper limit. A note is as long as covering everyt
 
 ### What the page renders
 
-The renderer in [pages/hope/code/render.js](../../../pages/hope/code/render.js) supports a subset of Markdown:
+The renderer in [shared/reader/markdown.js](../../../shared/reader/markdown.js) supports a subset of Markdown:
 
 - After the front matter the note must begin with a `#` heading. `#` is an entry in Contents, `##` a topic in the Sections sheet and rail, `###` and deeper a heading inside a topic. A part of the book (`# Part One: …`, or an unnumbered `#` heading that leads straight into a numbered chapter) shows as a panel between its chapters, so give it no `##` topics.
 - Paragraphs, `**bold**`, `*italic*`, `- ` and `1. ` lists, `> ` quotes (each one paragraph), tables (`| a | b |` with a `|---|---|` row under the header) and code fences.
@@ -151,13 +151,9 @@ The renderer in [pages/hope/code/render.js](../../../pages/hope/code/render.js) 
 
 - **Category.** The categories are the folders in `pages/hope/books/`: each appears in the category filter on /books. Put the book in the one that fits its main subject; make a new one only when none does. A category is a broad shelf that will hold several books, one or two lowercase words joined by a hyphen: `social`, `habits`, `money`, `health`, `productivity`, `psychology`, `career`, `leadership`, `philosophy`. Not a narrow topic (`introversion`) or a genre (`nonfiction`).
 - **Folder.** The main title in lowercase words joined by hyphens, without subtitle or author: `platonic`, `atomic-habits`, `how-to-win-friends-and-influence-people`. It is the URL, `/books/<folder>/`, so it must differ from every other book's in every category (the build checks).
-- The folder is made in step 8, not before. `pages/hope/books/<category>/<folder>/` holds the finished `note.md` and an `index.html` of exactly this one line:
+- The folder is made in step 8, not before. `pages/hope/books/<category>/<folder>/` holds only the finished `note.md`. Vite generates the HTML entry.
 
-  ```html
-  <!-- Rendered from ../../book.html by the books plugin in vite.config.js. -->
-  ```
-
-  Nothing else. The folder supplies the route, library listing and category filter automatically.
+  The folder supplies the route, library listing and category filter automatically.
 
 ## 8. Check it
 
@@ -169,7 +165,7 @@ The renderer in [pages/hope/code/render.js](../../../pages/hope/code/render.js) 
   ```
 
   If it fails because the file exists, another run is publishing: wait, trying again every minute. One whose `LastWriteTime` is over 30 minutes old was left by a run that stopped: remove it and take the turn. Remove the file once step 9 is done, and also if you have to stop before then; if nothing is committed yet, first move `note.md` back to `Processing\<file>.md` and delete the book's folder from the repository.
-- Make the book's folder in the repository: move the draft there as `note.md`, and add `index.html` (step 7).
+- Make the book's folder in the repository: move the draft there as `note.md` (step 7).
 - `npm test` and `npm run build` must both pass. The build fails on a broken in-page link or bad front matter: fix it and run it again.
 - Look at it: start `.claude/launch.json`'s `preview` entry and open `/books/<folder>/` (Contents lists every chapter; the masthead shows the title, author and year) and `/books/` (the book listed when its category is selected). Stop the server afterwards.
 
