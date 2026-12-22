@@ -7,7 +7,7 @@ summary: What each level of a software engineering career demands, from competen
 
 # The book in brief
 
-*Gergely Orosz, The Software Engineer's Guidebook: Navigating Senior, Tech Lead, and Staff Engineer Positions at Tech Companies and Startups (2023). A chapter-by-chapter summary of the whole book, from the Preface to Further Reading. The "In practice" lists and the plan at the end turn its advice into actions; everything else is from the book.*
+*Gergely Orosz, The Software Engineer's Guidebook: Navigating Senior, Tech Lead, and Staff Engineer Positions at Tech Companies and Startups (2023). A chapter-by-chapter summary of the whole book, from the Preface to Further Reading. The "In practice" lists and the plan at the end turn its advice into actions; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1 to 3, 6, 7, 9 to 12, 14, 17, 21 and 23 to 26. "Later research" is evidence, and some events, mostly newer than the book. "Fact check" marks a place where the book is wrong, out of date or differs from other sources. Each links to where it comes from.*
 
 Nobody tells most software engineers how their career works. They assume that hard work will be noticed, that their manager is looking after their progress, and that the next title is a matter of writing better code. Orosz made the same assumptions, was turned down for a promotion without being told why, and later, as an engineering manager at Uber, saw the other side: the people who advanced were the ones who understood what was expected of them, delivered it, and made sure it was seen. The book is the guide Orosz would have liked to have, level by level, from a first job to staff engineer and beyond.
 
@@ -166,6 +166,8 @@ No classification is exact, but from an engineer's point of view the common type
 - **Consultancies, outsourcing companies and developer agencies**, and beside them **academia and research labs**. The first group rents out engineering skill, and the second works on long-term research; both are described below.
 
 Two startups show the range of outcomes. Airbnb, founded in 2008 with seed money from Y Combinator, raised $7.2M in 2010 and $112M in 2011, by which time it had become a scaleup. Secret, an app for sharing secrets anonymously, was founded in 2013, raised $35M over two years on good early traction, and closed in 2015, returning part of the money. Equity at a startup is therefore high risk and high reward. Early employees with plenty of stock did very well when Airbnb went public in 2020 at a market value of $86B; the book's other example is Figma, which it describes as acquired by Adobe for $20B in 2022.
+
+> **Fact check.** Adobe never acquired Figma. The two companies [called off the deal in December 2023](https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement), because they saw no way to get it approved by the European Commission and the UK competition authority. Figma went public by itself in July 2025, and [ended its first day worth almost $68 billion](https://www.nbcnews.com/tech/tech-news/design-software-company-figma-triples-share-price-nyse-debut-rcna222433), so employees with stock got their chance after all. Klarna, one of the scaleups named above, has also [been listed since September 2025](https://www.aljazeera.com/economy/2025/9/10/buy-now-pay-later-company-klarna-goes-public-in-largest-ipo-of-2025).
 
 ### Renting out engineers
 
@@ -370,6 +372,8 @@ Do not ask for feedback on yourself in general. Ask about something specific you
 
 It helps most when you do something for the first time, or are still finding your feet in a new group. Most people will not offer feedback unasked, because saying nothing is always easier, especially when it is unflattering. That is why it is a gift, and worth remembering when your instinct is to defend yourself.
 
+> **Later research.** Feedback is not always a gift. A large review by Avraham Kluger and Angelo DeNisi in 1996, which combined 131 studies, found that it helped on average, but that [more than a third of the attempts were followed by worse performance](https://pmc.ncbi.nlm.nih.gov/articles/PMC3303967). What the feedback says, and how it is given, matters a great deal.
+
 ## Give feedback
 
 Praise is the easy part, and three rules keep it useful:
@@ -546,6 +550,8 @@ Everyone has unconscious biases, your manager included, and they affect reviews:
 | Contrast | You are compared with teammates instead of with your role's expectations |
 
 Managers also differ in skill. A few are truly good at feedback: experienced, practised and willing to spend real time preparing. Many are bad at it, because they have never seen it done well, do not try to learn, or do not make it a priority. Most are in between and trying to improve, and some of them become great. After one cycle you will know which kind you have. The outcome depends on how well your manager can put things into words, not only on your work.
+
+> **Later research.** The rater matters even more than this suggests. A study of about 4,500 managers, each rated by seven people, found that [the rater's own habits explained more than half of the differences in ratings](https://pubmed.ncbi.nlm.nih.gov/11125659/), and the performance of the person being rated only 21 to 25 per cent. These were ratings given for development and not for pay, but it is a good reason to take a single review lightly.
 
 ### Taking it well
 
@@ -826,6 +832,8 @@ When should you leave, and how do you land well somewhere new? Almost nobody spe
 
 You cannot control when opportunities come, only whether you engage with them. In 2011 Orosz brushed off a message about building a Windows Phone app for a small startup that had just raised $8M, from someone whose title was "QA testing". Years later Orosz realised that it had been Jan Koum, the CEO of WhatsApp, which Facebook bought in 2014 for $19.3B when it had about 50 engineers. Orosz has also sat through pointless interviews, but regrets those far less than the interesting openings that were ignored.
 
+> **Fact check.** The team was smaller still. WhatsApp's investor Sequoia put it at [32 engineers when Facebook bought it](https://techcrunch.com/2014/02/19/facebook-buying-whatsapp-for-16b-in-cash-and-stock-plus-3b-in-rsus), out of about 50 employees. Wired says 35, and gives [about 50 for a year and a half later](https://www.wired.com/2015/09/whatsapp-serves-900-million-users-50-engineers/).
+
 ## Wait for a promotion, or switch?
 
 **Promotions look backwards.** You usually have to work at the next level for 6 to 12 months before a promotion confirms it. Another company may give you that level straight away, and if it is in a higher pay tier your income could jump. Early in a career, changing jobs can therefore be faster than waiting.
@@ -887,6 +895,10 @@ The final round, named after the visit to the office it used to be, is a set of 
 - **Others**: smaller companies may have you meet future teammates, a product manager or a business stakeholder. These are hard to prepare for. Arrive rested and calm, and treat it as a chance to learn something.
 
 For **staff and above** the process is often custom-built. Coding is judged more gently or dropped, and there may be extra rounds: a deep dive into the domain, an interview with a product manager, one with a director, and a second system design interview with a staff engineer or above.
+
+> **Later research.** Being watched is itself a handicap. In a trial with 48 computer science students, those who solved a problem at a whiteboard in front of an interviewer [did half as well as those who solved it alone in a room](https://news.ncsu.edu/2020/07/tech-job-interviews-anxiety/). It was one problem at one university, but it suggests practising aloud, in front of someone, before the real thing.
+
+> **Later research.** AI tools have unsettled this process. In a small survey for Orosz's own newsletter in 2025, [81 per cent of interviewers at large tech companies had suspected a candidate](https://newsletter.pragmaticengineer.com/p/the-pulse-146) of using AI to cheat. Google, Cisco and McKinsey have [brought back interviews in person for some candidates](https://www.computerworld.com/article/4044734/to-counter-ai-cheating-companies-bring-back-in-person-job-interviews.html), and Google bans AI tools in its virtual ones. Ask the recruiter what the rules are.
 
 ## Down-leveling: a lower title for more money
 
@@ -1088,6 +1100,8 @@ Many developers dread the question, and some argue that estimation is impossible
 5. **Something simple with a mature technology you do not know.** Learning is most of the effort. Ask someone who knows it, but treat their number with caution, since they may forget how hard the start was. Pair with them if possible; otherwise timebox a period for tutorials and trial code.
 6. **Something simple with a new technology.** This is riskier: less documentation, fewer people to ask, more bugs. Do not estimate until you have built a proof of concept and feel confident.
 7. **Something complex, with an unfamiliar system and a new technology.** There are too many unknowns for any sensible number. Prototype, or divide the work so that each piece has only one unknown: a small task with the new technology, then a feature on top of it, then the connection to the other system, then the rest. Your estimates will still be imperfect, but each will be thrown off by one unknown and not by several.
+
+> **Later research.** Expect to be too low. A review of surveys on software projects found that [60 to 80 per cent of them overran](https://doi.org/10.1109/ISESE.2003.1237981) their effort or schedule, by 30 to 40 per cent on average. The review is from 2003, but it is a fair guide to how much margin to add when you have no record of your own.
 
 ## Find mentors, not just a mentor
 
@@ -1312,6 +1326,8 @@ Most bugs are edge cases nobody thought about, in code checked in on the assumpt
 
 Automated tests are the next step. Once you know which cases to test and how to write unit and integration tests, you will not want to go back to checking by hand. Some people try **test-driven development**, writing the tests first; most write them along with the code. [[#14. Testing|Chapter 14]] covers the kinds.
 
+> **Later research.** Test-driven development has some support, though perhaps not for the reason in its name. At one IBM and three Microsoft teams that adopted it, defects before release were [40 to 90 per cent lower than in similar projects](https://link.springer.com/article/10.1007/s10664-008-9062-z), while the teams felt that the first version took 15 to 35 per cent longer. A later study of 39 professionals found that [writing the test first or last made no important difference](https://arxiv.org/abs/1611.05994). What went with better results was working in small, even steps.
+
 ## In practice
 
 - Pick three of the deeper questions about your main language and find the answers this month.
@@ -1359,6 +1375,8 @@ It takes time, and pairing with an experienced engineer who shows you how they d
 - **SQL**, the language of relational databases, which other data stores often imitate. Learn to create tables and to select, filter, sort, group and join, then views, and ideally how indexes affect speed.
 - **AI coding assistants.** Popular since early 2023, they come in two kinds: those that suggest code as you type, such as GitHub Copilot, and chat tools you can discuss a problem with or have generate larger pieces. Ask colleagues what they use, try some, and keep a file of useful prompts. Know their limits: they may give you code you did not want, code with bugs, or calls to functions that do not exist.
 - **Your company's own tools** for building, reviewing, monitoring, feature flags (switches that turn features on and off) and experiments. Large companies often build these themselves, and others buy them from different vendors. Ask which ones people use, make a list, and learn how to get into them.
+
+> **Later research.** How much AI assistants help depends on who uses them and for what. In one experiment, developers with GitHub Copilot finished [a small, self-contained task 56 per cent faster](https://arxiv.org/abs/2302.06590). In trials with 4,867 developers at three companies, those given an assistant [completed 26 per cent more tasks](https://www.microsoft.com/en-us/research/publication/the-effects-of-generative-ai-on-high-skilled-work-evidence-from-three-field-experiments-with-software-developers/), and less experienced people gained the most. But 16 experienced open-source developers working in code they knew well [took 19 per cent longer with AI](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) in early 2025, while believing it had made them faster. The same group's [2026 follow-up](https://metr.org/blog/2026-02-24-uplift-update/) leans towards a gain with newer tools, but its authors call the data unreliable, partly because many developers no longer wanted to work without AI. Measure your own work and do not trust the feeling of speed.
 
 Collect it all in a **productivity cheat sheet**: each tool with a short description, links, commands and notes. Orosz kept one at Uber, which had a huge number of internal tools, and it was useful for years. It helps most in the first months on a new team.
 
@@ -1496,11 +1514,13 @@ Most engineers will recognise at least one, which is why those who do otherwise 
 
 ## Short iterations, and when to work longer
 
-If getting from an idea to a prototype, or from a bug to its fix in production, usually takes you weeks and not hours or a couple of days, people probably see you as slow and steady at best. Productive engineers ship nearly every day, in small companies and in giants. Among Google's 20,000 engineers the average was two code changes shipped per engineer per day, some of them automated. That takes small steps:
+If getting from an idea to a prototype, or from a bug to its fix in production, usually takes you weeks and not hours or a couple of days, people probably see you as slow and steady at best. Productive engineers ship nearly every day, in small companies and in giants. Among Google's 20,000 engineers the average was two code changes shipped per engineer per day, some of them automated, though by the book's account not most. That takes small steps:
 
 - cut work into pieces that can ship by themselves, or into logical stages, such as scaffolding, the first piece of logic, the edge cases, then clean-up;
 - keep pull requests small, since they are easier to write and faster to review;
 - encourage teammates to do the same.
+
+> **Fact check.** Google's own figures are lower, and most of the changes are automated. Two of its engineers wrote in 2016 that [more than 25,000 developers made about 16,000 changes on a typical working day](https://doi.org/10.1145/2854146), and automated systems another 24,000. That is about two changes a day for every three developers, not two for each. The advice to work in small steps does not depend on it.
 
 Some work justifies a longer stretch: researching a new technology; improving tools or infrastructure (moving development into containers needs research and a prototype before you roll it out in steps); a major refactor that cannot be split; or a rewrite with a clear aim such as speed. Rewrites are very expensive, though, and may not bring what you hoped.
 
@@ -1557,6 +1577,8 @@ A **code review** is a colleague's reading of a change before (or sometimes afte
 
 Tone deserves special care. Harsh reviews make a team feel hostile and people defensive, while a moderate, positive tone keeps them open to criticism. **Nitpicks** are comments on trivia, such as another name for a variable or the order of declarations; too many frustrate people and distract from what matters. Orosz recommends the public code review guides of Google and GitLab.
 
+> **Later research.** Reviews find fewer bugs than people expect. Researchers who studied teams at Microsoft found that finding defects was the main reason people gave for doing them, but that [the reviews were less about defects than expected](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/). What they did bring was shared knowledge, awareness of what others were doing and better solutions. So keep testing for the bugs, and value reviews for the rest.
+
 ## Pairing
 
 **Pairing** is two people solving a problem together, in person or on a call. It includes pair programming, taking turns at one keyboard or typing in a shared editor, as well as working something out at a whiteboard. It is useful at every level, and Orosz thinks it is used too little, above all in remote work. It helps with:
@@ -1570,6 +1592,8 @@ Tone deserves special care. Harsh reviews make a team feel hostile and people de
 - **picking up habits**: you see another developer's editor, shortcuts and way of testing. Orosz has "borrowed" many.
 
 It also builds a relationship, and both people learn.
+
+> **Later research.** Pairing pays off for some work more than for other work. A [meta-analysis of experiments](https://ebse.webspace.durham.ac.uk/ebse-bibliography/the-effectiveness-of-pair-programming-a-meta-analysis/) found that pairs finish sooner and do slightly better work, but use more hours in all. On simple tasks they were faster and the quality was lower. On complex ones the quality was higher, at a much greater cost in time. The authors also saw signs that studies with weak results had gone unpublished.
 
 **When you are the more experienced one:**
 
@@ -1809,6 +1833,8 @@ How many of each kind should you write? There are two popular models.
 
 - The **testing pyramid**, from Mike Cohn's *Succeeding with Agile* (2009), has a wide base of unit tests, fewer integration tests and very few UI tests, because tests become more complex and costly to maintain towards the top. It became the standard model. It suits backend systems, and some mobile apps where the other kinds are hard to write, but it fits frontend work less well.
 - The **testing trophy**, from Kent C. Dodds in 2019, puts most of the effort into integration tests, with fewer end-to-end tests above, fewer unit tests below, and a base of **static analysis** (tools that find mistakes without running the code). It was inspired by a remark of Guillermo Rauch, the founder of Vercel, that you should write tests, but not too many, and mostly integration tests. It reflects how frontend work has changed: modular code whose bugs arise between components, better testing frameworks, unit test tools that can also run integration tests, and better static analysis. For frontend, and more and more for full-stack applications, integration tests give the most value for the time.
+
+> **Fact check.** The trophy is a little older. Dodds [first posted it in February 2018](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications), and the remark by Rauch that inspired it dates from December 2016.
 
 Do not force your tests to fit a model. Ask what good testing would look like for your system, choose, and keep refining. It can help to ask engineers at companies of a similar stage or industry, because approaches vary a lot. Meta has historically invested less in automated tests and more in monitoring and automatic rollouts, which billions of users make possible. Banks and other companies that release seldom rely more on manual testing. Google and Uber invest heavily in unit and integration tests.
 
@@ -2167,6 +2193,8 @@ Ask yourself:
 - **How much is legacy?** Modernising old systems is expensive. Take stock, and accept that sometimes it is not worth it.
 - **Do you need the advanced things?** They include monitoring that is easy to link to any change, automated staged rollouts with rollbacks, environments on demand, strong integration and load tests, and multi-tenancy. They are hard to build, and buy both speed and confidence.
 
+> **Later research.** DORA has moved on. Its [2025 report](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf) no longer speaks of elite teams, and describes seven types of team instead. It also found that 90 per cent of the people it surveyed use AI at work, and that using it now goes with releasing more, but still with less stable releases. The safety nets in this chapter matter more when code is quicker to write.
+
 ## In practice
 
 - Draw your current path to production, stage by stage, and mark where changes wait the longest.
@@ -2423,6 +2451,8 @@ Most engineers find these terms dull. For one team you can simply talk about pro
 - A **KPI** (key performance indicator) is a number that shows progress in one area. Common ones:
   gross merchandise volume (all the money customers spend, or that passes through a payments company); revenue (at Uber about 10 to 20% of that, and at Stripe or Adyen 1 to 3%); number of customers; daily or monthly active users; the increase in any of these; churn (the share of customers who do not return in a period); uptime; the share of support tickets that concern your area; and net promoter score (how likely customers say they are to recommend you). A good KPI is measurable, unambiguous, shows both progress and problems, and is hard to game.
 - An **OKR** (objectives and key results) combines one goal in words, the objective, with a few measurable results. Google adopted it in 1999, with about 40 employees, at the suggestion of the investor John Doerr, who later wrote *Measure What Matters*. They are set for the company, for organisations and down to teams.
+
+> **Fact check.** The two revenue figures are only rough. In 2025 Uber's revenue was $52.0 billion on [gross bookings of $193.5 billion](https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025/default.aspx), which is about 27 per cent. Adyen reported [net revenue of €2.36 billion on €1.39 trillion processed](https://www.adyen.com/press-and-media/adyen-publishes-h2-2025-financial-results-3pgu2), which is about 0.17 per cent, far below 1 to 3.
 
 The book's examples of OKRs:
 
@@ -2696,6 +2726,8 @@ Breaking the rules is costly in money and reputation, and part of a staff+ engin
 - **PII** (personally identifiable information) must be accessible only to those who need it. Working for the company, as an engineer or in support, is not a reason to be able to see it. The EU's **GDPR** widened what counts, and allows it to be stored and used only for lawful, legitimate purposes.
 - **Rules for certain industries** may apply: PCI DSS for card payments; HIPAA and ISO/IEC 27001 for health data; FERPA for students' data in the US; FCRA for consumer reports such as credit; Section 508 for accessibility when working with US federal agencies; the European Accessibility Act for governments in the EU; and national privacy laws.
 
+> **Fact check.** The European Accessibility Act is not mainly about governments. It has applied since [28 June 2025](https://accessible-eu-centre.ec.europa.eu/content-corner/news/eaa-comes-effect-june-2025-are-you-ready-2025-01-31_en) to a list of products and services, whoever sells them, [among them online shops, banking, e-books, phone services and passenger transport](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/union-equality-strategy-rights-persons-disabilities-2021-2030/european-accessibility-act_en). The websites and apps of public bodies come under an older law, the [Web Accessibility Directive](https://digital-strategy.ec.europa.eu/en/policies/web-accessibility). If you sell to consumers in the EU, check whether it applies to you.
+
 **Logging** deserves special care, because personal data easily slips into logs. Avoid recording it, or make it anonymous. Write a guide on what to log, when and how. Check the logs regularly. And take care that bug reports and screenshots do not carry card numbers into your ticket system.
 
 **Audits** are carried out by specialists, against rules that are often vague until an expert interprets them. Find people who have been through one, or make the case for a consultant. The first is the hardest: Uber spent months mapping and changing processes before GDPR took effect. Once the right processes exist, staying compliant is far easier.
@@ -2703,6 +2735,8 @@ Breaking the rules is costly in money and reputation, and part of a staff+ engin
 ## Secure development
 
 Security is a field of its own, but you must know the secure practices and the common threats in yours. Start with the **OWASP** guide to secure coding, which applies to any language, and look for one for your language or framework, such as those for Java, Go and Rust. Remember that **dependencies** are a risk. A fault found in 2021 in the widely used logging library Log4j left backend systems everywhere open to attack. If your company does **penetration tests**, in which experts try to break in, take part, as it is an eye-opener. And get to know the security team, which many medium-sized and larger companies have: ask how you can help, and bring them in early, when planning a project and for important changes.
+
+> **Fact check.** The Log4j fault was worse than the book says. It describes an attack that could take systems offline. In fact the fault let an attacker [run code of their own on the server](https://logging.apache.org/security.html) and, the US cybersecurity agency warned, [take control of it](https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance). A separate, less serious fault found soon afterwards was the one that could only bring systems down.
 
 ## In practice
 
@@ -2760,6 +2794,8 @@ Logs exist to help you debug problems in production. Decisions to make:
 - Backend: spikes in HTTP error codes, and latency.
 - Web and mobile: page load time, and Google's Core Web Vitals (how quickly the main content appears, how quickly the page reacts to the first input, how much the layout jumps).
 - Mobile: start-up time, crash rate, and the size of the app, since a larger one is installed less.
+
+> **Later research.** One of the three Core Web Vitals has changed. In March 2024 Google [replaced First Input Delay with Interaction to Next Paint](https://web.dev/blog/inp-cwv-launch), or INP.
 
 **Business metrics tell the real story.** All of the above can look fine while the product is broken. For rides, Uber watched how many people requested one, how long requests stayed pending, and how many were accepted. Orosz's payments team watched successfully added payment methods, errors while adding them, and the typical time it took, for each kind of method. Widely useful ones are: how many people complete signing up and where they get stuck; the success rate of key actions; daily, weekly and monthly active users; revenue; how much people use the product; support tickets by category; and how many users stay or leave.
 
@@ -2840,6 +2876,8 @@ Do not look for the cause first. This is a common mistake of less experienced en
 - **datacenter failover**: does it carry on from another location?
 - **disaster recovery**: can you restore everything from your backups?
 
+> **Fact check.** The book has the two states of a circuit breaker the wrong way round, saying that it closes when there are errors and opens again afterwards. As with an electrical breaker, [closed is the normal state, in which calls go through, and open is the state in which they are blocked](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker). After a while it goes to half-open and lets a few calls through as a test.
+
 And keep watching once it is live. Incidents will come, and a good process turns each into an improvement.
 
 ## In practice
@@ -2896,12 +2934,16 @@ This idea comes from Amazon. A **two-way door** decision is easy to reverse and 
 
 Real one-way doors are rare in software, mostly where it is built into hardware. In practice the term means "too expensive to reverse": undoing it would take at least as much work as doing it.
 
+> **Later research.** The move to microservices has been undone. Segment, a data company, had split its system until it had over 140 services, spent more and more time keeping them running, and in the end [put them back into one](https://www.twilio.com/en-us/blog/developers/best-practices/goodbye-microservices). It was a large project, which fits Orosz's point that such doors are expensive and not locked.
+
 **Some doors close behind you**, because customers come to rely on what you decided:
 
 - the **protocol** a service uses, since every customer would have to move, or you would have to maintain a translation;
 - the way you **number versions**;
 - a **public API declared stable**, which can then change only as a new version;
 - a **new service for customers**. That is why Amazon sets a high bar before it declares a cloud service generally available: afterwards it has to keep it going for years, even at a loss.
+
+> **Later research.** Even Amazon's door turned out to swing both ways. In July 2024 its cloud business [stopped taking new customers for several services](https://www.techtarget.com/searchsoftwarequality/news/366599773/AWS-CodeCommit-Cloud9-closure-communication-critiqued), among them CodeCommit, Cloud9 and S3 Select, while existing customers could stay. After customers objected it [brought CodeCommit back in November 2025](https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/). For services it does retire, its [lifecycle page](https://aws.amazon.com/products/lifecycle/) now speaks of about 12 months' notice, not years.
 
 Others lie in between, such as moving data. The advice is to ask which kind it is. Do not debate or prototype two-way doors for long; just choose. For one-way doors do your homework, prove that it works with a prototype, and make the first step easy to undo. Telling them apart takes practice, so when a project is finished, look back at how your decisions turned out.
 
@@ -3007,6 +3049,8 @@ And also: how exactly does this work? What does this library do underneath? What
 - **Hoard knowledge.** Willison told Orosz that much of success in technology comes from continually collecting things you know how to do and looking for chances to combine them. So explore fields away from your main one. They may be useful one day.
 - **Let your methods change.** Orosz has moved from books to videos to reference documentation, back to books, and now to AI tools. Guidance suits the start in a new field, exploring alone suits a deep interest, and a problem you have to solve is a strong motive. Colleagues who are willing to help can make it much faster.
 
+> **Later research.** The advice to match the method to your level is well supported. A [meta-analysis of 60 experiments](https://doi.org/10.1016/j.learninstruc.2025.102142) found that people who know little about a subject learn better with a lot of guidance, and people who know a lot learn better with little. Of the two mistakes, leaving a beginner without help is the worse one.
+
 ## Keep challenging yourself
 
 Learning anything new follows a curve that is steep at first and flattens out. In the **beginner** phase you struggle with the basics but get past them quickly. When you are **proficient** you discover advanced features and look inside, first quickly and then more slowly, until little surprises you. As an **expert** there is not much left, until a new version arrives, which drops you back to proficient for a while. Only in fast-changing places, such as the front of an industry or a startup growing at great speed, do you never quite feel like an expert.
@@ -3029,6 +3073,8 @@ Change can take years or months. ChatGPT launched in November 2022 and had 100 m
 - **through the news**: newsletters, podcasts and sites for your field, perhaps in a reader that gathers them;
 - **through side projects** and prototypes;
 - **by tinkering at work**: a small tool for yourself or the team, in a framework you have always wanted to try, followed by a short talk about it over lunch.
+
+> **Fact check.** ChatGPT's 100 million users are an estimate, and came sooner. Outside analysts [put it at that number in January 2023](https://time.com/6253615/chatgpt-fastest-growing/), two months after its launch and not three.
 
 ## Give yourself a break
 
