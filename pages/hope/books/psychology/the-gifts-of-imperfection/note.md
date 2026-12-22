@@ -7,7 +7,7 @@ summary: How to let go of who you think you should be and live from worthiness, 
 
 # The book in brief
 
-*Brené Brown, The Gifts of Imperfection: Let Go of Who You Think You're Supposed to Be and Embrace Who You Are (2010). A chapter-by-chapter summary of the whole book, made from the tenth-anniversary edition, from the opening note to the Integration Index. The "In practice" lists turn each chapter's points into actions, and the plan in "Putting it into practice" arranges the book's advice in an order made for this note; everything else is from the book.*
+*Brené Brown, The Gifts of Imperfection: Let Go of Who You Think You're Supposed to Be and Embrace Who You Are (2010). A chapter-by-chapter summary of the whole book, made from the tenth-anniversary edition, from the opening note to the Integration Index. The "In practice" lists turn each chapter's points into actions, and the plan in "Putting it into practice" arranges the book's advice in an order made for this note. Everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the 10th Anniversary Note, the chapters on love and on what gets in the way, and Guideposts 2, 3, 4, 6 and 7. "Later research" is evidence from other researchers, mostly newer than the book. "Fact check" marks a place where the book goes further than its source, or where a quotation or detail does not hold up. They cover the clearest cases, not every claim.*
 
 Most of us spend our lives trying to earn the right to feel good enough. We perform, please and perfect, compare ourselves with the people next door, wear our exhaustion like a medal and keep quiet about whatever does not fit the picture. Brené Brown, a research professor of social work at the University of Houston, calls this **hustling for worthiness**, and argues that it can never work, because worthiness is not something to be earned. It is found inside our own story, including the parts we would like to hide.
 
@@ -93,6 +93,8 @@ The most substantial addition is a caveat on the whole book. Ten years of teachi
 So telling people to embrace their vulnerability without considering what they have lived through may be asking them to do something unsafe. The same openness can make one person look brave and strong, and be taken in another as proof of a prejudice someone already held. Being imperfect, authentic and vulnerable belongs to being human; it should not be a privilege for those who can get away with it.
 
 Her conclusion is that wholehearted living is not only work on yourself. Everyone shares responsibility for making spaces where people can be vulnerable safely and for taking apart the systems that keep causing trauma. She leans on Martin Luther King Jr.'s point that nobody is free until everybody is.
+
+> **Fact check.** The book gives no source for the King line, and the thought is well documented elsewhere. [Emma Lazarus](https://jwa.org/womenofvalor/lazarus) wrote almost the same words in the 1880s, in her essays for American Jews, and [Fannie Lou Hamer](https://www.mississippifreepress.org/fannie-lou-hamer/) told the National Women's Political Caucus in 1971 that nobody is free until everybody is.
 
 She ends with the definition of authenticity from this book, which she uses as a personal prayer. In outline, it asks for the courage to stop being who we think we ought to be and accept who we are, strong and broken together; for the compassion that comes from knowing everyone is made of both strength and struggle; for a just world where self-expression does not depend on privilege; and for connection, belonging and joy.
 
@@ -393,6 +395,8 @@ When Brown put this question to her blog readers in early 2009, the comments bec
 - **Justin Valentin**, a mental health professional, wrote that being a parent to daughters had taught them unconditional love, and that seeing themselves in the daughter who looks like them is a reminder to be kinder to the little girl inside, though loving the daughters is still much easier. Many of Valentin's patients are mothers with drug addictions who say that they hate themselves and love their children. On the surface they do love their children more than themselves. But does that mean they are not harming the children as they harm themselves? Valentin compares our unresolved issues to **secondhand smoke**: people once thought smokers hurt only themselves, and years later found the smoke could be deadly to those around them.
 - **Renae Cobb**, a therapist, thought it was not a matter of either/or. The people we love inspire us to more love and compassion than we could have reached alone, but to go all the way we often have to go down into ourselves, light and shadow, and sort out our own troubles. Loving others fiercely should drive us to learn compassion for ourselves.
 
+> **Later research.** The tie between the two looks looser than Brown's definition makes it. In a [2018 study](https://pubmed.ncbi.nlm.nih.gov/29387268/) of 328 adults, how compassionate people were to others and how compassionate they were to themselves were not significantly related. Whether self-esteem improves relationships is argued over as well. A [2020 review](https://pubmed.ncbi.nlm.nih.gov/31556680/) of long-term studies found a small effect in both directions, and a [2023 reanalysis](https://pubmed.ncbi.nlm.nih.gov/37767502/) of the same data put it down to a statistical artefact. None of these studies measured love as Brown defines it.
+
 Brown agrees with both. In a society that tells you to put yourself last, loving and accepting yourself are close to revolutionary, and are the greatest acts of courage. To join in, we need to understand how love and belonging work, when and why we hustle for worthiness instead of claiming it, and what gets in the way, which is the next chapter.
 
 ## In practice
@@ -486,6 +490,8 @@ Most shame researchers and clinicians separate the two in this way:
 | Effect | Often destructive | Uncomfortable but often helpful |
 
 **Guilt** comes from holding something we have done, or failed to do, up against the person we want to be. It is as powerful as shame, but it moves us to put things right. Shame eats away at the very part of us that believes we can change.
+
+> **Later research.** Shame now looks less one-sided. In [2014](https://pubmed.ncbi.nlm.nih.gov/25401288/) the more ashamed people remembered feeling, the more they wanted to change themselves, and a [2015 review](https://pubmed.ncbi.nlm.nih.gov/26641074/) of 90 samples found that shame goes with constructive behaviour when the failure can be repaired, and with the opposite when it cannot. A [study of 476 jail inmates](https://pubmed.ncbi.nlm.nih.gov/24395738/) fits both views. Those prone to guilt offended less in their first year out. Shame led to more offending when people blamed others for what they had done, and to less when they did not.
 
 **Does shame not keep people in line?** Brown's answer, shared by many professionals, is that it is far more likely to cause harmful behaviour than to cure it. Shame leaves us disconnected and desperate for worthiness, and in that state we are more likely to hurt ourselves or shame others. It correlates strongly with violence, aggression, depression, addiction, eating disorders and bullying. Children who talk to themselves in the language of shame ("I am bad") struggle badly with self-worth compared with those who use the language of guilt ("I did something bad"), and using shame to raise children teaches them they are not inherently lovable.
 
@@ -621,6 +627,8 @@ They are. Wherever there is perfectionism, shame is lurking; shame is perfection
 - **It is not self-improvement.** At its core it is about earning approval. Most perfectionists were praised as children for performance: marks, manners, following rules, pleasing people, appearance, sport. Along the way they came to believe that they *are* what they accomplish and how well they do it. Healthy striving looks inward and asks how I can improve. Perfectionism looks outward and asks what they will think.
 
 Research shows that perfectionism hampers success and often leads to depression, anxiety, addiction and **life-paralysis**: all the opportunities we miss because we are afraid to put anything imperfect into the world, and all the dreams we do not follow for fear of failing or disappointing people. Any risk is terrifying when your self-worth depends on the result.
+
+> **Later research.** On success the evidence is mixed. A [2018 review](https://pubmed.ncbi.nlm.nih.gov/29927262/) of perfectionism at work found that it brings benefits as well as costs, with no clear link either way to how well people do their jobs. Researchers also see several sides to perfectionism, while Brown keeps the word for the harmful one.
 
 ## Brown's definition, in four parts
 
@@ -758,13 +766,19 @@ Looking at her behaviour through vulnerability, and not only through addiction, 
 
 No finding changed her daily life more than the third one. There is a full range of human emotion, and dulling the dark end dulls the bright end as well. While she took the edge off pain, she was unknowingly taking it off joy.
 
+> **Later research.** At least one kind of numbing does work like this. In [two experiments](https://pubmed.ncbi.nlm.nih.gov/25862546/) in 2015, people who had taken the painkiller acetaminophen (paracetamol) reacted less strongly to unpleasant pictures than people given a placebo, and less strongly to pleasant ones too. That is one drug, and it does not show that the same is true of work, food or shopping.
+
 Joy has thorns of its own. Loving someone fiercely, believing in something with your whole heart, celebrating a moment you know will pass: all of these mean vulnerability and often pain. Lose your tolerance for discomfort and you lose joy. Addiction research bears this out, since an intensely good experience is as likely to trigger a relapse as an intensely painful one.
+
+> **Fact check.** Her sources do not go quite that far. In the [study she cites](https://pubmed.ncbi.nlm.nih.gov/9720004/), of 142 people treated for alcoholism, feeling good was one of the two triggers that men named most often, but women more often named feeling down. An [overview](https://pmc.ncbi.nlm.nih.gov/articles/PMC6760427/) co-written by Alan Marlatt, whose book she also cites, says that bad moods carry the highest rate of relapse. Together with conflict, they set off more than half of the relapses he analysed. It does count good moods, such as celebrations, as a risk.
 
 So there is a vicious circle. Little joy means no reservoir to draw on when hard things happen; they hurt more, so I numb; because I numb, I feel no joy. The way out is to recognise the discomfort of vulnerability and lean into it, which takes both spirit and resilience.
 
 ## Is spirituality necessary?
 
 Colleagues ask this often, and Brown's answer from the data is yes. Hopelessness, fear, blame, pain, vulnerability and disconnection all sabotage resilience. The only thing she found broad and fierce enough to answer them all is the belief that we are in this together and that something greater than us can bring love and compassion into our lives.
+
+> **Later research.** Other studies support a link, but not a necessity. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/33499688/) of 34 studies found a moderate correlation (0.40) between spirituality or religion and resilience, which leaves a good deal to other things and cannot show which causes which. And a [2018 review](https://pubmed.ncbi.nlm.nih.gov/29902711/) of 54 studies found that resilience is the most common response to events that could be traumatic, seen in about two-thirds of people on average.
 
 No single version has a monopoly. It is not about denominations or dogma, and each of us has to define spirituality in a way that inspires us. She connects with God mostly through nature, community and music. Purpose, meaning and perspective let us understand what has happened and move on; without them it is easy to lose hope, numb ourselves or be overwhelmed. At the heart of spirituality is connection, and when we believe in it we do not feel alone.
 
@@ -806,6 +820,8 @@ Some of the biggest changes in Brown's thinking came from seeing which ideas tur
 2. People described both as **spiritual practices** tied to a belief in human connection and a power greater than ourselves.
 3. People were quick to separate **happiness**, a feeling connected to circumstances, from **joy**, a spiritual way of engaging with the world connected to gratitude.
 
+> **Later research.** Interviews with joyful people cannot show that gratitude came first. Experiments are a better test, and they find that it does help, but modestly. A [2025 review](https://pubmed.ncbi.nlm.nih.gov/40627390/) of 145 papers, with 24,804 people in 28 countries, found that gratitude exercises raised well-being by a small amount.
+
 ## Gratitude is a practice, not an attitude
 
 What struck Brown most was the word *practice*, because she had always valued knowledge above it. She had believed in an attitude of gratitude. But an attitude is a way of thinking, and does not always turn into behaviour. She has what she calls a **yoga attitude**: she believes in mindfulness, breathing and the connection of body and mind, and even owns the clothes. Put her on a mat and ask for a headstand, and none of that helps, because she does not practise.
@@ -833,6 +849,8 @@ The explanation that best fitted her findings came from a theologian, Anne Rober
 | What it described | The freedom of the rich from ordinary cares, or someone who had received good fortune such as money or health | The culmination of being, a good mood of the soul |
 | Comes from | Circumstances | God, virtue and wisdom; it is not for beginners |
 | Opposite | (not discussed) | Fear, not sadness |
+
+> **Fact check.** The Greek does not divide so neatly. [*Makarios*](https://biblehub.com/greek/3107.htm) means blessed or happy, and the Sermon on the Mount uses it of the poor in spirit and those who mourn, not the rich. [*Chairo*](https://biblehub.com/greek/5463.htm) is a verb, to rejoice, and was also an everyday greeting; the noun for joy is [*chara*](https://biblehub.com/greek/5479.htm). The New Testament does set rejoicing against weeping and sorrow, as in John 16:20.
 
 The quotation that opens this part, from Adela Rogers St. Johns, makes a similar distinction: happiness is an atmosphere we are sometimes lucky enough to live in, while joy is a light that fills us with hope, faith and love.
 
@@ -947,6 +965,8 @@ So the instruction becomes a crushing paradox: fit in *and* stand out. Be like e
 
 That takes huge amounts of energy, leaving little for creativity, gratitude, joy and authenticity. Brown now understands the saying she attributes to Theodore Roosevelt, that comparison steals joy. Again and again she has felt good about herself, her family and her life, and lost it in a second by comparing.
 
+> **Fact check.** [Quote Investigator](https://quoteinvestigator.com/2021/02/06/thief-of-joy/) found no real evidence that Roosevelt said this. The earliest use it could find of comparison as a "thief of joy" is from 2003, by a writer named Ray Cummings, and it suspects the saying was already going round without a name attached.
+
 ## "I'm not the creative type"
 
 As she grew older she valued creativity less and less. She told people she was not the creative type, while privately wondering who had time for painting and scrapbooks when there was real achieving to be done. By forty her lack of interest had turned to disdain: making things for the sake of it was self-indulgent at best and flaky at worst. She knew professionally that when we are that entrenched about something we ought to look into it, and now thinks that admitting how much she missed creating would have been too painful.
@@ -999,6 +1019,8 @@ He lists seven properties of play. The first, and the one Brown discusses, is th
 Here her work on shame comes in. When self-worth is tied to net worth and to productivity, doing something purposeless is rare, and for many people the very idea brings on anxiety. Whether we run a company, raise a family, make art or study, we tell ourselves there is no time, that play is wasted time, and that even sleep is.
 
 Stuart Brown argues that play is not optional. In his view, the opposite of play is depression, not work. Respecting our need for play can transform work: it brings back excitement and newness, helps us cope with difficulties, gives a sense of expansiveness, helps us master our craft and is part of every creative process. Lasting joy in our work can come only through play that springs from our own needs, and without play work eventually fails.
+
+> **Later research.** The strongest claims for play run ahead of the evidence. A [2013 review](https://pubmed.ncbi.nlm.nih.gov/22905949/) of children's pretend play found no good support for the idea that it is uniquely important to development, creativity and social skills included. It may be one good route among several. The review did not cover other kinds of play, or play in adults.
 
 ## Rest
 
