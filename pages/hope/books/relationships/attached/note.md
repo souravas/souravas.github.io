@@ -7,7 +7,7 @@ summary: How the secure, anxious and avoidant attachment styles shape romantic l
 
 # The book in brief
 
-*Amir Levine and Rachel Heller, Attached: The New Science of Adult Attachment and How It Can Help You Find—and Keep—Love (2010). A chapter-by-chapter summary of the whole book, from the Introduction to the Epilogue. Examples marked "Original example" are written for this note; everything else is from the book.*
+*Amir Levine and Rachel Heller, Attached: The New Science of Adult Attachment and How It Can Help You Find—and Keep—Love (2010). A chapter-by-chapter summary of the whole book, from the Introduction to the Epilogue. Examples marked "Original example" are written for this note; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1, 2, 4, 5, 6, 7, 9, 10 and 12. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Why do intelligent, resilient people fall apart over a partner who sends mixed signals, lose interest in good partners the moment things get close, or feel alone inside long marriages? Amir Levine, a Columbia University psychiatrist and neuroscientist, and Rachel Heller, a social-organisational psychologist, argue that one framework explains most of it: **adult attachment theory**. Begun by John Bowlby and Mary Ainsworth to describe how infants bond with parents, and extended to adult love by Cindy Hazan and Phillip Shaver in the 1980s, it holds that evolution built into us a dedicated **attachment system** that makes us need a few special people and protest when they seem out of reach.
 
@@ -98,6 +98,8 @@ An **attachment style** is the way a person perceives and responds to intimacy i
 People of each style also differ in five things: how they see intimacy and togetherness, how they handle conflict, their attitude to sex, how well they can communicate their wishes and needs, and what they expect from a partner and a relationship.
 
 Everyone falls into one of these categories, whether they are newly dating or married forty years, or, more rarely, into a combination of anxious and avoidant. The authors give the shares as just over 50 percent secure, about 20 percent anxious, about 25 percent avoidant, and the remaining 3 to 5 percent in a fourth, less common category called **disorganized**. Two decades of research, hundreds of papers and dozens of books have confirmed these styles across many countries, including the United States, Australia, Canada, Germany, Israel, Italy, Portugal, the Netherlands and the United Kingdom. One of the theory's main messages is that in romantic situations people are programmed to act in predictable ways, so knowing someone's style lets you understand and anticipate their behaviour.
+
+> **Later research.** The lines between the styles are softer than this. A [2015 analysis](https://pubmed.ncbi.nlm.nih.gov/25559192/) of two samples found that people differ by degree, on scales of anxiety and avoidance, rather than falling into separate types. The shares vary between studies too: in a [large national sample](https://pubmed.ncbi.nlm.nih.gov/9364763/) of American adults, published in 1997, 59 percent were secure, 25 percent avoidant and only 11 percent anxious. The three styles are useful shorthand, but the two dimensions in Chapter 3 are closer to how people vary.
 
 ### Where attachment styles come from
 
@@ -204,6 +206,8 @@ The clearest demonstration comes from **James Coan**, director of the Affective 
 | Holding their husband's hand | Dramatically reduced, barely detectable |
 
 The women who gained most from holding their husband's hand were those who reported the highest marital satisfaction (a point the chapter returns to). The study shows that partners in an intimate relationship regulate each other's emotional well-being, and that their nearness and availability shape the stress response. If our biology responds to a partner this much, the authors ask, how can we be expected to stay highly differentiated from them? Karen had instinctively grasped the calming power of her partner's hand under stress; she only learned afterwards to be ashamed of it.
+
+> **Later research.** The main finding has held up. The [original study](https://pubmed.ncbi.nlm.nih.gov/17201784/) scanned only 16 women, but a [larger one](https://pubmed.ncbi.nlm.nih.gov/28985422/) by Coan's group in 2017, with 110 men and women, again found that a familiar partner's hand eased distress and calmed the brain's response to threat. Two details changed. A stranger's hand now made no difference, and the benefit was no greater for married couples than for couples who were dating, or even for friends.
 
 ## The dependency paradox
 
@@ -428,6 +432,8 @@ Each group's total runs from 11 to 33:
 
 The higher the score, the stronger the leaning; 23 or more signals a strong likelihood. If someone scores high on two groups, they are probably the avoidant and anxious ones, because some behaviours of those two styles look alike on the surface despite coming from very different attitudes to love. In that case, apply the golden rules below.
 
+> **Later research.** Reading a partner's style is possible, but inexact. In [two studies](https://doi.org/10.1177/01461672261448771) published in 2026, with 255 couples between them, people judged their partner's anxiety and avoidance with moderate accuracy, but tended to think the partner more insecure than they were. These people were already couples, so a high score for someone you have met a few times is better taken as a clue than as proof.
+
 ### What a high score means
 
 **High on Group A: avoidant.** You cannot take closeness for granted. Secure and anxious people have a basic wish to be close; in an avoidant it is missing. Avoidants do need attachment and love, since they have the same brain mechanism for attachment, but they feel suffocated when things get too close. Everyday exchanges, whether about the television channel or how to raise the children, are really negotiations over space and independence, and you often end up giving in because otherwise they withdraw. Research shows avoidants hardly ever date each other: they lack the glue that holds a relationship together.
@@ -576,6 +582,8 @@ Had Emily known attachment science, she would have known that, being anxious, sh
 
 **Paula Pietromonaco** (University of Massachusetts) and **Katherine Carnelley** (University of Southampton) found that avoidant people actually prefer anxious partners, and **Jeffry Simpson** (University of Minnesota) found that anxious women are more likely to date avoidant men. Pietromonaco and Carnelley suggest the two styles complement each other in a perverse way, because each confirms the other's beliefs. The avoidant's defensive belief that they are strong and independent, and that others try to pull them into more closeness than they want, is confirmed. The anxious person's belief that they want more intimacy than a partner can give, and that they will eventually be let down, is confirmed too. Each is drawn to replay a familiar script.
 
+> **Fact check.** The evidence on this pull was already divided when the book came out, and it gives only one side. [Three studies in 1996](https://doi.org/10.1111/j.1475-6811.1996.tb00107.x) found that people were mostly drawn to partners with a style like their own, and that anxious people seemed especially put off by avoidant ones. A [2009 review](https://doi.org/10.1177/0265407509345653) found support for opposites pairing up in studies of long-term couples, but not in most studies of whom people are first attracted to. Anxious-avoidant couples certainly exist. That the two styles seek each other out is much less certain.
+
 ### The emotional roller coaster
 
 With an avoidant, mixed signals come early: he calls, but takes his time; he is interested, but makes clear he is still seeing others. Every mixed message activates your system and you become preoccupied; then a compliment or romantic gesture sends you soaring and you decide he is interested after all. The high quickly fades, ambiguity returns, and down you go again, always waiting for the next small reassurance. After a while you start equating the anxiety, preoccupation, obsession and brief bursts of joy with love. What you are really doing is mistaking an **activated attachment system** for passion.
@@ -600,6 +608,8 @@ The third reason is arithmetic. Three facts combine:
 - **Secure people rarely go through many partners.** Once things click they form a lasting, committed relationship, so they take a long time to reappear in the pool, if they ever do.
 - **Avoidants rarely pair with each other**, lacking the emotional glue to stay together; one study of dating couples found not a single avoidant-avoidant pair. So they date people of other styles.
 
+> **Fact check.** The [study of dating couples](https://pubmed.ncbi.nlm.nih.gov/8169762/) behind the third point found no pairs of two anxious people either, among its 354 couples, which the book does not mention. So the missing avoidant pairs do not show that avoidants lack a glue that everyone else has. The same study found that relationships with an avoidant man were surprisingly stable over three years, even though both partners rated them poorly. That new dates are far more likely to be avoidant is the authors' reasoning from these points, not something the book has a figure for.
+
 Put together, the chance that a new date is avoidant is far higher than their 25 percent share of the population. They are recycled into the pool quickly, they do not date each other for long, and secure people are scarce in the pool, so they meet you and other anxious people.
 
 ## When you do meet someone secure
@@ -623,6 +633,8 @@ Chloe paid dearly for assuming an activated system was a precondition of love. *
 ## What happens when you follow common dating advice
 
 Many popular dating books advise playing it cool to land a partner: do not make yourself too available, say you are busy when you are not, never call first, do not seem to care too much, stay mysterious. Supposedly this keeps your dignity and earns respect. In fact it means acting against your real needs and feelings to look strong and self-sufficient. The books are right that it can make you more attractive, but, unaware of attachment science, they do not say to whom: an **avoidant** partner. In effect you ignore your own needs and let the other person set the level of closeness, so an avoidant can enjoy your warmth when together without having to meet your need for intimacy the rest of the time, coming and going as they please.
+
+> **Later research.** Playing it cool may draw anxious people more than avoidant ones. In four studies with over 900 people, published in 2020 and [summarised by one author's university](https://news.ku.edu/news/article/2020/06/25/study-asks-whos-playing-hard-get-and-whos-attracted-ploy), those higher in avoidance said they played hard to get more often themselves, while those higher in anxiety said they more often pursued people who did. That does not weaken the advice to be open about your needs. If anything, it is a warning to anxious readers about whom they chase.
 
 If the game is only an act, it backfires. An avoidant will soon see through you, since they are good at detecting anyone who might encroach on their autonomy. And when you eventually show your true colours (wanting deep intimacy, lots of time together, the chance to let your guard down), your avoidant partner will get cold feet and start withdrawing. Either way you lose, because you have attracted the wrong kind of partner for you.
 
@@ -776,6 +788,8 @@ These are the two trickiest ways avoidants shortchange themselves. Believing in 
 
 Having devalued a relationship, avoidants often wake up long after it has gone stale, the irritations forgotten, wondering what went wrong and yearning for the lost love. This is the **phantom ex** phenomenon. As with Carole, once there is time and distance, love and admiration return: at a safe distance intimacy no longer threatens, so there is no need to suppress the feelings. You remember all the ex's fine qualities and decide they were the best partner you ever had, while unable to say why they were wrong for you, or to remember why you ended it (or behaved so badly they had to leave). You put them on a pedestal as the lost love of your life. Sometimes you try to resume, starting a cycle of approaching and withdrawing; sometimes, even if they are available, you make no move but keep thinking about them. Either way the phantom ex acts as a deactivating strategy against new relationships: you will probably never get back together, but knowing they are out there makes any new partner seem insignificant by comparison.
 
+> **Fact check.** The book gives no study for the phantom ex, and research on missing a former partner points to a different style. [Work published in 2009](https://pubmed.ncbi.nlm.nih.gov/19625631/) found, as earlier studies had, that it is anxious people who tend to long for an ex, unless they have someone new. In a [1990 study](https://doi.org/10.1037/0022-3514.59.5.971) that the book lists among its sources, avoidant men were less upset than other people after a breakup. Some avoidants may well idealise an ex, as Carole did, but pining for one is not good evidence that a person is avoidant.
+
 ### The power of "the one"
 
 You go out with someone amazing, perhaps for a long time or very intensely, believing they are the one, and then, as you grow closer, a chill sets in. You notice an odd way of eating, or the way they blow their nose infuriates you, and after the first exhilaration you feel suffocated and need to step back. What you do not see is that this surge of negativity may be a deactivating strategy, unconsciously triggered to switch off your attachment needs. Unwilling to look inward, and assuming everyone has the same capacity for intimacy, you conclude you are just not in love enough and pull away. Your partner is crushed and protests, which only convinces you further they are not the one. You repeat the cycle from date to date, always believing that the one, when found, will connect with you effortlessly on another level.
@@ -794,6 +808,8 @@ Being avoidant, then, is a life spent suppressing a powerful attachment system w
 6. **Nix the phantom ex.** When you catch yourself idealising a particular ex, acknowledge that they are not, and never were, a viable option. Remember how critical you were of that relationship and how wary of committing, so that you stop using them to deactivate and can focus on someone new.
 7. **Forget about "the one."** The authors believe in soul mates, but think you must take part in making one. Do not wait for someone who fits your checklist and expect everything to fall into place; make someone your soul mate by choosing them from the crowd, letting them get close and making them a special part of you.
 8. **Adopt the distraction strategy.** Recalling the experiment in which a distracting task brought avoidants' attachment feelings to the surface, do things together that occupy your attention (hiking, sailing, cooking a meal). With your mind partly elsewhere, it is easier to let your guard down and reach your loving feelings.
+
+> **Later research.** There is now some direct support for change of this kind. In [three studies](https://pubmed.ncbi.nlm.nih.gov/28737417/) published in 2017, more avoidant people felt less negative and rated their relationship higher after positive, intimate experiences with a partner. In the third, those who did activities together that were meant to build intimacy opened up more over time and were less avoidant a month later. The studies did not test the eight steps themselves, or follow people for longer.
 
 The authors point to Part Three for more avoidance-busting tips.
 
@@ -815,7 +831,11 @@ What is so special about secure people, who seem, if anything, a little dull? Le
 
 Research repeatedly finds that a secure attachment style is the best predictor of happiness in a relationship, and secure people report higher satisfaction than others. **Patrick Keelan**, for his doctoral dissertation at the University of Toronto, worked with the late **Kenneth Dion** and his wife and long-time research partner **Karen Dion** to follow more than a hundred dating university students for four months. Secure students kept high levels of satisfaction, commitment and trust throughout; insecure students reported all three falling over the same period.
 
+> **Later research.** Attachment style matters, but it is not the best predictor. A [2020 analysis](https://pubmed.ncbi.nlm.nih.gov/32719123/) pooled 43 studies that followed couples over time. How happy people were went above all with how they saw the relationship itself: how committed and satisfied they thought their partner was, appreciation, their sex life and conflict. Avoidance and anxiety were among the five strongest personal traits, but traits told the researchers nothing extra once those views were known, and neither did the partner's own answers. Nothing predicted well whether a relationship would get better or worse.
+
 What happens when secure and insecure people pair up? In another study, observers rated how well couples functioned in a joint task. Unsurprisingly, couples in which both partners were secure did better than couples in which both were anxious or avoidant. More interesting, couples with only one secure partner did just as well as fully secure couples: both had less conflict and were rated better functioning than insecure pairs. This is the **secure buffering effect**: secure people somehow raise an insecure partner's satisfaction and functioning to their own high level. Being with someone secure nurtures you towards security.
+
+> **Fact check.** The [study](https://doi.org/10.1177/019251392013004003) had 27 married couples, and it does not show that a secure partner raises the other's satisfaction. Observers did rate the mixed couples as working together better than the insecure ones, but how satisfied the spouses said they were had no link with their attachment style. Style was also judged from an interview about childhood, not from how they treated each other. The general idea has better support from a [2024 study](https://doi.org/10.1177/19485506241237294) of 539 newlywed couples, in which the effect of one partner's insecurity on the marriage depended on the other's.
 
 ## Tell me, is it magic?
 
@@ -857,6 +877,8 @@ Bowlby believed attachment styles come from life experience, especially early in
 - **Infant security does not reliably last.** Researchers reassessed people who had been infants in the 1970s and 1980s, now about 20. Three studies found no link between security in infancy and in adulthood; two found a statistically significant one. Any correlation is weak at best.
 
 Security, then, comes from a mosaic of factors: early bonds with parents, genes, and adult romantic experience. On average, **70 to 75 percent of adults stay in the same attachment category over time, and 25 to 30 percent change**. Researchers attribute the change to adult relationships powerful enough to revise our most basic beliefs about connection, and it runs both ways: secure people can become less secure, and insecure people more secure. For the insecure, this may be the ticket to happiness; for the secure, it is a warning, because they have a lot to lose.
+
+> **Later research.** Single events may change people less than this suggests. A [2021 study](https://pubmed.ncbi.nlm.nih.gov/32790474/) followed more than 4,000 people through events such as starting a relationship or changing jobs. Half the kinds of event studied shifted attachment at once, but people mostly drifted back to where they had been heading before, and only a quarter of the events left the average person lastingly different. Individuals varied a good deal, some becoming more secure for good and others less, and how they saw the event, as good or bad, was part of the reason.
 
 ### Creating a secure base for your partner
 
@@ -992,6 +1014,8 @@ A **working model** is your basic belief system about romantic relationships: wh
 ### Why revisiting memories helps
 
 Research into the molecular basis of memory shows that each time we recall a memory we disrupt it and change it for good. Memories are not dusty books on a library shelf but living things, re-edited every time we retrieve them, so present experience reshapes our view of the past. Re-examining past relationships through an attachment lens therefore lets you revise the unhelpful beliefs that rest on those memories, and reshape your working model towards security.
+
+> **Later research.** This is put too firmly. Recalling a memory can sometimes open it to change, but not every time. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/35247380/) of studies in people and animals says the field has been troubled from the start by results that others could not repeat, and a [2023 review](https://pubmed.ncbi.nlm.nih.gov/36085236/) finds the theory, and the conditions under which it is meant to apply, too vaguely defined to test properly. The inventory does not depend on this. You can come to see a past relationship differently without the memory itself being rewritten.
 
 ## The relationship inventory
 
@@ -1210,6 +1234,8 @@ Their needs clashed continuously: his to keep distance, hers to get closer. His 
 
 Marsha described Craig as the least sexual person she ever dated. Avoidants often use sex to create distance. That does not mean they will cheat, though studies show they are more likely to than other styles: **Phillip Shaver** and **Dory Schachner**, then a graduate student at the University of California, Davis, found that avoidants were the most willing of the three styles to make a pass at someone else's partner or to respond to one.
 
+> **Later research.** On cheating, avoidants stand out less than this suggests. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38163207/) of 17 studies, with 13,666 people, linked infidelity in marriage to both anxiety and avoidance. The link was very weak for people who are avoidant without being anxious (a correlation of 0.07, where 1 would be a perfect match) and somewhat stronger for those who are both (0.19). In [two studies](https://pubmed.ncbi.nlm.nih.gov/23544923/) of 207 newlywed couples, avoidant spouses were no more likely to cheat than others, while cheating was more likely when either partner was anxious.
+
 Even when faithful, avoidants have other ways of using sex to push partners away. Anxious people prefer strong emotional involvement during sex and enjoy its intimate parts, such as kissing and caressing. Avoidants may focus only on the act itself and skip holding and cuddling, set rules such as no kissing to make sex less intimate, have sex rarely or never with their partner, or fantasise about others during it. Long-term couples may use fantasy to spice things up, but as a shared adventure that brings them closer; for avoidants fantasy is a deactivating strategy that keeps them isolated. In a study of married and cohabiting couples, the Canadian researchers **Audrey Brassard** and **Yvan Lussier**, with Shaver, found that avoidant men and women had less sex with their partners than people of other styles, and even less if the partner was anxious. The researchers think the anxious partner's wish for a lot of physical closeness makes the avoidant withdraw further, and cutting sex to a minimum is an effective way to avoid intimacy. Anxious people, for their part, use sex for affirmation and as a gauge of how attractive their partner finds them. With one partner attaching so much weight to sex and the other avoiding physical intimacy, a clash is almost inevitable. Not every anxious-avoidant couple has sexual problems; where they do not, the detachment takes another form.
 
 ## Life in the inner circle
@@ -1263,6 +1289,8 @@ Many people in an anxious-avoidant trap struggle to admit, to themselves or othe
 ## The rebound effect
 
 Why is it so hard to walk away even once you know you have become the enemy? First, because it hurts. Being mistreated is painful, but severing an attachment bond is even more painful. You may know rationally that you should leave while your emotional brain is not ready. The attachment system's circuits evolved to discourage being alone, and one way they nudge us back to a partner is real pain when we are apart. Studies find that the brain areas that light up in scans when we break a leg are also activated when we split from a partner; the brain registers the loss of an attachment figure much like physical pain.
+
+> **Later research.** The hurt is real, but the brain does not seem to register it as physical pain. In a [2014 study](https://pubmed.ncbi.nlm.nih.gov/25400102/), 60 people were scanned while they felt painful heat and while they looked at photos of a former partner. The two overlap in the same broad regions, as the book says, but the detailed patterns of activity were different, and a pattern that reliably picked out one was no better than chance at spotting the other.
 
 Thinking is hijacked too. Once the attachment system is activated, you are flooded with positive memories of the few good times and forget the many bad ones; you recall how sweet they were the other day when you were upset and forget that they caused the upset. This powerful effect is a major reason Marsha stayed so long.
 
@@ -1486,6 +1514,8 @@ Rebecca acts in a typically anxious way. Tom's long hours have activated her att
 ## Preventing conflict: attachment biology 101
 
 Sometimes understanding the biology of attachment prevents conflict before it starts. **Oxytocin**, a hormone and neuropeptide, plays a major role in attachment. It triggers labour, strengthens attachment, and acts as a social-cohesion hormone that increases trust and cooperation. We get a boost of it during orgasm and even when we cuddle, hence its nickname the **cuddle hormone**. When other demands press, we often cut back on time with our partner, but the neuroscience suggests rethinking that: forgoing closeness means missing the oxytocin boost, which makes us less agreeable and more prone to conflict. Before skipping the Sunday-morning cuddle to catch up on work, think again; that small act might protect the relationship against conflict for days.
+
+> **Later research.** The link between oxytocin and trust has not held up well in people. A [2015 review](https://pubmed.ncbi.nlm.nih.gov/26581735/) found no reliable evidence for it, and a [large repeat](https://pubmed.ncbi.nlm.nih.gov/32514040/) of the best-known experiment, in 2020, found that oxytocin did not make people more trusting. The advice about cuddling has better support than the explanation. In a [2018 study](https://pubmed.ncbi.nlm.nih.gov/30281606/) that interviewed 404 adults every night for two weeks, people felt less bad about a conflict on days when they had been hugged, though that cannot prove the hug was the cause.
 
 ## Why insecure people don't approach conflict head-on
 
