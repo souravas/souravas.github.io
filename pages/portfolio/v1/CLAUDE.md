@@ -8,4 +8,4 @@ On phones and tablets (820px and under) the links fold into the menu and leave t
 
 **Print** (December 2026; v1 had none before, and printed dark it came out near-white on white): the light theme's ink on white, whichever theme is on screen, with the header, progress line, buttons, form and design switch left off.
 
-The stand-ins cover Instrument Serif only and were measured on the headline's first line, which is why the headline keeps its three lines (the résumé's `headline`, set as `.line` spans). The hero has no entrance animation and nothing on the page loops; see the root guide.
+The stand-ins cover Instrument Serif only and were measured on the headline's first line, which is why the headline keeps its three lines (the résumé's `headline`, set as `.line` spans). The hero has no entrance animation and nothing on the page loops; see the [portfolio guide](../../../shared/portfolio/CLAUDE.md).

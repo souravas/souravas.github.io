@@ -4,7 +4,7 @@ The browser homepage: every bookmark a key, each group a block of keys under its
 
 Keypad is the only design, and there are no `/start/vN` pages. The two it replaced in November 2026 (lists in columns, and *Shelves*) are in the git history, with the `start/bookmarks.html` the three shared.
 
-The gear at the right of the prompt opens the [shared Settings dialog](../../../shared/appearance/theme-dialog.js). Start keeps its choices under `start-settings`. The [shared appearance module](../../../shared/appearance/appearance.js) derives the key faces and keeps shortcut legends and accents readable. Black with a plain background uses the keypad's original surfaces.
+The gear at the right of the prompt opens the [shared Settings dialog](../../../shared/appearance/theme-dialog.js). The [shared appearance module](../../../shared/appearance/appearance.js) derives the key faces and keeps shortcut legends and accents readable. Black with a plain background uses the keypad's original surfaces.
 
 **Bookmarks**: the groups, the links and their order are in [index.html](index.html); don't copy them into this file. A bookmark is a plain `<li>` link whose icon is a `<symbol>` in the page's sprite (`si-*` Simple Icons, `logo-*` single-colour site logos, `mdi-*` Material Design Icons; 24×24, `currentColor`). Optional attributes:
 

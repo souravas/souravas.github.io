@@ -10,10 +10,10 @@
 - Continue reading shows up to three unfinished books from `learn-reading`. Completed books and estimated time read come from the same saved percentages and the rounded durations in [noteDetails](../../../shared/reader/markdown.js). Only current books count. The estimate does not track elapsed time.
 - Recently added sorts all summaries by Git addition order, with uncommitted additions first. The build job checks out full history. Without Git history the section is omitted. The illustrated covers use SVG symbols in index.html and a stable design per slug from shelf.js.
 - A book's parts are `#` headings like its chapters. `isPart` in [../../../shared/reader/markdown.js](../../../shared/reader/markdown.js) tells them apart, and they show as a panel between chapters, a heading in Contents and a label in the rail.
-- [style.css](style.css) imports the shared base and appearance styles. /books and the book pages are `learn` for appearance (`learn-settings`). None of them registers the service worker.
+- [style.css](style.css) imports the shared base and appearance styles. The library and book readers have no service worker.
 - /learn/books and anything under it redirect (301) to the same place under /books, by [public/_redirects](../../../public/_redirects). The Books entry at the top of /hope's list opens /books directly.
 - /social, the hub of the social-skills books, gave way to /books and its categories on 6 December 2026.
 
-Index is the default. `library-layout` remembers Shelf. Recently added is a sort over the full catalog using Git addition order (omitted when history is absent). The sticky toolbar opens a sort and filter dialog. Removable chips reflect the URL, and the Index clamps descriptions to two lines while keeping the full text searchable. Shelf badges and meters use the same progress as Continue. Keep each cover design in sync across shelf.js, index.html and style.css.
+Index is the default. `library-layout` remembers Shelf. The sticky toolbar opens a sort and filter dialog. Removable chips reflect the URL, and the Index clamps descriptions to two lines while keeping the full text searchable. Shelf badges and meters use the same progress as Continue. Keep each cover design in sync across shelf.js, index.html and style.css.
 
 In the catalog a book's title is its link, stretched over the row (`.book h3 a::after`), so a screen reader hears the title alone rather than the whole row.
