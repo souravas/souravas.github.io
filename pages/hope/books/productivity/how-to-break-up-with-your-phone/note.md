@@ -7,7 +7,7 @@ summary: How phones are engineered to hook us and what that does to attention, m
 
 # The book in brief
 
-*Catherine Price, How to Break Up with Your Phone: The 30-Day Plan to Take Back Your Life (2018). A chapter-by-chapter summary of the whole book, from the Open Letter and Introduction to the Epilogue and Recommended Resources; everything in it is from the book.*
+*Catherine Price, How to Break Up with Your Phone: The 30-Day Plan to Take Back Your Life (2018). A chapter-by-chapter summary of the whole book, from the Open Letter and Introduction to the Epilogue and Recommended Resources; everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction, Chapters 1 to 7, 9 and 10, Weeks 1 to 4 and the Recommended Resources. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Price, a health and science journalist, noticed that a decade of smartphone use had left her with a shorter attention span, a weaker memory, worse sleep and less time for the books, friends and music she loved, and that almost everyone she mentioned it to felt the same. Surveys agree: Americans check their phones dozens of times a day and spend over four hours a day on them, and most think a digital detox would help them, yet few ever try. Her diagnosis is that the phone is not the problem; our relationship with it is. Smartphones arrived so fast that nobody decided what they wanted from them, and **breaking up with your phone** means taking the pause to decide, keeping what you love and dropping what you don't, so the phone serves you rather than the other way round.
 
@@ -139,6 +139,8 @@ The statistics she gathers:
 - Nearly half agree that they cannot imagine life without their smartphone.
 - Nearly one adult in ten admits to checking the phone during sex.
 
+> **Later research.** The injury claim is weak for "text neck". A [2023 review](https://pubmed.ncbi.nlm.nih.gov/37405530/) of 41 articles found no scientific evidence linking the bent-neck texting posture with neck pain. A [2025 review](https://pubmed.ncbi.nlm.nih.gov/40325658/), which tested the research against the usual standards for showing cause, also found no support. These reviews do not cover sore thumbs or elbows.
+
 The figure that struck her most comes from the American Psychological Association's 2017 *Stress in America* report: nearly two-thirds of American adults agree that periodically unplugging or doing a "digital detox" would be good for their mental health, but barely a quarter of them have ever done it.
 
 ## Price's own story
@@ -234,6 +236,8 @@ Price defines addiction as continuing to seek something out despite negative con
 
 That describes how many people feel about their phones, and tech companies themselves seem comfortable with the word: a 2015 Microsoft Canada consumer report ran a full-page infographic announcing that addictive technology behaviours were evident, especially among younger Canadians. If you dislike the word, call it something else; the point is that the same feel-good brain chemicals and reward loops that drive addictions also fire when we check our phones.
 
+> **Later research.** Researchers still disagree about the word. A [2018 review](https://pubmed.ncbi.nlm.nih.gov/29895183/) found too little evidence to call heavy phone use an addiction, because the harm rarely reaches the severity addiction involves, and preferred "problematic use". The World Health Organization's list of diseases now includes [gaming disorder](https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder), which is about games, not phones. The struggle itself is common: a [review of 41 studies](https://pubmed.ncbi.nlm.nih.gov/31779637/) found signs of problematic use in about one in four children and young people. They were also more likely to be depressed or anxious, though most of the studies cannot show which came first.
+
 ## Engagement is the business
 
 Revolutionary technologies do not simply "come along", as Jobs put it; they are designed. Phone and app makers know their products' effects on the brain and pack them with features that trigger those effects, with the explicit aim of maximising our time and attention, which the industry calls **user engagement**. They care about engagement because it is how they make money (Chapter 4).
@@ -254,6 +258,8 @@ Chapter 2 explains the brain chemistry that phones exploit. The main character i
 
 Dopamine has many jobs, but the one that matters here is that, by activating pleasure-related receptors, it teaches the brain to link certain behaviours with rewards, like a rat that learns to press a lever for a food pellet. Dopamine makes us feel excited, we like that, so anything that releases it is something we want to repeat.
 
+> **Fact check.** Dopamine has more to do with wanting than with pleasure. In a [review of decades of work](https://pmc.ncbi.nlm.nih.gov/articles/PMC5171207/), two leading researchers explain that dopamine drives the pull towards a reward, while the enjoyment comes from other brain systems. When dopamine is suppressed, people want a reward less but rate it just as pleasant. This fits the book's larger point rather well: you can crave the phone without enjoying it. Direct evidence on phones is thin. One [brain-scan study](https://pubmed.ncbi.nlm.nih.gov/34113831/) of 22 people found a link between social app use and the brain's capacity to make dopamine, but it cannot show that the phone caused it.
+
 Once an experience reliably releases dopamine, the brain learns the cause and effect and starts releasing dopamine in **anticipation**, whenever it is reminded of the experience. Anticipation is vital for survival (it drives us to look for food), but it also produces **cravings** and, at the extreme, addiction. If checking your phone usually brings a reward, your brain soon releases dopamine whenever it is reminded of the phone, and you start to crave it. That is why seeing someone else check their phone can make you want to check yours.
 
 The rewards can be positive or negative. Sometimes we reach for the phone hoping for something good; just as often we reach for it to escape something unpleasant like boredom or anxiety. Either way, once the brain links checking with reward, we badly want to check, like rats pressing the lever.
@@ -269,6 +275,8 @@ We then blame ourselves for lacking willpower, without realising that designers 
 In a 2017 *60 Minutes* interview, Anderson Cooper spoke with Ramsay Brown, a neuroscience-trained founder of a start-up called Dopamine Labs that writes brain-hacking code for app companies (Price finds him thoughtful rather than sinister). The aim, he explained, is to work out exactly when an app should do something to make you feel a little extra good, so you stay.
 
 His example was Instagram, which he said holds back some new likes so it can deliver them in a sudden burst at the moment most likely to stop you closing the app. He described an algorithm treating each user as a numbered subject in a live experiment, testing whether giving rewards in one burst pattern or another improves their "behaviour", across millions of people in real time. When Cooper asked whether we are guinea pigs, Brown said yes: guinea pigs in a box, pressing the button and sometimes getting likes, kept there on purpose.
+
+> **Fact check.** Instagram denies this. When another member of Dopamine Labs repeated the claim in 2018, Instagram's technology chief [said publicly](https://qz.com/1179432/instagram-allegedly-withholds-likes-to-addict-users-and-keep-them-coming-back-for-more) that the company does not hold back likes. He put any delay down to the [way its systems copy data](https://fstoppers.com/apps/instagram-cto-denies-tactics-deliberately-exploit-human-psychology-213997). Neither side published proof, so treat the story as an allegation from a company that sold this kind of code.
 
 Brown also built an app called **Space** to do the opposite: it imposed a twelve-second delay before a social media app opened, a "moment of Zen" in which you could change your mind. Apple's App Store at first rejected it, Brown said, on the grounds that apps encouraging people to use other apps or their iPhones less were not acceptable. A few days after the segment aired, Apple reversed its decision and made Space available.
 
@@ -335,6 +343,8 @@ Phones excel at making sure we never have to be alone with ourselves, and a 2014
 
 In the first part, volunteers received a mild electric shock and were asked whether it was unpleasant enough that they would pay to avoid another. The researchers took the forty-two who said yes and left each alone in a bare room, with no internet or other distraction, to entertain themselves with their thoughts for fifteen minutes. They could, if they wished, press a button to give themselves the same shock again. Eighteen of the forty-two did, some more than once; one man shocked himself 190 times. The authors' conclusion was that fifteen minutes alone with their thoughts was so unpleasant that many preferred a shock they had said they would pay to avoid.
 
+> **Fact check.** The figures are right, but the average hides a wide gap. In the [study itself](https://pmc.ncbi.nlm.nih.gov/articles/PMC4330241/), 12 of the 18 men pressed the button and only 6 of the 24 women did. The authors thought men's greater taste for strong sensations was the likely reason, so curiosity or thrill-seeking may explain some of the shocks. The milder finding is solid: in a [repeat with 2,557 people](https://pubmed.ncbi.nlm.nih.gov/30035566/) in 11 countries, people everywhere enjoyed an ordinary solitary activity more than sitting and thinking.
+
 ## Beware of geeks bearing gifts
 
 Taken together, these tricks make phones digital **Trojan horses**: harmless-looking accessories packed with manipulations designed to lower our guard. Once it is down, our attention is theirs, and, as the next chapter shows, it is a very valuable prize.
@@ -371,13 +381,19 @@ Price's tip, **How to unlike "likes"**: if you are fixated on collecting likes, 
 
 Likewise, it would be easy to build optional stopping cues into social apps: show only posts from the last hour or day, or let users set a time limit on the feed. But that might lower engagement, so feeds are deliberately endless. We know we will never reach the end, yet keep scrolling for the dopamine of the next post.
 
+> **Later research.** Some of these options now exist. Since 2021 Instagram and Facebook have let people [hide like counts](https://about.fb.com/news/2021/05/giving-people-more-control/), on their own posts and on everyone else's. The company said its tests found this helped some people and annoyed others. Since 2018 iPhones have had built-in [time limits for apps](https://www.apple.com/newsroom/2018/06/ios-12-introduces-new-features-to-reduce-interruptions-and-manage-screen-time/). You have to switch these on yourself.
+
 ## Social media is making us depressed
 
 The most disturbing effect, she argues, is on our real-life relationships and therefore our mental health. People join social media to feel connected, but many studies find that the more we use it, the less happy we are.
 
 In 2017 the *American Journal of Epidemiology* published a study by Holly Shakya and Nicholas Christakis that followed the same people over time, to test whether social media causes unhappiness or simply attracts unhappy people. It found what appears to be a causal link: in the authors' summary for *Harvard Business Review*, both liking other people's content and clicking links predicted later declines in self-reported physical health, mental health and life satisfaction.
 
+> **Later research.** The link looks real but small. In [this study](https://pubmed.ncbi.nlm.nih.gov/28093386/), a large rise in Facebook activity went with a fall in mental health of only 5 to 8 percent of the usual spread between people, and following people over time cannot fully prove cause. Stronger evidence came from an [experiment with about 35,000 users](https://siepr.stanford.edu/publications/working-paper/effect-deactivating-facebook-and-instagram-users-emotional-state) before the 2020 US election. Those who left Facebook for six weeks felt slightly better than those who left for one week, by about 6 percent of that spread, and for Instagram it was about 4 percent. So quitting may help a little on average, and may help some people more.
+
 Jean Twenge's *Atlantic* article, "Have Smartphones Destroyed a Generation?", argues that the smartphone has radically changed every part of teenagers' lives, from how they socialise to their mental health; Price thinks adults are affected too, just less visibly. The article charts teenage trends from 1976 to 2016: time with friends, age of getting a driving licence, dating, sleep, sex and, most strikingly, loneliness. Every line bends sharply after 2007, the year of the first iPhone. Twenge concludes that the devices we have given young people are making them seriously unhappy. Teenagers may be physically safer than earlier generations (less likely to drive drunk, for instance), but likely because they are alone in their rooms on their phones, often distressed. Teenage depression and suicide rates have both risen.
+
+> **Fact check.** The article does not date every change to 2007. [Twenge writes](https://www.theatlantic.com/magazine/archive/2017/09/has-the-smartphone-destroyed-a-generation/534198/) that the abrupt shifts came around 2012, when more than half of Americans owned a smartphone, and that loneliness jumped in 2013. Some trends began much earlier: teenagers' paid work had been falling since the late 1970s and dropped faster in the recession of 2007 to 2009. Whether phones are the cause is still argued over. A [study of 355,000 teenagers](https://pubmed.ncbi.nlm.nih.gov/30944443/) found that technology use explained at most 0.4 percent of the differences in their well-being. A 2023 National Academies report found [possible harms but not enough evidence](https://www.nbcnews.com/tech/social-media/social-media-harming-teens-dive-research-cites-risks-returns-hard-answ-rcna129490) to blame social media for the wider decline.
 
 ## Social media is Big Brother
 
@@ -388,6 +404,8 @@ Antonio García Martínez, a former Facebook product manager, writes in his memo
 ## The cost to society
 
 All this targeting also affects society as a whole. From Facebook's point of view the data exists only to make money. The good side is that it guards the data, because it is valuable. The bad side is that Facebook has no built-in reason to care whether the content advertisers send us is true; the goal is clicks, and sensational posts get more of them. Combine that with the ability to target ads (including fake news stories) at the people most likely to click and share, and my news feed may look nothing like yours, with nothing in either checked against reality. The more this happens, the more we risk a society with no shared definition of truth.
+
+> **Later research.** Two things changed within two months of the book. The idea that Facebook guards its data took a heavy blow: in April 2018 the company said that information on [up to 87 million people](https://about.fb.com/news/2018/04/restricting-data-access/) may have been improperly shared with the political firm Cambridge Analytica. It also [closed the programme](https://about.fb.com/news/h/shutting-down-partner-categories/) through which outside data companies offered their own ad targeting on Facebook. That ended one use of offline data, not the tracking of what you do online.
 
 ## In practice
 
@@ -405,6 +423,8 @@ Chapter 5 takes on a common defence of phones: that they make us better multitas
 
 Our brains cannot do two cognitively demanding things at once. What feels like multitasking is **task-switching**: like a car taking a sharp turn, the brain has to slow down and change gear each time it moves from one thing to another, a refocusing process that has been estimated to take twenty-five minutes. (Washing dishes while listening to the news is not true multitasking, because one of the two takes no real thought.)
 
+> **Fact check.** The twenty-five minutes is not the time the brain needs to refocus. The figure matches a [2005 study of office workers](https://ics.uci.edu/~gmark/CHI2005.pdf), in which interrupted work that was picked up again the same day was resumed after 25 minutes and 26 seconds on average. In between, people had usually worked on about two other things. It measures how long they were away, not how long they took to get back into gear. Interruptions do have a cost: in a [later experiment](https://ics.uci.edu/~gmark/chi08-mark.pdf) by the same lead researcher, interrupted people finished faster, but with more stress, frustration and effort.
+
 She means not only multitasking at work, where most of us know that checking email in the middle of a hard task hurts productivity, but the constant mini-multitasking of the day: glancing at Twitter during TV, reading email on a call, flicking between apps in a lunch queue. You may think you can listen to a friend and answer a text at the same time; you cannot. Often we switch so fast that we never get into gear at all (when did you last spend twenty-five minutes on one thing?). That makes us unproductive, weakens our thinking and problem-solving, and is mentally exhausting.
 
 ## Clifford Nass's multitaskers
@@ -412,6 +432,8 @@ She means not only multitasking at work, where most of us know that checking ema
 In 2009 a Stanford team led by Clifford Nass published a landmark study of self-described heavy multitaskers. The researchers expected that, however draining multitasking was at first, practice must make heavy multitaskers better at something: ignoring irrelevant information, switching efficiently between tasks, or keeping their memories organised. They were shocked to find the opposite: heavy multitaskers were bad at every one of these. They were worse at ignoring irrelevant information, worse at keeping information neatly organised in their heads, and worse at switching between tasks.
 
 Worse still, they did not notice. You might expect people who are bad at multitasking to stop, Nass said, but they believed they were great at it and kept taking on more. His conclusion was a worry that heavy multitasking may be producing people who cannot think well and clearly.
+
+> **Later research.** This finding has shrunk. When another team [ran two repeats](https://pubmed.ncbi.nlm.nih.gov/28840547/) and pooled the earlier studies, the link between media multitasking and being easily distracted was weak, and it disappeared after allowing for the way small studies tend to exaggerate. A [2021 review](https://cyberpsychology.eu/article/view/13303) of 118 results found a small link overall, but no reliable one when people were tested on tasks instead of asked about themselves. Nor could the original show cause, since distractible people may simply multitask more. The cost of switching in the moment is a separate matter, and still stands.
 
 That is alarming because multitasking, or trying to, is exactly what phones encourage, and Nass published only two years after the first iPhone. And by weakening attention and memory (the next chapters), phones seem to be damaging our ability to single-task as well.
 
@@ -431,6 +453,8 @@ Chapter 6 asks what our phone hours are training us to do. Price's answer draws 
 Hearts and livers do not substantially change shape once formed, and scientists long assumed the brain's structure and the function of its neurons were similarly fixed. Then came the discovery that the brain changes constantly, and that we have some control over how.
 
 London's taxi drivers are the famous example. To get a licence they must learn about 25,000 streets, 320 common routes, and the landmarks within half a mile of each route, then pass an exam so complete it is simply called **The Knowledge** (still required in the age of phones). In 2000 a team led by Eleanor Maguire at University College London scanned cab drivers' brains and found that the posterior hippocampus, the region that handles spatial memory, was larger than in people who had not studied the city. Their thinking had physically changed their brains, and the longer someone had been driving a cab, the bigger the change.
+
+> **Later research.** This held up, and the proof is now better. The 2000 study compared drivers with other people, so it could not rule out that people with a larger hippocampus become drivers. A [2011 study](https://pubmed.ncbi.nlm.nih.gov/22169537/) scanned trainees before and after about four years of study. The region grew in those who qualified, and not in those who failed or in people who never trained. That shows years of hard learning can change the brain. It does not show that scrolling does.
 
 ## Four hours a day of practice
 
@@ -463,6 +487,8 @@ Concentration is hard because it requires the brain to do two difficult things a
 1. **Choosing what to pay attention to.** This is the job of the **prefrontal cortex**, which handles executive or top-down functions such as decision-making and self-control. It is much of what makes us human: without control over attention we could not think abstract, complex thoughts. But like a muscle it tires when asked to make too many decisions, a state called **decision fatigue**. Then focus wavers, the mind wanders, and we lose the ability to tell what matters from what does not, a problem that grows with the amount of information in front of us. Being one of the newest parts of the brain, it is also one of the weakest: under stress it hands control to more primitive regions, unfortunate since stress is often why we reach for the phone.
 2. **Ignoring distractions.** This gets less attention but matters as much or more. Even without phones or our own thoughts, our senses bombard us with sights, sounds, smells, tastes and textures. We can attend to only one thing at a time, but must block an endless stream of everything else, which makes ignoring arguably more impressive than attending. It is tiring, and the less we practise it the worse we get. When that strength runs out, we slip back into our default state of distraction.
 
+> **Later research.** The idea in point 1 that decisions tire the mind like a muscle is now in doubt. When [23 laboratories](https://pubmed.ncbi.nlm.nih.gov/27474142/) repeated a standard test of whether self-control runs down with use, they found almost no effect, and a [later joint test](https://pubmed.ncbi.nlm.nih.gov/34113424/) in 12 laboratories found a very small one. A [2025 study](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11865449/) of nurses on a Swedish telephone advice line found no sign that their decisions changed as they tired. People do get tired, and fewer distractions still help, but there is no good evidence of a daily stock of decisions that runs out.
+
 ## Why screens are harder to read than print
 
 Reading a book or a printed paper really is different from reading the same words on a screen. In print, most distractions are external (a barking dog, a vacuum cleaner), so the brain easily sorts what matters from what does not and has bandwidth left to think about and absorb the text; without links or ads, print mainly engages the brain areas for absorbing and understanding information.
@@ -473,11 +499,15 @@ On phones and computers, links and ads are everywhere (most ebooks being a welco
 2. **Distractions embedded in the content.** A barking dog is separate from your book; a link is part of the sentence. That makes it very hard for the brain to separate what to attend to from what to ignore. Price compares it to counting a dog's whiskers while it licks your face.
 3. **Reinforcing distraction.** When fatigue makes us give in, clicking the clickbait or swiping to social media, we strengthen the very circuits that made focus hard. We get better at not staying focused.
 
+> **Later research.** Print does have an edge, though a small one. A [2018 review](https://www.uv.es/lasalgon/papers/Delgado%202018%20dont%20throw%20away%20your%20printed%20books.pdf) of 54 studies, with more than 170,000 readers, found that people understood texts slightly better on paper. The gap was wider when time was short, and it showed up for informational texts but not for stories alone. So print is most worth the trouble for things you need to learn.
+
 The more we read online, the more we train ourselves to skim. Skimming is useful amid information overload, but if it becomes our default, the better we get at it the worse we get at reading and thinking deeply, and the harder it becomes to focus on one thing.
 
 ## Distraction pays
 
 The worse our focus gets, the more valuable we become. Social media sells stolen attention; information sites make money by distracting us. Even subscription sites such as newspapers rely on page views and click-throughs, which is why articles are crammed with links and why slideshows are everywhere. Focus is not profitable; distraction is. The chapter's epigraph, from a 2015 Microsoft Canada consumer report, says as much: multi-screening trains consumers to filter distractions less well, leaving them hungry for novelty and offering more chances to hijack their attention.
+
+> **Later research.** The chapter's title is not borne out by the one long-running measure we have. A [2024 analysis](https://doi.org/10.1016/j.paid.2023.112417) gathered results from the same concentration test, taken by 21,291 people in 32 countries between 1990 and 2021. Adults' scores rose moderately and children's did not change, although one of the authors' extra checks found no rise for adults either. A short test in a quiet room shows what people can do when they try, not how often they reach for the phone. It suggests the ability to concentrate is still there.
 
 ## In practice
 
@@ -542,6 +572,8 @@ Screens give off blue light, so using phones, tablets or computers before bed te
 
 Light is only one channel. Most phone activities (news, games) are stimulating. Taking your phone to bed is like trying to fall asleep with everyone you follow in the room, the TV blaring and friends arguing about politics.
 
+> **Later research.** The light seems to matter less than the book suggests. Reading on a bright screen before bed did lower melatonin and [delay sleep](https://pubmed.ncbi.nlm.nih.gov/25535358/) in one laboratory study. But when [167 students](https://pubmed.ncbi.nlm.nih.gov/33867308/) used iPhones before bed for a week, the setting that cuts blue light made no difference to their sleep. In 2024 a [National Sleep Foundation panel](https://pubmed.ncbi.nlm.nih.gov/38806392/) agreed that screens harm the sleep of children and teenagers, and that the content does too. It reached no such agreement about the light, or about adults. So a night filter is not a fix. Putting the phone away is the better bet, as the book advises.
+
 This matters because chronic tiredness raises the risk of obesity, diabetes, heart disease and early death. Harvard Medical School's Division of Sleep Medicine says even short-term sleep deprivation affects judgement, mood and the ability to learn and retain information, and can raise the risk of serious accidents. Tired, we filter distractions less well, have less self-control, tolerate frustration less, and struggle to decide what deserves attention.
 
 Short-term deprivation does not need one wild night. According to the same division, sleeping six hours a night instead of seven to nine for about a week and a half leaves you, on the tenth day, as impaired as if you had been awake for twenty-four hours straight, which is comparable to a blood-alcohol level of 0.10 percent, over the US legal driving limit. And if you think this does not apply to you, note that the more sleep-deprived people are, the more firmly they may insist they are fine, perhaps because their ability to judge their own state is impaired.
@@ -553,6 +585,8 @@ Short-term deprivation does not need one wild night. According to the same divis
 ## Your phone and creativity
 
 **Creativity**, coming up with new ideas, also needs relaxation and mental space, both scarce on a phone. It needs rest: Judith Owens, director of sleep medicine at Children's National Medical Center in Washington, D.C., says sleep loss affects memory, creativity (including verbal creativity), judgement and motivation. And creativity is often sparked by **boredom**, which phones are superb at helping us avoid.
+
+> **Later research.** Boredom may not help. In [two experiments](https://doi.org/10.5281/zenodo.7993881) published in 2023, people made to feel bored were no more creative, and on one test of new ideas bored people did worse. The point about needing rest and mental space is a separate one, and these experiments did not test it.
 
 Price's illustration comes from Lin-Manuel Miranda, creator of *Hamilton*, in a *GQ* interview. On a three-hour car ride in childhood, Miranda's best friend Danny brought along a stick from the front yard and spent the whole trip inventing games with it: the stick was a man, a game piece, a telephone, a character with voices. Miranda, sitting alongside with a handheld Donkey Kong, was amazed that a twig had kept Danny entertained for three hours, and resolved to raise their own imagination game. Price half thinks she should spend more time playing with sticks, and half suspects someone will make an app for that.
 
@@ -579,6 +613,8 @@ That simple idea is powerful against addiction. In 2011 Brewer and colleagues pu
 3. **Formal meditation.** They were taught meditation exercises to do every day.
 
 The mindfulness group quit at **twice the rate** of the Freedom from Smoking group, and far fewer of them relapsed.
+
+> **Later research.** This promising result has not been confirmed. The [trial](https://pubmed.ncbi.nlm.nih.gov/21723049/) had 88 smokers. Four weeks in, the gap could still have been chance; at 17 weeks, 31 percent of the mindfulness group had quit against 6 percent. A [2022 Cochrane review](https://pubmed.ncbi.nlm.nih.gov/35420700/) of 21 studies, with more than 8,000 people, found no clear benefit over other quitting programmes, though it rated the evidence as weak. Brewer's own team tested a [mindfulness app](https://pubmed.ncbi.nlm.nih.gov/29917096/) and found no difference in quitting after six months, but cravings did become less tightly tied to smoking. Riding out a craving is still worth trying, but it is not a proven cure for smoking, or for phones.
 
 Price argues mindfulness can work as well or better against phone addiction, and does more besides: paying deliberate attention to your moment-to-moment experience gives you more memories that don't involve your phone, helps with anxiety, and enriches life. So it is one of the first things the plan teaches: notice your emotions, thoughts and reactions without judging yourself or changing anything; notice the invitations your mind sends; then decide whether and how to respond.
 
@@ -774,6 +810,8 @@ Social media is like junk food: bingeing makes us feel bad, yet once we start it
 
 First, an exercise. Think of the social media platforms you use most and decide how much money a week you would pay for each. Then recall a recent experience that was really rewarding or fun, such as time with your best friends or doing something you love, and ask how much you would have to be paid to knowingly miss it. Most people would pay about a dollar a week per platform, but would demand far more to give up the real experience. The obvious conclusion is that we value social media much less than real-life fun and should prioritise the latter.
 
+> **Fact check.** This comparison is uneven, because it sets what you would pay for one thing against what you would have to be paid to give up another. People nearly always name a higher price for giving something up. When the legal scholar Cass Sunstein put both questions about Facebook alone, the [typical answers](https://worldhappiness.report/ed/2026/social-media-wasting-time-and-product-traps/) were $1 a month to use it and $59 a month to stop. So the exercise cannot show that you value social media less than time with friends. For a fair test, ask what you would have to be paid to miss each one. The doubt about social media may still be right: in a later survey, many students would have paid for Instagram and TikTok to disappear for everyone.
+
 Still, some people genuinely enjoy social media as a way to feel connected to friends, family and the world. The ideal would be moderate use, but that is especially hard on phones because the apps are designed to suck us in. The fix is simple: **delete all social media apps from your phone**, now. Press an icon until it jiggles and tap the x; when the app anxiously asks whether you really want to delete it and all your data, say yes, knowing your data is still in the cloud anyway, ready to be reinstalled.
 
 If you hesitate, two reassurances:
@@ -786,6 +824,8 @@ The point is another speed bump: browser versions are usually clunkier and have 
 Price's tip, **what to do if you're afraid you'll forget your passwords**: the plan suggests deleting many apps, and people often hesitate not because they care about the app but because they fear losing the password. Get a **password manager**, an app that stores all your passwords (and can generate stronger ones) behind one master password and signs you in. It makes hacking less likely and frees you to delete apps without worry.
 
 A psychological trick: research finds that the words you use for a new habit affect whether it sticks. Saying you **do** or **don't** do something, which makes it part of your identity, works much better than saying you **have to** or **can't** ("I go to the gym five days a week" versus "I have to go to the gym five days a week"). So when you feel the urge to reopen or reinstall an app, don't say you can't or aren't allowed; describe your current reality: you are a person who doesn't keep social media apps on your phone.
+
+> **Fact check.** The research is narrower and smaller than this sounds. The [original paper](https://www.bauer.uh.edu/vpatrick/docs/dontversuscant.pdf) compared "I don't" with "I can't" for refusing temptation. It did not test "I do" against "I have to". In its ten-day trial there were only 10 women in each group: 8 of those saying "I don't" kept going to the end, against 1 of those saying "I can't". In a larger test, 64 percent of the "don't" group chose a healthy snack, against 39 percent. It costs nothing to try, but the size of the effect is uncertain.
 
 Finally, spend some of your usual social media time with people you care about, offline: call a friend, invite someone for coffee, throw a party (social media can help organise it). Notice how you feel afterwards compared with after a session on social media.
 
@@ -823,6 +863,8 @@ Most of us were poor at connecting mind and body even before smartphones, and ea
 - Get a massage, letting someone else put you in touch with your body.
 - Play one of the video games that make you jump around.
 - If you usually exercise to music, switch it off for a while and tune in to your body and breath (and switch it back on when your panting becomes demoralising).
+
+> **Later research.** How much exercise sharpens thinking is disputed. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/36973359/) of trials in healthy people found a small benefit that all but vanished after allowing for unpublished results. A larger [2025 review](https://pubmed.ncbi.nlm.nih.gov/40049759/), covering 2,724 trials in people of all ages and states of health, found small gains in memory and self-control, even from light exercise. Exercise has plenty of other benefits, so the advice does not depend on this one.
 
 To practise now: put the book down, breathe in deeply and slowly stretch your arms overhead, then lower them as you breathe out, and notice how it feels. Elizabeth took a dance class and was amazed to remember that a body can do more than walk and sit, which brought a wish to get out of the head and into the body more often.
 
@@ -862,6 +904,8 @@ Ivan Pavlov rang a bell each time he fed his dogs until, thanks to dopamine, the
 
 So notifications are nearly impossible to resist, and over time they build a Pavlovian response: we slip into anticipation and anxiety, and so distraction, whenever we are near the phone. Research has shown that the mere presence of a smartphone on the table reduces closeness, connection and the quality of conversation, and worsens performance on tasks needing focus. Notifications can even make us hallucinate: a 2017 University of Michigan study found that more than 80 percent of college students had felt **phantom** vibrations or calls.
 
+> **Later research.** A phone lying on the table seems to do less harm than this. When researchers [closely repeated](https://pubmed.ncbi.nlm.nih.gov/34106931/) an earlier study of strangers talking with a phone in view, with 356 people, the phone did not hurt the conversation. On focus, a [review of 33 studies](https://doi.org/10.1037/tmb0000123) found no effect of a phone's mere presence, while [another review](https://pubmed.ncbi.nlm.nih.gov/37754029/), which also counted studies of phones in use, found a negative one. Picking the phone up mid-conversation is a different matter, and these studies do not excuse it.
+
 They are also an excellent way to hijack attention for profit. The marketing analytics firm Localytics reported in a blog post that in 2015 users who had push notifications on opened an app an average of 14.7 times a month, against 5.4 for users who did not: about three times as many launches.
 
 Every ding and buzz sets off chemical reactions that pull us away from what we are doing or who we are with, usually for someone else's benefit. Notifications turn phones into slot machines and reinforce the very loops we are trying to change. Price's verdict: they are evil and must be destroyed.
@@ -869,6 +913,8 @@ Every ding and buzz sets off chemical reactions that pull us away from what we a
 ### Do it now
 
 Go into your notification settings and switch off every notification except phone calls and, if you want, messaging apps and your calendar. You need not keep them all off for ever, but starting from the bare minimum means that any you switch back on are ones you really want. Messaging apps may stay because they are real-time contact with living people; the calendar stays so you don't miss a doctor's appointment. From now on, whenever a new app asks to send notifications, say no.
+
+> **Later research.** Switching notifications off may not cut your phone use by itself. In a [trial with 205 people](https://pure.uva.nl/ws/files/318963945/Chapter_2.pdf), a week without them changed neither how often people checked nor how long they spent on the phone, and they worried more about missing out. They did feel that they checked less out of habit. An [earlier trial](https://doi.org/10.1016/j.chb.2019.07.016) found a middle way: people whose notifications arrived in three batches a day felt calmer and more attentive, while those who got none felt more anxious. If silence makes you uneasy, try scheduled summaries.
 
 ### Notes and tips
 
@@ -928,6 +974,8 @@ Except perhaps on the home screen, put apps into folders even if that leaves the
 ### The power of grayscale
 
 If you have tidied your apps into folders and still find the phone too tempting, switch the display from colour to **grayscale**. The phone then looks like a photocopy of itself, which turns out to be very unattractive.
+
+> **Later research.** This tip has support. In a [2023 experiment](https://pubmed.ncbi.nlm.nih.gov/36577008/) with 112 people, switching to grayscale cut screen time at once, and did so faster and further than setting time limits. The lower screen time did not make people feel better or do better in their studies straight away, so what you do with the time still matters.
 
 Price's phone hack: if you have so many apps that sorting them feels overwhelming, open the settings' battery page, which lists the apps you have used recently and how much power each consumed. It shows which apps you use most, a good place to start.
 
@@ -1098,6 +1146,8 @@ Paying attention means choosing what to focus on and ignoring everything else, a
 
 So today you try a formal practice: **mindfulness meditation**, a secular form of Buddhist meditation shown to lower anxiety, increase cognitive control and make it easier to slip into flow. You pick something in your present experience to focus on (your breathing, outside sounds, physical sensations, even thoughts coming and going) and try to keep your attention on it for a set time, without judging yourself or trying to change anything. Jon Kabat-Zinn, founder of the Center for Mindfulness at the University of Massachusetts Medical School, calls it a **state of non-doing**.
 
+> **Later research.** The case for anxiety is strong. In a [2023 trial](https://pubmed.ncbi.nlm.nih.gov/36350591/) with 276 patients, an eight-week mindfulness course reduced anxiety about as much as a standard drug, escitalopram. The gains for thinking are smaller. A [review of 56 trials](https://pubmed.ncbi.nlm.nih.gov/34350544/) found a small improvement in working memory and mental control, but no advantage over other activities. A [larger review](https://pubmed.ncbi.nlm.nih.gov/37578065/) of 111 trials was more positive, and included sustained attention. Most of this comes from courses lasting weeks, not from a single five-minute session. Do not swap a prescribed medicine for meditation without asking your doctor.
+
 It is not easy. Even people whose attention spans are intact find it nearly impossible to keep focus without the mind wandering, and that is normal; it is what minds do. One of Price's teachers used to say the mind wanders because you have a mind. The trick is not to fight it: when you notice your attention has drifted, gently bring it back without criticising yourself, possibly every few seconds. Noticing the wandering means you are doing it right. If you have been on your phone a lot, it will feel especially hard, and the harder it feels, the more you need it; it gets easier with practice.
 
 Two ways to try it today:
@@ -1177,6 +1227,8 @@ Then consider:
 
 Intermittent fasting has been shown to benefit physical health; regular short phone fasts, which Price calls **phasts**, are essential for emotional and intellectual health. Constant tethering exhausts the brain, which needs regular phone-free time to recover, and, as with other potentially addictive behaviours, it is important to take a break now and then just to prove you can.
 
+> **Later research.** The comparison has aged badly. A [2026 Cochrane review](https://pubmed.ncbi.nlm.nih.gov/41692034/) of adults with overweight or obesity found that intermittent fasting made little or no difference to weight loss compared with ordinary diet advice, and too little to matter even compared with doing nothing. A [2025 review](https://pubmed.ncbi.nlm.nih.gov/40533200/) of 99 trials was kinder: fasting did bring weight down, but mostly no better than eating a little less every day. Neither says anything about breaks from the phone.
+
 Phasts need not last twenty-four hours. Options:
 
 - Keep turning the phone off at bedtime on Friday and giving it a Saturday wake-up time several hours after yours, using the phone-free morning for something nourishing.
@@ -1242,6 +1294,8 @@ Many people, despite their nerves, find the twenty-four-hour break so rewarding 
 - **Get a landline.** Pay for a separate line, or use a cheaper internet phone (**VoIP**, voice over internet protocol). Price's family forwards all calls to their landline before switching off their phones, so they can take breaks without fear of missing something important. Alternatively, as described earlier, leave the smartphone by the door with every app blocked except the phone and the ringer on, turning it into a landline.
 - **Downgrade to a "dumbphone".** Dramatic, but why not? You can always go back.
 - **Don't be afraid to experiment.** There are no rules for a healthy relationship with your phone; try ideas and keep the habits that feel right.
+
+> **Later research.** Longer breaks now have direct evidence behind them. In a [2025 trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC11834938/), 467 people agreed to block the internet on their phones for two weeks, keeping calls and texts, which in effect gave them a dumbphone. On average they felt happier, their mental health improved, and they did better on a test of sustained attention, by about as much as being ten years younger. They spent more time with people, exercising and outdoors. It was hard, though: only about a quarter kept the block on for at least ten of the fourteen days.
 
 ## Day 28: The seven phone habits of highly effective people
 
@@ -1374,6 +1428,8 @@ Price's back-of-book list of tools, as of 2018, with the caveat that technology 
 - **Phone-usage trackers.** Her favourites were Moment for iPhone and OFFTIME for Android. Some trackers ask for your location, not for sinister reasons but because that is how they know when you are using the phone. RescueTime tracks time spent on websites.
 - **App-blockers.** Freedom (Apple and Windows) and OFFTIME (Android). Freedom blocks apps and sites across all your devices, and its paid version is worth it for scheduling recurring sessions in advance.
 
+> **Later research.** You may not need a separate tracker now. Since 2018 iPhones have had [Screen Time](https://www.apple.com/newsroom/2018/06/ios-12-introduces-new-features-to-reduce-interruptions-and-manage-screen-time/), which counts your hours and pick-ups and can set limits for each app, and Android phones offer similar tools under the name [Digital Wellbeing](https://support.google.com/android/answer/9346420).
+
 ## Meditation
 
 - **Apps.** Headspace is her pick for beginners: its free version has a series of ten-minute guided meditations for starting a regular practice. She also likes Insight Timer and The Mindfulness App.
@@ -1386,6 +1442,8 @@ Price's back-of-book list of tools, as of 2018, with the caveat that technology 
 - **Common Sense Media**, a nonprofit that helps families build healthy relationships with every kind of media, with articles, reviews and tips.
 - **The American Academy of Pediatrics' guidelines**: no screen time under eighteen months apart from video-chatting, under an hour a day of high-quality programming up to age five, and consistent limits from age six. The AAP also offers a tool for building a family media plan.
 - **GPS tracking watches**, such as the GizmoPal, if you want to locate and call a child without giving them a smartphone and so the whole internet.
+
+> **Later research.** The American Academy of Pediatrics has since updated this advice. Its [2026 guidance](https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-Policy-Explained.aspx) moves beyond simple time limits and asks parents to look at the quality of what children watch, the setting, and whether the family talks about it. It still says that babies under eighteen months learn best from the real world. It suggests keeping bedrooms and mealtimes free of screens, along with the hour before bed, and it still recommends a family media plan.
 
 ## Practical fixes
 
