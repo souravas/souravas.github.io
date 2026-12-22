@@ -7,7 +7,7 @@ summary: What sleep and dreams do for the brain and body, what losing them costs
 
 # The book in brief
 
-*Matthew Walker, Why We Sleep: Unlocking the Power of Sleep and Dreams (2017). A chapter-by-chapter summary of the whole book, from the first chapter to the Conclusion and the Appendix. Everything in it is from the book, including a few asides from its notes; the book gives general information and not medical advice.*
+*Matthew Walker, Why We Sleep: Unlocking the Power of Sleep and Dreams (2017). A chapter-by-chapter summary of the whole book, from the first chapter to the Conclusion and the Appendix. Everything in it is from the book, including a few asides from its notes, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1, 4, 6, 7, 8, 10, 12, 13, 14 and 15. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out research that disagrees. They cover the clearest cases, not every claim. The book gives general information and not medical advice, and so does this note.*
 
 Two-thirds of adults in developed nations sleep less than the recommended eight hours, and most treat it as a harmless economy. Matthew Walker, a neuroscientist who runs a sleep laboratory at the University of California, Berkeley, wrote this book to show that it is nothing of the kind. For most of history nobody could say what sleep was *for*. In the past twenty years thousands of studies have answered, and the answer is not one function but many: there seems to be no organ in the body and no process in the brain that sleep does not improve and lack of sleep does not harm.
 
@@ -89,6 +89,8 @@ Two-thirds of adults in developed nations do not get the recommended eight hours
 Added up, these make the link between short sleep and a short life easier to accept: the shorter your sleep, the shorter your life span. The person who says they will sleep when they are dead will be dead sooner, after a worse life.
 
 Human beings are the only species that deliberately goes without sleep for no real gain. The World Health Organization has declared a sleep loss epidemic throughout industrialised nations, and the countries where sleep time has fallen most over the past century (the US, the UK, Japan, South Korea and several in western Europe) are also those with the greatest rise in these physical and mental diseases. Scientists such as Walker have begun asking doctors to "prescribe" sleep, by which he means sleep itself and not more sleeping pills, whose health effects he calls alarming (Chapter 14).
+
+> **Later research.** Walker has corrected two of these claims. In a [reply to readers](https://sleepdiplomat.wordpress.com/2019/12/19/why-we-sleep-responses-to-questions-from-readers/) in 2019 he said that it was the US Centers for Disease Control, not the World Health Organization, that called lost sleep an epidemic. He also accepted that short sleep is linked to some cancers but not to many others. A [2018 review](https://pubmed.ncbi.nlm.nih.gov/30463535/) of 65 studies, with more than 1.5 million people, found no link between short sleep and cancer as a whole, though it did find one among Asian populations.
 
 ## Can a lack of sleep kill you?
 
@@ -409,7 +411,11 @@ Most adults in developed nations sleep in one bout (**monophasic** sleep), now a
 
 **The myth of two sleeps at night.** Western Europeans in the late seventeenth and early eighteenth centuries are recorded as having a "first sleep" and "second sleep" at night, with hours of reading, prayer, sex and visiting between. It may well have happened, but no pre-industrial culture studied does this, and no biological rhythm suggests it. Walker takes it for a cultural habit. Our natural biphasic pattern is one long sleep at night and a short nap in the afternoon.
 
+> **Fact check.** This is less settled than it sounds. A [study](https://pubmed.ncbi.nlm.nih.gov/28181718/) published the same year as the book found a farming community in Madagascar, without electricity, whose sleep came in two parts on about half of all nights, much like the old European accounts. As for the afternoon nap, a [study of the Hadza, the San and the Tsimané](https://pubmed.ncbi.nlm.nih.gov/26480842/) found naps on fewer than 22 percent of days in summer and 7 percent in winter.
+
 **What losing the siesta did in Greece.** Walker remembers Greek shops in the 1980s that shut from one until five. As that custom came under pressure, researchers from Harvard's School of Public Health followed more than 23,000 Greek adults aged twenty to eighty-three for six years. None had a history of heart disease or stroke at the start. Those who gave up regular siestas had a 37 percent higher risk of dying from heart disease than those who kept them; among working men the increase was well over 60 percent. On the island of Ikaria, where the siesta survives, men are nearly four times as likely as American men to reach ninety.
+
+> **Fact check.** The [study](https://pubmed.ncbi.nlm.nih.gov/17296887/) did not follow people as they gave up the siesta. It compared those who napped with those who did not, and found the risk 37 percent *lower* in regular nappers. Other studies point the other way: a [review of seven](https://pubmed.ncbi.nlm.nih.gov/25937468/) in 2015 found a slightly higher risk of death in people who nap, and could not say whether the naps or long sleep in general were behind it.
 
 ## What makes human sleep special
 
@@ -619,6 +625,8 @@ Scientists are trying to strengthen these effects.
 
 Do not try these at home. Homemade stimulators have caused skin burns and temporary loss of vision, and tones that are slightly out of time make sleep worse.
 
+> **Later research.** The electrical method has not held up well. A [repeat](https://pubmed.ncbi.nlm.nih.gov/25795621/) with twelve students in 2015 found no gain in memory over a sham treatment, and [recordings from inside the brain](https://pubmed.ncbi.nlm.nih.gov/29084960/), published in the same month as the book, found that currents of the usual strength did not drive the spindles.
+
 These methods strengthen everything you learned. **Targeted memory reactivation** is selective. People learned where a hundred pictures appeared on a screen, each with a matching sound (a miaow for a cat). During NREM sleep, researchers softly replayed half the sounds. In the morning people remembered far more of the items whose sounds had been played. Walker sees the ethical danger: one day you, or somebody else, might be able to edit your memories.
 
 ## Sleep to forget
@@ -645,6 +653,8 @@ It works for long and short sequences, and for one hand or two. Sleep was also p
 
 **The kind that matters.** The gain depended on stage 2 NREM sleep, and above all on spindles in the *last two hours* of an eight-hour night. Spindles increased over the motor cortex and not elsewhere, and the more they increased there the greater the gain. Walker likens sleep to a masseuse who treats the whole body but spends longest on the parts that need it. Those last two hours are the ones we cut to start the day early, and the ones coaches take from athletes with dawn training.
 
+> **Fact check.** Whether sleep really *improves* a skill is disputed. A [2015 review](https://pubmed.ncbi.nlm.nih.gov/25822130/) of 34 papers, with 1,296 people, found the same jump after sleep. But it could be explained by other things, such as fatigue that builds up in training and is gone by the next test, and the time of day. Once those were allowed for, there was no evidence that sleep adds to the skill. It may still help to keep it.
+
 ## Sleep and sport
 
 Usain Bolt has often napped in the hours before breaking a world record or winning an Olympic final. Naps with enough spindles improve motor skill and reduce fatigue. In 2015 the International Olympic Committee published a statement on how essential sleep is to athletes.
@@ -656,6 +666,8 @@ From more than 750 studies, Walker reports what happens on less than eight hours
 - Lactic acid builds up faster, blood oxygen falls and carbon dioxide rises.
 - The body cools itself less well by sweating.
 - Injuries multiply. In a 2014 study of young athletes, the chance of injury over a season (read from the book's figure) was roughly 73 percent on six hours' average sleep, 61 percent on seven, 35 percent on eight and 17 percent on nine.
+
+> **Fact check.** The injury chart leaves something out. The study also had a group that slept five hours, and they were injured *less* than the six-hour group. Walker [replied](https://sleepdiplomat.wordpress.com/2019/12/19/why-we-sleep-responses-to-questions-from-readers/) that the group was too small to be reliable, and promised a new chart. The [study](https://pubmed.ncbi.nlm.nih.gov/25028798/) covered 112 students, and its own comparison is simpler: those who slept under eight hours were 1.7 times as likely to have been injured as those who slept eight or more.
 
 Sleep *after* a game matters at least as much: it reduces inflammation, repairs muscle and restocks energy. To persuade teams, Walker shows sleep-tracker data from the basketball player Andre Iguodala. With more than eight hours he played 12 percent more minutes, scored 29 percent more points a minute, and shot 2 percent better from three-point range and 9 percent better at free throws. With less than eight, his turnovers rose by 37 percent and his fouls by 45 percent.
 
@@ -703,6 +715,8 @@ Gregory Belenky at the Walter Reed Army Institute of Research got nearly the sam
 
 **You cannot catch up.** After three nights of unlimited recovery sleep, performance had still not returned to normal, and no group regained all the hours it had lost.
 
+> **Later research.** For length of life the picture may be kinder. A [Swedish study](https://pubmed.ncbi.nlm.nih.gov/29790200/) followed 43,880 people for thirteen years. Among those under sixty-five, people who slept little on weekdays but long at weekends died at the same rate as those who slept six or seven hours every night. It cannot prove that the weekend sleep was the reason.
+
 His summary: a human being can go about sixteen hours before the brain begins to fail; we need more than seven hours a night to keep our mental performance; three nights of recovery (longer than a weekend) do not make up for a week of short sleep; and we cannot sense our own impairment. (In summing up he also says that ten nights of *seven* hours match twenty-four hours awake; in the study he describes, it was six.)
 
 ## Drowsy driving
@@ -745,6 +759,8 @@ Any parent knows that a tired child is a difficult one. Walker's team wanted to 
 - **The negative extreme** can bring feelings of worthlessness. Studies of adolescents link disrupted sleep with suicidal thoughts, attempts and deaths in the days after. In developed countries suicide is the second leading cause of death in young adults, after car accidents. Short sleep is also linked to aggression, bullying and bad behaviour in children and violence in prisons.
 - **The positive extreme** leads to sensation-seeking, risk and addiction. Poor sleep predicts relapse in addiction, and too little sleep in childhood predicts early drug and alcohol use in adolescence, even allowing for anxiety, attention problems and the parents' drug use.
 
+> **Later research.** A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38127505/) of 154 experiments, with 5,717 people, confirmed that lost sleep is bad for mood, but the pattern was not one of wild swings. People became more anxious and felt less joy, and emotional pictures and the like stirred them *less*, not more.
+
 ## Sleep and mental illness
 
 In no major psychiatric condition is sleep normal. Psychiatry long assumed that the illness disturbs the sleep. But sleep loss alone can produce in healthy people the patterns of brain activity seen in many of these conditions, the regions involved overlap, and many of the genes are the same. Walker does not claim that sleep loss causes all mental illness. He calls it a **two-way street**, with more traffic in one direction or the other depending on the disorder, and says that sleep has been neglected in diagnosis and treatment.
@@ -774,6 +790,8 @@ More than 40 million people have Alzheimer's, including one in ten of those over
 **Lost sleep is the missing link to memory.** Amyloid does not gather in the hippocampus, so how does it harm memory? Older people with varying amounts learned facts, slept and were tested. Those with the most amyloid lost most deep sleep and so forgot most overnight. Amyloid harms memory partly by harming sleep.
 
 **Lost sleep causes amyloid.** Maiken Nedergaard at the University of Rochester discovered in mice a sewage network in the brain, the **glymphatic system**, run by glial cells, the neurons' support team. During deep NREM sleep it clears waste ten to twenty times faster than when awake. The glial cells shrink by up to 60 percent, opening space for cerebrospinal fluid to wash through, as if a city's buildings shrank at night to let in the cleaning crews. Among what is washed out are beta-amyloid, a protein called **tau** also linked to Alzheimer's, and other toxins. Keep a mouse from NREM sleep and amyloid increases at once. Walker puts it like this: being awake is low-level brain damage, and sleep is the cleaning.
+
+> **Later research.** This is now argued over. A [2024 study](https://pubmed.ncbi.nlm.nih.gov/38741022/) in mice found the opposite: the brain cleared less during sleep, not more. Nedergaard's group has [since described](https://pubmed.ncbi.nlm.nih.gov/39788123/) what drives the cleaning in NREM sleep, and a [small study of people](https://pubmed.ncbi.nlm.nih.gov/33829232/) found that a night without sleep slowed it. The question is open.
 
 **A vicious cycle.** Too little sleep lets amyloid build up; it attacks the regions that make deep sleep; less deep sleep clears less amyloid; and so on. This predicts that short sleep through life should raise the risk of Alzheimer's, and many studies, including those of people with insomnia and sleep apnea, find that it does. (Walker adds, unscientifically, that Margaret Thatcher and Ronald Reagan both boasted of sleeping four or five hours and both developed the disease.)
 
@@ -818,6 +836,8 @@ Deep NREM sleep does the opposite. For long stretches of the night it sends a ca
 
 **The global experiment.** Once a year 1.5 billion people lose an hour's sleep or less, when the clocks go forward in spring. Hospital records show a jump in heart attacks the next day. In autumn, when we gain an hour, heart attacks drop. Traffic accidents rise and fall in the same way.
 
+> **Later research.** The effect looks smaller now, or absent. A [2019 review](https://pubmed.ncbi.nlm.nih.gov/30909587/) found about 5 percent more heart attacks after the spring change and no drop in autumn. A [2025 study](https://pubmed.ncbi.nlm.nih.gov/40924425/) of 168,870 patients at more than a thousand US hospitals found no significant difference in either season.
+
 ## Diabetes
 
 After a meal, **insulin** tells the body's cells to open channels and absorb glucose from the blood, like roadside drains in a downpour. If the cells stop responding, blood sugar stays high, and in time that becomes pre-diabetes and then type 2 diabetes, with its risks of blindness, nerve damage and amputation, kidney failure and heart disease. It takes ten years off life.
@@ -844,6 +864,8 @@ Eve Van Cauter of the University of Chicago has studied sleep and appetite for t
 
 **Dieting.** Overweight men and women spent two weeks in a medical centre on a strict low-calorie diet. Both groups lost weight. With eight and a half hours in bed, well over half the loss was fat. With five and a half, more than 70 percent was lean mass, mostly muscle. A tired body holds on to its fat.
 
+> **Fact check.** The [trial](https://pubmed.ncbi.nlm.nih.gov/20921542/) had only ten people. On the longer nights about half of the weight they lost was fat (1.4 of 2.9 kg), not well over half. On the shorter nights it was about a fifth.
+
 ## Reproduction
 
 - **Men.** A week of five-hour nights lowered the testosterone of healthy men in their mid-twenties by as much as ten to fifteen years of ageing does, and their mood and energy fell with it. Low testosterone brings tiredness, poor concentration, low libido and weaker bones and muscles. Men who sleep too little or badly have a 29 percent lower sperm count, more deformed sperm and smaller testicles.
@@ -859,6 +881,8 @@ Sleep and the immune system work in both directions: sleep arms the immune syste
 **Vaccines.** In a 2002 study, young adults slept four hours a night for six nights, or had seven and a half to eight and a half hours in bed, and then had a flu shot. The short sleepers produced less than half the antibodies. Weeks of recovery sleep did not make up for it, and some immune cells were still reduced a year later. The same is seen with hepatitis A and B vaccines.
 
 **Cancer.** **Natural killer cells** find and destroy tumour cells. Michael Irwin found that one night of four hours' sleep removed 70 percent of those circulating in healthy young men.
+
+> **Fact check.** The [published study](https://pubmed.ncbi.nlm.nih.gov/7871104/) that best fits this description reports much less. In 23 healthy men kept awake from three to seven in the morning, the *activity* of these cells fell to 72 percent of normal. That is a drop of 28 percent, not 70, and after one night of sleep it was back to normal.
 
 - Night-shift work is linked to cancers of the breast, prostate, womb lining and colon. Denmark was the first country to compensate women who developed breast cancer after years of government night work. The World Health Organization classes night-shift work as a probable carcinogen.
 - A European study of almost 25,000 people linked six hours or less to a 40 percent higher risk of cancer than seven or more. A study of more than 75,000 women over eleven years found a similar link.
@@ -883,7 +907,6 @@ If the idea of genetic engineering makes you uneasy, Walker concludes, neglectin
 - When you crave sweets and starch, ask how you slept before you blame your willpower.
 - If you are trying to conceive, both partners should put sleep first.
 - If you work night shifts, know that they carry a higher risk of several cancers, and guard your sleep all the more.
-- Do not wave off a single lost hour. The spring clock change shows what it does to hearts and drivers.
 
 # Part 3: How and Why We Dream
 
@@ -964,6 +987,8 @@ Think of your strongest childhood memories. Most are emotional, but you can reca
 
 **The test.** Healthy young adults saw a series of emotional pictures in a scanner, twice, twelve hours apart. Half saw them in the morning and evening, with no sleep between; half in the evening and the next morning. Those who had slept felt much less upset the second time, their amygdalas reacted much less, and the rational prefrontal cortex was back in control. Those who had stayed awake reacted as strongly as before, or more so. Among the sleepers, what predicted the improvement was REM sleep, and particularly the electrical signs of falling stress chemistry. Not time, then, but dream sleep.
 
+> **Fact check.** A [similar experiment](https://pubmed.ncbi.nlm.nih.gov/22262901/) in 2012 found the opposite. Bad feelings about the pictures faded over a day awake and were *preserved* over a night of sleep, most of all in people who had the most REM sleep.
+
 ## You must dream about the pain itself
 
 Is dreaming needed, or only REM sleep? Rosalind Cartwright of Rush University in Chicago, whom Walker ranks with Freud as a pioneer, studied people who became depressed after painful events such as bitter divorces. She collected their dreams around the time of the event and followed them for up to a year. Only those who had dreamed *of the painful experience itself*, its themes and feelings, had recovered a year later. Those who dreamed of other things stayed depressed. REM sleep is not enough, and neither is dreaming in general. It must be the right dream.
@@ -973,6 +998,8 @@ Is dreaming needed, or only REM sleep? Rosalind Cartwright of Rush University in
 People with **post-traumatic stress disorder** (PTSD), many of them veterans, relive the event in flashbacks set off by, say, a car backfiring, and have the same nightmares repeatedly. It looks as if the emotion was never stripped from the memory. Walker reasoned as follows. PTSD patients have disrupted REM sleep and too much noradrenaline. If the stress chemical stays high at night, dream therapy cannot work. The brain tries again the next night, and the next, like a stuck record: hence the recurring nightmares. Lowering noradrenaline during sleep should therefore restore healthy REM sleep and reduce them.
 
 Soon after he published this, he spoke at a conference in Seattle at the same time as Murray Raskind, a doctor at a veterans' hospital there. Raskind had given his patients **prazosin**, a cheap drug for blood pressure, and was puzzled to find that it stopped their nightmares. It turned out that the drug also lowers noradrenaline in the brain. By accident he had done the very experiment Walker was trying to design. Walker reports that after larger trials prazosin was approved for repeated trauma nightmares by the US Department of Veterans Affairs and then by the Food and Drug Administration. It does not work for everyone, has side effects at higher doses, and needs testing on other kinds of trauma such as abuse and violence.
+
+> **Later research.** Raskind's own larger trial, published in [2018](https://pubmed.ncbi.nlm.nih.gov/29414272/), failed: in 304 veterans prazosin was no better than a placebo for nightmares or sleep. Because other studies did find a benefit, the US veterans' guideline still [suggests it](https://www.ptsd.va.gov/professional/treat/txessentials/clinician_guide_meds.asp) for nightmares. The claim that the Food and Drug Administration approved it for them appears to be wrong: its [US label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08114092-fa12-4f58-b08e-03cadf9f726b) lists only high blood pressure.
 
 ## Dreaming tunes us to read others
 
@@ -1116,7 +1143,7 @@ Narcolepsy is a disorder of the brain that usually appears between ten and twent
 
 Michael Corke taught music at a school near Chicago. At forty he began to sleep badly. He blamed his wife's snoring, but he slept no better alone. Before long he could not sleep at all; no sedative helped. After eight weeks awake he could hardly walk, and it took him minutes to reach the podium to conduct a school concert. At six months he was bedridden, hallucinating and hardly able to speak, like someone in late dementia. He died soon after he turned forty-two.
 
-**Fatal familial insomnia** comes from a fault in a gene (PrNP) for the prion protein. A misfolded version of the protein spreads through the brain and destroys tissue, above all the thalamus, which after death looks like Swiss cheese. The sensory gate is stuck open, and the signals that slow the heart and cool the body for sleep cannot get through either. There is no cure, and every patient so far has died within ten months of diagnosis. Trials of an antibiotic, doxycycline, were starting. The disease can be traced back in Italian families to a Venetian doctor in the late eighteenth century. It poses a hard question: if your family carried it, would you want to know, and would it affect whether you had children?
+**Fatal familial insomnia** comes from a fault in a gene (PrNP) for the prion protein. A misfolded version of the protein spreads through the brain and destroys tissue, above all the thalamus, which after death looks like Swiss cheese. The sensory gate is stuck open, and the signals that slow the heart and cool the body for sleep cannot get through either. There is no cure, and every patient so far has died within ten months of diagnosis. Walker calls it the strongest evidence that lack of sleep can kill a person, but grants that it is not conclusive, since other effects of the disease may also contribute. Trials of an antibiotic, doxycycline, were starting. The disease can be traced back in Italian families to a Venetian doctor in the late eighteenth century. It poses a hard question: if your family carried it, would you want to know, and would it affect whether you had children?
 
 ## What kills when sleep stops
 
@@ -1142,6 +1169,8 @@ A study from the University of California, Los Angeles, measured the sleep of th
 ## Is nine hours too much?
 
 Studies show the risk of death falling as sleep lengthens to about nine hours, then rising: a backwards J. Walker offers two comments. The people who sleep longest include many who are already ill, with infections or cancers that make the immune system ask for *more* sleep. The illness kills them, not the sleep; no mechanism has been found by which long sleep does harm. But he does not claim that more is always better. Food, water and oxygen in excess can kill too. The balance for an average adult seems to be about sixteen hours awake and eight asleep.
+
+> **Fact check.** A [review of many studies](https://pubmed.ncbi.nlm.nih.gov/28889101/), published a month before the book, put the lowest risk at about *seven* hours, not nine. The risk of death was 6 percent higher for each hour less and 13 percent higher for each hour more. Walker's warning still applies: this does not show that long sleep itself does harm.
 
 ## In practice
 
@@ -1175,6 +1204,8 @@ Living-room light has only 1 to 2 percent of the strength of daylight, but can h
 **Blue LEDs are worse.** They save energy, and won their inventors a Nobel Prize in 2014. But the eye's receptors that signal daytime are most sensitive to blue light, so LEDs suppress melatonin twice as much as old bulbs of the same strength. (A footnote suggests why: our distant ancestors evolved in the sea, where only blue light penetrates.) And we hold them near our eyes. In one survey 90 percent of Americans regularly used a device in the last hour before bed.
 
 **The iPad experiments.** Two hours on an iPad before bed reduced melatonin by 23 percent. In a stricter study, adults spent two weeks in a laboratory, reading on an iPad for several hours before bed for five nights and a printed book for five nights, in random order. The iPad cut melatonin by over 50 percent and delayed its rise by up to three hours. People took longer to fall asleep, lost REM sleep and were sleepier the next day. For several days after they stopped, their melatonin still rose ninety minutes late, a digital hangover.
+
+> **Later research.** The effect on sleep was modest. In the [stricter study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313820/), about four hours of reading on the iPad made people take about ten minutes longer to fall asleep. In 2024 an [expert panel](https://pubmed.ncbi.nlm.nih.gov/38806392/) of the National Sleep Foundation agreed that screens harm the sleep of children and teenagers. Its agreed statements do not extend to adults, or to the light itself.
 
 **What to do.** Dim the rooms you spend the evening in and avoid strong overhead lights. Some people wear yellow-tinted glasses in the evening. Keep the bedroom completely dark, with blackout curtains. Install software that reduces the blue light of screens as the evening goes on.
 
@@ -1258,6 +1289,8 @@ More than fifteen other studies have found higher death rates among users. The c
 
 **Is it cause?** Walker is careful to say that this does not prove it. People who take pills were sleeping badly already, and the worst sleepers may take the most, which would explain the pattern. But it is equally possible that the pills are the cause. A proper trial may never be done, because an ethics board might judge the known risk too high. He notes that Ambien earned 4 billion dollars in two years, and suspects that such sums make drug companies slow to act.
 
+> **Fact check.** One large study of older sedatives points towards the first explanation. In [2017](https://pubmed.ncbi.nlm.nih.gov/28684397/) researchers matched 1.25 million Americans closely on their health. Those who started benzodiazepines, the group that includes temazepam, had no higher risk of death over six months, and at most a slightly higher one over longer periods. The study did not cover Ambien.
+
 His modest conclusion: no study has shown that sleeping pills save lives, so patients should at least be told the evidence. He is not against medication. He would welcome a drug that gives natural sleep safely, but says none exists yet.
 
 ## CBT-I: what works instead
@@ -1329,6 +1362,8 @@ These effects can come from differences of only twenty to sixty minutes a night.
 
 **Those who do it right.** Procter & Gamble and Goldman Sachs give staff courses in sleep hygiene, and some of their buildings have lighting that helps the body clock. Nike and Google let people match their hours to their chronotype and have nap pods. In the 1990s NASA found that naps of just twenty-six minutes improved astronauts' performance by 34 percent and alertness by more than 50, and a nap culture spread among its staff.
 
+> **Fact check.** The NASA study tested airline pilots, not astronauts. In the [original report](https://ntrs.nasa.gov/citations/19950006379), twelve crew members on long-haul flights were given a rest and slept for about twenty-six minutes; nine others were not.
+
 ## Torture
 
 Scientists will not keep people awake for long, because it is wrong. Some governments do so to extract information. A 2007 report by Physicians for Human Rights describes such methods, chosen because they leave no marks. Walker lists countries that still used them when he wrote, among them the United States, Israel, Iran, Iraq, Egypt, Pakistan and Turkey. He argues for abolishing the practice on two grounds.
@@ -1343,6 +1378,8 @@ US federal courts have ruled that it violates the constitutional ban on cruel pu
 **The start time.** More than 80 percent of US public high schools start before 8:15 in the morning, and almost half of those before 7:20. Buses begin collecting children at 5:45, so some get up at 5:15. Because a teenager's clock runs one to three hours late, that is like asking an adult to wake at 3:15, every day, and learn and be cheerful.
 
 **Mental health.** Early starts cut the end of the night, when most REM sleep comes, at the age when mental illness most often begins. In the 1960s researchers woke healthy young adults every time they entered REM sleep, for a week, while allowing NREM sleep. By the third day they were anxious, moody and hallucinating, and some became paranoid and thought the scientists were poisoning them or were secret agents. Walker's conclusion is that REM sleep stands between reason and madness.
+
+> **Fact check.** Later work did not bear this out. A [review in 1975](https://pubmed.ncbi.nlm.nih.gov/165795/) concluded that losing REM sleep does no harm to healthy, depressed or schizophrenic people, and a [report in *Psychiatric News*](https://www.psychnews.org/pnews/00-10-06/debunking.html) in 2000 says that the expected psychosis did not appear.
 
 **Learning.** A hundred years ago US schools began at nine, and 95 percent of children woke without an alarm. In the 1920s Lewis Terman, who helped to develop the IQ test, found that children who slept longer were more gifted at every age, and warned the US not to copy Europe's early starts. (Since then many European countries have moved later, and the US earlier.) More recent evidence agrees:
 
@@ -1359,6 +1396,8 @@ These are associations, Walker notes, but when schools change, the results follo
 **Who suffers most.** Poorer children are more likely to depend on the school bus, because their parents start work early, and so have to get up earlier than richer children: the disadvantage deepens from one generation to the next. In all, children aged five to eighteen sleep two hours less than a century ago, in records of more than 750,000 of them. Bus schedules, bus unions and parents' working hours are the main obstacles to a later start. Walker accepts that they are real, but not that they are good enough reasons.
 
 **ADHD.** A tired child is irritable, distractible, bad at learning and unhappy: nearly the same list as attention deficit hyperactivity disorder. Give the doctor those symptoms without mentioning sleep, and you may get a diagnosis of ADHD and a prescription for Adderall (an amphetamine) or Ritalin (a similar stimulant), among the most powerful drugs for *preventing* sleep. Walker does not dispute that ADHD is real, or claim that every such child sleeps badly. But one common hidden cause is **sleep-disordered breathing**: large tonsils and adenoids block the airway, the child snores heavily and keeps waking briefly for air. When the tonsils are removed, many children recover, and prove not to have had ADHD at all. He estimates that more than half of children diagnosed with ADHD have a sleep disorder that few of their families know of.
+
+> **Fact check.** The best trial gives a mixed answer. Among [464 children](https://pubmed.ncbi.nlm.nih.gov/23692173/) with sleep apnea, those who had their tonsils and adenoids out slept and behaved better than those who waited, but did not do significantly better on tests of attention.
 
 **Parents.** More than 70 percent think their child sleeps enough; less than 25 percent of those aged eleven to eighteen do. Walker asks parents to stop scolding children for sleeping in at the weekend, when they are trying to pay back a debt the school gave them.
 
@@ -1378,6 +1417,8 @@ Before treatment, ask your doctor how much they have slept in the past twenty-fo
 You would not accept a surgeon who drank whisky before operating. After twenty-two hours awake, a doctor is as impaired as a drunk driver.
 
 **Why it goes on.** Under the threat of legislation, the body that oversees training limited *first-year* residents to eighty hours a week, twenty-four hours at a stretch, and one overnight shift every third night. The Institute of Medicine says that more than sixteen hours without sleep is dangerous. For later years there was no limit at the time of writing, on the grounds that the danger had been tested only in first-years, as if a birthday conferred immunity. The other argument, that shorter hours would lengthen training or produce worse doctors, does not hold: several European countries train doctors in the same time on no more than forty-eight hours a week, and the UK and Sweden rank higher in health outcomes. In US trials, limiting shifts to sixteen hours, with at least eight hours' rest between, cut serious errors by over 20 percent and diagnostic errors by a far larger factor (the book says 400 to 600 percent). (Even eight hours off leaves only about five for sleep; Walker thinks twelve hours on and twelve off should be the limit for any doctor.)
+
+> **Later research.** Trials have not shown what the book predicts. Dropping the limits on shift length did not raise deaths in [surgery](https://pubmed.ncbi.nlm.nih.gov/26836220/) (2016) or [internal medicine](https://pubmed.ncbi.nlm.nih.gov/30855740/) (2019). And in [2020](https://pubmed.ncbi.nlm.nih.gov/32579812/), when children's intensive care units ended 24-hour shifts, the young doctors made *more* serious errors, not fewer. They also had more patients each, and once that was allowed for the difference disappeared. Shorter shifts may need more doctors to work.
 
 ## Disasters
 
