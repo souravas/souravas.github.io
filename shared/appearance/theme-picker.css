@@ -1,11 +1,7 @@
 .theme-scheme {
-  margin: 0 0 8px;
-  color: var(--body);
-  font-size: 13px;
-}
-
-.themes + .theme-scheme {
-  margin-top: 14px;
+  margin: 18px 0 8px;
+  color: var(--muted);
+  font: 550 14px/1.35 var(--font-sans);
 }
 
 /* Themes: a sample of each, its ground with its two colours and its
@@ -48,10 +44,10 @@
   flex-wrap: wrap;
   padding-block: 9px;
   padding-inline: 10px;
-  border: 1px solid var(--t-rule);
+  border: 1px solid var(--t-rule, var(--rule));
   border-radius: var(--radius);
-  background: var(--t-bg);
-  color: var(--t-text);
+  background: var(--t-bg, var(--face));
+  color: var(--t-text, var(--text));
   font-size: 13px;
 }
 
@@ -72,7 +68,7 @@
   height: 12px;
   border-radius: 50%;
   background: var(--t-focus);
-  box-shadow: 0 0 0 2px var(--t-bg);
+  box-shadow: 0 0 0 2px var(--t-bg, var(--face));
 }
 
 .theme-dots i + i {
@@ -80,7 +76,6 @@
   background: var(--t-break);
 }
 
-.theme[aria-pressed=true] .theme-face,
 .theme input:checked + .theme-face {
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }
@@ -88,4 +83,13 @@
 .theme input:focus-visible + .theme-face {
   outline: 2px solid var(--muted);
   outline-offset: 6px;
+}
+
+/* System's dots are two grounds, so they need an edge. */
+.theme[data-palette='system'] i {
+  border: 1px solid var(--muted);
+}
+
+.themes[data-group='first'] {
+  margin-top: 16px;
 }

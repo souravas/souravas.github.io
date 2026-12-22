@@ -123,30 +123,6 @@ export const THEMES = {
       ['Purple', '#d3869b'],
     ],
   },
-  // Wave, its default.
-  kanagawa: {
-    name: 'Kanagawa',
-    bg: '#1f1f28',
-    line: '#2a2a37',
-    rule: '#363646',
-    edge: '#54546d',
-    text: '#dcd7ba',
-    body: '#c8c093',
-    muted: '#9e9b93',
-    focus: '#7e9cd8',
-    break: '#98bb6c',
-    colors: [
-      ['Wave red', '#e46876'],
-      ['Surimi orange', '#ffa066'],
-      ['Carp yellow', '#e6c384'],
-      ['Spring green', '#98bb6c'],
-      ['Wave aqua', '#7aa89f'],
-      ['Spring blue', '#7fb4ca'],
-      ['Crystal blue', '#7e9cd8'],
-      ['Oni violet', '#957fb8'],
-      ['Sakura pink', '#d27e99'],
-    ],
-  },
   nord: {
     name: 'Nord',
     bg: '#2e3440',
@@ -306,19 +282,13 @@ export const THEMES = {
     text: '#fafafa', body: '#cecece', muted: '#a0a0a0', focus: '#e8e8e8', break: '#bcbcbc',
     colors: [['Silver', '#e8e8e8'], ['Grey', '#bcbcbc'], ['White', '#ffffff']],
   },
-  porcelain: {
-    name: 'Porcelain', scheme: 'light', bg: '#f7f8fa', line: '#dce2ed', rule: '#bac4d6', edge: '#7a8ba7',
-    text: '#172236', body: '#394960', muted: '#58677d', focus: '#3659b8', break: '#196652',
-    colors: [['Blue', '#3659b8'], ['Jade', '#196652'], ['Plum', '#744689'], ['Wine', '#953255']],
-  },
   sage: {
     name: 'Sage', scheme: 'light', bg: '#f1f5ef', line: '#d4e1d3', rule: '#b7c9b8', edge: '#73917a',
     text: '#192e22', body: '#394f42', muted: '#536956', focus: '#356448', break: '#804224',
     colors: [['Forest', '#356448'], ['Clay', '#804224'], ['Slate', '#395071'], ['Berry', '#843852']],
   },
-  sandstone: {
-    name: 'Sandstone', scheme: 'light', bg: '#f4efe6', line: '#dfd2bf', rule: '#c7b39e', edge: '#967b62',
-    text: '#36261c', body: '#584637', muted: '#705e50', focus: '#91502d', break: '#2d605b',
-    colors: [['Copper', '#91502d'], ['Patina', '#2d605b'], ['Umber', '#674334'], ['Ocean', '#365273']],
-  },
 };
+
+// Themes dropped for a near twin. A choice saved under one of them opens
+// in the twin's own colours.
+export const MERGED = { kanagawa: 'tokyonight', porcelain: 'glacier', sandstone: 'paper' };

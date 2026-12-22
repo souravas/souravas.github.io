@@ -1,40 +1,98 @@
-@import '../directory.css';
+/* /hope: the Learn pages, over the book or course left unfinished. */
+@import '../hub.css';
 
-/* The lotus takes the heading's colour, not the accent, like the list's icons. */
-h1 svg { color: inherit; }
+/* The lotus takes the title's colour, not the accent. */
+.lotus {
+  flex: none;
+  width: 0.72em;
+  fill: currentColor;
+}
 
-#activity { margin: -6px 0 16px; font-size: .9rem; line-height: 1.5; }
+#activity {
+  margin: -6px 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ---------- Continue ---------- */
 #continue {
+  margin-bottom: 1.5rem;
   padding: 1rem 1.2rem;
-  background: var(--soft);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-inline-start: 4px solid var(--accent);
   border-radius: var(--panel-radius);
-  margin-bottom: 1.5rem;
+  background: var(--soft);
 }
+
 .continue-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  margin: -.6rem -.5rem .25rem 0;
+  margin: -0.6rem -0.5rem 0.25rem 0;
 }
+
 #continue-title {
   color: var(--accent);
-  font: 550 .875rem/1.4 var(--font-sans);
-  text-transform: uppercase;
-  letter-spacing: .08em;
+  font: 590 1rem/1.4 var(--font-sans);
 }
-#continue .entry { grid-template-columns: minmax(0, 1fr) auto; }
-#continue .entry::after { color: var(--accent); font-size: 1.5rem; }
-#continue h3 { font-size: 1.5rem; }
-#continue p { margin: .25rem 0 .7rem; line-height: 1.4; }
-#continue progress { display: block; width: 100%; height: 9px; }
-.resources li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-.resources .entry { grid-template-columns: auto 1fr auto; }
-.resources .entry::after { grid-area: 1 / 3; }
-.resources small { grid-column: 2; color: var(--accent); margin-top: .3rem; font-size: .85rem; }
-.resources small:empty { display: none; }
+
+#continue .entry::after {
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+#continue .entry:is(:hover, :focus-visible) {
+  background: none;
+}
+
+#continue h3 {
+  font-size: 1.5rem;
+}
+
+#continue p {
+  margin: 0.25rem 0 0.7rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+#continue progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+}
+
+/* ---------- Resources ----------
+   Two columns where they fit, the first card across both while the count
+   is odd. */
+@container (width >= 34rem) {
+  .resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.resources li:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.resources .entry {
+  grid-template-columns: auto 1fr auto;
+}
+
+.resources .entry::after {
+  grid-area: 1 / 3;
+}
+
+.resources small {
+  grid-column: 2;
+  margin-top: 0.3rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.resources small:empty {
+  display: none;
+}
+
 .resources svg {
   width: 1.5rem;
   color: var(--accent);

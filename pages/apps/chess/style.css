@@ -3,18 +3,7 @@
 /* ---------- Page ----------
    One column on phones. From 62rem the checks and the puzzle stand
    beside the ratings, so a laptop's screen shows all but the foot of the
-   puzzle. The back link moves into a gutter left of the title from
-   70rem, where the page leaves room for it. */
-.page {
-  max-width: 60rem;
-}
-
-.head { margin-bottom: 1.5rem; }
-
-@media (width >= 70rem) {
-  .head .back { position: absolute; }
-}
-
+   puzzle. */
 .board {
   display: grid;
   gap: 2.5rem;
@@ -23,24 +12,36 @@
 .main-col,
 .side-col {
   display: grid;
-  gap: 2.25rem;
   align-content: start;
   min-width: 0;
+  gap: 22px;
+}
+
+.goal,
+.moves,
+.puzzle {
+  background: var(--face);
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.goal:not(.no-rating) {
+  border-top: 3px solid var(--accent);
 }
 
 @media (width >= 62rem) {
   .board {
     grid-template-columns: minmax(0, 1fr) 24rem;
-    gap: 3.5rem;
+    gap: 24px;
   }
 }
 
 .label {
   margin: 0 0 0.75rem;
-  color: var(--muted);
-  font: 400 11px/16px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--heading);
+  font: 580 17px/1.3 var(--font-sans);
 }
 
 .label a {
@@ -70,7 +71,8 @@
 
 .to-go {
   color: var(--accent);
-  font: 400 0.9375rem/1.4 var(--font-mono);
+  font: 550 0.9375rem/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .best {
@@ -81,9 +83,22 @@
   line-height: 1.5;
 }
 
+#goal-meter,
+#inspect {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 12px 0;
+  height: 10px;
+}
+
 /* The chart keeps its height while the games load, so nothing moves. */
 .trend {
   margin: 1.25rem 0 0;
+}
+
+.trend:has(.no-games) {
+  margin-top: 0;
 }
 
 .trend svg {
@@ -91,6 +106,10 @@
   width: 100%;
   height: 8.5rem;
   overflow: visible;
+}
+
+.trend [id=trend] {
+  cursor: crosshair;
 }
 
 .goal-line {
@@ -101,8 +120,7 @@
 
 .goal-label {
   fill: var(--muted);
-  font: 400 11px var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 500 12px var(--font-sans);
 }
 
 .rating-path {
@@ -125,6 +143,10 @@
   line-height: 1.5;
 }
 
+.trend figcaption:empty {
+  display: none;
+}
+
 .status {
   margin: 0.5rem 0 0;
   color: var(--muted);
@@ -133,6 +155,17 @@
 
 .status:empty {
   display: none;
+}
+
+#status:not(:empty) {
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--body);
+}
+
+#status.loading {
+  color: var(--accent);
 }
 
 /* ---------- The other ratings ----------
@@ -154,7 +187,7 @@
 .ratings div {
   flex: 1 1 7.5rem;
   padding: 0.75rem 0.875rem;
-  background: var(--bg);
+  background: var(--face);
 }
 
 .ratings dt {
@@ -186,10 +219,8 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   color: var(--body);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.1em;
   text-decoration: none;
-  text-transform: uppercase;
+  font: 550 14px var(--font-sans);
 }
 
 .action-main {
@@ -229,7 +260,12 @@
   top: 0.8125rem;
   left: 0;
   color: var(--accent);
-  font: 400 0.875rem/1.5 var(--font-mono);
+  font: 600 13px/24px var(--font-sans);
+  background: var(--soft);
+  border-radius: 50%;
+  text-align: center;
+  width: 24px;
+  height: 24px;
 }
 
 .ask {
@@ -264,6 +300,21 @@
   color-scheme: normal;
 }
 
+.puzzle a {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.puzzle .when {
+  margin-top: 12px;
+}
+
+#puzzle[hidden] {
+  display: none;
+}
+
 /* ---------- States ---------- */
 .label a:focus-visible,
 .action:focus-visible {
@@ -288,57 +339,128 @@
   }
 }
 
+#goal-meter[hidden],
+#inspect[hidden],
+#trend.no-games,
+#outcomes:empty {
+  display: none;
+}
 
-.goal,.moves,.puzzle { background:var(--face); padding:clamp(14px,2vw,24px); border-radius:16px; border:1px solid var(--line); min-width:0; }
-.board .label { color:var(--heading); font:580 17px/1.3 var(--font-sans); text-transform:none; letter-spacing:0; }
-#goal-meter,#inspect { display:block; width:100%; accent-color:var(--accent); margin:12px 0; height:10px; }
-#goal-meter[hidden],#inspect[hidden],#trend.no-games,#outcomes:empty { display:none; }
-#inspect { height:24px; margin:4px 0; cursor:ew-resize; }
-#game { display:block; font-size:15px; color:var(--text); font-variant-numeric:tabular-nums; }
-.periods { display:flex; gap:6px; flex-wrap:wrap; margin-top:18px; }
-.periods button { font-size:14px; padding-inline:10px; }
-.trend [id=trend] { cursor:crosshair; }
-.trend:has(.no-games) { margin-top:0; }
-.trend figcaption:empty { display:none; }
-#outcomes { display:flex; height:8px; border-radius:4px; overflow:hidden; margin-top:18px; }
-#outcomes span { background:var(--literal); }
-#outcomes span:nth-child(2) { background:light-dark(#ad4052,#eb8895); }
-#outcomes span:last-child { background:var(--muted); }
-#retry { margin-top:12px; }
-.checks li::before { background:var(--soft); border-radius:50%; text-align:center; width:24px; height:24px; }
-.puzzle a { color:var(--accent); }
-.puzzle .when { margin-top:12px; }
-.main-col,.side-col { gap:22px; }
-@media(min-width:62rem) { .board { gap:24px; } }
+/* ---------- Goal meter, game slider and periods ---------- */
+#inspect {
+  height: 24px;
+  margin: 4px 0;
+  cursor: ew-resize;
+}
 
-#puzzle[hidden] { display:none; }
-.play .action { font:550 14px var(--font-sans); text-transform:none; letter-spacing:0; }
+#game {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
 
-.goal:not(.no-rating) { border-top: 3px solid var(--accent); }
-.no-rating :is(.headline, .best), .periods[hidden], .scorecard:empty { display: none; }
-.periods { background: var(--bg); padding: 4px; border-radius: var(--panel-radius); }
-.periods button { flex: 1; white-space: nowrap; padding-inline: 5px; border: none; background: transparent; }
-.periods [aria-pressed=true] { background: var(--soft); color: var(--accent); }
-.scorecard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 0; }
-.scorecard div { border-left: 2px solid var(--rule); padding-left: 10px; }
-.scorecard dt { color: var(--body); font-size: 14px; }
-.scorecard dd { color: var(--text); font-size: 21px; font-weight: 600; margin: 3px 0 0; }
-#status:not(:empty) { padding: 12px; border-radius: var(--radius); background: var(--bg); color: var(--body); }
-#status.loading { color: var(--accent); }
-#retry { background: var(--accent); color: var(--bg); }
-.ratings div { background: var(--face); }
-@media (pointer: coarse) { #inspect { height: 40px; } }
+.periods {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: var(--panel-radius);
+}
 
-/* With both services unavailable, pair the checks with the play links
+.periods button {
+  font-size: 14px;
+  flex: 1;
+  white-space: nowrap;
+  padding-inline: 5px;
+  border: none;
+  background: transparent;
+}
+
+/* ---------- Outcomes ----------
+   The wins, losses and draws of the games in the chart. */
+#outcomes {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+#outcomes span {
+  background: var(--literal);
+}
+
+#outcomes span:nth-child(2) {
+  background: light-dark(#ad4052, #eb8895);
+}
+
+#outcomes span:last-child {
+  background: var(--muted);
+}
+
+.no-rating :is(.headline, .best),
+.periods[hidden],
+.scorecard:empty {
+  display: none;
+}
+
+.periods [aria-pressed=true] {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.scorecard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.scorecard div {
+  border-left: 2px solid var(--rule);
+  padding-left: 10px;
+}
+
+.scorecard dt {
+  color: var(--body);
+  font-size: 14px;
+}
+
+.scorecard dd {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 600;
+  margin: 3px 0 0;
+}
+
+#retry {
+  margin-top: 12px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@media (pointer: coarse) {
+  #inspect {
+    height: 40px;
+  }
+}
+
+/* ---------- Nothing answered ----------
+   With both services unavailable, pair the checks with the play links
    and use a single row for the puzzle fallback. Keep saved data intact. */
 @media (min-width: 62rem) {
   .board:has(.no-rating):has(#others-section[hidden]):has(#puzzle[hidden]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
+
   .board:has(.no-rating):has(#others-section[hidden]):has(#puzzle[hidden]) .side-col {
     display: contents;
   }
+
   .puzzle:has(#puzzle[hidden]) {
     grid-column: 1 / -1;
     display: flex;
@@ -347,6 +469,8 @@
     flex-wrap: wrap;
     gap: 12px;
   }
-  .puzzle:has(#puzzle[hidden]) :is(.label, .when) { margin: 0; }
+
+  .puzzle:has(#puzzle[hidden]) :is(.label, .when) {
+    margin: 0;
+  }
 }
-.puzzle a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -1,15 +1,43 @@
+/* /code/python: the shared document reader, with its three documents as
+   links in the bar. On a phone they take a row of their own. */
 @import '../../../../shared/reader/document-reader.css';
 
-
-@media (max-width:759px) {
-  :root { --bar:calc(2 * var(--control) + 14px); }
-  .bar-inner { flex-wrap:wrap; align-content:center; }
-  .bar-links { display:flex; flex:1 0 100%; margin:0; }
-  .bar-links li { flex:1; text-align:center; }
+.bar-links {
+  gap: 4px;
 }
-.bar-links a { color:var(--body); }
-.bar-links { gap:4px; }
+
+.bar-links a:not([aria-current]) {
+  color: var(--body);
+}
+
+@media (width < 760px) {
+  :root {
+    --bar: calc(2 * var(--control) + 14px);
+  }
+
+  .bar-inner {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+
+  .bar-links {
+    display: flex;
+    flex: 1 0 100%;
+    margin: 0;
+  }
+
+  .bar-links li {
+    flex: 1;
+    text-align: center;
+  }
+}
+
 @media (760px <= width < 1180px) {
-  .bar-links { flex:none; }
-  .bar-where { flex:1; }
+  .bar-links {
+    flex: none;
+  }
+
+  .bar-where {
+    flex: 1;
+  }
 }

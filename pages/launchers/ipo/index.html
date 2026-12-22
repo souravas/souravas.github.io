@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#131418" />
   <meta name="color-scheme" content="dark" />
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
@@ -19,35 +19,30 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
 
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin fetchpriority="high" />
 
   <!--theme-head-->
   <link rel="stylesheet" href="/pages/launchers/ipo/style.css" />
   <script type="module" src="/pages/launchers/ipo/main.js"></script>
 </head>
 <body>
+  <!--page-nav:start-->
   <main class="page">
-    <header class="head">
-      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
-      <h1>IPO</h1>
-      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
-    </header>
+    <h1><svg class="app-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-4M9.5 20v-8M15 20V9M20.5 20V4M17 7l3.5-3.5L24 7"/></svg>IPO</h1>
 
-    <div class="content">
-      <!-- The sites this page opens: the first in this tab, the rest
-           in new tabs, in order (../../../shared/openers/opener.js). Each is named
-           by its host. -->
-      <ol class="sites">
-        <li><a href="https://www.chittorgarh.com/" target="_blank">www.chittorgarh.com</a></li>
-        <li><a href="https://www.investorgain.com/" target="_blank">www.investorgain.com</a></li>
-        <li><a href="https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/" target="_blank">ipowatch.in</a></li>
-      </ol>
+    <!-- The sites this page opens: the first in this tab, the rest
+         in new tabs, in order (../../../shared/openers/opener.js). Each is named
+         by its host. -->
+    <ol class="sites">
+      <li><a href="https://www.chittorgarh.com/" target="_blank">www.chittorgarh.com</a></li>
+      <li><a href="https://www.investorgain.com/" target="_blank">www.investorgain.com</a></li>
+      <li><a href="https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/" target="_blank">ipowatch.in</a></li>
+    </ol>
 
-      <!-- Shown by main.js when the browser blocks the new tabs. -->
-      <div class="blocked" id="blocked" hidden>
-        <p>The browser blocked the new tabs. Allow pop-ups for souravas.com in its site settings and this page opens them all as it loads. Until then, each click opens one more.</p>
-        <button class="retry" id="retry" type="button">Open the rest</button>
-      </div>
+    <!-- Shown by main.js when the browser blocks the new tabs. -->
+    <div class="blocked" id="blocked" hidden>
+      <p>The browser blocked the new tabs. Allow pop-ups for souravas.com in its site settings and this page opens them all as it loads. Until then, each click opens one more.</p>
+      <button class="retry" id="retry" type="button">Open the rest</button>
     </div>
   </main>
   <dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>

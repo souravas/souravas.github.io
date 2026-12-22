@@ -4,7 +4,6 @@
    in JetBrains Mono, which tells the I of iddIra from an l (Inter
    Tight draws them alike), and English in Inter Tight.
    ============================================================ */
-
 @import '../../../shared/reader/reader.css';
 
 /* ---------- Masthead ---------- */
@@ -33,7 +32,6 @@
 @media (min-width: 760px) {
   .bar-links a {
     padding-inline: 6px;
-    letter-spacing: 0.08em;
   }
 }
 
@@ -117,10 +115,8 @@ h3 {
 .num {
   display: block;
   margin-bottom: 4px;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--accent);
+  font: 550 14px/20px var(--font-sans);
 }
 
 /* The " — " between number and title, kept for screen readers. */
@@ -135,10 +131,8 @@ h3 {
 
 h4 {
   margin: 28px 0 10px;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--text);
+  font: 600 16px/1.4 var(--font-sans);
 }
 
 :where(.page) ul {
@@ -213,7 +207,7 @@ summary .kn {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--body);
-  font: 400 12px/1 var(--font-mono);
+  font: 540 13px/1 var(--font-sans);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
@@ -299,7 +293,8 @@ summary .kn {
 .callout {
   margin: 4px 0 20px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
+  background: var(--face);
 }
 
 .callout summary {
@@ -308,10 +303,8 @@ summary .kn {
   gap: 10px;
   padding: 10px 14px;
   border-radius: 8px;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--body);
+  font: 590 14px/20px var(--font-sans);
   list-style: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -346,10 +339,8 @@ summary .kn {
 .callout-title {
   margin: 0;
   padding: 10px 14px 0;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--body);
+  font: 590 14px/20px var(--font-sans);
 }
 
 .callout-body {
@@ -362,8 +353,9 @@ summary .kn {
 
 .callout-listen audio {
   display: block;
-  width: 100%;
   margin-bottom: 12px;
+  width: 100%;
+  max-width: 100%;
 }
 
 /* A table in a callout scrolls inside its box, edge to edge, rather
@@ -384,6 +376,7 @@ summary .kn {
    accent so the lesson ends on it. */
 .callout-say {
   border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  border-left: 4px solid var(--accent);
 }
 
 .callout-say .callout-title {
@@ -456,7 +449,7 @@ summary .kn {
 }
 
 .today {
-  padding-top: 40px;
+  padding-top: 28px;
 }
 
 .today[hidden] {
@@ -465,17 +458,16 @@ summary .kn {
 
 .today-kicker {
   margin: 0 0 6px;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 550 14px/1.45 var(--font-sans);
+  color: var(--accent);
 }
 
 .today-title {
   margin: 0;
-  font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.015em;
+  font-size: clamp(25px, 4vw, 34px);
+  color: var(--text);
 }
 
 .today-note {
@@ -498,9 +490,8 @@ summary .kn {
 
 .today-link {
   color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 550 15px var(--font-sans);
+  padding-block: 8px;
 }
 
 /* Start here: the first visit's page, above the plan. */
@@ -561,22 +552,20 @@ summary .kn {
 }
 
 @media (min-width: 760px) {
-  .start,
-  .today {
+  .start {
     padding-top: 56px;
-  }
-
-  .today-title {
-    font-size: 30px;
   }
 }
 
 /* The plan: a tick, the step and what it asks, and a button to start it. */
 .plan {
   margin: 20px 0 0;
-  padding: 0;
   border-top: 1px solid var(--line);
   list-style: none;
+  background: var(--face);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 0 16px;
 }
 
 .step {
@@ -585,8 +574,9 @@ summary .kn {
   column-gap: 14px;
   align-items: start;
   margin: 0;
-  padding: 14px 0;
   border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  border-color: var(--rule);
 }
 
 .step input {
@@ -602,14 +592,16 @@ summary .kn {
   grid-column: 2;
   color: var(--text);
   cursor: pointer;
+  font-weight: 600;
 }
 
 .step-note {
   grid-column: 2;
   margin: 2px 0 0;
-  color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--body);
 }
 
 .step-note .kn {
@@ -624,17 +616,19 @@ summary .kn {
   grid-column: 3;
   grid-row: 1 / span 2;
   align-self: center;
-  min-height: 36px;
   padding: 0 14px;
+  font: 550 15px var(--font-sans);
+  min-height: 44px;
 }
 
 .step.is-ticked .step-name {
   color: var(--muted);
+  text-decoration: line-through;
 }
 
 /* ---------- Actions ----------
-   The page's few real buttons: Quiz, and the moves inside a card. The
-   bar's mono labels, a thumb's height, lit in the accent. Quiet ones
+   The page's few real buttons: Quiz, and the moves inside a card, a
+   thumb's height and lit in the accent. Quiet ones
    (Not yet) keep to grey. */
 .action {
   display: inline-flex;
@@ -646,9 +640,7 @@ summary .kn {
   border-radius: var(--radius);
   background: none;
   color: var(--accent);
-  font: 400 12px/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 550 15px/1 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -728,9 +720,7 @@ summary .kn {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 540 14px/1 var(--font-sans);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -780,9 +770,7 @@ summary .kn {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 540 14px/1 var(--font-sans);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.12s ease;
@@ -840,9 +828,7 @@ summary .kn {
 .lesson-end-note {
   margin: 0;
   color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 400 14px/20px var(--font-sans);
 }
 
 /* ---------- Deck ----------
@@ -917,21 +903,20 @@ body:has(.deck[open]) {
 .deck-count {
   margin: 0;
   color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 13px/20px var(--font-sans);
   white-space: nowrap;
+  font-size: 13px;
 }
 
 .deck-progress {
   display: block;
   flex: none;
   width: 100%;
-  height: 2px;
   border: 0;
   background: var(--line);
   color: var(--accent);
   appearance: none;
+  height: 6px;
 }
 
 .deck-progress::-webkit-progress-bar {
@@ -965,21 +950,19 @@ body:has(.deck[open]) {
 
 .deck-ask {
   margin: 0 0 10px;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 550 14px/1.45 var(--font-sans);
+  color: var(--accent);
 }
 
 .deck-prompt {
-  margin: 0;
   color: var(--text);
-  font-size: 24px;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
   text-wrap: balance;
+  font-size: clamp(24px, 5vw, 32px);
+  margin: 12px 0;
 }
 
 .deck .deck-prompt.kn,
@@ -1012,16 +995,17 @@ body:has(.deck[open]) {
   gap: 12px;
   width: 100%;
   min-height: 48px;
-  padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: none;
   color: var(--body);
   font: 400 16px/1.4 var(--font-sans);
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  padding: 16px;
+  background: var(--face);
+  border-color: var(--rule);
 }
 
 .is-pair .deck-option {
@@ -1037,7 +1021,7 @@ body:has(.deck[open]) {
 .deck-key {
   flex: none;
   color: var(--muted);
-  font: 400 11px/1 var(--font-mono);
+  font: 540 13px/1 var(--font-sans);
 }
 
 /* The numbers are keys to press, so a touch screen leaves them out. */
@@ -1082,8 +1066,10 @@ body:has(.deck[open]) {
 
 .deck-reveal {
   margin-top: 24px;
-  padding-top: 20px;
   border-top: 1px solid var(--line);
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 12px;
 }
 
 .deck-reveal[hidden] {
@@ -1130,6 +1116,7 @@ body:has(.deck[open]) {
 
 .deck-actions .action {
   flex: 1 1 0;
+  font: 550 15px var(--font-sans);
 }
 
 /* ---------- Lessons sheet ----------
@@ -1148,10 +1135,9 @@ body:has(.deck[open]) {
 
 .jump h2 {
   margin: 0 0 6px;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 17px/1.35 var(--font-sans);
+  letter-spacing: -.015em;
+  color: var(--text);
 }
 
 /* The part's lessons ("1–33"), in the heading's grey: a dimmer one
@@ -1174,23 +1160,21 @@ body:has(.deck[open]) {
   .jump ol {
     grid-template-columns: repeat(10, minmax(0, 1fr));
   }
-
-  .jump a {
-    height: 40px;
-  }
 }
 
 .jump a {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--body);
-  font: 400 13px/1 var(--font-mono);
+  font: 540 14px/1 var(--font-sans);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  height: 44px;
+  position: relative;
+  background: var(--face);
 }
 
 .jump a[aria-current] {
@@ -1200,8 +1184,8 @@ body:has(.deck[open]) {
 
 /* Lessons done are filled in; the one you are on has a dashed edge. */
 .jump a.is-done {
-  background: var(--hover);
-  color: var(--muted);
+  color: var(--accent);
+  background: var(--soft);
 }
 
 .jump a.is-next:not([aria-current]) {
@@ -1255,10 +1239,13 @@ body:has(.deck[open]) {
   :root {
     /* The selected screen palette is applied directly to the root. */
     --bg: #fff !important;
+    --face: #fff !important;
+    --soft: #fff !important;
     --line: #ddd !important;
     --rule: #bbb !important;
     --edge: #999 !important;
     --text: #000 !important;
+    --heading: #000 !important;
     --body: #222 !important;
     --muted: #555 !important;
     --accent: #3b2fb5 !important;
@@ -1266,7 +1253,7 @@ body:has(.deck[open]) {
     color-scheme: light;
   }
 
-  .masthead-nav,
+  .page-nav,
   .bar,
   .jump,
   .foot,
@@ -1278,7 +1265,6 @@ body:has(.deck[open]) {
   .check-row {
     display: none;
   }
-
 
   .page {
     padding-bottom: 0;
@@ -1305,79 +1291,226 @@ body:has(.deck[open]) {
   }
 }
 
-
 @media screen {
-  .guide { max-width:68ch; margin:12px 0; padding:16px; background:var(--face); border-radius:12px; }
-  .guide summary { color:var(--text); font-weight:600; }
-  #start-go { background:var(--accent); color:var(--bg); }
-  #start-go, .today-link, .step .action, .deck-actions .action { font:550 15px var(--font-sans); text-transform:none; letter-spacing:0; }
-  .bar-button { font:530 14px var(--font-sans); letter-spacing:0; text-transform:none; }
-  .step .action { min-height:44px; }
-  .step-note { overflow-wrap:anywhere; }
-  @media (max-width:359px) {
-    .bar-inner { gap:4px; }
-    .bar-button, .bar-links a { padding-inline:5px; font-size:13px; }
+  /* ---------- Guides, course progress and the plan ---------- */
+  .guide {
+    max-width: 68ch;
+    margin: 12px 0;
+    padding: 16px;
+    background: var(--face);
+    border-radius: 12px;
   }
-  .today-link { padding-block:8px; }
-  .today-kicker,.deck-ask { font:550 14px/1.45 var(--font-sans); color:var(--accent); letter-spacing:0; text-transform:none; }
-  .today-title { font-size:clamp(25px,4vw,34px); color:var(--text); }
-  .today { padding-top:28px; }
-  .course-stats,.listen-tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-block:14px; font-size:14px; }
-  .course-stats progress { width:100%; flex:1 1 72px; accent-color:var(--accent); height:7px; }
-  .plan { background:var(--face); border:1px solid var(--rule); border-radius:14px; padding:0 16px; }
-  .step { padding:15px 0; border-color:var(--rule); }
-  .step:first-child { border-top:0; }
-  .step.is-ticked .step-name { text-decoration:line-through; }
-  .step-name { font-weight:600; }
-  .step-note { color:var(--body); }
-  .map-key { margin:12px 0 18px; color:var(--body); font-size:14px; }
-  .step-summary { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin-block: 16px 8px; }
-  .step-summary span { color: var(--body); font: 550 15px var(--font-sans); }
-  .step-summary .action { min-height: 44px; font: 580 15px var(--font-sans); letter-spacing: 0; text-transform: none; }
-  #next-step { background: var(--accent); color: var(--bg); white-space: normal; }
-  #next-step:hover { filter: brightness(.95); }
-  .step.is-current { background: var(--soft); box-shadow: inset 3px 0 var(--accent); margin-inline: -16px; padding-inline: 16px; }
-  .step.is-current .step-name { color: var(--accent); }
-  .step.is-ticked .step-note { color: var(--muted); font-size: 13px; }
-  .jump section { padding-block: 12px; border-top: 1px solid var(--rule); }
-  .jump h2 { font: 600 17px/1.35 var(--font-sans); letter-spacing: -.015em; text-transform: none; color: var(--text); }
-  .jump .current-level h2 { color: var(--accent); }
-  .jump .level-progress { margin: 0 0 10px; font-size: 14px; color: var(--body); }
-  .jump a { height:44px; position:relative; background:var(--face); }
-  .jump a.is-done { color:var(--accent); background:var(--soft); }
-  .jump a.is-next { border: 2px solid var(--accent); font-weight: 700; color: var(--text); }
-  .jump .checkpoint { border-bottom:3px solid var(--accent); }
-  .jump .checkpoint::before { content:"◆"; position:absolute; top:1px; left:3px; font-size:10px; }
-  .jump a.is-done::after,.jump a.is-next::after { position:absolute; right:2px; top:1px; content:"✓"; font-size:11px; }
-  .jump a.is-next::after { content:"●"; color:var(--accent); }
-  .callout { border-radius:12px; background:var(--face); }
-  .callout-listen { background:var(--soft); border-color:var(--accent); }
-  .callout-listen audio { width:100%; max-width:100%; }
-  .callout-say { border-left:4px solid var(--accent); }
-  .callout-example { border-left:3px solid var(--edge); }
-  .lesson th { background:var(--face); color:var(--heading); padding:10px; }
-  .lesson td { padding-inline:10px; }
-  .deck-progress { height:6px; }
-  .deck .deck-prompt { font-size:clamp(24px,5vw,32px); margin:12px 0; }
-  .deck .deck-prompt.kn { font-size:clamp(22px,5vw,27px); }
-  .deck .deck-option { padding:16px; background:var(--face); border-color:var(--rule); }
-  .deck-option:is(.is-right,.is-wrong) { border-color:currentColor; background:color-mix(in srgb,currentColor 12%,var(--bg)); }
-  .deck-option.is-right::after { content:"✓"; margin-left:auto; }
-  .deck-option.is-wrong::after { content:"×"; margin-left:auto; }
-  .deck-reveal { background:var(--soft); padding:14px; border-radius:12px; }
-  .deck-count { font-size:13px; }
-  .bar-links a { font:550 14px/20px var(--font-sans); letter-spacing:0; text-transform:none; }
-  .bar-links a[aria-current=true] { color:var(--accent); background:var(--soft); }
-}
-@media print { .listen-tools,.course-stats { display:none; } }
 
-@media (max-width:759px) { .deck-body { justify-content:safe center; } .deck-prompt { padding:22px 16px; background:var(--soft); border-radius:14px; } }
+  .guide summary {
+    color: var(--text);
+    font-weight: 600;
+    margin: -10px;
+    padding: 10px;
+    min-height: max(44px, calc(44px / var(--text-size)));
+  }
+
+  #start-go {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  #start-go {
+    font: 550 15px var(--font-sans);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 359px) {
+    .bar-inner {
+      gap: 4px;
+    }
+  }
+
+  .course-stats,
+  .listen-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 14px;
+    font-size: 14px;
+  }
+
+  .course-stats progress {
+    width: 100%;
+    flex: 1 1 72px;
+    accent-color: var(--accent);
+    height: 7px;
+  }
+
+  .step:first-child {
+    border-top: 0;
+  }
+
+  .map-key {
+    margin: 12px 0 18px;
+    color: var(--body);
+    font-size: 14px;
+  }
+
+  .step-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-block: 16px 8px;
+  }
+
+  .step-summary span {
+    color: var(--body);
+    font: 550 15px var(--font-sans);
+  }
+
+  .step-summary .action {
+    min-height: 44px;
+    font: 580 15px var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  #next-step {
+    background: var(--accent);
+    color: var(--bg);
+    white-space: normal;
+  }
+
+  #next-step:hover {
+    filter: brightness(.95);
+  }
+
+  .step.is-current {
+    background: var(--soft);
+    box-shadow: inset 3px 0 var(--accent);
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+
+  .step.is-current .step-name {
+    color: var(--accent);
+  }
+
+  .step.is-ticked .step-note {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ---------- Roadmap ---------- */
+  .jump section {
+    padding-block: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .jump .current-level h2 {
+    color: var(--accent);
+  }
+
+  .jump .level-progress {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--body);
+  }
+
+  .jump a.is-next {
+    border: 2px solid var(--accent);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .jump .checkpoint {
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .jump .checkpoint::before {
+    content: "◆";
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    font-size: 10px;
+  }
+
+  .jump a.is-done::after,
+  .jump a.is-next::after {
+    position: absolute;
+    right: 2px;
+    top: 1px;
+    content: "✓";
+    font-size: 11px;
+  }
+
+  .jump a.is-next::after {
+    content: "●";
+    color: var(--accent);
+  }
+
+  .callout-listen {
+    background: var(--soft);
+    border-color: var(--accent);
+  }
+
+  /* ---------- Callouts and tables ---------- */
+  .callout-example {
+    border-left: 3px solid var(--edge);
+  }
+
+  .deck .deck-prompt.kn {
+    font-size: clamp(22px, 5vw, 27px);
+  }
+
+  .deck-option:is(.is-right, .is-wrong) {
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 12%, var(--bg));
+  }
+
+  .deck-option.is-right::after {
+    content: "✓";
+    margin-left: auto;
+  }
+
+  .deck-option.is-wrong::after {
+    content: "×";
+    margin-left: auto;
+  }
+}
+
+@media print {
+  .listen-tools,
+  .course-stats {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .deck-body {
+    justify-content: safe center;
+  }
+
+  .deck-prompt {
+    padding: 22px 16px;
+    background: var(--soft);
+    border-radius: 14px;
+  }
+}
 
 @media (max-width: 420px) {
-  .step .action { grid-column: 2; grid-row: auto; margin-top: 8px; justify-self: start; }
-  .step { column-gap: 10px; }
+  .step .action {
+    grid-column: 2;
+    grid-row: auto;
+    margin-top: 8px;
+    justify-self: start;
+  }
+
+  .step {
+    column-gap: 10px;
+  }
 }
 
+/* ---------- Offline audio and progress copies ---------- */
 .offline-audio {
   display: flex;
   align-items: center;
@@ -1389,6 +1522,14 @@ body:has(.deck[open]) {
   border-bottom: 1px solid var(--line);
 }
 
-#backup-note button { display: flex; width: 100%; min-height: max(44px, calc(44px / var(--text-size))); margin-top: 10px; }
-#backup-status:not(:empty) { display: block; margin-top: 12px; }
-.guide summary { margin: -10px; padding: 10px; min-height: max(44px, calc(44px / var(--text-size))); }
+#backup-note button {
+  display: flex;
+  width: 100%;
+  min-height: max(44px, calc(44px / var(--text-size)));
+  margin-top: 10px;
+}
+
+#backup-status:not(:empty) {
+  display: block;
+  margin-top: 12px;
+}

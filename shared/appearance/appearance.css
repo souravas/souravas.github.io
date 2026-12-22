@@ -10,7 +10,6 @@
   color-scheme: var(--scheme, dark);
 }
 
-
 .settings-sheet {
   inset: auto 0 0;
   width: 100%;
@@ -57,8 +56,8 @@
 
 .settings-head h2 {
   margin: 0;
-  font-size: 15px;
   font-weight: 500;
+  font-size: 19px;
 }
 
 .settings-field {
@@ -103,6 +102,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  align-items: center;
 }
 
 .settings-choices label {
@@ -122,6 +122,7 @@
 .settings-choices input:checked + .settings-chip {
   border-color: var(--accent);
   color: var(--accent);
+  background: var(--soft);
 }
 
 .settings-chip:focus-visible,
@@ -187,22 +188,54 @@
   }
 }
 
-
-.appearance .settings-choices { align-items: center; }
-.settings-chip:hover, .settings-choices input:checked + .settings-chip { background: var(--soft); }
-.settings-head h2 { font-size: 19px; }
-.appearance .saved-themes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
-  gap: 12px;
-  margin: 16px 4px;
+.settings-chip:hover {
+  background: var(--soft);
 }
-.appearance button.theme { padding: 0; border: 0; border-radius: var(--radius); background: none; font: inherit; }
-.appearance .split { flex-wrap: nowrap; padding: 3px; gap: 3px; background: var(--face); border-radius: var(--radius); }
-.split label { flex: 1; }
-.split .settings-chip { width: 100%; justify-content: center; border: 0; text-align: center; padding: 4px; }
-.appearance .palette-gallery { margin-top: 16px; border-block: 1px solid var(--line); padding: 0 4px; }
-.appearance .palette-gallery[open] { padding-bottom: 16px; }
-.appearance .palette-gallery summary { padding: 14px 0; color: var(--accent); font: 550 15px var(--font-sans); }
-.appearance [data-reset] { margin-top: 16px; }
-.settings-sheet .settings-head { z-index: 3; }
+
+/* ---------- Choices and folds ---------- */
+.appearance [data-star] {
+  margin-top: 12px;
+}
+
+.appearance .split {
+  flex-wrap: nowrap;
+  padding: 3px;
+  gap: 3px;
+  background: var(--face);
+  border-radius: var(--radius);
+}
+
+.split label {
+  flex: 1;
+}
+
+.split .settings-chip {
+  width: 100%;
+  justify-content: center;
+  border: 0;
+  text-align: center;
+  padding: 4px;
+}
+
+.appearance .palette-gallery {
+  margin-top: 20px;
+  border-block: 1px solid var(--line);
+}
+
+.appearance .palette-gallery[open] {
+  padding-bottom: 16px;
+}
+
+.appearance .palette-gallery summary {
+  padding: 14px 0;
+  color: var(--accent);
+  font: 550 15px var(--font-sans);
+}
+
+.appearance [data-reset] {
+  margin-top: 16px;
+}
+
+.settings-sheet .settings-head {
+  z-index: 3;
+}

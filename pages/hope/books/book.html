@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#131418" />
   <meta name="color-scheme" content="dark light" />
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
@@ -19,18 +19,19 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
 
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin fetchpriority="high" />
   <!--theme-head-->
   <!--reader-head-->
   <link rel="stylesheet" href="/pages/hope/books/book.css" />
   <script type="module" src="/pages/hope/books/book.js"></script>
 </head>
 <body>
-  <header class="masthead" id="top">
-    <!--reader:book-->
-    <h1><!--book-title--></h1>
+  <!--reader:book-->
+  <section class="masthead" aria-labelledby="page-title">
+    <h1 id="page-title"><!--book-title--></h1>
     <p class="byline"><!--book-byline--> to read</p>
     <p><!--book-summary--></p>
-  </header>
+  </section>
 
   <!--reader-layout-->
 

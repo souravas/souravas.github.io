@@ -10,15 +10,12 @@
 @import '../appearance/appearance.css';
 
 /* ---------- Tokens ----------
-   --side and --side-end are the page's side padding on a phone, 16px
-   or a notch's width; --cover is the bar that hides what Cover
-   covers. */
+   --width is the column's, and --bar the height of the bar that sticks to
+   the top; --cover is the colour that hides what Cover covers. */
 :root {
   --cover: var(--line);
   --width: calc(840px * var(--text-size));
   --bar: 48px;
-  --side: max(16px, env(safe-area-inset-left));
-  --side-end: max(16px, env(safe-area-inset-right));
 
   /* A jump to a heading lands below the sticky bar. */
   scroll-padding-top: calc(var(--bar) + 24px);
@@ -31,8 +28,8 @@ body {
 }
 
 /* ---------- Layout ----------
-   One column: the full width less 16px each side (and any notch) on
-   phones, and at most 840px wide above that. The column itself is
+   One column: the full width less the space at the sides, and at most
+   840px wide. The column itself is
    /kannada's main and .layout on /code and /systemdesign, which holds the rail. */
 .masthead,
 .bar-inner,
@@ -48,14 +45,6 @@ body > .page,
 @media (min-width: 760px) {
   body {
     font-size: 17px;
-  }
-
-  .masthead,
-  .bar-inner,
-  .layout,
-  body > .page,
-  .foot {
-    padding-inline: 40px;
   }
 }
 
@@ -86,27 +75,13 @@ body > .page {
 }
 
 /* ---------- Masthead ----------
-   The way back to /start, on a line of its own above the title at
-   every width: these pages keep their gutter for other things. */
+   The title and what goes under it, below the row every page has. */
 .masthead {
-  padding-bottom: 20px;
+  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 2vw, 1.75rem);
 }
-.masthead-nav { margin-bottom: clamp(1.2rem, 3vw, 2rem); }
 
 .masthead h1 {
   margin: 0;
-  color: var(--text);
-  font-size: clamp(30px, 4vw, 40px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-@media (min-width: 760px) {
-  .masthead {
-    padding-bottom: 28px;
-  }
-
 }
 
 /* ---------- Bar ----------
@@ -143,17 +118,16 @@ body > .page {
   padding: 8px;
   border-radius: var(--radius);
   color: var(--muted);
-  font: 400 11px/16px var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 540 14px/1.2 var(--font-sans);
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.12s ease;
 }
 
 .bar-links a[aria-current='true'] {
-  color: var(--text);
+  background: var(--soft);
+  color: var(--accent);
 }
 
 @media (hover: hover) {
@@ -175,9 +149,7 @@ body > .page {
   border-radius: var(--radius);
   background: none;
   color: var(--body);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 540 14px/1.2 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -212,7 +184,6 @@ body > .page {
 
   .bar-button {
     padding: 0 10px;
-    letter-spacing: 0.12em;
   }
 }
 
@@ -283,59 +254,35 @@ table {
   line-height: 1.45;
 }
 
-th {
-  padding: 0 16px 8px 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--muted);
-  font: 400 10.5px/16px var(--font-mono);
-  letter-spacing: 0.12em;
-  text-align: left;
-  text-transform: uppercase;
-  vertical-align: bottom;
-}
-
+th,
 td {
-  padding: 8px 16px 8px 0;
+  padding: 8px 10px;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 
-/* A table that heads its rows (code/render.js): its empty corner sits in
-   the heading row like a heading, and each row's heading reads like the
-   cells beside it. */
-thead td {
-  padding-top: 0;
+thead :is(th, td) {
   border-bottom-color: var(--rule);
+  background: var(--face);
+  vertical-align: bottom;
 }
 
+th {
+  color: var(--heading);
+  font: 580 14px/1.35 var(--font-sans);
+  text-align: left;
+}
+
+/* Where a table heads its rows (code/render.js), a row's heading reads
+   like the cells beside it. */
 tbody th {
-  padding-top: 8px;
-  border-bottom-color: var(--line);
   color: inherit;
   font: inherit;
-  letter-spacing: normal;
-  text-transform: none;
-  vertical-align: top;
-}
-
-th:last-child,
-td:last-child {
-  padding-right: 0;
 }
 
 @media (min-width: 760px) {
   .table {
     margin-inline: -10px;
-  }
-
-  th:first-child,
-  td:first-child {
-    padding-left: 10px;
-  }
-
-  th:last-child,
-  td:last-child {
-    padding-right: 10px;
   }
 }
 
@@ -357,11 +304,6 @@ td:last-child {
 
   table {
     font-size: 14px;
-  }
-
-  th,
-  td {
-    padding-right: 12px;
   }
 }
 
@@ -439,10 +381,8 @@ td:last-child {
   align-items: center;
   min-height: var(--control);
   color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 520 14px/20px var(--font-sans);
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 

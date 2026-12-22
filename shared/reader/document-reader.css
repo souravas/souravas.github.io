@@ -1,11 +1,10 @@
 /* ============================================================
-   SOURAV — shared by /code and /systemdesign
-   The long references, on /start's
-   pure black with /kannada's greys, lavender accent, fonts, bar and
-   sheet. Built for a phone first: code wraps under its own indent
-   rather than running off the edge, and a comment on the end of a
-   line drops below it when it does not fit. From 1180px the sheet
-   stays open as a rail beside the page.
+   SOURAV — shared by the books, /code/python and /systemdesign
+   The long references, with /kannada's bar and sheet. Built for a
+   phone first: code wraps under its own indent rather than running
+   off the edge, and a comment on the end of a line drops below it
+   when it does not fit. From 1180px the sheet stays open as a rail
+   beside the page, and the reading controls join the bar.
    ============================================================ */
 
 @import './reader.css';
@@ -20,18 +19,13 @@
   --code: var(--heading);
   --comment: #8f8f8f;
   --literal: #a9c9a4;
-  --rail: 220px;
+  --rail: 240px;
 
-  /* Search stops the page scrolling behind it; this keeps the column still
-     where a scrollbar takes up room. */
-  scrollbar-gutter: stable;
+  /* A jump lands clear of the controls along the foot of the window. */
+  scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
 
 /* ---------- Masthead ---------- */
-.masthead h1 {
-  text-wrap: balance;
-}
-
 .masthead p {
   max-width: 60ch;
   margin: 10px 0 0;
@@ -50,14 +44,13 @@
 .masthead .byline {
   margin-top: 8px;
   color: var(--text);
-  font: 400 13px/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
+  font: 500 15px/1.4 var(--font-sans);
 }
 
 /* ---------- Bar ----------
    On a phone, the section on screen (it opens the sheet), then Cover
-   and Search. From 760px the documents lead the row, and from 1180px
-   the rail names the section instead. */
+   and Search. From 760px the documents lead the row. From 1180px the rail
+   names the section instead, and the reading controls take the room. */
 .bar-links {
   display: none;
 }
@@ -69,7 +62,8 @@
   min-width: 4ch;
   margin: 0;
   color: var(--muted);
-  font: 400 12px/1 var(--font-mono);
+  font: 500 13px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
@@ -84,32 +78,30 @@
   pointer-events: none;
 }
 
-/* The section on screen, by its name: it takes the rest of the row, and
-   its words keep their case, since some are code. */
+/* The section on screen, by its name: it takes the rest of the row. */
 .bar-where {
   position: relative;
   flex: 1;
   min-width: 0;
   padding-right: 24px;
   overflow: hidden;
-  color: var(--text);
+  background: var(--soft);
+  color: var(--accent);
   font: 400 14px/30px var(--font-sans);
-  letter-spacing: 0;
   text-align: left;
   text-overflow: ellipsis;
-  text-transform: none;
 }
 
 .bar-where::after {
   content: '';
   position: absolute;
-  top: calc(50% - 5px);
   right: 10px;
   width: 6px;
   height: 6px;
   border-right: 1px solid var(--muted);
   border-bottom: 1px solid var(--muted);
   transform: rotate(45deg);
+  top: 14px;
 }
 
 @media (min-width: 760px) {
@@ -119,15 +111,13 @@
 
   .bar-where {
     flex: 0 1 320px;
-    padding-right: 24px;
-    letter-spacing: 0;
   }
 }
 
 /* ---------- The documents ----------
    Each level of heading is told apart by more than its size: a chapter
    by the heavy rule above it, a topic by the light one, a heading inside
-   a topic by neither, and one inside that by small capitals. A part of a
+   a topic by neither, and one inside that by a smaller size. A part of a
    book, which divides its chapters, is a panel between them. */
 .page {
   min-width: 0;
@@ -213,14 +203,8 @@ h4 {
 
 .page :is(h5, h6) {
   margin: 28px 0 8px;
-  color: var(--text);
-  font: 400 12px/20px var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-:is(h5, h6) code {
-  text-transform: none;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .sec > h3 + .sub-toc + h4,
@@ -296,14 +280,8 @@ pre,
 
 .label {
   margin: 28px 0 10px;
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.doc > .contents > h3 {
-  font-size: 11px;
+  color: var(--text);
+  font: 590 16px/1.4 var(--font-sans);
 }
 
 .toc {
@@ -339,7 +317,7 @@ pre,
 /* How long a chapter takes, after its name in a book's contents. */
 .minutes {
   color: var(--muted);
-  font: 400 11px/1 var(--font-mono);
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -350,10 +328,8 @@ pre,
 }
 
 .toc .part a {
-  color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  color: var(--text);
+  font-weight: 590;
 }
 
 @media (min-width: 760px) {
@@ -413,10 +389,12 @@ pre:focus-visible {
 
 .c {
   color: var(--comment);
+  font-style: italic;
 }
 
 .k {
   color: var(--accent);
+  font-weight: 650;
 }
 
 .s,
@@ -425,20 +403,40 @@ pre:focus-visible {
 }
 
 .f {
-  color: var(--text);
+  color: color-mix(in srgb, var(--literal) 45%, var(--text));
 }
 
 .c a {
   color: inherit;
 }
 
-.i4 { --i: 4; }
-.i8 { --i: 8; }
-.i12 { --i: 12; }
-.i16 { --i: 16; }
-.i20 { --i: 20; }
-.i24 { --i: 24; }
-.i28 { --i: 28; }
+.i4 {
+  --i: 4;
+}
+
+.i8 {
+  --i: 8;
+}
+
+.i12 {
+  --i: 12;
+}
+
+.i16 {
+  --i: 16;
+}
+
+.i20 {
+  --i: 20;
+}
+
+.i24 {
+  --i: 24;
+}
+
+.i28 {
+  --i: 28;
+}
 
 /* Below 900px the longest lines no longer fit, so code wraps: a line goes
    on under its own indent, plus two. A line with a comment on its end is a
@@ -519,21 +517,20 @@ pre:focus-visible {
 
 /* Where a pointer can hover, a block offers its text. */
 .copy {
-  position: absolute;
   top: 6px;
   right: 6px;
-  height: 26px;
   padding: 0 8px;
-  border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--body);
-  font: 400 10.5px/1 var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   cursor: pointer;
-  opacity: 0;
   transition: opacity 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  position: static;
+  height: 100%;
+  min-width: 60px;
+  opacity: 1;
+  border: none;
+  background: none;
+  font: 550 14px var(--font-sans);
+  color: var(--accent);
 }
 
 .code:hover .copy,
@@ -606,15 +603,13 @@ pre:focus-visible {
 
 .jump h2 {
   margin: 0 0 4px;
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 590 14px/1.35 var(--font-sans);
 }
 
 .jump h2 a {
   display: block;
-  padding: 4px 0;
-  color: var(--muted);
+  padding: 7px 10px;
+  color: var(--text);
   text-decoration: none;
 }
 
@@ -629,16 +624,19 @@ pre:focus-visible {
 
 .jump ol a {
   display: block;
-  padding: 8px 0;
   color: var(--body);
   font-size: 15px;
   line-height: 1.25;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  padding: 7px 10px;
 }
 
 .jump a[aria-current] {
   color: var(--accent);
+  background: var(--soft);
+  box-shadow: inset 3px 0 var(--accent);
+  border-radius: 5px;
 }
 
 @media (hover: hover) {
@@ -654,7 +652,7 @@ pre:focus-visible {
 
 /* A book or a course has too many sections to list at once. Its sheet is
    its chapters, and under the one on screen, or one opened by its arrow,
-   that chapter's sections. Parts keep the small capitals. */
+   that chapter's sections. A part heads its chapters in bold. */
 .jump[data-fold] section + section {
   margin-top: 0;
 }
@@ -672,22 +670,21 @@ pre:focus-visible {
 .jump[data-fold] h2 a {
   flex: 1;
   min-width: 0;
-  padding: 7px 0;
   color: var(--body);
+  padding: 7px 10px;
 }
 
 .jump[data-fold] .part a {
-  color: var(--muted);
+  color: var(--text);
 }
 
 .jump[data-fold] section:not(.part) > h2 {
   font: 400 15px/1.35 var(--font-sans);
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .jump[data-fold] .is-here > h2 a {
   color: var(--text);
+  font-weight: 620;
 }
 
 @media (hover: hover) {
@@ -702,9 +699,9 @@ pre:focus-visible {
 
 .jump[data-fold] ol {
   display: block;
-  margin: 0 0 10px;
-  padding-left: 12px;
+  margin: 5px 0 12px 12px;
   border-left: 1px solid var(--rule);
+  padding-left: 6px;
 }
 
 @media (scripting: enabled) {
@@ -726,6 +723,7 @@ pre:focus-visible {
   color: var(--muted);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  min-height: var(--control);
 }
 
 .fold::before {
@@ -776,7 +774,6 @@ pre:focus-visible {
     display: block;
     width: auto;
     height: auto;
-    max-height: calc(100vh - var(--bar) - 1px);
     margin: 0;
     padding: 40px 12px 40px 0;
     border: 0;
@@ -784,6 +781,7 @@ pre:focus-visible {
     background: none;
     scrollbar-width: thin;
     scrollbar-color: var(--line) transparent;
+    max-height: calc(100dvh - var(--bar) - 1px);
   }
 
   .jump-head,
@@ -796,17 +794,12 @@ pre:focus-visible {
   }
 
   .jump ol a {
-    padding: 3px 0;
     font-size: 14px;
     line-height: 1.35;
   }
 
   .jump[data-fold] section:not(.part) > h2 {
     font-size: 14px;
-  }
-
-  .jump[data-fold] h2 a {
-    padding: 4px 0;
   }
 
   .fold {
@@ -903,8 +896,7 @@ body:has(.find[open]) {
   margin: 0;
   padding: 10px var(--side-end) 6px var(--side);
   color: var(--muted);
-  font: 400 11px/20px var(--font-mono);
-  letter-spacing: 0.06em;
+  font: 400 13px/20px var(--font-sans);
 }
 
 .find-results {
@@ -1025,9 +1017,12 @@ mark {
   :root {
     /* The screen theme sets these properties directly on the root. */
     --bg: #fff !important;
+    --face: #fff !important;
+    --soft: #fff !important;
     --line: #ddd !important;
     --rule: #bbb !important;
     --text: #000 !important;
+    --heading: #000 !important;
     --body: #222 !important;
     --muted: #555 !important;
     --accent: #3b2fb5 !important;
@@ -1039,7 +1034,7 @@ mark {
     color-scheme: light;
   }
 
-  .masthead-nav,
+  .page-nav,
   .bar,
   .jump,
   .foot,
@@ -1086,21 +1081,43 @@ mark {
   }
 }
 
-
 @media screen {
-  .has-outline .contents:not(:has(:target)) { display: none; }
+  /* ---------- Rail details ----------
+   The contents show when linked to, on paper and without scripts. */
+  .has-outline .contents:not(:has(:target)) {
+    display: none;
+  }
+
   .jump h2 a[data-time]::after {
     content: attr(data-time) / "";
     display: block;
     margin-top: 3px;
     color: var(--muted);
-    font: 12px/1.4 var(--font-mono);
+    font: 400 13px/1.4 var(--font-sans);
   }
-  .jump .shortcuts { border-block: 1px solid var(--rule); margin-bottom: 12px; }
-  .shortcuts summary, .shortcuts a { padding: 12px 8px; color: var(--accent); font-size: 14px; }
-  .shortcuts a { display: block; color: var(--body); }
-  .bar-where { background: var(--soft); color: var(--accent); }
-  .page > .doc:first-of-type { padding-top: 24px; }
+
+  .jump .shortcuts {
+    border-block: 1px solid var(--rule);
+    margin-bottom: 12px;
+  }
+
+  .shortcuts summary,
+  .shortcuts a {
+    padding: 12px 8px;
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  .shortcuts a {
+    display: block;
+    color: var(--body);
+  }
+
+  .page > .doc:first-of-type {
+    padding-top: 24px;
+  }
+
+  /* ---------- Tables ---------- */
   .table.sideways::before {
     content: "Scroll sideways ↔";
     display: block;
@@ -1111,101 +1128,311 @@ mark {
     color: var(--accent);
     background: var(--soft);
   }
-  .bar-inner .bar-button:not(.bar-where), .bar-links a {
-    font:540 14px/1.2 var(--font-sans); letter-spacing:0; text-transform:none;
-  }
-  .bar-inner .bar-button:not(.bar-where) { padding:0 10px; }
-  .bar-links a[aria-current=true], .jump a[aria-current] { color:var(--accent); background:var(--soft); }
-  .jump a[aria-current] { box-shadow:inset 3px 0 var(--accent); border-radius:5px; }
-  .jump ol a, .jump[data-fold] h2 a { padding:7px 10px; }
-  @media (min-width:1180px) { .jump { max-height:calc(100dvh - var(--bar) - 56px); } }
-  .jump[data-fold] section.is-open ol { margin:5px 0 12px 12px; border-left:1px solid var(--rule); padding-left:6px; }
-  .jump[data-fold] .is-here h2 a { font-weight:620; }
-  .jump .fold { min-height: var(--control); }
+
   @media (pointer: coarse) {
-    .jump ol a, .jump[data-fold] h2 a { min-height: 44px; padding-block: 12px; }
-    .jump-head .bar-button { min-height: 44px; }
+    .jump ol a,
+    .jump[data-fold] h2 a {
+      min-height: 44px;
+      padding-block: 12px;
+    }
+
+    .jump-head .bar-button {
+      min-height: 44px;
+    }
   }
+
+  /* ---------- Reading controls ----------
+     reading-tools.js puts them in the bar: previous and next, the chapter,
+     Tools and focus. They sit along the foot of the window, in reach of a
+     thumb, and step aside while the page scrolls down. From 1180px the bar
+     has room for them. */
   .reader-dock {
-    display: flex;
-    gap: 4px;
     position: fixed;
-    bottom: 0;
-    right: 0;
+    inset: auto 0 0;
+    display: flex;
     justify-content: center;
-    z-index: 6;
+    gap: 4px;
     padding: 5px 5px max(5px, env(safe-area-inset-bottom));
-    background: var(--bg);
     border-top: 1px solid var(--rule);
-    transition: opacity .15s;
+    background: var(--bg);
+    transition: opacity 0.15s;
   }
-  .reader-dock:not(.quiet-reading *) { left: 0; }
-  .reader-dock .tool { background: transparent; border: none; padding: 0 10px; min-width: var(--control); font-size: 14px; }
-  .reader-dock .tool:hover { background: var(--soft); }
-  .reader-dock #chapter-info { width: clamp(105px, 38vw, 240px); white-space: nowrap; }
-  #reader-options { color: var(--accent); }
-  .reader-dock .tool:disabled { color:var(--muted); }
-  #chapter-info { background:linear-gradient(var(--accent) 0 0) left bottom/var(--portion,0%) 2px no-repeat; }
-  #focus-reading { font-size:19px; }
-  .quiet-reading :is(.jump,.bar), .quiet-reading .reader-dock > :not(#focus-reading) { display:none; }
-  .quiet-reading .reader-dock { left:auto; right:14px; transform:none; opacity:.7; }
-  .quiet-reading #focus-reading { font-size:14px; }
-  .quiet-reading .layout { display:block; max-width:calc(var(--width) + 80px); }
-  .foot { margin-bottom:90px; }
-  .read-options, #saved-places > div { display:flex; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap; }
-  .read-options label { display:flex; gap:8px; align-items:center; font-size:15px; }
-  #saved-places > div { border-top:1px solid var(--line); padding-top:12px; }
-  #saved-places a { flex:1; min-width:0; overflow-wrap:anywhere; }
-  #saved-places, #mark-status { font-size:15px; color:var(--body); }
-  .reader-panel h3 { margin-bottom:8px; }
-  ::highlight(saved) { background:color-mix(in srgb,var(--accent) 36%,transparent); color:var(--text); }
-  [data-spacing=open] .doc :is(p,li) { line-height:1.92; }
-  [data-face=serif] .doc :is(p,li):not(nav *) { font-family:Georgia,serif; font-size:1.06rem; line-height:1.65; max-width:66ch; }
-  [data-width=narrow] .doc :is(p,ul,ol,blockquote) { max-width:53ch; }
-  [data-width=wide] .doc :is(p,ul,ol,blockquote) { max-width:none; }
-  .code-tools { display:flex; align-items:center; justify-content:space-between; padding:0 12px; height:36px; border-bottom:1px solid var(--rule); font:520 13px var(--font-sans); color:var(--body); }
-  .code-tools .copy { position:static; height:100%; min-width:60px; opacity:1; border:none; background:none; text-transform:none; letter-spacing:0; font:550 14px var(--font-sans); color:var(--accent); }
-  .code .k { font-weight:650; }
-  .code .f { color:color-mix(in srgb,var(--literal) 45%,var(--text)); }
-  .code .c { font-style:italic; }
-  .py .w { background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 4ch); }
-  .py .l:hover { background-color: color-mix(in srgb, var(--accent) 7%, transparent); }
-  .py .n { color: color-mix(in srgb, var(--accent) 72%, var(--text)); }
-  .py .s { color: var(--literal); }
-  .code-tools { color: var(--accent); }
-  .read-options select { max-width: 100%; }
-  .read-options label { flex-wrap: wrap; }
-  [data-numbers=true] .py pre { counter-reset:line; padding-left:calc(4ch + var(--side)); }
-  [data-numbers=true] .py .l { position:relative; counter-increment:line; }
-  [data-numbers=true] .py .l::before { content:counter(line) / ""; position:absolute; left:-4ch; width:3ch; text-indent:0; color:var(--muted); text-align:right; user-select:none; }
-  [data-scroll=true] .wrap pre { overflow:auto; white-space:pre; overflow-wrap:normal; }
-  [data-scroll=true] .wrap :is(.l,.l.e,.a,.t,.cc .w) { display:inline; padding:0; margin:0; text-indent:0; }
-  [data-scroll=true] .wrap .w { letter-spacing:normal; }
-  .sec .table { max-height:65dvh; scrollbar-width:thin; }
-  .table thead th { position:sticky; top:0; background:var(--face); color:var(--heading); padding:9px; font:580 14px/1.35 var(--font-sans); text-transform:none; letter-spacing:0; }
-  .table tbody tr:nth-child(even) { background:color-mix(in srgb,var(--face) 55%,transparent); }
-  .table tbody td { padding-inline:9px; }
-  .find-results [data-group]::before { content:attr(data-group); display:block; padding:12px 16px 6px; font:600 14px var(--font-sans); color:var(--accent); }
-  .find > .tool { flex:none; margin:8px; }
-  @media (max-width:420px) {
-    .reader-dock .tool { padding:0 6px; font-size:13px; }
-    #chapter-info { min-width:0; }
+
+  .reader-dock .tool {
+    min-width: var(--control);
+    padding: 0 10px;
+    border: 0;
+    background: none;
+  }
+
+  .reader-dock .tool:hover {
+    background: var(--soft);
+  }
+
+  .reader-dock .tool:disabled {
+    color: var(--muted);
+  }
+
+  .reader-dock #chapter-info {
+    width: clamp(105px, 38vw, 240px);
+    background: linear-gradient(var(--accent) 0 0) left bottom / var(--portion, 0%) 2px no-repeat;
+    white-space: nowrap;
+  }
+
+  #reader-options {
+    color: var(--accent);
+  }
+
+  #focus-reading {
+    font-size: 19px;
+  }
+
+  @media (width < 1180px) {
+    .reader-dock.retracted:not(:focus-within, :hover, .quiet-reading *) {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .foot {
+      margin-bottom: 90px;
+    }
+  }
+
+  @media (width >= 1180px) {
+    :root {
+      scroll-padding-bottom: 24px;
+    }
+
+    .reader-dock {
+      position: static;
+      padding: 0;
+      border: 0;
+    }
+
+    .reader-dock #chapter-info {
+      width: 150px;
+    }
+  }
+
+  @media (width <= 420px) {
+    .reader-dock .tool {
+      padding: 0 6px;
+      font-size: 13px;
+    }
+  }
+
+  @media (width <= 360px) {
+    .reader-dock .tool {
+      padding-inline: 3px;
+    }
+
+    .reader-dock #chapter-info {
+      flex: 1;
+      width: auto;
+    }
+  }
+
+  /* ---------- Focus ----------
+     The page alone, with the way out in the corner. The bar stays in the
+     page, empty, because the way out is in it. */
+  .quiet-reading .jump,
+  .quiet-reading .bar::after,
+  .quiet-reading .bar-inner > :not(.reader-dock),
+  .quiet-reading .reader-dock > :not(#focus-reading) {
+    display: none;
+  }
+
+  .quiet-reading :is(.bar, .bar-inner) {
+    height: 0;
+    min-height: 0;
+    border: 0;
+  }
+
+  .quiet-reading .reader-dock {
+    position: fixed;
+    inset: auto 14px 0 auto;
+    padding: 5px 5px max(5px, env(safe-area-inset-bottom));
+    opacity: 0.7;
+  }
+
+  .quiet-reading #focus-reading {
+    font-size: 14px;
+  }
+
+  .quiet-reading .layout {
+    display: block;
+    max-width: calc(var(--width) + 80px);
+  }
+
+  /* ---------- Tools panel ---------- */
+  .read-options,
+  #saved-places > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .read-options label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 15px;
+    flex-wrap: wrap;
+  }
+
+  #saved-places > div {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+
+  #saved-places a {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #saved-places,
+  #mark-status {
+    font-size: 15px;
+    color: var(--body);
+  }
+
+  .reader-panel h3 {
+    margin-bottom: 8px;
+  }
+
+  ::highlight(saved) {
+    background: color-mix(in srgb, var(--accent) 36%, transparent);
+    color: var(--text);
+  }
+
+  /* ---------- Reading preferences ---------- */
+  [data-spacing=open] .doc :is(p, li) {
+    line-height: 1.92;
+  }
+
+  [data-face=serif] .doc :is(p, li):not(nav *) {
+    font-family: Georgia, serif;
+    font-size: 1.06rem;
+    line-height: 1.65;
+    max-width: 66ch;
+  }
+
+  [data-width=narrow] .doc :is(p, ul, ol, blockquote) {
+    max-width: 53ch;
+  }
+
+  [data-width=wide] .doc :is(p, ul, ol, blockquote) {
+    max-width: none;
+  }
+
+  /* ---------- Code tools ---------- */
+  .code-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    height: 36px;
+    border-bottom: 1px solid var(--rule);
+    font: 520 13px var(--font-sans);
+    color: var(--accent);
+  }
+
+  .py .w {
+    background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 4ch);
+  }
+
+  .py .l:hover {
+    background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+
+  .py .n {
+    color: color-mix(in srgb, var(--accent) 72%, var(--text));
+  }
+
+  .read-options select {
+    max-width: 100%;
+  }
+
+  [data-numbers=true] .py pre {
+    counter-reset: line;
+    padding-left: calc(4ch + var(--side));
+  }
+
+  [data-numbers=true] .py .l {
+    position: relative;
+    counter-increment: line;
+  }
+
+  [data-numbers=true] .py .l::before {
+    content: counter(line) / "";
+    position: absolute;
+    left: -4ch;
+    width: 3ch;
+    text-indent: 0;
+    color: var(--muted);
+    text-align: right;
+    user-select: none;
+  }
+
+  [data-scroll=true] .wrap pre {
+    overflow: auto;
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+
+  [data-scroll=true] .wrap :is(.l, .l.e, .a, .t, .cc .w) {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    text-indent: 0;
+  }
+
+  [data-scroll=true] .wrap .w {
+    letter-spacing: normal;
+  }
+
+  .sec .table {
+    max-height: 65dvh;
+    scrollbar-width: thin;
+  }
+
+  .table thead :is(th, td) {
+    position: sticky;
+    top: 0;
+  }
+
+  .table tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--face) 55%, transparent);
+  }
+
+  .find-results [data-group]::before {
+    content: attr(data-group);
+    display: block;
+    padding: 12px 16px 6px;
+    font: 600 14px var(--font-sans);
+    color: var(--accent);
+  }
+
+  .find > .tool {
+    flex: none;
+    margin: 8px;
   }
 }
+
 @media print {
-  .code-tools,.reader-dock,.contents button { display:none; }
-
+  .code-tools,
+  .reader-dock,
+  .contents button {
+    display: none;
+  }
 }
 
-#frequent a { display:block; padding-block:8px; }
-@media screen {
-  body:not(.quiet-reading) .reader-dock.retracted:not(:focus-within):not(:hover) { opacity:0; pointer-events:none; }
-  :root { scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-  .bar-where::after { top: 14px; }
-  @media (max-width: 360px) {
-    .reader-dock .tool { padding-inline: 3px; font-size: 12px; }
-    .reader-dock #chapter-info { width: auto; flex: 1; }
-  }
+#frequent a {
+  display: block;
+  padding-block: 8px;
 }
 
 .reader-skip {
@@ -1214,5 +1441,13 @@ mark {
   inset: 10px auto auto 10px;
   transform: translateY(calc(-100% - 20px));
 }
-.reader-skip:focus { transform: none; }
-@media print { .reader-skip { display: none; } }
+
+.reader-skip:focus {
+  transform: none;
+}
+
+@media print {
+  .reader-skip {
+    display: none;
+  }
+}

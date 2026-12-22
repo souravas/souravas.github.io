@@ -1,7 +1,6 @@
 /* /downloads: the look of the pages that open a list of sites
    (../../../shared/openers/opener.css), plus the editor for the list this page
    keeps in the browser. */
-
 @import '../../../shared/openers/opener.css';
 
 /* ---------- Editor ----------
@@ -31,11 +30,8 @@
 .field-label {
   display: block;
   margin-top: 20px;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: var(--body);
+  font: 520 14px/1.4 var(--font-sans);
 }
 
 .urls {
@@ -102,16 +98,62 @@
   font-size: 13px;
 }
 
-.preview { padding:0; }
-.preview li { display:flex; align-items:center; gap:6px; padding:4px 0; overflow-wrap:anywhere; border-bottom:1px solid var(--line); }
-.preview button:first-of-type { margin-left:auto; }
-.preview button:disabled { opacity:.4; }
-#urls { font-size:16px; height:9em; }
-#urls[aria-invalid=true] { border-color:var(--accent); }
-#status { color:var(--accent); }
+/* ---------- The list as it will open ---------- */
+.preview {
+  padding: 0;
+}
 
-.preview li > span:first-child { min-width: 2ch; font: 13px var(--font-mono); color: var(--muted); }
-.preview .invalid { color: var(--text); background: var(--soft); }
-.preview .tool { flex: none; min-width: 42px; }
-.import-help { margin-top: 16px; }
-.import-help summary { padding-block: 12px; color: var(--body); }
+.preview li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+}
+
+.preview button:first-of-type {
+  margin-left: auto;
+}
+
+.preview button:disabled {
+  opacity: .4;
+}
+
+#urls {
+  font-size: 16px;
+  height: 9em;
+}
+
+#urls[aria-invalid=true] {
+  border-color: var(--accent);
+}
+
+#status {
+  color: var(--accent);
+}
+
+.preview li > span:first-child {
+  min-width: 2ch;
+  font: 13px var(--font-mono);
+  color: var(--muted);
+}
+
+.preview .invalid {
+  color: var(--text);
+  background: var(--soft);
+}
+
+.preview .tool {
+  flex: none;
+  min-width: 42px;
+}
+
+.import-help {
+  margin-top: 16px;
+}
+
+.import-help summary {
+  padding-block: 12px;
+  color: var(--body);
+}

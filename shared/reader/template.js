@@ -1,20 +1,22 @@
 // Shared markup is inserted before Vite parses the page. Markdown fills
 // the sections, modules and docs markers later in the build.
+import { pageNav } from '../components/page-nav.js'
+
 const pages = {
   book: {
-    parent: '<a class="back" href="/books/">Books</a>',
+    above: ['start', 'hope', 'books'],
     links: '<li><a href="#contents">Contents</a></li>',
     search: '',
     hint: 'Search headings and text in this summary.',
   },
   course: {
-    parent: '<a class="back" href="/systemdesign/">All courses</a>',
+    above: ['start', 'hope', 'systemdesign'],
     links: '<li><a href="#modules">Modules</a></li>',
     search: ' title="Search the note, or just start typing"',
     hint: 'Search headings, code and text in this course.',
   },
   python: {
-    parent: '<a class="back" href="/code/">Code</a>',
+    above: ['start', 'hope', 'code'],
     links: '<li><a href="#patterns">Patterns</a></li><li><a href="#cheatsheet">Cheatsheet</a></li><li><a href="#overview">Overview</a></li>',
     search: ' title="Search everything, or just start typing"',
     hint: 'Headings, code and text. Try lis, bisect_left or word ladder.',
@@ -36,12 +38,8 @@ export function readerTemplate(html) {
       </nav>`
   return html
     .replace(marker[0], () => `<a class="reader-skip tool" href="#content">Skip to content</a>
-    <button class="reader-skip tool" type="button" id="skip-tools" hidden>Reading tools</button>
-    <div class="masthead-nav">
-      <a class="back" href="/hope/"><span aria-hidden="true">‹ </span>Hope</a>
-      ${page.parent}
-      <button class="settings-chip" id="open-settings" type="button" aria-haspopup="dialog" aria-controls="settings" hidden>Settings</button>
-    </div>`)
+  <button class="reader-skip tool" type="button" id="skip-tools" hidden>Reading tools</button>
+  ${pageNav(page.above)}`)
     .replace('<!--reader-layout-->', () => `<nav class="bar" aria-label="${python ? 'Documents' : 'Note navigation'}">
     <div class="bar-inner">
       <ul class="bar-links">

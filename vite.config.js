@@ -4,12 +4,13 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { renderNote } from './pages/hope/kannada/render.js'
+import { fillPageNav } from './shared/components/page-nav.js'
 import { readerTemplate } from './shared/reader/template.js'
 import { DOCS as CODE_DOCS, renderDocs } from './pages/hope/code/render.js'
 import { escapeHtml, noteTime, renderNotebook } from './shared/reader/markdown.js'
 import { COURSES, renderCourseList, renderSystem } from './pages/hope/systemdesign/render.js'
 import { byline, findBooks, readMetadata, recentlyAdded, renderShelf } from './pages/hope/books/shelf.js'
-import { renderQuotes } from './pages/personal/quotes/render.js'
+import { renderQuotes } from './pages/hope/quotes/render.js'
 import { DESIGNS } from './shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from './shared/portfolio/render.js'
 import { designCookie, pick } from './worker/design.js'
@@ -39,9 +40,9 @@ const PAGES = new Map(Object.entries({
   'code/python': 'pages/hope/code/python',
   courses: 'pages/hope/courses',
   kannada: 'pages/hope/kannada',
+  quotes: 'pages/hope/quotes',
   systemdesign: 'pages/hope/systemdesign',
   ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/hope/${path}`])),
-  quotes: 'pages/personal/quotes',
   cloud: 'pages/launchers/cloud',
   downloads: 'pages/launchers/downloads',
   invest: 'pages/launchers/invest',
@@ -796,6 +797,7 @@ export default defineConfig({
     systemdesignDocs(),
     books(),
     { name: 'reader-template', transformIndexHtml: { order: 'pre', handler: readerTemplate } },
+    { name: 'page-nav', transformIndexHtml: { order: 'pre', handler: fillPageNav } },
     inlineScript('appearance', 'theme-head'),
     inlineScript('reader', 'reader-head'),
     inlineScript('reader', 'resume'),

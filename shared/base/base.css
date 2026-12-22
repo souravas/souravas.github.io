@@ -1,17 +1,20 @@
 /* ============================================================
    SOURAV — shared by the personal pages
    What every page but the portfolio has in common: the fonts,
-   pure black with its greys and lavender accent, and the way
-   back to /start. Each page's style.css imports this first,
-   directly or through reader.css or opener.css, and adds its
-   own; the build inlines it into the page with the rest of
+   Graphite with its lavender accent, the row at the top with
+   the way back and Settings, the page's title, and the buttons.
+   Each page's style.css imports this first, directly or through
+   reader.css, app-frame.css, hub.css or opener.css, and adds
+   its own; the build inlines it into the page with the rest of
    that page's CSS.
    ============================================================ */
 
 /* ---------- Fonts ----------
-   The files v1 uses (public/fonts/): Inter Tight and JetBrains
-   Mono. The few symbols outside these ranges (→, ≤, ⁿ) and
-   Kannada script fall through to the system's fonts. */
+   The files v1 uses (public/fonts/): Inter Tight for text,
+   Instrument Serif for titles and quotes, and JetBrains Mono for
+   code, Kannada and what you type. The few symbols outside these
+   ranges (→, ≤, ⁿ) and Kannada script fall through to the system's
+   fonts. */
 @font-face {
   font-family: 'Inter Tight';
   font-style: normal;
@@ -20,6 +23,7 @@
   src: url('/fonts/inter-tight.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
@@ -29,8 +33,46 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Instrument Serif is a narrow face, so a title in plain Georgia can
+   take another line and jump when the font arrives. These are v1's
+   stand-ins, local fonts scaled to its width and height; v1's
+   style.css says how they were measured. */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 76%;
+  ascent-override: 130.3%;
+  descent-override: 40.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Instrument Serif Fallback Noto';
+  src: local('Noto Serif'), local('NotoSerif');
+  size-adjust: 69.5%;
+  ascent-override: 142.4%;
+  descent-override: 44.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB, U+00BF-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
 /* ---------- Tokens ----------
-   Graphite fallback before the shared picker applies the saved palette. */
+   Graphite, until the saved palette is put on (theme-head.js). --frame is
+   how wide the row at the top is, on every page, and the widest a page's
+   content goes; --column is the narrower measure of the hubs, the daily
+   tools and the openers. --side and --side-end are the space at a
+   window's edges, or a notch's width. The gutter keeps a scrollbar's room
+   on pages too short to scroll, so nothing shifts from one to the next. */
 :root {
   --bg: #131418;
   --face: #1d1e24;
@@ -47,11 +89,30 @@
   --radius: 10px;
   --panel-radius: 14px;
   --control: 40px;
+  --frame: 70rem;
+  --column: 46rem;
+  --side: max(16px, env(safe-area-inset-left));
+  --side-end: max(16px, env(safe-area-inset-right));
   --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-title: 'Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Noto', Georgia, serif;
 
   color-scheme: dark;
   background: var(--bg);
+  scrollbar-gutter: stable;
+}
+
+@media (width >= 760px) {
+  :root {
+    --side: max(40px, env(safe-area-inset-left));
+    --side-end: max(40px, env(safe-area-inset-right));
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
 }
 
 *,
@@ -74,20 +135,42 @@ body {
   color: var(--text);
 }
 
-/* ---------- The way back ----------
-   "‹ Start", on every page but /start: above the title on phones.
-   Wider, the pages with a gutter (/fit, /pomodoro, /quotes, /chess and
-   the ones on opener.css) set it there, on the title's line. */
+/* ---------- The row at the top ----------
+   The way back, from Start down, and Settings: the same row in the same
+   place on every page but /start (shared/components/page-nav.js). */
+.page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(var(--frame), 100% - var(--side) - var(--side-end));
+  min-height: 4rem;
+  margin-inline: auto;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--line);
+}
+
+.trail {
+  display: flex;
+  min-width: 0;
+}
+
 .back {
   display: inline-flex;
   align-items: center;
   gap: 3px;
   min-height: var(--control);
-  width: fit-content;
   color: var(--body);
   font: 540 14px/22px var(--font-sans);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.12s ease;
+}
+
+.back + .back::before {
+  content: '›' / '';
+  margin-inline: 0.7em;
+  color: var(--muted);
 }
 
 @media (hover: hover) {
@@ -96,53 +179,122 @@ body {
   }
 }
 
-.back:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+@media (width < 360px) {
+  .page-nav {
+    gap: 0.5rem;
+  }
+
+  .back + .back::before {
+    margin-inline: 0.35em;
+  }
 }
 
-/* One navigation row across the study hubs, library and readers. */
-:where(.page-nav, .masthead-nav) {
+/* ---------- Title ----------
+   A section's title has its icon, the one its card or key shows; a
+   document's (a book, a course) has none. */
+h1 {
   display: flex;
   align-items: center;
-  gap: .85rem;
-  min-height: 4rem;
-  padding-top: env(safe-area-inset-top);
-  border-bottom: 1px solid var(--rule);
+  gap: 0.28em;
+  margin: clamp(1.25rem, 3vw, 2rem) 0;
+  color: var(--text);
+  font: 400 clamp(2.5rem, 2rem + 2vw, 3.25rem)/1.05 var(--font-title);
+  letter-spacing: -0.02em;
 }
-:where(.page-nav, .masthead-nav) #open-settings { margin-left: auto; }
 
-:where(button, summary, select) { cursor: pointer; }
-:where(button, a, summary) { transition: background-color .16s, color .16s, border-color .16s, box-shadow .16s; }
-button:active:not(:disabled) { filter: brightness(.9); }
-button:disabled { cursor: default; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::after, *::before { transition-duration: 0s !important; scroll-behavior: auto !important; }
+.app-mark {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+/* ---------- Controls ---------- */
 .tool {
-  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-  padding: .55rem .8rem; border: 1px solid var(--rule); border-radius: var(--radius);
-  background: var(--face); color: var(--text); font: 540 14px/1.35 var(--font-sans);
-  text-decoration: none; min-height: var(--control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: var(--control);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--face);
+  color: var(--text);
+  font: 540 14px/1.35 var(--font-sans);
+  text-decoration: none;
 }
-.tool:hover, .tool[aria-pressed=true], .tool.current { background: var(--soft); color: var(--accent); border-color: var(--accent); }
-.tool[hidden] { display: none; }
-@media (pointer: coarse) { :root { --control: 44px; } }
-.back + .back::before { content: '›' / ''; margin-right: .65em; color: var(--muted); }
+
+.tool:hover,
+.tool[aria-pressed='true'],
+.tool.current {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.tool[hidden] {
+  display: none;
+}
+
+:where(button, summary, select) {
+  cursor: pointer;
+}
+
+:where(button, a, summary) {
+  touch-action: manipulation;
+  transition: background-color 0.16s, color 0.16s, border-color 0.16s, box-shadow 0.16s;
+}
+
+button:active:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+button:disabled {
+  cursor: default;
+}
+
 :where(button, a, summary, select, input, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-:where(progress, input) { accent-color: var(--accent); }
-:where(h1, h2, h3) { text-wrap: balance; }
-:where(button, a, summary) { touch-action: manipulation; }
-:where(details) > summary { cursor: pointer; }
-@media (prefers-reduced-motion: no-preference) {
-  details[open] > :not(summary), .settings-sheet[open], .sheet[open] { animation: reveal .15s ease-out; }
-  @keyframes reveal { from { opacity: .65; } }
+
+.back:focus-visible {
+  border-radius: 2px;
 }
 
+:where(progress, input) {
+  accent-color: var(--accent);
+}
 
-.app-mark { width: 1.18em; height: 1.18em; margin-right: .4em; vertical-align: -.2em; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.head h1:has(.app-mark) { font-weight: 600; letter-spacing: -.025em; }
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > :not(summary),
+  .settings-sheet[open],
+  .sheet[open] {
+    animation: reveal 0.15s ease-out;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0.65;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

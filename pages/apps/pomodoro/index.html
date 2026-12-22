@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#131418" />
   <meta name="color-scheme" content="dark light" />
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
@@ -22,7 +22,7 @@
   <link rel="manifest" href="/pomodoro.webmanifest" />
 
   <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin fetchpriority="high" />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif.woff2" crossorigin fetchpriority="high" />
 
   <!--theme-head-->
 
@@ -30,15 +30,12 @@
   <script type="module" src="/pages/apps/pomodoro/main.js"></script>
 </head>
 <body>
+  <!--page-nav:start-->
   <main class="page">
-    <header class="head">
-      <a class="back" href="/start/"><span aria-hidden="true">‹ </span>Start</a>
+    <div class="head">
       <h1><svg class="app-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 2h6M12 9v5l3 1M18 6l2-2M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg>Pomodoro</h1>
-      <div class="timer-actions">
-        <button class="head-button" id="expand" type="button" aria-label="Fullscreen" title="Fullscreen">⛶</button>
-        <button class="head-button" type="button" id="open-settings" aria-haspopup="dialog" aria-controls="settings">Settings</button>
-      </div>
-    </header>
+      <button class="tool" id="expand" type="button" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+    </div>
 
     <!-- One dial for every timer. Focus, Break and Long break each keep
          their own length; the one pressed is the one the dial shows and
@@ -99,7 +96,7 @@
   <dialog class="sheet" id="settings" closedby="any" aria-labelledby="settings-title">
     <div class="sheet-head">
       <h2 id="settings-title">Settings</h2>
-      <button class="head-button" type="button" id="close-settings" autofocus>Close</button>
+      <button class="settings-chip" type="button" id="close-settings" autofocus>Close</button>
     </div>
 
     <details class="focus-log">

@@ -1,13 +1,21 @@
 @import '../../../shared/reader/document-reader.css';
 
-.doc > h2 { max-width: 34ch; }
-.sec > h3 { border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
+.doc > h2 {
+  max-width: 34ch;
+}
+
+.sec > h3 {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 12px;
+}
 
 .page blockquote {
   margin: 0 0 16px;
-  padding-inline-start: 16px;
   border-inline-start: 2px solid var(--accent);
   color: var(--heading);
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 0 10px 10px 0;
 }
 
 .diagram {
@@ -43,7 +51,10 @@
 /* On a phone, a band from edge to edge, as a code block is, which gives a
    wide diagram the most room and spares a narrow one its scrollbar. */
 @media (max-width: 759px) {
-  .diagram { padding-inline: 0; }
+  .diagram {
+    padding-inline: 0;
+  }
+
   .diagram-view {
     margin-inline: calc(-1 * var(--side)) calc(-1 * var(--side-end));
     border-inline: 0;
@@ -139,21 +150,82 @@
   }
 }
 
-
-.diagram-view text { font-weight:500; }
-@media screen {
-  figure .diagram-view svg { width:max-content; min-width:min(100%, 540px); height:auto; }
-  .diagram-modal .diagram-view { display:flex; }
-  .diagram-modal .diagram-view svg { flex:none; margin:auto; }
+/* ---------- Diagram viewer ---------- */
+.diagram-view text {
+  font-weight: 500;
 }
-.diagram .expand { display:block; margin:0 0 6px auto; }
-.diagram-modal[open] { display:flex; flex-direction:column; max-width:none; max-height:none; width:100%; height:100dvh; margin:0; padding:0; border:0; background:var(--bg); color:var(--text); }
-.diagram-modal header { display:flex; justify-content:center; gap:8px; padding:10px 6px; flex-wrap:wrap; }
-.diagram-modal .diagram-view { flex:1; margin:0; overflow:auto; overscroll-behavior:contain; cursor:grab; }
-.diagram-modal svg { max-width:none; }
-body:has(.diagram-modal[open]) { overflow:hidden; }
-.page blockquote { padding:16px; background:var(--soft); border-radius:0 10px 10px 0; }
-.page h4 { color:var(--accent); }
-.page .example { border-left: 3px solid var(--literal); padding: 10px 14px; background: var(--face); border-radius: 0 var(--radius) var(--radius) 0; }
-.diagram-modal header { padding-top: max(10px, env(safe-area-inset-top)); }
-@media print { .expand { display:none !important; } }
+
+@media screen {
+  figure .diagram-view svg {
+    width: max-content;
+    min-width: min(100%, 540px);
+    height: auto;
+  }
+
+  .diagram-modal .diagram-view {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    cursor: grab;
+  }
+
+  .diagram-modal .diagram-view svg {
+    flex: none;
+    margin: auto;
+  }
+}
+
+.diagram .expand {
+  display: block;
+  margin: 0 0 6px auto;
+}
+
+.diagram-modal[open] {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.diagram-modal header {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 6px;
+  flex-wrap: wrap;
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+
+.diagram-modal svg {
+  max-width: none;
+}
+
+body:has(.diagram-modal[open]) {
+  overflow: hidden;
+}
+
+.page h4 {
+  color: var(--accent);
+}
+
+.page .example {
+  border-left: 3px solid var(--literal);
+  padding: 10px 14px;
+  background: var(--face);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+@media print {
+  .expand {
+    display: none !important;
+  }
+}

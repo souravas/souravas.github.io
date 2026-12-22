@@ -1,37 +1,37 @@
-import { THEMES } from "./themes.js";
-import { blend, normalizeAppearance, readSettings, saveSettings, TEXT_SIZES, themePaint } from "./appearance.js";
+import { MERGED, THEMES } from "./themes.js";
+import { blend, normalizeAppearance, readSettings, saveSettings, TEXT_SIZES, themePaint, wasMerged } from "./appearance.js";
 
-// Each radio shows the theme's background and two accents in its own colours.
-function fillThemeChoices(fields) {
-  const dark = fields.querySelector('[data-scheme="dark"]');
-  const light = fields.querySelector('[data-scheme="light"]');
-  for (const [key, theme] of Object.entries(THEMES)) {
-    const label = document.createElement("label");
-    label.className = "theme";
-    for (const token of ["bg", "rule", "text", "focus", "break"]) {
-      label.style.setProperty(`--t-${token}`, theme[token]);
-    }
-
-    const input = document.createElement("input");
-    input.type = "radio";
-    input.name = "theme";
-    input.value = key;
-
-    const face = document.createElement("span");
-    face.className = "theme-face";
-    const dots = document.createElement("span");
-    dots.className = "theme-dots";
-    dots.setAttribute("aria-hidden", "true");
-    dots.append(document.createElement("i"), document.createElement("i"));
-    const title = document.createElement("span");
-    title.className = "theme-name";
-    title.textContent = theme.name;
-
-    face.append(dots, title);
-    label.append(input, face);
-    const list = theme.scheme === "light" ? light : dark;
-    list.append(label);
+// Each radio shows a theme's background and two accents in its own colours.
+// System's shows the grounds of the two themes it goes between.
+function themeChoice(key) {
+  const theme = THEMES[key];
+  const label = document.createElement("label");
+  label.className = "theme";
+  label.dataset.palette = key;
+  if (theme) for (const token of ["bg", "rule", "text", "focus", "break"]) label.style.setProperty(`--t-${token}`, theme[token]);
+  else {
+    label.style.setProperty("--t-focus", THEMES.graphite.bg);
+    label.style.setProperty("--t-break", THEMES.paper.bg);
   }
+
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "theme";
+  input.value = key;
+
+  const face = document.createElement("span");
+  face.className = "theme-face";
+  const dots = document.createElement("span");
+  dots.className = "theme-dots";
+  dots.setAttribute("aria-hidden", "true");
+  dots.append(document.createElement("i"), document.createElement("i"));
+  const title = document.createElement("span");
+  title.className = "theme-name";
+  title.textContent = theme?.name ?? "System";
+
+  face.append(dots, title);
+  label.append(input, face);
+  return label;
 }
 
 function accentField(name, label) {
@@ -79,22 +79,14 @@ export function initAppearance(fields) {
 
   function showControls() {
     if (!controlsTheme) {
-      const pair = (name, title, labels) => `<fieldset class="settings-field">
-        <legend>${title}</legend><div class="settings-choices split">
-        ${labels.map((label, i) => `<label><input type="radio" name="${name}" value="${i}"><span class="settings-chip">${label}</span></label>`).join("")}
-        </div></fieldset>`;
-      fields.innerHTML = `<div class="saved-themes"></div>
+      fields.innerHTML = `<div class="themes" data-group="first" role="group" aria-label="Themes"></div>
         <button type="button" class="settings-chip" data-star></button>
+        <p class="settings-note" data-system>Paper in light mode, Graphite in dark mode.</p>
+        <p class="theme-scheme" id="dark-themes">Dark</p>
+        <div class="themes" data-group="dark" role="group" aria-labelledby="dark-themes"></div>
+        <p class="theme-scheme" id="light-themes">Light</p>
+        <div class="themes" data-group="light" role="group" aria-labelledby="light-themes"></div>
         ${reading ? textSizeField() : ""}
-        ${pair("local", "Apply colors to", ["Personal pages", "Only this page"])}
-        ${pair("system", "Theme", ["Manual", "System"])}
-        <p class="settings-note" data-scope></p>
-        <details class="palette-gallery"><summary>Browse all ${Object.keys(THEMES).length} themes</summary>
-          <p class="theme-scheme" id="dark-themes">Dark</p>
-          <div class="themes" data-scheme="dark" role="group" aria-labelledby="dark-themes"></div>
-          <p class="theme-scheme" id="light-themes">Light</p>
-          <div class="themes" data-scheme="light" role="group" aria-labelledby="light-themes"></div>
-        </details>
         <details class="palette-gallery"><summary>Accent and background</summary>
           ${accentField("accent", timer ? "Focus" : "Accent")}
           ${timer ? accentField("breakColor", "Breaks") : ""}
@@ -104,9 +96,18 @@ export function initAppearance(fields) {
             <label><input type="radio" name="background" value="tint"><span class="settings-chip">Tinted</span></label>
           </div></fieldset>
           <button class="settings-chip" type="button" data-reset>Reset appearance</button>
-        </details>`;
-      fillThemeChoices(fields);
+        </details>
+        <fieldset class="settings-field">
+          <legend>Apply colors to</legend>
+          <div class="settings-choices split">
+            <label><input type="radio" name="local" value="0"><span class="settings-chip">Personal pages</span></label>
+            <label><input type="radio" name="local" value="1"><span class="settings-chip">Only this page</span></label>
+          </div>
+          <p class="settings-note" data-scope></p>
+        </fieldset>`;
+      for (const key of ["system", ...Object.keys(THEMES)]) fields.querySelector(".themes").append(themeChoice(key));
     }
+    arrange();
     if (controlsTheme !== settings.theme) {
       for (const group of fields.querySelectorAll("[data-swatches]")) {
         group.replaceChildren(...THEMES[settings.theme].colors.map(([label, hex]) => {
@@ -124,34 +125,35 @@ export function initAppearance(fields) {
     }
     for (const input of fields.querySelectorAll("input")) {
       if (input.type === "color") input.value = settings[input.name];
+      else if (input.name === "theme") input.checked = input.value === (system ? "system" : settings.theme);
+      else if (input.name === "local") input.checked = Boolean(Number(input.value)) === local;
       else input.checked = input.value === String(settings[input.name]);
     }
-    for (const input of fields.querySelectorAll('[name="local"], [name="system"]')) {
-      input.checked = Boolean(Number(input.value)) === (input.name === "local" ? local : system);
-    }
-    fields.querySelector("[data-scope]").textContent = system
-      ? "Paper in light mode and Graphite in dark mode. Choosing a color switches to Manual."
-      : local ? "This page overrides your site colors." : "Pages with their own colors keep them.";
+    fields.querySelector("[data-scope]").textContent = local
+      ? "This page overrides your site colors."
+      : "Pages with their own colors keep them.";
+    fields.querySelector("[data-system]").hidden = !system;
     fields.querySelector("[data-adjust]").hidden = timer
       ? settings.accent === paint["--focus"] && settings.breakColor === paint["--break"]
       : settings.accent === paint["--accent"];
-    fields.querySelector("[data-star]").textContent = favorites.includes(settings.theme) ? "★ Remove favorite" : "☆ Add favorite";
-    const saved = fields.querySelector(".saved-themes");
-    const ids = new Set([settings.theme, ...favorites, "graphite", "paper"]);
-    const focused = document.activeElement?.dataset.palette;
-    saved.replaceChildren(...Array.from(ids, id => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "theme";
-      button.dataset.palette = id;
-      const label = fields.querySelector('[name="theme"][value="' + id + '"]').parentElement;
-      button.style.cssText = label.style.cssText;
-      button.append(label.querySelector(".theme-face").cloneNode(true));
-      button.setAttribute("aria-pressed", String(id === settings.theme));
-      button.onclick = () => choose(id);
-      return button;
-    }));
-    if (focused) saved.querySelector('[data-palette="' + focused + '"]')?.focus({ preventScroll:true });
+    const star = fields.querySelector("[data-star]");
+    star.hidden = system;
+    star.textContent = favorites.includes(settings.theme) ? "★ Remove favorite" : "☆ Add favorite";
+  }
+
+  // System, Graphite, Paper and the favorites come first, then the rest by
+  // scheme. A tile moves only when its place changes, so focus stays put.
+  function arrange() {
+    const first = new Set(["system", "graphite", "paper", ...favorites]);
+    const groups = { first: [...first], dark: [], light: [] };
+    for (const [key, theme] of Object.entries(THEMES)) if (!first.has(key)) groups[theme.scheme ?? "dark"].push(key);
+    for (const [name, keys] of Object.entries(groups)) {
+      const list = fields.querySelector(`[data-group="${name}"]`);
+      keys.forEach((key, i) => {
+        const tile = fields.querySelector(`[data-palette="${key}"]`);
+        if (list.children[i] !== tile) list.insertBefore(tile, list.children[i] ?? null);
+      });
+    }
   }
 
   function apply(saved) {
@@ -177,8 +179,11 @@ export function initAppearance(fields) {
     const active = local ? override : global.theme ? global : legacy;
     system = Boolean(active.system);
     const ids = readSettings(favoritesKey).ids;
-    favorites = Array.isArray(ids) ? ids.filter(id => typeof id === "string" && Object.hasOwn(THEMES, id)) : [];
+    favorites = Array.isArray(ids) ? [...new Set(ids.map(id => wasMerged(id) ? MERGED[id] : id))]
+      .filter(id => typeof id === "string" && Object.hasOwn(THEMES, id)) : [];
     apply({ ...(system ? { theme: media.matches ? "paper" : "graphite" } : active), textSize: legacy.textSize });
+    // Save a merged theme's twin, so the next first paint has its colours.
+    if (!system && wasMerged(active.theme) && active !== legacy) persist();
   }
 
   function persist() {
@@ -193,8 +198,9 @@ export function initAppearance(fields) {
   }
 
   function choose(theme) {
-    system = false;
-    apply({ theme, background: settings.background, textSize: settings.textSize });
+    system = theme === "system";
+    if (system) apply({ theme: media.matches ? "paper" : "graphite", textSize: settings.textSize });
+    else apply({ theme, background: settings.background, textSize: settings.textSize });
     persist();
   }
   fields.addEventListener("click", ({ target }) => {
@@ -227,9 +233,6 @@ export function initAppearance(fields) {
         return;
       }
       showControls();
-    } else if (name === "system") {
-      system = value === "1";
-      apply(system ? { theme: media.matches ? "paper" : "graphite", textSize: settings.textSize } : settings);
     } else {
       system = false;
       apply({ ...settings, [name]: value });

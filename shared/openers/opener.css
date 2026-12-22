@@ -1,125 +1,83 @@
 /* ============================================================
    SOURAV — the opener pages
    The pages that open a list of sites (/cloud, /invest, /ipo and
-   /downloads), imported by each one's style.css. One stays
-   on screen only while the browser blocks the new tabs: the
-   sites, numbered, the ones that opened marked, then why the
-   rest did not and a button to try again, on /start's pure
-   black with its greys, lavender accent and fonts. Laid out as
-   /fit is: wider screens set the way back to /start in a 120px
-   left gutter.
+   /downloads), imported by each one's style.css. One stays on
+   screen only while the browser blocks the new tabs: the sites in
+   the order they open, the ones that opened marked, then why the
+   rest did not and a button to try again.
    ============================================================ */
 
 @import '../base/base.css';
 @import '../appearance/appearance.css';
 
-:root {
-  --gutter: 120px;
-}
-
-body {
-  display: flex;
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-/* ---------- Layout ----------
-   As on /fit: top-aligned on phones, clear of a notch or home
-   indicator; centred on wider screens, lifted slightly by the
-   heavier bottom padding. */
 .page {
-  width: 100%;
-  max-width: 680px;
-  margin: 0 auto auto;
-  padding: 16px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  width: min(var(--column), 100% - var(--side) - var(--side-end));
+  margin-inline: auto;
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
 }
-
-@media (min-width: 760px) {
-  .page {
-    margin: auto;
-    padding: 48px 40px 12vh;
-  }
-}
-
-/* ---------- Head ----------
-   The way back above the title on phones; wider, it sits in the
-   gutter on the title's line, and the rest of the page beside
-   it. */
-.head {
-  margin-bottom: 4px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-@media (min-width: 760px) {
-  .head {
-    display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
-    align-items: center;
-    padding-bottom: 14px;
-  }
-
-  .content {
-    padding-left: var(--gutter);
-  }
-}
-
-h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-
 
 /* ---------- Sites ----------
-   One row each, by host, numbered in the order they open; the
-   <ol> already tells screen readers each one's place, so the
-   drawn number is hidden from them. "Opened" marks a site that
-   opened in a new tab. */
+   One row each: its icon, its host, and what became of it, which
+   opener.js writes in data-state. */
 .sites {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: site;
 }
 
 .sites li {
-  counter-increment: site;
   border-bottom: 1px solid var(--line);
 }
 
 .sites a {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   padding: 12px 0;
   color: var(--body);
   font-size: 15px;
   line-height: 20px;
   text-decoration: none;
-  transition: color 0.12s ease;
+  overflow-wrap: anywhere;
   -webkit-tap-highlight-color: transparent;
 }
 
-.sites a { align-items:center; overflow-wrap:anywhere; }
 .sites a span {
-  display:grid; place-items:center; width:34px; height:34px;
-  flex:none; background:var(--soft); color:var(--accent); border-radius:10px; font-weight:650;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 650;
 }
-.sites a svg { width:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; }
-.sites a::after { content:attr(data-state); margin-left:auto; font-size:13px; white-space:nowrap; }
-.sites a[data-state^="Opened"]::after { color:var(--accent); }
-.head { display:grid; grid-template-columns:1fr auto; align-items:center; }
-.head .back { grid-column:1/-1; }
-@media(min-width:760px) {
-  .head { grid-template-columns:var(--gutter) 1fr auto; }
-  .head .back { grid-column:auto; }
+
+.sites a svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-#retry,.edit [type=submit] { background:var(--accent); color:var(--bg); min-height:44px; font-weight:600; }
+
+.sites a::after {
+  content: attr(data-state);
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sites [data-state='Waiting']::after {
+  color: var(--muted);
+}
+
+.sites [data-state='This tab']::after,
+.sites [data-state^='Opened']::after {
+  color: var(--accent);
+}
 
 .sites a:active {
   color: var(--text);
@@ -131,37 +89,50 @@ h1 {
   }
 }
 
-.sites a:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 /* ---------- Blocked ----------
    Why the tabs did not open, and the button that tries again. */
+.blocked {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--panel-radius);
+  background: var(--face);
+}
+
+.blocked strong {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.blocked progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 10px;
+}
+
 .blocked p {
   max-width: 52ch;
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   font-size: 14px;
   line-height: 1.5;
 }
 
+.blocked .tool {
+  margin-top: 10px;
+}
+
+/* ---------- Buttons ----------
+   Trying again and Save are filled; /downloads' import is outlined. */
 .retry {
+  min-height: 44px;
   margin-top: 16px;
   padding: 8px 14px;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: none;
   color: var(--text);
-  font: inherit;
-  font-size: 14px;
-  line-height: 20px;
+  font: 540 14px/20px var(--font-sans);
   cursor: pointer;
-  transition: border-color 0.12s ease, background-color 0.12s ease;
-}
-
-.retry:active {
-  background: var(--hover);
 }
 
 @media (hover: hover) {
@@ -171,26 +142,18 @@ h1 {
   }
 }
 
-.retry:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+#retry,
+.edit [type='submit'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .back,
-  .sites a,
-  .retry {
-    transition: none;
-  }
+:is(#retry, .edit [type='submit']):hover {
+  filter: brightness(0.93);
 }
 
-#retry:hover, .edit [type=submit]:hover { background:var(--accent); color:var(--bg); filter:brightness(.93); }
-
-.blocked { margin-top: 20px; padding: 16px; background: var(--face); border-radius: var(--panel-radius); }
-.blocked strong { color: var(--text); font-size: 18px; }
-.blocked progress { display: block; width: 100%; height: 8px; margin-top: 10px; }
-.blocked p { margin-top: 12px; }
-#retry { width: 100%; }
-.blocked .tool { margin-top: 10px; }
-.sites [data-state="Waiting"]::after { color: var(--muted); }
-.sites [data-state="This tab"]::after { color: var(--accent); }
+#retry {
+  width: 100%;
+}

@@ -58,8 +58,10 @@ panel.innerHTML = `<header class="settings-head"><h2>Reading tools</h2><button c
   <div id="frequent"></div>
   <h3>Saved in this browser</h3><div id="saved-places"></div>`;
 panel.setAttribute("aria-label","Reading tools");
-// Keep the controls ahead of the outline and document in keyboard order.
-document.querySelector(".bar").after(dock);
+// In the bar, ahead of its other buttons, the outline and the document in
+// keyboard order. document-reader.css moves them to the window's foot
+// where the bar has no room for them.
+document.querySelector("#percent, #cover").before(dock);
 body.append(panel);
 panel.querySelector("button").onclick = () => panel.close();
 $("type-size").onclick = () => { panel.close(); $("open-settings").click(); };

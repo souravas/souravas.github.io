@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { fillPageNav, pageNav } from './page-nav.js'
+
+const pages = new URL('../../pages/', import.meta.url)
+const html = (file) => readFileSync(new URL(file, pages), 'utf8')
+
+test('the trail starts at Start and keeps its order', () => {
+  const nav = pageNav(['start', 'hope', 'books'])
+  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/start/', '/hope/', '/books/'])
+  assert.equal(nav.split('‹').length, 2)
+  assert.throws(() => pageNav(['nowhere']), /nowhere/)
+})
+
+test('every personal page but Start has one trail, and the pages in Hope go back through it', () => {
+  const files = readdirSync(pages, { recursive: true })
+    .map((file) => file.replaceAll('\\', '/'))
+    .filter((file) => file.endsWith('.html') && !file.startsWith('portfolio/') && html(file).includes('<!--theme-head-->'))
+  assert.ok(files.length > 12)
+  for (const file of files) {
+    if (file === 'launchers/start/index.html') continue
+    const source = html(file)
+    const reader = /<!--reader:/.test(source)
+    const trails = [...source.matchAll(/<!--page-nav:([\w ]+)-->/g)].map((m) => m[1])
+    assert.equal(trails.length, reader ? 0 : 1, file)
+    if (reader) continue
+    const inHope = file.startsWith('hope/') && file !== 'hope/hub/index.html'
+    assert.equal(trails[0], inHope ? 'start hope' : 'start', file)
+    assert.ok(!fillPageNav(source).includes('<!--page-nav'), file)
+  }
+})

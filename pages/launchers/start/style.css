@@ -5,7 +5,6 @@
    fit the window. The
    markup's hooks are in CLAUDE.md.
    ============================================================ */
-
 @import '../../../shared/base/base.css';
 @import '../../../shared/appearance/appearance.css';
 
@@ -168,6 +167,8 @@ svg {
   font-family: var(--font-mono);
   font-size: clamp(16px, calc(var(--key) * 0.14), 20px);
   transition: border-color 0.15s ease;
+  position: relative;
+  z-index: 2;
 }
 
 .prompt:focus-within {
@@ -305,9 +306,12 @@ svg {
   padding: 0 2px;
   color: var(--heading);
   font-size: clamp(13px, calc(var(--key) * 0.115), 16px);
-  font-weight: 500;
   line-height: 1.5;
   transition: color 0.12s ease;
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-weight: 590;
 }
 
 .group h2 button {
@@ -320,7 +324,11 @@ svg {
   color: var(--body);
   font: 520 13px var(--font-sans);
 }
-.group h2 button:hover { color: var(--accent); background: var(--soft); }
+
+.group h2 button:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
 
 .group h2 button:focus-visible {
   border-radius: 2px;
@@ -382,8 +390,6 @@ svg {
   padding: calc((var(--key) - var(--mark) - var(--between) - var(--name) * 1.2) / 2 - 4px) 2px 0;
   border: 1px solid var(--face-line);
   border-radius: clamp(12px, calc(var(--key) / 8), 18px);
-  background: var(--face);
-  box-shadow: inset 0 min(-3px, calc(var(--key) / -32)) 0 var(--face-lip);
   color: var(--body);
   font-size: var(--name);
   line-height: 1.2;
@@ -391,6 +397,9 @@ svg {
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease, transform 0.06s ease;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--text) 3%, var(--face)), var(--face));
+  border-color: color-mix(in srgb, var(--rule) 68%, var(--face));
+  box-shadow: inset 0 -3px var(--face-lip), 0 3px 6px #0000000b;
 }
 
 .icon {
@@ -412,6 +421,8 @@ svg {
   max-width: 100%;
   overflow: hidden;
   overflow-wrap: break-word;
+  font-weight: 520;
+  color: var(--text);
 }
 
 .name mark {
@@ -433,6 +444,8 @@ svg {
   content: attr(data-alias);
   content: attr(data-alias) / '';
   left: max(8px, calc(var(--key) * 0.08));
+  color: var(--accent);
+  font-size: clamp(11px, 1.45dvh, 13px);
 }
 
 .links a[data-tabs]::after {
@@ -455,8 +468,8 @@ svg {
 
 /* Pressed, the key sinks onto its lip. */
 .links a:active {
-  box-shadow: inset 0 -1px 0 var(--face-lip);
   transform: translateY(1px);
+  box-shadow: none;
 }
 
 .links a:focus-visible {
@@ -502,53 +515,154 @@ svg {
   }
 }
 
-
-.prompt { position: relative; z-index: 2; }
+/* ---------- Matches ---------- */
 #matches {
-  position:absolute; inset:100% 0 auto; background:var(--face); border:1px solid var(--rule);
-  padding:6px; border-radius:14px; box-shadow:0 18px 42px #0003; max-height:45dvh; overflow:auto;
+  position: absolute;
+  inset: 100% 0 auto;
+  background: var(--face);
+  border: 1px solid var(--rule);
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: 0 18px 42px #0003;
+  max-height: 45dvh;
+  overflow: auto;
 }
-#matches [role=option] { display:flex; gap:12px; padding:12px; font:500 16px/1.3 var(--font-sans); cursor:pointer; border-radius:9px; overflow-wrap:anywhere; }
-#matches kbd { margin-left:auto; font:14px var(--font-mono); white-space:nowrap; }
-#matches [role=option]:hover { background:var(--hover); }
-#matches [aria-selected=true] { color:var(--accent); background:var(--soft); }
-.prompt:has(#matches:not([hidden])) ~ .group .links a:not(.is-selected) { opacity:.25; }
-.group h2 { display: flex; align-items: center; gap: .5em; font-weight: 590; }
-.group h2 span { color: var(--accent); }
-.group .links a .name { font-weight: 520; color: var(--text); }
-.group .links a[data-alias]::before { color: var(--accent); font-size: clamp(11px, 1.45dvh, 13px); }
+
+#matches [role=option] {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  font: 500 16px/1.3 var(--font-sans);
+  cursor: pointer;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+#matches kbd {
+  margin-left: auto;
+  font: 14px var(--font-mono);
+  white-space: nowrap;
+}
+
+#matches [role=option]:hover {
+  background: var(--hover);
+}
+
+#matches [aria-selected=true] {
+  color: var(--accent);
+  background: var(--soft);
+}
+
+.prompt:has(#matches:not([hidden])) ~ .group .links a:not(.is-selected) {
+  opacity: .25;
+}
+
+.group h2 span {
+  color: var(--accent);
+}
+
 @media (max-width: 759px) {
-  .page { --key: clamp(72px, 12dvh, 110px); --row-gap: clamp(12px, 3dvh, 26px); }
+  .page {
+    --key: clamp(72px, 12dvh, 110px);
+    --row-gap: clamp(12px, 3dvh, 26px);
+  }
 }
-.group .links a {
-  background:linear-gradient(160deg,color-mix(in srgb,var(--text) 3%,var(--face)),var(--face));
-  border-color:color-mix(in srgb,var(--rule) 68%,var(--face));
-  box-shadow:inset 0 -3px var(--face-lip), 0 3px 6px #0000000b;
+
+.group .links a:is(:hover, .is-selected, :focus-visible) {
+  background: var(--soft);
+  border-color: var(--accent);
 }
-.group .links a:is(:hover,.is-selected,:focus-visible) { background:var(--soft); border-color:var(--accent); }
-.group .links a:active { box-shadow:none; }
-.brand .group .icon { color:color-mix(in srgb,var(--brand) 82%,var(--text)); }
-.dense .links a { --key:clamp(78px,11dvh,102px); --between:5px; }
+
+/* ---------- Icon colours and compact keys ---------- */
+.brand .group .icon {
+  color: color-mix(in srgb, var(--brand) 82%, var(--text));
+}
+
+.dense .links a {
+  --key: clamp(78px, 11dvh, 102px);
+  --between: 5px;
+}
+
 @media(width >= 760px) and (height < 455px) {
-  .dense .links a { --key:80px; }
+  .dense .links a {
+    --key: 80px;
+  }
 }
-.dense { --row-gap:18px; --key-gap:8px; }
-@media(width >= 760px) { .dense main { max-width:min(100%, calc(var(--cols) * 156px)); } }
-@media(pointer:coarse) {
-  :root { --heading-height:44px; }
+
+.dense {
+  --row-gap: 18px;
+  --key-gap: 8px;
 }
-.key-layout { padding-block:14px; border-bottom:1px solid var(--rule); }
-.key-layout summary { font-weight:600; }
-.key-layout label { display:inline-flex; gap:6px; padding:14px 10px 0 0; }
-.key-layout > div { margin:8px 0 18px; }
-.key-layout > div > div { display:flex; gap:6px; align-items:center; padding:4px 0; }
-.key-layout button:first-of-type { margin-left:auto; }
-.key-layout button:disabled { opacity:.35; }
+
+@media(width >= 760px) {
+  .dense main {
+    max-width: min(100%, calc(var(--cols) * 156px));
+  }
+}
+
+@media(pointer: coarse) {
+  :root {
+    --heading-height: 44px;
+  }
+}
+
+/* ---------- Key order, in Settings ---------- */
+.key-layout {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.key-layout summary {
+  font-weight: 600;
+}
+
+.key-layout label {
+  display: inline-flex;
+  gap: 6px;
+  padding: 14px 10px 0 0;
+}
+
+.key-layout > div {
+  margin: 8px 0 18px;
+}
+
+.key-layout > div > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.key-layout button:first-of-type {
+  margin-left: auto;
+}
+
+.key-layout button:disabled {
+  opacity: .35;
+}
 
 /* Two groups side by side on a landscape phone. */
 @media (520px <= width < 760px) and (height <= 480px) {
-  .page { --cols: 6; --row-gap: 8px; --group-gap: 12px; --key-gap: 6px; padding: 8px 10px; }
-  .group { --span: 3; grid-column: span 3; }
-  .group .links a { --key: clamp(72px, 24dvh, 100px); --name: 12px; --between: 5px; }
-  .group .name { text-wrap: balance; }
+  .page {
+    --cols: 6;
+    --row-gap: 8px;
+    --group-gap: 12px;
+    --key-gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .group {
+    --span: 3;
+    grid-column: span 3;
+  }
+
+  .links a {
+    --key: clamp(72px, 24dvh, 100px);
+    --name: 12px;
+    --between: 5px;
+  }
+
+  .group .name {
+    text-wrap: balance;
+  }
 }

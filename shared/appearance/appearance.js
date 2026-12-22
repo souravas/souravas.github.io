@@ -1,4 +1,4 @@
-import { THEMES } from "./themes.js";
+import { MERGED, THEMES } from "./themes.js";
 
 export function readSettings(key) {
   try {
@@ -22,14 +22,16 @@ function color(value, fallback) {
 // How large the Learn pages set their reading, against their usual size.
 export const TEXT_SIZES = new Map([[0.9, "Small"], [1, "Normal"], [1.15, "Large"], [1.3, "Larger"]]);
 
+export const wasMerged = (theme) => typeof theme === "string" && Object.hasOwn(MERGED, theme);
+
 export function normalizeAppearance(saved) {
-  const theme = typeof saved?.theme === "string" && Object.hasOwn(THEMES, saved.theme)
-    ? saved.theme
-    : "graphite";
+  const merged = wasMerged(saved?.theme);
+  const asked = merged ? MERGED[saved.theme] : saved?.theme;
+  const theme = typeof asked === "string" && Object.hasOwn(THEMES, asked) ? asked : "graphite";
   return {
     theme,
-    accent: color(saved?.accent ?? saved?.focusColor, THEMES[theme].focus),
-    breakColor: color(saved?.breakColor, THEMES[theme].break),
+    accent: color(merged ? null : saved?.accent ?? saved?.focusColor, THEMES[theme].focus),
+    breakColor: color(merged ? null : saved?.breakColor, THEMES[theme].break),
     background: saved?.background === "tint" ? "tint" : "plain",
     textSize: TEXT_SIZES.has(saved?.textSize) ? saved.textSize : 1,
   };

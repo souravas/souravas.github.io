@@ -1,0 +1,268 @@
+/* ============================================================
+   SOURAV — shared by /hope, /code, /systemdesign and /courses
+   A title over cards that open something: a card is a link with
+   its name, a line about it and an arrow, ↗ when it leaves the
+   site. /hope adds its own in hub/style.css.
+   ============================================================ */
+
+@import '../../shared/base/base.css';
+@import '../../shared/appearance/appearance.css';
+
+main {
+  width: min(var(--column), 100% - var(--side) - var(--side-end));
+  margin-inline: auto;
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+}
+
+/* The cards grow with the Learn pages' text size, and fold into one
+   column by the room they have. */
+main nav {
+  container-type: inline-size;
+  zoom: var(--text-size);
+}
+
+main nav :is(h2, h3, p, ul, ol) {
+  margin: 0;
+}
+
+main nav :is(ul, ol) {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Cards ---------- */
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+:where(li) .entry {
+  height: 100%;
+  padding: 0.8rem clamp(0.75rem, 3cqw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: var(--face);
+}
+
+.entry :is(h2, h3) {
+  color: var(--text);
+  font-size: clamp(1.125rem, 2.8cqw, 1.25rem);
+  font-weight: 590;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.entry p {
+  margin-top: 0.2rem;
+  font-size: 0.94rem;
+}
+
+.entry::after {
+  content: '→' / '';
+  color: var(--muted);
+  font: 1.125rem system-ui, sans-serif;
+}
+
+.entry[href^='http']::after {
+  content: '↗' / 'External site';
+}
+
+.entry:is(:hover, :focus-visible) {
+  border-color: var(--edge);
+  background: var(--hover);
+}
+
+.entry:is(:hover, :focus-visible)::after,
+.entry:is(:hover, :focus-visible) :is(h2, h3) {
+  color: var(--accent);
+}
+
+/* ---------- Steps ----------
+   Cards in the order to take them, numbered by the list. */
+.steps .entry {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+}
+
+.steps .entry::before {
+  content: counter(list-item, decimal-leading-zero) / '';
+  color: var(--accent);
+  font: 560 0.95rem var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps .entry::after {
+  grid-area: 1 / 3;
+}
+
+/* ---------- Courses read here ----------
+   A meter across the foot of the card and, once there is progress, the
+   menu that resets it, which sits beside the meter outside the link. */
+.course progress {
+  width: 100%;
+  min-width: 0;
+  height: 6px;
+}
+
+.steps .course progress {
+  grid-column: 2 / -1;
+}
+
+.others .course progress {
+  grid-column: 1 / -1;
+}
+
+.others .course {
+  row-gap: 0.5rem;
+}
+
+.read {
+  color: var(--accent);
+}
+
+li:has(> .course) {
+  position: relative;
+}
+
+.course:has(.read:not(:empty)) {
+  grid-template-rows: 1fr var(--control);
+  row-gap: 0;
+  padding-bottom: 0.25rem;
+}
+
+.course:has(.read:not(:empty)) progress {
+  width: calc(100% - var(--control) - 0.5rem);
+}
+
+li > .progress-menu {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.25rem;
+}
+
+.progress-menu {
+  position: relative;
+}
+
+.progress-menu summary {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--radius);
+  color: var(--body);
+  letter-spacing: 0.08em;
+  list-style: none;
+}
+
+.progress-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.progress-menu[open] summary,
+.progress-menu summary:hover {
+  background: var(--hover);
+  color: var(--accent);
+}
+
+.reset-progress {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  right: 0;
+  min-height: var(--control);
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--face);
+  box-shadow: 0 6px 20px #0002;
+  color: var(--body);
+  font: 520 0.875rem/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+
+.reset-progress:is(:hover, :focus-visible) {
+  background: var(--hover);
+  color: var(--accent);
+}
+
+/* ---------- Two lists ----------
+   High-level and low-level design, side by side where they fit, sharing
+   the heading row and the four rows of the longer list. */
+.study-paths {
+  display: grid;
+  gap: 1.5rem 1rem;
+}
+
+.study-paths h2 {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 590;
+}
+
+.study-paths h3 {
+  text-wrap: balance;
+}
+
+@container (width >= 40rem) {
+  .study-paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(4, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .study-paths section {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .study-paths h2 {
+    margin: 0;
+  }
+
+  .study-paths .steps {
+    grid-row: 2 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .study-paths .entry {
+    column-gap: 0.65rem;
+  }
+
+  .study-paths h3 {
+    font-size: 1.125rem;
+  }
+}
+
+@container (width <= 32rem) {
+  .steps .entry {
+    column-gap: 0.65rem;
+  }
+}
+
+/* ---------- Others ---------- */
+.others {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.others > summary {
+  padding-block: 1rem;
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 590;
+}
+
+.others > summary::marker,
+.others > summary:hover {
+  color: var(--accent);
+}

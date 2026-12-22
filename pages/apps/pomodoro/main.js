@@ -544,6 +544,7 @@ sheet.addEventListener('input', (event) => {
   }
 })
 
+$('open-settings').hidden = false
 $('open-settings').onclick = () => {
   historyView()
   $('permission').textContent = 'Notification' in window ? 'Browser permission · ' + Notification.permission : 'Notifications unavailable in this browser.'

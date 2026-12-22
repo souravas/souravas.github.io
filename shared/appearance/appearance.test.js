@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { blend, normalizeAppearance, themePaint } from "./appearance.js";
-import { THEMES } from "./themes.js";
+import { MERGED, THEMES } from "./themes.js";
 
 function contrast(a, b) {
   const luminance = (hex) => {
@@ -166,5 +166,13 @@ test("text and accents stay readable on cards and selected controls", () => {
         }
       }
     }
+  }
+});
+
+test("a theme merged into another opens in that one's own colours", () => {
+  for (const [old, twin] of Object.entries(MERGED)) {
+    assert.ok(!Object.hasOwn(THEMES, old) && Object.hasOwn(THEMES, twin), old);
+    const saved = normalizeAppearance({ theme: old, accent: "#ff0000", breakColor: "#00ff00", background: "tint", textSize: 1.15 });
+    assert.deepEqual(saved, { ...normalizeAppearance({ theme: twin }), background: "tint", textSize: 1.15 });
   }
 });
