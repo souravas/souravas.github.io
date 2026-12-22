@@ -7,7 +7,7 @@ summary: People give and feel love in five different ways; learn your partner's 
 
 # The book in brief
 
-*Gary Chapman, The Five Love Languages: How to Express Heartfelt Commitment to Your Mate (1992; this summary follows the 2004 edition). A chapter-by-chapter summary of the whole book, from What Happens to Love After the Wedding? to A Personal Word and the two love language profiles. Examples marked "Original example" are written for this note; everything else is from the book.*
+*Gary Chapman, The Five Love Languages: How to Express Heartfelt Commitment to Your Mate (1992; this summary follows the 2004 edition). A chapter-by-chapter summary of the whole book, from What Happens to Love After the Wedding? to A Personal Word and the two love language profiles. Examples marked "Original example" are written for this note; everything else in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1, 3, 4, 5, 8, 9, 12, 13 and 14. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book gives figures or explanations that better sources do not bear out. They cover the clearest cases, not every claim.*
 
 Why does the love that carries a couple into marriage so often evaporate afterwards, even when both people are sincere and trying? Gary Chapman, writing from thirty years as a marriage counsellor and seminar leader, answers with one idea that he believes most marriage advice overlooks: people express and receive emotional love in different ways, which he calls **love languages**. A husband and wife seldom share the same primary language, and each tends to speak their own, so a spouse can love wholeheartedly, every day, without the other ever feeling loved.
 
@@ -87,6 +87,8 @@ Love works the same way. Your emotional love language and your spouse's may be a
 
 After thirty years of counselling, Chapman concludes there are basically **five emotional love languages**: five ways people express and understand emotional love. Like spoken languages, each has many **dialects**. That is why magazines can publish lists of ten, twenty or 365 ways to show love: those are dialects, not separate languages. The number of ways to express love within one language is limited only by imagination; what matters is speaking the one your spouse understands.
 
+> **Later research.** Five looks like too short a list. In [three studies](https://pubmed.ncbi.nlm.nih.gov/40916580/) of people in long-term relationships, about 1,700 in all, lists of seven to ten kinds of loving behaviour fitted the answers better than Chapman's five, and said more about how good the relationship was. Encouraging a partner's own pursuits, for instance, which the book treats only as a kind of affirming word, was among the stronger signs of a good relationship in a [2025 study](https://pubmed.ncbi.nlm.nih.gov/40977357/).
+
 ## Where a love language comes from
 
 Children develop distinct emotional patterns early: some grow up secure and feeling loved and wanted, others insecure and feeling unloved. A child who feels loved develops a primary love language out of their own psychological makeup and the way parents and other important people showed them love. They will understand one language best and always feel most at home in it, though they may later learn another.
@@ -96,6 +98,8 @@ Children who do not feel loved also develop a primary love language, but a somew
 ## The fundamental problem
 
 A husband and wife **seldom share the same primary love language**. Each tends to speak their own and is baffled when the other does not get the message. Once you know the five languages, your own primary language and your spouse's, the ideas in other books and articles become usable. Love need not evaporate after the wedding, but keeping it alive means most of us must learn a secondary love language: our spouse's.
+
+> **Later research.** The book's central promise, that love works best in your partner's primary language, has mostly failed when tested. A [2024 review](https://doi.org/10.1177/09637214231217663) found no strong support for it. In a [study of 696 adults](https://pubmed.ncbi.nlm.nih.gov/39420529/), being happy with how a partner spoke your primary language predicted satisfaction no better than being happy with the other four. Affirming words and quality time mattered more, whatever a person's own language was. A [study of 954 couples](https://doi.org/10.1093/geroni/igaf122.1395), so far only a conference summary, found virtually no benefit from matching. Some smaller studies are kinder to Chapman. Among [100 couples](https://pubmed.ncbi.nlm.nih.gov/35731784/), people whose partners showed love in the ways they preferred were more satisfied, and in a [trial with 40 couples](https://pubmed.ncbi.nlm.nih.gov/40635016/) a love languages game raised satisfaction more than a general relationship workshop did. Learning what your partner values still looks worthwhile. Keeping to one language does not.
 
 ## In practice
 
@@ -178,6 +182,8 @@ At its peak the experience is **euphoric** and obsessive: we fall asleep and wak
 
 That belief is fiction. The psychologist **Dorothy Tennov**, after long-range studies of scores of couples, found that the average romantic obsession lasts about **two years**, somewhat longer if it is a secret affair. Then we come down to earth: we see the other's warts, find some of their traits irritating and their habits annoying, and discover they can be hurt, angry, harsh and critical. Small things we once overlooked become mountains.
 
+> **Later research.** The obsession fades, but romance need not go with it. A [2009 review](https://doi.org/10.1037/a0014226) treated the two separately and combined 25 studies. Romantic love without the obsession went with a happier relationship in new and long-standing couples alike, while obsession went with a less happy one in long relationships. In a [survey of 274 married Americans](https://doi.org/10.1177/1948550611417015), 40 percent of those married for more than ten years said they were very intensely in love. In a second sample, from New York, it was 29 percent. These are people's own reports, and only from couples who had stayed together.
+
 Chapman sketches the real world of marriage: hairs in the sink, spots on the mirror, arguments over the toilet paper and the toilet seat, shoes and coats and socks left everywhere, a world where a look can wound and a word crush, and lovers can become enemies. Many feel tricked into signing for better or for worse and resent the partner they once loved. Chapman thinks they did have the real thing; the problem was **faulty information**: the idea that the obsession would last forever.
 
 ## Why it can't last
@@ -201,6 +207,8 @@ Peck concludes that falling in love is an inherited, instinctive part of mating 
 ## A third option
 
 Must a couple who married on the strength of an illusion either endure a miserable marriage or leave and try again? Earlier generations tended to endure; Chapman's generation tends to leave. But the data do not favour leaving: in his day **40 percent of first marriages** in the United States ended in divorce, **60 percent of second marriages** and **75 percent of third**. A second or third try is not a much better bet.
+
+> **Fact check.** The book gives no source for these figures, and the gap between first and second marriages looks much smaller in official ones. A [federal report](https://www.cdc.gov/nchs/data/series/sr_23/sr23_022.pdf), based on a 1995 survey of American women aged 15 to 44, found that 33 percent of first marriages and 39 percent of second marriages had broken up within ten years. It left out third marriages, because the survey had too few of them for a reliable estimate. The report counts separations as well as divorces and stops at ten years, so it does not give lifetime odds. Second marriages were less stable, but not by the 20 points the book suggests. The 60 percent figure comes up again in Chapter 10.
 
 There is a third, better option: recognise the in-love experience as a temporary high and pursue **real love** with your spouse. Real love is:
 
@@ -273,6 +281,8 @@ That, he says, is mature love.
 **Love keeps no record of wrongs.** No one is perfect, and everyone has hurt their spouse. The past cannot be erased, only confessed as wrong, with forgiveness asked and better behaviour attempted. Once a wrongdoer has confessed and asked forgiveness, they can do no more. The wronged spouse then has a choice between **justice** and **forgiveness**. Choosing justice, making the other pay, casts you as judge and them as felon, and intimacy becomes impossible. Choosing forgiveness restores it.
 
 Chapman is struck by how many people spoil each new day with yesterday's failures, rehearsing how they will never forget, how badly they were hurt and how the other should be begging on their knees. Those are words of bitterness and revenge. Better to let the past be history: it happened, it hurt, it may still hurt, but it has been acknowledged and forgiveness asked. **Forgiveness is not a feeling but a commitment**: a choice to show mercy and not hold the offence against the offender. In kind words it sounds like: I love you and choose to forgive you; even if the hurt lingers I won't let this come between us; I hope we learn from it; you are not a failure because you failed; together we go on from here.
+
+> **Later research.** Chapman's condition, that the wrongdoer has owned up and asked forgiveness, turns out to matter a great deal. In [four studies](https://pubmed.ncbi.nlm.nih.gov/20438221/), forgiving strengthened people's self-respect when the other person had made amends or was likely to treat them well, and wore it down when not. A study that followed [72 newlywed couples](https://pubmed.ncbi.nlm.nih.gov/21558557/) for four years found that spouses who forgave readily went on meeting the same level of psychological and physical aggression, while those slower to forgive saw it decline. That does not prove the forgiving was the cause, but forgiveness alone should not be expected to stop someone who keeps doing harm.
 
 ## Humble words
 
@@ -391,6 +401,8 @@ Many people, like Patrick, are trained to analyse and solve problems, and forget
 3. **Listen for feelings.** Ask yourself what emotion your spouse is feeling, then check your guess aloud (for instance, that it sounds as if they are disappointed because you forgot something). It lets them clarify and shows you are listening closely.
 4. **Watch body language.** Clenched fists, trembling hands, tears, a furrowed brow and eye movements hint at feelings. When body language and words disagree, ask what they are really thinking and feeling.
 5. **Don't interrupt.** Research, Chapman reports, suggests the average person listens for only seventeen seconds before interrupting with their own ideas. While listening, don't defend yourself, accuse, or state your position dogmatically. The aim is to understand, not to defend yourself or set your spouse straight.
+
+> **Fact check.** On the fifth tip, the book does not say which research it means. The well-known figures of this kind are about doctors with their patients, not people in general. In [264 recorded visits](https://pubmed.ncbi.nlm.nih.gov/9918487/), family doctors steered patients away from their opening account after 23 seconds on average. In a [2018 study](https://pubmed.ncbi.nlm.nih.gov/29968051/), doctors who interrupted did so after a median of 11 seconds. Chapman's advice still stands, and the first study adds a reason for it: patients who were allowed to finish needed only about six seconds more.
 
 ## Learning to talk
 
@@ -656,6 +668,8 @@ Is it that simple? Simple, yes; easy, no. Bob had to tear down a stereotype he h
 
 The fifth love language is **physical touch**. Research on child development has long shown its power: babies who are held, hugged and kissed develop healthier emotional lives than those left long without contact. Chapman recalls parents bringing their children to Jesus to be touched, and Jesus taking them in his arms and blessing them over his disciples' objections: wise parents, in any culture, touch their children. In marriage, holding hands, kissing, embracing and sex all communicate love, and for some people touch is the primary language: without it they feel unloved; with it their tank fills and they feel secure. The chapter covers its dialects, why touch carries such weight, its place in crises, and the story of Pete and Patsy.
 
+> **Later research.** The value of touch holds up well, and not only for people who would call it their language. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38589702/) combined 137 studies that compared touch with no touch. Newborns gained more weight and had healthier levels of a stress hormone, most of all when a parent did the touching. Adults had less pain, anxiety and depression. People in these studies knew whether they were being touched, which may flatter the results a little.
+
 ## "The way to a man's heart"
 
 The old saying that the way to a man's heart is through his stomach is true only of **some** men. One husband told Chapman his wife was a gourmet cook who spent hours on elaborate meals; he was a meat-and-potatoes man, told her she was wasting her time, and she felt unappreciated. He wished she would cook simply so they'd have more time together and she'd have energy for "other things", which turned out to mean sex.
@@ -749,6 +763,8 @@ Bob made a mistake common among men: assuming touch is their language because th
 - **For men, sexual desire is physically based.** It is driven by the build-up of sperm and seminal fluid in the seminal vesicles, which creates a physical push for release at fairly regular intervals.
 - **For women, it is emotionally based.** Nothing physical builds up to push her toward sex; if she feels loved, admired and appreciated by her husband, she wants physical intimacy, and without that emotional closeness she may have little desire.
 
+> **Fact check.** This contrast is too neat. Men do report a stronger sex drive on average, by a clear margin across [211 studies](https://pubmed.ncbi.nlm.nih.gov/36227317/), but hormones are a better-supported physical cause than a build-up of fluid. When researchers [lowered testosterone in healthy men](https://pubmed.ncbi.nlm.nih.gov/24024838/), desire generally fell with it. Whether full seminal vesicles add anything is still an open question. A [2022 pilot study](https://pubmed.ncbi.nlm.nih.gov/35911083/) of six men found more activity in some brain areas when the vesicles were full, but no difference in how aroused the men said they were. Women's desire has a physical side too. A [review of 36 trials](https://pubmed.ncbi.nlm.nih.gov/31353194/) found that testosterone treatment raised it in women past the menopause.
+
 So a man may wrongly assume touch is his language. If he doesn't enjoy non-sexual touch at other times, it may not be. Sex remains very important to him, but sex alone will not meet his need to feel loved; his wife must also speak his primary language. And when each spouse speaks the other's language and both tanks are full, the sexual relationship tends to take care of itself. **Most sexual problems in marriage**, Chapman claims, have little to do with technique and everything to do with meeting emotional needs.
 
 ## Three ways to find your own language
@@ -758,6 +774,8 @@ So a man may wrongly assume touch is his language. If he doesn't enjoy non-sexua
 3. **How do you usually express love?** What you do for your spouse is often what you wish they would do for you: constant acts of service may mean your language is Acts of Service; if you use affirming words, you may want them. But this is only a clue: a husband who learned from his father to show love with nice gifts may give gifts without gifts being his own language.
 
 If two languages seem equally strong, you may be **bilingual**, which makes things easier for your spouse: either will fill your tank.
+
+> **Later research.** Many people may have no primary language to find. In a [2025 study](https://pubmed.ncbi.nlm.nih.gov/40977357/) of 499 people in long-term relationships, fewer than half had one that could be identified. Being pleased with a partner's affection across a wide range of behaviours was more closely tied to a good relationship than being pleased with the favourite one. The book's own profile (see the Appendix) cannot show this, because every question makes you give up one kind of love to choose another. The researcher Emily Impett [points out](https://www.utoronto.ca/news/little-evidence-linking-five-love-languages-healthy-relationships-researchers-say) that real life does not demand that choice, and that people say all five matter to them.
 
 ## When it's hard to tell
 
@@ -941,6 +959,8 @@ Ann objected that it was hard to be sexually responsive to a husband who ignored
 
 But wasn't it hypocritical to express love sexually while feeling so negative? Chapman distinguishes **love as a feeling** from **love as an action**. Claiming feelings you don't have is hypocritical, and false communication doesn't build intimacy. But doing a loving act for someone else's benefit or pleasure is simply a choice: you aren't claiming it springs from deep emotional bonding. No one has warm feelings for people who hate them (that would be abnormal), but we can choose to do loving things for them, in the hope it changes their attitude and treatment of us. That, Chapman believes, is what Jesus meant.
 
+> **Later research.** Parts of this plan sit badly with later findings. In [three studies](https://pubmed.ncbi.nlm.nih.gov/23812928/), sex for the sake of closeness went with more satisfaction, and sex to avoid disappointing a partner went with less. Holding back every complaint is doubtful as well. In [two studies of newlyweds](https://pubmed.ncbi.nlm.nih.gov/20307131/), blunt criticism and demands did harm where the problems were minor, but where they were severe they went with steadier satisfaction, because the problems tended to ease. One person starting alone is not hopeless. In a [trial of an online programme](https://pubmed.ncbi.nlm.nih.gov/33520669/), about half of the 117 people took part without their partner, and satisfaction rose more than in a group still waiting to start, though one of the authors part-owns the company behind it. The chapter also gives no warning about a spouse who is abusive. The US [National Domestic Violence Hotline](https://www.thehotline.org/resources/should-i-go-to-couples-therapy-with-my-abusive-partner/) says abuse is not a relationship problem, and advises against couples counselling with an abusive partner.
+
 ## The result
 
 Over the six months Glenn changed dramatically. In the first month he was flippant and made light of it. After the second month he gave Ann positive feedback, and in the last four months he responded positively to almost all her requests, while her feelings for him changed drastically. Glenn never came to counselling, but he listened to some of Chapman's tapes and discussed them with Ann, and encouraged her to continue her counselling for three more months. He tells his friends Chapman is a miracle worker; Chapman says love is the miracle worker.
@@ -985,6 +1005,8 @@ Children reveal their language by how they seek love:
 This happens below conscious thought: the child isn't calculating that giving a gift will earn one, but acting from their own emotional desires, perhaps having learned that certain words or actions bring certain responses. Children whose emotional needs are met tend to grow into responsible adults; those whose needs go unmet may break the rules, show anger at the parents who failed them and seek love in the wrong places.
 
 **Ross Campbell**, the psychiatrist who gave Chapman the love-tank image, told him that in many years of treating adolescents involved in sexual misconduct he had never treated one whose need for love had been met by their parents; he believed almost all such misconduct is rooted in an empty love tank.
+
+> **Later research.** Feeling loved at home does help, but it explains far less than this. A [2017 review](https://pubmed.ncbi.nlm.nih.gov/28459276/) of 1,435 studies found only small or very small links between parents' warmth and children's bad behaviour. Harsh or manipulative control had the strongest links, and the influence ran both ways, so difficult behaviour also changes how parents act. For teenagers' sexual health, a [review of the research up to 2007](https://pubmed.ncbi.nlm.nih.gov/20172458/) did find closeness to family protective. So were talking with parents, parents knowing what their children were doing, and ties to school. Campbell was describing only the teenagers who came to him for treatment, which cannot show how many others felt just as unloved and stayed out of trouble.
 
 **The runaway.** A teenager runs away, and the parents ask how he could do this after all they did for him, while sixty miles away he tells a counsellor his parents never loved him and loved only his brother. Usually the parents do love him, but never learned to say it in a language he understood. They bought him a baseball glove and a bicycle while he was crying out for someone to play ball or ride with him. The difference between buying the glove and playing catch can be the difference between an empty tank and a full one.
 
@@ -1057,6 +1079,8 @@ Chapman closes by returning to the warning in chapter 2, that speaking your spou
 ## Why meeting the need for love comes first
 
 Everyone brings a different personality and history to marriage, along with emotional baggage, different expectations, different ways of approaching things and different views of what matters. A healthy marriage has to process those differences: the couple need not agree on everything, but must handle disagreements so they don't divide them. With empty love tanks, couples argue and withdraw, and some become verbally or physically violent. With full tanks, they create a climate of friendliness that seeks understanding, allows differences and negotiates problems. Chapman is convinced that **no single area of marriage affects the rest as much as meeting the emotional need for love**.
+
+> **Later research.** This is partly borne out. A [2020 analysis](https://pubmed.ncbi.nlm.nih.gov/32719123/) of 43 studies that followed couples over time looked for what best predicts a good relationship. Believing that your partner is committed and feeling appreciation came out near the top, which is close to what Chapman means by a full tank. So did sexual satisfaction, believing that your partner is happy, and how much the couple fought, so love was not in a class of its own. Nothing people reported could say much about whose relationship would get better or worse.
 
 ## Spiritual resources
 
