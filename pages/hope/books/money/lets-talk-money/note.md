@@ -7,7 +7,7 @@ summary: An Indian system for your money: three bank accounts, an emergency fund
 
 # The book in brief
 
-*Monika Halan, Let's Talk Money: You've Worked Hard for It, Now Make It Work for You (2018). A chapter-by-chapter summary of the whole book, from Nandan Nilekani's Foreword to the Last Note, with the Appendix; everything in it is from the book. Prices, rates and tax rules are the book's, as of 2018.*
+*Monika Halan, Let's Talk Money: You've Worked Hard for It, Now Make It Work for You (2018). A chapter-by-chapter summary of the whole book, from Nandan Nilekani's Foreword to the Last Note, with the Appendix; everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 4, 5, 7, 8, 9, 10, 11, 13 and 14. "Later research" is evidence or a change in the rules, mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim. Everywhere else, prices, rates and tax rules are the book's, as of 2018.*
 
 Most salaried Indians worry about money constantly and still do little with it. They hoard cash in savings accounts "for emergencies", buy insurance policies to save tax, put their faith in gold, fixed deposits and property, and then fall prey to a persuasive salesperson with a fantastic deal. Halan, a certified financial planner, former editor of *Outlook Money* and consulting editor at *Mint*, who answered viewers' money questions on four TV series, argues that the problem is not that people are "money dummies". It is that they start in the wrong place, asking "what should I invest in?", and that they buy in a marketplace built on sales commissions, where products are designed to confuse and the regulator leaves the buyer to beware.
 
@@ -357,6 +357,8 @@ Insurers can design the game so that you lose, and the product is too technical 
 7. **Day-care procedures.** Many treatments no longer need a 24-hour stay, such as cataract surgery or a ligament repair; there is a standard list of 130 **day-care procedures** that are covered. Check what the clause covers, how much it pays and how long you must stay to claim.
 8. **No-claims bonus.** A claim-free year usually earns a **no-claims bonus** (NCB): your cover rises by 10 per cent for the same premium. A Rs 15 lakh cover for a Rs 25,000 premium becomes Rs 16.5 lakh after a claim-free year.
 
+> **Later research.** Two of these rules have moved in the buyer's favour. Since April 2024 an insurer can make you wait [at most three years](https://www.businesstoday.in/personal-finance/insurance/story/irdai-reduces-pre-existing-disease-waiting-period-from-4-to-3-years-here-is-what-existing-policyholders-should-know-425325-2024-04-12), not four, before it covers a pre-existing disease you have declared. After five years of continuous cover, down from eight, it can no longer contest a claim by saying you failed to disclose something, unless it proves fraud. Since 22 September 2025 health and life policies bought by individuals and families have also been [free of GST](https://www.business-standard.com/finance/personal-finance/0-gst-on-health-life-insurance-what-the-cut-from-18-means-for-you-125090400186_1.html), which used to add 18 per cent to a health or term premium. The advice to check the waiting period and to disclose everything still stands.
+
 ### Claims
 
 The real test of a medical policy, unlike a phone service you judge daily, comes only when you claim: does the insurer pay, how much, how easily, and how fast does it handle complaints? In India claims data is not standardised and hard to get, and the regulator has not made disclosure meaningful for consumers, so ask agents before you buy:
@@ -525,6 +527,8 @@ There are plenty of other 80C options:
 
 Well-paid people may need to do nothing: their provident fund contribution can use up the whole Rs 1.5 lakh 80C limit, giving the same tax benefit as a dud insurance plan.
 
+> **Later research.** For many taxpayers this deduction no longer exists. Since the 2023–24 tax year the [new tax regime](https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf) has been the default: its rates are lower, but it allows almost none of the old deductions, 80C included. You get the deduction only if you choose the old regime, where the limit is still Rs 1.5 lakh and the rule is now [section 123](https://www.incometaxindia.gov.in/w/section-123-96) of the Income-tax Act, 2025, in force since April 2026. This makes Halan's point stronger: under the default regime a life insurance premium saves no tax at all. PPF, NPS and ELSS then have to earn their place on their other merits.
+
 ## Which policy to buy
 
 You need cover of at least eight to ten times take-home income, lasting until you are financially independent. Term insurance is a plain product: you pay a premium and, if you die, your family receives a large cheque. Because it is a long contract (usually twenty to twenty-five years, to retirement) and the price is locked in at purchase (unlike medical cover), cheaper is better; with inflation, the premium you pay after fifteen years is worth only about half in real terms.
@@ -681,7 +685,7 @@ Halan's teenage daughter had an unusual complaint about her mother: she was sick
 
 The hairdresser felt she was standing still while everyone else zipped past with clever money moves, and ended with the line Halan hears constantly: finance goes over her head, numbers make her eyes glaze, she is too stupid for it. Yet she was raising children alone, caring for her elderly mother and running a small salon single-handed. Not stupid at all.
 
-The jargon on TV (asset classes, portfolios, the **underlying**, deficits, interest rate corridors) is intimidating. (The underlying, Halan explains in an endnote, is simply what the money is invested in: in an equity mutual fund, the underlying is shares.) It and Halan argues it suits the financial sector to keep things hard: the less you understand, the more you can be cheated. She reconciles this with her advice to use a financial planner: basic finance is not hard to understand; choosing among products is. Understanding the basics lets you ask the right questions of a seller or a planner, and the products chapters show how to do it all yourself.
+The jargon on TV (asset classes, portfolios, the **underlying**, deficits, interest rate corridors) is intimidating. (The underlying, Halan explains in an endnote, is simply what the money is invested in: in an equity mutual fund, the underlying is shares.) Halan argues that it suits the financial sector to keep things hard: the less you understand, the more you can be cheated. She reconciles this with her advice to use a financial planner: basic finance is not hard to understand; choosing among products is. Understanding the basics lets you ask the right questions of a seller or a planner, and the products chapters show how to do it all yourself.
 
 ## Sorting the fruit: three asset classes
 
@@ -739,6 +743,8 @@ Because gold matters in Indian families and weddings, do buy it, but sensibly:
 - the options are **coins**, **bars**, **gold ETFs** (exchange-traded funds, units traded on the stock exchange that track the gold price) and **government gold bonds**;
 - as of 2017 the smart choice is the **Government of India's gold bonds**, which pay the full market value of gold when you redeem them **plus 2.5 per cent interest a year**. Every other way of holding gold has costs and pays no regular income.
 
+> **Later research.** You can no longer buy these bonds from the government. The last issue was in [February 2024](https://www.outlookbusiness.com/ampstories/markets/sovereign-gold-bond-issuance-paused-since-feb-2024heres-when-next-tranche-may-arrive), with none since as of December 2026, and in 2025 the finance ministry said that they had become [an expensive way to borrow](https://www.outlookmoney.com/invest/government-to-discontinue-sgb-fm-nirmala-sitharaman-says-yes-in-a-way-on-discontinuation-of-scheme). Existing bonds still pay their interest and trade on the stock exchange. But since April 2026 the gain at maturity is tax-free only for someone who [bought at the original issue](https://www.indiabudget.gov.in/doc/memo.pdf) and held throughout, not for someone who bought from another investor. For new money, that leaves gold ETFs and gold funds as the main forms of paper gold, and rules out the "gold ladder" of Chapter 10.
+
 Halan sets aside untaxed cash poured into gold; she deals only with legitimate money.
 
 ## Real estate
@@ -772,6 +778,8 @@ Halan gives three reasons:
 1. **Habit.** We grew up on grandparents' stories of a *haveli* or village land bought for a few thousand rupees and now worth crores, and the family lament that if only it had not been sold. People judge property by its point-to-point gain in absolute terms. A flat bought for Rs 10 lakh and sold for Rs 1 crore sounds wonderful, until you notice the 27 years in between and the maintenance, taxes, brokerage and insurance. The return before any of those costs is about **12 per cent a year**; after them, less. Not so wonderful.
 2. **Black money.** Gold and property have been the sumps for black money (untaxed income) in India. Most resales involve cash, and once you deal in cash you have to keep running on the treadmill. When Halan and her husband went house-hunting, they had to pay a price for insisting on paying everything by cheque: after seeing at least twenty properties, they found that 60–70 per cent of the price was expected in cash, and their choice came down to one elderly seller who shared their scruples. Her advice: unless you have untaxed money to hide, stay away from property as an investment in India. Prices are inflated by cash, and if the anti-corruption crackdown succeeds, there is no room for prices to rise for another decade (as of 2018).
 3. **Fear of the unknown.** Twenty or thirty years ago the only choices were gold, property, bank deposits and LIC (Life Insurance Corporation) policies. Mutual funds now offer a product for most needs, but they are invisible: you cannot see them, live in them or wear them, they carry no government guarantee, and past stock market scams haunt people, as they should. Yet the same people will put money in dodgy property deals, risk builders vanishing with it, and turn white money into black to invest in something familiar. Halan says it is time to press reset.
+
+> **Fact check.** The 12 per cent under "Habit" is a slip in the book. A flat that goes from Rs 10 lakh to Rs 1 crore in 27 years has grown tenfold, which is about 8.9 per cent a year, not 12. At 12 per cent a year it would have taken a little over 20 years. The correct figure helps her argument: before any costs, the flat did worse than the 12 per cent she expects from equity over the long term.
 
 Why buy the products of the 1960s and 1970s when there are modern ones? Count the costs, count the years invested, and look at **post-tax returns** to see the true face of any investment.
 
@@ -867,6 +875,8 @@ In her talks Halan shows one slide that always draws gasps: what Rs 1 lakh inves
 
 FDs are low-return products whose real value is eaten by inflation; the PPF does better because of its higher interest rates; gold swings through highs and lows, and despite periods that made fortunes, it loses steam over time. The Sensex has no magic: in a growing economy a broad index always holds the well-performing companies of its time, and anything that buys the index stocks in the same proportions earns the index's return, plus the **dividends** and **bonus shares** issued along the way.
 
+> **Later research.** Gold has not lost steam since the book. A government gold bond issued on 4 May 2018 at Rs 3,064 a gram was redeemed on 4 May 2026 at [Rs 14,901](https://www.angelone.in/news/market-updates/sgb-2018-19-series-i-delivers-386-return-as-rbi-fixes-final-redemption-price-at-14-901-per-gram), almost five times as much, with interest on top. Between the same two dates the Sensex went from [34,915](https://www.business-standard.com/article/news-cm/sensex-nifty-settle-at-over-1-week-low-118050400759_1.html) to [77,269](https://www.kotakneo.com/news/market-news/sensex-nifty-end-higher-04-may-2026-stock-market-close/), a little over twice as much, before dividends. Eight good years prove no more than the flat five years before them, and gold still earns nothing by itself. They do show that the 1980 to 2018 gap was not a law, and why a small share of gold can be worth holding.
+
 ## Halan's experiment: time in the market
 
 As editor of *Outlook Money*, Halan was uneasy with the usual **point-to-point returns** of the Sensex (pick a date and measure the return over the past one, two, ten or twenty years), since a date when the market happened to be high or low distorts the answer. So she ran a long experiment:
@@ -876,6 +886,8 @@ As editor of *Outlook Money*, Halan was uneasy with the usual **point-to-point r
 3. Repeat with five, ten, twelve, thirteen years and more.
 
 Around **seven years**, a striking pattern appeared: the volatility of returns shrank and the average return was about **14–15 per cent a year**. Depending on several factors, the holding period at which even the **worst** result turned positive was **seven to ten years**. She started at about 2 p.m. and looked up to find it dark; the result made her even more determined to bring equity into middle-class India's money and end its dependence on gold, property and FDs.
+
+> **Fact check.** Ten years was not always enough. Monthly averages in [SEBI's handbook](https://www.sebi.gov.in/sebi_data/attachdocs/1291361448574.pdf) (Table 58) put the Sensex at 4,131 in April 1992, at the top of the Harshad Mehta boom, 3,435 in April 2002 and 3,037 in April 2003. So someone who bought at that peak was still 17 per cent down after ten years and 26 per cent down after eleven. A later [study of 35 years of the Sensex](https://freefincal.com/sensex-charts-35-year-returns-analysis/) also found losses over periods of up to eleven years. These figures leave out dividends, which it puts at 1.5 to 2 per cent a year, enough to bring the ten-year loss close to zero but not to beat inflation. The broad lesson holds, since longer periods did narrow the range of results, but seven to ten years is not a guarantee.
 
 This is the meaning of the saying that **time in the market matters more than timing the market**: time smooths out volatility. It is also why you should never put money you need next year into equity.
 
@@ -966,6 +978,8 @@ It depends what "safe" means.
 - **Safe from fraud: yes.** Your money will not be embezzled as it was in the Hoffland Finance collapse, the emu-farming schemes or multilevel marketing scams such as Home Trade. After Harshad Mehta's 1992 stock market scam, there was intense political pressure for watertight rules on retail financial products. When the mutual fund industry was opened to private companies in 1993, ending the monopoly of **UTI** (Unit Trust of India), the rules ensured that neither sponsor nor AMC could run off with investors' money: it is held by a trust, and under Indian trust law, trustees found guilty can have their personal assets seized and go to jail. No mutual fund has ever run away with investors' money.
 - **Safe from market swings: no.** Funds are market-linked. What they hold is **marked to market**, valued every day at current market prices, so the fund's price reflects the market's ups and downs (its **volatility**).
 
+> **Fact check.** "No mutual fund has ever run away with investors' money" is too neat. CRB Mutual Fund raised Rs 229 crore from 19,396 investors in 1994. In May 1997 the regulator learned that the whole board of its trustee company had resigned, and the Reserve Bank went to court to wind up the parent company. Investors were paid back in stages over many years, and in September 2025 the [Delhi High Court](https://delhihighcourt.nic.in/app/showFileJudgment/PMS01092025CP3792009_180517.pdf) was still sorting out the scheme: it told SEBI to finish the job and ordered a forensic audit of how the money had been paid out. This is one old case, from before today's rules, and the court record is not a finding that the fund's money was stolen. But the trust structure did not spare its investors a wait of decades.
+
 ### The Unit 64 lesson
 
 UTI's **US-64** (Unit 64) scheme blew up because UTI resisted SEBI's rules and would not mark its portfolio to market, so only insiders knew what it was really worth. When it was finally valued at market prices, huge hidden losses emerged. Many retail investors, especially retired people, lost their savings, and many people of that generation still distrust mutual funds because of it. The government split UTI in two: a "good" UTI that followed SEBI's rules (today's UTI Mutual Fund) and a "bad" one holding the toxic assets. After every such blow-up, SEBI has tightened the rules to make funds safer for retail investors.
@@ -1020,6 +1034,8 @@ Expecting a long-term debt fund to deliver in the short run is like taking a pla
 
 Debt funds can replace the traditional products people use, and you switch when they give a better **post-tax return** at an acceptable risk. But they are not risk-free. The risk to watch is **credit risk**: a fund buys riskier paper for a higher interest rate to make its performance look better. All is well until a borrower defaults; if the fund has a lot in that company, you lose money.
 
+> **Later research.** Credit risk soon reached even the short-term funds this chapter recommends. In September 2018 the sudden downgrade of the lender IL&FS caused [sharp falls](https://www.morningstar.in/posts/48660/impact-ilfs-downgrade-funds.aspx) in several of the 32 funds that held its debt; liquid funds were among the holders. In April 2020 Franklin Templeton stopped all withdrawals from six debt funds holding about Rs 25,000 crore, including its Ultra Short Bond Fund. SEBI pointed to funds with heavy holdings of [risky, unlisted and opaque bonds](https://www.sebi.gov.in/sebi_data/attachdocs/may-2020/1588871944095.pdf). Investors did get back [more than their holdings were worth](https://www.business-standard.com/companies/news/liquidator-completes-franklin-templeton-s-debt-fund-asset-sale-process-123082200838_1.html) on the day of the freeze, but the last payments came only in 2023. For an emergency fund, being unable to withdraw is the real danger, which is a reason to keep at least part of it in a bank deposit.
+
 Halan uses debt funds for her emergency money and for money she needs within the next eighteen months; beyond that, she uses a balanced fund.
 
 ## Gold funds
@@ -1048,6 +1064,8 @@ The first distinction is between **active** and **passive** funds, which Halan c
 - **The metro (passive fund).** You know the cost, the distance and the arrival time; you do not choose a driver, just board the right train. A **passive fund** buys an index and stays with it, changing holdings only when the index's members change. Without big research desks, brokers and dealers, passive funds cost less.
 
 Why buy active funds when passive ones are cheaper and less risky? Because the Indian market still has **alpha**: the extra return a fund manager can earn above the index. Indian active managers have done well enough that their higher costs have been more than repaid by higher returns.
+
+> **Later research.** The record since then does not support this. S&P's [mid-2026 scorecard](https://www.spglobal.com/spdji/en/documents/spiva/spiva-india-scorecard-mid-year-2026.pdf) for India compares active funds with an index of similar shares. Over the ten years to June 2026, 74 per cent of large-cap funds, 80 per cent of ELSS funds and 82 per cent of mid- and small-cap funds did worse than their index. Over five years mid- and small-cap funds did better, though 55 per cent still fell behind. Some managers do win, but picking them in advance is the hard part, which favours the index funds Halan calls the cheapest and safest route.
 
 ### Index funds and ETFs
 
@@ -1142,6 +1160,8 @@ Investors like the reader were putting over Rs 6,500 crore a month (Rs 78,000 cr
 
 A **systematic transfer plan** spreads a large sum over time. If you receive a big bonus, arrears or an inheritance, rather than investing it all at once, put it in a liquid fund and set up a monthly (or weekly or fortnightly) transfer into an equity scheme. The liquid fund must belong to the same fund house as the equity fund.
 
+> **Later research.** Spreading a lump sum mainly buys peace of mind, not a better return. A [2023 Vanguard study](https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf) of world markets from 1976 to 2022 found that investing everything at once beat spreading it over three months about two-thirds of the time, because markets rise more often than they fall. It did not cover India. Spreading still did better than leaving the money in cash, and it softens the blow if a crash follows, so it suits anyone who would otherwise not invest or would sell in a panic. A monthly SIP from salary is a different matter: there you are investing the money as soon as you have it.
+
 ### SWP
 
 A **systematic withdrawal plan** redeems units regularly to give you an income. It works like a dividend option, but you decide how much to take out and when. The risk is eating into your capital. Halan finds an SWP useful for her retired father, who holds a conservative balanced fund.
@@ -1213,6 +1233,8 @@ A **lock-in** is a period during which you cannot withdraw. Examples:
 | NPS | Until age sixty |
 | Traditional insurance plans | No lock-in as such, but a policy term of ten, fifteen or thirty years |
 
+> **Later research.** The NPS has become easier to leave. Under [rules notified in December 2025](https://www.gconnect.in/gc22/wp-content/uploads/2025/12/Press-Release-Key-changes-Exit-Regulations-.pdf), people who join on their own, rather than through the government or an employer, can make a normal exit after 15 years or at sixty, whichever comes first. Members outside government can now take up to 80 per cent of the money as a lump sum, up from 60, and must use at least 20 per cent to buy an annuity, a regular pension. Anyone who leaves earlier than that must still put at least 80 per cent into an annuity, unless the sum is small.
+
 With traditional plans, do not confuse the **premium-paying term** with the **policy term**: sellers often imply that a five-year premium-paying term is the whole policy, when the policy runs much longer. Halan invests for the long term but dislikes lock-ins, because they force you to stay with a fund manager who is doing badly.
 
 ### 4. The cost of leaving early
@@ -1227,6 +1249,8 @@ What leaving early costs, by product:
 - **Mutual funds** use exit loads to keep investors for a minimum time. Liquid funds and most ultra-short-term funds have none. Credit risk funds and debt funds that buy lower-quality paper for extra return usually charge 1–1.5 per cent within 365 days (on Rs 5 lakh with a 1 per cent load, you would get back Rs 4.95 lakh). Some income funds charge up to 2 per cent within 540 days; equity funds usually up to 1 per cent within a year. Ask, or look it up; Halan finds the Value Research website a useful database.
 - **ULIPs** cost at most Rs 6,000 if you leave within five years; your money moves to a **discontinuation fund** that still earns a minimum interest, and after five years you get the current fund value.
 - **Traditional plans** are the worst. Stop paying premiums in the first three years of any money-back, endowment, whole life or child plan and you can lose everything you paid. The regulator lets insurers keep this money as "costs"; it used to be booked as profit after two years, which is what **lapsation profit** means. After three years you get something back, but not all your capital. In the mystery-shopping study, more than two-thirds of bank managers did not answer when asked about exit costs. Ask your seller to write down what leaving costs and over what period.
+
+> **Later research.** You no longer lose everything by leaving a traditional plan early. Under rules that insurers had to adopt by the end of September 2024, a policy must pay a [surrender value after its first year](https://www.businesstoday.in/personal-finance/insurance/story/irdai-announces-new-surrender-value-rules-what-does-it-mean-for-life-insurance-policyholders-433150-2024-06-13), provided a full year's premium has been paid. Leaving early can still cost you a good part of what you paid in, and the poor long-term returns are unchanged, so the case against buying these plans stands. If you hold an older policy, ask the insurer for its surrender value in writing.
 
 ### 5. Holding period: how long must I hold it?
 
@@ -1243,6 +1267,10 @@ Judge returns after costs, inflation and taxes; once those three bites are taken
 - **On the way out: insurance.** Life policies with investment built in are tax-free on exit, and equity ULIPs remained tax-free after the 2018 changes. Even so, most insurance plans compare badly with the PPF, bank deposits and mutual funds.
 
 These are the rules as they stood when the book was written in 2018; tax law changes often, so check the current rates before acting on them.
+
+> **Later research.** Almost every fund tax rate above has changed. On equity funds, since [23 July 2024](https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf), gains within a year are taxed at 20 per cent, and later gains at 12.5 per cent above Rs 1.25 lakh a year (both plus a 4 per cent cess). On debt funds bought [since 1 April 2023](https://www.incometaxindia.gov.in/w/section-50aa-4), the gain is taxed at your slab rate however long you hold them, so the old reward for waiting three years has gone. (Units bought before then still count as long-term after two years, at 12.5 per cent.) That covers any fund with more than 65 per cent in debt, which includes most conservative hybrid funds. Dividends have been taxed at your slab rate [since April 2020](https://www.indiabudget.gov.in/budget2020-21/doc/memo.pdf), and the dividend distribution tax is gone. The 2026 Budget [kept the income tax rates](https://www.indiabudget.gov.in/doc/memo.pdf) as they were.
+
+> **Later research.** Insurance has lost part of its tax advantage too. The maturity money from a ULIP issued since February 2021 is taxed if the premiums come to [more than Rs 2.5 lakh a year](https://www.indiabudget.gov.in/budget2021-22/doc/memo.pdf), and from other life policies issued since April 2023 if they come to [more than Rs 5 lakh a year](https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf). Money paid out on a death stays tax-free.
 
 ## Asset allocation
 
@@ -1318,6 +1346,8 @@ A tiny cell: no more than **5–10 per cent** of your portfolio, in paper gold, 
 ### Cell 10: Real estate
 
 Halan's only property is the house she lives in. She finds real estate messy and suggests keeping to the one home. If you can handle the stress, add more, but watch your overall asset allocation: property as investment should never be the largest part of your net worth. Once **REITs** reach the market, property can be held as a financial product, and she may revise this allocation; until then, avoid it.
+
+> **Later research.** REITs have arrived. The first was listed on the Indian exchanges in 2019–20, and there were [five by March 2026](https://www.cbre.co.in/press-releases/indias-listed-reit-market). They let you hold a small slice of rented commercial property and sell it like a share. They do not track the price of homes, and their price moves with the market, so they are not a substitute for savings you will need soon.
 
 ### Cell 11: The estate plan
 
@@ -1414,6 +1444,8 @@ The younger you are, the bigger the rupee figure, but the multiplier stays the s
 
 The projections rest on assumptions: **6 per cent inflation** before and after retirement, and a deliberately conservative **8 per cent return** on investments after retirement. Many things can change: inflation might fall, or growth might surge and lift both pay rises and equity returns; or the reverse. Personally you may do very well or very badly, stay healthy or face a life-threatening illness that upsets every calculation. Nobody can predict the future; you can only act today and project from there. Treat the multiplier as an approximation: if you work past sixty, or have other income in retirement such as rent, you need a smaller corpus.
 
+> **Later research.** Indian data suggest that 18 is a little low, while 26 and 35 hold up. A [2024 study](https://www.business-standard.com/amp/finance/personal-finance/make-your-retirement-portfolio-last-longer-withdraw-funds-conservatively-124022901095_1.html) by Rajan Raju and Ravi Saraogi used returns and inflation from 2000 to 2023, with their ups and downs, instead of a steady 8 per cent. It found that a retiree could safely spend about 3 to 3.5 per cent of the savings in the first year and then raise that with inflation. That means savings of 29 to 33 times the first year's spending in retirement. On Halan's terms, with spending falling to 70 per cent on retiring, it is 20 to 23 times the last working year's spending. If your spending will not fall that much, you need more. The study covers only 24 years, so treat it as a guide too.
+
 ## Milestones along the way
 
 How do you know you are on track over twenty or thirty years? Halan borrows a guideline from **Fidelity Investments** that maps the corpus against income:
@@ -1425,6 +1457,8 @@ How do you know you are on track over twenty or thirty years? Halan borrows a gu
 | 60 | **8 times** annual salary | Earning Rs 1 crore a year: Rs 8 crore |
 
 Fidelity's figures assume the United States, with social security and other benefits, but the multipliers work roughly as a rule of thumb for India too.
+
+> **Fact check.** Eight times salary at sixty is not Fidelity's figure for stopping work at sixty. [Its guideline](https://www.fidelity.com/viewpoints/retirement/how-much-do-i-need-to-retire) is ten times salary by 67, the age at which it assumes you retire, and the figures for forty, fifty and sixty are steps on the way there. Someone retiring at 65 needs at least twelve times, it says, and that is with American social security on top. So use the table to check your progress, but for retiring at sixty rely on the multiple of spending above.
 
 ## How to find the money
 
@@ -1538,6 +1572,10 @@ She dismisses three myths:
 - **"My children won't fight."** One man said exactly this. He had two sons and a daughter, all cultured and gentle, and they did not fight after he died at the end of a long, full life. But sorting out his estate was a nightmare: just the paperwork to transfer the assets took great time and effort, and it is harder still when children live abroad. Even with wonderful children, it is unkind not to leave them a road map.
 - **"I have nominations in place."** A **nominee** does not inherit. The nominee is a caretaker who receives the money for safekeeping until the legal heirs claim it. You may think of them as the same person, but in law they can be different.
 
+> **Fact check.** The list of twelve is out of date, and it describes a man's heirs. A [2005 amendment](https://prsindia.org/files/bills_acts/acts_parliament/2005/the-hindu-succession-%28amendment%29-act-2005.pdf) added four more relations to Class 1. A Hindu woman's property follows [another order](https://www.scobserver.in/cases/section-15-of-the-hindu-succession-act/): first her children and husband, then her husband's heirs, and only after them her own parents. Property she inherited can follow different rules. In November 2025 the [Supreme Court](https://api.sci.gov.in/supremecourt/2020/14292/14292_2020_5_21_66023_Order_19-Nov-2025.pdf) urged women, Hindu women above all, to make a will for this reason.
+
+> **Fact check.** On nominees the book is right in general, and the [Supreme Court](https://api.sci.gov.in/supremecourt/2017/3101/3101_2017_7_1501_49073_Judgement_14-Dec-2023.pdf) confirmed it for shares in 2023. Life insurance is the unsettled case. A 2015 change in the law gives a nominee who is the policyholder's parent, spouse or child a stronger claim to the money, but [High Courts disagree](https://www.mondaq.com/india/insurance-laws-and-products/1656980/nominee-v-legal-heir-understanding-the-insurance-landscape-post-kusum-v-anand-kumar) on whether it overrides the other heirs. Naming the same person in the will and the policy avoids the question.
+
 ## How to make a will
 
 1. **Map your assets.** Bank deposits, bonds, mutual funds, shares, property, gold, jewellery, vehicles, assets abroad, books, art, wine and anything else you want to leave. Make an itemised list of each item, where it is and where the papers proving ownership are kept.
@@ -1638,6 +1676,8 @@ Her advice:
 - **ICOs, people launching new cryptocurrencies in the hope of creating the next bitcoin: stay away.**
 - **If the itch is too strong**, put at most **1–2 per cent** of your annual investment into bitcoin. That scratches the urge to be part of the phenomenon while keeping most of your money safe.
 - Halan herself does not, because it breaks her other golden rule: **if a deal looks too good to be true, it is.**
+
+> **Later research.** India now taxes these gains heavily. Since April 2022 a profit on bitcoin or any other crypto asset has been taxed at [a flat 30 per cent](https://www.indiabudget.gov.in/budget2022-23/doc/memo.pdf). You can deduct only what you paid for it, and a loss cannot be set against any other income or carried forward to a later year. One per cent of the sale price is also held back as tax when you sell. So the tax takes a good part of any gain and shares none of the losses.
 
 ## The planners' trauma
 
