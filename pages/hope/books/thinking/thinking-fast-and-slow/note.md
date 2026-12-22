@@ -7,7 +7,7 @@ summary: How the mind's fast, intuitive System 1 and slow, effortful System 2 sh
 
 # The book in brief
 
-*Daniel Kahneman, Thinking, Fast and Slow (2011). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusions and the two articles reprinted as appendices, with the most useful asides from its endnotes. The one example marked "Original example" is written for this note, and so is the arrangement of the advice in "Putting it into practice". The "In practice" lists turn each chapter's lessons, and the sample remarks for the office watercooler that close it, into advice. Everything else is from the book, which reports the research as it stood in 2011.*
+*Daniel Kahneman, Thinking, Fast and Slow (2011). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusions and the two articles reprinted as appendices, with the most useful asides from its endnotes. The one example marked "Original example" is written for this note, and so is the arrangement of the advice in "Putting it into practice". The "In practice" lists turn each chapter's lessons, and the sample remarks for the office watercooler that close it, into advice. Everything else is from the book, which reports the research as it stood in 2011, except the passages marked "Later research". Those are not from the book. They were added to this note in December 2026, in Chapters 3, 4, 5, 10, 37 and 38, where a well-known study has since failed to hold up or is seriously disputed. They cover the clearest cases, not every study in the book.*
 
 We like to think that we know why we believe what we believe and choose what we choose. Daniel Kahneman, a psychologist who won the Nobel Prize in economics, spent a lifetime showing that we do not. Most of our judgments and decisions come to us ready-made, from a part of the mind that works quickly, automatically and out of sight. It is astonishingly good at most of what it does. But it also makes mistakes, and they are not random. They are the same mistakes, made in the same situations, by nearly everyone, experts included. A pattern can be recognised, and sometimes guarded against.
 
@@ -348,7 +348,11 @@ Depletion is not the same as being busy. It is at least partly a loss of motivat
 
 Baumeister's most surprising claim is that mental energy is more than a metaphor. Effortful thinking and self-control use up glucose, and blood sugar falls, as in a sprinter's muscles. In one experiment, volunteers interpreted a woman's body language in a silent film while forcing themselves to ignore words crossing the screen, which depletes. They then drank lemonade sweetened with either glucose or Splenda, and did a task that required resisting an intuitive answer. The Splenda drinkers made the many intuitive errors expected of depleted people. The glucose drinkers did not.
 
+> **Later research.** Ego depletion has not held up well. When [23 laboratories](https://pubmed.ncbi.nlm.nih.gov/27474142/) ran the same test in 2016, the average effect was too small to tell apart from zero, and [36 laboratories](https://pubmed.ncbi.nlm.nih.gov/34520296/) found none in their planned analysis in 2021. A [12-laboratory study](https://pubmed.ncbi.nlm.nih.gov/34113424/) did find one, but a small one. A [2016 review](https://pubmed.ncbi.nlm.nih.gov/27485134/) judged the evidence on glucose too weak to draw any conclusion from.
+
 The disturbing example is a study of eight parole judges in Israel. They reviewed cases in random order, about six minutes each, all day long. Only 35% of requests are granted, so refusal is the default. After each of the judges' three food breaks, approvals jumped to about 65%, then fell steadily to near zero just before the next. The authors checked many other explanations. The best account is that tired and hungry judges fall back on the easy default, and both tiredness and hunger probably play a part.
+
+> **Later research.** The cause is disputed. [Critics](https://pubmed.ncbi.nlm.nih.gov/21987788/) replied the same year that the cases were not in random order: in each session, prisoners without a lawyer usually came last, and they succeed less often. [Simulations](https://doi.org/10.1017/S1930297500004812) later showed that a judge who simply avoids starting a long case just before a break would produce much the same pattern. The authors stand by their finding.
 
 ## A lazy System 2
 
@@ -374,6 +378,8 @@ Is self-control related to intelligence? Several lines of research say that they
 - **The cookie test.** Walter Mischel gave four-year-olds a choice: one Oreo at any time, or two if they waited 15 minutes alone in a bare room with the cookie and a bell to ring for the experimenter. About half managed it, mostly by turning their attention away from the cookie. Ten or fifteen years later, those who had waited showed better control of attention, were less likely as young adults to take drugs, and scored substantially higher on tests of intelligence.
 - **Training attention.** At the University of Oregon, children aged four to six had five 40-minute sessions of computer games that demanded control, such as steering a cartoon cat to a shrinking patch of grass and away from spreading mud. Their control of attention improved, and so did their scores on nonverbal intelligence tests, for several months. The same group found that genes and parenting both affect this ability, and that children who control their attention well also control their emotions well.
 - **The Cognitive Reflection Test.** Frederick built a test from the bat and ball and two similar questions. If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100? (Not 100 minutes but 5.) If a patch of lily pads doubles every day and covers a lake in 48 days, when did it cover half? (Not on day 24 but on day 47.) People who score low tend to accept their first idea, and to be impulsive and impatient. Of those who gave the intuitive answers, 63% would take $3,400 this month over $3,800 next month, against 37% of those who got all three right. Low scorers would also pay twice as much for overnight delivery of a book.
+
+> **Later research.** The cookie test looks weaker now. A [larger study](https://pubmed.ncbi.nlm.nih.gov/29799765/) in 2018 found the link between waiting at four and achievement at fifteen to be half as strong as in the original, and weaker by a further two-thirds once family background, early ability and home life were allowed for. [Others](https://pubmed.ncbi.nlm.nih.gov/31850833/) who compared the two studies dispute how much weaker it really is.
 
 So the characters have different personalities. System 1 is impulsive and intuitive. System 2 can reason and is cautious, but in some people it is also lazy.
 
@@ -417,6 +423,8 @@ Priming is not limited to words. Kahneman reports studies in which actions and e
 - **Smiling and frowning.** Students who held a pencil sideways between their teeth, which forces a smile, found *The Far Side* cartoons funnier than those who held it by pursing their lips, which forces a frown. People made to draw their eyebrows together reacted more strongly to upsetting pictures.
 - **Nodding.** People testing headphones were told to nod or to shake their heads to check for distortion while they listened to radio editorials. Those who nodded tended to accept the message. Those who shook their heads tended to reject it.
 
+> **Later research.** Two of these studies failed when repeated. With automatic timing and more people, the [old-age words](https://pubmed.ncbi.nlm.nih.gov/22279526/) did not slow anyone down, except when the experimenters had been led to expect it. And in [17 laboratories](https://pubmed.ncbi.nlm.nih.gov/27784749/), the pencil made practically no difference to how funny the cartoons seemed. A [study in 19 countries](https://pubmed.ncbi.nlm.nih.gov/36266452/) did find that putting on a smile on purpose can make people feel a little happier, so the advice below has some support, but its results for the pencil were inconclusive.
+
 Links like these run both ways: being amused makes you smile, and smiling makes you feel amused. So the advice to act calm and kind however you feel is good advice. You may well come to feel calm and kind.
 
 ## Primes that guide us
@@ -429,9 +437,13 @@ Some findings threaten our picture of ourselves as the conscious authors of our 
 - **Guilt.** People asked to think of something they are ashamed of are more likely to complete W_ _ H and S_ _ P as WASH and SOAP than as WISH and SOUP. Merely thinking of stabbing a coworker in the back makes people more inclined to buy soap or disinfectant than batteries or juice, the "Lady Macbeth effect". It is even specific: people who had lied on the phone preferred mouthwash, and people who had lied by e-mail preferred soap.
 - **The honesty box.** In an office kitchen at a British university, people paid for tea and coffee by dropping money in a box. For ten weeks a poster above the price list showed, in alternate weeks, flowers or a pair of eyes looking at the reader. Nobody remarked on it. In the first week, with eyes, people paid an average of 70 pence per litre of milk used. In the second, with flowers, about 15. Overall they paid almost three times as much in the "eye" weeks.
 
+> **Later research.** These studies are among the most doubtful in the book. In [three experiments](https://pubmed.ncbi.nlm.nih.gov/28677989/) with more than 4,600 people, reminders of money had no consistent effect on self-reliance or persistence. A [17-laboratory test](https://doi.org/10.1525/collabra.35271) of a classic study on reminders of death failed, and so did [attempts](https://doi.org/10.1080/01973533.2013.856792) to repeat the Lady Macbeth effect. Pictures of eyes [do not make people more generous](https://doi.org/10.1016/j.evolhumbehav.2016.07.001) on average, although [another review](https://doi.org/10.1016/j.evolhumbehav.2019.01.006) found that they reduce antisocial behaviour.
+
 ## Why we do not believe it
 
 Audiences often react to these studies with disbelief. System 2 believes that it is in charge and knows the reasons for its choices. Kahneman makes two points. The effects are real but not necessarily large: a polling place in a school sways only a few undecided voters in a hundred, though a few per cent can decide an election. And he insists that the results are neither invented nor flukes, and that they hold for the reader too. You do not recognise yourself in them because your experience is largely the story System 2 tells itself, and priming happens in System 1, where you have no conscious access.
+
+> **Later research.** Kahneman later took much of this back. In a [public comment](https://retractionwatch.com/2017/02/20/placed-much-faith-underpowered-studies-nobel-prize-winner-admits-mistakes/) in 2017 he wrote that he had put too much faith in studies that were too small to be reliable. He noted the irony: his first paper with Tversky was about exactly that mistake (see [[#10. The Law of Small Numbers|Chapter 10]]). The doubts concern primes that are said to change what people do and feel, not the finding that one word makes a related word easier to recognise.
 
 He borrows Timothy Wilson's title, *Strangers to Ourselves*, for the point. The stranger is System 1. It supplies the impressions that become your beliefs and the impulses that become your choices. It holds a model of the world that tells you instantly what is normal and what is surprising. It is the source of quick and often accurate judgments, and of many systematic errors.
 
@@ -486,6 +498,8 @@ None of this will rescue a message that is nonsense or contradicts what your aud
 ## Strain makes us think
 
 The link runs both ways: effort feels like strain, and strain, whatever its source, brings in System 2. Forty Princeton students took the Cognitive Reflection Test (the bat and ball, the widgets and the lily pads; see [[#A lazy System 2|Chapter 3]]). Half saw it in a small font in washed-out grey. In the normal font 90% made at least one mistake. In the hard-to-read font only 35% did. Performance was better with the bad font, because the strain mobilised System 2, which then rejected the tempting answers.
+
+> **Later research.** This result did not last. A [2015 paper](https://pubmed.ncbi.nlm.nih.gov/25844628/), one of whose authors was Shane Frederick, who devised the test, combined the original study with 16 attempts to repeat it and found that a hard-to-read font made no difference to the answers. People took slightly longer, but did not think better. Adding friction may slow you down, and that is all it can be relied on to do.
 
 ## The pleasure of ease
 
@@ -806,6 +820,8 @@ To think statistically about an event is to relate it to what could have happene
 - **The bombing of London.** During the war people were convinced that the rocket hits on London formed a pattern, and some thought that German spies lived in the gaps. Statistical analysis showed a typical random pattern. The statistician William Feller observed that to the untrained eye, randomness looks like regularity or clusters.
 - **The two squadrons.** In the Yom Kippur War of 1973, one Israeli squadron lost four planes while another flying from the same base lost none. An inquiry looked for what the first was doing wrong. Kahneman advised the commanders to stop it. Luck was the likeliest answer, a random search for a hidden cause was hopeless, and the pilots did not need to feel that they and their dead friends were to blame.
 - **The hot hand.** Players, coaches and fans all believe that a basketball player who has scored several times in a row is "hot". Tversky, Tom Gilovich and Robert Vallone analysed thousands of sequences of shots and concluded that there is no such thing. Some players are better than others, but hits and misses follow each other at random. Red Auerbach, coach of the Boston Celtics, said he could not care less.
+
+> **Later research.** This conclusion has been overturned, at least for the original data. In 2018 Joshua Miller and Adam Sanjurjo [proved](https://doi.org/10.3982/ECTA14943) that the usual way of counting what follows a streak is biased against finding one. Once that is corrected, the original study shows that players do get hot. The chapter's wider point, that we see patterns in chance, does not depend on this example.
 
 The same illusion makes us too quick to see skill in an investment adviser with a few good years or a chief executive with a few good acquisitions.
 
@@ -2398,6 +2414,8 @@ Poverty makes every other misfortune worse. For the better-off two-thirds, a hea
 
 Above a household income of about $75,000 in expensive areas (less in cheaper ones), feelings did not improve at all, though higher income can surely buy many pleasures. One possible reason is that wealth reduces the ability to enjoy small things. Students who had been made to think of wealth showed less pleasure in their faces when they ate chocolate. Satisfaction with life, though, keeps on rising with income well beyond that point.
 
+> **Later research.** Kahneman helped to correct this himself. Another researcher had found that happiness kept rising with income, and in [2023](https://pubmed.ncbi.nlm.nih.gov/36857342/) the two worked together to find out why they disagreed. The levelling off turned out to be true only of the least happy people. For most, day-to-day happiness goes on rising with income, though each extra dollar adds less.
+
 Kahneman once thought that life satisfaction was a poor measure of experienced well-being. He now thinks that it is something else entirely.
 
 ## In practice
@@ -2418,6 +2436,8 @@ When we think about our lives, or imagine changing them, we judge by whatever co
 In a German survey, the same people rated their satisfaction with life every year. In a graph of the years around their wedding, satisfaction climbs steeply, peaks in the year of the wedding, and then falls just as steeply over the next few years. When Kahneman shows it, audiences laugh nervously. The usual reading is adaptation: the joys of marriage wear off as it becomes routine. Daniel Gilbert and Timothy Wilson would call many weddings an error of **affective forecasting**, that is, of predicting our own feelings. Couples know how common divorce is and do not think that it applies to them.
 
 Kahneman suggests another reading. "How satisfied are you with your life?" is a hard question, and people answer it within seconds. They must be using something easier. The students who had just been asked about their dates answered from that. In another experiment, people asked to photocopy a sheet found a dime on the machine. That small piece of luck clearly improved their satisfaction with their lives as a whole.
+
+> **Later research.** Passing moods seem to matter much less than this. [Nine larger studies](https://pubmed.ncbi.nlm.nih.gov/27936835/) published in 2017 mostly found no effect of mood on how satisfied people said they were with their lives, and where there was one it was much smaller than in the early experiments.
 
 People who have just married, or are about to, will think of it when asked about life, with pleasure. After a few years they will not. So the graph may show how often people *think* of their marriage, not how happy they are. In the daily studies there was no overall difference in how women with and without a partner felt. Those with one were less often alone and had more sex, but saw friends less and did more housework, cooking and child care. Marriage makes some things better and others worse.
 
