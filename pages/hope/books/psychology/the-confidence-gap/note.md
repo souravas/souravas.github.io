@@ -7,7 +7,7 @@ summary: Why waiting to feel confident keeps you stuck, and how mindfulness, val
 
 # The book in brief
 
-*Russ Harris, The Confidence Gap: From Fear to Freedom (2010, with a foreword by Steven C. Hayes). A chapter-by-chapter summary of the whole book, from the Foreword to the Resources. Everything in it is from the book, except that the values list in Chapter 11 is grouped by theme and the plan in "Putting it into practice" arranges the book's exercises in an order of its own.*
+*Russ Harris, The Confidence Gap: From Fear to Freedom (2010, with a foreword by Steven C. Hayes). A chapter-by-chapter summary of the whole book, from the Foreword to the Resources. Everything in it is from the book, except the passages marked "Later research" and "Fact check"; the values list in Chapter 11 is also grouped by theme here, and the plan in "Putting it into practice" arranges the book's exercises in an order of its own. The marked passages are not from the book. They were added to this note in December 2026, in the Foreword and Chapters 1, 3, 4, 6, 7, 8, 10, 13, 14, 15, 16, 17 and 20. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Most people who lack confidence are waiting for it. They believe that they have to feel confident before they can write the novel, go to the audition, ask for the date or open the second restaurant, and that something is wrong with them because the feeling will not come. Russ Harris, who drank heavily as a student to get through social occasions and, as a junior doctor, filled his rubber gloves with anxious sweat, calls this place the confidence gap, and argues that it is the belief itself that keeps people there. Confidence is a game, nearly everyone has been taught the wrong rules, and the first wrong rule is that the feeling comes before the action.
 
@@ -96,6 +96,8 @@ Hayes compares most people with confidence problems to someone limping down the 
 ## What the science does and does not promise
 
 Hayes offers a prediction, not a guarantee. Harris says little about the research in the book, but Hayes puts it at 150 or more studies of the basic science of mind it uses, with hundreds more giving indirect support, and says most people who read books of this kind improve significantly, **provided they read carefully and practise the methods**.
+
+> **Later research.** Self-help of this kind does help on average, but modestly. A [2017 review](https://contextualscience.org/publications/what_evidence_efficacy_selfhelp_acceptance_commitment_therapy_systematic_review) pooled 13 studies of ACT self-help, in books and on computers, with 2,580 people. The gains in depression and anxiety were small, and the reviewers called their conclusions tentative because of weaknesses in the studies. People did better with more guidance from a professional.
 
 ## In practice
 
@@ -253,6 +255,8 @@ The belief that "I have to feel confident before I do what matters" is the grand
 
 Harris quotes the cyclist Lance Armstrong, whom the book (written in 2010) holds up as one of the greatest athletes ever, to the effect that confidence cannot be bought or faked, only earned by doing the work. If you want to speak, paint, make love, play tennis or socialise with confidence, you have to practise the skills until they come naturally. Without the skills, you cannot expect the feeling; without continued practice, the skills go rusty. Each time you practise you are performing an action of confidence, relying on yourself. Do it often enough to get the results you want, and the feeling starts to appear.
 
+> **Later research.** Armstrong is no longer the example the book takes him for. In October 2012 cycling's governing body [accepted the US Anti-Doping Agency's decision](https://www.cyclingnews.com/news/uci-confirms-lance-armstrongs-life-ban) to strip him of his seven Tour de France titles and ban him for life for repeated doping. The point about earning confidence through practice does not depend on him, but the record that made him its spokesman was not earned by practice alone. The same applies wherever he appears, in Chapters 3, 21 and 23.
+
 **Rule 1 of the confidence game: the actions of confidence come first, and the feelings of confidence follow later.**
 
 He adds a clarification for readers whose minds are already protesting. He is not asking you to fake anything, or to grit your teeth and put up with bad feelings. The book is about being true to yourself and handling fear in ways that make life better. The rule is easy to say and hard to live by, because practice takes effort and the mind produces reasons not to bother (too hard, too busy, too tired, not in the mood, no discipline, no talent). Those thoughts are normal, and later chapters teach a way to take the power out of them.
@@ -349,6 +353,8 @@ Most people answer true to most of them, because self-improvement books and prog
 
 The third belief matters most here. In 2009 the Canadian psychologists Joanne Wood and John Lee (University of Waterloo) and Elaine Perunovic (University of New Brunswick) published a study in *Psychological Science* that made headlines. **People with low self-esteem felt worse after repeating positive statements about themselves.** Telling herself that she was lovable, a participant with low self-esteem would hear her mind answer that she was not, followed by a list of the reasons. When such participants were told that it was all right to have negative thoughts about themselves, their mood went up.
 
+> **Later research.** This finding is less certain than it looked. The [original study](https://pubmed.ncbi.nlm.nih.gov/19493324/) did find that people with low self-esteem felt worse after repeating "I'm a lovable person". But when two psychologists [ran it again in 2020](https://contextualscience.org/publications/flynn_bordieri_2020), in two studies, the statement made no difference to mood or self-esteem, whether people's self-esteem was high or low. So the harm may not be real, though the new studies give no sign that affirmations help either.
+
 Harris confesses that he once believed all three myths. The general lesson, which he borrows from a line credited to Mark Twain, is that we are harmed less by what we don't know than by what we are sure of and have wrong. So he turns to four beliefs about fear.
 
 ## Myth 1: Fear is a sign of weakness
@@ -417,6 +423,8 @@ Thoughts (cognitions, in the jargon) are words and pictures inside the head. How
 
 The mind evolved to be this way. Our species, by Harris's account, appeared about 100,000 years ago, needing food, water, shelter and sex. None of those is any use to the dead, so the mind's first job was to stop you being killed. It did that by scanning constantly for anything that could hurt you: bears, wolves, avalanches, rival tribes, jealous neighbours. A cheerful early human who noticed only the good things was eaten or murdered before having children. We are descended from the ones who were always on the lookout and expected the worst.
 
+> **Later research.** Our species is about three times as old as this. In 2017 researchers [dated remains of *Homo sapiens*](https://pubmed.ncbi.nlm.nih.gov/28593967/) from Jebel Irhoud in Morocco to roughly 300,000 years ago, and even before that the usual figure was about 200,000. The argument about cautious ancestors does not depend on the date.
+
 So doubts, worries and fears of failure are not signs of a weak or faulty mind but a by-product of evolution. That is why someone who practises positive thinking every day will still have negative thoughts. You can learn to think somewhat more positively, but the negative thoughts will keep coming.
 
 ## Old pathways do not disappear
@@ -450,6 +458,8 @@ Harris has asked thousands of people, among them doctors, police officers, chief
 
 People are usually told to do one of three things with such thoughts: dispute them and look for evidence against them; replace them with positive ones; or distract themselves. You have probably tried all three and found that they take a lot of effort, that new negative thoughts soon arrive, and that in a real challenge they hardly help. (For some people, as the 2009 study showed, positive thinking makes things worse.) Ignoring the thoughts, gritting your teeth and pushing them away do no better in the long run.
 
+> **Fact check.** This undersells the older approach. Examining and disputing negative thoughts is a central part of cognitive behavioural therapy (CBT), and a [review of 41 trials](https://pubmed.ncbi.nlm.nih.gov/29451967/) with 2,843 patients found CBT moderately better than a placebo for anxiety and related disorders. Those trials test whole courses of treatment, which often include facing the fear as well, so they do not show how much the disputing adds by itself. If questioning a thought helps you, there is no need to give it up.
+
 ## Are negative thoughts really a problem?
 
 We are taught from childhood that they are: that winners think positively, that negative thinking holds you back, even that it can make bad things come true. Harris tests two of these beliefs.
@@ -459,6 +469,8 @@ We are taught from childhood that they are: that winners think positively, that 
 **Do thoughts control actions?** If they did, humanity would be in trouble. Everyone has thought of hurting, shouting at or leaving someone they love, and mostly has not done it. Everyone has thought of quitting and carried on. Thoughts influence what we do, but they do not control it, and their influence can be reduced without getting rid of them.
 
 ACT has been shown to help people with depression, schizophrenia, addiction and anxiety disorders build rich lives, and to reduce stress and raise performance in business and sport. Yet it makes no attempt to reduce, challenge, remove or change negative thoughts, because it starts from the assumption that **negative thoughts are not in themselves a problem**.
+
+> **Later research.** The evidence for ACT has grown, and it supports the claim that ACT helps, though not that it beats the main alternative. A [2020 overview](https://contextualscience.org/publications/empirical_status_acceptance_commitment_therapy_review_metaanalyses) of 20 meta-analyses, covering 12,477 people, found that it worked for every condition examined, including anxiety, depression and substance use, and usually did better than other treatments, but not better than CBT. An [earlier review](https://pubmed.ncbi.nlm.nih.gov/25547522/) of 39 trials also found no significant difference between ACT and established treatments. Both are reasonable choices.
 
 ## Fusion and defusion
 
@@ -570,6 +582,8 @@ The mind never runs out of things to say. This chapter treats it as a radio that
 
 On 30 October 1938, CBS Radio broadcast Orson Welles's dramatisation of H. G. Wells's novel about a Martian invasion. The first two-thirds sounded like live news bulletins. Listeners who had missed the beginning believed them. The *New York Times* reported more than twenty families in one Newark block running from their homes with wet towels over their faces, families in New York fleeing to the parks, and thousands of calls to police, newspapers and radio stations.
 
+> **Fact check.** The mass panic is largely a legend. Two media scholars [went back to the evidence](https://slate.com/culture/2013/10/orson-welles-war-of-the-worlds-panic-myth-the-infamous-radio-broadcast-did-not-cause-a-nationwide-hysteria.html) and found that only 2 per cent of the 5,000 households telephoned that night by a ratings service were listening to the play, and none said that they were hearing news. They argue that newspapers, which were losing advertising to radio, exaggerated scattered reports of fright. The comparison with words in the head still works as an image, but not as history.
+
 The same words came out of every set. Those who knew it was a play had no problem with them; those who took them literally were terrified. Words in the head work in the same way. The trouble comes not from the words but from how we respond to them: fuse with them and they cause difficulties, defuse and they don't.
 
 ## Radio Triple F
@@ -663,7 +677,11 @@ In 2003 the American Psychological Association had the claims investigated by a 
 - prejudice and discrimination;
 - self-deception, and defensiveness when given honest feedback.
 
+> **Fact check.** The [review itself](https://pubmed.ncbi.nlm.nih.gov/26151640/) was less one-sided than this. It found little sign that high self-esteem causes better school or job performance or makes people more likeable, as Harris says. But it also concluded that high self-esteem probably does make people happier, and that it helps them to persist after failure, which matters for the subject of this book. The body that commissioned it was the [American Psychological Society](https://ssir.org/articles/entry/rethinking_self_esteem), a different organisation from the American Psychological Association.
+
 Add the 2009 study from Chapter 3, in which people with low self-esteem felt worse after repeating positive statements about themselves, and the case for boosting self-esteem looks poor.
+
+> **Later research.** The case against self-esteem is weaker now. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/35357851/) of the much larger body of research since then concluded that high self-esteem does bring benefits in relationships, school, work and mental and physical health, even after allowing for how well people were doing to begin with. The effects are small, and the reviewers stress that self-esteem is not the same as narcissism. As the note in Chapter 3 says, the 2009 study was not confirmed when it was repeated. None of this counts against self-acceptance, but the two need not be rivals.
 
 ## Self-acceptance
 
@@ -683,6 +701,8 @@ Your mind has been judging you since early childhood and will not stop. You can 
 A biography of Mandela is not Mandela. It is words and pictures and, however accurate, falls far short of the living man. (Which would you choose, to read about your hero or to meet them?) The description of you in your mind is also a biography, whether it glows or scathes, and it is not you. Harris's own mind tells him on some days that he is a wonderful father, husband and speaker and a decent writer, and on others that he is hopeless at all of it. The trick is not to get attached to either version. Both are stories.
 
 What counts is what you do, what you stand for and how you behave. Think of your funeral. Would you like people to say that you were there for them, supported and encouraged them, or that you had a very high opinion of yourself? Harris adds a remark by a writer named in the book as Margaret Fontey: take your work seriously, and never yourself.
+
+> **Fact check.** "Margaret Fontey" is Margot Fonteyn, the English ballerina. The remark comes from her [1975 autobiography](https://www.csmonitor.com/2000/0503/p23s3.html), where she calls taking one's work seriously imperative and taking oneself seriously disastrous.
 
 ## Stop judging other people too
 
@@ -783,6 +803,8 @@ This ancient practice, found in many religions, in yoga, in tai chi and in marti
 
 If you normally breathe fast and shallowly, this may feel odd for the first couple of weeks. A few people feel anxious or dizzy at first. Harris encourages them to persist, says they will not pass out, and says it usually goes within a week or two.
 
+> **Later research.** Unpleasant effects are more common than this suggests, and pushing on is not always the right answer. In a [US survey](https://pubmed.ncbi.nlm.nih.gov/34074221/) of 434 people who had tried meditation, about a third reported some unwanted effect when asked in general terms, most often anxiety, and about one in ten had an effect that lasted a month or more. People with a hard childhood were at greater risk. Most of those affected were still glad that they had meditated. If the practice keeps making you feel worse, it is sensible to stop or to get help from someone trained.
+
 Lasting even ten seconds before you are hooked is good for a beginner, and most people are shocked by how hard it is. It does not matter how many hundreds of times you are hooked. Each return to the breath builds the ability to sustain your focus, which is what fails when you are learning something difficult, racing a deadline or meeting someone awkward.
 
 Variations to try:
@@ -867,6 +889,8 @@ One point is essential: **the thoughts do not make the smog; fusion with them do
 
 Everyone worries, and all the clients so far did: Raj about losing money, Seb about whether he could satisfy his wife and whether she would leave, Sarah about auditions, Cleo and Claire about being rejected or drying up. All of them came to worry much less, but Harris never told them to stop worrying. He thinks it is some of the most useless advice there is. If they could have stopped, they would have. And research shows that pushing worries away, or distracting yourself from them, gives brief relief and then a **rebound effect**: the thoughts return more often and more strongly. Instead:
 
+> **Later research.** The rebound is real in the laboratory, but it may not be the whole story. A [2020 analysis](https://pubmed.ncbi.nlm.nih.gov/32286932/) of 31 studies confirmed that a thought people have been told to suppress tends to come back more afterwards. But in a [2023 experiment](https://pubmed.ncbi.nlm.nih.gov/37729415/), 120 adults trained for three days to stop specific thoughts as soon as a reminder appeared. Their fears did not rebound: they became less vivid, and the people reported less anxiety and depression. It is one fairly small study of a trained skill, so it does not show that simply telling yourself not to worry works.
+
 1. **Be clear what worrying is.** Thinking of bad things that might happen is not worrying; everyone does that. Worrying is *fusing* with those thoughts, holding on to them and replaying them.
 2. **Count the cost.** The greatest is that you miss your life: the conversation, the meal, the game. Worry damages performance (fear and anxiety do not), wastes time, spoils sleep and puts off decisions.
 3. **Unhook from the reasons to worry.** One is "I've always been a worrier; I can't help it". Harris asks where that story leaves you, and suggests letting your mind say that change is impossible while you try anyway. The other is "worrying helps me prepare". Worrying is like riding a rickety old bicycle from Sydney to Melbourne: it may get you there, but slowly and in a bad state, when you could have taken a plane. Worry usually hinders action, feeds procrastination, saps motivation and makes for poor decisions. Replace it with planning. What can I do about this? What action might make a difference? Where can I get help? What is the worst that could happen, and how would I cope with it? If you can act, act. If you cannot, make room for the discomfort, defuse, and do something meaningful now.
@@ -878,6 +902,8 @@ Everyone worries, and all the clients so far did: Raj about losing money, Seb ab
 Now apply this to the Confidence Cycle (practise, apply, assess, modify). Choose the area of life in which confidence would make the most difference to you, and work out which skills you need. In sport it might be a serve or a swing; in business, presentations, interviews or a sales pitch; in company, telling stories, asking open questions or sharing more of yourself; in painting, mixing colours or perspective; in parenting, giving positive feedback, being assertive or getting down to the children's level. Complete the sentence: *If I want to get good at …, then I'll need to practise …*
 
 Your mind may object that it isn't fair, because some people are naturally talented. That is true, and even small children differ. But does holding on to that thought help you improve, or only make you resentful? Harris envies the novelist Iain Banks, who writes a book a year in three months. The envy does not go away, but he unhooks from the "it's not fair" story. He also remembers that people who look naturally gifted have usually practised a great deal more than we have. Tiger Woods began golf at two and Mozart the keyboard at four. The life and soul of the party was born unable to speak, and learned conversation by doing a lot of it.
+
+> **Later research.** Practice matters, but it explains less of the gap between people than this suggests. A [2014 meta-analysis](https://pubmed.ncbi.nlm.nih.gov/24986855/) found that differences in deliberate practice accounted for about a quarter of the differences in performance in games, and about a fifth in music and in sport. The rest comes from other things, which the figures do not identify. Harris's advice stands, since practice is the part you can change.
 
 ## Why practise mindfully
 
@@ -1051,6 +1077,8 @@ The last chapter of Part Three turns values into a plan. Values are the glue tha
 
 *Tiktaalik* is a fish about 375 million years old, with scales and fins but a flat, toothed head like a crocodile's: an intermediate stage between fish and reptiles. Neil Shubin and his colleagues found it in the Canadian Arctic after four expeditions over six years, and it made headlines in April 2006.
 
+> **Fact check.** *Tiktaalik* stands between fish and the first [four-limbed animals](https://evolution.berkeley.edu/what-has-the-head-of-a-crocodile-and-the-gills-of-a-fish/), or tetrapods, which came long before there were reptiles. It may not be a direct ancestor either. In 2010 [footprints of four-limbed animals](https://pubmed.ncbi.nlm.nih.gov/20054388/) were reported from Poland that are about 10 million years older than the oldest known fossils of *Tiktaalik*'s group. Shubin's years of patient searching are not in doubt.
+
 Harris is more interested in how Shubin started, as he tells it in *Your Inner Fish*. On his first expedition, in the Arizona desert, he was looking for tiny fossils. Every day he came back with nothing while the others came back with bags full. After several weeks he began to go out with the team's leader, Chuck Schaff, who was generous with his advice: look for something different, something with a different texture, shape or gleam from rock. They would look at the same patch of ground. Schaff saw teeth, jaws and bits of skull, and Shubin saw sand. It was embarrassing, and it went on for many weeks. Then one day a tooth glinted in the sun, and suddenly there was bone everywhere he looked. He had trained his eyes, and he never came back empty-handed again.
 
 ## What the glue does
@@ -1128,6 +1156,8 @@ Why does fear so often grow, in spite of all we do to reduce it? Because what we
 
 At nineteen Albert Ellis, later one of the most influential psychologists of the twentieth century, was terrified of being rejected by women. So every day for a month he went to the New York Botanical Garden and made himself talk to every attractive woman he met. He asked more than a hundred for a date, and not one accepted. He counted it a great success, because the fear had lost its power: it was only an unpleasant feeling, and it could not stop him. (Harris hesitated over the story, since many women dislike being bothered like this. He offers it as a dramatic example of overcoming a fear, and does not recommend the behaviour.)
 
+> **Fact check.** The Albert Ellis Institute [tells it a little differently](https://albertellis.org/2015/02/bronx-tale/). He approached 130 women, about 30 walked away at once, and he talked with the other 100. One of them did agree to a date, but she never turned up. The lesson he drew is the same.
+
 ## Afraid of a sheep
 
 Imagine growing up in a community where everybody believes that sheep are the deadliest animals on earth, with razor-sharp teeth and a taste for human flesh, able to leap over a house. Out walking one day, you see one staring at you over a little fence. You would be terrified. That is how we have been taught to see fear: as bad, weak, unnatural and an obstacle that has to be removed. We believe it because the teaching starts early and because fear is unpleasant. So we fear our fear and grow anxious about our anxiety, and a vicious cycle begins.
@@ -1163,6 +1193,8 @@ The biggest cost is **the fear trap**: the harder you try to get rid of fear, th
 
 After a bad fall, most riders are afraid to get back on. The sooner they do, the sooner confidence returns; the longer they wait, the bigger the fear. Psychologists call the remedy **exposure**: staying in contact with what you fear until you get used to it. Harris says that it does more to change behaviour than any other tool known.
 
+> **Later research.** Exposure remains one of the best-supported treatments for anxiety, but the idea that you simply stay until you get used to it has been questioned. A [2014 paper](https://pubmed.ncbi.nlm.nih.gov/24864005/) by leading researchers argues that what matters is learning something new, that the disaster you expect does not happen, and that this lesson competes with the old fear without erasing it. They suggest testing a specific prediction, varying the situations and dropping the props that make you feel safe. They also note that many people do not benefit, or find that the fear returns.
+
 In **graded exposure** it is done step by step. Someone with a spider phobia looks first at pictures, then videos, then realistic toys, then dead spiders in cases, then live ones in jars, and may eventually hold one. It is the opposite of avoidance.
 
 What if the thing you fear is not a horse or a spider but a *feeling*? Then the same applies. As long as you organise your life around avoiding it, you will never get over your fear of it. Experiential avoidance is an amplifier: it makes fear bigger, so we avoid harder, so it grows again.
@@ -1190,6 +1222,8 @@ Suppose you did the same with fear: let go of all the thoughts about how awful i
 ## Anxiety does not spoil performance
 
 Many clients object that high anxiety harms performance and so has to be brought down. Plenty of business, sports and self-help books say the same, and the research does not support them. In 1988 the psychologists A. R. Rich and D. K. Woolever showed that people sitting academic tests mostly have similar levels of anxiety. What decides how well they do is their capacity for **task-focused attention**. Those who can engage with the exam, instead of being distracted by their own thoughts and feelings, do well however anxious they are. Studies of athletes and of sexual performance found the same.
+
+> **Fact check.** The wider evidence does not support "however anxious they are". A [review of 238 studies](https://pubmed.ncbi.nlm.nih.gov/29156362/) found that people with more test anxiety do somewhat worse in tests, entrance exams and grades. In sport, a [review of 48 results](https://pubmed.ncbi.nlm.nih.gov/12846532/) found that worry goes with slightly poorer performance, and that feeling confident goes with better performance. The links are small to moderate and do not prove that anxiety is the cause, so nervous people can still do well. One of the [sports studies](https://pubmed.ncbi.nlm.nih.gov/8114178/) that Harris cites does support his broader point: the better gymnasts were as anxious as the others, but saw their worry as more of a help.
 
 So if you unhook from unhelpful thoughts, make room for unpleasant feelings and engage in the task, you will perform well regardless of anxiety. The energy you used to spend fighting fear becomes available for the task.
 
@@ -1280,6 +1314,8 @@ Sometimes there is nothing to channel it into. On a first date in a quiet restau
 
 Harris gives talks to audiences of between half a dozen and several thousand. After so much practice he usually feels confident. With a new topic or a new workshop he does not, and does not expect to until he has given it many times. He *acts* with confidence all the same: he gets up and engages in the task. And whether he feels confident or not, **he always feels fear**, because a challenge sets off fight-or-flight in everyone (Rule 2 again). Before he starts, he makes room for it, takes a deep breath and tells himself to put the energy into action. The fear has not gone. It has become something useful, which revs him up and improves the talk. With practice you may find that you have stopped saying "fear" and started saying "pumped".
 
+> **Later research.** This idea has since been tested, and it holds up, though the gain is small. In [experiments published in 2014](https://pubmed.ncbi.nlm.nih.gov/24364682/), people who told themselves "I am excited" before singing karaoke, giving a speech or doing maths performed better than those who tried to calm down. A [2024 analysis](https://pubmed.ncbi.nlm.nih.gov/38575696/) of 44 results from randomised trials found a small improvement when people were taught to see stress as useful, with a hint that it helps more in public performances than in written tests.
+
 **Rule 8 of the confidence game: allow your fear, befriend it and channel it, instead of fighting it.**
 
 ## In practice
@@ -1316,6 +1352,8 @@ But values are not enough for confidence or performance, just as a compass does 
 4. **A meaningful direction brings discomfort.** Fear, self-doubt and anxiety, and physical pain in sport, come with it, so learn to make room for them.
 5. **When the going gets tough, get mindful.** You cannot stop difficult thoughts and feelings, but you can stop fighting them and put your attention on the task. If Simpson had fused with his hopelessness, he would have died.
 6. **Commitment does not mean never giving up.** It means that when you do give up or go off track, you pick yourself up and get back on. Confucius saw the glory not in never falling but in rising every time.
+
+> **Fact check.** Several of the book's quotations are credited to the wrong people. The line about twenty years from now is [not by Mark Twain](https://quoteinvestigator.com/2011/09/29/you-did/): it first appeared in 1990, in a book by H. Jackson Brown Jr., who credited his mother. The one about rising every time we fall was [written by Oliver Goldsmith](https://quoteinvestigator.com/2014/05/27/rising/) in the 1760s, not by Confucius. No good source has been found for [Mandela's line](https://quoteinvestigator.com/2016/01/05/done/) about the impossible in Chapter 5, or for [Churchill's](https://quoteinvestigator.com/2013/09/03/success-final/) in Chapter 23, whose earliest known match is a 1938 beer advertisement.
 
 ## Five steps to your own daring adventure
 
@@ -1495,6 +1533,8 @@ If you leave your comfort zone often enough, you will fail, and it will hurt. Th
 
 At sixteen Michael Jordan failed to get into his high school basketball team. He practised hard and made it the following year. As Chapter 7 told, he counts his missed shots and lost games by the hundreds and thousands and gives them as the reason he succeeds. Thomas Watson of IBM, Winston Churchill and the philosopher John Dewey all said something similar: failure is part of the route to success, and a teacher.
 
+> **Fact check.** Jordan was not cut in the way the story suggests. [People at his school say](https://www.nbcmiami.com/news/sports/turns-out-michael-jordan-wasnt-cut-from-high-school-team/2051392/) that most pupils of his age played in the junior team, and that is where he was placed, as its best player. The one place for his year in the senior team went to a much taller boy, because the coach needed height. He joined the senior team the next year. It was a real disappointment, but not a verdict that he was no good.
+
 It is easy to agree and hard to live by, because failure drops you into the reality gap, and for most people that hurts as much as a physical injury. To avoid the pain we quit, or never start, and do something easier. There is relief for a moment. Then the mind attacks us for quitting, or the heaviness and stagnation of the comfort zone sets in.
 
 ## Three ways to see failure differently
@@ -1507,6 +1547,8 @@ It is easy to agree and hard to live by, because failure drops you into the real
 - Steven Spielberg was turned down three times by the University of Southern California's film school because of his grades.
 - Bill Gates and Paul Allen's first business, Traf-O-Data, which analysed traffic, was a flop.
 - Abraham Lincoln lost his first election to the Illinois House, then opened a shop that failed within months.
+
+> **Fact check.** The Einstein example needs its context. He did fail to get in, but he sat the examination at sixteen, [two years below the normal age](https://arxiv.org/pdf/1205.4335), and did very well in mathematics and science. Languages and history let him down. He was told to finish school first, and entered the following year.
 
 Quotations help as well. Harris's favourites are for writers. Peter Carey says that writing means being prepared to be stupid and make mistakes, and Hemingway was ruder still about first drafts. When his mind tells him that everything he writes is terrible, Harris uses them to give himself permission to write rubbish, since it is only a draft and will get better.
 
@@ -1528,6 +1570,8 @@ You can get a donkey to carry a load with a stick or with a carrot. Both work. R
 4. **Appreciate what worked.** However badly it went, something was all right. What was better than last time, even slightly? What was reasonable? What went well? Where did you take a risk or try something new? Unhooking from criticism is not enough; you have to notice actively what went right. That is how good coaches work: first what went well, then, respectfully and without judging, what went wrong and what can be learned from it. Poor coaches talk only about the mistakes, harshly.
 5. **Find something useful.** What can you learn? What could you do differently next time? If nothing else, you have practised defusion and expansion. The aim is not to play down the pain but to give it dignity by getting something good out of it.
 6. **Take a stand.** What do you want to stand for in the face of this gap: persistence, learning, courage, creativity? What would you have to do now to look back in ten years with pride in how you responded? Do that, mindfully. When you flag, remind yourself firmly and kindly of what has to be done and why it matters. Joe Simpson called this **the voice**: through all his despair it told him to get up, keep moving and not stop. Anyone can cultivate a voice like that, which is firm and also kind.
+
+> **Later research.** Research since the book supports the third step, being kind to yourself. In [four experiments published in 2012](https://pubmed.ncbi.nlm.nih.gov/22645164/), people led to treat a failure or a weakness with self-compassion became more motivated to improve, and in one of them spent longer studying for a second test after failing the first. A [2019 analysis](https://contextualscience.org/publications/ferrari_hunt_harrysunker_abbott_beath_einstein_2019) of 27 randomised trials found that training in self-compassion improved a range of measures of wellbeing. So kindness to yourself does not seem to make you slack.
 
 **Rule 9 of the confidence game: failure hurts, and if you are willing to learn from it, it teaches wonderfully.**
 

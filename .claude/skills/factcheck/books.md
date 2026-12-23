@@ -70,3 +70,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `money/your-money-or-your-life` | 23 December 2026 | 20 |
 | `money/the-art-of-spending-money` | 23 December 2026 | 21 |
 | `habits/tiny-habits` | 23 December 2026 | 20 |
+| `psychology/the-confidence-gap` | 23 December 2026 | 22 |
