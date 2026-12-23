@@ -7,7 +7,7 @@ summary: How to build habits by making them tiny, attaching them to routines you
 
 # The book in brief
 
-*BJ Fogg, Tiny Habits: The Small Changes That Change Everything (2019). A chapter-by-chapter summary of the whole book, from the Introduction to the appendices. Examples marked "Original example" are written for this note; everything else is from the book.*
+*BJ Fogg, Tiny Habits: The Small Changes That Change Everything (2019). A chapter-by-chapter summary of the whole book, from the Introduction to the appendices. Examples marked "Original example" are written for this note; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and Chapters 2 to 8. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Most people know what they would like to change and still do not do it, and then they conclude that they are lazy or weak. Fogg, a behaviour scientist at Stanford, thinks they have been given bad instructions. They are told to find more motivation, use willpower, set big goals and repeat the behaviour for a magic number of days. His research and experience say that none of this is how habits form.
 
@@ -73,6 +73,8 @@ He admits this does not come naturally to everybody. Blaming yourself is a habit
 
 Several popular tools are deliberately missing from his method: willpower, accountability arrangements, promised rewards, and any magic number of days after which a habit is formed. Fogg says they do not match how habits really form, so they work unreliably and tend to make people feel bad. The method he does offer has been tested, he says, on more than 40,000 people whom he coached personally while collecting data week by week. He suggests treating your own behaviour as a science experiment, in which curiosity is a requirement and not a bonus.
 
+> **Fact check.** Two of the tools he drops have good evidence behind them. A [2016 review](https://pubmed.ncbi.nlm.nih.gov/26479070/) of 138 experiments, with nearly 20,000 people, found that keeping track of progress helped people reach their goals. It helped more when the results were written down, or reported to others, which is much of what accountability means. A [2015 review](https://pubmed.ncbi.nlm.nih.gov/25843244/) of 34 trials found that paying people to stop smoking, eat better or move more also worked, though the effect faded beyond three months after the payments stopped. So promised rewards are weak at making a change last, as Fogg says, but neither tool is useless.
+
 ## Where the method came from
 
 **Behavior Design** is Fogg's name for his whole system: a set of models for thinking clearly about behaviour and a set of methods for designing it. It was first used by innovators to make products; one of his former students went on to co-found Instagram. Later he turned it on himself. Some silly experiments succeeded, such as two push-ups every time he used the toilet. Some sensible ones failed, such as an orange with lunch each day. Each time something failed he went back to his models, worked out why, and tried again.
@@ -122,6 +124,8 @@ Linda credits the habit with saving her life. It gave her one success at the sta
 
 Fogg allows variations. You can use a slightly different phrase, or say it to the bathroom mirror. Pause for two or three seconds afterwards so it sinks in. Say it even on mornings when you do not believe it. When it feels false, add the word "somehow" to the end, or let your voice turn it into a question. He finds that this opens the door slightly to a decent day. The habit also trains what he considers the most important skill in changing behaviour: feeling successful.
 
+> **Fact check.** The evidence on cheerful phrases is mixed, and the advice to soften the words when they feel false is sensible. In [two experiments in 2009](https://pubmed.ncbi.nlm.nih.gov/19493324/), people with low self-esteem felt worse after repeating "I'm a lovable person", while people with high self-esteem felt a little better. When [other researchers repeated the work](https://contextualscience.org/publications/flynn_bordieri_2020) in 2020 with about 460 people in two studies, the phrase made no difference in either direction. Neither tested the Maui Habit itself. If the phrase lifts you, keep it. If it does not, that is no failing of yours.
+
 ## The anatomy of a tiny habit
 
 Every habit in the book has the same three parts, which Fogg shortens to **A, B, C**.
@@ -141,6 +145,8 @@ Fogg calls someone who practises the method a **Habiteer**, and the right mindse
 1. **The flossing habit.** Find a floss you like, trying several if you need to. Put it on the counter beside your toothbrush. When you set the toothbrush down, pick up the floss and tear some off. Floss one tooth. Smile at yourself in the mirror and feel good about building a habit. You may floss more teeth on any day, but count those as extra credit. The purpose is to make flossing automatic; its size does not matter yet.
 2. **Daily chocolate.** Buy some dark chocolate that you believe is healthy. Eat a small piece each morning after your coffee has brewed or after you take your last vitamin, and enjoy it. This habit is meant to stay small. Fogg compares it to a bonsai tree.
 3. **A reminder on the mirror.** Write on a slip of paper that you change best by feeling good and not by feeling bad. Tape it where you will see it often, read it, and notice how it proves true for you and for the people around you. If you keep only one idea from the book, he wants it to be this one.
+
+> **Later research.** On the flossing habit, the order Fogg chose has some support. In a [small study of 50 people](https://pubmed.ncbi.nlm.nih.gov/22989272/), those told to floss after brushing tended to have stronger habits eight months later than those told to floss before. The benefit of floss itself is less certain than dentists' advice suggests. A [2019 review of 35 trials](https://pubmed.ncbi.nlm.nih.gov/30968949/) found weak evidence that adding floss to brushing may reduce inflamed gums, and no trial had tested whether it prevents decay between the teeth. Small brushes made for the gaps may work better than floss.
 
 ## In practice
 
@@ -273,6 +279,8 @@ At this point most people either go back indoors and put it off, or work themsel
 | **Action** | The behaviour carries a benefit or a punishment | Paying taxes, because there are penalties for not paying |
 | **Context** | Your surroundings push you | A lively charity auction, with drinks and an energetic auctioneer, makes you overpay for a simple painting |
 
+> **Fact check.** The division Fogg finds of little use, between doing something for its own sake and doing it for a result, does seem to matter in practice. A [review of 66 studies](https://pubmed.ncbi.nlm.nih.gov/22726453/) of exercise found that people who enjoyed it for itself were more likely to still be doing it in the long run, while valuing its benefits did more to get them started. Most of the studies only observed people, so they cannot prove the cause. The finding suits his own advice to choose behaviours you already want to do.
+
 Several motivations can act on you at once, pushing you above or below the Action Line.
 
 - **Competing motivations** drive you towards *different* behaviours. Sandra and Adrian wanted to rest in their clean house, and also wanted to finish the yard.
@@ -287,11 +295,15 @@ A surge of motivation lets you do something very hard, once: quit a job, throw o
 
 The pattern is everywhere. Almost a hundred million people a year sign up for online courses, and most studies find that fewer than 10 percent finish, even when they have paid. The shoulder massager and the vegetable juicer end up in a cupboard. In each case we overestimated our future motivation.
 
+> **Fact check.** Most people do drop out of free online courses, but people who pay do much better, and the figure of a hundred million a year is too high. In [six years of courses from Harvard and MIT](https://webs.um.es/jruiperez/papers/journals/2019_Science_MOOCPivot_postprint.pdf), only about 3 percent of everyone who joined in 2017-18 finished. Among those who had paid for a certificate, 46 percent did, and in the four years before it was between 44 and 56 percent. As for the hundred million, the big open course sites had [101 million learners in all](https://monitor.icef.com/2019/01/the-year-in-moocs-increased-revenue-and-more-degrees/) by the end of 2018, counted since they began and not in one year.
+
 We keep falling for it because we start with an emotion (desire, excitement, fear) and the brain then quickly invents good reasons to act. That was useful when the emotion was fear and the cause was a lion. Only somebody like Mr. Spock would stop to reflect that his love of fresh juice will probably fade once he has to clean the machine.
 
 ## Trap 3: motivation fluctuates
 
 Motivation also changes on a small scale, from day to day and minute to minute. Hardly anyone wants a Santa hat on December 26, which is why shops sell them cheaply that week. Willpower falls from morning to evening, complicated decisions get harder late in the day, and the wish to improve yourself can vanish on a Friday night. Weight Watchers' chief executive at the time, David Kirchhoff, told Fogg how seasonal their business was: sign-ups rose sharply in January and again after Labor Day, and efforts collapsed in early November, when the holiday meals came into view.
+
+> **Later research.** The idea that willpower runs down as you use it has not held up well. In a [2021 test by 36 laboratories](https://pubmed.ncbi.nlm.nih.gov/34520296/), with 3,531 people, using self-control on one task made almost no difference to the next. The claim that decisions get worse as the day's choices pile up is also in doubt: a [2025 study](https://pubmed.ncbi.nlm.nih.gov/40011733/) of staff on a national medical advice line found no sign of it, though its authors do not rule out weaker effects elsewhere. You may well be tired or less keen in the evening, which is reason enough to plan for it, but it is not a fixed law.
 
 Other shifts cannot be predicted. A teenager who begged for concert tickets no longer wants to go, because her best friend has cancelled. A big lunch at 12:15 removes your interest in the pizza that appears at 1:30.
 
@@ -415,6 +427,8 @@ In 2009 Mike Krieger, fresh out of one of Fogg's Stanford classes, and Kevin Sys
 ## The myth of going big or going home
 
 If simplicity works so well, why is it so rare? Because we admire the dramatic: the athlete who trained twelve hours a day from the age of three, or the executive who sold everything and moved to Italy. We hear these stories because they are exceptions. Bold moves are sometimes necessary, but for most changes they work less well than small quiet ones. A big behaviour often hurts, and people do not go on doing painful things for long. Most of us have never learned to think tiny, so when we do break a task into steps, the steps are still too large.
+
+> **Fact check.** Small steps are a good way to begin, but ambitious goals are not the mistake this section suggests. A [2017 review of 141 papers](https://pubmed.ncbi.nlm.nih.gov/29189034/), covering more than 16,000 people, found that setting a goal gave a modest boost to changing behaviour, and that it worked especially well when the goal was difficult, was made public or was shared with a group. The two ideas can be combined: a large aim, and a daily action small enough to keep up.
 
 **Sarika**, a project manager in Bangalore who lives with bipolar disorder, knew the result as a **burst and bust cycle**. Her doctors said she could manage her symptoms with meditation, exercise and therapy in place of medication whose side effects she hated, provided that she kept a steady routine. The routine would also be a gauge. If she felt like ignoring the watering jug beside her jade plant, that was an early sign that something was wrong. But nothing in her life was routine. She cleaned the kitchen only when it became unbearable. She did her thirty minutes of knee exercises only when the pain drove her to it, found them more painful because she had skipped them, and stopped again for days.
 
@@ -565,6 +579,8 @@ He tested it straight away with a routine nobody forgets: two push-ups after eac
 
 An Anchor avoids the weaknesses of the other two kinds. You do not have to remember, you are not buried in alerts, and you can keep adding habits as long as each one has an existing habit to follow.
 
+> **Later research.** Tying a habit to a routine works, but a fixed time of day may work just as well. In a [2021 trial](https://pubmed.ncbi.nlm.nih.gov/33405284/), 192 adults attached a small eating habit either to something they already did or to a set time, and reported on it for 84 days. Both groups built the habit equally well, and what counted was how often they carried out the plan. There is support for Fogg's doubts about alerts. In a [four-week study](https://doi.org/10.1145/2702123.2702230) of phone apps, reminders helped people repeat the behaviour but got in the way of its becoming automatic, while cues from events helped.
+
 ## The Tiny Habits recipe
 
 The format is always the same:
@@ -586,6 +602,8 @@ An Anchor has to be **reliable**. Fogg's earlier research found that most people
 - **Morning:** feet touching the floor, sitting up in bed, turning off the alarm, using the toilet, flushing, turning on the shower, brushing teeth or hair, making the bed, tying your shoes, starting the coffee maker, pouring the coffee, loading your dish, feeding the dog, starting the car.
 - **Midday or any time:** hearing the phone ring, hanging up, finishing a cup of coffee, emptying the inbox, using the bathroom.
 - **Evening:** coming in the door, hanging up keys or the dog's lead, putting down a bag, sitting down to eat, starting the dishwasher, turning off the television, putting your head on the pillow.
+
+> **Later research.** There is some evidence for starting in the morning. In a [2017 experiment](https://pubmed.ncbi.nlm.nih.gov/28650196/), 48 students did a daily stretch either on waking or before bed. By the researchers' estimate, it became automatic after about 106 days in the morning group and 154 days in the evening group. The study was small, but a [2024 review](https://pubmed.ncbi.nlm.nih.gov/39685110/) of 20 studies also found that morning habits were generally stronger.
 
 An Anchor also has to be **precise**. "After dinner" and "whenever I feel stressed" are too vague. That is why he speaks of an Anchor *Moment*.
 
@@ -680,9 +698,13 @@ When a baby takes her first steps, parents all over the world cheer. The cheerin
 
 Behind all of these is **dopamine**, a chemical messenger that drives the brain's reward system and helps it record which behaviour led to the good feeling. The brain constantly predicts what will happen next. When something turns out differently from the prediction, neuroscientists speak of a **reward prediction error**, and dopamine adjusts to store the new expectation. If a new purple pen makes your journal writing feel surprisingly smooth, your brain notes that this is something to do again. Celebrating produces such a moment on purpose.
 
+> **Fact check.** The brain does respond to rewards that differ from what it expected, but this explains celebration less neatly than the book says. A [review of the research](https://pubmed.ncbi.nlm.nih.gov/27069377/) explains that dopamine cells respond when a reward is better than predicted, and stay at their usual level when it is exactly as predicted. A celebration you plan and repeat soon stops being a surprise. The book reports no measurement of dopamine in people who celebrate, so treat this as a possible explanation and not an established one.
+
 ## Emotions, not repetition
 
 Fogg puts the chapter's claim in three words: emotions create habits. He rejects the popular idea that a habit takes a certain number of days. In his research habits often formed in a few days when a strong positive emotion went with them, and some formed at once. Nobody has to practise having a mobile phone. When you design a habit, for yourself or for others, you are designing for an emotion.
+
+> **Fact check.** Repetition matters a great deal, and most habits take weeks or months, not days. In a [well-known study](https://doi.org/10.1002/ejsp.674) of 96 volunteers, the estimated time for a daily behaviour to become as automatic as it would get ran from 18 to 254 days, and missing one day did little harm. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/39685110/) of 20 studies put the typical time at about two months, with averages of 106 to 154 days and great differences between people. Records of [millions of gym visits and hospital hand-washings](https://pubmed.ncbi.nlm.nih.gov/37068252/) showed that hand-washing took weeks and the gym took months. Fogg is right that no single number fits everyone, and partly right about feelings: in a [study of 118 people](https://pubmed.ncbi.nlm.nih.gov/30572936/), those who found flossing or taking a vitamin pleasant gained more habit from each repetition. Pleasure seems to help repetition work, not to replace it. If your habit is not automatic after a week, nothing has gone wrong.
 
 He pictures this as the **Spectrum of Automaticity**. At the left end are decisions, which need thought, such as what to wear to work. At the right end are strong habits, which need none, such as tying your shoes or taking your phone with you. A positive feeling during a behaviour, or immediately after it, moves the behaviour to the right. The first time Fogg used Uber he weighed it against a taxi. The ride delighted him, and the next time he did not consider a taxi at all. Most habits take longer than that, but the mechanism is the same.
 
@@ -691,6 +713,8 @@ The bad news is that the brain does not distinguish between good and bad habits.
 ## Why a reward is not what you think
 
 Fogg objects to the way "reward" is commonly used. If you run every day for two weeks and then treat yourself to a massage, the massage is an **incentive**. It may motivate you, but it does not wire in the habit. In behaviour science, a **reward** is an experience tied directly to the behaviour that makes it more likely to happen again, and it must come during the behaviour or milliseconds after. A film in the evening is much too late to strengthen three squats in the morning. Rewards are also personal. The smell of coffee draws your boss into the café and does nothing for your colleague.
+
+> **Later research.** The main advice is well supported, but "milliseconds" is too strict. In [five studies](https://pubmed.ncbi.nlm.nih.gov/27899467/), enjoying an activity at the time predicted who would keep up New Year's resolutions, exercise and study better than the later benefits did. People can also learn from a result that comes a few seconds late: [brain scans](https://pubmed.ncbi.nlm.nih.gov/21917799/) show that a different part of the brain, one tied to memory, then does more of the work. So celebrate promptly, but do not worry about the exact instant.
 
 Celebration meets the requirements. It is immediate, free, and available to everyone, and it teaches you to be kind to yourself. Once a habit is established you can stop celebrating it, though many people go on because they enjoy it. Fogg calls celebration habit fertiliser. Each one strengthens a particular habit, and together they enrich the soil for all the others.
 
@@ -736,6 +760,8 @@ You also have to **lower your expectations**. We do not clap for a baby's first 
 - Celebrate with a child.
 - Use your body: smile, raise your arms, or stand like Wonder Woman with your fists on your hips.
 - Imagine that you are celebrating someone you love who has just done the same thing.
+
+> **Later research.** Smiling on purpose can lift your mood. Researchers who disagreed about this ran a [joint test in 2022](https://pubmed.ncbi.nlm.nih.gov/36266452/) with 3,878 people in 19 countries. Copying a smile, or moving the face into one, made people feel happier, even when nothing else had cheered them up. The test measured feelings at that moment, and not whether a smile helps to form a habit.
 
 ## Rehearse the habit
 
@@ -813,6 +839,8 @@ Each habit grows at its own pace and to its own size. No fixed number of days, w
 **Growth Habits** become bigger versions of themselves. Three breaths turn into thirty minutes of meditation, and one clean counter into a clean kitchen. Each has a natural limit, beyond which you would strain or lose interest, and either would weaken it. Sukumar's plank stopped at five minutes.
 
 **Multiplication Habits** stay the same size but lead to others. The Maui Habit cannot grow, but it creates a good feeling that prompts people to make the bed, wash the dishes before leaving, or think of something they are grateful for.
+
+> **Later research.** One good habit does not reliably lead to others. The best evidence concerns the environment, the subject of Fogg's own example of water bottles and beach litter later in this chapter. A [2019 review](https://www.nature.com/articles/s41893-019-0263-9) of 22 studies found that taking up one green behaviour slightly raised people's *intention* to take up another, but had practically no effect on what they did. Spreading was most likely when the two behaviours were alike and when people acted because they cared. So choose each habit you want, and treat any that follow as a bonus.
 
 Most aspirations need both. Someone training for a marathon needs a walking or running habit that grows, and also habits such as drinking more water and eating vegetables, which spread into other areas of eating.
 
@@ -899,6 +927,8 @@ Here Fogg makes an exception and recommends a particular solution, which he says
 4. During the week, use it all up. Do not hold back because it looks beautiful.
 
 Each of them has lost more than 15 percent of their body weight and kept it off for years. They also sleep better and have more energy, and Fogg says it has felt easy.
+
+> **Later research.** Two people's results are not what most can expect. In a [trial of 537 adults with obesity](https://pubmed.ncbi.nlm.nih.gov/27867204/), a leaflet of ten simple eating and activity habits led to about 0.9 kg more weight loss than usual care after three months. After two years the leaflet group had kept its loss, but the usual-care group had lost a similar amount. A [smaller trial](https://pubmed.ncbi.nlm.nih.gov/29686382/) of 75 people was more hopeful: those taught to build or break habits lost about 3 kg in twelve weeks and kept it off for a year. Habits can help with weight, but usually by a modest amount.
 
 ## Skill set 5: Mindset
 
@@ -1014,6 +1044,10 @@ Most people start here. Fogg puts it last, because motivation for a Downhill Hab
 - **Option A: reduce the motivation.** Go to bed earlier so that the snooze button is less attractive, use a nicotine patch, eat well before a party, or have weekly acupuncture to need fewer painkillers. If stress at work leads to wine, meditate before leaving or play calm music on the way home. Tristan Harris, a former student of his, suggests setting your phone to shades of grey so that it is less exciting.
 - **Option B: add a demotivator.** Promise on Facebook never to drink again, or pledge $1,000 to a corrupt politician if you smoke. Fogg advises against this. It leaves the root cause alone, sets up a stressful inner battle, and often ends with failure, embarrassment and self-criticism. A note on the fridge calling you overweight is demoralising, and people do not change well by feeling bad.
 
+> **Later research.** Turning the phone grey, from option A, does seem to help. In a [study of 84 people](https://doi.org/10.1177/20501579231212062), a week in greyscale cut screen time by about 20 minutes a day, and they felt more in control. They unlocked their phones as often as before.
+
+> **Fact check.** Option B works better than Fogg allows, for those willing to try it. In a [trial in the Philippines](https://hdl.handle.net/10986/5779), smokers were offered an account whose savings they would lose if they failed a test after six months. Only 11 percent signed up, yet those offered it were 3 percentage points more likely to have quit, and the difference was still there at a year. In a [trial of 2,538 Americans](https://pubmed.ncbi.nlm.nih.gov/25970009/), 10.2 percent of those offered a plan that put their own deposit at risk quit for six months, against 6 percent with ordinary help. Plain cash rewards did better still, because far more people accepted them. Warnings that frighten people also tend to work: a [review of 127 papers](https://pubmed.ncbi.nlm.nih.gov/26501228/) found a modest effect and no sign that they backfire. None of this makes insults on the fridge a good idea.
+
 ### Step 4: scale back the change
 
 If the habit survives all of that, ask less of yourself. Part of you wants to keep the habit, and a smaller change will not alarm that part.
@@ -1022,6 +1056,8 @@ If the habit survives all of that, ask less of yourself. Part of you wants to ke
 - Do it for **less time**: thirty minutes of television, not four hours.
 - Do it **less often**: check social media once a day, not ten times.
 - Do it with **less intensity**: sip a drink slowly in place of downing shots.
+
+> **Later research.** For smoking, easing off is not clearly better than stopping at once. In a [2016 trial of 697 smokers](https://pubmed.ncbi.nlm.nih.gov/26975007/), 22 percent of those who stopped on one day were still not smoking six months later, against 15.5 percent of those who cut down over two weeks first. A [2019 review](https://pubmed.ncbi.nlm.nih.gov/31565800/) that pooled 22 trials comparing the two found no overall difference in the long run. Either is a reasonable choice, but do not cut down only because a full stop seems too hard. Neither source tested a three-day break like the one in the list.
 
 Three days without Facebook may show you that it was easier than you feared, or that it makes little difference and need not be a priority. You learn something in either case.
 
@@ -1060,6 +1096,8 @@ A month after giving up sugar, Juni heard singing outside. Her eleven-year-old s
 1. **A swarm for somebody else's habit.** Choose a bad habit that you do *not* have, because it is less threatening and you will learn more. Imagine a person who has it. Write the General Habit in the cloud and at least ten specific habits around it. Pick the two or three that would be easiest to resolve.
 2. **Remove a prompt for a day.** Choose a social media or sports app you often use, turn off its notifications, and watch what happens over twenty-four hours. Leave them off if life is better.
 3. **Practise a swap.** Put a second waste bin in a different place in your workspace and tell yourself to use only that one. You will forget. Rehearse using it seven to ten times, celebrating each time, and then notice how the habit shifts. Go back to the old bin after a few days if you like.
+
+> **Later research.** On the exercise of turning off notifications, do not expect too much. In a [randomised trial of 205 people](https://pure.uva.nl/ws/files/318963945/Chapter_2.pdf), a week without them did not change how often people checked their phones or how long they used them. They felt that checking was less of a habit, but they also worried more about missing out. Removing this one prompt may not be enough, so be ready to make the app harder to open as well.
 
 ## In practice
 
@@ -1177,6 +1215,8 @@ To make things easy, he created the **Recipe Maker**: a sheet with Anchors from 
 One whole class was about celebration, and something unexpected happened. The nurses began to celebrate each other: a clap for someone drinking water, a high five for a colleague who sat down in the break room.
 
 A formal study compared anonymous questionnaires from before the training and three months after it ended. There were statistically significant improvements in practising stress-reducing habits daily, managing stress at work, building resilience through the day, keeping healthy habits at work, noticing when something goes well, and designing positive habits at home.
+
+> **Fact check.** This study cannot show that the training caused the improvement. The book describes one set of questionnaires before and one after, with no similar group of untrained nurses, so other changes at the hospital could explain the result. There has since been a better test, on a different question. In a [2022 trial](https://pubmed.ncbi.nlm.nih.gov/35651860/), 154 adults were placed at random in three groups. Those who practised tiny habits for five days, with a coach's help, felt more grateful afterwards than those who did nothing, whether or not their habits were about gratitude. Many dropped out, though, and after a month only 28 of the 50 people in the main group were still answering.
 
 What stayed with Fogg was a broader impression. People who are stressed, rushed and overwhelmed cannot make big changes, and usually will not try. For them, tiny may be the only realistic way.
 
