@@ -76,3 +76,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `productivity/digital-minimalism` | 23 December 2026 | 31 |
 | `productivity/essentialism` | 23 December 2026 | 27 |
 | `career/so-good-they-cant-ignore-you` | 23 December 2026 | 19 |
+| `productivity/slow-productivity` | 23 December 2026 | 23 |
