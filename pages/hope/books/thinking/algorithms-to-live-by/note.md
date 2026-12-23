@@ -7,7 +7,7 @@ summary: What computer science teaches about everyday decisions, from when to st
 
 # The book in brief
 
-*Brian Christian and Tom Griffiths, Algorithms to Live By: The Computer Science of Human Decisions (2016). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion, with the most useful of its endnotes. Everything in it is from the book; only the arrangement of the advice in "Putting it into practice" is this note's own.*
+*Brian Christian and Tom Griffiths, Algorithms to Live By: The Computer Science of Human Decisions (2016). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion, with the most useful of its endnotes. Only the arrangement of the advice in "Putting it into practice" is this note's own; everything else in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1 to 4, 6, 7, 10 and 11. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 How long should you look before you choose? Should you try somewhere new or go back to the place you love? What should you throw out, and what should you do first? Such questions feel personal, and advice about them is mostly a matter of opinion. Christian, a writer trained in computer science and philosophy, and Griffiths, a professor who studies thought and computation, point out that they are not only human questions. Every computer has to divide limited time, space and attention, and to decide without knowing the future. Computer scientists have spent more than half a century on the same problems. Some they have solved, with proofs; others they have proved can never be solved perfectly, and they have found out what to do instead.
 
@@ -152,6 +152,8 @@ Small cases show why. With one applicant, hire them. With two, you have a 50% ch
 
 So even playing perfectly you fail 63% of the time, which is sobering for anyone looking for "the one". The consolation is that the odds hardly fall as the pool grows. Choosing at random from a million gives you a 0.0001% chance; the rule still gives you 37%. The bigger the haystack, the more the algorithm is worth.
 
+> **Fact check.** The 37% Rule is best only if nothing but the very best will do, so that second best counts as failure. Most searches are not like that. Neil Bearden, whom this chapter quotes on boredom, [worked out the case](https://gwern.net/doc/statistics/probability/2006-bearden.pdf) where what you gain is simply how good your choice is, still knowing only whether each option is the best so far, and with all levels of quality equally common. Then you should look at far fewer: the square root of the number of options, less one. With 100 candidates that means passing over 9 and not 37. Looking first and then leaping still holds; the long look does not.
+
 ## Lover's leap: rejection and second chances
 
 Michael Trick, then a graduate student and later a professor of operations research at Carnegie Mellon, applied the rule to his own love life. The 37% can be counted in time as well as people (so long as candidates come at an even rate). If his search ran from 18 to 40, he should switch from looking to leaping at 26.1, and that happened to be his age. So when he met a woman he preferred to everyone before her, he proposed. She said no.
@@ -230,11 +232,15 @@ At 99% full you should grab a space more than a quarter of a mile out; at 85% yo
 
 The authors' guide here is Donald Shoup, UCLA's professor of parking and author of *The High Cost of Free Parking*. He argues that cities cause the misery themselves by pricing kerbside parking too low, so that everyone drives in, finds it full and cruises about burning fuel. His remedy is meters whose price rises with demand, aiming for about 85% occupancy; San Francisco has tried it. Going from 90% to 95% full fits in only 5% more cars but doubles everyone's search. Empty spaces on a busy block can be a sign that things are working. As for his own commute through Los Angeles, he avoids the whole problem: he rides a bicycle.
 
+> **Later research.** San Francisco's trial seems to have worked. A [2014 study](https://millardball.its.ucla.edu/wp-content/uploads/sites/22/2022/06/Millard-Ball_Weinberger_Hampshire_2014_Assessing_the_impacts_SFPark.pdf) of its first two years concluded that changing the prices had helped to bring streets to the city's target, 60% to 80% full, and had cut driving round in search of a space by half. The cruising was estimated from how full the streets were, not watched directly.
+
 ## Quitting while you are ahead
 
 In the **burglar problem**, a burglar can commit a string of robberies. Each pays something, but if he is ever caught he loses all he has taken. When should he retire? Divide his chance of getting away by his chance of being caught. A professional who succeeds 90% of the time should stop after 90/10 = 9 robberies. An amateur with a 50/50 chance should try once, when he has nothing to lose, and stop.
 
 Boris Berezovsky knew this mathematics better than almost anyone. He had been a Soviet mathematician and co-wrote the only book devoted to the secretary problem. He then built a fortune, around $3 billion by *Forbes*'s 1997 estimate, out of car dealing, television and oil, and helped bring both Yeltsin and Putin to power. He went on to criticise Putin publicly, fled Russia in 2000, lost much of his money in lawsuits, and died in England in 2013; the official finding was suicide. He was not a man to stop. A friend recalled a water-skiing trip when the boat broke down: Berezovsky spent three hours rebuilding a dead motor while the party went on without them, and still would not give up.
+
+> **Fact check.** The post-mortem gave hanging as the cause, but the question was left open. In March 2014 the coroner at the British inquest [recorded an open verdict](https://www.rferl.org/a/berezovvsky-britain-death/25312293.html), saying that it could not be shown beyond reasonable doubt whether Berezovsky had killed himself or been killed.
 
 Some games have no best stopping point. In **triple or nothing**, you stake everything you have on a coin toss: heads, it triples; tails, it is gone. On average every round leaves you richer ($1.00 becomes $1.50), so the maths says to keep playing. Yet anyone who keeps playing ends with nothing. The best thing to do with such a game is not to play it. (An endnote adds that if you may choose how much to stake, there is a good way to play: the Kelly formula says to bet a quarter of your money each time.)
 
@@ -375,6 +381,8 @@ It was first used in the 1980s to study **ECMO**, a machine that oxygenates the 
 
 Why such resistance? Part of what statistics gave medicine was clear, shared rules about what counts as evidence, and changing them threatens that. But attitudes have moved. Berry now designs adaptive cancer trials in Houston, and in 2010 the American drug regulator, the FDA, issued guidance on adaptive designs.
 
+> **Later research.** Both halves of this story have held up. The [British trial](https://pubmed.ncbi.nlm.nih.gov/8676720/) was itself stopped early because the advantage was so clear: 30 of 93 infants sent for ECMO died, against 54 of 92 treated conventionally. When the survivors were [examined at seven](https://pubmed.ncbi.nlm.nih.gov/16636114/), the benefit was still there, though many children in both groups had some difficulties. Adaptive trials have become more accepted too: the FDA issued [final guidance](https://www.govinfo.gov/content/pkg/FR-2019-12-02/html/2019-25986.htm) on them for drugs and biological products in 2019.
+
 ## People over-explore
 
 In the laboratory, people mostly explore for too long.
@@ -402,6 +410,8 @@ With Barbara Fredrickson she asked people whom they would rather spend half an h
 So the fickle young and the settled old are both behaving well for their interval. This explains why moving into a college full of strangers is exciting and moving into a retirement home full of strangers can be painful. It also tells you how to take your elders' advice. Trust your grandfather's list of good restaurants, the fruit of decades of exploring; do not feel bound to copy his eating at the same one every day.
 
 The happiest conclusion is that life should get better as it goes on. Exploring trades pleasure for knowledge, and most new things disappoint. Turning to your favourites should make you happier, and it seems to. Carstensen finds that older people are more content with their relationships, and often happier, than the young.
+
+> **Later research.** That older people tend to feel better has held up, even under strain: in a [2020 survey](https://pubmed.ncbi.nlm.nih.gov/33104409/) of 945 Americans early in the pandemic, the older ones reported better emotional well-being although they were in more danger. The reason is less certain. If a short horizon were what makes people content, those who feel that their time is short should be happier. An [analysis of 2,504 adults](https://pubmed.ncbi.nlm.nih.gov/26691300/) found the opposite: being older went with feeling better, but seeing little time ahead went with feeling worse.
 
 ## In practice
 
@@ -524,6 +534,8 @@ Some predictions follow.
 - **Cutting chickens' beaks** may make things worse, because their fights then settle nothing.
 - **Fewer fights need better memories.** Jessica Flack, who studies collective behaviour, points out that a hierarchy is really information: peace depends on every monkey knowing the same order. Humans may do best of all. Haxton carries a ranking of the twenty best players in his head and believes they all carry much the same one; games happen only when people disagree.
 
+> **Later research.** The first prediction holds only while groups are small. Hens do not go on fighting more and more as the flock grows. A [2017 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5737892/) sums up the evidence: in larger groups there is less aggression than expected, and birds seem to give up a pecking order based on knowing one another for a more tolerant system that relies on visible signs of status. An [experiment](https://pubmed.ncbi.nlm.nih.gov/12967251/) with groups of 15, 30, 60 and 120 found the most signs of trouble in the middle, at about 30. That fits the end of this chapter, on measuring in place of fighting, better than it fits the case for small flocks.
+
 ## A race, not a fight
 
 Sorting by fights is costly: conflict grows with the group, and everybody must keep track of everybody. But there is another way. A marathon sorts tens of thousands of people in a single event. An Olympic boxer has to risk concussion in four to six bouts, more if there are more entrants; a ski jumper jumps the same number of times however many compete.
@@ -575,6 +587,8 @@ Bélády's tests found that LRU comes closest to clairvoyance. It works because 
 
 Cleverer policies exist that also count how often a thing is used, and some beat LRU in the right conditions. But LRU and small variations of it are by far the favourite. Our best guide to the future is the past in a mirror: the thing you will need next is probably the one you used last, and the thing you will need last is the one you have gone longest without.
 
+> **Later research.** A simple rival has since done better than LRU for computers. In [tests in 2023](https://www.cs.cmu.edu/~rvinayak/papers/s3-fifo-sosp-2023-fifo-queues-are-all-you-need-for-cache-eviction.pdf) on 6,594 records of real computer traffic, a method built only from first-in, first-out queues missed less often than the leading alternatives. Its trick is to put new arrivals on short probation, because most things that are asked for once are not wanted again soon. LRU is still a good rule for a cupboard. The refinement is to be quick to let go of something new that you have used only once.
+
 ## Turning the library inside out
 
 Libraries are memory hierarchies, with displays, stacks and distant warehouses. Most decide what to send to the warehouse by something like LRU: at Berkeley, twelve years unborrowed.
@@ -618,6 +632,8 @@ Fast memory costs more, but that is not the only reason for caches. Hennessy poi
 That changes how we should think of ageing. At ten, Christian knew two dozen schoolmates; now he has thousands of contacts across four cities. A two-year-old knows two hundred words, an adult thirty thousand, and every year adds a third of a million waking minutes. What is remarkable is not that we slow down but that we cope.
 
 Michael Ramscar's group at Tübingen has shown by simulation that merely knowing more makes it slower to recognise words, names and even letters. What is called **cognitive decline** may be, at least partly, a mind searching a bigger store. Ramscar's view is that a good deal of what looks like decline comes from having learned so much. When a name will not come, call it a cache miss. The delay is partly a measure of how much you know, and its rarity a measure of how well you have arranged it.
+
+> **Later research.** Knowing more may explain part of the slowing, but it is unlikely to be the whole story. Ramscar's evidence came from [simulations](https://pubmed.ncbi.nlm.nih.gov/24421073/). A [2022 study](https://pubmed.ncbi.nlm.nih.gov/35108051/) used two large projects that followed the same people for years. Those whose quick thinking declined most tended to gain the *least* knowledge, or even to lose some. If a fuller mind were the main cause, one would expect the reverse. That points to some general cause behind both. An odd forgotten name is still ordinary, but a real change in memory should not be put down to knowing a lot.
 
 ## In practice
 
@@ -787,6 +803,8 @@ If you do know something about the kind of thing you are looking at, you can do 
 
 **The Multiplicative Rule.** The average American town has 8,226 people, but that tells you little, because most are much smaller and a few are huge. Two-thirds of Americans earn less than the average income, while the top 1% make almost ten times the average. Such patterns arise by **preferential attachment**, where the rich get richer: popular sites attract links, big cities attract newcomers. Here the only clue to the scale is what you have seen. The Copernican Principle multiplies by 2. For film takings the number is about 1.4: a film that has made $6 million will probably end at $8.4 million. The longer such a thing has gone on, the longer it will go on. The poet Dean Young despairs when a poet reading aloud announces part four, since a poem with more than three parts might have any number. Rightly, as it turns out: poems follow a power law.
 
+> **Later research.** True power laws are less common than was thought. A [2019 study](https://pubmed.ncbi.nlm.nih.gov/30833554/) tested nearly 1,000 networks, social, biological and technological, for the pattern in which a few members have most of the links. Strong evidence of a power law was rare, and for most of them another lopsided curve, the log-normal, fitted as well or better. Others [reply](https://arxiv.org/abs/1811.02071) that the test was unrealistically strict and that such networks are not so rare. Many things are certainly lopsided, with a few giants and no useful average. What is in doubt is whether one constant multiplier suits them at every size.
+
 **The Additive Rule.** A card player promises to quit at his next blackjack, about twenty hands away. Twenty hands later, with no blackjack, he says the same: about twenty hands. He is right both times, because the cards have no memory. "Five more minutes" may be an honest estimate every time it is said. This may also be what makes gambling addictive. Were wins bell-shaped, you would know one was due; were they a power law, a drought would tell you to stop; but with no memory, there is never a right moment to quit.
 
 Which kind you are dealing with can matter enormously. The biologist Stephen Jay Gould learned that half of those with his cancer died within eight months. Had that been a bell curve, he had eight months. But he read further and found a long tail stretching years beyond: the longer he lived, the longer he was likely to. He lived twenty years more.
@@ -794,6 +812,8 @@ Which kind you are dealing with can matter enormously. The biologist Stephen Jay
 ## We are better at this than we know
 
 As a graduate student, Griffiths, with Josh Tenenbaum of MIT, asked people to predict lifespans, film takings, politicians' terms and so on from one fact each (a man's age, the takings so far). Their answers were very close to those of Bayes's Rule applied to real data. Without knowing it, people used the Multiplicative, Average and Additive rules where each belonged.
+
+> **Fact check.** The close match was between the facts and the answers of the whole *group*, and averaging many people cancels out their separate errors. A [2008 reanalysis](https://pubmed.ncbi.nlm.nih.gov/21585446/) showed that the same results would appear if each person could call to mind just two examples of the kind of thing in question. Griffiths and colleagues tested that idea with a different experiment and [found against it](https://pubmed.ncbi.nlm.nih.gov/21585493/): individuals did seem to know a good deal about how such things are spread. So the finding has support, but a crowd's guess is a safer guide than your own.
 
 The lesson is that **small data is seldom as small as it looks**. One fact is enough because we bring so much to it: we have absorbed from life surprisingly accurate priors about all sorts of things. So accurate, in fact, that researchers can work backwards and learn about the world from people's guesses. Nobody publishes figures for how long callers are kept on hold, but people expect to wait in all about 1⅓ times as long as they have waited so far, which implies a power law.
 
@@ -804,6 +824,8 @@ But without good priors, we fail. The one thing people got wrong was how long th
 In Walter Mischel's famous test, small children could eat a treat now or have two if they waited for the adult to come back. Some waited a while, painfully, and then gave in. That looks foolish: why not give in at once? Joe McGuire and Joe Kable point out that it depends on what they expect. If you think adults come back after a usual sort of time, then after a long wait they must be nearly here: hold on. If you have no idea how long they might be, a long wait suggests a longer one to come: cut your losses.
 
 Mischel found decades later that the children who had waited did better in life, and this was taken to show the power of willpower. But researchers at Rochester tried something first. Children were promised better art materials, and the adult either brought them or came back with an apology. Those she had let down were likelier to eat the marshmallow. So the test may measure not willpower but trust. Children who fail it, and who struggle later, may have learned that adults cannot be relied on. Self-control matters; so does growing up among people who keep their word.
+
+> **Later research.** The link with later success has mostly melted away, whatever the test measures. A [2018 study](https://pubmed.ncbi.nlm.nih.gov/29799765/), looking mainly at children whose mothers had not finished college, found a link with school results at 15 half as strong as the original, and two-thirds of that went once family background and early ability were allowed for. When [113 of the children Mischel had tested](https://pubmed.ncbi.nlm.nih.gov/33424063/) were surveyed in their late forties, waiting as a child did not predict their money or education. A [2024 study](https://pubmed.ncbi.nlm.nih.gov/39073534/) of 702 people at 26 found no reliable link with achievement, health or behaviour. The experiment on trust is suggestive, but it had only [28 children](https://pubmed.ncbi.nlm.nih.gov/23063236/).
 
 ## Protect your priors
 
@@ -849,6 +871,8 @@ The nine-factor model has all the information the others have, and more. Yet it 
 
 A model that is too simple can miss the real pattern. But one that is too complicated becomes oversensitive to the particular points it was given. This is **overfitting**. Extra factors are not merely of less and less use. They can make predictions *dramatically worse*.
 
+> **Later research.** This is still sound for a formula with a few factors and a few points, but it is no longer the whole story. Modern systems such as neural networks are often made so large that they fit their data perfectly, and yet they predict well. A [2019 paper](https://pubmed.ncbi.nlm.nih.gov/31341078/) showed the pattern in many kinds of model: as complexity grows, predictions first improve, then get worse, as this chapter says, and then, well past the point of a perfect fit, improve again. So more complexity is not always worse. That is a finding about computers, and no evidence that people with little to go on should think longer.
+
 (The endnotes give the statisticians' terms: a model too simple suffers from **bias**, one too complex from **variance**, and reducing one tends to increase the other.)
 
 ## Worshipping the data
@@ -864,6 +888,8 @@ And usually we measure not what we want but a stand-in for it, a **proxy**. Choo
 - **Fencing.** It began as training for duels. Electronic scoring turned it into a contest to flick a button against the opponent with a whippy blade, which wins points and would lose a duel.
 - **Business.** A company tends to become whatever its chief executive measures. V. F. Ridgway in the 1950s listed cases: a job agency that judged staff by interviews held, so they rushed them; investigators with monthly quotas who took easy cases and left urgent ones; a factory that pushed output and neglected repairs. None of these people had failed at their goals. They were brilliantly achieving the wrong ones. Websites paid by the advertisement fill up with advertisements until readers leave.
 - **Police and soldiers.** Drilling makes actions automatic, including the wrong ones. Police have been found dead holding spent cartridges, which they had been trained to pick up tidily on the range. FBI agents would fire two shots and holster their guns, as in practice, whether or not they had hit anything. One officer snatched an attacker's gun and handed it back, as he always did with his trainers. Such habits are called **training scars**.
+
+> **Fact check.** The most famous case of officers dying with spent cartridges on them appears to be a myth. It is told of James Pence, one of four California patrolmen killed at Newhall in 1970, and was taught in many police academies. Mike Wood, who studied the photographs and reports, found that Pence had [dropped the empties on the ground](https://www.police1.com/police-training/debunking-the-newhall-myths-why-the-truth-still-matters-for-every-officer) and was reloading when he was shot. The book takes its version from the writer Dave Grossman, who names no case in the passage quoted. That people do under stress what they have practised is not in dispute.
 
 ## How to detect it: cross-validation
 
@@ -910,6 +936,8 @@ The test is **the gap between what you can measure and what matters**.
 - If you are very uncertain, or your data are few, or you do not know how you will be judged, keep it simple and stop early. The greater the uncertainty, the earlier.
 
 When everything is foggy, use a broad brush. The entrepreneurs Jason Fried and David Heinemeier Hansson sketch new ideas with a thick marker, because a fine pen tempts them into details too soon; the further ahead they look, the thicker the pen. So going with your first instinct can *be* the rational choice, above all when things are complicated, unstable and uncertain.
+
+> **Fact check.** There is good reason to keep a *rule* simple when things are uncertain, but that is not the same as trusting a gut feeling. Daniel Kahneman, who doubted intuition, and Gary Klein, who admired it, [wrote a paper together](https://pubmed.ncbi.nlm.nih.gov/19739881/) to settle when it can be relied on. They agreed on two conditions: the situation must be regular enough to be predictable, and the person must have had a real chance to learn its patterns. Unstable and unfamiliar situations fail both. They added that feeling sure is no sign of being right.
 
 Darwin, it turns out, was wiser than he looks. What decided him, children and companionship, was the first thing on his list; the book budget was a distraction. And the facsimile of his notes shows that he stopped when he reached the bottom of the page. If a reason did not fit on the sheet, it did not count. He next began another list about *when* to propose, then told himself to trust to chance, and within months he and Emma were engaged.
 
@@ -1106,6 +1134,8 @@ When Morse sent the first long-distance telegram in 1844, his assistant sent the
 
 This is the **Byzantine generals problem**. Two generals on either side of an enemy must attack at the same time or die. The first sends a messenger with a time, but will not move until he knows it got through. The second sends a confirmation, but will not move until he knows *that* got through. And so on for ever. In theory, certain communication is impossible. It works only in practice.
 
+> **Fact check.** This story is usually called the *two* generals problem. The [paper](https://lamport.azurewebsites.net/pubs/byz.pdf) that the book cites for the Byzantine one describes something else: a group of generals, some of whom may be traitors sending false messages. And that problem can be solved. With spoken messages it takes more than two-thirds of the generals being loyal; with written messages that cannot be forged, any number will do. The point made here, that two sides can never be wholly certain over an unreliable line, is right.
+
 So TCP settles for enough. A conversation opens with a **triple handshake**: hello; hello back, I heard you; I heard that. After that, every packet has a number, and the receiver answers each with an **ACK** (acknowledgement) naming the next number it is waiting for. If it asks for 101 three times over while later packets arrive, the sender knows that 101 is lost and sends it again. These little messages add up: nearly a tenth of the traffic *upstream* from homes at busy times was ACKs going back to Netflix.
 
 People do the same with nods and murmurs, and on the phone that may be the only sign the line is alive. For speech, full reliability is unnecessary, because people can say "what was that?" Background hiss is in fact reassuring, so phones that remove it do us no favours: silence could now mean anything. The same worry haunts letters, texts and online dating, where nobody can tell a slow reply from the end of a conversation.
@@ -1125,7 +1155,11 @@ People instead give a fixed number of chances and then none: three strikes and y
 - **A friend who keeps cancelling.** To drop them seems harsh, and to keep rescheduling is foolish. Try again in a week, then two, then four, then eight. Your effort shrinks towards nothing, and you never have to end it.
 - **A relative with an addiction** who keeps relapsing and asking to come back. Ask for a longer sober spell each time. It rewards effort, protects you, and never says that they are beyond hope.
 
+> **Later research.** For the relative with an addiction, there is something better tested than waiting to be asked. In a programme called CRAFT, the family are taught to change their own behaviour, and to use encouragement, so that the person becomes willing to seek treatment. A [2020 review](https://pubmed.ncbi.nlm.nih.gov/31770469/) of 14 studies found it about twice as good as the alternatives at getting the person into treatment. Results varied widely, and were best when families had both individual and group sessions; in a [Danish trial](https://pubmed.ncbi.nlm.nih.gov/35538465/) in ordinary clinics, 29% of those with a trained helper reported success after three months. The book's longer and longer sober spells are the authors' own suggestion, not a tested method.
+
 Hawaii's courts have tried something like it. Judge Steven Alm saw that judges would let off a drug offender on probation a dozen times and then suddenly send him to prison for years. His **HOPE** programme punishes every breach at once with a set penalty, starting at one day in jail and rising each time. In a five-year study, its probationers were half as likely to be arrested for a new crime and 72% less likely to use drugs. Seventeen states have copied it.
+
+> **Later research.** The results did not carry over. The American justice department paid for a [trial in four states](https://nij.ojp.gov/topics/articles/rigorous-multi-site-evaluation-finds-hope-probation-model-offers-no-advantage-over), in which 1,504 people were assigned at random to HOPE or to ordinary probation and the programme was run faithfully. Of those on HOPE, 40% were arrested again, against 44% of the others, and 28% were convicted again, against 26%: no real difference. They did miss fewer appointments. The researchers did not say that such schemes should never be used, but the large gains in Hawaii can no longer be expected elsewhere.
 
 ## Additive increase, multiplicative decrease
 
@@ -1138,6 +1172,8 @@ Why so sharp a cut? Because if you lose something, the likeliest reason is that 
 Ants seem to have got there first. Deborah Gordon and Balaji Prabhakar found that a colony sends out more foragers when others come back with food, and fewer when they do not, with nobody in charge. Pigeons and squirrels after your crumbs inch forward, leap back and inch forward again.
 
 The authors apply it to careers. By the **Peter Principle**, anyone who does a job well is promoted, until they reach one they cannot do, and there they stay; so in time every job is held by someone bad at it. Some firms and armies reply with "up or out": promote or dismiss. AIMD suggests a middle way. Let people rise a step each year until they falter, and then go back part of the way, without disgrace, and start to rise again. In a changing world, pushing to the point of failure is sometimes the only way to find the limit. What matters is that the response to failure be both sharp and resilient. Nobody is overstretched for long, and nobody resents a missed promotion for long. Your career would be not an arc but a saw.
+
+> **Later research.** The first half of the Peter Principle now has good evidence. A [study of sales staff at 214 firms](https://www.nber.org/papers/w24343) found that companies promote the best sellers and pass over other signs that better predict who will manage well, and that the cost of this is high. It may still be partly deliberate, since the hope of promotion makes people work. The remedy suggested here, of stepping down without disgrace, was not tested.
 
 ## Listening is half of telling
 
@@ -1210,6 +1246,8 @@ How much worse is it when each looks after themselves than if someone were in ch
 
 In traffic, it is surprisingly low. Tim Roughgarden and Éva Tardos proved in 2002 that when every driver selfishly takes their own fastest road, the result is at most 4/3 of the best possible, or 33% worse. This helps explain why the internet works without anybody directing it. It also means that self-driving cars, however well coordinated, will not rid us of jams.
 
+> **Fact check.** The figure of 4/3 rests on an assumption that the book leaves out: that the delay on a road rises in a straight line with the traffic on it. The [same paper](https://doi.org/10.1145/506147.506153) shows that without it there is no limit, and selfish routes can be any number of times worse than the best plan. Delays on real roads need not grow in a straight line. So this proof cannot tell us that drivers are already close to the best possible, or how much coordinated cars could help.
+
 A low price of anarchy means leave it alone. A high one means that it needs managing.
 
 ## The tragedy of the commons
@@ -1218,9 +1256,15 @@ Scale the prisoner's dilemma up and you get Garrett Hardin's **tragedy of the co
 
 It can happen with the best of intentions. Some companies now offer *unlimited holiday*. Everybody would like a lot, but wants to take slightly less than everyone else, so as to look keen. Each looks to the others for what is normal and goes a little under. The equilibrium is none at all.
 
+> **Later research.** In practice unlimited holiday does not sink to none, or even clearly below the usual. One American survey, [reported in 2024](https://www.shrm.org/topics-tools/news/benefits-compensation/here-s-how-many-days-employees-with-unlimited-pto-take), found that people with unlimited leave took 16 days a year on average, and people with a fixed allowance 14. Firms and jobs differ, so this does not show that the policy itself adds days. But the race to the bottom is a warning and not a forecast.
+
 Two shopkeepers would both like to close on Sundays. If one opens, they take the other's customers; so both open, with no more trade and no rest. In 2014 American shops raced each other to open ever earlier on Thanksgiving.
 
+> **Later research.** This race was later stopped, and in the way that the chapter suggests: by a shock from outside. Big American chains shut on Thanksgiving in 2020 because of the pandemic. In 2021 Target [made it permanent](https://www.cbsnews.com/news/walmart-best-buy-target-retailers-closed-thanksgiving), and Walmart, Best Buy, Macy's and Kohl's were closed again that year too. More people shopping online may have made it easier.
+
 What can players do? From inside the game, nothing. A bad equilibrium is as stable as a good one. The cure has to come from outside.
+
+> **Fact check.** For a shared pasture this is too gloomy. Elinor Ostrom won the [2009 Nobel Prize in economics](https://www.nobelprize.org/prizes/economic-sciences/2009/press-release/) for showing that the people who use a common resource can often manage it well themselves. She drew on many studies of fisheries, pastures, woods, lakes and groundwater, and found that things turned out better, more often than not, than the standard theory predicts, with neither government control nor private ownership. Users make their own rules and enforce them. That is still changing the game, as the next section advises, but it can be done from inside.
 
 ## Change the game: mechanism design
 
@@ -1267,6 +1311,8 @@ If you always follow your own judgment, you will be wrong more often than people
 Having to outwit people is itself a cost, and one kind of auction removes it. In a **Vickrey auction**, everyone bids in secret, and the highest bidder wins but pays the *second*-highest bid. If you bid $25 and I bid $10, you get it for $10.
 
 Then the best you can do is bid exactly what you think it is worth. More, and you may pay more than it is worth. Less, and you may lose it for nothing, since your bid does not affect what you pay. This holds *whether or not the others are honest*: honesty is the dominant strategy. Nor need the seller lose: on average the price comes out the same, since in an ordinary auction everyone bids low.
+
+> **Later research.** The proof stands, but people do not easily see it. In [experiments](https://mpra.ub.uni-muenchen.de/78930/1/MPRA_paper_78930.pdf), far more of them play the honest strategy in an open auction, where the price climbs and they need only decide when to drop out, than when they write down a secret bid under second-price rules, though the two are the same in theory. Nor is honesty always what wins in business. Google [moved its advertising auctions](https://blog.google/products/ads-commerce/rolling-out-first-price-auctions-google-ad-manager-partners/) for publishers from second-price to first-price in 2019, saying that this was simpler and more open.
 
 Roger Myerson's **revelation principle** says that this is no freak. *Any* game in which people must hide the truth can be turned into one where they need only be honest. If you had a lawyer you trusted to play for you, you would tell them exactly what you want and let them do the scheming. So build the lawyer into the rules. The proof, says Noam Nisan, is simple: if the rules already do the best that can be done for each player, nobody has anything to gain by scheming.
 
