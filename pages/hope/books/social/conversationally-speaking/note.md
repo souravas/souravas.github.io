@@ -7,7 +7,7 @@ summary: The learnable skills behind easy conversation: open questions, honest p
 
 # The book in brief
 
-*Alan Garner, Conversationally Speaking: Tested New Ways to Increase Your Personal and Social Effectiveness (first published 1980; this note follows the newly revised third edition). A chapter-by-chapter summary of the whole book, from the Introduction to The Beginning. Examples marked "Original example" are written for this note; everything else is from the book.*
+*Alan Garner, Conversationally Speaking: Tested New Ways to Increase Your Personal and Social Effectiveness (first published 1980; this note follows the newly revised third edition). A chapter-by-chapter summary of the whole book, from the Introduction to The Beginning. Examples marked "Original example" are written for this note; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and Chapters 1, 2, 3, 5, 6, 7, 9, 10, 11, 12 and 13. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Garner's starting point is that there is no such thing as a gift of the gab. People who are good company have learned a small set of conversational tools, and people who struggle are usually trying to do the job with the wrong ones. Drawing on research in communication and psychology that had mostly stayed in academic journals, he built a workshop, taken by more than 50,000 people, and this book, which teaches one tool per chapter and asks the reader to start using each straight away.
 
@@ -62,6 +62,8 @@ The book rests on behavioural learning theory, rational-emotive therapy and asse
 
 Garner opens by denying that some people are simply born with a gift for talk. People who converse well, he argues, have learned a handful of specific skills, and anyone can learn them too. He compares the skills to tools: with the wrong tool a job takes five times as long and still comes out badly, and most people struggle socially not for lack of effort but because the skills they have are the wrong ones for the job.
 
+> **Fact check.** This is half right. Talent does play a part: a [review of 62 sets of results](https://pubmed.ncbi.nlm.nih.gov/25961374/) from more than 100,000 people put about 40 percent of the differences in personality down to genes, and outgoingness was no exception. But that leaves plenty of room to learn. A [review of 207 studies](https://pubmed.ncbi.nlm.nih.gov/28054797/), most of them of therapy, found that traits shifted noticeably in about 24 weeks, and that outgoingness changed more than any other trait except emotional stability. Some people start ahead; it does not follow that the rest can't improve.
+
 The skills come from research in communication and psychology showing that a few abilities matter most for social effectiveness and can be learned quickly. That research mostly stayed in academic journals, so Garner built a workshop, Conversationally Speaking, and then this book to teach it plainly. More than 50,000 students have taken the workshop, and translated editions have shown the skills work in other languages and cultures.
 
 His one warning: reading about skiing does not make you a skier. The skills improve only with steady practice, so he asks readers to take **no more than one chapter per sitting** and to start using each skill straight away. The last chapter gives a way to organise that practice.
@@ -81,6 +83,8 @@ When a question gets a one-word answer, the problem is often not the other perso
 **Closed-ended questions** work like true-false or multiple-choice items: they invite a one- or two-word reply ("Where are you from?", "Do you go jogging?"). They have a real use, for drawing out specific facts worth exploring and for getting someone to commit to a position, such as a time for dinner. Used alone, though, they produce dull exchanges, awkward silences and the feeling of being interrogated.
 
 **Open-ended questions** work like essay questions: they ask for explanation and elaboration, and they show the other person you want to hear more. The skill is to follow a closed question with an open one. Once Lisa learned Garner had taught the course for ten years, she could have asked how he came up with the idea, how the course has changed, or what he plans for it next. Once you learn someone grew up in Huntsville, ask what brought them here or what the best part of growing up there was. A request ("Tell me what your plans are") counts as an open question too.
+
+> **Later research.** The second question matters more than the first. In [a 2017 study](https://pubmed.ncbi.nlm.nih.gov/28447835/) of live conversations, people who asked more questions were better liked, above all when they followed up on what the other person had just said. Speed daters who asked more follow-up questions were more likely to be granted a second date. People did not expect questions to have this effect.
 
 The opening words usually give the type away:
 
@@ -172,6 +176,8 @@ Be honest: one compliment found to be false makes all your later ones suspect, a
 5. **Don't return the same compliment.** "I like your jacket." "I like your jacket too" sounds perfunctory.
 6. **Compare favourably with others.** "Second month running you've been the store's top seller, Annette. What's your secret?" Garner contrasts the stranger on the beach who said she liked him and liked everyone. But don't overdo it: a woman once listed his unique qualities at such length that he felt like a freak.
 
+> **Later research.** Two of these rules may need loosening. On starting slowly, people tend to be too cautious already: in [nine experiments](https://pubmed.ncbi.nlm.nih.gov/34636586/), those giving honest compliments underestimated how good the other person would feel and overestimated the awkwardness. The same mistake [turned up](https://static1.squarespace.com/static/5394dfa6e4b0d7fc44700a04/t/63dc619a7c3af2545b6ab474/1675387291222/Epley+Kumar+Dungan+Echelbarger+%28in+press%29+A+prosociality+paradox+CDPS.pdf) when a new compliment was given on five days in a row. On comparing people with others, be careful with children. In [two studies of fourth- and fifth-graders](https://www.reed.edu/psychology/motivation/assets/downloads/Corpus_Ogle_LoveGeiger_2006.pdf), praise for beating other children lowered their interest in the task once they were unsure how they were doing, while praise for mastering it raised their interest.
+
 ## Other positives
 
 - **Third-person positives** are compliments meant to reach someone through another person: said within their earshot, or to a friend likely to pass them on. Public praise is more believable and more valued. When Garner told the brother of his friend Ira, an actor, how glad he was Ira still dropped by despite his success, Ira phoned that night, delighted, and invited him to dinner.
@@ -228,6 +234,8 @@ Reflect the feeling, the content or both, depending on what you may have misread
 
 Garner sets three situations: a child who cuts a finger and cries, a friend whose boss threatens to fire him, a neighbour who must have her mother move in. For each, two replies tell the person how to feel or what to do, or offer judgement, sympathy or reassurance ("It doesn't hurt that bad", "You can always get another job", "You're paying her back for raising you"). The third reflects the feeling ("Your finger really hurts", "Your job means a lot to you", "You're worried what this will do to your life"). The first kind seldom helps: it suggests you don't want to get involved, don't take the feelings seriously or doubt they can solve their own problem. The reflective kind lets them express the emotion fully and calm down, leaves the problem with them (showing faith they can solve it), and leaves them feeling better about themselves and warmer toward you.
 
+> **Later research.** Reflecting does make people feel understood, but advice is not as unwelcome as this suggests. In [an experiment with 115 people](https://stars.library.ucf.edu/scopus2010/9657/), those whose listener used active listening felt more understood than those given advice or simple nods and yeses. But they were no more satisfied with the conversation, and liked the listener no more, than those given advice. These were short talks between strangers, so they say little about a family who has heard years of advice.
+
 Aaron, a salesman, used to answer his family with advice: study harder, leave earlier, there's nothing to be afraid of in the dark. They confided in him less and less. When his wife mentioned an argument with her sister, he held back the urge to tell her to apologise and only reflected what she said. She told him things he had never known, and he felt he was learning about a stranger.
 
 ## It keeps the conversation going
@@ -238,6 +246,8 @@ Interest and the absence of criticism lead people to say more, and to disclose m
 
 - **Parroting.** Merely rewording ("I'm having a great time." "You're enjoying yourself.") gives an illusion of understanding. Real active listening states your conclusion about the meaning behind the words.
 - **Ignoring or downplaying feelings.** Answering "I feel like I'm on an endless treadmill" with "Those kids keep you busy", or "I'm depressed" with "You're a little under the weather", shrinks the emotion. Unacknowledged feelings grow stronger; acknowledged ones are released.
+
+> **Later research.** Parroting can work better than this suggests, at least when someone only needs to know you heard. In [two restaurant experiments](https://stafforini.com/works/van-baaren-2003-mimicry-money-behavioral/), a waitress earned larger tips when she repeated customers' orders back word for word. Taking an order is not hearing out a feeling, so the advice to look for the meaning still stands for emotional messages.
 
 ## Listening to nonverbal messages
 
@@ -252,6 +262,8 @@ For instance: "You said 'Sounds like fun' about my macramé class and changed th
 ## Getting others to paraphrase you
 
 When you need to be understood, ask the other person to listen and tell you what they heard, without opinions or solutions. In arguments, where misreadings multiply, propose a rule: before replying, each of you says back what you heard the other say, and tries again until the other agrees it's right.
+
+> **Later research.** This may be hard to keep up in a real quarrel. When researchers [followed 130 newly married couples](https://www.washington.edu/news/1998/02/20/husbands-willingness-to-be-influenced-by-wife-share-power-are-key-predictors-of-newlywed-happiness-stability-uw-study-shows/) for six years, active listening was rare during conflict and did not predict which marriages did well, to the researchers' own surprise. What did predict success was a husband's willingness to be influenced by his wife. The study is disputed, partly because it [counted any warm response to a complaint](https://pmc.ncbi.nlm.nih.gov/articles/PMC1828692/) as active listening. It also watched what couples did unprompted, so it does not show that agreeing on Garner's rule is useless.
 
 ## In practice
 
@@ -304,6 +316,8 @@ As trust builds, disclosure deepens, within a conversation and across a relation
 
 Without feelings, people find you cold, shallow and uninterested in closeness, and bottled-up emotion makes illness of body and mind more likely. Everyone knows loss, the thrill of winning, loneliness in a crowd; sharing such feelings invites others to identify with you and share theirs, and saves you from hoping people will respect feelings you've never told them about.
 
+> **Fact check.** The social half is well supported; the illness half is overstated. A [review of 43 papers](https://pubmed.ncbi.nlm.nih.gov/28080085/) linked hiding emotion to worse first impressions, less support and poorer relationships, though showing more anger went with worse outcomes too. On health, one study [followed 729 Americans for 12 years](https://pubmed.ncbi.nlm.nih.gov/24119947/) and found more deaths among those who held feelings in, but only just beyond what chance might produce, and its authors called earlier findings mixed. In [146 trials](https://pubmed.ncbi.nlm.nih.gov/17073523/) of people disclosing their thoughts and feelings, the average benefit was real but very small.
+
 ## Making your disclosures interesting
 
 Listing facts isn't enough: tell how *you* relate to them. Max, a banker whose stories drew no interest, described a Las Vegas trip as a drive, a hotel name, a day of gambling and $50 lost. Garner pointed out he'd described the situation but not himself in it. Rewritten, it became the moment a nickel slot machine paid out: buzzers, flashing lights, strangers smiling, Max clapping and shouting for his wife over $7.50, then spending five hours and $32 chasing the feeling again. Matty, a bookkeeper, went from a dry job description to admitting she gets nervous thinking of the thousands each figure represents and checks again, and that she grumbles at chaotic books but loves making the final figures match.
@@ -314,6 +328,8 @@ Listing facts isn't enough: tell how *you* relate to them. Max, a banker whose s
 - **Not being believed.** Be **specific**, with names, dates and places ("I taught English in Malmö, Sweden, in the summer of 1994" beats "I worked in Europe"); **paint word pictures** of feelings (shaking hands and knocking knees rather than "I was afraid"); and **reveal some negatives**, since a balanced picture is more credible than a perfect one.
 - **Not owning your statements.** A student described losing his job entirely in "you" ("you wonder why you should break your back… then they can you"), which made it sound as if he meant Garner. Say "I". Another form is disguising opinions as questions ("Don't you think it's getting late?"), which are easy to brush aside; say "I'm tired and I want to go."
 - **Holding back for fear of boring people.** Entertainment, suspense and heart-warming stories are available anywhere. What you can give is **personal contact**, which most people in modern life lack: many have few or no close friends and feel processed all day by teachers, employers, clerks and even family. An honest attempt to reach someone one to one is likely to be welcome.
+
+> **Fact check.** Most people do have close friends, at least in the United States. In a [2023 survey](https://www.pewresearch.org/short-reads/2023/10/12/what-does-friendship-look-like-in-america/) by the Pew Research Center, 8 percent of adults said they had none, 53 percent had one to four, and 38 percent had five or more. "Few" is fair for many people, but having none is unusual. The advice does not depend on the figure.
 
 ## In practice
 
@@ -331,9 +347,13 @@ Garner opens with his own failure: on a bus he decided to marry a stranger, reje
 
 Look for people likely to be open. Most people are glad to meet someone new, so anyone alone and not absorbed in something is a good prospect. Better still are those who smile at you, look at you more than once, or sit with arms and legs uncrossed or legs crossed toward you. Someone attracted to you may also touch their hair or straighten their clothes, stroke part of their body or an object such as a cup, or hold your gaze a second longer before looking away. Then smile, make eye contact and speak (and if anxiety stops you, read Chapter 12 first).
 
+> **Later research.** Most strangers are indeed glad to talk. In [an experiment on London trains](https://pubmed.ncbi.nlm.nih.gov/34618536/), commuters told to talk to someone had a more pleasant journey than those told to sit alone; what puts people off is the worry that the other person won't be interested. Reading attraction from small signs is much less safe. When [199 students had short conversations](https://pubmed.ncbi.nlm.nih.gov/22261567/) with strangers of the opposite sex, men tended to think women were more interested than they were, and women made the opposite mistake. In [another study](https://pubmed.ncbi.nlm.nih.gov/11883596/), men also saw women's signals of rejection as weaker than women did. Take a smile or a second glance as a reason to say hello, and no more than that.
+
 ## What to say
 
 Many people wait for the perfect opener, but research shows the content matters little. Ordinary remarks are fine; what counts is taking the chance. If the other person is interested they will offer free information that leads to common ground. The one thing to avoid is a **negative opener**, which discourages talk and sets a gloomy tone: when Garner told a woman in a West Virginia nightclub he couldn't stand the loud music, she suggested he leave.
+
+> **Later research.** Ordinary openers do well, but the words are not irrelevant. In [surveys of more than 1,800 students and employees](https://link.springer.com/article/10.1007/BF00288216), both sexes liked plain remarks and direct ones best, and jokey, flippant lines least. Women disliked the flippant lines even more than men did. These were ratings of written lines for meeting the opposite sex, not real meetings. Still, jokes like Art Lange's, later in this chapter, are the riskier choice.
 
 Openers are simple to build. There are only three topics and three ways in:
 
@@ -389,6 +409,8 @@ How you ask shapes the answer: make an invitation sound like a matter of life an
 A refusal may not be a rejection: the person may dislike the activity or be busy then, and will usually say so, so you can rearrange. If you're refused without explanation, suggest another time or activity anyway. If it's still no with no reassurance, conclude they're probably not interested, but don't ask why (you're unlikely to hear the truth and it raises tension). Leave gracefully: say you're sorry they can't make it, that you enjoyed meeting them, or leave your number for a better time.
 
 Or persist. A Washington lawyer, Peter Goldschmidt, read an interview with Garner and kept phoning to meet; Garner couldn't make it four times and wasn't encouraging, but they finally met and became good friends. A woman Garner knows called his friend three times before they met; an actor phoned the woman he saw in a homecoming parade six times before she agreed to a date.
+
+> **Later research.** Be wary of persisting, above all when you are asking for a date. In [two studies](https://ecommons.cornell.edu/items/31694e39-211a-44b4-8a41-5e925aeb8a4f), one of them a survey of 942 graduate students, people who made an unwanted advance did not realise how uncomfortable it was for the other person to say no. In [the authors' figures](https://news.cornell.edu/stories/2018/05/research-explores-blind-spots-workplace-suitors), 52 percent of those who turned someone down then tried to avoid them, but only 7 percent of the people turned down noticed. So a polite or vague refusal may be a firm one. The stories here are the ones that ended well; offering one alternative and then bowing out is the safer half of the advice.
 
 And if you get a yes, which you probably will: enjoy it.
 
@@ -493,6 +515,8 @@ Garner cites a *Weekly Reader* survey in which 25 percent of fourth-graders repo
 1. **An assertive "No".** One that will be believed: the child **stands up straight, looks you in the eye, and speaks clearly and firmly.** Garner wrote "NO!" on paper for Natalie, a fourth-grader, and asked how she would say it to someone offering her a beer. She looked down and said it softly; he explained he wouldn't believe that, coached her to look at him and speak louder, and she ended up declaring firmly that she didn't want that beer.
 2. **Repeat it.** Whatever the other person says, answer "No" or "No thanks" every time, and walk away if the pressure is heavy. In practice, Annalise answered "No thanks" to the offer of a cigarette, to "You'll like it", to "Why not?", to "Are you chicken?" and to "Is that all you can say?"
 
+> **Later research.** Teaching children to say no helps a little, and not by itself. DARE, a well-known American school programme that taught resistance to drugs, had [almost no effect on drug use](https://pubmed.ncbi.nlm.nih.gov/8092361/) in eight careful evaluations. A [review of 51 trials](https://pubmed.ncbi.nlm.nih.gov/25435250/) with 127,146 pupils found small but consistent benefits from programmes that combined resisting pressure with wider skills for handling life. The picture is also calmer than it was: in [the 2026 American survey](https://nih.gov/news-events/news-releases/us-teens-continue-abstain-drug-use-historically-high-levels-annual-survey-finds), 91 percent of eighth-graders, aged about 13 or 14, had used no alcohol, cannabis or nicotine in the past month.
+
 Teenagers can learn this or adapt the fuller techniques of this chapter and the last.
 
 ## In practice
@@ -528,6 +552,8 @@ Next say what has happened or may happen because of the behaviour: you tripped o
 
 Then say how you feel, briefly: angry, still upset, afraid. Don't swear, which inflames things. Say nothing about their character ("you're irresponsible", "you're thoughtless"). And don't pass off thoughts or inferences as feelings: "I feel that you don't care about me" or "I feel discounted" are judgments about them, not feelings.
 
+> **Later research.** Speaking from "I" is supported, with one useful addition. In [a 2018 study](https://pubmed.ncbi.nlm.nih.gov/29796350/), people judged how defensive someone would become on hearing different opening lines, and "I" lines were rated less hostile than "you" lines. The best of all also showed that the speaker understood the other side, which Garner's formula leaves out. A few words such as "I know you've been busy" would add it. The scenes were imagined, so this is how people expect the words to land, not proof from real arguments.
+
 ## The summary formula
 
 > I have a problem. When you [behaviour], [consequences], and I feel [feeling].
@@ -535,6 +561,8 @@ Then say how you feel, briefly: angry, still upset, afraid. Don't swear, which i
 ## Pause
 
 Then stop and say nothing. Give the other person time to think and to suggest a solution that suits you both. You look stronger, and people keep to solutions they helped shape. Anneke, an office manager, complained no one ever proposed a solution; in a role-play it turned out she allowed a second or two before repeating her complaint or adding another. When she made herself count silently to 20, people regularly offered a way to meet her need.
+
+> **Later research.** Research on negotiation backs the pause. In [four studies](https://pubmed.ncbi.nlm.nih.gov/33764081/), silences of at least three seconds went with better deals for both sides, and telling people to use them helped. The silence seemed to work by making people think, not by intimidating anyone. One limit: when a difference in rank was obvious, it helped when the senior person paused but not when the junior one did. Nobody tested a count of 20.
 
 ## Direct assertion
 
@@ -576,11 +604,15 @@ Every movement you make is given meaning by others, whatever you intend. Garner 
 
 Nonverbal signals rarely carry a message alone; they show how you feel about what's being said. "You're so clumsy" means one thing with a smile and another with a frown. Broadly, your **face shows which emotion** you feel and the **rest of your body shows how strongly**: a frown with "Please leave" shows anger, a finger pointing at the door shows how much; a smile with "Let's meet next week" shows liking, a pat on the back shows how much.
 
+> **Fact check.** The split between face and body does not hold up. In [a 2012 study](https://pubmed.ncbi.nlm.nih.gov/23197536/), people looked at photographs of others at moments of intense feeling, good or bad. They could tell which it was from the body alone, but not from the face alone. When a face was put on a different body, they read the feeling from the body and thought they saw it in the face. The body shows what the feeling is, not just how strong it is.
+
 Few people (actors, politicians, strippers and psychologists aside) notice their own silent signals, and many unknowingly send ones that discourage contact and contradict their words. Because body language is thought to be beyond conscious control, it is the message believed when the two conflict. Julie, a dental hygienist, was a skilled talker who couldn't keep a conversation going more than a few minutes. At a party Garner saw her smile weakly, cross her arms, rarely nod, and look at the other guests more than at the person she was talking to. Her words said "I'm interested in you"; her body said "Go away, I'm bored and uncomfortable."
 
 ## Personal space
 
 People carry a portable **personal territory** that only those close to them may enter. Garner describes it as roughly coffin-shaped: three to five feet in front for strangers, one and a half to three feet for friends, much less at the back and sides. Come closer and you signal hostility or intimacy; stay farther and you signal you've noticed them but don't want contact. Territory grows when people are angry or stressed, and varies by culture: Italians, French, Spanish, Russians and Latin Americans stand closer than North Americans, and Arabs, Garner says, want almost no personal airspace and converse at what North Americans would call intimate range.
+
+> **Fact check.** The point about Arabs is a stereotype that later evidence contradicts. A study of [nearly 9,000 people in 42 countries](https://www.bps.org.uk/research-digest/youre-my-space-how-preferred-interpersonal-distance-varies-across-world) asked how close someone could comfortably stand during a conversation. Saudi Arabia was among the three countries that wanted the *most* distance from a stranger, with Romania, at about 140 cm, and Hungary. Argentina wanted the least, about 80 cm, so the remark about Latin Americans fits better. People marked a diagram and were not watched in real conversations. The useful advice is Garner's own: let the other person set the distance.
 
 If people seem uneasy with you, you may simply be too close. A plumbing contractor found customers and neighbours backing away from him, and when he closed the gap they backed away again; rinsing with mouthwash five times a day didn't help. Garner, backed against his own desk, explained that his comfortable distance was most people's intimate distance. He learned to stand four feet away and let the other person set the distance.
 
@@ -592,7 +624,11 @@ Posture tells people how available you are and how interested. **Closed position
 
 Read others' posture too: wait until someone is in an open position before closing a deal or issuing an invitation, since they'll be more receptive. But signals aren't certain: crossed arms may mean cold, and Garner's aunt always crosses her right leg over her left, whatever the company. Adjust to what you see, remembering S. I. Hayakawa's reminder that the map is not the territory.
 
+> **Later research.** Garner's caution deserves more weight than his rule. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/36791676/) by three specialists lists the idea of a body language that can be decoded as the first of four common misconceptions about nonverbal behaviour. What a movement means depends on the person and the situation. Crossed arms are a reason to ask how someone feels, not proof that they will say no.
+
 **Mirroring** builds rapport: research shows that adopting a mirror image of your partner's posture (they cross left over right, you cross right over left) creates a sense of connection. Don't be obvious: don't copy gestures or tics, and wait a while after they shift before you do. To bring someone from closed to open, mirror their closed position until you feel connected, then gradually open up; if they don't follow, go back and start again.
+
+> **Later research.** Mirroring does seem to help, by less than early studies suggested. A [2026 analysis](https://link.springer.com/article/10.1007/s10919-026-00528-0) of 26 comparisons found that people like someone who copies their movements more than someone who doesn't. But much of that came from comparing the copier with a person who sat stiffly still; against someone moving naturally, the advantage was about a third as large. A [planned test in virtual reality](https://pubmed.ncbi.nlm.nih.gov/27739460/) found no effect at all. And [obvious copying backfires](https://link.springer.com/article/10.1007/s10919-023-00446-5): people who noticed it liked and trusted the other person less. Attending to someone and moving naturally gets you most of the way.
 
 ## Touch
 
@@ -601,11 +637,15 @@ Touch says "I like you" and "I care" in ways words can't. Two areas often need w
 - **Handshakes.** A limp handshake reads as weakness or disinterest, a firm one as strength and warmth. For extra warmth, put your left hand over their right while shaking.
 - **Hugs.** Many people don't hug for fear of standing with arms open and being refused. Garner's fellow instructor Robert Badal devised a way round it: shake hands with your right hand while putting your left on their right shoulder and moving closer. Nine times in ten they put an arm round your waist, drop the handshake and hug you; if not, you simply keep shaking hands and pat their shoulder.
 
+> **Later research.** The handshake advice holds up better than the hug. In [a study of 112 people](https://pubmed.ncbi.nlm.nih.gov/10909881/), handshakes did affect first impressions, and firm ones went with being more outgoing and less shy. As for hugs, [1,368 people in five European countries](https://pubmed.ncbi.nlm.nih.gov/26504228/) coloured in where on the body different people might touch them, and the area grew with how close they felt to the person. The manoeuvre here makes a hug hard to refuse, so the nine in ten who go along with it did not all necessarily want one. With anyone you don't know well, ask, or let them move first.
+
 ## Eye contact
 
 The eyes are so expressive that police think covering them alone enough to hide someone's identity in a published photo. Eye contact is a prerequisite for social success. Avoid it and people assume you're anxious, dishonest or more interested in whatever you're looking at, and you lose the chance to see how your words are landing. Meeting someone's eyes says you're more interested in them than in anything else. In conversation people look at each other for one to ten seconds at a time, more while listening than talking. To keep the floor while you gather your thoughts, look away; when you've finished, your returning gaze hands over the turn.
 
 You can't control your own **pupils**, but you can watch others'. Pupils widen in dim light, under cocaine, and when people see something they like. Persian carpet traders, Garner says, have long ignored a buyer's feigned indifference and watched his pupils instead. One of his psychology professors, asked how to tell if someone wants to be kissed, advised watching for their pupils to grow.
+
+> **Fact check.** Pupils show that someone is stirred, not that they are pleased. In [a 2008 study](https://pubmed.ncbi.nlm.nih.gov/18282202/), they grew more for pictures that aroused strong feeling, whether pleasant or unpleasant. Someone alarmed by how close you are may show the same wide pupils as someone who hopes to be kissed, and so may anyone in dim light. Don't use them to decide whether a kiss is welcome.
 
 ## Nodding
 
@@ -615,7 +655,11 @@ Not nodding at all, which is commoner than you'd think, suggests disagreement, c
 
 The smile is probably the most important single way to signal interest. Garner says frowning takes seventy-two muscles and smiling twenty-three. A smile says I like you, I enjoy being with you, you can relax with me; without one, people assume you're uninterested or cold.
 
+> **Fact check.** The muscle count is folklore. [Snopes collected versions](https://www.snopes.com/science/smile.asp) going back to 1931, with anything from 20 to 100 muscles for a frown and 1 to 22 for a smile, and found no agreed figure from anatomy. It also points out that a count would not show which takes more effort. There are better reasons to smile, and Garner gives them.
+
 Few people check how their smile looks. At UCLA Garner wore what he called his "reserved interest smile", meant to look friendly but not needy. It drew no response, so he decided he wasn't attractive and UCLA was the least friendly place on earth, and nearly stopped smiling. In Lund, Sweden, a waitress he liked asked why he always looked at her so sadly. A mirror confirmed it: his lips barely turned up and there was no crinkle under the eyes, which is what makes a smile warm. People had ignored him because they thought he wasn't interested, and he had returned the favour. He practised in the mirror, and back at UCLA he smiled at everyone; more than half smiled back. He felt like a man who had been starving at a banquet.
+
+> **Later research.** The crinkle does make a smile look happier to others, but it is not a reliable sign that someone is happy. Researchers [studied 751 smiles](https://pubmed.ncbi.nlm.nih.gov/34337430/) from 136 people who had been amused, embarrassed, frightened or put in pain. Crinkled eyes said something about how positive a smile seemed to onlookers. They said little about how the person felt that the rest of the smile didn't already show, and it depended on the situation. So practise in the mirror if you like, but don't judge other people's sincerity by their eyes.
 
 ## SOFTEN
 
@@ -633,6 +677,8 @@ Arthur Wassmer, in *Making Contact*, sums up the signals of warmth and interest 
 To someone usually unexpressive, these may feel far too forward. Julie practised SOFTENing in a role-play; it felt awkward at first, but in about ten minutes she had a fair command of it. She said afterwards it was fun but that people in real life would find her overpowering. The group disagreed unanimously: she had come across not as aggressive but as assertive, and good at showing she was enjoying herself and the other person.
 
 SOFTEN has a bonus: expressing an emotion outwardly tends to make you feel it inwardly, which Garner attributes to **cognitive dissonance**. Smile and you may feel happier; open your posture and you may feel more open; lean forward and you become more involved.
+
+> **Fact check.** The effect is real, but it has a different name. **Cognitive dissonance** is the [discomfort of holding two things that don't fit together](https://dictionary.apa.org/cognitive-dissonance). The idea that putting on an expression brings on the feeling is called **facial feedback**. It was tested in [a 2022 study](https://pubmed.ncbi.nlm.nih.gov/36266452/) with 3,878 people in 19 countries: copying a smile, or deliberately moving the face into one, made people feel somewhat happier. That supports the smile. It did not test open arms or leaning forward.
 
 ## In practice
 
@@ -668,13 +714,19 @@ Grant, it turned out, had no trouble talking to men or to women he wasn't attrac
 
 Ellis, founder of **Rational-Emotive Therapy (RET)**, and Beck, a psychiatry professor at the University of Pennsylvania, identified the beliefs behind severe anxiety, guilt and depression. Garner groups them into four: **copping out, catastrophising, overgeneralising and demanding**. Tested against real-world evidence, each proves irrational and unprovable, and Garner reports that dozens of studies, and the experience of over 20,000 RET therapists, show that people who challenge such beliefs and replace them with rational ones sharply reduce their anxiety and become free to act.
 
+> **Later research.** The therapy works, though perhaps not for the reason given. A [review of 50 years of studies](https://pubmed.ncbi.nlm.nih.gov/28898411/) found that Ellis's method had a medium-sized benefit. For social anxiety disorder, the kind of anxiety that disrupts a person's life, [101 trials](https://pubmed.ncbi.nlm.nih.gov/26361000/) point to one-to-one cognitive behavioural therapy, its close relative, as the best first treatment. What is less clear is whether arguing with your beliefs is the part that helps. A [2007 review](https://pubmed.ncbi.nlm.nih.gov/17157970/) found little evidence that it adds much to the rest of the therapy, and in [a trial for social phobia](https://pubmed.ncbi.nlm.nih.gov/7654156/), facing the feared situations without it worked about as well. So do the disputing if it gets you started, but count on Chapter 13's practice.
+
 ## Copping out
 
 **Copping out** is telling yourself that events "make" you anxious: blaming the outside world for feelings that come from your beliefs. To challenge it, ask where the proof is that the event is making you anxious. There is none; remind yourself firmly that your beliefs are responsible and that you will no longer react like a puppet whenever things may not go your way. Garner says studies suggest that understanding this alone can be liberating. Then look for the other three beliefs in your self-talk and dispute them too. When you're in a hurry, or facing a belief you've already disputed many times, use **Wolpe's technique**: say "Stop!" silently or aloud, and go and do what you planned.
 
+> **Later research.** Saying "Stop!" can bring the thought back. A [review of 31 studies](https://pubmed.ncbi.nlm.nih.gov/32286932/) found that thoughts people try to suppress tend to return more often afterwards. It is not hopeless, though: in [a 2023 trial](https://pubmed.ncbi.nlm.nih.gov/37729415/), 120 adults were trained for three days to block particular thoughts, their fears did not rebound, and they felt less anxious. That was guided practice, not a single command. The second half of the technique, going and doing what you planned, is the safer part to rely on.
+
 ## Catastrophising
 
 **Catastrophising** is adding to the rational thought "this might not go as I want" the irrational one that it would be terrible, awful or horrible, and that you couldn't stand it. That self-talk sets off the body's ancient emergency system, built for fighting or fleeing attackers: a churning stomach, sweat, adrenaline, a pounding heart, blood drawn from the brain to the muscles. You aren't in danger, but your body acts as if you were. Running away brings instant relief, which rewards avoidance; staying makes you awkward. Ironically, when we most want to do well we're least able to: we stumble over words, and memory goes blank in exams. Garner spent days imagining everything that could go wrong at a dinner for a professor and his wife, was too anxious to speak when they came, was sick in the bathroom, and shook so much carrying the chicken that most of it slid off the tray onto the professor's feet.
+
+> **Fact check.** Worry does not drain the brain of blood. When [16 volunteers did stressful mental arithmetic](https://pubmed.ncbi.nlm.nih.gov/31465595/), blood flowed about 7 percent *faster* through a main artery of the brain. In [a brain-scanning study](https://pubmed.ncbi.nlm.nih.gov/16306271/), the more stressed people felt, the more the flow rose in some regions at the front. These were small studies of mild stress, not panic. The churning stomach, sweat and pounding heart are real enough.
 
 To challenge catastrophising:
 
@@ -692,6 +744,8 @@ Labels are irrational in three ways:
 - **They assume the past decides how you'll do.** In fact **failure is the price of success**: everyone who succeeds fails often. An estate agent shows a house to many buyers who find it too big, too small, too far or too modern before one buys. And nobody wins unanimous approval: a president with a 60 percent rating is unusually popular, yet tens of millions dislike him; plenty of people dislike any celebrity you can name. Not everyone will like you either.
 - **They turn a situational problem into a global one,** confusing who you are with what you did in one corner of life. Grant wasn't shy with his parents, teachers, dorm friends or shop clerks, perhaps 95 percent of the people he met. Garner's drawing makes the point: a circle almost entirely labelled NOT SHY, with only a thin wedge marked "shy". Labelling all of yourself from 5 percent of your behaviour makes no sense; likewise, those who call themselves failures usually have friendships, careers, studies or skills that are going well. Mistakes don't *make* you anything.
 - **They limit what you attempt.**
+
+> **Fact check.** Acting shyly is not simply a choice. Researchers who [followed 165 infants](https://pubmed.ncbi.nlm.nih.gov/32312813/) found that those who were wary of new things at 14 months tended to be more reserved adults at 26, with somewhat less easy relationships with friends and family. That is a tendency across a group, not a fate for any one child, and as the note in the Introduction says, traits can shift. If you have always been shy, you haven't been doing anything wrong, and you may simply need more practice than Big Al.
 
 ## Overgeneralising about others
 
@@ -716,6 +770,8 @@ Such rules limit you and send false messages: if you don't smile, start conversa
 **Demanding perfection of others.** The best is the enemy of the good. Garner's neighbour Dale, playing what Eric Berne called "Blemish", rejected women in a single year for being too tall or too short, too sedentary or too athletic, too religious or not enough, too bookish or not bookish enough. Each reason sounded sensible on its own; together they show him demanding someone who doesn't exist, and lonely as a result. A counselling professor told Garner he had tried to find a perfect woman, but every one he met was, unfortunately, human.
 
 **Demanding that others obey your rules.** You control your own behaviour but very little of other people's, which flows from their mood, health, history, view of you, the situation, their role models and ideals; given all that, they have every reason to act as they do. Working for change gets better results, and upsets you less, than demanding it. Ted, a colleague, insisted strangers be friendlier before he would approach them, and met almost no one for years; when he finally began smiling, asking about people and sharing himself, they responded in kind. Thelma was angry that her son wouldn't share his stew or spare a dime for the phone; Garner pointed out that, according to Piaget, children that age are normally selfish, and suggested praising him when he did share and setting an example, rather than raging at what she couldn't change.
+
+> **Fact check.** Piaget did not say that young children are selfish. He called them *egocentric*, meaning that they find it hard to see a situation from someone else's point of view, which is [not the same thing](https://sk.sagepub.com/ency/edvol/embed/schoolpsychology/chpt/egocentrism). Sharing starts early, too. In [a study of 51 toddlers](https://pmc.ncbi.nlm.nih.gov/articles/PMC3578097/), two-year-olds often shared toys or food, unprompted, with an adult who had none, and 18-month-olds did so when given enough hints. That suits Garner's advice to Thelma: praise and example build on something already there.
 
 ## Challenging demanding beliefs
 
@@ -770,11 +826,15 @@ Divide a daunting goal into subgoals. To invite a co-worker, B., whom you don't 
 
 Two techniques cut the anxiety: disputing your irrational beliefs (Chapter 12) and **covert rehearsal**, trying the behaviour out in your mind first. If possible, first watch someone do something similar, as a model to copy or improve on. Then vividly imagine yourself doing it and getting a good response, seen through your own eyes rather than like a TV scene, with the colours, smells and sounds, acting well while others respond as you'd like. Do it anywhere (in bed, in the shower, at your desk), but consistently. Five minutes a day helps: behavioural psychologists routinely recommend it, Garner says dozens of studies show it makes people more relaxed and skilled socially, and mental practice also improves fencing, skiing, tennis, wrestling and basketball free throws.
 
+> **Later research.** Rehearse the steps, not just the happy ending. A [review by the psychologist Gabriele Oettingen](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00562/full) and a colleague describes several studies in which people who had rosier daydreams about a goal did worse at reaching it, including starting a romance, exam grades and finding work. Their explanation is that enjoying success in your head saps the effort to get it. They recommend picturing the wish and then the obstacle most likely to stop you. So imagine what you will say if the other person looks bored, as well as the warm welcome.
+
 ## Reward yourself
 
 Choose a reward before you start, so success is more desirable and the new behaviour is reinforced even if no one else notices. It must be something you really want: clothes, a book, sports gear, rich food, a long walk or drive, a day in the country, a film, an hour in the garden. Give it immediately and generously; skimp and you'll stop taking your promises seriously.
 
 Also **praise yourself** ("You did it!", "I'm proud of you!"). Garner cites a study in which assertive people often complimented themselves and passive people often ran themselves down: not one assertive person typically criticised himself and not one passive person typically praised himself, as though the passive group's self-reward had broken down. Since behaviour follows its consequences, people who constantly punish themselves become passive. Don't sneak criticism into the praise ("…but you were awkward", "she only said yes out of charity"). Even when the response isn't what you wanted, praise yourself for meeting the goal and trying, and look for a better way next time: good eye contact and two open questions, and she'd have said yes if she weren't going skiing, so ask again Tuesday; three minutes of conversation is progress, so plan more questions next time; he said no, but I'm glad I tried. Most people dwell on failures, which only hurts and drains them; learn from mistakes, leave them behind, and dwell on successes.
+
+> **Later research.** Keep the praise tied to what you did. In [two experiments](https://pubmed.ncbi.nlm.nih.gov/19493324/), people with low self-esteem who repeated "I'm a lovable person" felt worse than those who did not, while people with high self-esteem felt only slightly better. "I asked her, as I planned" is a fact, and harder to argue with. The study Garner cites also cannot show that self-criticism makes people passive: it found the two together, and either could lead to the other.
 
 ## Real-life applications
 
