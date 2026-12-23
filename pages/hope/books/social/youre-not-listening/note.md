@@ -7,7 +7,7 @@ summary: Why modern life has made us bad listeners, what we lose by it, and how 
 
 # The book in brief
 
-*Kate Murphy, You're Not Listening: What You're Missing and Why It Matters (2020). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion. Examples marked "Original example" are written for this note; everything else is from the book.*
+*Kate Murphy, You're Not Listening: What You're Missing and Why It Matters (2020). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion. Examples marked "Original example" are written for this note; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and in Chapters 1 to 4 and 6 to 17. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 When did you last really listen to someone, without planning your reply, glancing at a phone or jumping in with an opinion? And when did anyone last listen that way to you? Murphy, a journalist who contributes to *The New York Times* and has listened to people for a living, found that most of those she asked had to stop and think, and that many could name nobody. We teach and reward speaking, she argues, and hardly ever listening. The price is loneliness, misunderstanding, and a public life in which everyone broadcasts and few take anything in.
 
@@ -82,6 +82,8 @@ The result, she argues, is a creeping isolation and emptiness that drives people
 
 Her case for the importance of listening is that wars, lost fortunes and broken friendships have come from its absence, and that it is the only way we engage, understand, connect, empathise and develop. She enlists two authorities: President Calvin Coolidge, who observed that nobody had ever lost a job by listening, and the Greek philosopher Epictetus, who held that we have two ears and one tongue so that we will hear twice as much as we say.
 
+> **Fact check.** The line about two ears is usually traced to another Stoic. The ancient writer Diogenes Laertius [gives it to Zeno](https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_VII), who founded the school some four centuries before Epictetus, as a reply to a young man who was talking nonsense. The version Murphy quotes is from a modern collection of sayings published under Epictetus's name. The advice is as good from either.
+
 ## How the book was made
 
 Murphy is a journalist who has interviewed everyone from Nobel laureates to homeless toddlers. She regards herself as a professional listener and admits that she still falls short. For about two years she studied the academic research on listening: its biomechanics and neurobiology, and its psychological and emotional effects. She also recorded hundreds of hours of interviews in many countries, some with people who study listening and some with people who do it for a living: air traffic controllers, bartenders, focus group moderators, hairdressers, hostage negotiators, priests, psychotherapists, radio producers and spies.
@@ -138,7 +140,17 @@ Researchers now speak of an epidemic of loneliness. Murphy gathers the evidence:
 - In 2018 the United Kingdom appointed a minister for loneliness, after a 2017 report found that 9 million people there often or always felt lonely.
 - In Japan, companies such as Family Romance hire out actors to play a lonely client's friend, relative or partner. Nothing sexual is involved: people are paying for attention. A mother estranged from her son might rent one to visit her; a bachelor might rent a wife to ask how his day went.
 
+> **Fact check.** On the health risks: being cut off from people is bad for you, but the comparison with cigarettes is looser than it sounds. The [2010 review](https://pubmed.ncbi.nlm.nih.gov/20668659/) behind it pooled 148 studies of social ties of many kinds, from living alone to having a wide circle, and not just of loneliness. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/37337095/) of 90 studies, with 2.2 million people, separated the two. Isolation went with a 32 per cent higher risk of dying, and feeling lonely with 14 per cent. These are links, and cannot prove that loneliness is the cause.
+
+> **Later research.** On the rise since the 1980s: loneliness has grown among the young, but more gently than a jump from 20 per cent to nearly half. A [2021 analysis](https://pubmed.ncbi.nlm.nih.gov/34898234/) compared 345 studies that had given the same questionnaire to about 125,000 young adults between 1976 and 2019. Scores rose steadily, by a moderate amount in all. The authors thought that worth attention, but called the word "epidemic" exaggerated.
+
+> **Fact check.** On suicide: the worldwide rate has been falling, not rising. The World Health Organization's [report for 2021](https://iris.who.int/handle/10665/381495) puts the drop since 2000 at 35 per cent, after allowing for age. The Americas were the only region where the rate went up, by 17 per cent, so the worry about the United States stands. The 60 per cent figure comes from an older WHO page.
+
+> **Later research.** On Family Romance: its stories need care. In 2019 the Japanese press found that an employee had posed as a client in a television documentary, and *The New Yorker* then looked again at its own 2018 article, one of Murphy's sources. It [found strong evidence](https://www.newyorker.com/magazine/2018/04/30/japans-rent-a-family-industry) that the founder and two supposed clients had made false claims about their lives. One, presented as a lonely widower, was married. The founder denied any deception. The magazine adds that firms which rent out relatives do exist in Japan and are well documented.
+
 Loneliness affects men and women, and all races, about equally. But it is worst among **generation Z**, the first to grow up with screens, who also report worse health than any other generation, the elderly included. Since 2008, admissions to hospital of children and adolescents for suicidal thoughts or attempts have more than doubled. Teenagers date less, see friends less, and are less likely to get a driving licence or even to go out without their parents. The more screen time, the more unhappiness: thirteen- and fourteen-year-olds who use social media heavily raise their risk of clinical depression by 27 per cent, and are 56 per cent more likely than lighter users to say they are unhappy. An analysis pooling many studies of young people who habitually play video games found more anxiety and depression among them too.
+
+> **Fact check.** The link between screens and unhappiness is smaller than these percentages suggest. A [2019 analysis](https://pubmed.ncbi.nlm.nih.gov/30944443/) of three large surveys, with about 355,000 teenagers, found that their use of digital technology explained at most 0.4 per cent of the differences in their well-being. The finding on video games is also narrower: [that review](https://pubmed.ncbi.nlm.nih.gov/29192524/) was of problem gaming, not of playing regularly. When [researchers followed nearly 39,000 players](https://pubmed.ncbi.nlm.nih.gov/35911206/), using the game companies' own records, the hours played had little or no effect on well-being.
 
 The telling case for Murphy is an anonymous person who in 2004 posted in an obscure chat room that he was lonely and asked whether anyone would speak to him. The post went viral, and threads it inspired are still active. Many who replied were not alone at all: one was surrounded by people every day and felt cut off from them. The lonely lack somebody to confide in and, just as important, somebody who confides in them. Murphy notices that the writer asked to be spoken **to**: he wanted somebody to listen to. Connection has to run both ways, with each person listening and picking up on what the other says.
 
@@ -221,6 +233,8 @@ Electronic messages are more efficient, and speakers can be slow, boastful, over
 - **It is among the last things to go.** Hunger and thirst leave the dying first, then speech, then sight. Touch and hearing stay to the end.
 - **Losing it costs a great deal.** Deaf and hearing-impaired children can have trouble recognising emotions and developing empathy, and hearing loss later in life harms people emotionally, cognitively and in how they behave. Helen Keller, deaf and blind, thought deafness much the worse of the two, because it cut her off from the human voice that brings language and stirs thought.
 
+> **Later research.** Hearing does seem to be among the last senses to go. A [2020 study](https://pubmed.ncbi.nlm.nih.gov/32587364/) recorded the brain waves of hospice patients close to death. Most of the five who no longer responded to anything around them still showed a reaction to a change of tone, much as healthy young people do. The study was tiny, and it cannot show that they understood words, but it gives some support to those who go on talking to a dying person.
+
 **Hearing** is not **listening**, though; it is what comes before it. Hearing happens to you, while listening is something you do: the best listeners concentrate, bring in their other senses, and work to find meaning in all that arrives. The goal is understanding, and that takes effort.
 
 ## Brains in step
@@ -248,11 +262,15 @@ Few people fit one box exactly. Most fall somewhere on a line from secure to ins
 
 Nor is it fixed. People change when they learn to listen and respond to others emotionally and, just as important, allow others to listen and respond to them. More often, though, they go through life recreating what they knew as children. They listen selectively, to people who sound like the first people they heard, and deepen the old neural pathways, like wheels following ruts in a dirt road.
 
+> **Fact check.** Childhood patterns carry over less than this suggests. A [2013 review](https://pubmed.ncbi.nlm.nih.gov/23210665/) of 127 papers, covering some 21,000 attachments, found that how secure a person was at one age predicted only moderately how secure they were at another. Over gaps of more than fifteen years, no reliable link was left. That supports her point that people change, more than the idea that most replay their early years. Children at risk were the exception: those who began insecure mostly stayed so.
+
 Her example is the owner of a shipping business in New Orleans, several times married, who talked entertainingly and without pause, answered his own questions, and boomed like a stage actor over anyone who tried to join in. In a rare reflective moment he revealed that when he tried as a boy to tell his father about anything troubling him, his father cut him off: that was enough of that. Talking about feelings, he told Murphy as he brushed aside one of her questions, is how you lose your audience. Having grown up without an audience, he was desperate not to lose one now, and could not bear to tune in to anyone else's wavelength.
 
 ## Teaching parents to listen
 
 Several programmes now try to break this cycle before it passes to another generation: **Circle of Security**, **Group Attachment-Based Intervention** and **Attachment and Biobehavioral Catch-Up**. They teach parents of babies and toddlers to listen and respond before unhealthy patterns are set in the child's developing brain. Parents say that they use the same methods with spouses, colleagues and friends. It is hard for many of them, since they were abused or neglected themselves, expect criticism, and have learned without knowing it to tune out or talk over people. Even so, published studies show marked falls in children's problem behaviour and better listening by parents, and demand is growing: within ten years Circle of Security alone has trained over 30,000 facilitators, in 22 countries.
+
+> **Fact check.** Demand is not proof, and the results for Circle of Security are weak. The studies cited in the book's notes are of the other two programmes. When its parenting course was [tested in 2017](https://pubmed.ncbi.nlm.nih.gov/28401843/) with 141 mothers, they reported fewer unsupportive reactions to a child's distress, but overall the children were no more securely attached and behaved no better. A [2022 Australian trial](https://pubmed.ncbi.nlm.nih.gov/35227399/) with 85 parents and carers called its effects small and rarely significant, and suggested considering programmes with better evidence.
 
 Video is central to many of them, because in the moment we are too busy, or too much in our own heads, to notice when we are not paying attention. A recording can be paused, slowed and watched frame by frame. Facilitators study themselves and one another, and parents see the chances to listen that they missed.
 
@@ -306,6 +324,8 @@ Advice, on the other hand, is plentiful, most of it from business consultants an
 
 The assumption is that you listen in a set way **to get what you want**: a date, a sale, better terms, a promotion. Listening may well bring those things, Murphy agrees, but if they are your only reason, you are putting on a show, and people will sense it. If you really are paying attention, you do not need to act as if you are.
 
+> **Later research.** People are worse at spotting a pretend listener than this suggests. In [five studies](https://pubmed.ncbi.nlm.nih.gov/37971834/) with 1,225 people, minds wandered from the conversation 24 per cent of the time, and speakers often believed that they were being heard when they were not. Those told to divide their attention could pass for attentive listeners. So nods and eye contact prove little, which is her point, but do not count on the other person noticing, or saying, that you have drifted off.
+
 ## Curiosity, which we are born with
 
 What listening needs above all is **curiosity**. We all had it once. To small children everything is new, so they ask a million questions, some of them mortifying, and listen hard to the answers, which is why they repeat the very thing you hoped they had missed. The physicist Eric Betzig, who told Murphy about it after winning the 2014 Nobel Prize in Chemistry for a super-high-resolution microscope, says that everyone is born a scientist, but that many have it beaten out of them. He counts himself lucky to have kept a child's enthusiasm for experiment.
@@ -329,6 +349,8 @@ Ingvar Kamprad, the founder of IKEA, lived mostly in seclusion but would turn up
 Two things kill curiosity: believing that you know how a conversation will go, and being anxious about it. That is why strangers ignore one another every day in trains, lifts and waiting rooms. Behavioural scientists at the University of Chicago tested what happens if they do not. They assigned hundreds of bus and train commuters to sit in solitude, to engage with a stranger, or to do as they normally would.
 
 Most predicted that talking to a stranger would make for the least happy and least productive journey. The opposite happened. Those who talked were the happiest after their journey, and did not feel that it had kept them from their work. They had been sure that others would not want to talk and that it would be awkward, yet nobody reported being rebuffed or insulted.
+
+> **Later research.** The finding has been repeated. In [a study on London trains](https://pubmed.ncbi.nlm.nih.gov/34618536/), published in 2022, commuters told to talk to a stranger had a better journey, and learned more, than those who sat alone or did as they usually would. This time commuters did expect a conversation to be pleasant. What put them off was the worry that the other person would not want to talk.
 
 ## Why uncertainty is worth it
 
@@ -390,6 +412,8 @@ André Maurois thought of a happy marriage as a conversation that, however long,
 ## Dunbar's layers of friendship
 
 The British anthropologist and evolutionary psychologist Robin Dunbar told Murphy that friendship is kept up mainly by **everyday talk**: asking how someone is and listening to the answer. He is known for **Dunbar's Number**, about 150: the most people we can really manage in a social network, people we know well enough to join for a drink if we ran into them in a bar. We have no mental or emotional room for more.
+
+> **Later research.** The number 150 is far less exact than it looks. Dunbar worked it out from the size of the brains and groups of monkeys and apes. When researchers [redid the sum in 2021](https://pubmed.ncbi.nlm.nih.gov/33947220/) by several methods, they got averages anywhere from 16 to 109, with margins of error that ran from 2 to 520. They concluded that no single number can be reached this way. His point that friendships are kept up by regular talk does not depend on it.
 
 Within the 150 there are **layers of friendship**, like the tiers of a wedding cake, set by the time we give:
 
@@ -543,6 +567,8 @@ We stay away a little too long and come back having missed something. Without kn
 - **Intelligent people** are often worse listeners. They come up with more things to think about, and are more inclined to assume that they know what is coming. A high IQ also tends to come with more neuroticism and self-consciousness, so worries easily take over.
 - **Introverts** are often thought to be good listeners because they are quiet, but that is wrong too. Their own heads are so busy that it is hard to make room for more, and because they tend to be sensitive they may have had enough sooner. It can feel like being bombarded.
 
+> **Later research.** On intelligent people: the claim that they are more neurotic has not held up. A [2022 study](https://pubmed.ncbi.nlm.nih.gov/36396607/) compared about 16,000 people with very high scores on intelligence tests with 236,000 others. The high scorers were slightly less neurotic, and had about 30 per cent lower odds of general anxiety. Whether clever people listen worse is a separate question, which the study did not test.
+
 ## Spend the surplus on the speaker
 
 Ralph Nichols, who taught rhetoric at the University of Minnesota, is often called the father of listening research. Early on, teaching speech and coaching debate in a high school, he saw that the students who practised listening grew better at persuading. He came to believe that how well you concentrate on speech depends on how you use, or misuse, the **spare thinking time**.
@@ -607,6 +633,8 @@ Her students find this hard. They have got where they are by arguing forcefully,
 ## The bear in the scanner
 
 Neuroscientists at the University of Southern California's Brain and Creativity Institute scanned people with firm political positions while challenging their beliefs. Parts of the brain responded as they would to a bear in pursuit. In fight, flight or freeze mode it is very hard to listen: nobody stops to ask the bear for its reasons.
+
+> **Fact check.** The bear is Murphy's own comparison, not the study's. [The researchers](https://pubmed.ncbi.nlm.nih.gov/28008965/) scanned 40 people, all of them liberals, as they read arguments against their views. Challenges to political beliefs chiefly stirred areas linked with thinking about oneself and turning away from the outside world. Alarm came into it in a smaller way: those who changed their minds least tended to show more activity in the amygdala. So a challenge to a belief can stir emotion, in some people more than others, but the scans did not show a mind in flight from danger.
 
 Murphy sees the signs all round:
 
@@ -683,6 +711,8 @@ It worked far better. Officials had expected images of the Nazis as brutal barba
 
 Business soon followed. In the 1950s Betty Crocker cake mixes contained powdered egg and needed only water, but they were not selling. A focus group explained it: women felt **guilty** because it was too easy. General Mills took the egg out, so that cracking fresh ones in felt like an honest effort. (The cakes were fluffier too.) Focus groups have since shaped much of what is on the shelves and the screen, and what candidates campaign on.
 
+> **Fact check.** This is a favourite story in marketing, but the egg probably did not rescue cake mix. [Snopes](https://www.snopes.com/fact-check/something-eggstra/), drawing on the food historian Laura Shapiro, reports that sales doubled between 1947 and 1953, and that the research came when they levelled off some years later. Firms had argued over dried or fresh eggs from the start, and fresh ones made better cakes. General Mills chose fresh eggs while its rival Pillsbury left them in the mix, and neither choice sank its maker. The women's unease was real: it did come up in the interviews.
+
 ## The drift to numbers
 
 Decisions now rest more and more on **big data**: online analytics, social media monitoring, phone tracking. One reason is the flood of data available. Another is cost, since a focus group runs to between $5,000 and $9,000. And it has become hard to find people who have not done it before. Some make a sideline of giving opinions, at $50 to $100 for two hours. Screening is meant to keep anyone from taking part twice in six months, but people lie. One veteran, whose record was four groups in a week, advised others online to say yes to any oddly specific question, since that must be the answer wanted.
@@ -756,6 +786,8 @@ After three years they had an answer. In the most productive teams:
 - members had higher **average social sensitivity**: they were good at sensing one another's feelings from tone, faces and other unspoken cues.
 
 In other words, good teams listened to one another. That made their answers more considerate and more to the point, and created **psychological safety**: people offered what they knew and thought, confident that nobody would cut them off or brush them aside.
+
+> **Fact check.** Two pieces of research seem to be run together here. [Google's own account](https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness) of the project lists five things that mattered, with psychological safety first, and says nothing of equal speaking time. That finding, and the one on social sensitivity, appear in almost the same words in [an outside study](https://pubmed.ncbi.nlm.nih.gov/20929725/) of 2010, in which 699 people worked on tasks in small groups. [Critics](https://pubmed.ncbi.nlm.nih.gov/29016184/) have called the evidence for its main idea, a general intelligence of groups, weak. A [2021 analysis](https://pubmed.ncbi.nlm.nih.gov/34001598/) of 1,356 groups, by some of the same authors, supported it, and again found that reading other people's feelings helps.
 
 It was news at Google, but Ralph Nichols had said the same in the 1950s. The difference is that then listening made you better at your job, and now it probably **is** your job. Nearly all growth in jobs since 1980 has been in work with a lot of social interaction, while jobs of mainly analytical work, which an algorithm can take over, have been vanishing. A study in the *Harvard Business Review* found that the time managers and employees spend in collaboration has grown by 50 per cent or more in twenty years. In many companies people spend as much as 80 per cent of the day communicating.
 
@@ -856,6 +888,8 @@ By the time a programme goes out, each producer may have heard the interview thr
 - **We interpret personally.** A "decent hour" to go to bed is ten at night to one person and two in the morning to another. Hard work, spicy food and "not far" depend on who is speaking. Euphemisms hide what people do not want to say outright.
 - **Language shapes perception.** This is **linguistic relativity**, or the Sapir-Whorf hypothesis. South African and British researchers showed Swedish and Spanish speakers two animations, a line growing longer and a container filling, and asked how much time each took. Swedish describes time as distance (long, short), Spanish as volume (big, small). Swedish speakers were misled by the longer line, and Spanish speakers by the fuller container.
 
+> **Fact check.** On language and time: the effect was real but limited, as [the study](https://pubmed.ncbi.nlm.nih.gov/28447839/) itself says. It appeared only when the difference was hard to judge, and vanished when the word cues were taken away. People who spoke both languages were misled in one way or the other according to the language they were tested in. So language can nudge how we perceive time, but does not fix it.
+
 ## Know your own tender spots
 
 What gets in the way most is **your own emotions and sensitivities**. You have no team of producers to correct your hearing, so you must know yourself. If someone calls your outlook original and you have always felt out of step, you may hear "odd" when they meant "refreshing". If you know that you have that tender spot, you can consider what else they might have meant, and ask. It is like adjusting your mirrors to reduce a blind spot.
@@ -880,6 +914,8 @@ We miss lies, and truths, because when something does not make sense we rarely s
 Graham Bodie, who also trains salespeople, warns that gliding over what does not make sense is a leading cause of expensive mistakes. **Assume that everything is relevant.** If something seems odd, stop and say that when they said such-and-such, you were confused.
 
 Among the disasters that came of confusion nobody cleared up, Murphy counts the loss of the *Challenger*, the fall of Lehman Brothers, and the roughly 250,000 deaths a year that medical errors cause in the United States. Every day is also full of tiny miscommunications. For each one that we catch, there are many more that we never notice, along with the hurt feelings, missed chances and botched jobs that follow.
+
+> **Fact check.** The figure of 250,000 is probably far too high. A [2020 review](https://pubmed.ncbi.nlm.nih.gov/31965525/) pooled eight studies in which doctors had gone through the records of 12,503 people who died in hospital, and 3.1 per cent of the deaths were judged preventable. That comes to about 22,000 a year in the United States, mostly among patients already expected to live less than three months. It counts deaths in hospital only. Her advice to stop and ask is sound at either number.
 
 Misunderstandings are useful all the same, as reminders that other people are not like us. The only mind we know is our own, so we assume that others share our logic and motives, when they have different histories and baggage. Each surprise is an invitation to listen more closely and ask more deeply.
 
@@ -945,6 +981,8 @@ The answers matter, because this voice shapes how you ponder things, read situat
 ## Why we avoid being alone with it
 
 People go to great lengths not to listen to themselves. In eleven experiments with more than seven hundred people, University of Virginia psychologists found that most did not enjoy being alone in a room for six to fifteen minutes with nothing to do but think. In one of them, 64 per cent of the men and 15 per cent of the women gave themselves electric shocks rather than sit with their thoughts.
+
+> **Fact check.** The paper gives different figures for the shocks, and they rest on few people. [It reports](https://pmc.ncbi.nlm.nih.gov/articles/PMC4330241/) that 12 of 18 men (67 per cent) and 6 of 24 women (25 per cent) gave themselves at least one in fifteen minutes. The wider finding has held up. A [2019 study](https://pubmed.ncbi.nlm.nih.gov/30035566/) of 2,557 people in eleven countries found that everywhere they enjoyed everyday things done alone, such as reading, more than sitting and thinking.
 
 Murphy concludes that many people have a Spanky. Even a friendly voice tends to raise what weighs on us, such as relationships, disappointments and health, because we are problem solvers, and in quiet moments the mind goes to what needs fixing. Some people keep busy so as not to hear it. But **suppressing the inner voice gives it more power**. It grows louder, you grow busier, and if it cannot get your attention by day it will wake you at four in the morning.
 
@@ -1060,6 +1098,8 @@ Julie Metzger, a nurse in Seattle, has for nearly thirty years run Great Convers
 
 Arthur Aron, a psychologist at Stony Brook, put students who were strangers into pairs and gave them **thirty-six expansive questions** to ask in turn: whether they rehearse phone calls, what a perfect day would be, when they last sang to themselves or to somebody else, whether they would choose to keep the mind or the body of a thirty-year-old until they were ninety. They felt intensely close afterwards, far more than pairs who spent the same time on a task, and two pairs later married. Little noticed when it was published, the study became famous more than twenty years later through a 2015 *New York Times* essay, and people now use the questions to begin a romance or revive one.
 
+> **Fact check.** The weddings are a smaller story than this. [*Scientific American*](https://www.scientificamerican.com/podcast/episode/love-and-the-brain-part-1-the-36-questions-revisited/) traced the tale to two people who married after an earlier experiment, reported in 1991. It used a longer and more flirtatious list, written to encourage people to fall in love. The thirty-six questions were adapted from it to build closeness between strangers, and that they do. In [a 2024 study](https://pubmed.ncbi.nlm.nih.gov/38464813/), 131 pairs of children aged nine to thirteen met online, and those given questions of this kind felt closer than those who were not.
+
 ## Collecting stories
 
 **Good listeners are good questioners.** Asking and listening strengthen each other: you must listen to ask something relevant, and once you have asked, you have a stake in the answer. What is love, Murphy asks, but listening to another person's evolving story and wanting to be part of it? That goes for friendship as much as romance, and listening to a stranger may be among the kindest things you can do.
@@ -1152,6 +1192,10 @@ People give themselves away. Freud said that nobody can keep a secret: if the li
 - **Practice.** We are fairly good at telling fake from real if we have had experience. People brought up by parents who were emotionally flat, or always depressed or angry, have trouble reading faces, and so do people who spend too long on screens. It can be reversed: after only five days at an outdoor camp without devices, children were significantly better at identifying emotions than children who had kept theirs.
 - **Colour.** Blood flow round the nose, brows, cheeks and chin shifts the face's colour slightly with each emotion, in the same pattern whatever the sex, ethnicity or skin tone. When Ohio State University researchers laid those patterns over neutral faces, people named the feeling correctly up to 74 per cent of the time.
 
+> **Later research.** On expressions: faces are a less reliable guide than this. A [2019 review](https://pubmed.ncbi.nlm.nih.gov/31313636/) of the research found that people do smile when happy and scowl when angry more often than chance would produce. But how they show a feeling varies a great deal between cultures, situations and individuals, and the same face can go with several feelings, or with none. Take a look on someone's face as a reason to ask, not as an answer.
+
+> **Later research.** On the outdoor camp: it is thin evidence against screens. The study [compared 51 children](https://newsroom.ucla.edu/releases/in-our-digital-world-are-young-people-losing-the-ability-to-read-emotions) who went with 54 from the same school who had yet to go, so five days of company could explain the gain as well as the missing phones. When UCLA researchers [tested another group in 2017](https://www.uclahealth.org/news/release/mobile-technology-may-support-kids-learning-to-recognize-emotions-in-photos-of-faces), children who had grown up with tablets and phones scored 40 per cent higher at reading faces in photographs than children of the same age had in 2012. Nobody knows whether that carries over to real life.
+
 ## When less is more
 
 Taking in so much can be overwhelming when the subject is intense. That is why people raise difficult things while driving, cooking, or lying side by side in the dark: fewer visual cues keep them from overload. Many journalists, Terry Gross included, prefer the telephone, so as not to be biased by how someone looks, sway them with their own gestures, or put them off by using notes. The screen in a confessional works in the same way: it makes people less self-conscious and more honest.
@@ -1159,6 +1203,8 @@ Taking in so much can be overwhelming when the subject is intense. That is why p
 There is a balance to strike. Listening blind costs you more than half of the emotional content, but it helps when the visual cues would get in the way.
 
 If you cannot be there, **phone rather than text**. Tone of voice carries as much as 38 per cent of feelings and attitudes, which means that in many conversations the words alone, the part you could type, carry only 7 per cent. "Sure" looks the same on any screen.
+
+> **Fact check.** The figures of 55, 38 and 7 per cent, here and earlier in the chapter, do not describe ordinary conversation. They come from Albert Mehrabian's experiments on how people judge liking, and [he says himself](http://www.kaaj.com/psych/smorder.html) that they do not apply unless someone is talking about their feelings or attitudes. The advice to phone has better support. In [five experiments](https://pubmed.ncbi.nlm.nih.gov/29016168/) with 1,772 people, listeners read feelings more accurately from the voice alone than from voice and face together. In [another study](https://pubmed.ncbi.nlm.nih.gov/32915017/), talking built a stronger bond than typing, and was no more awkward.
 
 A poor line loses the nuance, though. Jerry Gibson, an engineering professor at the University of California, Santa Barbara, says that operators give voice calls little bandwidth, because demand is greater for video and data, and because they reckon that a bad connection annoys people less than a dropped one. No wonder, he says, that people would rather text.
 
@@ -1192,15 +1238,21 @@ The compulsion, driven by fear of missing out, breaks up attention, so listening
 - A British study found that people at home switch between devices twenty-one times an hour, with the television on as well.
 - *The New York Times* now offers briefings of a couple of sentences with moving pictures. Sketches at Second City have gone from fifteen minutes to five, with busier lighting; nobody lets a joke build slowly, since the audience would be on their phones before the punchline.
 
+> **Fact check.** On attention span: the figure did not come from Microsoft's research, and nobody seems to know where it did come from. [The BBC found](https://www.bbc.com/news/health-38896790) that the report had taken it from a website called Statistic Brain, whose listed sources had no record of it. A psychologist who studies attention told the BBC that an "average attention span" means very little, because attention depends on the task. There is no evidence that goldfish have a short one, either.
+
 None of it is an accident. Facebook, Google and the makers of games such as Fortnite combine computer science, neuroscience and psychology to hook us through our social anxieties, vanity and greed, because our taps and swipes earn them money. This is the **attention economy**. Attention is auctioned in real time, on data from our own phones. Its quality does not matter. In fact, the more divided it is, the **easier we are to persuade**, and the likelier to press "buy". Our brains are not equipped for it. A mother in Boise told Murphy that once you knew only the stories of the people round you, and now it is the whole universe, updated every minute. You feel busier and get nothing done.
 
 Over the last century, as machines have competed for our attention, the share of waking time people spend listening to one another has fallen from **42 per cent to 24 per cent**.
+
+> **Fact check.** These figures do not show a fall in how much people in general listen. The 24 per cent appears to come from [a 2009 study](https://eric.ed.gov/?id=EJ867214) of 680 students at one American university, who reported how they spent their own time, with the internet counted as a separate activity. It has been set beside a figure from a much earlier survey. People may well listen to one another less than they did, but this cannot tell us by how much.
 
 Even recorded speech is hurried. People play audiobooks at double speed while they drive or exercise, "podfast" through podcasts at two or three times the pace, and can skip to the steamy scenes in romances. Research suggests that after regular fast listening it is very hard to attend to a person talking normally, like coming off a motorway into a school zone. Nuance goes too: shifts of tone, small sighs, accents and a voice roughened by whisky all but vanish in double time.
 
 ## A phone on the table
 
 The person you are talking to becomes one more device to switch to and from, which makes for slow and deadening talk. University of Essex psychologists found that a phone needs only to **lie on the table**, switched to silent, for everyone there to feel less connected and to steer clear of anything important, since they expect to be interrupted. So it feeds itself: the phone makes people talk about things not worth listening to, and that sends you back to the phone.
+
+> **Later research.** The effect of a phone merely lying on the table has proved hard to find again. In 2021 [two experiments](https://pubmed.ncbi.nlm.nih.gov/34106931/) with 356 people followed the original method closely, and strangers who talked with a phone in view felt no less connected than those with a notebook there instead. The original paper was small, with 71 pairs. None of this excuses picking the phone up, which these experiments did not test, and putting it away costs nothing.
 
 Several studies in playgrounds and fast-food restaurants found that the great majority of adults looking after children ignored them in favour of their phones. Paediatric experts say that this holds children back, since they need a parent's attention in order to develop. Since we listen as we were listened to, the generation brought up on screens may find it harder to connect.
 
@@ -1227,6 +1279,8 @@ Each signals that you are ready to listen. Whether the talk is long or short, bu
 ## The Family Dinner Project
 
 In 2010 Harvard researchers began the **Family Dinner Project** to encourage family meals without devices and with real listening. Fifteen years of studies had linked families who eat together and share stories with less drug abuse, teenage pregnancy and depression, and with better vocabulary, marks, resilience and self-esteem in the children. From fifteen families near Cambridge, Massachusetts, it has grown into a national programme with workshops and tips. If that sounds absurd, John Sarrouf, one of its early directors, agrees that things have indeed gone that far. (A footnote adds that he now helps to lead Essential Partners, the group from Chapter 7.)
+
+> **Fact check.** Family dinners seem to do less by themselves than these links suggest. A [2012 study](https://pubmed.ncbi.nlm.nih.gov/23794750/) of about 18,000 American teenagers found that the links remained after allowing for much else about the family, but only some passed stricter tests of cause, and they did not last into adulthood. A [2014 study](https://pubmed.ncbi.nlm.nih.gov/24511154/) of the same teenagers bears out the point made below. Dinners did little good where children and parents got on badly, but went with less depression and delinquency where they were close.
 
 It suggests conversation starters such as the best present you ever had, or which three things you would take if you went back a hundred or two hundred years. Like Aron's thirty-six questions, they are curious and not appraising: they ask who a person is, not what they have achieved. Eating together is not what does the good, as anyone who has sat through a tense family meal knows. It is asking, and listening openly to the answers.
 
@@ -1273,6 +1327,8 @@ In Western cultures a gap is "dead air", to be avoided. We are ready to jump in 
 - Researchers who charted about fifty thousand transitions between speakers in English found that nearly all fell between one second before the other person stopped and one second after. The peak was at 0 to 200 milliseconds: no pause at all, or less than the blink of an eye. Dutch and German were much the same.
 - **Japanese** businesspeople tolerate silences of 8.2 seconds, against 4.6 for Americans. In Japan silence makes up 30 per cent of a consultation with a doctor, in America 8 per cent. Americans say that the squeaky wheel gets the grease; the Japanese, that a quiet man is the one worth hearing.
 - **Finns** also value listening, modesty and privacy, and think it rude and overbearing to jump in quickly, let alone interrupt. In the joke, one Finn remarks on the way to work that this is where he lost his knife. On the way home that evening the other asks whether he said something about a knife.
+
+> **Fact check.** On Japan: 8.2 and 4.6 seconds do not seem to be typical silences. [A 2017 paper](https://link.springer.com/article/10.1007/s12564-017-9503-8) describes the research as a comparison of business meetings, in which the longest silence in the Japanese meeting was 8.5 seconds, nearly double the longest in the American one. The same paper had a tutor suddenly stop talking to 20 Japanese and 15 British students, and found no significant difference in how long they bore it. In everyday talk, [a comparison of ten languages](https://pubmed.ncbi.nlm.nih.gov/19553212/) found that speakers of all of them avoid gaps, and that the averages differ by fractions of a second.
 
 Researchers have also suggested a less happy reason: people in quieter cultures may be more afraid of losing face, and so more reluctant to speak. And the differences amount to seconds or fractions of seconds. Everywhere, people grow uneasy when a silence lasts longer than their culture's norm, especially with someone who is not a close friend. Being able to **sit in comfortable silence is a sign of a secure relationship**. People of high status are less bothered too, presumably because they feel secure in their position.
 
@@ -1323,6 +1379,8 @@ This chapter asks what listening has to do with being good. Murphy starts with a
 For Murphy good gossip smells of bourbon, since both were served at her great-great-aunt's cocktail hour in Galveston, Texas. People angled for invitations. Until the aunt died at ninety-seven, the two spent long hours together, fishing in the Gulf, cutting sweet peas and driving with the roof down in a vintage blue Oldsmobile, and all they talked about was what they loved and loathed in other people.
 
 **Gossip**, which here means any talk between two or more people about somebody who is not there, takes up as much as **two-thirds** of what adults say to one another. Men do it as much as women, and children are good at it by five. It has a bad name but a useful purpose: it tells us whom to trust and whom to copy, who may turn out a friend or an enemy, and what others will let us do. Listening to it helps make us **ethical members of society**. What are the parables of Jesus and the stories of the Buddha, she asks, but recorded gossip?
+
+> **Later research.** Gossip may take up much less of our talk than two-thirds. In [a 2019 study](https://www.eurekalert.org/news-releases/609016), 467 people wore recorders that sampled their conversations through the day. About 14 per cent was about somebody who was not there, or some 52 minutes a day. Almost three-quarters of it was neutral, which supports her view that most gossip is harmless, though the rest was more often negative than positive. Women gossiped more than men, but only in the neutral way.
 
 The research agrees:
 
@@ -1387,6 +1445,8 @@ This chapter asks where listening should end. You can learn something from every
 Working on an article about **fake laughter**, Murphy rang a psychology professor who studies laughing. He told some feeble jokes, and she gave a polite, forced laugh. He lectured her at length on how laughter evolved from the panting of apes and thought that this answered her question. It did not: her question was about the laughter that comes from discomfort. He set her straight. Laughter cannot be faked, and she had just laughed for real. He added that men are better than women at getting laughs, all over the world.
 
 She thanked him and hung up. He had given her a perfect example of fake laughter, and she had heard enough. Four psychologists, three neuroscientists and a humour expert later, she knew more: fake laughter contains speech sounds, such as "ah-ha-ha"; neither sex has a monopoly on humour; and women are more likely to fake a laugh, as she had just shown.
+
+> **Later research.** The professor had half a point about jokes. A [review of 28 studies](https://www.aber.ac.uk/en/news/archive/2019/10/title-226766-en.html), in which judges rated people's humour without knowing who had produced it, found that 63 per cent of men scored above the average woman. If there were no difference, it would be 50. The gap is modest: [the lead author reckons](https://spsp.org/news-center/blog/greengross-men-funnier-than-women) that if you pick a man and a woman at random, the woman will be the funnier about four times in ten.
 
 You can learn something from everyone, but you need not listen until they run out of breath. George Eliot wrote in *Middlemarch* that if we could hear all of ordinary human life, the roar would kill us. There are only so many hours, so we choose who gets our attention.
 
