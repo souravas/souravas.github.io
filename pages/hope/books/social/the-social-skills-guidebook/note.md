@@ -7,7 +7,7 @@ summary: How to manage shyness and anxiety, make easy conversation and build a c
 
 # The book in brief
 
-*Chris MacLeod, The Social Skills Guidebook: Manage Shyness, Improve Your Conversations, and Make Friends, Without Giving Up Who You Are (2016). A chapter-by-chapter summary of the whole book, from the Introduction to Appendix A and Further Reading. Everything in it is from the book.*
+*Chris MacLeod, The Social Skills Guidebook: Manage Shyness, Improve Your Conversations, and Make Friends, Without Giving Up Who You Are (2016). A chapter-by-chapter summary of the whole book, from the Introduction to Appendix A and Further Reading. Everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1, 2, 4 to 10, 12, 13, 16 to 19, 21, 23, 24, 27 and 30, and in Appendix A. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 MacLeod, who holds a Master of Social Work and struggled with shyness, awkward conversation and loneliness when he was younger, wrote this as the guide he wishes he had had. It is aimed at people who feel they missed the unwritten social rules everyone else learned in their early teens: the shy, the anxious and insecure, the lonely, and those with only a few casual acquaintances. Its promise is modest and practical: not secret tricks to dazzle people, but the fundamentals that take someone from an unhappy "3 out of 10" socially to a content, functional "7," without changing their interests, values or personality. Charisma, he notes, is mostly doing those same fundamentals a little better than average.
 
@@ -195,9 +195,13 @@ Practice develops nine overall abilities. Some interactions draw on a few; other
 
 You do not need to chat to random strangers at the mall to practise. If your specific goal is getting used to starting conversations with strangers, fine; for general experience it is stressful and inefficient. It is better to practise with people you already know, or with strangers met in structured settings like an art class.
 
+> **Later research.** Talking to strangers may be better practice than this suggests. In a [2022 experiment](https://doi.org/10.1016/j.jesp.2022.104356), people played a week-long scavenger hunt in which they kept finding, approaching and talking to strangers. Compared with a control group, they became less worried about being rejected and more confident in their conversational ability, and the gain was still there a week after it ended. Their expectations grew more accurate day by day, so it was the repetition that helped. Practising with people you know is still a sound place to start.
+
 ## Improving indirectly
 
 Besides direct practice, becoming a more rounded, knowledgeable and interesting person helps, in a "wax on, wax off" way. Imagine spending three months travelling, discovering new music and learning to mountain bike, with no direct social practice. Afterwards many interactions would go more smoothly: you would have more to talk and relate about, especially with travellers, cyclists or music fans; the struggles of travel and a new sport would raise your general confidence and maybe make you more adventurous; and your stories would make people want to hear more. This does not replace direct practice, and trying to learn everything for maximum social payoff is not feasible.
+
+> **Later research.** New experiences give you more to talk about, but not always what listeners enjoy most. In [experiments published in 2017](https://doi.org/10.1177/0956797616685870), both speakers and listeners expected people to prefer stories about things they had never done. In fact listeners much preferred stories about experiences they had also had, because they could fill in the gaps a speaker leaves. It fits the example here that travel helps most with other travellers. With everyone else, look for the part of the story they have lived too.
 
 ## How long catching up takes
 
@@ -234,6 +238,8 @@ Even when you want to improve, practical obstacles and doubts can stop you start
 
 Many people can manage an hour or two of dinner-party conversation and then feel depleted: too tired to listen properly or craft replies, wanting to leave, needing downtime afterwards. It limits how much you can practise or stay out with friends. As an acceptable but inconvenient difference, it can also be annoying when insensitive people give you a hard time for leaving early or take your tiredness personally.
 
+> **Later research.** The drained feeling is real, and it is not only for introverts. A [study of 48 people](https://pubmed.ncbi.nlm.nih.gov/27281444/) asked about their behaviour and mood five times a day for 12 days. Sociable, outgoing behaviour went with a better mood at the time and more tiredness three hours later, whatever the person's personality. Forcing it has a price for quieter people, though: in a [2019 trial](https://pubmed.ncbi.nlm.nih.gov/30489119/) where 147 people were told either to act extraverted for a week or to follow a dummy instruction, the average person felt better, but the more introverted got less of a lift and reported more tiredness and more bad feelings.
+
 **Short-term fixes once the drained feeling sets in:**
 
 - **Caffeine** for a quick burst, especially when you are out late and sleepy as well as socially tired.
@@ -242,6 +248,8 @@ Many people can manage an hour or two of dinner-party conversation and then feel
 - **Take mini-breaks.** The bathroom is the classic hideout; at a big event, moving from a hectic room to a quieter conversation outside may be enough.
 - **Shift gear and re-engage.** Sitting back, zoning out and waiting to go home is dull and makes you more tired; find a fun interaction to join instead.
 - **Nap strategically** before an event you know will be draining.
+
+> **Fact check.** Two cautions about caffeine as a fix for a late evening. In a [2013 study](https://pubmed.ncbi.nlm.nih.gov/24235903/), 400 mg of caffeine, about four cups of coffee, clearly disturbed sleep even when taken six hours before bed. And it can set off the very symptoms this book is about: in a [2022 review](https://pubmed.ncbi.nlm.nih.gov/34871964/), about half of the 237 people with panic disorder had a panic attack after a dose equal to roughly five cups, and none did after a placebo. Less is known about smaller amounts. Chapter 6 itself advises cutting down on caffeine if you are anxious.
 
 **Long-term ways to get drained less easily:**
 
@@ -507,6 +515,8 @@ Mild to moderate shyness or anxiety can usually be handled with the self-help ap
 
 **Medication** is another option to discuss with a physician or psychiatrist. It dampens anxiety's physical symptoms but not its psychological causes, so it should be combined with psychological treatment; its value is that it can lower symptoms enough for you to carry out a plan you would otherwise be too nervous for. Many take it short-term; a smaller number stay on it because they were born with an overly high anxiety level and it lets them function better. Wariness is reasonable: side effects happen, and finding the right drug and dose can take experimentation. But in severe cases it can make the difference, so consider it if a professional recommends it.
 
+> **Fact check.** The order of treatments is right, but medication is not only a prop for therapy. A [2014 review](https://pubmed.ncbi.nlm.nih.gov/26361000/) of 101 trials with 13,164 people compared treatments for social anxiety disorder. Individual cognitive behavioural therapy came out best, and the authors say it should be tried first. The common antidepressants (SSRIs and SNRIs) also beat a dummy pill on their own, and are the best-supported choice for people who do not want therapy. The same review backs the self-help route in the paragraph above: self-help did better than being on a waiting list, with or without a helper.
+
 ## In practice
 
 - Drop the goal of eliminating discomfort; aim to function and enjoy yourself while nervous.
@@ -538,6 +548,8 @@ Shyness, anxiety, insecurity and discouragement are kept alive partly by **count
 ### Attributional style
 
 Disqualifying the positive ties into **attributional (or explanatory) style**, the way people habitually explain events to themselves. Socially insecure people treat good experiences as flukes (the other person was in a good mood, or pitied them) and bad ones as proof of their lasting flaws (they are boring or awkward). Most people do the reverse, in a slightly, benignly deluded way that helps them function: they take credit when an interaction goes well and look for outside reasons when it does not, such as the other person being distracted or rushed.
+
+> **Fact check.** Anxious people do not usually do the reverse of everyone else; they do less of the same thing. A [review of 266 studies](https://pubmed.ncbi.nlm.nih.gov/15367078/) found that most people take more credit for good events than for bad ones, and by a wide margin. In people with anxiety the tilt was less than half the size it was in people with no mental health problem, and in people with depression it was smaller still, but on average it still leaned the flattering way. It was also much weaker in Asian samples than in American ones. The practical point stands: many insecure people lack a cushion that others have.
 
 ## Pattern 2: Unhelpful beliefs
 
@@ -673,6 +685,8 @@ The other beliefs:
 - **"People here are unfriendly to outsiders, and I'm overweight and stutter, so making friends is impossible."** All else equal it will be harder, but nowhere near impossible. Most people have a few traits or circumstances that get in the way, and they manage.
 - **"Talking to strangers is inappropriate; people will think I'm a creep."** Not everyone does it, but it is not unusual and often goes well. A cool reaction to a polite approach does not make the act wrong.
 
+> **Later research.** There is now direct evidence that other people like you more than you think. After first conversations, people [consistently underestimated](https://pubmed.ncbi.nlm.nih.gov/30183512/) how much their partner had liked them and enjoyed their company. The 2018 study found this in the laboratory, at a workshop for the public and among new college dorm mates, where it lasted for months. Older experiments on the [spotlight effect](https://pubmed.ncbi.nlm.nih.gov/10707330/) support the reply to "If I slip up": people wearing an embarrassing T-shirt overestimated how many others would remember it.
+
 ## Method 2: Mindfulness
 
 The second approach handles unwanted thoughts and feelings by acknowledging them without getting sucked in. It may sound like it contradicts disputing them, but the two are complementary: some thoughts and feelings respond better to reasoning, others to mindfulness.
@@ -700,6 +714,8 @@ You can build this ability through **mindful meditation**. The aim is not relaxa
 7. Afterwards, stay still for a minute or two, then get up and carry on with your day.
 
 Try to meditate daily, and if you like gradually lengthen sessions toward about an hour, though short ones help too. With skill, the ability carries over into daily life: thoughts and emotions come and go without you overreacting.
+
+> **Later research.** Mindfulness has since been tested against standard treatments, and it held up. In a [2016 trial](https://pubmed.ncbi.nlm.nih.gov/26950097/) with 108 people who had social anxiety disorder, a mindfulness course and group cognitive behavioural therapy reduced symptoms about equally, though the therapy did more to cut subtle avoidance. In a [2023 trial](https://pubmed.ncbi.nlm.nih.gov/36350591/) of adults with anxiety disorders, an eight-week mindfulness course did about as well as the drug escitalopram. Both used full courses with a teacher, so they do not show that fifteen minutes alone at home does as much.
 
 ## In practice
 
@@ -731,6 +747,8 @@ A healthy lifestyle lowers your overall stress and negative emotion, and for mil
 
 These ideas are easy to skim past as familiar ("exercise, sleep, got it, what else?"), but they are very effective: regular exercise alone can sometimes calm anxiety as much as months of therapy. If you are not doing them, seriously consider acting on several.
 
+> **Fact check.** Exercise does help anxiety, but "as much as months of therapy" goes further than the evidence. A [2026 review](https://pubmed.ncbi.nlm.nih.gov/41667154/) pooling 81 earlier analyses found that exercise reduced anxiety symptoms by a moderate amount. When exercise and therapy were compared directly over 12 weeks in [36 people with panic disorder](https://pubmed.ncbi.nlm.nih.gov/22874661/), group cognitive behavioural therapy worked better than group exercise, both straight away and a year later. Closer to this book's subject, a [small trial](https://pubmed.ncbi.nlm.nih.gov/22623316/) found that aerobic exercise and a mindfulness course both eased social anxiety. Use exercise alongside other help, not as a replacement for therapy that you need.
+
 ## Coping in the moment
 
 Whatever approach you use, you handle anxiety better with experience. At first intense anxiety is so frightening and unfamiliar that you are swept along without noticing what is happening; in time you learn your own anxious patterns and the course an episode takes, so you can step back, know what is coming and apply a strategy.
@@ -747,6 +765,8 @@ For example, nerves strike at home as you think about a party you must attend. U
 - **Soothing music or a guided relaxation recording,** where a voice leads you to calm with instructions and images (floating down a warm river, tension leaving your face as you exhale). Many are free online; search "relaxation meditation," "rain sounds" or "relaxing music."
 - **Exercise.** Long-term it is one of the best anxiety reducers, and short-term it releases mood-lifting chemicals and burns off nervous energy. Anything that gets your blood pumping works, even a brisk walk. There is no set duration; stop when you feel yourself calming.
 - **Channel the leftover energy.** Even after you handle an episode, the body can stay alert and wired for a while. Some people use it: "I have all this energy, I may as well clean the bathroom or sort the storage locker."
+
+> **Later research.** Breathing exercises seem to help a little, but the particular pattern may not matter. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/36624160/) of randomised trials found small to medium drops in stress and anxiety, and warned that many of the studies were weak. The same team then gave [400 people](https://pubmed.ncbi.nlm.nih.gov/38092805/) either a slow breathing exercise or a convincing dummy one, about ten minutes a day for four weeks. Both groups felt better, and by the same amount. That agrees with the book's remark that the exact counts matter less than paying attention. The trial was about everyday stress, though, not about stopping a bout of nerves as it happens.
 
 ### Before an event
 
@@ -775,6 +795,8 @@ Mid-conversation nerves are the hardest. Accept that they may affect that partic
 - **Admit you're nervous** to remove the pressure of hiding it. Mention it offhandedly and self-assuredly and carry on; any normal person will not mind a moment of jitters before you find your feet.
 - **Remember your symptoms are less visible than they feel.** Blushing shows, but even fairly panicky people mostly just look a bit tense and preoccupied to observers. Knowing this can be calming in itself.
 - **Listen or talk, whichever is easier for you.** Some people cope by listening: an interested face and attention on the other person keep them out of their worried thoughts and buy time for nerves to settle. For others, listening lets them retreat into their heads and focus on their nerves; they do better doing most of the talking, ideally on something they can talk about without much thought.
+
+> **Later research.** Research supports the point that nerves show less than they feel, and that knowing it helps. In a [2003 experiment](https://doi.org/10.1016/s0022-1031%2803%2900056-8), speakers who had been told about this gave better speeches, in their own eyes and in the eyes of observers. A related trick is not to fight the racing heart but to tell yourself that it is there to help you. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38575696/) of randomised trials found that this improved performance by a small amount, and perhaps a little more for public tasks than for written ones. The authors say it is no silver bullet.
 
 ## Working up to an optional social move
 
@@ -814,6 +836,8 @@ Useful attitudes like "don't care too much what others think" are acquired the s
 If a situation truly scares you, you need to put yourself in it until you are comfortable. You may never be completely unfazed, but you can get the fear low enough that it does not stop you going after what you want.
 
 Exposure works because it overwrites the learned link between a situation and the cue to get nervous. For that you must stay in the situation long enough to calm down and see first-hand that you are okay. If you touch the fear briefly and flee while still nervous, your brain learns nothing new.
+
+> **Fact check.** Waiting until you feel calm is probably not the essential part. In a [2010 study](https://pubmed.ncbi.nlm.nih.gov/20723886/) of 44 students afraid of heights, how far their fear fell during a session did not predict how well they did in the end. A [2014 paper](https://pubmed.ncbi.nlm.nih.gov/24864005/) by leading researchers in the field argues that exposure works by teaching you something new, so what counts is finding out that the thing you feared does not happen. They also suggest varying the situations and places. Facing your fears is still among the best-supported treatments for anxiety. The change is that a session where you stayed nervous throughout, but saw that nothing terrible followed, was not wasted.
 
 For mildly uncomfortable situations, simply knowing this may be enough. If invitations make you a little anxious, on autopilot you will never extend them; once you know they matter, you can take a breath and do it. For stronger fears you need a strategy. Psychologists have found that the most effective way is to face a fear gradually, called **exposure therapy**: start with a mild version, stay with it until comfortable, then work up to more frightening versions, practising often enough to build **courage momentum**. Someone afraid of balconies starts on the lower floors and works up, literally.
 
@@ -888,9 +912,13 @@ If a fear is very intense, the first steps can be imagining facing it or looking
 
 Safety behaviours (Chapter 3) block recovery: even after succeeding, part of you reasons that the situation is still dangerous and only the safety behaviour got you through. They keep you from learning that the fear is manageable unaided. Use them at first if they help, but drop them as you progress.
 
+> **Later research.** The evidence on this is less settled than it sounds. A [2016 review](https://pubmed.ncbi.nlm.nih.gov/26905473/) pooled 20 studies of exposure with and without safety behaviours. The averages pointed the way the book does, with dropping them slightly better, but the differences were small enough to be chance, and the authors could not recommend either course. So the book's gentle version, using them at first and letting them go as you progress, is a reasonable one.
+
 ### Face the real situation, not stunts
 
 Some people plan to beat a general fear of rejection by doing outrageous things to strangers, getting shot down as hard as possible, acting like a chicken in public, reasoning that afterwards a party will be a cakewalk. It takes guts and may build some courage, but it transfers less than you would think. When you are deliberately weird, you know it is a lark: you will never see the person again and the real you is not on the line. That is different from approaching someone for genuine conversation, knowing they are responding to your true personality and skills.
+
+> **Fact check.** Therapists do use a version of this. In [social mishap exposure](https://pubmed.ncbi.nlm.nih.gov/25419100/), a client does something embarrassing on purpose, such as singing in the subway, to learn that the consequences they dread are mild or never come. The authors of this 2013 paper call it an important part of newer treatment for social anxiety disorder. Their paper describes a single client, so it does not prove the point. The aim is also different from the stunts here: it tests a particular fear about being embarrassed, and is not about collecting harsh rejections.
 
 ### Start with the least scary items
 
@@ -949,6 +977,8 @@ Low confidence lies at the root of much shyness, anxiety and insecurity. MacLeod
 
 High self-esteem overrides much of shyness, anxiety, insecurity and pessimism. People with it feel good about themselves and what they offer, are more optimistic and willing to take risks, and tolerate uncertainty, discomfort and rejection better. Their good feelings about themselves are stable and come from within, rather than rising and falling with outside events like how many people smiled at them in the hallway. Healthy self-esteem is not arrogance, boasting or entitlement; that attitude is damaging, may signal deeper inferiority, and is not real self-esteem. Situational confidence helps similarly: you feel calmer, perform better, put yourself out there more easily and make a better impression.
 
+> **Later research.** Self-esteem does seem to help, though "overrides" is too strong. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/35357851/) of the long-term studies found that people with higher self-esteem later did better in relationships, work, school and health, even allowing for how they were doing at the start. The average effect was small, about the same size as for other traits of this kind. The reviewers also separate it from narcissism, as the book does.
+
 ## Raising core self-esteem
 
 There is no single path; many things add up to feeling surer of yourself.
@@ -968,6 +998,8 @@ Nor does it make you complacent. You will still pursue what truly matters; movin
 ### Question negative messages about your worth
 
 A core cause of low self-esteem is coming to believe at some point that you are fundamentally defective, usually from messages absorbed when young and impressionable. Children pick these up from the people closest to them, through words or through interpreting behaviour: a father with a terrible temper can lead his children to conclude something is wrong with them.
+
+> **Later research.** Childhood matters, but it is not the whole story. A [study of 8,711 Americans](https://pubmed.ncbi.nlm.nih.gov/28182449/) followed from birth found that a better home in the first six years went with higher self-esteem up to age 27, with the link getting weaker as they grew up. Genes appear to count as well. In a [small Japanese study](https://pubmed.ncbi.nlm.nih.gov/11780935/) of 81 pairs of teenage twins, they accounted for about half of the differences between people, which its authors say fits Western findings. Low self-esteem is therefore not proof that somebody gave you a bad message.
 
 Messages also come from widespread, taken-for-granted cultural values about what makes a person worthwhile. Many are false and harmful, and together they imply something is wrong with anyone who does not fit the mould. Socially related ones say there is something wrong with you if:
 
@@ -1028,6 +1060,8 @@ Some techniques only lift your mood briefly, which is fine for an occasional pic
 - Treat yourself.
 
 You cannot raise core self-esteem by upping the dose, any more than more painkillers heal a broken wrist. Used too often these are harmless but give diminishing returns. Two other techniques are fine in small doses and unhealthy in large ones: **comparing yourself to people worse off**, which, done habitually, trains you to tear others down to feel better; and **seeking reassurance or compliments**, which, overused, makes you needy and dependent on others to prop you up.
+
+> **Later research.** Two of these boosts look weaker than they did. In a [2009 study](https://pubmed.ncbi.nlm.nih.gov/19493324/), people with low self-esteem who repeated "I'm a lovable person" felt worse, not better. When [other researchers tried again](https://contextualscience.org/publications/flynn_bordieri_2020) in 2020, the affirmations did neither harm nor good. On confident body language, a [review of 73 studies](https://pubmed.ncbi.nlm.nih.gov/32569503/) found that slumping and shrinking make people feel worse than sitting or standing normally, while expansive poses add almost nothing to a normal posture. So it is enough not to hunch.
 
 ## Raising situational confidence
 
@@ -1130,6 +1164,8 @@ Good conversationalists often use these approaches naturally; you can use them d
 ### Approach 1: Be curious and find what is fascinating about them
 
 The most commonly recommended approach, going back to classics like *How to Win Friends and Influence People*: mainly ask questions and listen, focusing the talk on the other person, with the mission of discovering what makes them interesting. You should still share about yourself and give opinions when relevant; focus on them, but not so much that you become a forgettable nonentity who just helps others talk. The assumption is that everyone's favourite subject is themselves, that people like someone who takes genuine interest in them, and that they enjoy talking about what they are proud of and passionate about; the usual line is that taking an interest in others works better than trying to make them interested in you. It also puts you in a positive, friendly frame of mind, since it implies everyone is worth talking to once you dig past your preconceptions, and because you usually find something interesting when you look, it becomes self-fulfilling.
+
+> **Later research.** Being mainly a listener may cost you some liking. In a [2023 study](https://pubmed.ncbi.nlm.nih.gov/35818304/), people expected a stranger to like them best if they spoke for less than half the time. When the researchers assigned people to speak for anywhere from 30 to 70 percent of a conversation, the ones who spoke more were liked more. These were talks between two strangers, so it is no licence to take over, but it supports the book's warning about becoming a forgettable nonentity.
 
 ### Approach 2: Talk in terms of their interests
 
@@ -1266,6 +1302,8 @@ After introducing yourself to someone at a party, both of you hope the talk will
 ## Handle a few seconds of silence with ease
 
 Silences happen; what matters is your reaction. Stay comfortable and in control and you signal, to yourself and others, that this is normal. Good friends have short silences all the time and do not stress, because they are comfortable together. They may have as many silences as two strangers but barely notice them and do not experience the conversation as halting.
+
+> **Later research.** A [2023 study](https://pubmed.ncbi.nlm.nih.gov/36871595/) backs up the part about friends. It looked at gaps of more than two seconds in conversations. Friends had more of them than strangers, and theirs came at moments of closeness, often with laughter. Between strangers the gaps did go with feeling less connected, and outside observers found them more awkward the longer they lasted. So with someone new, it is fine to stay calm, but also worth having the next topic ready.
 
 ### Don't worry about bringing up a new subject
 
@@ -1491,6 +1529,8 @@ People open up gradually: milder disclosures first, and if met with acceptance, 
 
 Disclosure builds intimacy, but **too much too soon** puts people off. Taking in someone's secrets and being supportive is emotional work that a near-stranger may not be ready for but feels obliged to do. Many see early oversharing as a red flag that a person will be needy and draining, and as a sign they lack the sense to be choosy about whom they confide in.
 
+> **Later research.** Most people probably err on the side of saying too little. In [experiments published in 2021](https://pubmed.ncbi.nlm.nih.gov/34591541/), strangers were asked to have deeper conversations than usual. They found them less awkward than they had expected, and felt closer to the other person than they did after small talk. The reason was that people underestimated how much a stranger would care about what they said. These were conversations arranged by researchers, so the warning about unloading heavy problems on someone who did not ask still makes sense.
+
 You are not always obliged to reciprocate: you may be content with a surface or professional relationship, the person may have shown poor judgement by spilling heavy secrets on first meeting, or you may be guarded about one topic but open about others. But generally, if you are getting to know someone, hitting it off, and they share something somewhat personal, share back.
 
 ### Being overly guarded
@@ -1506,9 +1546,13 @@ Oversharing is a faux pas, but some shy, insecure people go the other way, guard
 
 This is self-defeating. Carrying supposedly shameful secrets and fearing discovery is stressful, and secrecy causes more problems than it prevents. Nobody may care about your secret if they learn it, but they will not think well of someone always closed-off and cagey; they may imagine something worse than the truth, or conclude you do not want to be friends when you keep rebuffing their attempts to get closer.
 
+> **Later research.** Research on secrecy points the same way. A [2017 study](https://pubmed.ncbi.nlm.nih.gov/28481618/) of more than 13,000 secrets found that people seldom had to hide a secret in conversation. Far more often their minds simply wandered to it, and it was this, not the hiding, that went with feeling worse.
+
 ### How to open up
 
 **Change your view of revealing flaws.** Guarded people believe others will reject them for weaknesses and that being liked requires seeming flawless and impressive. The reverse is true: revealing vulnerabilities and rough edges makes you endearingly human; seeming flawless makes you distant and unrelatable, and too-perfect people are cloying.
+
+> **Later research.** Seven studies [published in 2018](https://pubmed.ncbi.nlm.nih.gov/30024240/) support this. People judged showing vulnerability, such as admitting a mistake, asking for help or revealing a bodily flaw, more kindly when somebody else did it than when they imagined doing it themselves. The authors call it the beautiful mess effect. It shows that others are likely to be kinder about your flaws than you are, not that flaws always make you more liked.
 
 **Many secrets are shameful only if you feel they are.** Having few friends right now can be seen as proof you are a loser, or as an unpleasant situation that happens to many people and does not make you defective. Ease with your flaws is self-fulfilling: describe a weakness calmly and self-assuredly and people usually follow your lead and treat it as fine.
 
@@ -1532,6 +1576,8 @@ Conversations also feel deep when they explore cerebral, thought-provoking topic
 # 13. Ending Conversations
 
 Every conversation ends, and while parting is often easy, sometimes you are unsure how to wind things down. Knowing you can end smoothly makes you more confident going in. Ending is a straightforward skill, quick to put into practice, and learning the methods also helps you notice when someone is trying to end a conversation with you, so you can let them go gracefully.
+
+> **Later research.** Almost nobody gets the timing right, so do not blame yourself. A [2021 study](https://pubmed.ncbi.nlm.nih.gov/33649209/) of 932 conversations found that they almost never ended when both people wanted them to. The gap between the length people wanted and the length they got was about half the conversation, and they had little idea when the other person wanted to stop. The authors' explanation is that both sides hide what they want, which is a reason to use the plain exits in this chapter.
 
 ## Know the likely time limit
 
@@ -1837,6 +1883,8 @@ Both kinds can be improved. Nobody becomes a flawless mind reader, but even mode
 
 **Practise taking particular points of view,** mid-conversation or as a solo exercise. If you are not a parent, imagine the mind-set of a coworker with two young children. What matters to them and motivates them? How are they like you and unlike you? What would they want to discuss, and what would they not want to hear?
 
+> **Later research.** Imagining someone's point of view does not seem to make you more accurate about it. Researchers [ran 25 experiments](https://pubmed.ncbi.nlm.nih.gov/29620401/), published in 2018, in which people tried to judge what others felt, thought or liked, including their own husband or wife. Being told to take the other person's perspective made them less self-centred, but no more correct, and sometimes more sure of a wrong answer. What did work was asking. Use the exercise to remember that people differ from you, then check your guess with a question.
+
 **Learn people's basic needs.** Everyone has unique needs, but most share a set of basic ones. Most people want to:
 
 - Be liked.
@@ -1926,6 +1974,8 @@ Body language makes your listening visible:
 
 The mind-set still matters most; people can usually tell when someone is going through the motions despite perfect nonverbals. Use each element lightly, to look interested rather than like a caricature of a therapist, and adapt to circumstances. Lounging on the couch watching reality TV while your roommate casually describes something odd from school, you need not turn and lean in fully; turning your head, occasional eye contact and the odd "uh huh, yeah" are enough.
 
+> **Later research.** People are worse at spotting this than the book says. In [five studies](https://pubmed.ncbi.nlm.nih.gov/37971834/) with 1,225 people, listeners' minds wandered about a quarter of the time, and speakers struggled to tell. They often believed they were being listened to when they were not, and outside observers were fooled too. So nodding along can pass for listening. The reasons to listen properly are the other ones in this chapter: you understand more, and you have something real to say back.
+
 ### Responses
 
 What you say shows you are listening:
@@ -2007,6 +2057,8 @@ Signals come from more than the face, arms and hands:
 - **Body and feet direction:** we unconsciously point our bodies where we want to go: toward someone we want to talk to, angling away when we would rather be elsewhere.
 - **Positioning relative to others:** in a large group, three people standing together may be close friends or want a side conversation; someone slightly off to the side may feel shy and left out, or be preoccupied or uninterested; a whole group standing apart at a party may want privacy.
 - **Fashion and grooming:** not fully reliable, but clothes communicate a lot: a wish to seem artsy and nonconformist, slick and wealthy, tough, or into a particular hobby. How put together someone is that day also hints at their state; a normally well-dressed friend arriving unshowered in yesterday's clothes suggests something is wrong.
+
+> **Later research.** Take these meanings as hints, with even more caution than the book gives. A [2019 review](https://pubmed.ncbi.nlm.nih.gov/31313636/) of the research on faces found that people do smile when happy or scowl when angry more often than chance, but how they show a feeling varies a great deal between cultures, situations and individuals, and a scowl often means something other than anger. A [2023 paper](https://pubmed.ncbi.nlm.nih.gov/36791676/) goes further, and lists as misconceptions the ideas that body language can be decoded and that each person has a fixed personal space. Context and simply asking are safer guides than any single sign.
 
 ## Important clusters of signals
 
@@ -2105,6 +2157,8 @@ Poor eye contact can be just a habit, but often people avoid it because it feels
 - **You needn't look at the exact centre of their eyes:** looking between or near them still registers as eye contact.
 - **Let your eye muscles get into shape.** If you habitually look down and away, holding focus on someone's face can be tiring at first.
 
+> **Later research.** The third tip has been tested, and it is right. In a [2019 experiment](https://pubmed.ncbi.nlm.nih.gov/30714488/), looking anywhere around someone's face or head was enough for them to feel that you were making eye contact. Looking away now and then is also part of good conversation. A [2021 study](https://doi.org/10.1073/pnas.2106645118) found that people make eye contact as their shared attention peaks, and that breaking it may help each of them bring in something new. As for the three seconds above, people in a [2016 experiment](https://pubmed.ncbi.nlm.nih.gov/27493767/) were most comfortable with 3.3 seconds on average, so it is a good rough guide.
+
 ### Resting facial expression
 
 Ideally your neutral face looks relaxed, happy and approachable; not a constant clown grin, but reasonably content. Some faces give the wrong impression (nervous, bored, angry, zoned out, unfriendly) because:
@@ -2156,6 +2210,8 @@ The most attractive, confident posture is upright with head and shoulders back, 
 - **Anterior pelvic tilt:** hips tilted too far down and lower back arched too far in, pushing the buttocks and stomach out so you look pot-bellied even if thin. Caused by tight lower back and hip flexors (the muscles near the hips that lift the knee) and weaker abs and glutes.
 
 These muscle imbalances come from slumping at a computer, compensating for old injuries, entrenched habits, or genetic spine curvature; some less confident people also slump because they chronically feel defeated or do not believe in themselves enough to walk tall. To fix them, strengthen the weak muscles and loosen the tight ones: for slouching, stretch the chest and work the upper back; for pelvic tilt, regularly stretch the hip flexors and lower back and work the abs and glutes. If you sit at a computer a lot, change your workstation's ergonomics to encourage sitting up straight.
+
+> **Fact check.** The advice for slouching has better support than the advice for pelvic tilt. A [2019 review](https://doi.org/10.1371/journal.pone.0216180) of randomised trials found that exercise programmes reduced a rounded upper back, but found no clear effect on the curve of the lower back. A forward-tilted pelvis is also mostly normal: according to a [paper on how it is measured](https://ijspt.scholasticahq.com/article/27978-clinical-measures-of-pelvic-tilt-in-physical-therapy), the majority of people without symptoms have some. A [2020 review](https://pubmed.ncbi.nlm.nih.gov/32071772/) of attempts to correct an excessive tilt without surgery found only four small studies, of very low quality, and no overall evidence that they worked. In one randomised trial the tilt changed by less than two degrees.
 
 ### Personal space
 
@@ -2296,6 +2352,8 @@ Chapter 9 said interactions depend on comfort, skills and broader personality. O
 - **There are many ways to be appealing.** For every trait, plenty of people lack it and are likable anyway because they compensate.
 - **You are probably already likable to some people,** unless you are especially off-putting. You need not be in the top 1 percent on any trait; decent is enough to help.
 
+> **Fact check.** Feeling similar seems to matter more than being similar. A [2008 review](https://doi.org/10.1177/0265407508096700) of 313 studies found that real similarity went with attraction before people met and in short first meetings, but not in relationships that already existed. What still counted there was how alike people thought they were. So a mismatch on paper need not rule out a friend.
+
 ## Two ways to be likable before you speak
 
 People begin judging likability before you open your mouth.
@@ -2331,6 +2389,8 @@ We like people who seem to like us and people in general, and dislike those who 
 ### Help people feel good about themselves
 
 This is less about actively building people up, which can seem transparent, patronising and manipulative if you gush over everything they do, than about not cutting them down. Complimenting someone or saying you are impressed when the chance arises naturally is plenty, and being a decent, friendly, interested person makes people feel good anyway.
+
+> **Later research.** The worry about seeming to gush keeps many people from saying nice things that would be welcome. In [nine experiments](https://pubmed.ncbi.nlm.nih.gov/34636586/) published in 2021, people wrote sincere compliments and guessed how they would go down. They underestimated how good the other person would feel and overestimated how awkward it would be. The book's point about false or constant praise is a separate one, but if you mean it, say it.
 
 Put most effort into **not being petty and undermining**. Picture someone who is not a blatant jerk but peppers interactions with cutting little comments: snark, downplaying or dismissing friends' achievements, "joking" insults that sting a bit too much. They may have status or respect for other reasons, but nobody calls them likable. You may do it without noticing: a friend says they have taken up rock climbing, you feel threatened that their hobbies are more adventurous, and before you know it you dismiss it as a popular fad. Likable people are not immune to pettiness, but they do it much less.
 
@@ -2521,6 +2581,8 @@ The second reason is misunderstanding what assertiveness involves. Replace these
 - **"People may react badly."** Sometimes, but that does not mean you did wrong. If someone throws a tantrum because you will not agree with everything or let them impose their will, that is their problem. Getting what you want in life sometimes makes others unhappy through no fault of yours.
 - **"People-pleasing will get me more of what I want."** Most people-pleasers know deep down that it does not work and often leaves them feeling used and unappreciated.
 
+> **Later research.** Saying no costs less than people fear. In [studies published in 2023](https://pubmed.ncbi.nlm.nih.gov/38079463/), people who turned down an invitation overestimated how angry the other person would be and how likely they were not to be asked again. More is not always better, though. In [2007 research on leaders](https://pubmed.ncbi.nlm.nih.gov/17279851/), people seen as very low or very high in assertiveness were both rated less effective, because too little gets you nowhere and too much harms relationships. That matches the book's line between assertive and aggressive.
+
 ### Practise until it is comfortable
 
 The third reason is simply that it is scary and uncomfortable at first. Role-play scenarios with a friend, support group or counsellor, and in real life start with situations you can handle before moving to tougher ones.
@@ -2580,6 +2642,8 @@ As with anything you are not yet good at, the process is easier and more pleasan
 ### Loneliness doesn't mean you're deeply flawed
 
 Lonely people often take their sparse social lives as proof they are broken and unlikable. Usually loneliness is a symptom of a lifestyle and habits that do not lead to meeting people. Anyone can go through a lonely patch if they do not do the things that create friendships: someone popular in their hometown will be lonely in a new city if all they do is go to work and then home to watch TV. Many people fell into friendships growing up without knowing how, and do not know how to build a circle deliberately in a new environment. Nor does loneliness mean an awful personality: plenty of annoying people have big circles because they are good and active at the specific skill of making friends, and many pleasant, interesting people are lonelier than they want because they are less practised at it.
+
+> **Later research.** Loneliness can be reduced, and habits are only part of it. A [2025 review](https://pubmed.ncbi.nlm.nih.gov/41129341/) of 280 studies found that programmes to reduce loneliness helped by a small to moderate amount, and that the gains were still there one to six months later. Psychological help appeared to do the most, ahead of social skills training and of schemes that bring people together. The authors rate the evidence as weak. It is a good reason to work on Section 1 of this book as well as on meeting people.
 
 ### Trying to make friends isn't lame, desperate or needy
 
@@ -2900,6 +2964,8 @@ Every friendship differs: some centre on sharing and connecting, others on hobbi
 
 Time is the **backbone** of a closer friendship, which cannot form in a few hours; it needs room for everything below to happen. That is why we often become good friends with people we naturally see a lot, like coworkers, friends of friends, classmates and teammates, and why with time even people initially indifferent to each other can become friends.
 
+> **Later research.** A study published in 2018 put rough numbers on this. It asked adults who had recently moved, and new college students, how many hours they had spent with people they had met. It took [about 50 hours](https://news.ku.edu/news/article/2018/03/06/study-reveals-number-hours-it-takes-make-friend) together to go from acquaintance to casual friend, 90 to become a friend, and more than 200 to become close. Time spent hanging out counted for more than time spent working side by side. These are averages from people's own estimates, not targets, but they show why seeing someone once a month is slow going.
+
 **Hang out regularly.** Sometimes circumstances put in the hours for you; if not, use Chapter 26 to keep arranging get-togethers. With some people you quickly fall into a routine of constant hanging out; with others you can manage only a quick bite every three weeks. This must be ongoing: not one meet-up but continued effort over months. You may struggle because:
 
 - You are a bit too busy or lazy to see new friends regularly.
@@ -2916,6 +2982,8 @@ Closer friends differ from casual ones in how much they keep in contact between 
 Use their response rate and their own efforts to contact you to gauge how often to be in touch: some people happily text all day, others are weekly types. Once a friendship is established you can often go weeks without talking and pick up where you left off, but that only maintains it; it does not grow it. The same barriers as above (laziness, shyness, insecurity, fear of rejection) can stop you, as when you start a text and think she probably does not want to hear from you.
 
 If months pass without contact with someone you know well, getting back in touch is usually no big deal. There is nothing odd about messaging someone after a gap; feeling awkward does not make it inappropriate (emotional reasoning again). Never throw away a relationship because too much time has passed and reconnecting feels weird. Just say you have been busy and ask what they have been up to. If they do not want to reconnect, you can handle it; you were not spending time together anyway.
+
+> **Later research.** This advice is well supported, and people still find it hard to follow. In [studies published in 2024](https://pubmed.ncbi.nlm.nih.gov/39242759/), fewer than a third of people sent a message to an old friend, even though they wanted to, had the contact details and were given time to write it. A warm-up exercise, adapted from one that eases nerves about talking to strangers, raised the number who did it by two-thirds. The message is also likely to be welcome: [other experiments](https://pubmed.ncbi.nlm.nih.gov/35816566/) found that people underestimate how much others appreciate being contacted, most of all when it comes as a surprise.
 
 ### Have a good time together
 
@@ -3185,6 +3253,8 @@ Many situations, like living in a dull, isolated village, genuinely make friends
 - Go to bars with cheap or no cover; some waive it if you arrive early. Learn which bars have cheap drink specials on which nights.
 - If feasible, get a part-time job; a few hours a week is enough for spending money.
 
+> **Fact check.** Drinking at home first usually means drinking more, not just paying less. A [Swiss study](https://doi.org/10.1111/j.1530-0277.2012.01872.x) followed 183 young adults on 1,441 evenings by phone. They had about seven drinks on nights that began with drinking before going out, against about four when they drank only in bars or only elsewhere. Something harmful or risky happened on 24 percent of those nights, against 14 percent of the bar-only ones. A [2014 review](https://pubmed.ncbi.nlm.nih.gov/24049152/) found the same pattern in other countries. The other ideas in this list save money without that risk.
+
 **Underage when friends can get into bars:**
 
 - Look for all-ages events and venues.
@@ -3227,6 +3297,8 @@ Again, the best way to find out is in-person feedback on how you come across.
 ## "I meet people, but I don't like them"
 
 Some lonely people are overly picky. Screening out jerks and people you have nothing in common with is fine; the problem is meeting people you get along with fairly well and always thinking "meh, I could do better." MacLeod notes that studies show lonely people tend to view others more negatively in general. Such people may be somewhat choosy to start with, but the trait is mostly a side effect of loneliness: long-term loneliness makes people unhappy, which sours how they see interactions, and makes them pessimistic and self-protective. They unconsciously think it will not work out, so they do not let it start, rejecting people before they can be rejected.
+
+> **Later research.** A [2017 review](https://pubmed.ncbi.nlm.nih.gov/29102150/) confirms this and adds to it. Lonely people tend to rate others, and themselves, more negatively. They also notice signs of threat more, expect to be rejected, and read hostility into what others do. The bias seems to apply only to social matters. If you have been lonely for a long time, your first impression of someone may be harsher than they deserve.
 
 If you are very lonely, the first goal is to get some social life going. As long as potential friends are not a total mismatch, consciously override your pickiness and hang out with anyone you get on with who seems keen. Become friends first, then decide whether to continue. If you are too choosy you can find reasons in advance not to befriend almost anyone, but if you push past it and spend time with someone, you will often like their company even if they did not look ideal on paper.
 
@@ -3285,6 +3357,8 @@ Being vapid to the core is no good, but in reasonable doses shallowness is fine:
 MacLeod stresses that nothing in the book says you must drink to succeed socially; the aim is only to soften an angry, black-and-white view. If you are not into alcohol, seek friends who are not big drinkers, and when pressured to drink, know you are doing nothing wrong and use Chapter 23's assertiveness skills. Bitterness about alcohol is especially common around college age, when it seems everyone cares only about getting hammered; but many others are not keen on drinking either, and those who love getting wasted are simply loud and take up disproportionate attention.
 
 Drinking is not inherently bad. All kinds of people drink, many just a glass of wine with dinner. It is about how you do it: a beer or two at a gig is not on the same level as getting blackout drunk and putting a hand through a window. Often what we dislike is not drinking but what it is associated with: underage drinking carries baggage that a 45-year-old's evening scotch does not, and you may dislike drinking because it is the favourite pastime of a type of person you resent. Alcohol does have downsides, from serious ones like addiction and drunk-driving accidents to minor ones like losing your phone or gaining weight after two semesters of partying. But most of the time moderate drinkers come to no harm: they share a few pitchers, feel the effects and go home. Even fairly drunk, most people behave themselves, just louder, sloppier and goofier. Where many people are drinking, the few who are embarrassing or self-destructive stand out, but for each of them there are fifty who have it together.
+
+> **Later research.** Health advice on moderate drinking has become stricter since the book. In 2023 the [World Health Organization](https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health) said that no level of drinking is known to be safe, because alcohol causes cancer and there is no evidence of an amount below which that risk disappears. It also says that the less you drink, the lower the risk. The book is talking about how people behave on a night out, and that point is separate.
 
 ### A more balanced view of clubbing
 
@@ -3353,9 +3427,13 @@ Right now your social problems may feel like an all-consuming storm wrecking you
 
 **Asperger's syndrome**, or mild autism, is an inborn difference in brain wiring that, among other things, makes socializing harder to grasp intuitively and predisposes people to certain kinds of social mistakes. It strongly affects the social abilities of those who have it, but it is relatively rare, and most people who struggle socially do not have it. The appendix describes its symptoms and how people with it can adapt their approach to learning social skills.
 
+> **Later research.** Autism is less rare than the book suggests. American health officials [counted it](https://pubmed.ncbi.nlm.nih.gov/40232988/) in one in 31 eight-year-olds in 2022, more than in earlier years. They also [estimated](https://pubmed.ncbi.nlm.nih.gov/32390121/) that about 2.2 percent of American adults were autistic in 2017, including people never diagnosed. These figures cover the whole spectrum, not only what used to be called Asperger's, and wider recognition is part of the rise. It is still true that most people who struggle socially are not autistic.
+
 ## The diagnostic criteria
 
 MacLeod quotes the criteria from the fourth edition of the *Diagnostic and Statistical Manual of Mental Disorders*. The DSM-5 (mid-2013) dropped Asperger's as a separate diagnosis and folded it, with a few other conditions, into **Autism Spectrum Disorder**; the change was somewhat controversial, and the public and many professionals still think in terms of Asperger's, so the book uses the term.
+
+> **Later research.** There is now another reason why the name is falling out of use. A historian's [2018 study](https://pubmed.ncbi.nlm.nih.gov/29713442/) of the Vienna archives found that Hans Asperger adapted to the Nazi regime, joined organisations linked to the party and publicly supported its race policies, including forced sterilisation. He had long been described as an opponent.
 
 Never self-diagnose. Plenty of people have a handful of Asperger-like traits, which is far from having the condition; if you suspect you are on the spectrum, see a mental health professional who specialises in it. People with Asperger's also differ: severity and the mix of symptoms vary, and background and personality matter, so an outgoing "Aspie" from a poor, abusive household may seem very different from a naturally reserved one from a stable upper-middle-class home.
 
@@ -3373,6 +3451,8 @@ The DSM-IV criteria, in summary:
 The criteria miss much of the picture. People with Asperger's want to socialize and connect but often struggle, and until they have more practice and guidance they tend to seem stereotypically awkward. Some difficulties are objective; others are not bad in themselves but cause problems because they run against what most people expect.
 
 **Overall understanding of socializing.** Their intuitive grasp of the social world is lower than that of neurologically typical people; even shy, inexperienced people instinctively understand many unwritten aspects that someone with Asperger's must work out, and they often compare themselves to an alien trying to blend into a strange planet's culture. Because they pick up unspoken rules less readily through observation, they are unaware of many, and make simple mistakes like not saying goodbye to a friend after a chat because they did not know it was expected. They may feel uneasy in unfamiliar situations, expecting hidden rules they will break. Socializing drains them more because it uses mental resources most brains run on autopilot.
+
+> **Later research.** The difficulty seems to run both ways. In a [2020 experiment](https://doi.org/10.1177/1362361320919286), a story was passed along chains of eight people. Chains of autistic adults kept its details as well as chains of non-autistic adults did. Only the mixed chains lost more, and people in them also got on less well. Prejudice plays a part too: in [three studies from 2017](https://doi.org/10.1038/srep40700), non-autistic people formed a worse impression of autistic people within seconds, but not when they judged only the words they had said. So a poor conversation is not always the autistic person's failure.
 
 **Empathy.** They find it harder to see things from another's point of view and adjust, such as telling a story without realising the listener lacks the background to follow it. They also find it harder to recognise and express their own emotions; they are not emotionless robots, but they may not be fully in touch with their feelings, or may struggle to convey them.
 
@@ -3418,6 +3498,8 @@ The best approach is the standard one: focus on the areas where you are behind, 
 - **Don't rule out canned responses entirely.** Some people with Asperger's say scripts have their uses: when they cannot yet grasp a situation's principles, a premade response works, such as always using the same three questions to start conversations at parties, knowing it is not maximally creative or flexible. Most people have standard answers for conversations they have repeatedly, like questions about their job, varying longer explanations and delivering short lines word for word. Preloaded material is fine; just do not over-rely on it.
 - **Accept "good enough" alternatives to confusing rules.** Some situations have an ideal approach that requires many subtle unwritten rules and good timing, which may take too much effort to master. Social situations are rarely all-or-nothing; there may be cruder, simpler alternatives that work, do not drain you and cause few problems. Asking someone you are getting to know "do you want to be friends?" is usually seen as too direct and clumsy, putting people on the spot and resembling how small children make friends. Yet in the right circumstances it can go fine. A person with Asperger's might decide that gradual, light-touch friend-making is too much to think about, that asking directly once they are getting on with someone works well enough, that anyone put off by a direct, imperfect person is probably a poor fit anyway, and that losing the occasional good prospect is acceptable for now while they may get subtler later.
 - **Consider telling people about your Asperger's.** This has pros and cons, though it grows more feasible as more people learn what Asperger's is and that it is no big deal. People who know can be more understanding, adjust their expectations and perhaps help with your social skills. Some will not understand, will think worse of you or misunderstand the condition. So weigh whom you tell, a boss versus a stranger at a party you will never see again.
+
+> **Later research.** The advice not to tie your worth to passing as "normal" has become more important. In a [2018 survey](https://pubmed.ncbi.nlm.nih.gov/30083306/) of 164 autistic adults, those who did more to hide their autism in order to cope socially scored higher on a measure of suicide risk, even after other causes were taken into account. A survey cannot show which came first. Still, it is a reason to learn the skills you want without hiding who you are, and to look for help if hiding is wearing you down.
 
 ## In practice
 
