@@ -89,3 +89,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `social/we-should-get-together` | 23 December 2026 | 27 |
 | `thinking/algorithms-to-live-by` | 23 December 2026 | 23 |
 | `productivity/meditations-for-mortals` | 23 December 2026 | 21 |
+| `productivity/getting-things-done` | 23 December 2026 | 27 |
