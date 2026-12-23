@@ -7,7 +7,7 @@ summary: Why adult friendships stall, and how to grow close ones through proximi
 
 # The book in brief
 
-*Kat Vellos, We Should Get Together: The Secret to Cultivating Better Friendships (2020). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion and its three appendices. Examples marked "Original example" are written for this note; everything else is from the book.*
+*Kat Vellos, We Should Get Together: The Secret to Cultivating Better Friendships (2020). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion and its three appendices. Examples marked "Original example" are written for this note; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and the chapters How Friendship Got So Complicated, Hydroponic Friendship, The Seeds of Connection, Finding Belonging in a Hypermobile World, Fitting Friendship Into Your Busy Life, Blending Friendship with Partnership and Family, and Getting Better at Getting Closer. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Many adults are surrounded by people and still lonely. Kat Vellos was: after moving to the San Francisco Bay Area she met interesting people at brunches, meetups and dinner parties every week, yet had almost nobody to share an ordinary Saturday with, and the friendships she worked at kept being cut short by moves, new businesses, new partners and babies. She names the quiet ache of wanting closer friendship than you have **platonic longing**, and the book is her attempt, as a user experience designer and a facilitator, to understand why adult friendship is so hard and what makes some people succeed at it. Her verdict is that adult friendship has a design problem: we have more ways than ever to meet and keep in touch, yet fewer close friends.
 
@@ -93,6 +93,10 @@ Her conclusion: making friends as an adult is work. On the playground, matching 
 
 Many adults give up, and the numbers show it. The book cites findings that the average American has not made a new friend in five years; that people grow more isolated as they age; that nearly half of Americans say they feel alone or left out most of the time; and that one in four feel nobody really understands them. Loneliness and isolation damage health and shorten life, and former US Surgeon General Vivek Murthy has compared loneliness's toll on the body to smoking fifteen cigarettes a day.
 
+> **Fact check.** Growing older does not simply mean growing lonelier. The Cigna survey the book cites found [the youngest adults the loneliest and people over 72 the least lonely](https://orsl.usc.edu/wp-content/uploads/2022/10/Loneliness-Report-Cigna-2018.pdf). A [2024 analysis](https://pubmed.ncbi.nlm.nih.gov/38687352/) of nine long-running studies, with 128,118 people, found a U shape: loneliness falls from young adulthood to midlife, then rises again in old age.
+
+> **Later research.** The link between loneliness and early death is real, but the cigarette comparison overstates it. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/37337095/) of 90 studies and 2.2 million people found the risk of death about 14 percent higher in lonely people and 32 percent higher in socially isolated ones. [Smokers in a large American study](https://pubmed.ncbi.nlm.nih.gov/23343063/) died at about three times the rate of people who had never smoked. Loneliness may also be more a sign of trouble than its cause: when a [2024 study](https://pubmed.ncbi.nlm.nih.gov/39284978/) used genetic data to test 26 diseases linked with loneliness, it found no sign that loneliness causes 20 of them, heart disease and diabetes included.
+
 Vellos believes community and connection are as basic to health and wellbeing as clean air, water and food: whether we live in isolation or in a web of connection shapes how much happiness and health we have.
 
 ## The garden metaphor
@@ -125,6 +129,8 @@ A favourite activity there was **Milling**. A roomful of people walk around, som
 Simple questions, earnestly listened to, bring people's guard down. Better than Small Talk applied the same idea. She ran it in Oakland, Berkeley, Seattle and Los Angeles in several formats: a dinner for seven, a room with conversation questions pinned to clotheslines for people to wander through, and guided meditation followed by questions in pairs or small groups. Most participants arrived as strangers. Many left saying their conversations had been deeper than those with people in their daily lives; some hugged, extended the evening or swapped numbers. The aim was never to hand everyone a best friend, only to give them a temporary world with good tools and a shared context, which convinced her that with the right space and tools friendship can grow quickly and plentifully.
 
 She holds that deep conversation, where people share the feelings and thoughts they would usually keep in, is better in every way than small talk, and cites the psychologist Matthias Mehl of the University of Arizona, who has reported that deeper conversations go with greater happiness. Others have noticed the same hunger: she lists The Ungame (invented in 1972), Conversation Cafe, Free Intelligent Conversation, Big Talk cards, Chatty Cafe in the UK, End Small Talk in Dubai (with which she ran a joint event), Tea with Strangers, and the No Small Talk card deck the behavioural economist Dan Ariely began selling in 2019, besides countless meetups built on honest conversation.
+
+> **Later research.** Deep talk has held up, but the case against small talk has not. Mehl's own team [repeated the study in 2018](https://pubmed.ncbi.nlm.nih.gov/29969949/) with 486 people. Those who had more conversation, and more substantial conversation, were again more satisfied with life, but the amount of small talk made no reliable difference. A [set of experiments published in 2021](https://pubmed.ncbi.nlm.nih.gov/34591541/) supports Vellos's gatherings: strangers expected deep conversations to be more awkward than they were, and felt closer afterwards than after shallow ones.
 
 ## Platonic longing
 
@@ -177,13 +183,21 @@ Loneliness and isolation are rising, and they are linked with high blood pressur
 
 Vivek Murthy, after travelling the United States as Surgeon General, reported meeting growing numbers of people who felt profoundly alone. And this is not new: in 1983, more than thirty-five years before the book, the New York Times health editor Jane E. Brody called loneliness a national epidemic and blamed, in part, a highly technological society, before the internet existed.
 
+> **Later research.** Loneliness does seem to have risen, at least among the young, but slowly. A [2021 review](https://pubmed.ncbi.nlm.nih.gov/34898234/) of 345 studies, covering 124,855 young adults between 1976 and 2019, found a moderate rise spread over those 43 years. Its authors take the problem seriously but call the phrase "loneliness epidemic" exaggerated.
+
 Good friendships do more than entertain: they improve health, raise tolerance for pain and lengthen life. Vellos predicts that doctors will one day prescribe time with friends, and notes that Britain's Minister for Loneliness already encourages **social prescribing**, in which doctors refer patients to non-medical activities such as art classes, gardening clubs and cooking classes; in some cases it relieves suffering as well as drugs do.
+
+> **Fact check.** The study behind the point about pain does not show that friends raise your tolerance for it. It found that [people who could bear more pain tended to have larger social networks](https://pubmed.ncbi.nlm.nih.gov/27121297/), and used pain tolerance as a rough gauge of the body's own opioid system, which its authors think helps people to bond. That is a link, and they were asking whether the body's chemistry shapes friendship, not the reverse.
+
+> **Later research.** There is little evidence so far that social prescribing works as well as drugs. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/36253037/) of schemes in which a link worker connects patients with community activities found only eight controlled studies, with about 6,500 people. The four that measured quality of life found no effect, and three of the four that measured mental health found none. The reviewers rated the evidence as weak, so this means unproven rather than useless.
 
 ## Cities were not built for friendship
 
 Around 80 percent of Americans (263 million people) and 55 percent of the world's population (4 billion) live in cities, and large cities are growing faster than anywhere else. Yet most cities were not designed for their residents' friendships or happiness. Their layouts, zoning, transport and rules for public space often work against the health, autonomy and casual interaction people need, which is why city life can be both exhilarating and lonely. Being thrown into each other's paths all day produces plenty of contact and few real connections.
 
 The sociologist **Louis Wirth** documented this in 1938, in an early attempt to define the city sociologically (cities had overtaken the countryside as where most Americans lived around 1920). His account was full of words like impersonal, anonymous, superficial and fragmented; he found the bonds of kinship and neighbourliness weak, and argued that constant close physical contact combined with great social distance makes unattached people reserved toward each other and, unless something else compensates, lonely. Vellos finds the report cathartic: big-city life has produced the feeling of being crowded yet alienated for more than eighty years, so a lonely city-dweller is far from alone.
+
+> **Fact check.** Whether city life makes people lonelier is less settled than this suggests. A [2025 Canadian paper](https://pubmed.ncbi.nlm.nih.gov/40923974/) using data on 20,071 people found city dwellers lonelier in one of its two studies and no pattern in the other; feeling connected to the community mattered far more than its size. A [survey of 25,185 people](https://doi.org/10.1177/0265407514546977) that the book itself cites in its Conclusion found that the size of the place people lived in had no bearing on how many friends they had.
 
 Since we will keep choosing cities and cannot easily redesign them, the useful focus is what we control: ourselves and how we treat each other. The book's illustrated map of the adult friendship landscape captures the terrain: a desert of adult friendship ringed by Meetup Mountains, Ghosted Gorge, Friend Breakup Beach, Text Town, Relocation River and Busy Bayou, surrounded by the Sea of Social Media, Loneliness Lagoon, Instagram Isle, the Bay of Brunch and Awkward Atoll.
 
@@ -289,11 +303,15 @@ Reality is different, above all because friendship takes time and most adults fe
 
 In a study titled "How Many Hours Does It Take to Make a Friend?", **Jeffrey Hall** of the University of Kansas found that turning a stranger or acquaintance into a close friend takes roughly **90 to 200 hours** together. His participants were undergraduates, with plenty of free time, similar schedules and homes close together, and sheer quantity of interaction was a key to their success. Vellos recognises this from her own teens and twenties, when circumstances or jobs kept her around people so much that friendships formed almost by accident, even with people she had little in common with.
 
+> **Fact check.** The study was not only about students, and its figures differ a little from these. In the first of its two parts, Hall asked [355 adults who had moved home in the previous six months](https://news.ku.edu/news/article/2018/03/06/study-reveals-number-hours-it-takes-make-friend) about someone they had met since; the second followed 112 first-year students. His estimate was about 50 hours to become casual friends, about 90 to become friends, and more than 200 to become close friends. So 90 hours buys a friend, not a close one. Hours spent working together counted for less than hours spent relaxing together.
+
 The study left her both sceptical and hopeful. Sceptical, because a lonely adult who sees people in two-hour blocks weeks or months apart may hear "200 hours" and despair. Hopeful, because her own experience says friendships can form faster. Quantity of time matters, but it is not the only route.
 
 ## Hydroponic friendship
 
 Her claim is that an intense immersion in high-quality connection, marked by **vulnerability**, **self-disclosure** and **empathetic listening** and delivered in concentrated form, can fast-track a friendship. She calls this **hydroponic friendship**. In hydroponics, plants grow in nutrient-rich water instead of soil; in friendship, when the soil (plentiful time) is missing, the nutrients (deep, immersive experiences of connection) can be fed directly to the plants (people) so that friendship still grows and flourishes. When William Frederick Gericke, the father of modern hydroponics, proposed growing gardens in water in 1929, his peers scoffed; today nobody does.
+
+> **Later research.** Experiments support the first step of this idea. In a [1997 study](https://doi.org/10.1177/0146167297234003), pairs who spent 45 minutes on questions that grew steadily more personal felt closer afterwards than pairs given small talk, and a [2021 study](https://doi.org/10.1177/0265407521996055) of strangers found the same, by video as well as in person. Both measured closeness straight after the conversation. They show that openness speeds up a good start, not that it can stand in for the hours a lasting friendship takes.
 
 She argues that hydroponic friendship is not just possible but necessary, because the slow pace of life that once let friendships form effortlessly is disappearing. It calls for deliberate interventions and strong intentions.
 
@@ -318,6 +336,8 @@ This chapter is the core model of the book. From years of interviews and experim
 
 How much it matters: the book *Who's Your City* reports research from the University of London finding that someone who moves away from daily face-to-face contact with friends and family would need to earn an extra $133,000 a year to make up for the unhappiness and disconnection the move causes.
 
+> **Fact check.** The study did not measure what moving away costs. It used a British survey that [followed the same people over several years](https://warwick.ac.uk/fac/soc/economics/staff/ajoswald/download/valuing_relationships.pdf) and compared how satisfied they were with life when they saw friends and relatives more or less often. Going from less than once a month to most days was worth as much as an extra £85,000 a year. The sum is so large partly because [changes in income bought very little happiness](https://wrap.warwick.ac.uk/id/eprint/81548) in the same data. It is best read as "seeing people matters far more than a pay rise", not as the price of a move.
+
 ### Newcomers and long-termers
 
 Proximity also depends on whether people are new in town (**newcomers**) or settled locals (**long-termers**). Long-termers often prefer to invest in each other, because they know the others will stay; building a friendship takes a lot of time and energy, and a newcomer who leaves in six months wastes that investment. Newcomers, by contrast, bond easily with each other, sharing the experience of exploring a new place.
@@ -329,6 +349,8 @@ Closeness also creates belonging. In her early twenties, in a small town in nort
 ### Proximity's limits
 
 Proximity makes friendship easier, but real friendship is more than convenience: it should survive a move across town or across the world. The depth of a friendship changes how much distance matters. Seeing a lifelong best friend once every couple of years is very different from seeing a casual friend that rarely; a deep friendship can withstand long separations, especially with frequent contact in other ways. And proximity alone does not make friends, or everyone's best friend would live next door: 30 percent of Americans have never once interacted with their neighbours. Her advice: don't be one of them; make friends locally.
+
+> **Later research.** A newer survey gives a lower figure for people with no contact at all, but a steep fall in regular contact. In [2025, 17 percent of Americans](https://www.americansurveycenter.org/research/strangers-next-door-the-decline-of-neighborhood-socializing-and-the-class-divide-in-belonging/) said they did not talk to their neighbours at all. Only 40 percent talked to them at least a few times a week, down from 59 percent in 2012, and among young adults the share had halved, from 51 percent to about one in four.
 
 ### Try it: proximity assessment
 
@@ -380,6 +402,8 @@ Frequency matters for keeping friends too. Without urgency or novelty, contact w
 - getting together around the children's play dates.
 
 Routine weaves lives together, and it matters more with age. Researchers at Michigan State University found that for older adults a few high-quality friendships matter more than many friends, and that close friendships even outdo good family relationships in their effect on emotional and physical wellbeing.
+
+> **Fact check.** The research says less about friends beating family. It had [two parts](https://doi.org/10.1111/pere.12187). In a survey of 271,053 adults, valuing friendship went with better health and happiness especially in older people, while valuing family went with them at every age. The second part followed 7,481 older adults, and there support from husbands, wives, children and friends all predicted greater wellbeing. Friends stood out in one respect: strain in friendships was the only kind that predicted more illness.
 
 ### When you want different amounts
 
@@ -443,6 +467,8 @@ Write a friend a description of what you appreciate about them, unreservedly and
 
 Talk with a friend or acquaintance who is very different from you, and tell them what you value about them as someone whose thoughts, feelings and beliefs differ from yours. If it feels hard to raise, share Heineken's "Worlds Apart: An Experiment" video as part of your invitation: in it, people with opposing views on the environment, abortion and politics sit down to talk and understand each other, without shouting or insults, simply talking, listening and asking questions. (Vellos stresses this is not paid placement; the video moved her to tears.) To make a friend while bridging social divides, look at **Hi From The Other Side**, a project that pairs politically different people as friends.
 
+> **Later research.** The video has since been tested, and it works, for a while. In a [2024 experiment](https://pubmed.ncbi.nlm.nih.gov/39418366/) that tried 25 ways of easing hostility between American political parties on 32,059 people, [the most successful was the one built on this advertisement](https://news.cornell.edu/node/329591), though the effects of the methods tested had faded a good deal two weeks later. For a real conversation, the topic matters: in a [2022 study](https://pubmed.ncbi.nlm.nih.gov/35731881/), pairs of political opponents who talked about their perfect day warmed to the other side, again not lastingly, while pairs who talked about their disagreements did not.
+
 ## Commitment
 
 If frequency is about whether we show up for each other, **commitment** is about how. Someone can sit across from you and be miles away. Commitment is all the tangible and intangible ways we act on "I've got your back", and it decides whether a friendship feels balanced, supportive, trustworthy and steady. Research supports what experience suggests: friendships last longer when the friends share the work of keeping them going fairly. Commitment is the mutual investment that drives the friendship and keeps it on track, and it shows in what you do, not what you say. It shows through five core behaviours.
@@ -474,6 +500,8 @@ Ways to show dedication: turn up when you say you will; remember the details of 
 ### Reciprocity
 
 **Reciprocity** is a healthy balance of giving. Anyone who has been the only one making plans in a friendship knows how its absence feels. Real friendship goes both ways, though not as a strict exchange of identical invitations and favours: friendship is not a transaction. What matters is doing the things that make each other feel valued, which means knowing a friend well enough to know what makes them feel loved. Vellos recommends Gary Chapman's *5 Love Languages* as a tool for friendship as well as romance.
+
+> **Later research.** The love languages are a handy way to start a conversation, but the theory behind them has little support. A [2024 review](https://doi.org/10.1177/09637214231217663) found no strong evidence that each person has one preferred language, that there are five of them, or that couples are happier when they speak each other's. The authors suggest thinking of a balanced diet instead: people need affection in many forms. The research is about couples, not friends.
 
 ### Try it: commitment assessment
 
@@ -548,6 +576,8 @@ Vellos tells of two. **Lucas** walks his old dog Cooper slowly up and down her s
 
 If you're afraid to talk to familiar strangers, ask why. Be careful, of course, but don't block new friendships by guarding against dangers that aren't there; most familiar strangers are probably as nice as you. Since scheduling friends is hard, start with the people already in front of you.
 
+> **Later research.** Studies support this advice. When [commuters were asked to talk to a stranger](https://pubmed.ncbi.nlm.nih.gov/25019381/) on the train or bus, they enjoyed the journey more than those who sat in silence, although other commuters predicted the opposite. In a [2021 study](https://doi.org/10.31234/osf.io/29q8j), people who spent a week on a game of approaching strangers became less afraid of rejection and more confident in their ability to talk, and still were a week later.
+
 Pick two friendly-seeming people you see regularly, such as commuters on your schedule or neighbours in your building or street. The next couple of times you see them, start a conversation: introduce yourself if you haven't, ask how they like the neighbourhood or whether they have met other neighbours, mention that you're trying to get to know more people nearby, and ask whether they'd like to go for a walk or hang out. (If none of these feel natural, say whatever does.) Not everyone will become a close friend, but at worst you'll both feel like friendly neighbours instead of strangers.
 
 ## Make It Work
@@ -584,6 +614,8 @@ She sees the same closed attitude in her own old friend group, where a couple of
 
 Even one new friend puts Nina ahead of many. A study for the invitation website Evite found that the average American had not made a new friend in five years; over 80 percent of the 2,000 people surveyed said lasting friendships are hard to find and keep; and the number one reason friendships fizzle out is **relocation**.
 
+> **Fact check.** A later survey does not bear out the claim that the average American goes five years without a new friend. The original was a [poll done for a company that sells invitations](https://nypost.com/2019/05/09/why-the-average-american-hasnt-made-a-new-friend-in-5-years/). In a [2021 survey by a research centre](https://www.americansurveycenter.org/research/the-state-of-american-friendship-change-challenges-and-loss/), 46 percent of Americans had made a new friend in the past year, in the middle of the pandemic, and another 30 percent within the past four years. Only 22 percent said it had been five years or more, rising to 31 percent of older people.
+
 Articles on making friends in a new town offer the standard advice (shop locally, go to meetups, join a faith community, take group exercise classes, volunteer, contact friends of friends, join a book club) and some less standard (borrow a dog and go to a dog park, attend living-room concerts, join a running club, keep a spreadsheet of everyone you meet and schedule a coffee every week). The best advice Vellos has heard is about how rather than what: **don't go it alone**.
 
 ### Frankie and the small group
@@ -601,6 +633,8 @@ A small group lets you form memories with each member, and shared memories multi
 ### Variety and extraordinary experiences
 
 Most of Vellos's survey respondents said their ideal hangout is a group of three to six, and that with friends they usually eat, drink, and go to films or concerts. Though not unhappy with that routine, most wanted more variety: different group sizes and a wider range of activities, such as learning new skills, short trips or time in nature. Research suggests they would benefit. In a 2018 Cornell University study, "Sharing Extraordinary Experiences Fosters Feelings of Closeness", people who barely knew each other bonded much faster when they shared something out of the ordinary than when they did something routine, and the more extraordinary the experience, the stronger the bond. Intense, unusual situations distract people with their details, so they notice less of the discomfort of being with someone new. **Novelty works like an inoculation against social awkwardness.** If you want different kinds of outings, others probably do too, so plan something unusual and invite a few new friends.
+
+> **Fact check.** The study found this only for people who did not yet know each other. Among pairs who were [already well acquainted, sharing something extraordinary brought no extra closeness](https://pubmed.ncbi.nlm.nih.gov/28954587/) compared with something ordinary, presumably because they had no awkwardness to be distracted from. So save the unusual outing for new friends. With old ones, variety may be fun, but this study gives no reason to think it brings you closer.
 
 ### Try it: be the captain of a tiny ship
 
@@ -748,6 +782,8 @@ Vellos's worked examples for the left-hand list:
 | Netflix, two hours a day, four days a week | 8 hours | 416 hours, about 17.3 full days |
 | TV at the American average (Nielsen: five hours a day) | 35 hours | 1,825 hours, about 77 days |
 
+> **Fact check.** The American government's time-use survey gives a much lower figure. It put time spent watching television at [2.6 hours a day in 2025](https://www.bls.gov/news.release/archives/atus_06252026.htm), averaged over everyone aged 15 and over. That is about 950 hours a year, or 40 full days: roughly half the figure in the table, and still enough for several friendships.
+
 Your phone's screen-time log will give you the sobering real figure for your own scrolling.
 
 Easy ways to spend reclaimed time: send a thoughtful note to a friend (20 minutes); walk with a neighbour you'd like to befriend (30 minutes); have a long phone call with a friend (2 hours). Ask what else you would do if your main goal for the year were one or two deeper friendships and you now knew you had the time.
@@ -813,6 +849,8 @@ If you feel you aren't "deep" and have nothing important to say, that doesn't co
 
 If life is too busy for many in-person meetings, use the simple, flexible phone call. Texts are convenient, but nothing beats hearing someone's voice in real time for feeling connected. If you want to be closer to a friend you mostly text, follow on social media or rarely see, ask whether they'd be open to phone calls. Even twenty minutes does wonders for belonging and connection.
 
+> **Later research.** Research backs the telephone. In [experiments published in 2021](https://pubmed.ncbi.nlm.nih.gov/32915017/), people were asked to get back in touch with an old friend by phone or by email, or to chat with a stranger by video, voice or text. Those who used their voices felt a stronger bond and no more awkwardness, though people tended to expect a call to be more awkward than it was.
+
 ### Try it: friendship staycation weekend
 
 Many interviewees described how fulfilling it is to spend a weekend with a dear friend who now lives far away. Leaving one such weekend with Balthazar on the East Coast, Vellos heard him joke that it had been like forty phone calls in one. Why save that immersion for friends a plane ride away? Have a **forty-phone-call weekend** with a friend in your own city: an "un-getaway" at one of your homes, like a grown-up platonic slumber party. The visiting friend packs as if travelling to another state, and you act as if they had: sleep under the same roof, eat every meal together, put phones away, talk at the kitchen table, cook and clean up together, and when bored, just sit or go for walks around the neighbourhood.
@@ -836,6 +874,10 @@ Like moving, another usually happy life transition tends to cost friendships: fi
 ## The cost of a new romance
 
 The Oxford evolutionary anthropologist **Robin Dunbar** is known for **Dunbar's number**, the idea that people can comfortably maintain ongoing relationships with only about 150 others. He has also reported that starting a new romantic relationship typically costs a person **two close friends**. Not through a quarrel, but because a new romance takes so much time that two people in the innermost circle of intimates and best friends get pushed out to the next ring, where friendships are less emotionally close. Having children causes similar attrition, through the time needed to care for babies and raise children and the exhaustion that follows. And, Vellos found, it gets more complicated than that.
+
+> **Fact check.** The figure of 150 is far less certain than it sounds. It was worked out from the brain and group sizes of other primates. When [researchers repeated the calculation in 2021](https://pubmed.ncbi.nlm.nih.gov/33947220/) with newer data and methods, the average came out anywhere from 16 to 109, with a margin of error running from 2 to 520, and they concluded that no single number can be given.
+
+> **Fact check.** The two lost friends come from a comparison, not from watching friendships end. Dunbar's team questioned [540 people online](https://www.theguardian.com/science/2010/sep/15/price-love-close-friends-relationship), 363 of whom had partners. Those with a partner had about four people in their innermost circle, the partner included, where five is typical. That fits friends being pushed out, but it cannot show that the romance was the reason.
 
 In her notes Vellos adds a favourite way of picturing Dunbar's number, from the game-design blog Lost Garden, which breaks the 150 into **Dunbar's layers**, each needing a rough amount of bonding time, plus two outer layers for the many more people we know slightly. The New Yorker's Maria Konnikova notes that the layer sizes stay fairly constant even as people move between them.
 
@@ -890,6 +932,8 @@ When looking for friends who are parents, the best approach is to ignore the "pa
 
 Catching up an old friend on what has happened since you last spoke is far easier than catching up a new friend on your whole life. Ten minutes with someone who knows your context and history can be more satisfying than an hour with someone who doesn't know you, and old friends probably knew you before you became a parent, so they see you more fully. Even if you've lost touch, reach out to someone from college or high school: Vellos has heard many accounts of people picking up where they left off after years or decades. Don't underestimate reconnecting with an old friend, in person or by phone.
 
+> **Later research.** Newer research agrees, and shows how rarely people do it. In a [2024 study](https://pubmed.ncbi.nlm.nih.gov/39242759/), most people had lost touch with an old friend, yet fewer than a third sent a message even when they wanted to, had the contact details and were given time to write one. Warming up by messaging current friends first raised the share who did it from 31 to 53 percent. [Other experiments](https://pubmed.ncbi.nlm.nih.gov/35816566/) found that people underestimate how much a friend will appreciate hearing from them, most of all when the contact comes as a surprise.
+
 ### Try it: nurture existing friendships
 
 If you are about to become, or have just become, a parent, tell your friends you want to stay close after the baby arrives. Vellos and one of her best friends, **Annie**, went through this together. Before and in the months after Annie's first baby, **Audre**, was born, they checked in often to reaffirm their commitment: in person, by phone and by text, joyfully and sometimes tearfully, they talked about what they feared might change and what they cherished in each other and wanted to keep. After the birth, Vellos showed her dedication by bringing food and offering help with the baby and the household, and Annie made the effort to stay in touch and to meet at both their homes. When Vellos told her how much it meant that she still prioritised their friendship, Annie laughed that the baby was part of the team: they would keep seeing each other, and Audre would come along. Dedication, commitment and clearly stated intentions let family and friendships both thrive.
@@ -919,6 +963,8 @@ Finding a parent you want to befriend in the first place can be daunting. When G
 ### Competition and performance
 
 On top of that comes competition, both in person and online. A mother in Oakland described how **helicopter parents** have turned into **bulldozer** or **snowplough parents**, who devote their lives to clearing every obstacle from their children's path. This over-protection produces more fragile children and can lead parents to treat other families as obstacles and rivals rather than sources of companionship.
+
+> **Later research.** It is not established that over-protection makes children fragile. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/35693486/) of 38 studies found that most did link controlling, over-protective parenting with anxiety and depression. None was good enough to show which came first, so anxious children may also draw more protection from their parents.
 
 Ruth has seen mothers deliberately leave others out, even withholding school information to give their own children an advantage. In her world social media heightens the competition and one-upmanship: she finds many local parents self-absorbed and obsessed with posting, one so relentless about her child that you'd think she was campaigning for prom already. She dislikes the pressure to project a perfect image online and how posting habits get in the way of down-to-earth contact.
 
@@ -978,6 +1024,8 @@ Vellos prefers the first and has cut her social media use sharply over three yea
 
 Check whether social media brings you closer to people or only gives you the illusion. Look at the last five or ten people who liked, commented on or shared something of yours: would you feel comfortable phoning them now or inviting them to dinner tomorrow? And the people whose posts you recently liked? Vellos doesn't insist everyone delete their apps, though she thinks it might be healthy, but she wants you to think about how and why you use them rather than using them because you feel you should. The hours are yours to spend on anything; if social media is filling your life with parasocial relationships, change it.
 
+> **Fact check.** The loneliness survey the book relies on does not support blaming social media for loneliness. Cigna's report has a section headed, in effect, [social media use does not predict loneliness](https://orsl.usc.edu/wp-content/uploads/2022/10/Loneliness-Report-Cigna-2018.pdf): very heavy users scored 43.5 on its scale and people who never used it 41.7, a difference the report calls not marked. Time with people face to face, health and a balanced life mattered more. Vellos's point about what replaces a meeting still stands, since that is about how it is used.
+
 ### Try it: go behind the scenes
 
 When a friend returns from a trip (or starts a job, moves city and so on), ask for the director's cut: the details they didn't post. Ask about what never makes the photos: the difficult or worrying moments, the plain mundane ones, the conversations they've had, and what they've learned about themselves or the world this year. Get curious and go beneath the surface.
@@ -997,6 +1045,8 @@ Vellos is devoted to podcasts, listening about five times a week, mostly on her 
 Half the US population over twelve, about 167 million people, listen to podcasts, one of the fastest-growing media. Thirty-two percent of Americans listen to at least one a month and 22 percent at least one a week. Young people are especially keen: the share of 12- to 24-year-olds who had listened in the past month rose from 30 percent in 2018 to 40 percent in 2019.
 
 Riding home once, listening to Jen and Trin discuss a listener's question on the *Friendshipping* podcast, she realised she was listening to a conversation between friends: laughing at their jokes, forming her own follow-up questions and comments in her head, admiring how they bounced ideas off each other. She wondered whether she was listening less for the topic than to "hang out" with favourite hosts, and she suspects a link between the rise of podcasts and the simultaneous rise of loneliness. People find conversation harder in their own lives yet still crave it, and listening to others talk well stands in for having good conversations ourselves.
+
+> **Later research.** A small study points the other way. In a [2022 survey of 306 adults](https://pubmed.ncbi.nlm.nih.gov/35385493/), people with a stronger need to belong listened to podcasts less, not more, and the keenest listeners were curious people who enjoy thinking. Hours of listening had no link with how connected people felt. It was a single questionnaire, so it does not settle the question.
 
 It reminds her of Japan's cuddle cafés and rent-a-family services for people starved of touch and emotional support. Only about half of Americans have meaningful in-person interaction, such as a long talk with a good friend, every day; almost everyone else manages about one a week or a month, and 2 percent say they never engage with others. Conversational podcasts let us sit in on the talks we wish we had with real friends, drawing a feeling of depth and connection from people we wish were our friends, with no performance anxiety. But passive listening takes no effort and delivers only a fraction of the benefit of two-way connection.
 
@@ -1049,6 +1099,8 @@ For many people, making friends comes down to one word: awkward. A San Francisco
 When Vellos told him that "awkward" was the word interviewees used most for anything unpleasant in friendship (starting one, handling ambiguity, dealing with conflict), he agreed: it is a catch-all for any discomfort, and it nearly always comes down to fear. The paradox is that you overcome it by moving towards it. If you fear awkwardness, seek it out deliberately, telling yourself it will be awkward and you'll do it anyway; with practice you get used to it and it stops feeling awkward. He teaches clients mindfulness techniques and leads them through meditations and exercises to stay grounded when anxiety rises.
 
 It also helps to replace "awkward" with a specific emotion. When clients say something would be awkward, Shriner asks which of the **six basic emotions** (happiness, sadness, fear, disgust, anger or surprise) they actually mean. "Awkward" is vague; a precise emotion shows what your mind is really saying, so if it's fear you can ask what you fear, and if it's sadness, what you're sad about. Classic psychology built many subtler feelings out of those six (Paul Ekman named the six universally recognised emotions; Robert Plutchik later expanded the list to eight), and newer research by **Dacher Keltner**, director of UC Berkeley's Social Interaction Lab, and Daniel Cordaro, both former students of Ekman, identifies as many as **27 categories of emotion**, each felt across a range of intensity. Keltner's list includes awkwardness itself, and also emotions such as confusion and empathic pain that may be what we really mean when we reach for "awkward". Naming emotions precisely is key to handling them well.
+
+> **Fact check.** The list of 27 comes from [a 2017 paper by Alan Cowen and Dacher Keltner](https://pubmed.ncbi.nlm.nih.gov/28874542/), not from Cordaro. It asked people to report what 2,185 short videos made them feel, and found that the feelings shade into one another rather than forming separate boxes. That is a map of reported feelings, not proof that all cultures share them. Ekman's six are disputed too: a [large 2019 review](https://pubmed.ncbi.nlm.nih.gov/31313636/) found that the way people show them varies a good deal between cultures, situations and individuals. The advice to name the feeling precisely does not depend on either list.
 
 ### Taylor: improv, board games and role-playing
 
@@ -1180,6 +1232,8 @@ When you need support, first work out which kind you need, and be specific when 
 ### Try it: check your safety nets
 
 The US Fire Administration recommends testing smoke detectors monthly and replacing their batteries twice a year when the clocks change, because safety equipment must be checked while things are fine so it works in a crisis. Friends are vital safety equipment too. Check the batteries on your friendships: do you know who would answer the phone and come when you most needed them? Have those conversations now. Ask a friend or two whom they would call in a crisis, tell them you'd be there for them, and ask whether you may call on them too. A good opening is to swap stories of times you each gave or received help.
+
+> **Fact check.** The agency's advice is now to test alarms every month and replace ordinary batteries [at least once a year](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/), not twice. Alarms with a sealed ten-year battery have none to change. Most alarms should be replaced altogether every ten years.
 
 ### Try it: go old school
 
