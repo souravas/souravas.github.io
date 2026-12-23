@@ -7,7 +7,7 @@
 - Only `/` runs [index.js](index.js) via `assets.run_worker_first`. [design.js](design.js) picks a portfolio design and renews its ten-minute HttpOnly cookie. Keep helpers outside index.js because Wrangler treats named exports as entrypoints. [Tests](index.test.js) compare designs and HSTS with the site.
 - The script sets its own HSTS and private revalidation headers because [static headers](../public/_headers) don't reach its response. If the daily Worker allowance runs out, `/` can return 429 until 00:00 UTC (05:30 IST). Static files continue independently.
 - Static routing adds a trailing slash to directories (307) and removes explicit index filenames. There is no root index. Unknown paths use [404.html](../public/404.html) with status 404.
-- [Redirects](../public/_redirects) run before assets. Never shadow a served path. [Local servers](../build/routes.js) read the same rules. Cloudflare’s *CV to PDF* rule sends `/cv` and `/resume`, including their `.html` forms, to `/assets/resume.pdf` with 301. Keep the static stubs as fallbacks.
+- [Redirects](../public/_redirects) run before assets. Never shadow a served path. [Local servers](../build/routes.js) read the same rules. Cloudflare’s *CV to PDF* rule sends `/cv` and `/resume`, including their `.html` forms, to `/assets/resume.pdf` with 301. The same lines in _redirects are its fallback.
 
 ## CI and credentials
 

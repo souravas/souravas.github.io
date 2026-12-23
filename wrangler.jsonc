@@ -13,9 +13,8 @@
     // Only / runs the script, so only / counts toward the Free plan's
     // daily requests; every other path is a static file, free and unmetered.
     "run_worker_first": ["/"],
-    // /v2 → /v2/ and /cv → cv.html, as GitHub Pages did (with a 307 where
-    // it gave a 301); /cv.html and /v2/index.html redirect to their bare
-    // addresses.
+    // /v2 → /v2/, as GitHub Pages did (with a 307 where it gave a 301);
+    // /v2/index.html redirects to /v2/.
     "html_handling": "auto-trailing-slash",
     // Any other path gets dist/404.html with a 404 status.
     "not_found_handling": "404-page"

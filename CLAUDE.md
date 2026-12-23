@@ -39,7 +39,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 | `/pomodoro` | [Focus timer](pages/apps/pomodoro/CLAUDE.md) |
 | `/cloud`, `/invest`, `/ipo` | [Cloud drives](pages/launchers/cloud/CLAUDE.md), [Investments](pages/launchers/invest/CLAUDE.md), [IPO trackers](pages/launchers/ipo/CLAUDE.md) |
 | `/downloads` | [Downloads](pages/launchers/downloads/CLAUDE.md) keeps its addresses in the browser only. Never commit them. |
-| `/cv`, `/resume` | Cloudflare redirects to `/assets/resume.pdf`. [CV](public/cv.html) and [résumé](public/resume.html) stubs provide a fallback. |
+| `/cv`, `/resume` | Redirect to `/assets/resume.pdf`, by a Cloudflare rule with [_redirects](public/_redirects) as the fallback. |
 | Unknown routes | [Static 404](public/404.html) |
 
 ## Shared conventions

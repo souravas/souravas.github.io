@@ -4,9 +4,8 @@ export const SITE_ORIGIN = 'https://souravas.com'
 
 // Only / is listed. The design versions (/v1/–/v4/) show the same
 // résumé, so each names / as its canonical rather than competing with
-// it in search. Redirect stubs (/cv, /resume) are meta-refresh pages to
-// the PDF and would just be deindexed, and the personal pages (/start/
-// and the rest: every page but the portfolio) are noindex.
+// it in search. /cv and /resume redirect to the PDF, and the personal
+// pages (/start/ and the rest: every page but the portfolio) are noindex.
 const SITEMAP_URLS = [
   { loc: '/', changefreq: 'monthly', priority: '1.0' },
 ]

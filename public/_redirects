@@ -11,3 +11,12 @@
 /learn/books /books/ 301
 /learn/books/ /books/ 301
 /learn/books/* /books/:splat 301
+
+# The résumé's short addresses. In production Cloudflare's CV to PDF rule
+# answers these first; these lines are its fallback and the local servers'.
+/cv /assets/resume.pdf 301
+/cv/ /assets/resume.pdf 301
+/cv.html /assets/resume.pdf 301
+/resume /assets/resume.pdf 301
+/resume/ /assets/resume.pdf 301
+/resume.html /assets/resume.pdf 301

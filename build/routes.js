@@ -38,10 +38,6 @@ export const PAGES = new Map(Object.entries({
 }))
 export const pageSource = (route, file = 'index.html') => `${PAGES.get(route)}/${file}`
 
-// public/'s redirect stubs (cv.html, resume.html), which Cloudflare also
-// serves without the .html.
-const STUBS = ['cv', 'resume']
-
 // public/_redirects, which Cloudflare applies in production, for the
 // local servers: each rule's from (a trailing * matches the rest of the
 // path, handed to :splat), to and status.
@@ -83,7 +79,6 @@ export const htmlRoutes = () => {
       res.setHeader('Cache-Control', 'no-cache')
     }
     if (PAGES.has(route)) req.url = `/${dev ? pageSource(route) : `${route}/index.html`}${query}`
-    if (STUBS.includes(bare)) req.url = `/${bare}.html${query}`
     next()
   }
   return {
