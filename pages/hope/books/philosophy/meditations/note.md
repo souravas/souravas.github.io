@@ -7,7 +7,7 @@ summary: A Roman emperor's private Stoic exercises: judge events clearly, act fo
 
 # The book in brief
 
-*Marcus Aurelius, Meditations, translated with an introduction by Gregory Hays (Modern Library, 2002). Written in Greek in the 170s and first printed in 1559. A book-by-book summary of the whole work, from Hays's Introduction through Books 1 to 12, drawing on his notes for the obscure entries; everything in it is from the book. Entry numbers (book.entry, such as 4.3) follow the conventional numbering Hays uses, so any passage can be looked up.*
+*Marcus Aurelius, Meditations, translated with an introduction by Gregory Hays (Modern Library, 2002). Written in Greek in the 170s and first printed in 1559. A book-by-book summary of the whole work, from Hays's Introduction through Books 1 to 12, drawing on his notes for the obscure entries; everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and Books 3, 4, 5, 7 and 11. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim. Entry numbers (book.entry, such as 4.3) follow the conventional numbering Hays uses, so any passage can be looked up.*
 
 The *Meditations* is the private notebook of a Roman emperor. Marcus Aurelius ruled from 161 until his death in 180, and wrote these entries in his last decade, the 170s, much of it spent at war against the Quadi, Marcomanni and Sarmatians on the Danube (two of the books are headed with places on that frontier), through plague, a general's revolt, and the deaths of his co-emperor and his wife. He wrote in Greek, for no reader but himself: the "you" of the book is Marcus. As Gregory Hays explains, it is not a treatise, a diary or a draft of a book. It is a set of **spiritual exercises**: the same few Stoic principles restated again and again, in commands, aphorisms, short arguments and images, so that they would be ready to hand when he needed them.
 
@@ -75,6 +75,10 @@ Plato said states would be happy only when philosophers ruled or rulers became p
 - **Wars and plague.** In 162 Parthia invaded Armenia; Verus went east, and after setbacks Roman commanders such as Avidius Cassius forced a peace. Verus's returning troops brought a devastating plague. Then came pressure on the northern frontier from the Quadi, Marcomanni and Jazyges (Sarmatians), peoples looking for land rather than conquest. In 168 the two emperors marched north; Verus died early in 169, and Marcus spent most of his remaining years in the Marcomannic Wars, a grinding war of negotiations with unreliable chieftains and small bloody engagements. Hays connects entries such as the spider proud of catching flies (10.10) and the severed limb (8.34) to what Marcus saw.
 - **Revolt and succession.** In 175 Avidius Cassius, governing the East, declared himself emperor; civil war was avoided only when a subordinate killed him. Marcus toured the East with Faustina, who died on the journey, and was initiated into the Eleusinian Mysteries at Athens. With only one surviving son, Commodus, out of at least thirteen children, he abandoned the custom of adopting an heir and promoted Commodus rapidly (consul at fifteen in 177). Marcus died on campaign in 180, aged fifty-eight. Commodus became a byword for tyranny, and his murder twelve years later began a century of power struggles.
 
+> **Fact check.** Three of these dates are wrong in the book. Antoninus [died on 7 March 161](https://www.britannica.com/biography/Marcus-Aurelius-Roman-emperor), not 31 August. Ceionius died early in 138, and Hadrian adopted Antoninus after that, so Marcus was adopted in 138, not 137. The Parthians [attacked Armenia in 161](https://www.livius.org/articles/person/vologases-iv/), straight after Antoninus's death. Verus did not reach the East until 162 or 163.
+
+> **Later research.** What the plague was is still unknown. It is usually called smallpox, but a [2022 review](https://www.cambridge.org/core/product/B15B505D959E90824B6B9DCFAB1FA124/core-reader) of the genetic evidence argued that historians should drop that label, because the virus may not have caused a disease we would recognise as smallpox until centuries later. The oldest smallpox viruses yet [recovered from human remains](https://pubmed.ncbi.nlm.nih.gov/32703849/) date from about A.D. 600 to 1050. The question is not closed: a [2023 genetic study](https://pubmed.ncbi.nlm.nih.gov/36748699/) put the virus's origin more than 3,800 years ago. Estimates of the death toll that assume smallpox are uncertain for the same reason.
+
 ## Philosophy as a design for living
 
 The *Meditations* is dated to the 170s, Marcus's last and darkest decade: constant frontier war, Cassius's revolt, the deaths of Verus, Faustina and others, and perhaps doubts about his heir. Turning to philosophy for comfort was natural, but Hays warns that ancient philosophy was not what the word means now. Today it is an academic discipline remote from what Thomas Nagel calls *mortal questions* (how to choose, how to bear suffering and loss, how to face death), and we leave those to religion. For Marcus, philosophy itself was expected to give a **design for living**, a set of rules for conduct, because ancient religion was about ritual and offered little moral guidance.
@@ -91,6 +95,8 @@ Socrates founded philosophy in roughly the modern sense, but the Hellenistic per
 ## Roman Stoicism and its heroes
 
 Conquered Greece conquered Rome culturally, Horace said, and philosophy was the clearest case: Greek Stoics such as Panaetius and Posidonius lectured at Rome, young aristocrats studied in Athens, and Cicero and Lucretius put Greek philosophy into Latin. Stoicism won because, unlike some schools, it approved of public life, which suited a political and military aristocracy; it has been called the real religion of upper-class Romans. In Roman hands it narrowed from an all-embracing theoretical system into a practical attitude to life, and our everyday sense of "stoic" (brave under misfortune) owes as much to Roman aristocratic values as to Greek doctrine.
+
+> **Later research.** The everyday kind of stoicism and the philosophy should be kept apart, because the everyday kind seems to go with feeling worse. A [2022 study](https://link.springer.com/article/10.1007/s10902-022-00563-w) of about 1,300 people, mostly students, in New Zealand, Norway and the United States measured beliefs such as not talking about your problems and preferring to feel less. People who held them more strongly reported lower well-being. The authors call this a misunderstanding of Stoic philosophy. The study shows a link, not a cause.
 
 Roman Stoicism was carried by people as much as texts:
 
@@ -111,6 +117,8 @@ Hays highlights the pattern the scholar Pierre Hadot identified running through 
 
 Marcus states the triad outright in 7.54 (accept this event, treat this person rightly, examine this thought so nothing irrational slips in), again in 9.6 (objective judgment, unselfish action, willing acceptance), and implicitly in 8.7. Its obsessive repetition shows it is the heart of the book.
 
+> **Fact check.** The three rules are plainly there in 7.54 and 9.6, but Hadot's account of them is disputed. The [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/marcus-aurelius/) says he is mistaken about the third. Hadot has Marcus desire whatever happens to him, but Marcus tells himself to limit desire to what is up to him, or to put it out altogether, and only to welcome what happens. The article also describes a different scheme, from Christopher Gill in 2013, which finds four recurring strands: an ethical ideal, the acceptance of death and change, our reason, and our social nature.
+
 ## Other influences
 
 Marcus is the archetypal Stoic, yet he mentions Stoicism by name only once, distantly (5.10); Zeno and Cleanthes never appear, and Chrysippus only twice (6.42, 7.19). The imperial age was ecumenical, with Platonists, Peripatetics, Cynics and Stoics stressing common ground (his teacher Severus was a Peripatetic). Asked what he studied, Hays thinks Marcus would have said simply "philosophy".
@@ -126,6 +134,8 @@ Marcus is the archetypal Stoic, yet he mentions Stoicism by name only once, dist
 Marcus would have been surprised to find himself a classic, and puzzled by the title. "Meditations" is a later label; the manuscript behind the first printed edition called it **To Himself**, which is at least more accurate. (Hays suggests "Memoranda" would be better still, since scores of entries begin "remember" or "keep in mind".) Marcus probably gave it no title because he never saw it as a book. He expected no other reader: there are references no one else could decode (Rusticus's letter from Sinuessa, what Antoninus told the customs agent at Tusculum, what happened at Caieta), and emperor-only reflections such as worrying about becoming **imperialized** (6.30), speaking plainly in the Senate (8.30) and his unique position (11.7). The "you" of the text is Marcus himself.
 
 It is not a diary (almost no names, no dates, two places), not notes for a treatise like Pascal's *Pensées* (too repetitive and elementary), and not exploratory working notes like Wittgenstein's or Simone Weil's (it is not tentative and contains almost nothing original). It is a mind **repeating and reframing familiar ideas it has not yet fully absorbed**. Hadot's description fits best: **spiritual exercises**, a self-help book in the literal sense, each entry a momentary defence against stress and confusion. Marcus himself treats philosophy as a soothing ointment rather than a schoolteacher (5.9). This explains the imperatives (Hays sometimes renders them as resolutions, "to do this"), the endless circling back to the same few problems, and the lack of order.
+
+> **Later research.** Exercises like these have hardly been tested. In a [2021 trial](https://link.springer.com/article/10.1007/s10608-020-10183-4), 45 people who worried a lot were assigned at random to eight sessions of Stoic training, to the same training plus a memory task, or to a simple memory task alone. The Stoic training reduced brooding and raised people's confidence that they could cope. That is encouraging, but the groups were very small, and the authors present it as a basis for more research.
 
 - **Arrangement.** Nobody knows who arranged the books or on what basis; the randomness suggests it is Marcus's own. The numbering of entries dates only from Thomas Gataker's Latin edition of 1652, and Hays sometimes splits an entry in two. Where entries begin and end is not always clear.
 - **Book 1 is different**: an ordered, autobiographical sequence of seventeen debts, from relatives to teachers to Antoninus to the gods, with entries growing longer. It looks deliberately composed and may be among the latest parts, since the short portrait of Antoninus in 6.30 seems to be a draft of 1.16. "Debts and Lessons" is Hays's title, not Marcus's.
@@ -149,6 +159,8 @@ No sustained argument runs through the book, and reading particular entries as a
 ## Later influence and the text
 
 How the book survived is unknown. By the fourth century it was circulating (the orator Themistius mentions it, and Emperor Julian held Marcus up as the model philosopher-king). For a thousand years it was unknown in the West. In the early tenth century the Byzantine scholar Arethas wrote that he had an old copy falling apart and had it recopied; the *Suda* encyclopedia quotes it, and an anonymous Byzantine poem praising it as a cure for pain was copied with the text. After Constantinople fell in 1453 Greek texts reached Italy, but the book's survival still hung by a thread: the only complete manuscript is an error-ridden fourteenth-century codex in the Vatican, and the **first printed edition (1559)**, by Wilhelm Holzmann (Xylander), used a better manuscript now lost. Many passages remain garbled; Hays marks the hopeless ones in his notes.
+
+> **Fact check.** Whether anyone was reading the book in the fourth century is disputed. According to the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/marcus-aurelius/), Pierre Hadot and Concetta Luna argued in 1998 that it was not known in antiquity at all, and that the earliest references to it are Byzantine, from about 900 onwards.
 
 Classicists have neglected it (few historical facts, and Epictetus is the fuller source for late Stoicism), but people under pressure have loved it: Frederick the Great, a recent American president who rereads it regularly, Pope, Goethe, Matthew Arnold, and the planter William Alexander Percy, who wrote of the unassailable inner kingdom Marcus offers when all else is lost. Hays aims to keep both the content and the patchwork texture, terse aphorisms and rambling entries alike, and closes with Joseph Brodsky's account of standing drunk on a rainy night before Marcus's equestrian statue on the Capitoline with a stray Dalmatian, the statue seeming to move. His guide to further reading recommends Birley's biography, Hadot's *The Inner Citadel*, Brunt's essay, Rutherford's study, Farquharson's edition, Arnold's essay and Brodsky's "Homage to Marcus Aurelius", along with Seneca's letters and Epictetus.
 
@@ -402,6 +414,8 @@ Even nature's accidental side effects have a charm of their own. The cracks alon
 
 A list of ironies: Hippocrates cured many diseases and then died of one; the Chaldaean astrologers foretold others' deaths and then met their own; Alexander, Pompey and Caesar, who levelled cities and killed tens of thousands, died too; Heraclitus, who taught that the world would end in fire, died of a watery disease, smeared in dung; Democritus (Hays says Marcus probably meant Pherecydes) was eaten by vermin; Socrates was killed by human vermin, his accusers.
 
+> **Fact check.** The story of Heraclitus's death is probably a legend. [Little is known of his life](https://plato.stanford.edu/entries/heraclitus/), and most of what has come down seems to have been invented to fit his writings. Nor is it certain that he taught that the world would end in fire. The Stoics and Aristotle said so, but in one of his own surviving lines the world seems to be an everlasting fire, never destroyed.
+
 So what? You have boarded, sailed and arrived; it is time to get off. If there is another life, it will not be empty of gods. If there is nothing, you are freed from pain and pleasure and from serving the body, a battered vessel far inferior to the mind that serves in it: one is reason and spirit, the other dirt and refuse.
 
 ## Thoughts you could say aloud (3.4)
@@ -496,6 +510,8 @@ So remember to withdraw into this small territory of your own. Above all do not 
 1. **Things do not touch the mind.** They stand outside it, inert; all our disturbance comes from the opinions within us.
 2. **Everything you see will soon change and be gone.** Think how many changes you have already witnessed.
 
+> **Later research.** Changing how you see an event does ease distress, but by less than "all our disturbance" suggests. A [2012 review](https://pubmed.ncbi.nlm.nih.gov/22582737/) of 306 comparisons found that rethinking the event had a small to medium effect on emotion. It can also have a cost. In [four studies of daily politics](https://pubmed.ncbi.nlm.nih.gov/36689389/), people who calmed themselves in this way or by distraction felt better, but were less motivated to do anything about the problem.
+
 The world is nothing but change, and life is only perception (a saying of Democritus).
 
 ## The world as a city (4.4)
@@ -566,6 +582,8 @@ From that common city come our intelligence, reason and law. They must come from
 - **4.35:** everything is passing, both the one who knows and what is known.
 - **Change makes everything (4.36).** Keep in mind that everything comes to be through change; nature loves nothing more than changing what exists and making new things like them. Everything that exists is a seed of what will come from it. Do not think the only seeds are those that grow into plants or children; look deeper.
 
+> **Later research.** Thinking about how things pass, as in 4.32 and 4.33, has been tested on everyday troubles, and it helps. In [seven studies](https://pubmed.ncbi.nlm.nih.gov/25603380/) from 2015, people who looked at a recent upset from the far future felt less distressed than those who looked at it from the near future. The reason seemed to be that they noticed it would not last.
+
 ## Where harm is found (4.37–4.42)
 
 - **4.37:** you are about to die and are still weighed down, still agitated, still convinced that outside things can hurt you, still rude to people, still not accepting the truth that wisdom is justice.
@@ -614,7 +632,11 @@ The dialogue that follows:
 - *But one has to sleep.* Yes, but nature set limits on sleep, as on eating and drinking, and you have gone past them, while in work you are still short of your quota.
 - **You do not love yourself enough**, or you would love your nature and what it asks of you. People who love their craft wear themselves out at it, forgetting to wash or eat. Do you respect your own nature less than the engraver respects engraving, the dancer dancing, the miser money or the climber status? When they are truly gripped they would rather skip food and sleep than stop. Is serving others worth less to you?
 
+> **Fact check.** Do not take this as a reason to sleep less. Marcus seems to have been a man who slept too little. In [letters from 162](https://archive.org/details/correspondenceof00fron), about ten years before this book, his old teacher Fronto begs him to stop robbing himself of sleep, and complains that he tries court cases at night. Sleep specialists [recommend seven or more hours](https://aasm.org/seven-or-more-hours-of-sleep-per-night-a-health-necessity-for-adults/) a night for adults.
+
 5.2 adds that it is easy, mere child's play, to throw off and wipe away every disturbing or distracting impression and be at once completely calm.
+
+> **Later research.** It is not usually this easy. A [2020 review](https://pubmed.ncbi.nlm.nih.gov/32286932/) of 31 studies found that when people try to push a thought away, it tends to come back more often afterwards. Practice may change that. In a [2023 study](https://pubmed.ncbi.nlm.nih.gov/37729415/), 120 adults trained for three days to block either fearful or neutral thoughts. The fears did not rebound, they became less vivid, and people reported less anxiety and depression.
 
 ## Your own road (5.3–5.5)
 
@@ -665,6 +687,8 @@ Two reasons, then, to welcome what happens:
 5.17: chasing the impossible is madness, and bad people cannot help chasing it.
 
 5.18: nothing happens to anyone that they are not naturally able to bear. Others go through the same things and stay unshaken, either because they do not notice or because they want to show their strength of character. Is wisdom really weaker than ignorance and vanity?
+
+> **Later research.** Most people do bear terrible things, but not everyone. A [2018 review](https://pubmed.ncbi.nlm.nih.gov/29902711/) of 54 studies of people who had been through possible traumas found that about two thirds stayed fairly well throughout, and about a fifth suffered and then recovered. For roughly one in ten the trouble was lasting. They are not weaker or less wise, and they may need treatment, not more endurance.
 
 5.19: things themselves do not touch the soul at all. They have no access to it and cannot turn or move it; the soul alone turns and moves itself, and makes whatever comes its way look as it judges.
 
@@ -869,6 +893,8 @@ Book 7 mixes Marcus's own entries with a block of quotations he copied out from 
 - **7.30.** Pay attention to what is said; let your mind go into what happens and what causes it.
 - **7.31.** Wash yourself clean with simplicity, humility and indifference to everything except right and wrong. Care for other people; follow God. **7.31a** recalls a saying of Democritus that qualities are mere convention and only atoms are real, and notes that the first half, that all things are relative, is enough to remember.
 
+> **Later research.** The exercise in 7.27 has some support. In [studies from 2008](https://pubmed.ncbi.nlm.nih.gov/18954203/), people who wrote about how a good thing might never have happened felt better than those who wrote about how it did happen. Those who imagined never having met their partner were more satisfied with the relationship afterwards. People did not expect this to work.
+
 ## Death, pain and ambition (7.32–7.34)
 
 Three entries carry headings, probably added by a later reader:
@@ -876,6 +902,8 @@ Three entries carry headings, probably added by a later reader:
 - **On death:** either dispersal, if the world is atoms, or, if it is a unity, extinction or change.
 - **On pain:** pain that is unbearable ends us; pain that lasts is bearable. The mind keeps its calm by withdrawing from the body, and the ruling part is not made worse. Let the parts that pain afflicts complain, if they can.
 - **On ambition:** look at how ambitious people's minds work, what they long for and what they fear. Events are like drifts of sand, each soon buried by the next.
+
+> **Fact check.** It is not true that lasting pain is always bearable. In 2023 [about 24 per cent of American adults](https://pubmed.ncbi.nlm.nih.gov/39751180/) had chronic pain, and 8.5 per cent had pain bad enough to limit their life or work often. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/37842717/) found that about one in four people with chronic pain had thought of suicide in the past two weeks, though the studies varied a lot. Part of the advice does hold. A therapy built on accepting pain and still doing what matters [can improve daily life and mood](https://pubmed.ncbi.nlm.nih.gov/37748597/). But pain that lasts, or thoughts of suicide, are reasons to get medical help, not to endure in silence.
 
 ## A notebook of quotations (7.35–7.51a)
 
@@ -897,6 +925,8 @@ Here Marcus copied out passages, mostly about death and duty. In summary:
 - **7.49:** look at the past, the changes of so many empires, and foresee the future: it will be just the same and cannot break the rhythm of the present. So to observe human life for forty years is as good as observing it for a thousand. What more would you see?
 - **From Euripides (7.50):** what is born of earth returns to earth, and what grows from heavenly seed returns to heaven; or else the atoms come apart and the senseless elements scatter.
 - **From Euripides (7.51):** people try food, drink and spells, looking for some new way to cheat death. **7.51a:** we must bear the wind the gods send and toil without complaint.
+
+> **Later research.** Stepping back from your troubles, as in 7.48, has been tested in a related form: looking at your own experience as an observer would. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/36256910/) of 48 studies found that it calms emotions, though only a little. Picturing the scene was not enough to get the most from it. It worked better when people also put it into words, as Marcus did by writing.
 
 ## Three options at every moment (7.52–7.58)
 
@@ -930,6 +960,8 @@ Here Marcus copied out passages, mostly about death and duty. In summary:
 - **7.73.** When you have done a good deed and someone has benefited, why look for a third thing besides, as fools do: to be seen to have done good, or to get something back?
 - **7.74.** Nobody tires of being benefited, and to benefit others is acting according to nature. So do not tire of being benefited, which is what you are by benefiting others.
 - **7.75.** The nature of the whole set out to make an ordered world. So either everything that happens follows from that, or even the most important things toward which the world's ruling mind directs its effort are without reason. Remembering this will make you calmer about many things.
+
+> **Later research.** The claim in 7.74, that helping others benefits the helper, has modest support. A [2020 review](https://pubmed.ncbi.nlm.nih.gov/32881540/) covering 198,213 people found that those who help others more tend to feel somewhat better, though the link is small. In an [experiment](https://pubmed.ncbi.nlm.nih.gov/29702043/) with 683 people, a week of kind acts made them happier than doing nothing special. Being kind to themselves worked just as well.
 
 ## In practice
 
@@ -1270,6 +1302,10 @@ A tenth gift, from Apollo, leader of the Muses:
 
 10. **Expecting bad people not to do wrong is madness**, since it asks the impossible. And to let them wrong others but expect them to spare you is arrogant and tyrannical.
 
+> **Later research.** Point 8 is partly borne out. A [2014 review](https://pubmed.ncbi.nlm.nih.gov/24591550/) found that heart attacks and strokes are more common in the two hours after an outburst of anger. Marcus's calm approach also beats letting anger out. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38518585/) of 154 studies found that calming activities reduced anger, while activities that stir the body up, such as hitting a bag or running, did not.
+
+> **Later research.** Letting go of a wrong usually does good, but it depends on the other person. In a [2024 trial](https://pubmed.ncbi.nlm.nih.gov/40018096/) of 4,598 people in five countries, those given a forgiveness workbook had fewer symptoms of depression and anxiety two weeks later than those still waiting for it. But [four studies](https://pubmed.ncbi.nlm.nih.gov/20438221/) from 2010 found that forgiving someone who has not made amends, or who does not show you will be safe and valued, can wear away your self-respect. Kindness does not mean staying within reach of someone who keeps hurting you.
+
 ## Four thoughts to erase, and the elements at their posts (11.19–11.21)
 
 - **11.19.** Watch for four distortions of the ruling mind and wipe them out whenever you spot them, telling yourself in each case: this thought is unnecessary; this one is harmful to the people around you; this one would not be what you really think, and saying what you do not think is the height of absurdity; and fourth, reproach yourself whenever the more divine part of you is defeated and bows to the lower, mortal part, the body and its crude pleasures.
@@ -1421,11 +1457,10 @@ The *Meditations* has no programme of its own: it is the record of one man's dai
 
 ## In pain and illness
 
-1. Unbearable pain ends; lasting pain is bearable. Keep its limits in mind and do not add to it in imagination (7.33, 7.64).
-2. Remember pain does not disgrace you or damage your ability to act rightly; let the body complain if it must (7.64, 8.28).
-3. Notice disguised pain (drowsiness, fever, no appetite) and name it (7.64).
-4. Like Epicurus, keep talking philosophy rather than symptoms, and do not let doctors take over your life (9.41).
-5. When something bad happens, say not that you are unlucky but that you are lucky to bear it unharmed (4.49a).
+1. Remember pain does not disgrace you or damage your ability to act rightly; let the body complain if it must (7.64, 8.28).
+2. Notice disguised pain (drowsiness, fever, no appetite) and name it (7.64).
+3. Like Epicurus, keep talking philosophy rather than symptoms, and do not let doctors take over your life (9.41).
+4. When something bad happens, say not that you are unlucky but that you are lucky to bear it unharmed (4.49a).
 
 ## Against ambition and the need for praise
 

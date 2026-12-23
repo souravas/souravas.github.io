@@ -102,3 +102,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `relationships/mating-in-captivity` | 23 December 2026 | 36 |
 | `relationships/set-boundaries-find-peace` | 23 December 2026 | 35 |
 | `social/the-fine-art-of-small-talk` | 23 December 2026 | 28 |
+| `philosophy/meditations` | 23 December 2026 | 18 |
