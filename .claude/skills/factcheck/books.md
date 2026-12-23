@@ -73,3 +73,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `psychology/the-confidence-gap` | 23 December 2026 | 22 |
 | `psychology/why-has-nobody-told-me-this-before` | 23 December 2026 | 28 |
 | `psychology/the-happiness-trap` | 23 December 2026 | 24 |
+| `productivity/digital-minimalism` | 23 December 2026 | 31 |
