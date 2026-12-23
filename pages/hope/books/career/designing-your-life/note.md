@@ -7,7 +7,7 @@ summary: How to use design thinking to build a life and career you enjoy, by try
 
 # The book in brief
 
-*Bill Burnett and Dave Evans, Designing Your Life: How to Build a Well-Lived, Joyful Life (2016). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion. Everything in it is from the book; only the arrangement of the advice in "Putting it into practice" is this note's own.*
+*Bill Burnett and Dave Evans, Designing Your Life: How to Build a Well-Lived, Joyful Life (2016). A chapter-by-chapter summary of the whole book, from the Introduction to the Conclusion. The arrangement of the advice in "Putting it into practice" is this note's own; everything else in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and Chapters 1 and 3 to 10. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 What should I do with my life? People ask this at twenty, choosing a degree; at thirty-five, successful and miserable; and at sixty, wondering what comes next. The usual advice is to find your passion, set goals, make the right decision and carry it out. Burnett and Evans think this fails nearly everyone. Four people in five don't know their passion, nobody can know the right decision in advance, and those who carry out a plan faithfully may wake up ten years later in the wrong life.
 
@@ -68,7 +68,11 @@ The book opens with three people, each held back by what the authors call a **dy
 
 **Ellen** liked collecting and sorting rocks, so when her university made her choose a major after two years, she chose geology. By graduation she had discovered that she did not care about the earth's history, fieldwork, mapping or reports. She moved home and walked dogs and babysat, as she had in high school, while her parents waited for a geologist to appear. She had also been told that college was the best time of her life, which left her only downhill to go. She did not know how common this is: in the United States only 27 per cent of graduates end up in a career related to what they studied.
 
+> **Fact check.** The figure fits a [New York Fed study](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr587.pdf), but it is easy to read too much into it. It counts people with a bachelor's degree and no higher one whose job is *directly* related to their subject. In the same study, 62 per cent of graduates were in a job that needs a degree. In computer science, for example, 33 per cent worked directly in their subject and 73 per cent in a job that calls for a degree. So the subject often doesn't decide the career, but having the degree still counts.
+
 **Janine**, in her mid-thirties, had done everything right: top college, top law school, a famous Silicon Valley firm, a marriage. At night she sat on her deck and cried. She thought something must be wrong with her, since she had all she was supposed to want. She is not alone either. Two-thirds of American workers are unhappy in their jobs, and 15 per cent hate them.
+
+> **Fact check.** Most American workers don't say they are unhappy. The book names no source, but its numbers look like Gallup's, which measure something else: how committed and enthusiastic people are. In 2012 Gallup rated [30 per cent of workers as engaged, 52 per cent as not engaged and 18 per cent as actively disengaged](https://news.gallup.com/businessjournal/162953/tackle-employees-stagnating-engagement.aspx), and in late 2026 the figures were [almost the same](https://www.gallup.com/workplace/716117/employee-engagement-below-30-first-time-years.aspx). When Pew asked about satisfaction itself in 2024, [half were extremely or very satisfied](https://www.pewresearch.org/social-trends/2024/12/10/job-satisfaction/) with their job, 38 per cent somewhat, and 12 per cent not very or not at all.
 
 **Donald** had worked at the same job for over thirty years. His house was nearly paid off, his children were through college and his retirement was saved for. For almost ten years one question had woken him at two in the morning: why on earth was he doing this? He believed a responsible, successful life ought to be enough, and that it was too late to do anything else. Yet more than thirty-one million Americans between 44 and 70 want what is called an **encore career**, work that joins meaning, income and some good for the world.
 
@@ -97,6 +101,8 @@ Both authors were students at Stanford in the 1970s. Bill had a lucky start. As 
 Both kept working with students. Dave taught a course on finding your vocation at Berkeley fourteen times over eight years. When he heard that Bill had been put in charge of design at Stanford, he suggested lunch, hoping it might lead to something in a year or so. Five minutes in they had agreed to teach a course together. It became one of Stanford's most popular electives, then a workshop for the public, and then this book.
 
 Does it work? More than a thousand students have taken the course. Two doctoral students, Lindsay Oishi and Tim Reilly, studied it for their dissertations. Both found that people who took it were better able to imagine and pursue a career they really wanted, held fewer dysfunctional beliefs, and came up with more ideas for their lives, and the differences were statistically significant.
+
+> **Fact check.** The evidence is encouraging, but thinner than this sounds. [Oishi's study](https://purl.stanford.edu/tt351qn0806) compared 42 students on the course with 62 who weren't on it, using a questionnaire at the start and end of one ten-week term. Those on the course gained confidence about their careers and worried somewhat less. Their mistaken beliefs are not reported to have fallen: such beliefs rose among the other students, and the course may have prevented that. They were no more certain about their career than before. Students were not placed on the course at random, so keener ones may have chosen it. [Reilly's study](https://purl.stanford.edu/xt225kd5463), from surveys, interviews and observation, linked the course to a greater sense of meaning and personal growth. This is based on the published abstracts of the two.
 
 The authors are frank about the limits. They can offer tools and exercises, but the insights have to be your own, and you get them only by doing the exercises. There are many versions of you, all of them right, so nobody is marking your work.
 
@@ -128,7 +134,11 @@ Many people think that they must find their passion first and that everything el
 
 So the usual career conversation goes nowhere. The adviser asks what you are passionate about, you say you don't know, and you are told to come back when you do. Tests of interests and strengths are little better: learning that you might make a pilot, an engineer or a lift repairman gives you nothing to act on.
 
+> **Later research.** Tests of interests do better than this suggests, though not as a guide to happiness. A [review of 60 studies](https://pubmed.ncbi.nlm.nih.gov/26168474/) found that people whose interests fit their work or course tend to perform better and stay longer. A [later review](https://www.sciencedaily.com/releases/2020/11/201111144353.htm) of 105 studies and 39,602 people found that a good fit goes with only slightly more job satisfaction, and its lead author points to managers, colleagues and pay as mattering too. So a test can suggest what to try first, and trying it is still the way to find out whether you like it.
+
 Research shows that for most people passion comes *after* they have tried something, liked it and got good at it. **Passion is the result of a good life design, not the cause.** A few people do have one great purpose (Charles Darwin studied earthworms for thirty-nine years), and good luck to them. Most people care about many things, and the only way to know which to pursue is to try small versions and see which ones ring true.
+
+> **Later research.** Newer work supports the main point, with a limit. In [five studies](https://pubmed.ncbi.nlm.nih.gov/30188804/), people who thought that a passion is found ready-made were less open to subjects outside their existing interests, and lost interest faster when a new one became difficult, than people who thought it is developed. But [four other studies](https://pubmed.ncbi.nlm.nih.gov/26231591/) found that looking for the right fit and growing into a job can both lead to well-being and success at work. Waiting for a passion is the risk, and looking for a good fit is not a mistake.
 
 ## What a well-designed life looks like
 
@@ -193,6 +203,8 @@ They are not against hard, risky, world-changing causes. Oppose injustice, end h
 | Five years unemployed | Employers' prejudice. Studies that sent out identical résumés, differing only in the time out of work, showed most employers avoid the long-term unemployed, assuming others had a reason | Change how you look to them: volunteer and list real results; look for fields where age counts in your favour (Dave went into teaching, where it looks like wisdom) |
 | The family firm | No outsider has been an executive in 132 years. You can wait three to five more, but a lottery ticket may be the better bet | Go to another firm. Or accept it and enjoy the security: master the job in 35 hours a week and have a life. Or make yourself the expert on something so valuable that you become the best-paid manager in the place without the title |
 | Ten years to become a doctor | The length of medical training | Change your thinking: you start seeing patients in the second year, and trainees do most of the doctoring in hospitals. Or change the route: be a physician's assistant, or run prevention programmes for a health insurer |
+
+> **Later research.** On the five years unemployed, the evidence is more mixed than "most employers". One [study of made-up résumés](https://www.nber.org/papers/w18387) sent to jobs in 100 American cities did find fewer replies the longer someone had been out of work, with most of the drop in the first eight months. A [later one](https://www.nber.org/papers/w24605) found fewer replies after a full year out of work, but no difference between shorter gaps, and its authors could not explain why such studies disagree. It also found that unemployed applicants got *more* replies than people who had a job at the time. A long gap probably does hurt, and a short one may not.
 
 The only response to a gravity problem is acceptance, and this is the first phase of design thinking: **accept**. Start where you are, not where you wish you were or think you should be.
 
@@ -357,6 +369,8 @@ Back in California, Skylar, now his wife, had a job she loved. Michael joined an
 
 **Wayfinding** is the old art of working out where you are going when you don't know your destination. You need a compass and a direction; you don't need a map. When Jefferson sent Lewis and Clark across the land of the Louisiana Purchase to reach the Pacific, they had no map. They made one on the way, 140 sheets of it. Life has no single destination, so you can't type it into a GPS. You can only read the clues in front of you and take the best next step. The two best clues come next.
 
+> **Fact check.** Lewis and Clark did have maps, for the first part of the journey. They had been given one of the [Missouri River as far as present-day North Dakota](https://www.nps.gov/articles/000/maps-of-the-missouri-river.htm), made by earlier travellers, which the National Park Service calls an important tool for them. They also probably used a [map of western North America](https://www.visitthecapitol.gov/node/805) drawn in 1803 from the best information then available. It was beyond those that they had to find their own way. The comparison still works, with an addition: use the maps that exist, and explore where they stop.
+
 ## Clue one: engagement
 
 **Engagement** means being excited, focused and enjoying what you are doing; disengagement means being bored, restless or unhappy.
@@ -380,6 +394,8 @@ The authors call flow **play for grown-ups**. Play means being wholly absorbed a
 ## Clue two: energy
 
 The second clue is **energy**: which activities feed it and which drain it. For most of history people spent their energy on physical work. Now many of us work with our brains, and brains are greedy. Of the 2,000 or so calories we use each day, 500 go to the brain: about a quarter of the energy, for an organ that is 2 per cent of our weight. What you spend your attention on therefore has a great effect on how alive or exhausted you feel.
+
+> **Fact check.** The brain is greedy, but it uses nearly the same amount whatever you do with it. A [review by a leading brain-imaging researcher](https://pubmed.ncbi.nlm.nih.gov/20206576/) puts its share at about 20 per cent of the body's energy, and says that the extra used for a particular task is often less than 5 per cent on top of what the brain burns at rest. So calories don't explain why one meeting drains you and another doesn't. The feeling is real and worth logging, but it isn't fuel running out.
 
 Isn't this the same as engagement? Often the two go together, but not always. Dave had a colleague, a very quick computer engineer, who was brilliant at arguing a case and found it absorbing. Others at work asked him to make their arguments for them. But he was not a quarrelsome man, and each argument left him exhausted and feeling bad, even when he won. And energy, unlike engagement, can go below zero: some things drain you so badly that you bring the loss to whatever you do next. Boredom drains you too, but it is much easier to recover from.
 
@@ -484,6 +500,8 @@ So quantity matters. More ideas give you access to better ideas, and better idea
 2. **You never choose your first solution to any problem.**
 
 The second is hard, because our minds are lazy. To be rid of a problem quickly, the brain makes us fall in love with our first idea. But first ideas are usually the obvious ones, and average.
+
+> **Later research.** This has held up well. [Eight studies](https://pubmed.ncbi.nlm.nih.gov/32747567/) found that people expect their ideas to get less creative as a session goes on, when in fact they stay as good or improve. Those who believe in the decline tend to stop sooner and do worse. So when the ideas seem to be drying up, it is worth carrying on for a while.
 
 ### Defer judgment
 
@@ -604,6 +622,8 @@ An **Odyssey Plan** is a sketch of one possible version of your next five years.
 **Do it even if you already have a plan**, and even if you are well into it. Some of those who gain most come in with their One True Plan all settled.
 
 **Why several at once?** Dan Schwartz's team at Stanford compared two groups of designers. One began with three ideas at the same time and then produced two more. The other began with one and improved it four times. Each had five rounds, but the parallel group did much better, with more ideas and clearly better final results. The other group kept polishing the same idea. A mind that begins with several is not committed too early, and stays open to new ones.
+
+> **Fact check.** The [study](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf) is real, but small and a long way from planning a life. Its 33 participants, mostly students and none of them professional designers, worked alone on a banner advertisement for a magazine. Both groups made the same number of designs, five and then a final one. What differed was when they got comments: after three designs at once, or after every one. The first group's designs were more varied, not more numerous, and its final advertisements were rated higher and got more clicks (about 445 per million views, against 398). It is a reason to try three plans, not proof that three life plans beat one.
 
 **Why three?** Three feels like a real choice, much more so than two, and forces you past the obvious.
 
@@ -768,6 +788,8 @@ Shadowing is a bigger favour than coffee. But after a dozen conversations you'll
 
 **Brainstorming** was first described by Alex Osborn in *Applied Imagination* in 1953. He had two rules, quantity before quality and no judging, and everything since has kept them. Take your most promising Odyssey Plan, look at its questions (what is it like in a small firm after a giant one? what do salespeople do all day?), and gather **three to six** volunteers for twenty minutes to an hour. There are four steps.
 
+> **Fact check.** Groups usually think of fewer ideas than the same people would alone. A [1987 paper](https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/wintersemester2011-12/seminarthemenfelderdersozialpsychologie/08_diehl_stoebe_productivityloss-brainstorming_jpsp1987.pdf) listed 22 experiments that compared a group with the same number of people working separately and pooling their ideas. The separate people did better in 18, and the other four, all with pairs, found no difference. Results for the quality of ideas were less clear. The main cause was having to wait while others spoke. The sticky notes in step 3 help with that, and it is easy to go further: let everyone write alone for five or ten minutes, then share and build. As for the history, Osborn was [running such sessions by 1939](https://creativity.buffalostate.edu/alex-osborn-archives) and wrote about ideas and brainstorming in books of 1942 and 1948. His rules also asked for wild ideas, and for combining and improving other people's.
+
 ### Step 1: frame a good question
 
 Most failed brainstorms began with a bad question.
@@ -832,6 +854,8 @@ Kurt had a master's degree from Yale in sustainable architecture and another fro
 Eight firms sent curt refusals. Thirty never replied at all. He had no interviews, no calls and no offers. If that happens to someone with degrees from Yale and Stanford, what hope is there for the rest of us?
 
 This is the **standard model**: find a listing, decide whether the job is perfect for you, send a résumé and letter, and wait. Nine out of ten job-seekers use it, and by some estimates it works less than 5 per cent of the time. More than half of employers (52 per cent, in a 2015 CareerBuilder report) admit that they answer fewer than half of those who apply.
+
+> **Fact check.** The book gives no source for the nine in ten or the 5 per cent (it says only that "some say" so), and other evidence is kinder to the internet. When Pew asked recent job-seekers in 2015 what had helped most, [34 per cent said what they found online](https://www.pewresearch.org/internet/2015/11/19/1-the-internet-and-job-seeking/), more than any other single answer. But 20 per cent named friends or family, 17 per cent work contacts and 7 per cent acquaintances, so people of one kind or another came to 44 per cent. Most used several methods at once, which seems the sensible course.
 
 ## Why the internet lets you down
 
@@ -925,6 +949,8 @@ If applying doesn't work, what does? Ask people for their stories, until you are
 
 In the United States, only one job in five is ever advertised anywhere. The other four are in the **hidden job market**, open only to people already connected with the professional relationships the job belongs to. You can't break into it as a job-seeker. But you can walk in as someone sincerely interested, who wants to hear the story and not to get the job. By a happy accident, the best way to find out what you want to do, the Life Design Interview of [[#6. Prototyping|Chapter 6]], is also the best way, perhaps the only one, to get it.
 
+> **Fact check.** The one in five is repeated everywhere, but the book gives no source, and research points the other way. A rough estimate from Georgetown University is that [60 to 70 per cent of openings](https://cew.georgetown.edu/wp-content/uploads/2014/11/OCLM.Tech_.Web_.pdf) were posted online in 2013, and over 80 per cent of those asking for a degree. There is some truth behind the idea. In another study, [42 per cent of hires](https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/Establishment_Level_Behavior_Vacancies_Hiring_QJE_2013.pdf) were made at workplaces that had reported no vacancy at the start of the month, though the authors put about two-thirds of those down to jobs opened and filled within it. And contacts do go further than forms: in [New York Fed surveys](https://www.newyorkfed.org/medialibrary/media/aboutthefed/pdf/HowDoPeopleFindJobs_Topa_June2017.pdf) from 2013 to 2015, job boards took 60 per cent of applications and produced 24 per cent of offers, while referrals by employees and recruiting on campus made up 8 per cent of applications and 38 per cent of offers. So conversations are well worth the time, but they are not the only way in.
+
 Kurt, after his thirty-eight failures, stopped applying and began having conversations, **fifty-six of them, with people he really wanted to meet**. They led to **seven good offers**, including one that was as near to a dream job as there is: flexible hours, a short commute, decent pay and meaningful work in sustainable design. He took it.
 
 ## How a story becomes an offer
@@ -949,9 +975,13 @@ To have fifty-six conversations you must get introductions: from people you know
 
 Most people think of networking as slick people using others. Such people exist, but they're a small minority. Think instead of a driver who pulls up and asks you the way to a coffee shop. You tell them, and perhaps recommend something. Off they go. Do you feel used? Are you hurt that they never call? No; you feel good. Studies confirm that people like helping; it is in our nature. You don't know your way around sustainable architecture in Atlanta, or craft beer in Wichita, so you ask a local.
 
+> **Later research.** This has good support. In a [set of studies with 2,118 people](https://pubmed.ncbi.nlm.nih.gov/36067802/), those who needed help regularly underestimated how willing others would be to give it and how good the helper would feel, and overestimated how much trouble it would be. If asking feels like imposing, you are probably wrong about the other person.
+
 Think of **network** as a noun, not a verb. You don't *do* networking; you *take part in a network*, a community of people who are having a particular conversation. Every field is held together by such a web. Most of us have a personal one (friends and family) and a professional one, and the commonest route into a new professional network is through someone in your personal one. That isn't favouritism. It's how a community brings in new people, and it is the only way into the hidden job market.
 
 Here the internet really does help. Use it to find **people**, not listings. Bella, a former student, wanted to work in impact investing in the developing world. She had **two hundred conversations in six months**, and came out with three excellent offers, including the one she took, from a small firm she had never heard of. She found well over half of those people through Google and LinkedIn. Even so, she did her homework on each and got a personal introduction whenever she could.
+
+> **Later research.** A very large test backs the advice to go beyond close friends. LinkedIn varied, at random, the new contacts it suggested to [more than 20 million people](https://pubmed.ncbi.nlm.nih.gov/36107999/) over five years. Weaker ties led to more job moves than close ones, up to a point: people with whom you share a few contacts, or whom you seldom talk to, did the most good. This held in the more digital industries. In the less digital ones, strong ties helped more.
 
 ## Look for offers, not a job
 
@@ -994,6 +1024,8 @@ There is no Job Charming on his way to rescue you. The idea of a dream job that 
 
 Once you have good options, how do you choose so that you end up happy? The authors' surprising answer is that **which** option you choose matters less than **how** you choose, and how you live with the choice afterwards. A wrong choice can usually be put right. But people often choose in a way that shuts out their own best insight, and then can't enjoy what they've chosen.
 
+> **Later research.** Which option you choose can matter too, above all when the choice is between changing and staying. In a [large experiment](https://www.nber.org/papers/w22487), people who couldn't make up their minds, on matters such as leaving a job or ending a relationship, let a coin toss help them. On the important decisions, those whom the coin told to change were much more likely to do it, and were happier six months later than those told to stay as they were. The people had volunteered and were already in doubt, so this is no reason to quit a job you like. But if you have been stuck for a long time, you may be too cautious.
+
 | Dysfunctional belief | Reframe |
 |---|---|
 | To be happy, I have to make the right choice | There is no right choice, only good choosing |
@@ -1028,6 +1060,8 @@ Sheena Iyengar of Columbia Business School set up a table of fancy jams in a gro
 
 We love having options, and can't cope with many. Most minds can choose well among only **three to five**. Beyond that the ability fades, and then freezes. Yet our culture worships options, and the internet supplies no end of them.
 
+> **Fact check.** The two percentages of buyers aren't measured the same way. In the [original study](https://pubmed.ncbi.nlm.nih.gov/11138768/), 31 of the 104 people who stopped at the six jams bought some (30 per cent), against 4 of the 145 who stopped at the twenty-four (3 per cent). Counted among everyone who passed, that is about 12 per cent against under 2. The gap is as large as the book says, but it hasn't always been repeated. One review of such experiments found no effect on average, and others argue that [the tests were too weak to tell](https://arxiv.org/pdf/2212.03931). A [review of 99 results](https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/) found that many options do harm when the choice is complicated or difficult, or when people don't know what they want. That describes most career decisions, so a short list is still good advice. The limit of three to five isn't from this study, which compared six with twenty-four.
+
 The reframe is this: **too many options is the same as none**. If you are frozen in front of twenty-four jams, you have zero. An option has value only when you choose it. As the authors tell students, when an option grows up it becomes a choice.
 
 ### Cross them off
@@ -1048,6 +1082,10 @@ The point is to leave the shop with some jam.
 ### Your gut is part of your brain
 
 In 1990 Peter Salovey and John Mayer introduced **emotional intelligence**, the idea that success and happiness depend on it as much as on IQ, and often more. Daniel Goleman made it famous in 1995. The part of the brain that helps us make our best choices, the authors explain, lies in the basal ganglia, in the ancient base of the brain. It has no link to the centres of language, so it can't speak. It communicates in **feelings**, and through the gut. Goleman calls what it holds the **wisdom of the emotions**: the stored experience of what has and hasn't worked for you.
+
+> **Fact check.** Salovey and Mayer have [rejected the claim](https://cdn2.psychologytoday.com/assets/attachments/1575/rp2008-mayersaloveycarusob.pdf) that emotional intelligence matters more than IQ. They wrote in 2008 that their own work had never said such things. The evidence is on their side. Across [studies of 42,529 students](https://pubmed.ncbi.nlm.nih.gov/31829667/), emotional intelligence did go with better results, but came third, after intelligence and conscientiousness. At work, people who rate their own emotional intelligence highly do get better reviews, but the [link disappears](https://pubmed.ncbi.nlm.nih.gov/25243996/) once personality, general ability, confidence and similar things are taken into account. It is a useful skill, not a substitute for the others.
+
+> **Fact check.** The basal ganglia are not cut off from language. A [2021 review](https://pubmed.ncbi.nlm.nih.gov/33982264/) describes circuits running between them and the outer brain that help to regulate language, probably by selecting and ordering words when there is uncertainty or conflict. Their exact part is still debated. So there is no silent adviser there that can speak only through the gut. The advice to notice your feelings as well as your reasons doesn't depend on it.
 
 So to choose well you need access to your feelings. Homework matters: do the research, spreadsheets and comparisons, and talk to experts. But once that's done, more information isn't what you need. The busy, talking part of the brain drowns out the quiet part that knows.
 
@@ -1084,6 +1122,8 @@ It isn't guaranteed, but it lets your quieter ways of knowing speak.
 Two studies show how it happens.
 
 **Reversible choices make us less happy.** Dan Gilbert of Harvard asked people to rank five Monet prints. He then offered them a copy of either their third or fourth choice to take home, and most took the third. Some were told they could swap it later, others that the choice was final. Weeks on, those who *could* have swapped (though they hadn't) were less happy with the very same print. Being invited to keep your options open makes you doubt what you have.
+
+> **Fact check.** The [experiment](https://pubmed.ncbi.nlm.nih.gov/11999920/) is reported with some details changed. The students ranked nine posters by several painters, Monet among them, and were asked how much they liked the one they had chosen fifteen minutes later, not weeks later. A companion study did run for longer. Students on a photography course kept one of two prints they had made, and over the next days those who could still swap liked theirs less, although only one asked to swap. Both studies were small, so take the finding as likely and not as settled.
 
 **So does knowing how much else there was.** Barry Schwartz, in *The Paradox of Choice*, shows that the more options there are, or that we think there are, the less satisfied we are. What troubles us isn't only what we turned down but the mountain of things we never even looked at. In a world run on the internet, that mountain is endless, so we are better equipped to be unhappy with our choices than any earlier generation.
 
@@ -1129,11 +1169,15 @@ There is no vaccine that stops you failing. A life where everything goes to plan
 
 You've been building this immunity all along, by being curious, working with others, and acting when in doubt. It's close to what Angela Duckworth calls **grit** (perseverance), which her studies show to be a better guide to likely success than IQ.
 
+> **Later research.** Grit turns out to matter less than was thought. A [review of 88 groups](https://pubmed.ncbi.nlm.nih.gov/27845531/), 66,807 people in all, found only a moderate link with performance, and that grit is very close to conscientiousness, which psychologists had long measured. Duckworth's own [ten-year study of 11,258 cadets](https://pubmed.ncbi.nlm.nih.gov/31685624/) at West Point, published in 2019, found that ability was the best guide to grades, while qualities such as grit said more about who would finish the first training and graduate. So perseverance helps people to stay the course, but it doesn't beat IQ in general.
+
 Life design will make you fail *more*, because it fails on purpose. But its prototypes were designed to teach you something, so if you learn you haven't failed. Once you live this way you can only make progress, and learn what success and failure each have to teach.
 
 ## Level one: fail fast, and learn
 
 Prototyping means **failing more often at small things so as to succeed sooner at big ones**. After enough of it, you start to enjoy the learning, and the sting disappears.
+
+> **Later research.** Learning from failure is harder than it sounds. In [five studies of 1,674 people](https://pubmed.ncbi.nlm.nih.gov/31702452/), those told that they had answered wrongly learned less than those told that they were right, though both had been given the same information. Failure hurts, and people stop paying attention. From *other people's* failures they learned just as well as from other people's successes. [Eleven later studies](https://pubmed.ncbi.nlm.nih.gov/38856918/) found that we also overestimate how often people do better after failing. This makes two of the book's habits more useful: keep the stakes low enough not to sting, and write failures down so that you have to look at them. Asking others about their mistakes is a good addition.
 
 Just before one class, Dave changed an exercise without telling Bill, who found out along with the eighty students. Bill came over, delighted. He had no idea whether it would work, but loved seeing his friend willing to fail in front of everyone. (It went fairly well. They dropped it anyway, since the old version was better. They call that a success.)
 
