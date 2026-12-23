@@ -7,7 +7,7 @@ summary: A six-week system to optimise credit cards and banks, invest in low-cos
 
 # The book in brief
 
-*Ramit Sethi, I Will Teach You to Be Rich: No Guilt. No Excuses. No B.S. Just a 6-Week Program That Works (first published 2009; this is the second edition, 2019). A chapter-by-chapter summary of the whole book, from the Open Letter to New Readers to Chapter 9; everything in it is from the book. Its accounts, products, laws and figures (401(k)s, Roth IRAs, HSAs, FICO scores, the banks, brokers and contribution limits it names) are American and date from 2018–19.*
+*Ramit Sethi, I Will Teach You to Be Rich: No Guilt. No Excuses. No B.S. Just a 6-Week Program That Works (first published 2009; this is the second edition, 2019). A chapter-by-chapter summary of the whole book, from the Open Letter to New Readers to Chapter 9; everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and Chapters 1 to 4 and 6 to 9. "Later research" is evidence, or a change in the facts, mostly newer than the book. "Fact check" marks a place where the book differs from its source, is wrong, or leaves out evidence that disagrees. They cover the clearest cases, not every claim. The book's accounts, products, laws and figures (401(k)s, Roth IRAs, HSAs, FICO scores, the banks, brokers and contribution limits it names) are American and date from 2018–19.*
 
 Most people either ignore their money and feel guilty, or argue about interest rates and hot stocks without doing anything. Sethi, who started a personal finance blog in 2004 after losing half of a $2,000 scholarship in the stock market, argues that the problem is neither a lack of information nor a lack of income for most people, but too much information, too many excuses and the invisible scripts about money absorbed in childhood. You do not need to be an expert, cut out lattes or keep a budget. You need to get a handful of **Big Wins** right, automate them, and then spend extravagantly on what you love while cutting mercilessly on what you don't.
 
@@ -112,6 +112,8 @@ Most people either ignore their money and feel guilty, or obsess over details (r
 ### Too much information
 
 The glut of information is a real problem. Sethi cites Barry Schwartz's *The Paradox of Choice*: the more funds a 401(k) plan offers, the less likely employees are to pick any. Each ten extra funds cut participation by 2 per cent, and those who do invest are pushed towards ultra-safe money market funds. Faced with ads for stocks, 401(k)s, Roth IRAs, insurance, 529s and international investing, people too often do nothing, which is the worst choice of all.
+
+> **Later research.** Whether too much choice stops people choosing depends on the situation. A [2010 review](https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html) of 50 experiments, with about 5,000 people, found an average effect of virtually zero, though the results varied a lot. A [2015 review](https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/) found that extra options do put people off when the choice is complicated, or when they do not know what they want. Picking pension funds often fits that description, so the advice to keep it simple still makes sense.
 
 ### The value of starting early
 
@@ -239,6 +241,8 @@ People chase sexy investments but ignore their credit, though our largest purcha
 
 - **Credit report**: basic information about you, your accounts and your payment history, tracking all credit activity with recent activity weighted most. In the US you can get it free once a year from annualcreditreport.com.
 - **Credit score** (or **FICO score**, after the Fair Isaac Corporation): one number from 300 to 850 that sums up your risk to lenders, like an exam score for credit. Lenders use it, with your salary and age, to decide whether to lend and at what rate. Sethi prefers the official score from myFICO, which costs a little, to free estimates such as Credit Karma.
+
+> **Later research.** The report is now free every week, not once a year. The three US credit bureaus began offering this in the pandemic and [made it permanent in 2023](https://consumer.ftc.gov/consumer-alerts/2023/10/you-now-have-permanent-access-free-weekly-credit-reports), through the same annualcreditreport.com site.
 
 What the score is made of:
 
@@ -419,6 +423,8 @@ The arithmetic, on $5,000 of debt at 14 per cent APR:
 | Super Smart Sally doubles it | $200 | 2 years, 6 months | $946.20 |
 | Sally goes all out | $400 | 1 year, 2 months | just over $400 |
 
+> **Later research.** Card debt now costs far more than the 14 per cent used here and throughout this chapter. [Federal Reserve figures](https://www.federalreserve.gov/releases/g19/current/) put the average rate on cards that were charged interest at 22.36 per cent in the third quarter of 2026. By the same arithmetic, Smart Sally's $100 a month would take about 12 years instead of 6 years and 4 months, and cost about $9,500 in interest instead of $2,548. Paying the debt off quickly matters even more than the book says.
+
 Because the minimum shrinks with the balance, it stretches the payments out and costs more; a fixed payment keeps the pressure on. Even $50 or $20 more a month shortens the road. Once you pay in full automatically, you pay no fees or finance charges and become what card companies call a **deadbeat**: a customer who pays on time and earns them almost nothing. A reader who spent five post-college years paying off college spring breaks, designer shoes and nights out vowed her last payment would be her last debt.
 
 ## Five steps to getting rid of credit card debt
@@ -574,6 +580,8 @@ Sethi's picks (with no interest rates, which change):
 - **Savings: Ally Online Savings.** Also recommended: no fees, multiple sub-accounts, solid rates.
 - **Others to consider:** Marcus by Goldman Sachs and American Express Personal Savings.
 
+> **Later research.** Capital One 360 Savings did not stay close to the best rates. Capital One launched a similar account, 360 Performance Savings, and New York's attorney general [alleged in 2025](https://ag.ny.gov/press-release/2025/attorney-general-james-sues-capital-one-bait-and-switch-tactics-cost-customers) that it held the old account at 0.3 per cent while the new one paid up to 4.35 per cent, and told staff not to mention the new one unless asked. A [$425 million class action settlement](https://www.capitalone360savingsaccountlitigation.com/) covers people who held the old account between September 2019 and June 2025. The bank raised the old account to the same rate in August 2026, but an appeal was still holding up the payments in December 2026. You need not chase rates, but check once a year that your bank has not left your account behind.
+
 | Banks to consider | Banks to avoid |
 |---|---|
 | Ally Bank, Capital One 360, Schwab, Marcus by Goldman Sachs, American Express Personal Savings | Bank of America, Wells Fargo |
@@ -630,6 +638,8 @@ Sethi jokes that, like Indian parents asking about the A-minus on a report card 
 
 Investing puts **compounding** to work. Over the twentieth century the stock market returned about 11 per cent a year, minus about 3 per cent inflation, for roughly 8 per cent real. Take $1,000 at 35: in a savings account at 3 per cent it becomes $2,427 after thirty years, which inflation leaves with about the purchasing power it started with; invested at 8 per cent it becomes over $10,000, ten times as much, from one deposit. A reader who opened a retirement account at 18 describes the freedom it gave him to take risks in business and spend without worry.
 
+> **Fact check.** Eight per cent a year after inflation is too high. The [UBS yearbook](https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf) of long-run returns shows US shares growing 9.8 per cent a year from 1900 to 2025 with inflation at 2.9 per cent, which leaves about 6.6 per cent. The 11 per cent in the book looks like a simple average of yearly returns, which is always higher than the rate at which money actually grows; Chapter 7 itself gives 9.5 per cent before inflation as the compound rate. At 6.6 per cent, $1,000 becomes about $6,800 in today's money after thirty years, not $10,000. Investing still beats saving by a wide margin, but read the book's 8 per cent tables as growth before inflation.
+
 ## Why your friends haven't invested a cent
 
 Ask friends how much they have invested and they say they don't earn enough, or don't know how to pick stocks, though investing is not about picking stocks. At most they have a 401(k), in what are the most important investing years of their lives.
@@ -639,6 +649,8 @@ Three statistics about 401(k)s:
 - Only a third of people take part in a 401(k).
 - Of those earning under $50,000 a year, 96 per cent do not contribute the maximum.
 - Only one in five contributes enough to get the full employer match, so 80 per cent leave free money behind, thousands a year.
+
+> **Fact check.** The book gives no source for saying that only one in five gets the full match, and large studies of 401(k) members find nearly the reverse. Financial Engines looked at the records of [4.4 million members of 553 company plans](https://www.shrm.org/topics-tools/news/benefits-compensation/one-four-workers-miss-full-401k-match) in 2015 and found that 25 per cent saved too little to get all of it. That counts only people already in a plan, so the share of all workers who miss out is higher. Those who did miss out typically lost $1,336 a year, so the advice to take the full match stands.
 
 People also fear losing money, though not investing guarantees running out of it. *The Washington Post* reported that older people worry more about running out of money than about dying, and that many older workers now live in RVs and travel the country for seasonal hourly jobs with few benefits ("workampers"). Our sense of risk is upside down: we fear sharks rather than heart disease, and we welcome a sale on chicken but dread a cheaper stock market, when long-term investors should welcome a fall because the same money buys more shares.
 
@@ -667,6 +679,8 @@ Two-thirds of America's millionaires are self-made: their parents were not rich,
 
 Culture shows us the results of wealth, not how to build it. The American Psychological Association reports that Americans seem less happy than in the 1950s despite eating out twice as much and owning twice as many cars. A survey Sethi cites found 21 per cent of young people expect to get rich through the lottery, 11 per cent through an inheritance and 3 per cent through an insurance settlement. About one in four people earning over $100,000 live paycheque to paycheque (SunTrust). We respond with New Year's resolutions, new apps and calls for "education", yet information is not the problem: you already know about compound interest. The problem and the solution are your psychology, emotions and invisible scripts. Learned helplessness ("the boomers ruined it, nothing I can do") becomes addictive; ten minutes with your calendar and your spending would show your real priorities. Whether you can invest $50 or $5,000 a month (Sethi has done both), you can start.
 
+> **Fact check.** The lottery figures were not about young people, or about what anyone expects to happen. They match a [2005 survey](https://consumerfed.org/press_release/how-americans-view-personal-wealth-v-how-financial-planners-view-this-wealth/) of more than 1,000 American adults of all ages, who were asked for the most practical way for them to build up several hundred thousand dollars. Twenty-one per cent said winning the lottery, rising to 31 per cent of those over 55. The most common answer, from 55 per cent, was saving something every month for many years.
+
 ## Start now: small sums, early
 
 Investing is the single most effective way to get rich, and opening an account is the first step; many providers waive the minimum if you set up an automatic monthly transfer. What would $10 a week, about $1.40 a day, have become? At 8 per cent:
@@ -689,6 +703,8 @@ Six steps, each built on the last. If you cannot reach the sixth, do your best; 
 4. **Rung 4: go back to the 401(k)** and contribute as much as possible beyond the match (the limit was $19,000).
 5. **Rung 5: an HSA.** If you have access to a Health Savings Account, it doubles as an investment account with exceptional tax advantages.
 6. **Rung 6: a taxable investment account.** Put whatever is left in a regular brokerage account (Chapter 7), pay extra on your mortgage, and invest in yourself: a business or a further degree is often the best investment of all.
+
+> **Later research.** The limits have risen. [For 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500) you can put up to $25,500 of your pay into a 401(k) and $7,500 into an IRA, with more allowed from age 50. A single person can pay the full amount into a Roth IRA on an income below $158,000 and nothing from $173,000; for a married couple filing together the range is $250,000 to $260,000. The IRS sets new limits every autumn.
 
 The ladder only says which accounts to open; Chapter 7 says what to put in them.
 
@@ -717,6 +733,8 @@ With a 1:1 match up to 5 per cent, someone earning $60,000 who contributes $3,00
 ### Benefit 3: automatic investing
 
 Because the money leaves before you see it, you learn to live without it, a psychological trick in your favour. Companies that switched to **opt-out** 401(k)s, enrolling staff by default, saw participation jump from about 40 per cent to more than 90 per cent.
+
+> **Later research.** Automatic enrolment does get people in, but it raises their savings less than the jump in numbers suggests. A [2024 study of nine 401(k) plans](https://www.nber.org/papers/w32828) found that in the long run it added about 0.6 per cent of income to saving, and automatic yearly increases another 0.3 per cent. Many people change jobs and take the money out, and many opt out of the increases. Setting it up is a good start; what counts is a high enough rate, and leaving the money alone when you move.
 
 ### Common concerns
 
@@ -769,6 +787,8 @@ Get the money however you can (Chapter 4 shows how). Contributing as much as pos
 
 **Growth versus access.** Retirement accounts do not really lock money up: you can always take out Roth contributions, and both Roths and 401(k)s allow penalty-free **hardship distributions** for real needs (medical bills, preventing foreclosure, tuition, funerals). Still, avoid touching them. Money you will need within five years belongs in a high-interest savings account, but do not leave money in savings just because you have not learned to invest.
 
+> **Fact check.** Taking money out early is less forgiving than this. A 401(k) hardship withdrawal is [usually taxed and can carry the 10 per cent penalty](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-hardship-distributions), as the chapter says earlier. The [IRS list of exceptions](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions) covers large medical bills, but not funerals or foreclosure, and it covers tuition and a first home (up to $10,000) for IRAs only. Since 2024 it also allows one emergency withdrawal a year of up to $1,000. The five-year rule for Roth IRAs is different too: it decides whether the earnings come out [free of income tax](https://www.irs.gov/publications/p590b), not whether you can use the exceptions to the penalty.
+
 Use a **discount brokerage** such as Vanguard, not a full-service one such as Morgan Stanley, which charges heavily for useless research and salespeople. Discount brokers let you choose, charge little and work online.
 
 | Brokerage | Minimum for a Roth IRA | Notes |
@@ -792,6 +812,8 @@ Sethi likes anything that brings low-cost investing to more people, and their go
 Still, Sethi thinks they are not worth their fees. To survive on fees under about 0.4 per cent, a firm needs either costlier new products or enormous scale, and Vanguard manages about nine times Betterment's assets and ten times Wealthfront's, a scale built over decades. Robo-advisors funded by venture capital must grow fast or squeeze more from each customer. The *Wall Street Journal* reported in 2018 that Wealthfront launched a higher-cost "risk parity" fund using derivatives and automatically enrolled some customers in it, prompting complaints from clients who found money moved without consent. Sethi invests with Vanguard. But once you are choosing between a robo-advisor and a low-cost broker you have already made the big decision, to invest for the long term at low cost; the rest is a detail. Pick one and move on.
 
 **Keep track of all your accounts.** Sethi uses a password manager, LastPass, to hold every account's address, password and details on laptop and phone, so all his information is in one place.
+
+> **Later research.** LastPass was badly breached in 2022. The company [said that December](https://blog.lastpass.com/posts/notice-of-recent-security-incident) that a thief had copied a backup of customers' vaults. The passwords in them were encrypted, with each customer's master password as the key, but the website addresses were not. A password manager is still a good idea. If you kept bank logins in LastPass before then, change those passwords.
 
 ## Feed your investment account
 
@@ -898,6 +920,8 @@ Readers add their own versions: a $300 monthly allowance for eating out and coff
 ### Does money make us happy?
 
 Yes. The 2010 study by Deaton and Kahneman that is often cited as showing happiness stops rising at $75,000 found that *emotional well-being* peaks there, but *life satisfaction* shows no plateau, not at $500,000 or $1 million. As Dylan Matthews summarised in *Vox*, richer people report higher life satisfaction in rich and poor countries alike. And research by Whillans and colleagues, reported in the *New York Times*, found that people who spend money to buy time, by outsourcing tasks they dislike, report greater life satisfaction. Money is a small but important part of a Rich Life.
+
+> **Later research.** The $75,000 limit on everyday happiness has not held up either. A [2021 study](https://pubmed.ncbi.nlm.nih.gov/33468644/) of 33,391 working Americans, asked at random moments how they felt, found that mood kept improving with income well past that point. Kahneman then worked with its author on a [joint paper in 2023](https://pubmed.ncbi.nlm.nih.gov/36857342/). They agreed that happiness goes on rising with income for most people, and levels off only among the least happy. The gains follow percentages, not dollars, so an extra $10,000 means less the more you earn.
 
 ## Use psychology against yourself: the À La Carte Method
 
@@ -1233,6 +1257,8 @@ Chapter 6 asks whether you should hand your money to the professionals. Sethi's 
 
 In 2001 Frederic Brochet of the University of Bordeaux asked 57 recognised wine experts to assess a red and a white. They described the red in typical red-wine words (intense, deep, spicy) and the white in white-wine words (lively, fresh, floral). The two were the same white wine, one dyed red with food colouring, and none of them noticed.
 
+> **Fact check.** The tasters were students, not recognised experts. In the [published study](https://pubmed.ncbi.nlm.nih.gov/11712849/), by Gil Morrot, Brochet and Denis Dubourdieu, they were [54 undergraduates in wine science](https://web.stanford.edu/class/linguist62n/morrot01colorofodors.pdf) at Bordeaux. They were asked which of two wines smelled more strongly of each item on a list, and they gave the dyed white wine the smells of a red. It is a striking result about how colour changes what we smell. It does not show that wine experts, or experts in general, know nothing.
+
 We are raised to defer to experts, pilots, doctors, lawyers and pundits alike, but expertise means results, not credentials. And on money, America's results are poor: high school students answered only 61 per cent of basic questions correctly in a national financial literacy test, and college students 69 per cent. Most people think investing means guessing the next hot stock, and most households are in debt. Faced with small-, mid- and large-cap stocks, REITs, bonds, growth and value funds, expense ratios and allocation, people ask whether they can just hire someone. But fund managers and market forecasters are often no better than amateurs, and frequently worse; most people do better on their own with automatic investments in low-cost funds. How rich you become depends on how much you save and on your investment plan, which takes guts to accept, because it leaves no one else to blame, but it also puts you in control.
 
 Sethi's favourite reaction to this chapter is disbelief: readers insist their returns prove otherwise, without having worked out what they earned after fees and taxes.
@@ -1254,6 +1280,8 @@ Putnam Investments studied fifteen years of the S&P 500, which returned 7.7 per 
 | Stayed invested throughout | 7.7% | $30,711 |
 | Missed the 10 best days | 2.96% | $15,481 |
 | Missed the 30 best days | −2.47% | $6,873 |
+
+> **Fact check.** This comparison leaves out the other half: missing the worst days would have helped even more. Javier Estrada [checked the Dow Jones index](https://ideas.repec.org/a/taf/apeclt/v16y2009i11p1117-1121.html) from 1900 to 2006. Missing the ten best days left an investor with 65 per cent less, and avoiding the ten worst left them with 206 per cent more. So the figures do not show that being out of the market is always costly. They show that a few days, 0.03 per cent of the total, decide a great deal. Estrada's conclusion is the same as the book's: the odds of picking those days are hopeless, so stay invested.
 
 Friends and pundits who say it is obvious the market will fall are guessing, and your feelings will mislead you. The only long-term answer is to invest regularly in low-cost, diversified funds, even in downturns: **time in the market, not timing the market**.
 
@@ -1414,6 +1442,8 @@ Sethi's worked example: a household earning $80,000 and spending $6,000 a month,
 | 2 | Negotiate a 30% raise and invest all of it | 22 years | $72,000 a year |
 | 3 | Raise income 30% and cut spending 30% | 9 years | Relatively high |
 
+> **Fact check.** Two cautions about these years. The first three figures (38, 12 and 22) come out only if the money grows 8 per cent a year, no tax is paid, and you stop at 25 times your yearly spending. On the same assumptions option 3 takes nearly 14 years, not 9. And when the book says to run your numbers "at 8 per cent", that is growth, not an amount you can safely spend. Morningstar's estimate for people [retiring in 2026](https://www.fa-mag.com/news/morningstar-safe-retirement-withdrawal-rate-for-2026-is-3-9-85940.html) was 3.9 per cent of the pot in the first year, rising with inflation, to last 30 years. Someone who stops work at 40 needs it to last much longer, so should plan on less.
+
 Most people never think about earning and spending this way, so they save a little, work for decades and complain online. You can earn more, spend less, or earn more and spend more: you decide.
 
 Sethi has mixed feelings about FIRE. He loves that it makes people conscious and shatters the 10 per cent norm by showing that saving 25, 40 or 70 per cent is possible with clear goals. But many adherents show signs of stress, anxiety and depression and think a number in a spreadsheet will cure their unhappiness. On the financial independence forum, thousands obsess over quitting their jobs; one wrote that they would trade much of their savings and work longer for the experiences, passions and love they had missed, having built savings but not a life. Words like "miserable", "rat race" and "anxiety" are red flags. Set goals as aggressive as you like, but life is lived outside the spreadsheet. A reader raised by risk-averse parents with a scarcity mindset now maxes his Roth and 401(k), automatically funds a taxable account, and lives slightly more extravagantly than before.
@@ -1464,6 +1494,8 @@ Stocks return most, but if you are all in stocks and the portfolio falls 35 per 
 
 **Age and risk tolerance matter.** At 25, with decades ahead, a portfolio of mostly stock funds makes sense; nearer retirement you want less risk, and in your sixties a sizeable share in stable bonds. Bonds act as a counterweight, generally rising when stocks fall, and adding them improves overall performance by cutting risk a lot while trimming returns only a little. In your twenties and early thirties you can go all stocks and let time absorb the risk; from your thirties, start adding bonds, which also protect you if stocks lag for a long time. A very large portfolio changes the calculation too: Suze Orman, with about $25 million in liquid assets, kept only $1 million in stocks and the rest in bonds, which horrified the personal finance world, but as an adviser once told Sethi, once you have won the game there is no reason to take unnecessary risk.
 
+> **Later research.** Bonds do not always rise when shares fall. In 2022, as interest rates climbed, US shares lost 18 per cent and ten-year Treasury bonds lost nearly as much, 17.8 per cent, in the [figures kept by Aswath Damodaran](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html), the book's own source for returns. Bonds usually swing less than shares, but they are not a guarantee in a year when inflation is the problem.
+
 ### Stocks and bonds have many flavours
 
 | Kind of stock | What it is | Kind of bond | What it is |
@@ -1509,6 +1541,8 @@ In 1975 John Bogle, Vanguard's founder, launched the first **index fund**, which
 
 Behind active management lies **illusory superiority**: we all think we are above average (in one study 93 per cent of people rated themselves among the top half of drivers). Every fund manager believes he can beat the market, trades heavily to try, and with the resulting taxes, trading costs and expense ratio makes it almost impossible for his investors even to match it. Index funds just match the market, so in a bad year they fall with it; expect it, since over the long term the market has always risen. Wall Street fears index funds and pushes mutual funds, star ratings and action-focused commentary instead.
 
+> **Later research.** "Always risen" describes the United States, one of the most successful markets there has been. A [2022 study](https://ideas.repec.org/a/eee/jfinec/v143y2022i1p409-433.html) of 39 developed countries from 1841 to 2019 put the chance that a diversified investor loses money to inflation over 30 years at about 12 per cent. That is no reason to stay out of shares. It is a reason to hold international funds as well, as target date funds and the Swensen model below do, and not to treat a good result as certain.
+
 Professionals agree. Buffett believes 98 or 99 per cent or more of investors should diversify widely, not trade, and use very low-cost index funds. Mark Hulbert, former editor of the *Hulbert Financial Digest*, says seeing how few advisers beat the market should give you the discipline to become a long-term index investor. W. Scott Simon notes the media celebrates the occasional spectacular active fund rather than index funds that win steadily.
 
 The annual cost at 0.14 per cent versus 1 per cent:
@@ -1531,6 +1565,8 @@ Most people will never research an allocation or rebalance even once a year, whi
 **Target date funds** (also called target retirement or **lifecycle funds**) are Sethi's favourite investment because they embody the 85 Percent Solution: not perfect, but easy enough for anyone, and they work. You pick one by your expected retirement year (assume 65), and it does the rest: it is a **fund of funds**, holding large-, mid-, small-cap and international funds and bonds, aggressive when you are young and shifting automatically to a more conservative mix as you age, with no rebalancing on your part. Had more Americans owned them, far fewer retirees would have seen their accounts plunge in the last recession.
 
 They work on one variable only, your retirement date, so someone with unlimited time, money and discipline might squeeze out slightly better returns with a custom portfolio. But despite what our parents told us, most of us are mostly the same, and few want to monitor a portfolio. For many people the ease far outweighs any small loss, and if a single fund gets you investing, that settles it. They vary in cost, but most are cheap and tax-efficient. Minimums run from $100 to $1,000 (often $1,000 to $3,000; see below); if you lack it, make it a savings goal. A reader credits the 85 Percent Solution and a target date fund with ending her analysis paralysis.
+
+> **Later research.** Keep target date funds inside a 401(k) or an IRA. In an ordinary taxable account they can produce a large tax bill you did not choose. After Vanguard cut the minimum for its cheaper institutional version in December 2020, big investors moved out of the ordinary one, and those who stayed in taxable accounts got unusually large taxable payouts. Vanguard [paid $106 million in 2025](https://www.sec.gov/newsroom/press-releases/2025-21) to settle charges that it had misled investors about this. Inside a retirement account such payouts are not taxed, so the book's main advice is unaffected.
 
 ## Choosing and buying your investments
 
@@ -1648,6 +1684,8 @@ Most crypto "investors", Sethi says, have no other investments, so they are spec
 | It's about blockchain, not Bitcoin. | The technology is impressive, but it is used to distract from crypto's failures; one study found 80 per cent of initial coin offerings were scams, and fans treat blockchain as a cure for everything. |
 | It's an amazing investment. | Bitcoin rose 240 per cent from January to June 2017 against 9 per cent for the S&P 500, then soared over 340 per cent in three months and crashed. Searches for Bitcoin rose and fell with the price; like gamblers, people talk about the highs and hide the losses. |
 
+> **Later research.** Crypto is no longer mostly about crime, as far as anyone can measure. When the book came out, a [2019 study](https://ideas.repec.org/a/oup/rfinst/v32y2019i5p1798-1853..html) did link 46 per cent of bitcoin transactions to illegal activity, and noted that the share fell as ordinary interest grew. The research firm Chainalysis now puts the known illegal share of all crypto payments [below 1 per cent](https://www.chainalysis.com/blog/2026-crypto-crime-report-introduction/) for 2025, though still at least $154 billion. It says that ordinary drug sales paid for in crypto are mostly left out, because they look like any other payment. The book's points about wild prices and gambling are separate from this.
+
 He sees the signs of gambling and cult behaviour: questioning is punished; behaviour grows riskier (borrowing to buy crypto); every price move is read as proof crypto will replace all money; claims grow more irrational ("disrupting fiat"); and the goalposts move from currency to investment to changing the world. If you want some, fine: once you have a solid portfolio (the whole ladder done, six months of emergency money and regular rebalancing to cap your exposure), put 5 to 10 per cent into something fun.
 
 ## Week Six action steps
@@ -1720,6 +1758,8 @@ Taxes are tribal, and people hate being told that what they have believed for tw
 4. **People rage about how taxes are spent without knowing where they go.** Many think foreign aid is a big share; it is about 1 per cent of federal taxes. And in a democracy you do not get to exempt yourself from funding things you dislike.
 5. **The rich do not escape tax through endless loopholes.** There are a few legitimate ones (tax-efficient investing, maxing tax-advantaged accounts), but far fewer than people think, and mostly for the super-rich earning millions in capital gains, not salaried lawyers and bankers.
 6. **Your politics cloud your judgment about taxes.** *Psychology Today* notes that people have beliefs about which exchanges should be taxed and call any tax that conflicts with them unfair. Ask someone ranting about taxes what they think their taxes get them: it shifts the frame from loss to the price of living in a democracy, and their answer tells you whether a rational conversation is possible.
+
+> **Fact check.** The third point is right about tax brackets, but earning more can still leave you worse off when you lose a benefit. The clearest case is help with health insurance bought through the Affordable Care Act marketplaces. From 2026 the tax credit [stops completely](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit) once income passes four times the federal poverty line, which is $63,840 for one person on the [2026 guidelines](https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines). A small raise across that line can cost far more than it brings in. If you buy your own cover, check before you take the income, or pay more into a traditional 401(k) or IRA to stay below it.
 
 Sethi's own view: he is happy to pay his taxes. He uses every legal advantage, such as tax-advantaged accounts, knows taxes buy a stable system, and since he can always earn more, never lets tax drive his decisions; anyone tempted to complain should drive on roads elsewhere in the world. Taxes are a case for the 85 Percent Solution: make full use of tax-advantaged accounts and you save thousands a year. Nearly all the exotic tax shelters he has examined with expensive advisers are nonsense; the real "rich people" breaks begin only when you earn millions from investments.
 
@@ -2016,6 +2056,8 @@ A reader on $10.25 an hour at a hotel front desk used this section to win a firs
 4. **Don't ask yes-or-no questions.** Not "can you do $55,000?" but: $50,000 is a great starting point and we're in the same ballpark; how can we get to $55,000?
 5. **Never lie.** No invented offers, inflated salaries or promises you cannot keep.
 
+> **Later research.** The evidence goes against the second rule. A [2025 review of 90 studies](https://ideas.repec.org/a/eee/jobhdp/v191y2025ics0749597825000603.html), with about 16,000 people, found that whoever makes the first offer usually does better, and that a more ambitious opening leads to a better deal. The risk is that very ambitious offers also end in no deal more often and annoy the other side. So if you know the going rate, naming a high but defensible figure first can work; if you do not, waiting is safer. On the first rule, the law has moved your way: by April 2026, [22 states](https://www.hrdive.com/news/salary-history-ban-states-list/516662/) had limits on asking about past pay.
+
 ### Case study: a 28 per cent raise through homework
 
 Sethi's friend Rachel, 25, moving on from marketing at a large San Francisco hotel after many ignored applications, applied online for a marketing manager role and was hired, with a 28 per cent higher base salary plus stock options (more than $1,000 an hour for the time she spent), even though the VP of marketing said she was the least experienced candidate. What she did:
@@ -2079,6 +2121,8 @@ Everyone would accept $100,000 for ten hours a week of work for a year, yet few 
 Buying is not a step everyone must take; it changes your life. You must pay every month or lose the house and wreck your credit, which affects which jobs you can take and how much risk you can bear, and you need six months of emergency savings in case you lose your job. Still, if you can afford it and will stay put, a house can build equity and give a stable place to raise a family.
 
 **Real estate is a poor investment for most individuals.** A house is a very expensive purchase first and an investment second. If it is your biggest investment, how diversified are you? Paying $2,000 a month on a mortgage, are you investing $6,000 elsewhere to balance it? Yale economist Robert Shiller found US home prices rose on average only 0.6 per cent a year from 1915 to 2015. Someone who buys at $250,000 and sells at $400,000 twenty years later thinks they made $150,000, forgetting property taxes, maintenance and the opportunity cost of not investing in stocks, which have beaten property handily over time. That is why renting can be a great decision; Sethi rents by choice, though he keeps a "Down Payment for Future House" sub-account because he expects to buy eventually. Treat a house as a purchase: research, negotiate, keep it as long as possible, and know your alternatives.
+
+> **Fact check.** Shiller's 0.6 per cent is [after inflation](https://dev3.ngpf.org/blog/article/consider-home-good-investment-opportunity/), which the book does not say, and it counts only the price of the house. An owner also lives there without paying rent. When economists [added rent, less running costs](https://www.frbsf.org/research-and-insights/blog/sf-fed-blog/2018/02/05/rate-of-return-housing-equities-safe-assets/), housing in 16 rich countries returned about 7 per cent a year after inflation from 1870 to 2015, close to shares. That may be too rosy: [records of property owned by Oxford and Cambridge colleges](https://ideas.repec.org/a/oup/rfinst/v34y2021i8p3572-3607..html) show about 2.3 per cent for homes after costs. Either way, one house is one bet, so the advice to compare buying with renting on real numbers still holds.
 
 **Buying versus renting.** Forget the cliché that renters throw money away. Sethi's illustration of what a typical $220,000 single-family home really costs over thirty years:
 

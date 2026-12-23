@@ -65,3 +65,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `money/the-millionaire-next-door` | 23 December 2026 | 17 |
 | `money/the-little-book-of-common-sense-investing` | 23 December 2026 | 19 |
 | `money/die-with-zero` | 23 December 2026 | 16 |
+| `money/i-will-teach-you-to-be-rich` | 23 December 2026 | 22 |
