@@ -7,7 +7,7 @@ summary: How to start, sustain and gracefully end conversations with anyone, fro
 
 # The book in brief
 
-*Debra Fine, The Fine Art of Small Talk: How to Start a Conversation, Keep It Going, Build Networking Skills – and Leave a Positive Impression! (2005). A chapter-by-chapter summary of the whole book, from the Preface to Carpe Diem. Examples marked "Original example" are written for this note; everything else is from the book.*
+*Debra Fine, The Fine Art of Small Talk: How to Start a Conversation, Keep It Going, Build Networking Skills – and Leave a Positive Impression! (2005). A chapter-by-chapter summary of the whole book, from the Preface to Carpe Diem. Examples marked "Original example" are written for this note; everything else in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14 and 16. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Fine's starting point is that light, casual conversation is not trivial. It is the way into every relationship that matters, at work and outside it, and it can be learned. She speaks from experience: an overweight, shy child left out of a classmate's party, she became an engineer partly to avoid chatting, owned exactly one opening line, and dodged every networking event she could. After a divorce near forty she set out to learn conversation by watching people who mingled well and copying them, discovered that the man she was too shy to approach had been too shy to approach her, and built a business teaching small talk.
 
@@ -142,6 +142,8 @@ The book promises six abilities:
 
 Small talk is often treated as the lowly cousin of real conversation, but Fine argues it does an essential job: it is the icebreaker that clears the way for more personal talk and lays the foundation of a relationship, whether the goal is a deal, a romance or a friendship.
 
+> **Later research.** Small talk does not seem to do harm, but it is the deeper conversation that goes with a more satisfying life. A small 2010 study had found that happier people made less small talk. When its authors [pooled it with three more samples](https://pubmed.ncbi.nlm.nih.gov/29969949/) in 2018, 486 people in all, that link disappeared. People who spent more time talking, and had more substantive conversations, were still more satisfied. That fits Fine's view of small talk as a way in, though such studies cannot show which causes which.
+
 The good news is that it can be learned. The people smiling and mingling easily at events mostly did not come by it naturally; they practised, went to seminars, hired coaches and read books. The first step is to drop the belief that we are all somehow supposed to know how to talk to strangers. Nobody is taught it, and there is no instinct that takes over when we are stuck.
 
 She cites Mark McCormack, the Cleveland lawyer who founded one of the first American sports management firms, on how people buy from friends even when the friend's offer is not quite as good. Her conclusion: cultivate friendships, not just business cards.
@@ -200,6 +202,8 @@ The four old messages are:
 
 The only way to widen your circle of friends and colleagues is to talk to people you don't know. Strangers can become close friends, long-term clients, valued colleagues and bridges to new people and experiences. Fine asks you to see them as people who might add something to your life, not as people to be wary of.
 
+> **Later research.** Experiments support her. Train and bus commuters [told to talk to a stranger](https://pubmed.ncbi.nlm.nih.gov/25019381/) had a better journey than those told to sit alone, though others asked to guess expected the opposite. In a [week-long study](https://doi.org/10.1016/j.jesp.2022.104356) in which people approached strangers again and again, the fear of rejection faded day by day. Actual rejection was rare: [87 per cent of 1,336 conversations](https://spsp.org/news/character-and-context-blog/sandstrom-boothby-cooney-talking-to-strangers) were with the first person approached.
+
 ## Introduce yourself
 
 Hosts rarely introduce guests properly. Her example: at a client's holiday open house, the host greets you, takes your coat, chats for a minute, points you to the buffet and leaves to greet someone else. If you wait for them to come back and introduce you around, the only new acquaintance you make will be the shrimp cocktail. People now expect you to mingle on your own and introduce yourself. Even your closest friend was once a stranger. So walk up, offer your hand, make eye contact, smile, and say hello and your name.
@@ -219,11 +223,17 @@ The lesson: **shyness can look exactly like arrogance.** The two are opposites i
 
 Waiting wastes time. Interesting people will not come and introduce themselves. Out of habit, and because it is easy, we seek out people we already know (a colleague, a client, even a competitor) because they share our jargon and our events. So we pay forty dollars to attend an event meant for making new contacts and then spend it with old ones.
 
+> **Later research.** This has been watched happening. Researchers gave about 100 business people [electronic name tags](https://doi.org/10.2189/asqu.52.4.558) that recorded whom they met at a mixer. Nearly all had said beforehand that they came to meet new people, yet they were much more likely to end up with people they already knew.
+
 Singles events show this at its most absurd. You would expect everyone there to mingle, yet they are full of wallflowers who scan the room for a friend and then spend the evening with that friend. If they wanted each other's company they could have gone on a date; if they didn't, why spend the evening together? Because talking to a friend is easy and safe, and no way to meet anyone new. Fine quotes Will Rogers on going out on a limb, because that is where the fruit grows.
+
+> **Fact check.** The line about the limb and the fruit is probably not Will Rogers's. [Quote Investigator](https://quoteinvestigator.com/2015/11/13/limb/) found its earliest appearance in a 1950 *Variety* column by the journalist Frank Scully. Rogers died in 1935, and the earliest credits to him that it found come from the 1970s.
 
 ## It's up to you to start a conversation
 
 Fine says the biggest social fear in America is public speaking and the second is starting a conversation with a stranger. So when you walk into a luncheon or a cocktail party, most of the people there are frightened of talking to you. Rejection is far less likely than it feels, and if it happens you will probably never see that person again. Starting the conversation makes you the hero: you gain stature, respect and rapport, and nearly always people welcome the effort and appreciate your lead.
+
+> **Fact check.** Public speaking does come first, but most people do not have these fears. In a [survey of 9,282 American adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC2262178/), 21 per cent had at some time had a fear of public speaking or performing, 20 per cent of speaking up in a meeting or class, and 17 per cent of meeting new people. About three in four had none of the 14 social fears it asked about. Ordinary nerves are more common than that, but a room full of frightened people is an exaggeration.
 
 ## It's up to you to assume the burden of conversation
 
@@ -337,6 +347,8 @@ Starting the conversation puts you in charge: instead of waiting for anyone at a
 - **Smile first.** People instinctively return a smile, so be the first to smile and say hello. A smile and a few words, and you've begun.
 - **Make eye contact.** That moment is the start of rapport: in a few seconds you have shown interest in the other person.
 
+> **Later research.** Many people return a smile, but not everyone does. When researchers [smiled at adults in public places](https://doi.org/10.1177/0146167291175014), a little over half smiled back, while few returned a frown. If someone does not smile back, it need not mean anything about you.
+
 **The greeting exercise.** If even this feels terrifying, practise where nothing more is required. Walk through a shopping mall and say hello to ten people you pass; greet three shoppers as you cross the car park into the supermarket. Keep going until it feels natural.
 
 **Barb's question.** Fine's friend Barb ran for city council. At public forums the other candidates walked in, sat on the platform and studied their notes; Barb mingled with the audience, connecting with as many people as she could. She found the best way to get people to open up was to look them in the eye and ask their name, stressing the word *your* rather than *name*. The emphasis told each person they mattered, and it never failed her.
@@ -350,6 +362,8 @@ Once you have said hello you have to stay and talk, and Fine calls learning and 
 - **Don't avoid people because you've forgotten their name.** Assume the burden, tell the truth and go and greet them, even across a crowded room or a supermarket. Avoiding them out of embarrassment turns a small slip into rudeness.
 - **Learn difficult names properly.** People with foreign or unusual names are slighted more often. Ask them to repeat it as many times as you need to pronounce it correctly; the effort shows real interest. Getting lazy about a hard name says the person isn't worth the trouble.
 - **Act as the host.** A host knows everyone's name and introduces newcomers. Fine describes sitting at a table for eight: as each person arrived, she shook hands, introduced herself, and introduced them to the three already seated, naming each and their company. Playing host puts everyone at ease, creates warmth that invites conversation, and marks you as a leader.
+
+> **Later research.** Saying a name back at once is a start, but recalling it a little later is what fixes it. In [two experiments](https://pubmed.ncbi.nlm.nih.gov/10937316/), groups who learned names through a game that made them retrieve each one from memory remembered far more than people introduced in pairs, after 30 minutes, two weeks and even 11 months. The game also beat a method with the same number of repetitions. So test yourself on the name a few minutes into the conversation.
 
 ## Nix the nicknames
 
@@ -409,6 +423,8 @@ Starting a conversation looks harder than it is. Fine tells of a national news p
 
 The moral is that **there is no perfect icebreaker.** What matters is making the attempt and showing real interest in the other person. Interest is flattering: when someone asks Fine how she lost sixty-five pounds or started her business, she feels special, thinks well of them, and wants to keep talking. The more interested you are in someone, the more interesting you become to them, and the conversation snowballs. And the person you approach has usually already decided, by sizing you up, whether they are in the mood to talk and whether you are worth the time, almost regardless of your words.
 
+> **Later research.** There may be no perfect line, but some kinds do worse. In [experiments in singles bars](https://doi.org/10.1177/0146167289151003), women reacted more negatively to jokey, flippant openers than to direct or plain, harmless ones. Men reacted well to nearly everything. A simple remark or an honest introduction is the safer choice.
+
 Her four steps for a good start:
 
 1. Make eye contact.
@@ -451,6 +467,8 @@ Joining a group of five or more is harder still, since such groups are settled a
 
 You have made eye contact, smiled, found the approachable person and traded names. Now what? Fine's answer is welcome news for introverts: your job is mostly to get the other person talking about themselves, which most people enjoy. The tools are open-ended questions, follow-up questions that dig deeper, and the "free information" people give away constantly.
 
+> **Later research.** Don't take this too far: holding back can cost you. In a [2022 study](https://pubmed.ncbi.nlm.nih.gov/35818304/) people expected a stranger to like them more if they spoke for less than half the time. When the researchers set the share at anything from 30 to 70 per cent, those who spoke more were liked more. Fine makes a similar point in Chapter 7, where she says that you must talk about yourself too.
+
 ## It's all in the asking
 
 An **open-ended question** needs more than yes or no, yet puts no pressure on anyone: the other person decides how much to share. It works with colleagues, children, neighbours, in-laws, industry contacts, friends and strangers alike. The skill is choosing the right question and following it with another when needed.
@@ -487,6 +505,8 @@ Whenever you open with a question, be ready to go further, so the other person k
 - Ask whether that's how they usually spend weekends.
 
 With the right questions, one coworker's weekend can fill a whole cup of coffee. You get to be quiet, she says, but not passive: you must take an active part.
+
+> **Later research.** Follow-up questions do seem to make people like you. In [studies of live conversations](https://pubmed.ncbi.nlm.nih.gov/28447835/), people who asked more questions, and follow-ups above all, were better liked, and speed daters who asked more follow-ups were more likely to be granted a second date. The paper has since been independently audited: the [published correction](https://pubmed.ncbi.nlm.nih.gov/40111841/) of 2025 fixes small reporting errors and says that the conclusions stand.
 
 **Read the signal to stop.** If you ask a customer or your boss about their weekend and they give a brief answer and then move straight to the proposal, they have steered back to business. They don't want to chat now; respect that and switch to business.
 
@@ -580,6 +600,8 @@ Talking is only half of conversation; the other half is listening, and Fine argu
 
 Research, she says, shows people can take in about 300 words a minute, while most people speak at only 150 to 200. With all that spare capacity, the mind wanders: we eavesdrop on the next conversation, plan dinner, drift into our own thoughts, and miss something that mattered.
 
+> **Fact check.** The gap is real but smaller than it sounds. American strangers chatting by telephone averaged [about 173 words a minute](https://languagelog.ldc.upenn.edu/~myl/languagelog/archives/002637.html). People can follow faster speech, but not for free: a 1969 review found that understanding [falls moderately between 175 and 275 words a minute](https://link.springer.com/content/pdf/10.3758/BF03208200.pdf), and faster after that, though the exact threshold is disputed. In a [2023 experiment](https://pubmed.ncbi.nlm.nih.gov/37032472/) younger adults remembered sped-up lectures about as well as normal ones, but older adults generally did worse. Minds did wander less at higher speeds, which fits Fine's explanation.
+
 She quotes the psychologist Carl Rogers, who saw the failure to listen with intelligence, understanding and skill as the biggest barrier to personal conversation, and the psychoanalyst Ann Appelbaum, writing in the Menninger Clinic's newsletter, on the loneliness of not being heard: people hunger so much for validation that good listeners are prized, and psychoanalysts earn their living by listening and responding in ways that validate. Everyone knows the lunch where a friend badly needs to talk: you barely speak, offer a few kind words and nods, and they leave grateful and lighter. In a world of constant stimulation and noise, real listening can no longer be taken for granted.
 
 ## Listening is seen, not just heard
@@ -590,11 +612,15 @@ Listening itself is invisible; the speaker can't see the sound going in, so they
 
 Fine cites Ray Birdwhistell, a pioneer of nonverbal communication research, who estimated that in an ordinary two-person conversation the words carry under 35 per cent of the social meaning and the nonverbal signals over 65 per cent.
 
+> **Fact check.** This figure was a guess, not a measurement. Birdwhistell's own words, [quoted in a review of where such numbers come from](https://rolsi.net/2024/05/24/guest-blog-93-of-all-misinformation-is-nonverbal-how-a-zombie-statistic-came-and-stayed/), were "our present guess is that in pseudostatistics probably no more than 30 to 35 per cent" is carried by the words. He gave no evidence for it, and his own work stressed that words and gestures depend on each other. Nonverbal signals matter, but nobody has shown that they carry a fixed share of the meaning.
+
 ### Eye contact, especially in groups
 
 Keep your eyes on the speaker; don't watch what others are doing. Add nods to show you're following. Most well-meaning people manage this one-to-one but slip in groups of three or more: they glance at new arrivals or the buffet, assuming that since someone else asked the question, nobody will notice. It is noticed, and it costs you in one of two ways: the speaker thinks you are bored and stops talking, or concludes you are arrogant or rude. Behave as if nothing else in the room exists. If you really must watch the door, say so ("I promised to look out for a friend"), and your wandering eyes are explained.
 
 **The between-the-eyes trick.** If full eye contact makes you uncomfortable, look at the spot between the other person's eyes. Both of you will feel more at ease, since a direct, unbroken stare can be unsettling.
+
+> **Later research.** The trick works, and you need not even aim that carefully. In a [2019 experiment](https://pubmed.ncbi.nlm.nih.gov/30714488/), looking anywhere around a listener's face was enough for them to feel that eye contact was being made. When researchers [tracked both people's eyes](https://pubmed.ncbi.nlm.nih.gov/29523822/) in four-minute first conversations, the pairs thought they shared eye contact about 70 per cent of the time. What they mostly shared was a look at each other's faces, in glances of about two seconds.
 
 ### Body language
 
@@ -604,6 +630,8 @@ Your posture tells the speaker how you are listening, whatever your real reason 
 - **Head down and eyes averted** say you are avoiding contact, even if you are shy and actually want someone to talk to you; people respond by leaving you alone.
 - **Chin resting in your hand** looks bored.
 - **Hands on hips** look aggressive or displeased with the person or what they're saying.
+
+> **Later research.** Treat these as impressions you might give, not as a code for reading other people. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/36791676/) by three specialists lists the belief in body language that can be decoded among the common misconceptions about nonverbal communication. As Fine says herself, crossed arms may only mean that someone is cold.
 
 The book's illustration, titled "Engaging Approachable Body Language", shows six pairs of seated figures contrasting a positive posture with its negative opposite: openness against defensiveness, expectancy against frustration, evaluation against suspicion, self-control against nervousness, readiness against boredom, and confidence against insecurity.
 
@@ -633,6 +661,8 @@ Fine admits this is harder than it looks, because body language runs on a lifeti
 ### Matching the other person
 
 You can also make your partner comfortable by moving your style closer to theirs. With someone who speaks slowly and softly, lower your own volume and pace; you can overwhelm them otherwise. You stay yourself, but as the host you adjust for your guest's comfort.
+
+> **Later research.** The evidence that matching builds rapport is mixed. In [two virtual-reality studies](https://pubmed.ncbi.nlm.nih.gov/27739460/), people felt more rapport with characters that copied their movements in the first, but the second, planned and registered in advance, found no effect on rapport or trust. Slowing down for a quiet speaker is still considerate. There is less reason to copy gestures on purpose, as the seventh of the listening tips below suggests.
 
 ## Verbalise your listening
 
@@ -683,6 +713,8 @@ Fine's example is her own marriage. Unhappy that her husband Steve did little ho
 
 Paraphrasing also **defuses anger.** People calm down once they realise they have been understood. Good customer-service managers repeat an angry customer's complaint back to them to lower the temperature, and staying calm while doing so shows professionalism. Before you apologise or try to solve the problem, show the person they've been heard by repeating the specifics.
 
+> **Later research.** A small experiment points the same way. Twenty people described a conflict in their lives to an interviewer who, after each answer, [either paraphrased it or took notes](https://pubmed.ncbi.nlm.nih.gov/23162516/). They reported feeling less negative after a paraphrase, and spoke more softly. Their bodies were more aroused, though, not calmer, and the study looked only at the short term.
+
 ### Ten tips for tip-top listening
 
 1. **Want to listen.** It takes desire, interest, concentration and self-discipline.
@@ -699,6 +731,8 @@ Paraphrasing also **defuses anger.** People calm down once they realise they hav
 ## Mental listening skills
 
 Visual and verbal cues are worthless if you haven't actually followed the conversation. A good partner remembers what was said. Fine once mentioned, over a business lunch, a story about her children and the fact that her husband is a periodontist; minutes later, in a lull, the other woman asked whether she was married. She had obviously drifted off.
+
+> **Later research.** The lapse is common, and it usually goes unnoticed. In [five studies of live conversations](https://pubmed.ncbi.nlm.nih.gov/37971834/) with 1,225 people, minds were wandering 24 per cent of the time. Speakers struggled to tell, and often believed that a partner was listening when they were not, because attentive and inattentive listeners behave much alike. So the nods and cues in this chapter show that you are listening, but they do not prove it. Remembering and responding to what was said is better evidence.
 
 Listening while the other person speaks is not optional but a basic courtesy, and failing at it can damage a relationship. If you are too bored or distracted to stay with it, leave the conversation gracefully (Chapter 10 shows how) rather than embarrass your partner by showing your boredom.
 
@@ -796,12 +830,16 @@ The one subject you need no list for is yourself, and Fine has deliberately held
 
 Most people are ordinary, worrying about bills, their children's education, their team's chances, promotions, ageing parents, holidays, hobbies and rest. That shared ordinariness is what makes connection possible. And ordinary people have extraordinary things happen to them: everyone has a funny incident, a once-in-a-lifetime trip, an absurd moment, an achievement, a hair-raising story with a happy ending, an uncanny coincidence or an adventure. Find yours and tell it.
 
+> **Later research.** The ordinary material may be the better choice. In a set of [2017 studies](https://pubmed.ncbi.nlm.nih.gov/28140768/), speakers and listeners both expected new, unfamiliar stories to go down best, but listeners enjoyed stories about things they had also done much more. Familiar ground lets them fill in what the teller leaves out. The same team found that people who had just had a [better experience than everyone else](https://pubmed.ncbi.nlm.nih.gov/25274582/) enjoyed the conversation afterwards less. Fine's Club Med story below worked partly because the others had holidays of their own to talk about.
+
 ### Limelight etiquette
 
 When you do step into the spotlight, nobody is waiting with a hook to drag you off. The rules:
 
 - **Start with what is comfortable and uncontroversial:** easy, positive, light information. Trust and friendship build over time.
 - **Peel the onion.** Go one layer at a time, matching how much the other person has shared. If someone has just confessed to finally buying a minivan as a soccer parent, that is not the moment to reveal a recent breast-cancer diagnosis. At a Race for the Cure, though, wearing a pink survivor's ribbon, it would be entirely fitting. Match your material to the occasion and to the rapport you've built.
+
+> **Later research.** You can probably go deeper, sooner, than this suggests. In a [series of experiments](https://pubmed.ncbi.nlm.nih.gov/34591541/), strangers expected deep conversations to be more awkward than they turned out to be, because they underestimated how much the other person would care. They also felt closer to the partner they had talked deeply with than to the one they had made small talk with. These were conversations that both people had agreed to, so Fine's advice to match the other person and the occasion still makes sense.
 
 **The Club Med story.** At a lunch with seven strangers, the conversation lulled and everyone reached for their pagers. Fine assumed the burden and told them about her family's spring-break Club Med holiday in Mexico: how easy it was, how the flat fee meant she didn't have to dig for money every time the children wanted a drink, how there was something for everyone. The story did three things: it told the others something about her, which made them more comfortable; it offered a fresh topic; and it gave everyone a chance to share their own experiences. The table came alive with questions, stories and holiday plans.
 
@@ -827,6 +865,8 @@ Keeping a group conversation going is like the playground game of foursquare: th
 ### Compliments
 
 One of the easiest ways to start or keep a conversation going is a **compliment**. There is something to like in almost everyone, and saying what you admire creates an immediate connection, and from connection comes conversation. The compliment must be genuine, so pick something you can honestly stand behind. Every compliment falls into one of three categories: **appearance, possessions or behaviour.** Fine notes Mark Twain's remark that a good compliment could keep him going for two months.
+
+> **Later research.** Two sets of experiments agree. People giving compliments [underestimated how good](https://pubmed.ncbi.nlm.nih.gov/32856538/) the other person would feel and overestimated how uncomfortable they would be, and the givers felt better afterwards too. A [second team](https://pubmed.ncbi.nlm.nih.gov/34636586/) found the same, and found that this misjudgement is part of why people hold compliments back.
 
 **Ben and Steve.** Before her wedding, Fine told her friend Karen she had been seeing two men. She described Ben at length: funny, the life of the party, beautifully dressed, a great golfer, and generous with trips to Hilton Head, Europe and mountain weekends. Karen was thrilled she was marrying him. She wasn't; she was marrying Steve. Asked why, Fine said Steve made her feel special with all the wonderful things he said about her, and he meant every one. Nothing makes people feel more valued than having their best qualities noticed and appreciated.
 
@@ -906,6 +946,8 @@ Fine's list, paraphrased, with what is wrong with each phrase and what to say in
 | "I'm really not too sure." | You are sure: sure that you don't know. | Say you don't know, and point to someone who does. |
 | "May I ask your name?" | No permission is needed. | "What is your name?" |
 
+> **Later research.** "To be honest" has its uses. In [five experiments](https://ideas.repec.org/a/oup/jconrs/doi10.1086-675926.html) on product reviews, people who softened a criticism with a phrase such as "I'll be honest" were judged more credible and more likeable than those who gave the same criticism bluntly. That is about bad news. Fine's example attaches the phrase to good news, which the study did not test.
+
 Her closing thought: our words reveal who we are, so choose words that show the strength inside you.
 
 ## In practice
@@ -943,6 +985,8 @@ You can't out-boast either of them or stop the boasting head-on. Your only weapo
 Fine says men and women tend to do it differently. Her example of the male style: you ask colleague Brian how his job search is going, and as soon as he answers, John launches into his own troubles at work, as if unemployment might be preferable to his job. Soon everyone is discussing the industry and Brian's search is forgotten: no acknowledgement, no ideas, no sympathy, no encouragement. John thought he was being supportive; he only pulled the attention onto himself.
 
 The female style, she says, is to match: when Rose describes problems with her partner Steven, Shelley says she knows exactly what Rose means and starts on her own partner Anthony. That isn't sympathy; it takes the spotlight and stops Rose mid-story.
+
+> **Later research.** Expect little difference between men and women here. A [review combining many studies](https://pubmed.ncbi.nlm.nih.gov/18453467/) of how adults talk found that men used slightly more assertive speech, women slightly more warm, supportive speech, and that men talked slightly more. All three gaps were so small that the authors called them negligible, and some reversed with the setting. It did not study one-upping itself, but either style can come from anyone.
 
 Two more examples:
 
@@ -1000,6 +1044,8 @@ The adviser is easy to imitate because she is upbeat, confident and helpful, and
 - **Doctors.** Physicians are notorious advisers, cutting patients off and diagnosing before the story is told, so the real issue often comes out only as the doctor reaches for the door handle. Listening fully first would mean less frustration and better outcomes on both sides.
 - **At home.** When Fine says she has had a rough day, behind on a proposal and not yet packed for Seattle, her husband Steve tells her she should work smarter, delegate proposals to her assistant and pack earlier. She snaps back that she'll tell him how to do dentistry when he can tell her how to run her business. She is no better: when Steve says he slept terribly, she suggests exercise or reading. All he wanted was for her to say how frustrating that must be.
 
+> **Later research.** Recordings bear out what she says about doctors. In a [2019 study of 112 consultations](https://pubmed.ncbi.nlm.nih.gov/29968051/), clinicians asked what the patient had come about in only 36 per cent, and interrupted two-thirds of those answers after a median of 11 seconds. Patients left alone needed a median of just 6 seconds. An [older study of 264 visits](https://pubmed.ncbi.nlm.nih.gov/9918487/) found that new concerns came up late in 35 per cent of visits when the doctor had not asked for them, against 15 per cent when the doctor had.
+
 Acknowledge that what the person said matters. Unsolicited advice is unwelcome almost everywhere; give advice only when asked.
 
 ## A crime-free conversation
@@ -1025,6 +1071,8 @@ How do you leave a conversation, whether to escape a conversation killer or simp
 ## Why people stay too long, and how to leave well
 
 People linger in conversations for two reasons: they feel trapped (especially one to one), or they are so comfortable that they don't want to move. Comfort breeds complacency: why risk a stranger's rejection when you can keep chatting about sports with someone you know? But if you came to a party or industry meeting to meet people, you have to find the nerve to leave conversations.
+
+> **Later research.** Almost nobody gets the timing right. In a [2021 study of 932 conversations](https://pubmed.ncbi.nlm.nih.gov/33649209/), hardly any ended when both people wanted, and the gap between the length people wanted and the length they got was about half the conversation. Some wanted less and others more, and neither could tell what their partner wanted. So the person you are afraid of offending may be ready to go too, or may have liked to talk for longer.
 
 **Return to what connected you.** As you prepare to go, bring the conversation back to the topic that linked the two of you, then leave. At a corporate open house Fine told a man named Tom how much she had enjoyed their talk about changes in health care, said she needed to catch a client before the client left, and thanked him for his expertise. He returned the compliment, they shook hands and went their ways.
 
@@ -1351,6 +1399,8 @@ Being comfortable and confident in conversation is how you thrive as a single pe
 
 Fine's own ending: twelve years earlier, her friend Karen Thomas announced at their book club that she had someone in mind for Fine to meet: her periodontist, Steve, who became Fine's husband. So **ask to be set up**, ask friends to keep you in mind, and never dismiss someone for not being your type: they might become a friend who introduces you to your future partner.
 
+> **Later research.** Being introduced by friends is no longer the usual route. In a [2017 survey of American adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC6731751/), meeting online had overtaken meeting through friends among heterosexual couples around 2013, after some 60 years in which friends came first. Asking to be set up still costs nothing, but it now works best alongside other ways of meeting people.
+
 ## In practice
 
 - Treat singles events as networking: you are there to connect, not to be judged.
@@ -1382,6 +1432,8 @@ Fine's list for building rapport in any business relationship:
 6. **Dig deeper.** Don't leave a topic too quickly. If a client mentions a holiday, ask where they went, what they did, what the highlight was and whether they'd go back; you make them feel good about their life and about spending time with you. Always follow "How's work?" with a real question about what's been happening at work since you last spoke.
 7. **Be a good listener.** Keep eye contact and use verbal cues ("Tell me more", "What happened first?", "What happened next?", "That must have been hard") so people feel actively listened to.
 8. **Stop being an adviser.** People who hear about your trouble with an employee and offer advice without asking a single question, or who critique your CV the moment you've sent it out, are annoying and common. Offer understanding instead: confidence that the person will find a solution, or good wishes for their job search. Advise only when asked.
+
+> **Fact check.** The first item goes further than the best-known evidence. Fine does not name her study. The [leading one](https://pubmed.ncbi.nlm.nih.gov/9032162/), from 1997, compared recorded visits to 124 American doctors with and without a history of claims. Family doctors and internists who had not been sued had longer visits (18.3 minutes against 15), explained more about what would happen, laughed more and drew patients out more. Its summary says nothing about chat on family or holidays, no such difference was found among surgeons, and a comparison like this cannot show that the talk prevented the lawsuits.
 
 ## Two print shops
 
@@ -1456,7 +1508,11 @@ If you hit difficulties, don't give up. Fine quotes Calvin Coolidge's well-known
 - at work, volunteer for projects that put you with different people;
 - seek out strangers who share a passion or occupation, since conversation comes easily there.
 
+> **Fact check.** Calvin Coolidge did not originate the lines on persistence. [Quote Investigator](https://quoteinvestigator.com/2016/01/12/persist/) traces them to an 1881 book by the minister Theodore Thornton Munger, who was praising purpose. An insurance manager, Edward H. Hart, had turned them into praise of persistence by 1902, and they were being credited to Coolidge by 1929.
+
 Fake it for a while, she says, until it becomes second nature, and steady practice will make you expert.
+
+> **Later research.** Acting outgoing helps many people, but it can wear introverts out. In a [week-long trial](https://pubmed.ncbi.nlm.nih.gov/30489119/) with 147 people, those told to behave in a bold, outgoing way felt better on the whole than a comparison group. The more introverted among them gained less, and felt more tired, more negative and less like themselves. If that is you, practise in short doses, with time to recover.
 
 ## Winning at Small Talk, revisited
 

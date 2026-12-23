@@ -101,3 +101,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `habits/the-7-habits-of-highly-effective-people` | 23 December 2026 | 43 |
 | `relationships/mating-in-captivity` | 23 December 2026 | 36 |
 | `relationships/set-boundaries-find-peace` | 23 December 2026 | 35 |
+| `social/the-fine-art-of-small-talk` | 23 December 2026 | 28 |
