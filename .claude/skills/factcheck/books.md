@@ -107,3 +107,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `social/conversationally-speaking` | 23 December 2026 | 30 |
 | `social/improve-your-social-skills` | 23 December 2026 | 27 |
 | `philosophy/a-guide-to-the-good-life` | 23 December 2026 | 34 |
+| `social/getting-to-yes` | 23 December 2026 | 32 |
