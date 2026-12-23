@@ -7,7 +7,7 @@ summary: How to live as a modern Stoic: techniques such as negative visualizatio
 
 # The book in brief
 
-*William B. Irvine, A Guide to the Good Life: The Ancient Art of Stoic Joy (Oxford University Press, 2009). A chapter-by-chapter summary of the whole book, from the Introduction to the Stoic Reading Program at the end. The lists headed "In practice" and the plan in "Putting it into practice" turn the book's advice into actions, and some of their suggestions and timings are this note's; everything else is from the book.*
+*William B. Irvine, A Guide to the Good Life: The Ancient Art of Stoic Joy (Oxford University Press, 2009). A chapter-by-chapter summary of the whole book, from the Introduction to the Stoic Reading Program at the end. The lists headed "In practice" and the plan in "Putting it into practice" turn the book's advice into actions, and some of their suggestions and timings are this note's; everything else in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and in Chapters 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21 and 22. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Ask people what they want *in* life and they can tell you. Ask what they want *out of* it, the one thing they would not give up to get anything else, and most have no answer. The philosopher William Irvine thinks this dangerous. Without a **philosophy of life**, meaning a goal at the top of all your goals and a strategy for reaching it, you are likely to **mislive**: to be busy, and even entertained, and find on your deathbed that you wasted the only chance you had. Ancient Greeks and Romans could go to a school to learn how to live. We cannot, and neither universities nor, for the most part, religions fill the gap, so nearly everyone falls back on the default: chasing a mixture of wealth, status and pleasure.
 
@@ -126,6 +126,8 @@ He had first to unlearn what he thought he knew. A dictionary defines a (small-s
 
 - **They did not want to banish emotion, only *negative* emotion.** They were cheerful and hopeful about life, though they made a point of regularly imagining bad things happening. They enjoyed life's pleasures while taking care not to become slaves to them. And they prized joy: Seneca says someone living by Stoic principles will have, whether they want it or not, a constant cheerfulness and a joy from deep within. Musonius Rufus promises a cheerful disposition and secure joy.
 - **They were not passive or resigned.** Cato the Younger, whom Seneca calls the perfect Stoic, fought bravely to restore the Roman republic. Seneca was a philosopher, a successful playwright, an emperor's adviser, and the first-century equivalent of an investment banker. Marcus Aurelius was arguably one of the greatest of Roman emperors. They thought we have a duty to help our fellow human beings.
+
+> **Later research.** The confusion between "stoic" and "Stoic" seems to matter for well-being. A [2022 study](https://link.springer.com/article/10.1007/s10902-022-00563-w) of about 1,300 people in New Zealand, Norway and the United States measured the popular version, which means hiding or shutting down feelings and enduring in silence. People who believed in it more had lower well-being and less sense of meaning, above all those who thought feelings should not be shown. A [2026 study](https://doi.org/10.31234/osf.io/fcmxr_v1) of 11,726 adults, not yet peer reviewed, measured attitudes closer to the ancient philosophy and found the opposite: they went with higher well-being. Neither study can show what causes what.
 
 Irvine came to admire them as courageous, temperate, reasonable and self-disciplined. And they solved a puzzle his research had left open. Thoughtful people nearly all agree that we will not live well unless we overcome our **insatiability**, and that the best way to do it is to want what we already have. But *how*? The Stoics had developed a simple technique that can make us glad, at least for a while, to be who we are, living the life we live, almost whatever that life is like. (It is negative visualization, the subject of [[#4. Negative Visualization: What's the Worst That Can Happen?|chapter 4]].)
 
@@ -302,9 +304,13 @@ The Romans adapted it in two ways:
 - **They dropped logic and physics**, gradually. By Marcus Aurelius's day, the last great Roman Stoic was congratulating himself on having wasted no time on them.
 - **They added tranquility as a goal.** The Greeks' ethical goal was virtue. The Romans kept it, but kept talking of a second. **Tranquility** was not a zombie-like state (that would betray the reason that virtue demands), but a state of mind marked by the absence of negative emotions such as grief, anger and anxiety and the presence of positive ones such as joy.
 
+> **Fact check.** The change was smaller than this suggests. Marcus did set logic and physics aside, but his model, Epictetus, taught both. The [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/epictetus/) says that pupils at Epictetus's school read Stoic treatises, including works on logic, that formal logic was apparently taught there as it had been by Musonius, and that there is some evidence of lessons in physics. Seneca wrote a whole work on physics, the *Natural Questions*. What the Romans insisted on was that these studies should serve the way you live.
+
 The two goals support each other. Virtue brings tranquility: Epictetus promises happiness, calm and serenity to anyone progressing toward virtue, and even calls serenity what virtue aims at. And, Irvine thinks, tranquility helps virtue, because someone distracted by anger or grief cannot easily do what reason tells them; emotion overpowers intellect, they grow confused about what is really good, and so fail to pursue it. Virtue and tranquility thus form what Irvine punningly calls a doubly virtuous circle.
 
 The Romans said so much about tranquility that they can seem to have lost interest in virtue. Epictetus's *Handbook*, the introduction to Stoicism that his student Arrian compiled, is full of advice about tranquility and never mentions virtue.
+
+> **Fact check.** The Roman Stoics did not make tranquility an equal goal beside virtue, and putting it first is Irvine's choice more than theirs. In the essay [On the Happy Life](https://en.wikisource.org/wiki/Of_a_Happy_Life/Book_IX), one of this book's main sources, Seneca says that pleasure is neither the reward nor the cause of virtue but something that comes in addition, like flowers in a field ploughed for corn. Asked what he hopes to get from virtue, he answers: virtue itself, since nothing is better. Irvine does call tranquility a by-product of virtue at one point. A reader who wants it for its own sake is following his version of Stoicism, which he defends in chapter 21.
 
 ## Why the Romans emphasised tranquility
 
@@ -346,6 +352,8 @@ Court life was dangerous. Claudius condemned him to death for an alleged affair 
 When Nero became emperor, Seneca and Burrus, prefect of the Praetorian guard, kept his vices in check and Rome had five years of good government. Seneca grew incredibly rich, which has led to the charge of **hypocrisy**: a preacher of restraint living in luxury. Irvine's reply is that Stoicism, unlike Cynicism, does not require asceticism. It allows good things, provided you are ready to give them up without regret when circumstances change.
 
 After Nero had his mother killed, in 59, he grew tired of guidance. Burrus died in 62, of illness or poison. Seneca tried to retire, pleading age and poor health, and eventually was allowed to, but his successors persuaded Nero that he had joined a conspiracy, and in 65 Nero ordered his death. When his friends wept, Seneca asked what had become of their Stoicism. He embraced his wife. His arms were cut, then his legs, but he bled too slowly; poison failed as well; finally he was carried into a bath whose steam suffocated him.
+
+> **Fact check.** This leaves out the worst charge against Seneca. According to [Tacitus](https://en.wikisource.org/wiki/The_Annals_%28Tacitus%29/Book_14), when Nero's first attempt on his mother failed, he sent for Seneca and Burrus, and it was Seneca who first looked at Burrus as if to ask whether the soldiers should be ordered to kill her. Afterwards Seneca was blamed for writing Nero's letter defending the deed. [Cassius Dio](https://www.gutenberg.org/ebooks/10890), a hostile source, even says that he urged the murder. Tacitus is unsure how much Seneca knew beforehand, and advising Nero was dangerous. But the case that he did not live by his own teaching rests on more than his wealth.
 
 His essay "On the Happy Life", written for his brother Gallio (the Gallio of Acts 18, who refused to try St Paul), explains the pursuit of tranquility. Use reason to drive off whatever excites or frightens you, and there follow unbroken tranquility, freedom, and a boundless, steady joy beside which the pleasures of the flesh are trivial and brief. Elsewhere he tells his friend Lucilius to make it his business to learn how to feel joy, and says one reason he recommends Stoicism to him is that he never wants Lucilius to be without gladness. "Joyful Stoic" is no contradiction in terms. (Not every scholar takes these remarks at face value. Martha Nussbaum points out that Seneca at once adds that the joy he means is stern rather than pleasant. Irvine, in a note, thinks he is only separating joy from elation: someone high on a drug may laugh without feeling joy.)
 
@@ -395,6 +403,8 @@ Like the other Romans he thought the value of tranquility too obvious to prove. 
 
 And he needed it. He was ill, possibly with an ulcer. His wife seems to have been unfaithful; of at least fourteen children only six survived. There were frontier wars he often oversaw in person, the revolt of his own governor Avidius Cassius, insolent subordinates (whom he bore calmly) and citizens who joked about him (whom he left unpunished), plague, famine, an earthquake. No wonder he wrote that living is more like wrestling than dancing. The historian Cassius Dio admired him all the more for it: through it all he preserved both himself and the empire, and never changed. He died on 17 March 180, aged 58, refusing food and drink to hurry his end, and was deeply mourned, by his soldiers above all.
 
+> **Fact check.** The story of Marcus's last days is less certain than it sounds. That he refused food and drink comes from the *Historia Augusta*, a collection of emperors' lives written long afterwards, which [scholars treat with great caution](https://www.livius.org/sources/content/historia-augusta/) because it mixes fact with invention, though less so in the earlier lives. [Cassius Dio](https://www.gutenberg.org/ebooks/10890), whom Irvine quotes in the same passage, says something quite different: that Marcus died not of his illness but through his doctors, who wanted to please his son Commodus. Neither version can be proved.
+
 ## Why there are so few Stoics now
 
 Constantine's conversion made the fortunes of Christianity. Marcus's Stoicism might have done the same for that philosophy, but he never preached it; nobody knew his private journal, originally titled *To Himself*, until he was dead. Some Romans called themselves Stoics to please him, but no wide interest followed. He was the high-water mark.
@@ -426,6 +436,8 @@ This chapter asks how we can want what we already have, instead of always wantin
 2. **To soften them.** Some bad things will happen in spite of every precaution. Seneca says that to foresee a trouble is to rob it of its power, and that misfortune falls hardest on those who expect only good fortune. Epictetus says to remember that everything everywhere is perishable; assume you will always have what you love, and you will be devastated when it is taken.
 3. **To cure insatiability.** This is the most important.
 
+> **Later research.** The second reason, that expecting trouble softens it, did poorly when tested. In [two laboratory experiments and a field study](https://pubmed.ncbi.nlm.nih.gov/19348540/) published in 2009, people who expected bad news felt worse while they waited, and once it came they felt no better than those who had expected good news. The studies dealt with ordinary disappointments, not bereavement (see the note in chapter 12). They also measured expecting something bad, which is not the same as briefly imagining it. The third reason has better support, as the next notes show.
+
 ## The satisfaction treadmill
 
 We are unhappy largely because we are **insatiable**. We work hard for something, get it, lose interest, feel a bit bored, and form a new and grander desire. Psychologists Shane Frederick and George Loewenstein call this **hedonic adaptation**. Lottery winners, the classic example, are exhilarated for a time and then end up about as happy as before, taking the Ferrari and the mansion for granted just as they once took the rusty pickup and the cramped apartment for granted. It happens everywhere:
@@ -433,6 +445,8 @@ We are unhappy largely because we are **insatiable**. We work hard for something
 - **Possessions:** we delight in the wide-screen television or fine handbag, then come to despise it and long for a wider or fancier one.
 - **Careers:** after years of study and slow progress we land the dream job and are delighted; soon we are grumbling about pay, colleagues and a boss who does not see our talent.
 - **Relationships:** after a stormy courtship we marry the person of our dreams, and before long are listing their flaws and daydreaming about someone new.
+
+> **Later research.** Adaptation is real but often incomplete, and lottery winners are no longer a good example of it. A [large Swedish study](https://www.nber.org/papers/w24667) compared big winners with similar players and found that the winners were still more satisfied with their lives over a decade later, with no sign of the effect fading. The gain in day-to-day happiness was much smaller. A [Swiss study](https://pubmed.ncbi.nlm.nih.gov/25419036/) that followed households over time found that the effects of some events, such as marriage and disability, lasted fairly long. So the treadmill is a strong tendency, not a law.
 
 So we live on a **satisfaction treadmill**: we detect an unsatisfied desire, work to fulfil it in the belief that satisfaction will follow, adapt to having it, and end as dissatisfied as we began.
 
@@ -447,9 +461,13 @@ Spend time imagining that you have lost what you value: your partner has left, t
 - **Your own life.** Contemplate your death (see below).
 - **Your possessions and abilities.** Most of us spend idle moments thinking about what we want and lack. Marcus says we would do better to think of what we have and how we would miss it: house, car, clothes, pets, bank balance; the ability to speak, hear, walk, breathe and swallow; and freedom.
 
+> **Later research.** Experiments published just before this book support the idea, at least in the short term. In [four studies](https://pubmed.ncbi.nlm.nih.gov/18954203/) from 2008, people who wrote about how a good event might never have happened felt better than those who wrote about how it did happen. People who wrote about how they might never have met their partner became more satisfied with the relationship than those who wrote about how they met. Others who were asked to predict the result did not expect it. These were single writing exercises that imagined never having had something, which is closest to the "retrospective" form in chapter 12. They do not show that a daily habit works for years.
+
 **The two fathers.** One father takes Epictetus's advice and from time to time reflects that his daughter could die. The other refuses such gloomy thoughts and assumes she will always be there. Which is the better father? The first, who in the morning is glad to find her still in his life and takes every chance to be with her. The second may not look up from his newspaper; there is always tomorrow. And when he does spend time with her, he probably enjoys it less.
 
 **Living each day as if it were your last.** Some take this as a licence for wild living, since there will be no bill to pay. That is not what Seneca means when he advises it (he even says to live as if *this moment* were the last). It is negative visualization applied to your own life. Pause now and then to remember that you will not live forever and that this could be the day. You will then see how wonderful it is to be alive with a day to fill, and will be less likely to waste it. The aim is not to change what you *do* but your state of mind while doing it. Go on planning for tomorrow, but as you plan, remember to appreciate today.
+
+> **Later research.** One [experiment from 2011](https://doi.org/10.1080/17439760.2011.558848) tested something close to this. People assigned at random to reflect on their own death reported more gratitude afterwards than people in a comparison group. It measured feelings straight after the exercise, so whether the effect lasts is unknown.
 
 Most of us, Irvine says, are **living the dream**: the dream we ourselves once had. We have the spouse, children, job or car we once longed for. Because of adaptation, we hardly notice and dream up a grander dream instead.
 
@@ -472,6 +490,8 @@ Sometimes **catastrophe** wakes them. People who survive a tornado, war or serio
 1. You cannot count on one. Many people have the misfortune to live lives free of misfortune, and so joyless.
 2. It may kill you. The passenger who sees an engine on fire may gain sudden insight into what matters, and be dead moments later.
 3. It wears off. Survivors watch sunsets and have heart-to-heart talks for a while; then they are back indoors, ignoring the blazing sky to complain that there is nothing on television.
+
+> **Later research.** There is a fourth fault: people may overestimate how much a catastrophe has changed them. A [2009 study](https://pubmed.ncbi.nlm.nih.gov/19515115/) questioned students twice, two months apart, and picked out the 122 who had been through something traumatic in between. How much they said they had grown generally had little to do with how much their answers had actually changed. Those who felt that they had grown most were, if anything, more distressed than before.
 
 Negative visualization has none of these faults. It is always available, it cannot kill you, and because you can repeat it, its effects last.
 
@@ -576,6 +596,8 @@ But the Stoics were nothing like that. Either they were hypocrites or the argume
 
 Nothing is lost by this. Playing your best is the best way there is to win. Making victory the goal arguably does not raise your chances, and may lower them, because you get flustered when you fall behind, while it greatly raises the chance of being upset. Internalising the goal costs little or nothing and saves a good deal of anguish.
 
+> **Later research.** Research on sport supports this. A [2022 review](https://doi.org/10.1080/1750984X.2022.2116723) combined the results of studies of goal setting. Goals about the process, meaning how you carry out the action, improved performance a great deal. Goals about reaching a certain standard helped moderately, and goals about winning hardly at all. Process goals also raised confidence. A process goal is not quite the same as "do my best", but both are about your own play and not the result. The review covered only 27 studies, too few to say much about effects on mood.
+
 The same applies to more important things:
 
 | Situation | External goal (avoid) | Internal goal (adopt) |
@@ -591,6 +613,8 @@ It matters most in work where **external failure is common**. A novelist must ma
 **Isn't this just a mind game?** The novelist's *real* goal is surely publication. Irvine gives two answers. With enough practice, you may reach the point of not looking past the internal goal, in which case it *is* the real one. And even if it is a mind game, it is a useful one. Fear of failure is psychological, so changing how you think about failure changes the fear. The Stoics were quite willing to use psychological tricks; negative visualization is one.
 
 **A confession.** Irvine found little evidence that the Stoics themselves recommended internalising goals. He credits them with it because it is the obvious step for anyone who wants to attend only to what they control while doing things that may fail. He may be improving Stoicism here, and has no qualms about that.
+
+> **Fact check.** There is better evidence than this suggests. In the third book of Cicero's [On Ends](https://blogs.ubc.ca/phil102/files/2015/09/Cicero-DeFinibus3-selections.pdf), the speaker for the Stoics compares living well to archery. The archer's real end is to do everything he can to aim straight, and actually hitting the mark is only something "to be chosen", not "to be desired". This is very close to an internal goal. The speaker is Cato, Irvine's own example two paragraphs later. Irvine does not mention the passage, so he may have improved Stoicism less than he thought.
 
 It also solves a puzzle. The Stoics valued tranquility, yet felt bound to take part in public life, which plainly threatens it. Cato would have had a quieter life reading in a library instead of opposing Julius Caesar. The explanation is that their goal was to do what they could. Even if their efforts came to nothing, they could rest easy: they had achieved that.
 
@@ -624,6 +648,8 @@ Like most Romans, the Stoics took it that their fate was real. Three goddesses s
 ## The puzzle: why bother racing?
 
 You might expect people who think the race is fixed to refuse to run. Yet the ancients were not fatalistic about the future. Stoics worked hard to affect what would happen. Roman soldiers marched to war and fought bravely though they believed the outcome was decided. So what was their advice to be fatalistic about?
+
+> **Fact check.** The Stoics had their own answer to this puzzle, and it is not the one Irvine gives. Cicero reports it in [On Fate](https://www.informationphilosopher.com/solutions/philosophers/cicero/de_fato_english.html). Critics argued that if you are fated to recover from an illness, there is no point in calling a doctor. Chrysippus replied that calling the doctor may be just as much fated as recovering: the two are fated together, and the one comes about through the other. So the Stoics did think the future was fated. They thought that fate works through what we do, which makes effort worthwhile. Letting go of the past and the present is still sound advice, but as a reading of the ancient texts it is Irvine's own.
 
 ## Two kinds of fatalism
 
@@ -683,6 +709,8 @@ This is not masochism. The discomforts are minor; their point is enjoyment, not 
 2. **It frees you from anxiety now.** Someone used to small discomforts is confident of withstanding large ones, so the prospect does not trouble them; Musonius calls it training in courage. Someone who has never been cold or hungry may dread it, and so is *mentally* uncomfortable even while physically at ease.
 3. **It makes you appreciate what you have.** A warm room is pleasant on a cold day. It is much better if you have been outside for a while. As Diogenes saw, food is best when you are hungry, and drink when you are thirsty.
 
+> **Later research.** The third benefit has some experimental support. In a [2013 study](https://doi.org/10.1177/1948550612473489), people ate a piece of chocolate twice, a week apart. Those told to give up chocolate in between enjoyed the second piece more, and were in a better mood after it, than those who ate as much as they could and those given no instructions. It is one small pleasure over one week, but it is what the Stoics predicted.
+
 The unenlightened hedonist would say that to be comfortable you should avoid discomfort at all costs. Musonius would answer that someone who does so ends up *less* comfortable, because their **comfort zone** is narrow. The one who embraces some discomfort has a wide one, and is at ease where the other suffers. Since nobody can avoid discomfort altogether, the hedonist's plan defeats itself.
 
 ## Why pleasure has a dark side
@@ -704,6 +732,8 @@ So the Stoic sometimes chooses what feels bad (underdressing) and sometimes refu
 This is the hardest technique in the book. It is no fun to take the bus when you have a car, to go out in a winter storm in a light jacket, or to refuse ice cream, not because of a diet but for practice in refusing.
 
 But willpower is like muscle: the more you exercise it, the stronger it gets. Long practice turns people into models of courage and self-control, able to do what others dread and refrain from what others cannot resist. Thoroughly in control of themselves, they are far more likely to reach their goals in life.
+
+> **Later research.** The muscle comparison is weaker than it seemed in 2009. A [2017 review](https://pubmed.ncbi.nlm.nih.gov/28846503/) of 33 studies found that practising self-control improves it only a little, and less still after allowing for the likelihood that unsuccessful studies went unpublished. The effect was larger when supporters of the muscle theory took part in the research. The authors could not say that resisting impulses is what does the work. So refusing ice cream may be worth doing for its own sake, but do not count on it to make you stronger in other ways.
 
 Self-control takes effort, but so does its lack. Musonius tells us to think of all the time and energy people spend on illicit affairs; Seneca notes that the chaste have time to spare and the lecherous never a moment.
 
@@ -864,6 +894,8 @@ Buddhists use the same technique: a man lusting after a woman is told to think o
 
 Irvine grants that this will sound prudish, but thinks they had a point. Ours is an age of sexual indulgence, and many have paid for it with their peace of mind: the young woman now facing single parenthood, the young man whose child-support payments prevent him from following his dreams. It is easy to find people who think more restraint would have made their lives go better, and hard to find any who think less would have. Epicurus, the Stoics' rival, agreed: sex never did a man good, and he is lucky if it did him no harm.
 
+> **Fact check.** People who wish they had shown less restraint are not hard to find. [Three studies](https://pubmed.ncbi.nlm.nih.gov/23179233/) of sexual regret, the largest with more than 24,000 people, found a difference between the sexes. Women more often had stronger regrets about casual sex they had had, and men about chances they had missed. These are averages, and a regret does not prove that the other choice would have been better, but the evidence is not all on one side.
+
 ## Marriage and children
 
 For all that, the Stoics were strong supporters of marriage. Musonius says that the wise will marry and that husband and wife will work hard to make each other happy; in a good marriage two people join in love and try to outdo each other in care. They will have children as well. No religious procession is as beautiful, he says, as children leading their parents by the hand through the city. Few people are happier than one with a loving spouse and devoted children.
@@ -932,6 +964,8 @@ Few people now answer insults with humour or silence. Those who favour political
 
 Epictetus, Irvine argues, would think this counterproductive. Protecting people from insults makes them **hypersensitive**, so that they feel implied insults as well as direct ones, and teaches them that they are **powerless** without the authorities' help. He would instead teach them insult self-defence: how to take out the sting. Epictetus had some standing to say so, being lame and a slave, doubly disadvantaged by today's standards. Yet he rose above insults and found joy despite a bad hand.
 
+> **Later research.** This is an argument, not a finding, and the nearest evidence points both ways. A [2023 review](https://doi.org/10.1177/21677026231186625) of studies of "trigger warnings", one kind of protection, found that they did not make people less upset by the material and made them more anxious beforehand. That fits Irvine's doubts. But the harm he plays down is real: a [2014 review](https://pubmed.ncbi.nlm.nih.gov/24547896/) covering 144,246 people linked feeling discriminated against with worse mental health, more strongly in disadvantaged groups and in children, and the link held in studies that followed people over time. Teaching people to take out the sting and stopping the insults are not alternatives. You can do both.
+
 ## In practice: insults
 
 - When stung, ask in order: is it true? Do they know what they are talking about? Do I respect them? What judgment of mine is doing the hurting?
@@ -957,6 +991,8 @@ Since we live in a world with a great deal to grieve over, Seneca adds, we shoul
 
 The main tool is **negative visualization**. Contemplating the deaths of those we love does two things: it takes off some of the shock, because we have in a sense seen it coming; and it makes us take full advantage of the time we have, so that we are not left with regrets about everything we could have done with and for them.
 
+> **Later research.** Research on families facing a death suggests that being prepared and grieving in advance are different things. A [2021 review](https://pubmed.ncbi.nlm.nih.gov/34303292/) of 35 articles about people caring for a relative with terminal cancer found that those who felt unprepared for the death coped worse afterwards. So did those who had already grieved intensely before it. That fits Irvine's distinction between contemplating and worrying: accept that it will happen, and do not live as though it already has. The studies cannot prove cause, and they are about deaths known to be coming.
+
 ## Curing grief
 
 **Retrospective negative visualization.** It can also put out grief already felt. **Marcia**, after three years, still grieved for her son as on the day she buried him. Instead of dwelling on the happiness she had been robbed of, Seneca tells her, she should think how much worse off she would be had she never had him: be thankful that he lived, rather than mourn that he died. The ordinary (prospective) exercise imagines *losing what you have*; this one imagines *never having had what you lost*. It exchanges regret for thanks.
@@ -967,6 +1003,8 @@ The main tool is **negative visualization**. Contemplating the deaths of those w
 - Your brother, being dead, can no longer grieve, which is a good thing. It is madness for you to go on.
 
 He consoles his own mother, **Helvia**, who was grieving his exile, with a variation: he, being a Stoic, does not grieve over his circumstances, so why should she? (He had read every consolation he could find, and noted that in no other did the author console people who were mourning the author.)
+
+> **Fact check.** Seneca bore his exile less calmly than he told his mother. The [letter to Polybius](https://en.wikisource.org/wiki/Of_Consolation:_To_Polybius), used above as advice on grief, was also written from Corsica. Polybius served the emperor Claudius, who had banished Seneca. The letter praises Claudius lavishly, hopes that his mercy will not pass Seneca over, and ends by apologising that his mind is dulled by his long exile. [Cassius Dio](https://www.gutenberg.org/ebooks/10890) says that he sent from the island a book flattering the emperor's wife and freedmen, and was later so ashamed of it that he erased the passage. His arguments may be good ones all the same, but they did not free him from wanting to go home.
 
 Such arguments will ease some people's grief, at least for a time. In extreme grief they probably will not work, since emotion is ruling the intellect. Even then they may help by showing the person how far the intellect has given way, and so prompting them to restore it.
 
@@ -1001,6 +1039,8 @@ Seneca calls anger brief insanity, and says no plague has cost humanity more: pe
 
 Some say it motivates us. Seneca agrees that people sometimes benefit from being angry, but people sometimes benefit from a shipwreck too, and no one tries to be shipwrecked. The trouble is that once turned on, anger **cannot be turned off**, and the later harm will on average outweigh the early good. Reason should not recruit help that it cannot control.
 
+> **Later research.** Anger may be more useful than Seneca allowed. In [experiments published in 2023](https://pubmed.ncbi.nlm.nih.gov/37902707/), people made angry solved more hard puzzles and did better at a challenging video game than people in a neutral mood. Angrier people were also more likely to make the effort to vote. The same research shows the price: angry people cheated more to win prizes. So Seneca was wrong if he meant that anger never helps, and right that it is an unreliable helper. The studies looked at brief anger over small tasks, not at what it does to a life.
+
 What of a man who sees his father killed and his mother raped? Should he stand by? No: he should punish the wrongdoer and protect his parents, but as calmly as he can, and he will probably do it better for being calm. Correct wrongdoers, gently or roughly, by warning or by force, but not in anger. Punishment is **not retribution** but a deterrent, meant to keep the person from doing it again.
 
 There is one concession. Some people cannot be reached by reason. With such shallow people it makes no sense to *be* angry, which would only ruin your day, but it may make sense to **feign anger**. They mend their ways and your tranquility is scarcely touched. Seneca rejects real anger to motivate yourself, but allows pretend anger to motivate others.
@@ -1018,6 +1058,8 @@ There is one concession. Some people cannot be reached by reason. With such shal
 - **Remember that you anger others.** We are bad people living among bad people, says Seneca, and the only thing that can bring us peace is to agree to go easy on one another.
 - **Turn every sign of anger into its opposite.** Relax your face, soften your voice, slow your walk. Your inner state will come to match the outer one. Buddhists do something similar with thoughts: they replace an unwholesome thought by its opposite (anger by love), on the theory that two opposite thoughts cannot be in one mind at the same time.
 - **If you lash out, apologise.** It repairs the social damage almost at once, calms you, keeps you from brooding on what made you angry, and, by admitting the mistake, makes you less likely to repeat it.
+
+> **Later research.** Calming the body is well supported. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38518585/) of 154 studies found that activities which calm the body, such as slow breathing, relaxation and meditation, clearly reduced anger. Activities that stir it up, such as hitting a bag or going for a run, did not reduce it overall. Changing your face may help too: a [2022 experiment](https://pubmed.ncbi.nlm.nih.gov/36266452/) with nearly 3,900 people in 19 countries found that putting on a smile could start or strengthen a feeling of happiness. It tested happiness, not anger.
 
 ## People who are always angry
 
@@ -1096,6 +1138,8 @@ Most of us seek wealth, Irvine suggests, because we seek **fame** in the broad s
 - **Seneca** asks whether it is not madness to want so much when our bodies hold so little, and folly to think that it is the amount of money, not the state of mind, that matters.
 - **Musonius** says that wealth does not save us from sorrow or console our old age; it buys luxuries and pleasures but never contentment. Look at all the miserable rich.
 - **Epictetus** thinks it better to die of hunger free of fear than to live upset amid plenty; and that *not needing wealth is worth more than wealth*.
+
+> **Later research.** Money matters more to happiness than Musonius says, though not without limit for everyone. In a [2023 paper](https://pubmed.ncbi.nlm.nih.gov/36857342/), researchers who had disagreed about this studied the question together. On average, happiness rose steadily with income. Only among the least happy people did it stop rising beyond a certain point, which suggests that there is misery money cannot relieve. Each further rise takes a larger sum than the one before, and a link between income and happiness does not prove that chasing money is wise. But "never contentment" goes too far.
 
 It may be worse than useless. Musonius once gave money to a man posing as a philosopher. Told that he was a fraud and a vicious person, Musonius let him keep it. If he really was that bad, he said with a smile, he deserved the money.
 
@@ -1186,6 +1230,8 @@ And exile has **improved** people. It put an end to luxurious living, and so men
 
 Government banishment is not a danger now. But, if present trends continue, we run a considerable risk of being exiled **by our children, to a nursing home**. If we allow it, this will wreck our tranquility and fill our last precious days with complaint. That leads to the next chapter.
 
+> **Later research.** The risk is considerable, but the stay is often short. An [American study from 2017](https://pubmed.ncbi.nlm.nih.gov/28847934/) estimated that 56 per cent of people aged 57 to 61 will spend at least one night in a nursing home at some time in their lives. That was higher than earlier estimates, partly because brief stays had become more common. So for many people it will be a visit, not a banishment.
+
 ## In practice: an unwanted move
 
 - Faced with a move, a transfer or a lost home, list what comes with you: character, skills, mind, true friends.
@@ -1234,6 +1280,8 @@ The Stoics thought the opposite. Contemplating death helps us enjoy life (see [[
 
 It is for most people the hardest time of life, and teaching us to meet difficulties without losing tranquility is what Stoicism is for. Old people also know better what tranquility is worth, and how few ever attain it.
 
+> **Later research.** Old age is harder on the body, but usually not on the mood. A [study](https://pubmed.ncbi.nlm.nih.gov/20973600/) published in 2011 asked adults of all ages how they felt at random moments of the day for a week, and repeated this five and ten years later. As people aged, their feelings became more positive overall and steadier, and differences in health did not explain it away. This supports Seneca's view that old age is full of pleasure more than the gloomy picture of the nursing home. It is an average, and very old or seriously ill people may fare worse.
+
 Musonius therefore advises starting **young**, as the best preparation. Someone so trained will not complain of lost youth, weakness, illness or neglectful relatives, having an antidote in their own intelligence and education. But you can take it up **late**. Age may stop you from boxing or solving differential equations, but rarely from practising Stoicism. The old and feeble can read the Stoics, practise negative visualization, refuse to worry about what they cannot control and, perhaps most important, be fatalistic about their past instead of spending their last years wishing it had been different.
 
 ## In practice: growing old
@@ -1252,6 +1300,8 @@ This chapter asks why we fear death, whether the Stoics were obsessed with it, a
 ## Why people fear dying
 
 What makes old age miserable, says Musonius, is usually not frailty or sickness but the prospect of death. Some fear what may come after. Many more fear that they have lived without getting what was truly valuable, and that death will end their chance.
+
+> **Fact check.** Fear of death is mostly a worry of the young. In [two American studies](https://pubmed.ncbi.nlm.nih.gov/17726829/) published in 2007, it was highest among people in their twenties and fell clearly with age, apart from a second rise among women in their fifties. The studies compared people of different ages at one time and did not follow the same people as they grew older. Still, for most old people the prospect of death does not seem to be the main trouble.
 
 So having a coherent philosophy of life, of any kind, makes death more acceptable. You know what is worth attaining, you have spent time trying to attain it, and so have probably attained it as far as you could. When the time comes, you do not feel cheated.
 
@@ -1361,7 +1411,11 @@ In the twentieth century it was neglected. Martha Nussbaum says that twentieth-c
 
 **The objection.** Granted, the Stoics had insights: that what hurts in an insult is our interpretation, and that negative visualization counters insatiability. But psychology has since become a science, and one of its main findings is that conquering emotions is *dangerous*. We should be in touch with them, contemplate and vent them, and take the negative ones to a counsellor. Someone grieving should cry, talk, probably see a grief counsellor and **work through** it. Suppressing it may spare pain now but sets you up for a crippling **delayed grief** later. This view is now so general that authorities send in teams of counsellors after every disaster, as after the Oklahoma City bombing in 1995 (168 killed) and the Columbine shootings in 1999. Contrast **Aberfan**, in South Wales, where in 1966 a slide of coal waste buried a school and killed 116 children. The parents were left to cope alone, mostly with a stiff upper lip, which no therapist by 2000 would have recommended.
 
+> **Fact check.** This leaves out the branch of psychology that agrees with the Stoics. Cognitive behavioural therapy, a leading talking therapy, grew partly out of them. Its founders, Albert Ellis and Aaron Beck, [both credited the Stoics](https://link.springer.com/article/10.1007/s44202-024-00121-w), and Ellis built his method on Epictetus's remark that people are disturbed not by things but by their views of them. It does not tell people to vent. It teaches them to examine the thoughts behind a feeling, as the Stoics did. So the quarrel in this chapter is with one kind of counselling, not with modern psychology as a whole.
+
 **Irvine's reply, part one: the Stoics do not bottle up emotions.** They *prevent* negative emotions and *overcome* them when prevention fails; if you have done that, nothing remains to be bottled. A grieving Stoic does not pretend or choke back tears. After the natural first grief, they reason away the rest: would she have wanted this? She would have wanted me to be happy, and I honour her best by getting on with life. Since we are only human, *some* grief, fear, anxiety, anger, hatred, humiliation and envy are inevitable. The aim was to **minimise** them, not eliminate them.
+
+> **Later research.** The difference between bottling up a feeling and changing the thought behind it is well supported. A [2012 review](https://pubmed.ncbi.nlm.nih.gov/22582737/) of 306 experimental comparisons found that trying not to feel an emotion did not work, and nor did trying not to think about what caused it, though hiding the outward signs did have some effect. Looking at the situation differently helped, and so did taking another point of view, by a small to medium amount. These were mostly short experiments, not studies of deep grief.
 
 **Part two: the consensus about working through emotions is doubtful.** People are less brittle and more resilient than therapists suppose:
 
@@ -1372,9 +1426,17 @@ In the twentieth century it was neglected. Martha Nussbaum says that twentieth-c
 | **Parents of babies who died of Sudden Infant Death Syndrome** | Those who consciously worked through the loss, as grief therapy advises, were in *more* distress after three weeks than those who did not, and still worse off after eighteen months |
 | **Similar research** on Holocaust survivors, abused young women and the partners of men who died of AIDS | Similar results |
 
+> **Fact check.** The Aberfan entry is too cheerful. Irvine took it from a book criticising therapy. A [study published in 2003](https://pubmed.ncbi.nlm.nih.gov/12777345/), six years before this one, traced 41 people who had survived the disaster as children. Nearly half (46 per cent) had had post-traumatic stress disorder at some time since, against 20 per cent of a comparison group of similar age and background, and 29 per cent still had it 33 years later. They were not significantly more prone to depression, anxiety, or misuse of alcohol or drugs. The study was of the surviving children, not the bereaved parents, so it does not directly test the claim about the parents. But it does not suggest that the village was better off without help.
+
+> **Fact check.** The entry on Sudden Infant Death does not show what it is said to show. The parents were not tested on whether they had followed grief therapy. The [researchers' own account](https://bpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/0/590/files/2024/01/Wortman-Silver-Myths-revisited-2001-ee54cfc58be816e8.pdf) says that they counted things such as searching for a reason for the death, thinking of ways it could have been avoided and being preoccupied with it. Parents who did more of this at three weeks were more distressed at eighteen months. A critic replied that this was brooding, not working through. In [another analysis](https://pubmed.ncbi.nlm.nih.gov/8229652/) of parents in the same project, thinking the loss through was one of the routes by which religious parents came to feel better. What the findings warn against is going round in circles, not grieving or getting help.
+
 Irvine concludes that **forced grieving** can delay natural healing, like picking at a scab.
 
+> **Later research.** On routine counselling he is largely right. On help for people who are stuck, he says too little. A [review of 61 studies](https://pubmed.ncbi.nlm.nih.gov/18729566/) from 2008 found that offering therapy to bereaved people in general had a small effect that did not last, perhaps because the others recovered too. For people having serious difficulty, it worked about as well as therapy does for other problems. For survivors of disasters, a [2002 review](https://pubmed.ncbi.nlm.nih.gov/12076399/) found that a single session of going over the event did not prevent post-traumatic stress, and said that making it compulsory should stop. If grief stays intense month after month, get help.
+
 **And delayed grief?** Experts agree that it is real; Irvine thinks them wrong. The idea seems to come from a 1937 paper by the psychiatrist Helene Deutsch, "The Absence of Grief", which did not test it. Those who later looked for it found that it was quite rare. Psychiatrist Sally Satel and philosopher Christina Hoff Sommers argue that reticence and suppressing feelings can be healthy; that for many temperaments, dwelling on one's feelings and disclosing them is depressing; that people differ widely, some benefiting from therapy but most not; and that counsellors have greatly overdone it.
+
+> **Later research.** Irvine is on firm ground here. A [study](https://doi.org/10.1177/0002764201044005007) that followed bereaved people for five years found no convincing case of delayed grief, and no sign that those who dwelt less on the loss paid for it later. But grief that never eases is another matter. It is now an official diagnosis, [prolonged grief disorder](https://pubmed.ncbi.nlm.nih.gov/36748103/), though some experts worry about treating normal grief as an illness. There is treatment for it: in a [2005 trial](https://pubmed.ncbi.nlm.nih.gov/15928281/), a therapy designed for such grief helped 51 per cent of patients, against 28 per cent for a standard one.
 
 So Stoic advice is old-fashioned but good. Seneca says that we are only as wretched as we persuade ourselves we are. Stop saying that nobody has ever suffered as you have. What is the point of being unhappy now because you were unhappy once?
 
@@ -1467,6 +1529,8 @@ So what the Stoics said of Zeus can be said of evolution: it made us liable to s
 - **Insatiability.** Use reason not to get more of everything but to want what you have, by negative visualization.
 - **Anxiety.** Those who sat enjoying the sunset, ignoring the growl in the trees, did not live long. There are few growls now, but we worry still. Use reason to identify what you cannot control, and stop worrying about it.
 
+> **Later research.** The claim that people of low status often have more children no longer holds everywhere. A [Swedish study](https://www.su.se/english/research/research-news/articles/2022-12-01-swedes-with-high-incomes-have-more-children) published in 2022 looked at people's incomes over most of their adult lives. Among men, the higher the income, the more children they had, and men with very low incomes often had none, a pattern that had grown stronger over time. Among women, the poorer had more children in the older generations but not in the younger ones. The researchers say that this differs from what has been found in many other rich countries, so Irvine's statement is true of some places and not others. The advice not to be ruled by insults does not depend on it.
+
 To the question "why practise Stoicism?", Irvine's answer, then, mentions neither Zeus nor a purpose. Living by our evolutionary programming can make us miserable; by misusing reason we can override it; and the Stoics, though they knew nothing of evolution, found techniques for doing so.
 
 ## The aspirin analogy
@@ -1480,6 +1544,8 @@ Consider aspirin. The ancient Egyptians used willow bark, which contains the sam
 If better science means better medicines, why not go to the doctor for a tranquilliser? Resorting to Stoicism now might look like going to a witch doctor about an ulcer.
 
 Irvine compares it to obesity. One can change one's lifestyle or take a drug or have an operation. Nearly all doctors recommend lifestyle first, since surgery is dangerous and drugs have side effects, while exercise is safe and its benefits spill over into energy and self-esteem. Stoicism is likewise **safer** (ask anyone addicted to Xanax), and its benefits **spill over**. It gives confidence that you can cope with whatever life brings, whereas people on Xanax know what a mess they would be without it. And it makes you appreciate your life and may bring you joy, which a pill is unlikely to do.
+
+> **Later research.** Medical advice on obesity has changed, so the comparison no longer works. In 2025 the [American College of Cardiology](https://www.acc.org/About-ACC/Press-Releases/2025/06/20/14/11/American-College-of-Cardiology-Issues-Guidance-on-Weight-Management-Drugs) said that patients should not have to "try and fail" at changing their lifestyle before being offered the newer weight-loss drugs, which should be given together with help on diet and exercise. The [World Health Organization](https://www.who.int/news/item/01-12-2025-who-issues-global-guideline-on-the-use-of-glp-1-medicines-in-treating-obesity) issued its first guideline on these drugs in the same year, with cautious support. The point about Stoicism and tranquillisers can stand without the comparison. If you take Xanax, do not stop or cut down [without talking to your doctor](https://medlineplus.gov/druginfo/meds/a684001.html), who will probably reduce the dose gradually.
 
 ## Has he the right to change it?
 
@@ -1618,6 +1684,8 @@ Not perfectly, but he is substantially more tranquil:
 - **Anxiety:** less, about disasters and about death (though the real test will come with his last breath).
 - **Dissatisfaction:** far less. He appreciates what he has. Whether he has come to cling to it without noticing, and would be devastated to lose it, he cannot know until he is tested.
 - The negative emotions are tamed, not gone, and probably never will be.
+
+> **Later research.** Irvine could offer only his own experience. A few small trials now exist, and they are encouraging but thin. In a [2021 trial](https://link.springer.com/article/10.1007/s10608-020-10183-4), 45 people who worried a lot were assigned at random to different kinds of training, and eight sessions of Stoic exercises reduced brooding and raised confidence. In a [2026 trial](https://doi.org/10.31234/osf.io/egra2) with 98 students, not yet peer reviewed, eight days of Stoic training made them less afraid of being judged than reading fiction did. It did not improve resilience or brooding, and their hearts beat faster, not slower, in a stressful test taken just after a negative visualization. Volunteers in the yearly online [Stoic Week](https://modernstoicism.com/wp-content/uploads/2022/01/Stoic-Week-2021-Results-Tim-LeBon-1-1.pdf) also report feeling better at the end of it, but they chose to take part, and the report compares them only with themselves. Nobody has yet shown what years of practice do.
 
 And then there is **joy**. The kind the Stoics cared about is *objectless*: enjoyment not of any particular thing but of **all this**, of getting to take part in life at all, a sense that all this need not have been possible and yet, magnificently, is. He does not have it constantly, far from it, still less the sage's joy of knowing that nothing can disturb his joy. But he has sudden outbursts of delight. At first he was not sure, as a sober adult, whether to keep them at arm's length. Then he saw how foolish it would be to do anything but embrace them.
 
