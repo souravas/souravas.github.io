@@ -7,7 +7,7 @@ summary: Spend less than you earn, avoid debt, put the surplus in one low-cost s
 
 # The book in brief
 
-*JL Collins, The Simple Path to Wealth: Your Road Map to Financial Independence and a Rich, Free Life (2016). A chapter-by-chapter summary of the whole first edition, from the Foreword to the last chapter. Everything in it is from the book, apart from two short additions marked as such, on Treasury terms (Chapter 12) and on a later change in the law (Chapter 20). Its accounts, tax rules, fund fees and limits are American and date from 2016, so look up current ones before acting.*
+*JL Collins, The Simple Path to Wealth: Your Road Map to Financial Independence and a Rich, Free Life (2016). A chapter-by-chapter summary of the whole first edition, from the Foreword to the last chapter. Everything in it is from the book, except two short additions marked as such, on Treasury terms (Chapter 12) and on a later change in the law (Chapter 20), and the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1, 7, 8, 9, 12, 15, 16, 17, 19, 20, 23, 29, 31 and 32. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim. Its accounts, tax rules, fund fees and limits are American and date from 2016, so look up current ones before acting.*
 
 Most people know that money matters and would rather not think about it. That is reasonable, says Collins, but it leaves them open to an industry that makes investing look complicated because complication pays. This book began as letters to his daughter, who told him that she did not want to spend her life thinking about money. It sets out to give someone like her everything she needs in the fewest and simplest steps.
 
@@ -345,6 +345,8 @@ He would avoid three popular alternatives:
 - **Consolidating the loans, even at a lower rate.** You are going to pay these off fast, after which the rate is zero. That is the goal, not getting from 18 per cent to 12. Put your time and attention into paying.
 - **Starting with the smallest debts for the psychological lift.** He knows that a popular method is built on this, and if it keeps you going, fine. But he does not like such crutches. It is better to adjust your attitude to the numbers than to adjust the strategy to your comfort.
 
+> **Fact check.** The smallest-debt method has better evidence behind it than Collins allows. A [2012 study](https://doi.org/10.1509/jmr.11.0272) used the records of a debt settlement firm to see who got out of debt. Closing accounts predicted success, whatever their size, while the amount of money in the closed accounts did not. Paying the highest rate first still costs the least, so his order is right for anyone who will stick to it. If you have given up before, the small wins may be worth the extra interest.
+
 ## Why the effort is worth it
 
 It will not be easy. You will need a dramatic change in how you live and spend, and the discipline to keep it up for months or perhaps years. But there is excellent news. By the time the debt is gone you will be used to living on less and to sending the difference somewhere useful, which is exactly the machine that builds financial independence. All you have to change is the destination. Instead of the satisfaction of seeing debt shrink, you get the joy of seeing wealth grow.
@@ -374,6 +376,8 @@ The loans also removed the option of living cheaply. His ramshackle house has be
 Worst of all, the cost has changed what higher education is for. It used to be the pursuit of learning and culture, and now it is job training to justify the price. Even when that works, it ties young people to a job long after they have stopped liking it, in years they should spend exploring.
 
 Student loans have one further feature that no other debt shares: **you can never walk away from them**. They survive bankruptcy and follow you to the grave, and your wages and even your Social Security can be seized to pay them, which explains why banks are so keen to lend. He believes firmly that debts taken on freely should be repaid. But he doubts that it is ethical to urge this one, almost as a matter of course, on people of 17 and 18 who know little about money. He calls the result a generation of indentured servants.
+
+> **Fact check.** Student loans are much harder to escape than other debts, but "never" is too strong. [Bankruptcy law](https://www.law.cornell.edu/uscode/text/11/523) lets a court cancel them when repaying would be an "undue hardship", which is a hard test to meet. Nor do federal loans follow you to the grave: under the [rules for Direct Loans](https://www.law.cornell.edu/cfr/text/34/685.212), the government cancels the debt when the borrower dies.
 
 ## In practice
 
@@ -695,6 +699,8 @@ Shares are not bits of paper to be traded. They are parts of companies full of p
 
 So we have a tool that keeps climbing. Many people still lose money with it, and the next two chapters explain why.
 
+> **Later research.** This rests on the American record, and investors in other rich countries have not always been so lucky. A [2022 study](https://corpgov.law.harvard.edu/2021/12/13/stocks-for-the-long-run-evidence-from-a-broad-sample-of-developed-markets) gathered about 2,700 years of returns from 39 developed countries, including the periods of war and closed exchanges that are often left out. It put the chance that a 30-year investor in one country's stocks ends up behind inflation at about 12 per cent. Holding on for decades is still a good bet, as the other 88 per cent shows. It is not a certainty, and "always" describes one country's past.
+
 ## In practice
 
 - Know what you own: a broad index fund is a share in thousands of competing businesses, not a number on a screen.
@@ -732,6 +738,8 @@ The evidence against choosing among them is heavy:
 | Barras, Scaillet and Wermers, *Journal of Finance*, February 2010 | 2,076 active US stock funds, 1976 to 2006 | 0.6% showed any skill at beating the index, statistically no different from none |
 | Brad Barber (UC Davis) and Terrance Odean (UC Berkeley) | Active traders | About 1% beat the market, and the more often they traded, the worse they did |
 
+> **Fact check.** Two rows of this table claim more than the studies do. Barras and his colleagues [found](https://doi.org/10.1111/j.1540-6261.2009.01527.x) that about 75 per cent of funds had just enough skill to cover their fees, and that a fair number did better than that before 1996. Hardly any did by 2006, which is where the 0.6 per cent comes from. A [2019 paper](https://doi.org/10.1111/jofi.12784) argued that their method is too cautious and misses many funds whose results, good or bad, are not just luck. The 1 per cent seems to come from a [study of day traders in Taiwan](https://ideas.repec.org/a/eee/finmar/v18y2014icp1-24.html), of whom under 1 per cent could reliably profit after fees, so it does not describe active investors in general. The case for index funds does not depend on either figure: the fees and the long-term results (see the note in Chapter 23) are enough.
+
 So 82 per cent of the funds in the first study failed to beat an index that nobody manages, and all of them charged high fees for trying. We can see which 18 per cent won, looking back. Nobody can say which will win next. Every prospectus says that past results do not guarantee future performance, which Collins calls both the most ignored sentence in the document and the most accurate.
 
 How, then, can so many companies advertise that most of their funds have beaten the market? There are two tricks:
@@ -767,6 +775,8 @@ All this confidence has to face 1929. If a crash like that could happen again, d
 ## What happened in 1929
 
 The Great Crash began the Great Depression. In about two years stocks fell from 391 to 41 on the Dow, a loss of 90 per cent. Anyone unlucky enough to have invested everything at the peak would not have recovered fully until the mid-1950s, 26 years later.
+
+> **Fact check.** The 26 years count share prices alone and leave out dividends, which were large at the time. In [Robert Shiller's market data](http://www.econ.yale.edu/~shiller/data.htm), which follow a broad index, prices got back to their September 1929 level in September 1954. With dividends reinvested, the same investor was level by January 1945, after a little over 15 years. Because prices in the shops had fallen too, their buying power was briefly back by late 1936, although it slipped again and did not recover for good until 1949. It was still a dreadful wait, but this helps Collins's case that the crash could be survived.
 
 People who had bought **on margin**, with money borrowed from their brokers, as was far too common then, were wiped out completely. Fortunes went overnight. **Never buy stocks on margin.**
 
@@ -896,6 +906,8 @@ What are bonds, and why own any? Collins explains them in ten stages and invites
 ## Stages 1 and 2: what bonds do and what they are
 
 **Stage 1.** Deflation (falling prices) and inflation (rising prices) are the two big risks to your money. Stocks protect against inflation, and bonds against deflation. Bonds are also usually less volatile than stocks, so they smooth the ride, and they pay interest, which gives you an income. Some of that interest is tax-free. Interest on **municipal bonds** is exempt from federal income tax and from income tax in the state that issues them, and interest on US Treasury bonds is exempt from state and local tax.
+
+> **Later research.** In 2022 bonds failed to smooth the ride. Inflation and interest rates jumped together, and Vanguard's [total bond fund](https://institutional.vanguard.com/iippdf/pdfs/FS584R.pdf) lost 13.2 per cent in the same year that its [total stock fund](https://institutional.vanguard.com/iippdf/pdfs/FS585R.pdf) lost 19.5. Over the ten years to 2025 the bond fund returned only about 2 per cent a year. This fits what the chapter says about inflation being the great danger to bonds. It also shows that bonds cushion some kinds of crash and not others.
 
 **Stage 2.** When you buy stock, you buy part of a company. When you buy a **bond**, you lend money to a company or a government body. In deflation, the money you get back buys more than it did when you lent it, which helps to make up for what deflation does to your other assets. In inflation it buys less, so then you are better off owning things that rise with prices, such as stocks.
 
@@ -1109,6 +1121,8 @@ He first repeats his case against owning everything. Many advisers, frightened b
 
 **To own something that moves differently.** If foreign markets rise while the US falls, holding both should smooth the ride, and moving money between them could add to returns. But as the world's economies knit together, their markets move more and more alike. Political events will always make exceptions, but the benefit is fading.
 
+> **Later research.** The evidence since then is split. A [study of 38 developed countries](https://www.aeaweb.org/conference/2025/program/paper/EFddaa8b) supports Collins on holding only stocks, even in retirement, but not on staying at home: its best lifetime mix was 33 per cent domestic stocks and 67 per cent foreign. Its investors did better spreading their money with foreign stocks than with bonds. [One critic replies](https://www.morningstar.com/stocks/should-long-term-investors-be-100-equities) that it plays down how hard people find it to sit through the falls. In practice the American fund has won since the book came out, with about 14 per cent a year from 2016 to 2025 against 8.5 for Vanguard's [international fund](https://institutional.vanguard.com/iippdf/pdfs/FS569R.pdf), although the foreign one was well ahead in 2025.
+
 ## If you want them anyway
 
 Your view of the world may differ, and he does not strongly object. He suggests three Vanguard funds, with their costs at the time:
@@ -1162,6 +1176,8 @@ TRFs are an excellent choice for many people, perhaps for most, and will beat th
 2. Every TRF holds international stocks, which he does not think you need beyond what VTSAX gives you ([[#15. International Funds|Chapter 15]]).
 3. With separate funds he can keep bonds in his tax-advantaged accounts, where their interest is sheltered. TRFs, too, are best held in such accounts.
 
+> **Later research.** Advice to keep these funds in a tax-advantaged account turned out to matter a great deal. In December 2020 Vanguard let smaller employer plans into the cheaper version of its target funds. So many moved that the ordinary version had to sell holdings that had risen in value, and hundreds of thousands of people who held it in taxable accounts got unexpected tax bills. In 2025 Vanguard [agreed to pay $106 million](https://ag.ny.gov/press-release/2025/attorney-general-james-secures-106-million-vanguard-failing-notify-investors) for not having warned them.
+
 ## Where to find them
 
 TRFs have become popular in the retirement plans that employers offer, the 401(k) and 403(b), on the sound reasoning that most people have little interest in investing. They give a balanced answer in one decision, and inside such a plan the interest and dividends are not taxed as they come in. Tax is due when you withdraw the money, except from Roth accounts.
@@ -1193,6 +1209,8 @@ VTSAX and VBTLX are the Admiral Shares versions of Vanguard's total stock and to
 | Institutional | VITSX | 0.04% | $5 million | Employer plans |
 
 An **ETF (exchange-traded fund)** is bought and sold like a share. VTI is as cheap to hold as the Admiral Shares, so some people prefer it to the Investor Shares. But trading an ETF often involves commissions or **spreads** (the gap between the buying and selling price), which can cancel out the saving unless you can trade for free.
+
+> **Later research.** The way in is now easier and cheaper. In December 2026 [VTSAX](https://investor.vanguard.com/investment-products/mutual-funds/profile/vtsax) charged 0.04 per cent and needed $3,000 to open, not $10,000. The world fund has an [Admiral version, VTWAX](https://investor.vanguard.com/investment-products/mutual-funds/profile/vtwax), at 0.09 per cent, about a third of the cost that kept Collins from recommending it. Vanguard is also no longer always the cheapest: Fidelity has a [total market fund with no fee at all](https://www.kiplinger.com/investing/etfs/the-best-zero-fee-mutual-funds-and-etfs-for-frugal-investors), though only its own customers can buy it.
 
 Use whichever version you can get and suits you. The important thing is that you own the total stock market portfolio. VBTLX has similar versions.
 
@@ -1321,6 +1339,8 @@ The types differ like this:
 
 (The Roth 401(k) was fairly new and not yet widely offered.)
 
+> **Later research.** One line of this table has changed: a Roth 401(k) [no longer has compulsory withdrawals](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs) while its owner is alive, so it now matches the Roth IRA. For the other accounts they start at 73, not 70½. The limits have risen too. [For 2027](https://content.govdelivery.com/accounts/USIRS/bulletins/4328e49) you can put $25,500 in a 401(k)-type plan, plus $8,500 from the age of 50, and $7,500 in an IRA, plus $1,100.
+
 ## The Thrift Savings Plan
 
 The **TSP** is for federal employees, including the armed forces. Think of it as a better 401(k), with a short list of index funds at extremely low cost. Between 1999 and the time of writing, the expense ratio ranged from 0.015 per cent (2007) to 0.102 per cent (2003), often below even Vanguard's. The five basic funds are:
@@ -1356,6 +1376,8 @@ The Roth seems to break the rule that tax is only postponed. The catch is that y
 - For a Roth you need, by his sum, $6,250: $5,000 to contribute and $1,250 for the tax. That $1,250 is gone for ever, along with everything it might have earned.
 
 If you choose the deductible IRA, you can invest that $1,250 instead. After 25 per cent tax it is $937.50. At 11.9 per cent, $937.50 a year for 30 years comes to **$221,909**. But if you would just spend the tax you saved, you lose that advantage, and the Roth is the better choice.
+
+> **Fact check.** This sum leaves out the tax due when the deductible IRA is spent, and with it the answer turns round. At the book's own 11.9 per cent, $5,000 a year for 30 years grows to about $1,183,500 in either account. The Roth owner keeps all of it. The deductible IRA owner pays 25 per cent on the way out and keeps about $887,600, and adding the $221,909 brings that to $1,109,500, some $74,000 less than the Roth. So if you fill the account to its limit and your tax rate stays the same, the Roth wins. The deductible IRA comes out ahead only if your rate will be clearly lower when you withdraw (under about 19 per cent on these figures), which is often true for people who save hard and stop work early, so the book's order can still be right for them.
 
 Paying the tax and being done with it is very satisfying emotionally, but may not be the best strategy.
 
@@ -1429,6 +1451,8 @@ At 90 the RMD of $154,719 reaches the 28 per cent bracket by itself, before any 
 This does not mean paying 28 per cent on the whole sum, a point that confuses many people. **Each rate applies only to the income inside its own band.** Someone one dollar over the line for the 33 per cent bracket pays 33 per cent on that one dollar. But it helps to picture the RMD sitting on top of all your other income, and so taxed at your highest rates. If you already have $75,300 of other income, every dollar of the RMD is taxed at 25 per cent or more.
 
 Deductions and exemptions come off first. In 2016 a couple had a **standard deduction** of $12,600 and **personal exemptions** of $4,050 each, $8,100 together. So they did not reach the 25 per cent bracket until their income passed **$96,000** ($75,300 + $12,600 + $8,100).
+
+> **Later research.** These brackets ended with 2017, and the present ones are lower. The 15 per cent band is now 12, the 25 per cent band is 22, and the personal exemption has gone, replaced by a much bigger standard deduction. [For 2027](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts) a couple can deduct $33,200 and stay in the 12 per cent band up to $104,050 of taxable income, so the book's $96,000 has become about $137,250. Compulsory withdrawals now [start at 73](https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs), and the penalty for missing one is 25 per cent, or 10 if you put it right within two years. The plan of moving money in low-income years works as before, with more room and more years to do it in.
 
 ## Using the window before 70½
 
@@ -1598,6 +1622,8 @@ By advisers he means anyone who makes a living by managing your money: money man
 3. **They are drawn to whatever pays the most**, and their firms often insist on it. Such investments are expensive to buy and own, and so are, by definition, poor ones.
 4. **Access to people's life savings attracts con men and thieves.**
 
+> **Later research.** Much bad advice seems to be sincere. A [study of Canadian advisers and their clients](https://doi.org/10.1111/jofi.12995) looked at how the advisers invested their own money. They did just what they told clients to do: traded often, chased past winners and bought expensive active funds, with much the same poor results. They carried on after leaving the business. So an adviser who is honest, and even one who "eats his own cooking", may still cost you a lot. That makes Collins's second problem a bigger one than his first.
+
 ## Way 1: commissions
 
 The adviser is paid whenever you buy or sell. In the fund world a commission is called a **load**. Vanguard charges none. American Funds, among others, typically charged about 5.75 per cent, which goes straight to the adviser. Of $10,000, only $9,425 is invested and $575 is his. Which fund do you suppose he will recommend?
@@ -1637,6 +1663,8 @@ You lose the 2 per cent each year and also everything that money would have earn
 ## Choose investments, not advisers
 
 How do you pick a good adviser, then? Collins has no idea. It is probably even harder than picking winning stocks or funds. Advisers are only as good as what they recommend, which is mostly active funds, and about 20 per cent of those beat the index in any given year, but under 1 per cent do over 30 years. That is noise, and it is what your highly paid adviser is selling.
+
+> **Fact check.** Beating the index for one year is commoner than this, and beating it for 20 is as rare as Collins says. In S&P's [yearly count](https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-year-end-2025.pdf), an average of about 37 per cent of American stock funds beat their index in a year from 2001 to 2025, and the figure swung between 13 and 59 per cent. Over the 20 years to 2025 only 5 per cent did. That is why a good year or two tells you so little about a fund.
 
 A beginner has two choices: learn to pick an adviser, or learn to pick investments. Both take time and effort, but the second is easier and cheaper and gives better results. The irony is that the simple way both costs less and earns more. And no adviser will ever care about your money as much as you do.
 
@@ -1850,6 +1878,8 @@ What usually gets left out is how often the portfolio grew to spectacular size. 
 
 Recent starting years have not had their 30 years yet. Collins guesses that 2007 and early 2008, just before the collapse, may turn out to be two more failures, and people who began then should cut back. Anyone who started at the bottom, in March 2009, is probably very safe.
 
+> **Later research.** The 2007 retirees have done much better than Collins feared. Worked out for this note from [Robert Shiller's data](http://www.econ.yale.edu/~shiller/data.htm), someone who stopped in October 2007 with half in stocks and half in ten-year Treasury bonds, and took 4 per cent raised with inflation, still had about as much buying power in September 2026 as at the start. The long rise in stocks after 2009 rescued them. Their 30 years are not over, but failure now looks unlikely.
+
 ## The tables
 
 The book prints the study's four tables, for periods of 15, 20, 25 and 30 years. These are the 30-year results. First, the percentage of cases in which the money lasted, with the **same dollar amount** taken every year (Table 1):
@@ -1890,6 +1920,8 @@ Then what was left after 30 years of taking 4 per cent, starting from $1,000,000
 - **For a sure thing with inflation rises**, stay under 4 per cent and hold 75 per cent stocks and 25 per cent bonds.
 - **Without inflation rises**, you can go up towards 6 per cent with half in each.
 - The study's authors suggest that you can take **up to 7 per cent if you stay alert and flexible**, cutting back in a big crash until the market recovers.
+
+> **Later research.** Four per cent is still about right for an American retiring for 30 years, but it is less of a sure thing than the tables suggest. Morningstar works out a safe starting rate each year, and [its estimates](https://www.morningstar.com/retirement/morningstars-retirement-income-research-finding-your-safe-withdrawal-rate) have run from 3.3 per cent for 2022 to 4.1 for 2027, with a 90 per cent chance of lasting. The tables rest on American history alone. A [study of 38 developed countries](https://www.cambridge.org/core/journals/journal-of-pension-economics-and-finance/article/safe-withdrawal-rate-evidence-from-a-broad-sample-of-developed-markets/5D6C1EBBAFE135FC27D236C9F46E677F) found that a couple of 65 who accept a 5 per cent risk of running out could take only 2.31 per cent. Someone who stops at 40 also needs the money for far longer than 30 years. All of this strengthens the chapter's main advice, to stay ready to spend less.
 
 ## Fees wreck the numbers
 
@@ -2005,6 +2037,8 @@ In the early 1980s Collins complained about Social Security to his mother, who w
 
 The system began in 1935, during the Great Depression, which hit no one harder than old people who could not work. At that time a man who had reached 20 could expect to live to about 65, and a woman to about 68. By 2013 life expectancy was about 77 and 82. Setting the starting age at 65 was therefore a safe bet for the system. Everyone paid in, few lived to collect, and those who did collected for only a few years. Until around 2011 more came in than went out, and the surplus built up to $2.7 trillion.
 
+> **Fact check.** More than half of workers did live to collect, and for more than a few years. Of the Americans who reached 21, [54 per cent of men and 61 per cent of women](https://crr.bc.edu/?p=39490) could expect to reach 65 in 1940, when monthly payments began. Those who got there lived on average another 12 to 13 years. That figure is now 18 for men and nearly 21 for women. So longer lives have added to the cost, but the system was never a bet that people would die first.
+
 Now the large baby boom generation is retiring and living longer. If nothing changes:
 
 | Years | What happens |
@@ -2014,6 +2048,8 @@ Now the large baby boom generation is retiring and living longer. If nothing cha
 | 2021 to 2033 | Interest is no longer enough, and the $2.7 trillion is drawn down |
 | 2033 | The surplus is gone |
 | After 2033 | Payroll taxes cover only 75% of promised payments |
+
+> **Later research.** The date has hardly moved. In the [2026 official report](https://www.everycrsreport.com/files/2026-06-25_IF13256_e1a3332f1a9ae29c3698a1f2e5a5a1d598ec6c57.html) the retirement fund runs out in late 2032, or in 2034 if it is pooled with the disability fund. After that the system could pay out only what it takes in, [about three-quarters](https://www.everycrsreport.com/reports/IF13364.html) of what retired workers were promised, much as the book says. That cut would fall on everyone, including those already retired, so the promise later in this chapter that anyone over 55 will get every cent depends on Congress acting in time.
 
 ## Is the money really there?
 
@@ -2031,6 +2067,8 @@ You can start at 62. Each month you wait, up to 70, makes the monthly payment bi
 2. **Do I think the system will collapse?** If so, take it while you can. (He thinks you are wrong.)
 3. **How long will I live?** The break-even age between starting at 62 and at 66 is about 84. If you expect to live longer, waiting pays more in total. If not, you may want to take it sooner, unless the next question applies.
 4. **Am I married, and the higher earner?** When you die, your spouse can swap their smaller payment for your larger one, so consider their life expectancy too.
+
+> **Fact check.** The break-even age is about 78, not 84. Someone whose full age is 66 [loses a quarter](https://www.law.cornell.edu/cfr/text/20/404.410) of the monthly payment by starting at 62. The four early years bring in three full years' worth of money, and at a quarter more each year the person who waited catches up 12 years after 66. For those whose full age is 67, [AARP makes it](https://www.aarp.org/retirement/social-security/questions-answers/retirement-benefit-break-even-age.html) 78 years and 8 months. Nor are the odds even: a [2022 study](https://www.nber.org/papers/w30675) worked out that more than 90 per cent of American workers aged 45 to 62 would do best to wait until 70, while about 10 per cent do. Waiting is therefore a better deal for a healthy single person than the book suggests.
 
 He and his wife are both healthy, but going by their families, he thinks he may live to 80 or 85, and she could easily reach 95 or 100. Alone, he would start as soon as possible. For her sake he will wait until 70, to make the payment she will inherit as large as he can. She will start hers at 66.
 
@@ -2090,6 +2128,8 @@ Giving can also bring a tax deduction, but only if you **itemise** your deductio
 - Because it is run through Vanguard, costs are very low.
 - It is a polite shield. He tells unwanted callers that they give only through their foundation and asks for a written proposal. So far he has had none.
 - It keeps their names off the lists that some charities sell.
+
+> **Fact check.** One item in this list is wrong, and could be costly. You cannot move compulsory withdrawals into a fund like this one tax-free. The tax-free gift from an IRA has to go straight to a working charity, and [Vanguard itself says](https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/way-give-charity-help-reduce-taxes.html) that it cannot be made to a donor-advised fund, which is what the Collins "foundation" is. From 70½ you can give up to $111,000 a year (in 2026) directly from an IRA to charities, and it counts towards the compulsory withdrawal.
 
 ## His rules for giving
 
