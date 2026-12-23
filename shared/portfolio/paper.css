@@ -4,8 +4,8 @@
    and dark under [data-theme=dark], on screen only, so print takes the
    light ones) and its cover in its own style.css, which imports this
    first. */
-@import './portfolio-type.css';
-@import './base/inter-fallback.css';
+@import './type.css';
+@import '../base/inter-fallback.css';
 
 @font-face {
   font-family: 'Inter Tight';

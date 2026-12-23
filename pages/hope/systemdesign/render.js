@@ -3,7 +3,7 @@ import { escapeHtml, renderNotebook } from '../../../shared/reader/markdown.js'
 
 const mastery = {
   path: 'systemdesign/mastery',
-  file: 'note.md',
+  file: 'mastery/note.md',
   title: 'System Design Mastery',
   description: 'Design a URL shortener and explore how distributed systems scale.',
 }

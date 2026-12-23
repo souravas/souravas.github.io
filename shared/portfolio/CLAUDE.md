@@ -15,10 +15,11 @@
 - Each `main.js` calls the shared scroll and count-up helpers. v1 and v2 also use the menu. Keep the active section and progress line on the sticky nav. Start counters once, just before they enter view, to avoid flashing the final value before zero.
 - Avoid hero entrances, looping animations and pointer-driven effects. They delay the first render or keep the page repainting. Plain hover effects and the theme wipe are intentional. Switch instantly for reduced motion.
 - [theme-head.js](theme-head.js) restores `theme` before paint across designs. Set `data-light` and `data-dark` on the theme-colour meta tag. Name the switch for its action using the visible theme word and retain keyboard focus after activation.
-- Print in light colours from either theme. Hide screen controls, forms and progress, avoid repeated headers and check readability with background printing disabled. v1 and v2 own their print rules. v3 and v4 share [portfolio-paper.css](../portfolio-paper.css) for print, masthead, sections, form, footer and theme transitions.
+- Print in light colours from either theme. Hide screen controls, forms and progress, avoid repeated headers and check readability with background printing disabled. v1 and v2 own their print rules. v3 and v4 share [paper.css](paper.css) for print, masthead, sections, form, footer and theme transitions.
 
 ## Images and fonts
 
 - Keep the portrait and preload on the same `portrait-sources` and `portrait-sizes` markers. Update `portraitSizes` in [render.js](render.js) when a photo width changes. Derive 160, 256 and 400px WebPs at quality 83 from the 640px original. Keep the original in structured data and rename replacements for caching.
-- v1 uses [shared fonts](../base/fonts.css) and adds italics. v3 and v4 combine Inter Tight from there with v2's Newsreader and IBM Plex Mono via [portfolio-type.css](../portfolio-type.css). Follow [v2's subsetting instructions](../../pages/portfolio/v2/CLAUDE.md) for Newsreader.
+- v1 uses [shared fonts](../base/fonts.css) and adds italics. v2, v3 and v4 use Newsreader and IBM Plex Mono via [type.css](type.css). v3 and v4 add Inter Tight from the shared fonts.
+- Generate each Newsreader `-core.woff2` from its sibling in `fonts/` with FontTools `pyftsubset`, the core Unicode range in [type.css](type.css), `--layout-features=*` and `--flavor=woff2`. Keep subsets disjoint. Check their union and advance widths against the source.
 - When replacing or subsetting a font, remeasure the local fallback's width, ascent and descent and match its `unicode-range` to the new files. This prevents layout shifts on first load.
