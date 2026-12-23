@@ -10,8 +10,9 @@
   <!--fonts:inter-tight instrument-serif-->
 
   <!--theme-head-->
-  <link rel="stylesheet" href="/pages/launchers/invest/style.css" />
-  <script type="module" src="/pages/launchers/invest/main.js"></script>
+  <link rel="stylesheet" href="/shared/openers/opener.css" />
+  <script type="module" src="/shared/appearance/theme-dialog.js"></script>
+  <script type="module" src="/shared/openers/opener.js"></script>
 </head>
 <body>
   <!--page-nav:start-->
@@ -28,11 +29,8 @@
       <li><a href="https://docs.google.com/spreadsheets/d/1JxNt4t5sVCGtolwqwPLUYdpJOdQ4zJAQTau1O5H7ZXE/edit?gid=1258976699#gid=1258976699" target="_blank">docs.google.com</a></li>
     </ol>
 
-    <!-- Shown by main.js when the browser blocks the new tabs. -->
-    <div class="blocked" id="blocked" hidden>
-      <p>The browser blocked the new tabs. Allow pop-ups for souravas.com in its site settings and this page opens them all as it loads. Until then, each click opens one more.</p>
-      <button class="retry" id="retry" type="button">Open the rest</button>
-    </div>
+    <!-- Shown by opener.js when the browser blocks the new tabs. -->
+    <div class="blocked" id="blocked" hidden><!--blocked--></div>
   </main>
   <!--settings-->
   <!--analytics-->

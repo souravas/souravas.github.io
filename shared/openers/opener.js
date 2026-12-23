@@ -5,9 +5,8 @@
    location.replace, so typing souravas.com/cloud leaves exactly
    those tabs, and Back from the first skips this page. The list
    is read as this loads: it is written in the page's index.html,
-   and the page's main.js only imports this, except on
-   /downloads, whose main.js fills the list from the browser's
-   storage and then imports this.
+   which loads this itself, except on /downloads, whose main.js
+   fills the list from the browser's storage and then imports this.
 
    A page may open tabs by itself only once its site is allowed
    pop-ups. Until then browsers block every one, and a click lets

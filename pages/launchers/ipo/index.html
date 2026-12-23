@@ -10,8 +10,9 @@
   <!--fonts:inter-tight instrument-serif-->
 
   <!--theme-head-->
-  <link rel="stylesheet" href="/pages/launchers/ipo/style.css" />
-  <script type="module" src="/pages/launchers/ipo/main.js"></script>
+  <link rel="stylesheet" href="/shared/openers/opener.css" />
+  <script type="module" src="/shared/appearance/theme-dialog.js"></script>
+  <script type="module" src="/shared/openers/opener.js"></script>
 </head>
 <body>
   <!--page-nav:start-->
@@ -27,11 +28,8 @@
       <li><a href="https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/" target="_blank">ipowatch.in</a></li>
     </ol>
 
-    <!-- Shown by main.js when the browser blocks the new tabs. -->
-    <div class="blocked" id="blocked" hidden>
-      <p>The browser blocked the new tabs. Allow pop-ups for souravas.com in its site settings and this page opens them all as it loads. Until then, each click opens one more.</p>
-      <button class="retry" id="retry" type="button">Open the rest</button>
-    </div>
+    <!-- Shown by opener.js when the browser blocks the new tabs. -->
+    <div class="blocked" id="blocked" hidden><!--blocked--></div>
   </main>
   <!--settings-->
   <!--analytics-->
