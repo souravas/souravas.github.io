@@ -91,3 +91,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `productivity/meditations-for-mortals` | 23 December 2026 | 21 |
 | `productivity/getting-things-done` | 23 December 2026 | 27 |
 | `learning/the-art-of-learning` | 23 December 2026 | 32 |
+| `psychology/mans-search-for-meaning` | 23 December 2026 | 25 |
