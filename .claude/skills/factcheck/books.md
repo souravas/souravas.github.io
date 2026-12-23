@@ -63,3 +63,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 |---|---|---|
 | `money/the-simple-path-to-wealth` | 23 December 2026 | 20 |
 | `money/the-millionaire-next-door` | 23 December 2026 | 17 |
+| `money/the-little-book-of-common-sense-investing` | 23 December 2026 | 19 |

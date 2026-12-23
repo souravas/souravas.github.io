@@ -7,7 +7,7 @@ summary: Own the whole stock market through a low-cost index fund and hold it fo
 
 # The book in brief
 
-*John C. Bogle, The Little Book of Common Sense Investing: The Only Way to Guarantee Your Fair Share of Stock Market Returns (first published 2007; this is the 10th Anniversary Edition, updated and revised, 2017). A chapter-by-chapter summary of the whole book, from the Introduction to Chapter 20; everything in it is from the book. Its funds, fees, accounts, tax rules and figures are American and mostly date from 2016–17.*
+*John C. Bogle, The Little Book of Common Sense Investing: The Only Way to Guarantee Your Fair Share of Stock Market Returns (first published 2007; this is the 10th Anniversary Edition, updated and revised, 2017). A chapter-by-chapter summary of the whole book, from the Introduction to Chapter 20; everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 3, 7, 9, 10, 11, 12, 14, 15, 16, 18 and 19. "Later research" is evidence mostly newer than the book, or a change in the rules since. "Fact check" marks a place where the book differs from its source, is wrong, or leaves out evidence that disagrees. They cover the clearest cases, not every claim. Everywhere else, the funds, fees, accounts, tax rules and figures are the book's; they are American and mostly date from 2016–17.*
 
 Most investors try to beat the stock market: they pick stocks, pick funds by their past performance, follow advisers, time their purchases and chase whatever is hot. Bogle, who founded Vanguard in 1974 and launched the first index mutual fund for individual investors in 1975, argues that as a group they cannot succeed. Owning businesses is a winner's game, because businesses earn real returns through dividends and earnings growth, and compounding turns those returns into fortunes. But all investors together own the whole market, so before costs they earn exactly the market's return, and after costs (fees, sales charges, trading, taxes) they must earn less, by precisely what they pay. He calls this the relentless rules of humble arithmetic. Beating the market is a zero-sum game before costs and a loser's game after them.
 
@@ -315,6 +315,8 @@ Exhibit 3.1 compares the two indexes' biggest holdings at December 2016:
 | Top 500 | 100.0% | 84.1% |
 | Total market value | $19.3 trillion | $22.7 trillion |
 
+> **Later research.** The index leans on far fewer companies now. In December 2026 the ten largest made up about 39 per cent of the [S&P 500](https://www.slickcharts.com/sp500), counting Alphabet's two share classes as one, against the 19.1 per cent in this table. Apple, Alphabet and Microsoft alone came to nearly 18 per cent. An index fund still holds every company at its market weight, and nothing here changes Bogle's argument about cost. But the fund now depends more on a handful of technology companies than it did when he wrote.
+
 ## Two indexes in lockstep
 
 With such similar holdings, the two indexes have moved almost together. The Center for Research in Security Prices at the University of Chicago has calculated the returns of all US stocks back to 1926, and Exhibit 3.2 shows that from 1926 to 2016 the S&P 500 and the total market are hard to tell apart on a chart: $1 grew to about $5,940 in the S&P 500, passing $9 around 1950, $90 in the mid-1970s and $2,800 around 2000. The S&P 500 returned 10.0 per cent a year and the total market 9.8 per cent, with a correlation of 0.99.
@@ -324,6 +326,8 @@ Bogle warns that such comparisons are **period dependent**: the result depends o
 ## Why indexing must win
 
 Whichever index is used, the returns of the companies that make up the market must equal the **gross returns** (before costs) earned by all investors in that market together. And the **net returns** (after costs) of those investors must fall short of the gross by exactly the costs of intermediation (the subject of Chapter 4). So a low-cost all-market fund is guaranteed to beat investors as a group over time, and not only over time but in every year, month, week and minute, because at any time scale gross market return minus costs equals investors' net return. Bogle's challenge: if the data fail to show indexing winning, the data are wrong.
+
+> **Later research.** This arithmetic rests on an assumption that is not quite true, that the market itself never changes. A [2018 paper](https://ideas.repec.org/a/taf/ufajxx/v74y2018i1p21-36.html) points out that companies issue new shares and buy back old ones, and indexes swap their members, so even index funds have to trade. Active investors as a group can therefore, in principle, earn something from them. Its author works for an investment firm, AQR, and the paper shows only that this is possible. Bogle's result is very likely over long periods, as the figures below show, but it is not a certainty for every minute.
 
 ## Why the comparison can look different in the short run
 
@@ -340,6 +344,8 @@ The fix is to measure each type of fund against an index that matches its own st
 | Small-cap | 99% | 95% | 81% |
 
 The S&P 500 beat 97 per cent of large-cap core funds; the S&P 500 Growth and Value indexes are the yardsticks for large-cap growth and value funds, and similar mid-cap and small-cap indexes for the other six categories. Bogle says the across-the-board superiority leaves little doubt that index funds are here to stay. In his 1951 thesis he wrote that mutual funds could claim no superiority over the market averages; 66 years later he calls that a huge understatement.
+
+> **Later research.** Nine years on, the picture is much the same. In the [scorecard for the end of 2025](https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-year-end-2025.pdf), 90 per cent of all large-cap funds, 84 per cent of mid-cap funds and 90 per cent of small-cap funds had trailed their index over 15 years. Over 20 years the shares were 93, 90 and 90 per cent. Single years vary far more: in 2025 the index beat 79 per cent of large-cap funds but only 41 per cent of small-cap ones.
 
 ## $15,000 in 1976, $913,340 in 2016
 
@@ -600,6 +606,8 @@ The average fund captured 72 per cent of the profit available from the index fun
 
 Bogle admits that the precise shortfall cannot be known (his estimate compares Morningstar's time-weighted returns for the average large-cap fund with actual dollar-weighted returns over 25 years), but the point is direction, not precision. Two conclusions follow: equity funds lag the market by a substantial amount, largely because of costs; and fund investors lag the market by more than twice that amount.
 
+> **Later research.** How much investors lose by bad timing is now in dispute, and it may be very little. Morningstar's [2026 report](https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/blt852a4301adc2f5db/6a7373d51f7b5ae2da78e1e8/US_Mind_the_Gap_2026.pdf) puts the gap between funds and their investors at 1.2 points a year for all US funds over the ten years to 2025, but only 0.4 points for US stock funds. A [2026 study](https://rpc.cfainstitute.org/research/financial-analysts-journal/2026/bad-timing-does-not-cost-investors-funds-returns) went back over Morningstar's previous report, which also found 1.2 points, and concluded that poor timing really cost those investors about 0.1 points a year. Its authors [explain](https://walton.uark.edu/insights/posts/do_investors_really_lose_fund_returns_to_bad_timing.php) that money arriving after a good year widens the measured gap even when it does the investors no harm. The other loss in this chapter, from fund costs, does not depend on this.
+
 ## The timing penalty and the selection penalty
 
 The second lag has two causes:
@@ -771,6 +779,8 @@ A **balanced portfolio** of 60 per cent stocks and 40 per cent bonds would then 
 | Since 1974 | 7.0 | 3.2 | 10.2% | 3.9% | 6.3% |
 | Next 10 years? | 2.4 | 1.2 | 3.6% | 2.0% | 1.6% |
 
+> **Later research.** The decade turned out very differently: far better for stocks, and worse for bonds. Over the ten years to the end of November 2026, Vanguard's S&P 500 index fund returned [14.6 per cent a year](https://www.schwab.wallst.com/Prospect/Research/mutualfunds/performance.asp?symbol=vfiax), against Bogle's 4. Its total bond market fund returned [1.7 per cent](https://www.schwab.wallst.com/Prospect/Research/mutualfunds/performance.asp?symbol=vbtlx), against 3.1, and its 60/40 balanced index fund [9.3 per cent](https://www.schwab.wallst.com/Prospect/Research/mutualfunds/performance.asp?symbol=vbiax), against 3.6. At those rates $10,000 in the stock fund became about $39,000, not the $14,800 that 4 per cent would have given. Bogle did call his figures a rational expectation, not a prediction. They are a cautious basis for deciding how much to save, but one decade can land a long way from them.
+
 ## What that leaves the active fund investor
 
 Treat 3.6 per cent as a rational expectation, not a prediction. Investors as a group cannot capture all of it, because active funds cost at least an estimated 1.5 per cent a year. The arithmetic for the average actively managed balanced fund, with inflation assumed at 2 per cent (slightly above what markets expect):
@@ -877,6 +887,8 @@ Contrafund's story so far resembles Magellan's first 30 years: great success, th
 
 Assets were only $300 million when Danoff took over. Since they crossed $100 billion in 2013, the fund's edge has vanished; only time will tell what comes next. As investors noticed both funds' returns, money poured in, and as Buffett warns, a fat wallet is the enemy of superior returns. Few funds will grow as large, but most managers will face inflows in good times and outflows in bad, a basic problem for any fund.
 
+> **Later research.** The edge came back. Over the ten years to the end of November 2026 Contrafund returned [17.4 per cent a year](https://www.schwab.wallst.com/Prospect/Research/mutualfunds/performance.asp?symbol=fcntx), after its costs, against 14.7 per cent for the S&P 500. So great size did not end its success, as this section suggests it might. The chapter's other warning still applies: Danoff is [retiring at the end of 2026](https://www.morningstar.com/funds/fidelity-contrafunds-will-danoff-retire), and anyone buying the fund for its record will be relying on new managers. Nor was it typical. Over the ten years to 2025, [86 per cent](https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-year-end-2025.pdf) of large-cap funds trailed the index.
+
 ## Living by the sword, dying by the sword
 
 Not every Fidelity star lasted. **Fidelity Capital Fund**, launched in 1957, was a star of the speculative **Go-Go era** of the late 1960s: from 1965 to 1972 it gained a cumulative 195 per cent against the S&P 500's 80 per cent. In the bear market that followed it fell 49 per cent (the S&P 500 fell 37 per cent), its assets shrank from $727 million in 1967 to $185 million in 1978, and it was merged into another Fidelity fund. Those who live by the sword die by the sword.
@@ -896,6 +908,8 @@ Be equally sceptical of any fund with a decade or more of superior returns, and 
 ## Don't look for the needle, buy the haystack
 
 The chance of owning one of the two truly superior funds out of 355 was half of 1 per cent. Funds with long-serving managers and consistent excellence, even over shorter periods, are the rare exception. Picking a fund that will beat the market over the long run is, in Cervantes's phrase, like looking for a needle in a haystack. Hence Bogle's corollary: "Don't look for the needle in the haystack. Just buy the haystack!" The haystack is the whole stock market, available through a low-cost index fund. Such a fund would have roughly matched or beaten 345 of the 355 funds: 64 of the 74 survivors plus the 281 that died. Bogle sees no reason an S&P 500 fund should not do about as well in future, through arithmetic, not magic.
+
+> **Later research.** What is true of funds is even more true of single shares. A [2018 study](https://econpapers.repec.org/RePEc:eee:jfinec:v:129:y:2018:i:3:p:440-457) of US stocks since 1926 found that most of them earned less over their lifetime than one-month Treasury bills, about the safest investment there is. The best 4 per cent of companies account for the whole market's gain above Treasury bills. A small portfolio will probably miss them, while a fund that owns everything cannot. The author sees this as one reason why actively run portfolios that hold few shares so often lag the market.
 
 ## Indexing for a lifetime: one fund or forty
 
@@ -972,6 +986,8 @@ Of the top fifth, only 15 per cent stayed on top, 20 per cent fell to the bottom
 
 From both studies Bogle concludes that RTM exerts a powerful force on fund returns, with remarkably little persistence at the top or bottom. He says he does not amaze easily but finds this amazing, because it contradicts the belief of most investors and advisers that manager skill persists. We are, in the title of Nassim Nicholas Taleb's book, **fooled by randomness**. In market blow-offs the first become last; in more normal times, reversion to the fund average is the rule. Fund stars are rarely lasting stars; more often they are meteors that blaze briefly and burn out. Relative fund returns are essentially random, and where skill does seem involved it would take decades to separate it from luck.
 
+> **Later research.** Independent work points the same way. A well-known 1997 study had found that funds with a good past year tended to have a good next one. [Two researchers repeated it](https://www.nber.org/papers/w26707) in 2020. They got the same result for the years it covered, 1963 to 1993, but found no significant persistence from 1994 to 2018.
+
 ## Four questions before buying a recent winner
 
 If you still want a fund with superior recent performance, Bogle suggests asking:
@@ -1037,6 +1053,8 @@ No one can measure exactly what these Helpers add or subtract in choosing funds,
 
 Unfortunately for advisers, there is no evidence that their fund selections beat what investors achieve on their own, and some evidence that they do worse. A research team led by two Harvard Business School professors found that from 1996 to 2002 funds sold through brokers (often managed by the salesperson's own employer) underperformed funds bought directly by investors, costing investors about $9 billion a year. The advisers' asset allocations were no better, they chased market trends, and their clients paid higher upfront charges. The asset-weighted return of equity funds held by advised investors, even before upfront and redemption charges, averaged 2.9 per cent a year, against 6.6 per cent for investors who managed their own affairs. The researchers stopped short of saying advice has negative value overall, remaining open to substantial intangible benefits and to an elite group of advisers who do help households.
 
+> **Later research.** The study's [final version](https://ideas.repec.org/a/oup/rfinst/v22y2009i10p4129-4156.html), published in 2009 and covering 1996 to 2004, kept its main finding: funds sold by brokers did worse than funds bought directly, allowing for risk, even before the cost of selling them. Foreign stock funds were the exception. A [2021 study](https://econpapers.repec.org/RePEc:bla:jfinan:v:76:y:2021:i:2:p:587-621) of Canadian advisers adds a reason. They invest their own money much as they invest their clients', trading often, chasing returns and choosing costly active funds, and they go on doing so after leaving the industry. So the trouble is often what advisers sincerely believe, not only how they are paid. A fee-only adviser may still hold those beliefs, so ask what the adviser would buy, and why.
+
 ## The Merrill Lynch debacle
 
 Evidence against stockbrokers is stronger still. A study prepared for Fidelity of the ten years 1994–2003 compared funds by type of owner (private managers, public managers, financial conglomerates, banks and brokers); broker-run funds had the lowest ratings relative to their peers. Merrill Lynch's funds were 18 percentage points below the industry average over ten years, Goldman Sachs's and Morgan Stanley's 9 points below, and Wells Fargo's and Smith Barney's 8 points below.
@@ -1074,6 +1092,8 @@ Dated or anecdotal as some of this evidence is, it suggests again that a broad, 
 ## The fiduciary standard
 
 The good news is a trend towards a federal **fiduciary standard** for advisers, which simply means they must put your interests first. RIAs are already held to it for all clients. A rule approved by the Department of Labor in 2016 would extend it to brokers and insurance agents, but only for retirement accounts such as IRAs, 401(k)s and 403(b)s; it was due to take effect in 2017, though a partisan move was afoot to dilute or scrap it. Bogle argues the standard must eventually cover every account of every client, and that even if this proposal fails, the principle of putting the client first will prevail: the arc of investment, he says, bends towards fiduciary duty.
+
+> **Later research.** The rule Bogle hoped for did not survive. A federal appeals court [struck it down in 2018](https://www.janushenderson.com/en-us/advisor/article/the-fiduciary-rule-is-vacated-what-it-means-for-advisors-and-retirement-investors/). A second attempt, finished in 2024, was [cancelled by the courts](https://www.haynesboone.com/news/blogs/dol-retirement-security-fiduciary-rule-vacated) too and removed from the regulations in 2026, which leaves a narrower definition from 1975 in force. The Department of Labor says it has no plans for another. Since June 2020 a separate rule, [Regulation Best Interest](https://www.sec.gov/newsroom/press-releases/2019-89), has required brokers to act in an ordinary customer's best interest when they recommend investments. In the US it is still worth asking an adviser to confirm in writing that they are a fiduciary for all of your accounts.
 
 ## Don't take my word for it
 
@@ -1201,6 +1221,8 @@ Stocks have generally out-returned bonds over the long run and are expected to k
 2. **Lower volatility gives downside protection in big market falls**, an anchor to windward. A balanced portfolio's steadiness makes it less likely you will panic and sell stocks when they plunge.
 3. **Bonds still out-yield stocks.** Bond yields are near their lowest since the early 1960s, but at 3.1 per cent they exceed the 2 per cent dividend yield on stocks. That spread of 1.1 points is close to the 1.4 points bonds have averaged since 1974 (bonds 6.9 per cent, stocks 5.5 per cent), so bonds remain fairly competitive even now.
 
+> **Later research.** The second reason failed in 2022. US stocks fell about 19 per cent and bonds about 13 per cent, and a 60/40 portfolio had its [worst year since 2008](https://www.morningstar.com/portfolios/why-naysayers-were-wrong-6040-portfolio). Morningstar's research finds that the two tend to move together more when inflation is high, and then bonds give less protection. They still fell less than stocks that year. But they are a cushion against some kinds of crash, not all of them.
+
 The real question is therefore not whether to own bonds but how much of your portfolio to put in them, which Chapter 18 takes up.
 
 ## Bond fund managers track the bond market
@@ -1288,6 +1310,8 @@ Exhibit 15.1 sets out the contrast:
 ## The creation of the Spider
 
 The first US ETF, created in 1993 by Nathan Most, was **Standard & Poor's Depositary Receipts (SPDRs)**, soon nicknamed the **Spider**. Bogle calls it brilliant: it invested in the S&P 500 at low cost with high tax efficiency, priced continuously but capable of being held for the long term, and so promised fierce competition for the traditional S&P 500 fund, though brokerage commissions made it ill-suited to people investing small sums regularly. (A footnote reveals that Most first offered to partner with Vanguard, using its S&P 500 fund; Bogle declined, seeing trading as a loser's game for investors and a winner's game for brokers, and they parted friends.)
+
+> **Later research.** The commission is no longer a reason to avoid ETFs for small, regular purchases. In October 2019 [Schwab](https://pressroom.aboutschwab.com/news-details/2019/In-Conjunction-With-Chuck-Schwabs-New-Book-Invested-Schwab-Removes-the-Final-Pricing-Barrier-to-Investing-Online-by-Eliminating-U-S--Stock-ETF-and-Options-Commissions/default.aspx) cut its online charge for US stock and ETF trades from $4.95 to nothing, and [TD Ameritrade, E*Trade and Fidelity](https://www.kiplinger.com/article/investing/t047-c008-s001-charles-schwab-commission-free-stocks-etfs-options.html) did the same within days. The gap between buying and selling prices remains, and so does Bogle's main objection: free trades make it easier still to trade too much.
 
 The Spider is still the largest ETF, with more than $240 billion in early 2017. In 2016 about 26 billion of its shares changed hands, $5.5 trillion of trading and an annual turnover of 2,900 per cent; by dollar volume it was the most traded stock in the world every day. Spiders and similar ETFs are used mainly by short-term players: banks, active managers, hedgers and professional traders hold about half of all ETF assets and turned them over at nearly 1,000 per cent in 2016.
 
@@ -1383,6 +1407,8 @@ Bogle calls smart beta neither a terrible idea nor a world-changing one. Its man
 ## Remembrance of things past
 
 The rise of these products recalls the **Go-Go** fund craze of 1965–1968 and the **Nifty Fifty** craze of 1970–1973 (when investors bid up a group of glamorous growth stocks): fads driving product creation, good for sponsors and almost always awful for investors. Bogle's principle: successful short-term marketing strategies are rarely, if ever, optimal long-term investment strategies. And of course the factors promoters choose have beaten the traditional indexes in the past; that is **data mining**, since no one would launch a strategy that had lagged. But in investing the past is rarely prologue.
+
+> **Later research.** A large test supports the suspicion about mined data. A [2016 study](https://doi.org/10.1111/jofi.12365) followed 97 characteristics that academic papers had said predict stock returns. In the years after the period each paper had studied, the extra return was 26 per cent lower, and after publication it was 58 per cent lower. The authors put part of the fall down to data mining and the rest to investors trading on the published idea. So the extra returns shrank by more than half, but on average they did not vanish.
 
 ## Recent events and RTM
 
@@ -1496,6 +1522,8 @@ So rather than mining past data, he offers principles to apply to your own situa
 ## Allocation explains most of the difference
 
 Graham thought the first investment decision, how much to hold in stocks and how much in bonds, might be the most important of an investing lifetime. A landmark 1986 study confirmed it: asset allocation explained 94 per cent of the differences in total returns among institutionally managed pension funds. Long-term fund investors might therefore do better to concentrate on the split between stock funds and bond funds and worry less about which particular funds to hold.
+
+> **Fact check.** The 1986 study did not show this. Its figure, 93.6 per cent, describes how much of the rise and fall of one fund's returns over time follows from its mix of assets, not how much the mix explains the differences between funds. A [2000 study](https://rpc.cfainstitute.org/research/financial-analysts-journal/2000/does-asset-allocation-policy-explain-40-90-or-100-percent-of-performance) that asked both questions got about 90 per cent for the first and about 40 per cent for the second, and noted that the earlier work was often misread in this way. The split between stocks and bonds still largely decides how bumpy the ride will be. But which funds you hold, and what they cost, explains more of the gap between investors than this passage allows.
 
 ## Graham's standard division: 50/50
 
@@ -1634,7 +1662,11 @@ In 1993 Bogle advised that investors did not need non-US stocks and in any case 
 - About half of US companies' revenues and profits already come from abroad.
 - US GDP is likely to grow at least as fast as the rest of the developed world's, perhaps faster.
 
+> **Fact check.** "About half" is too high. S&P's count for 2017 was [43.6 per cent](https://press.spglobal.com/2018-08-16-S-P-500-Foreign-Sales-for-2017-Total-43-6) of sales, and that covers only the S&P 500 companies that reported full details. Goldman Sachs put the share for the whole index at [28 per cent](https://www.investing.com/news/economy/goldman-analyzes-foreign-sales-exposure-of-us-firms-4137910) of revenue in 2024. Owning big American companies does bring some foreign business with it, but less than this argument assumes.
+
 So far his advice has worked: since 1993 the S&P 500 has returned 9.4 per cent a year (+707 per cent cumulative) against 5.1 per cent (+216 per cent) for non-US stocks, measured by the MSCI EAFE (Europe, Australasia and Far East) Index. Perhaps the US advantage has now been arbitraged away and a quarter-century of lagging has made foreign valuations more attractive; no one knows, so readers must weigh the probabilities themselves.
+
+> **Later research.** The US lead continued. Over the ten years to the end of November 2026, Vanguard's international index fund returned [9.0 per cent a year](https://www.schwab.wallst.com/Prospect/Research/mutualfunds/performance.asp?symbol=vtiax), against 14.6 for its S&P 500 fund. But a [2023 paper](https://www.aqr.com/insights/research/journal-article/international-diversification-still-not-crazy-after-all-these-years) from the investment firm AQR argues that the American lead since 1990 comes mainly from US shares becoming more expensive relative to others, which cannot be counted on to continue. It concludes that the long-run case for holding foreign shares still stands.
 
 ## LifeStrategy funds and target-date funds
 
@@ -1674,6 +1706,8 @@ Target-date funds generally ignore Social Security, which leaves investors more 
 
 A caution on **deferring Social Security**: waiting raises the monthly benefit substantially but means no payments in the meantime. The same investor would get about $1,174 a month from 62, or $1,974 a month from 72, almost 70 per cent more, but would forgo $140,900 over the ten years of waiting, and would need 14 years of the higher payments to break even.
 
+> **Fact check.** Do not wait until 72. The [credits for delaying](https://www.law.cornell.edu/cfr/text/20/404.313) stop at 70, so the last two years add nothing to the monthly payment and simply lose 24 payments. Stopping at 70 also changes Bogle's sum. With his own two payments, waiting from 62 to 70 gives up about $112,700, and the higher payment makes that good in just under 12 years, at about 82, rather than in 14 years, at 86. Waiting is therefore a better deal than he makes it look, for someone in good health who can afford it.
+
 ## Retirement accounts
 
 Tax-advantaged accounts make saving for retirement much easier. Bogle summarises the US options:
@@ -1683,11 +1717,15 @@ Tax-advantaged accounts make saving for retirement much easier. Bogle summarises
 - **SEP IRAs** (Simplified Employee Pension IRAs), for the self-employed and small-business owners, are taxed like traditional IRAs but allow much larger contributions.
 - **Roth IRAs** work the other way: no deduction for contributions, which come from taxed income, but withdrawals in retirement, including all gains, are tax-free, so the accumulation is never taxed. Many DC plans also accept Roth contributions.
 
+> **Later research.** The limits have risen. The most you can pay into an IRA is [$7,500 for 2027](https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500), the same as for 2026, and the limit for a 401(k) is $25,500. People aged 50 or over can add more. The amounts are reviewed every year, so check the current ones.
+
 Bogle thinks the Roth IRA is probably the better choice for most new investors, but warns that converting an existing traditional IRA to a Roth can trigger substantial tax. Do the maths.
 
 ## The need to draw down capital
 
 With bonds yielding about 3 per cent and stocks 2 per cent (before active funds' costs), a retirement portfolio's income will likely fall well short of spending needs. A rule of thumb holds that withdrawing **4 per cent a year** (income and capital together) of your initial retirement capital, adjusted each year for inflation, is likely, though by no means guaranteed, to last through retirement.
+
+> **Later research.** Newer estimates fall on both sides of 4 per cent. [Morningstar](https://www.morningstar.com/retirement/why-starting-safe-withdrawal-rates-are-looking-better-2027-retirees) suggests starting at 4.1 per cent for someone who retires in 2027 with 40 per cent in stocks and wants a nine in ten chance that the money lasts 30 years. William Bengen, whose research led to the rule, has [raised his own figure to 4.7 per cent](https://www.aaii.com/journal/article/321922-is-47-the-new-safe-retirement-withdrawal-rate), based on the worst period in US history and a wider mix of investments than most people hold. Both assume a retirement of 30 years, so anyone who stops work early should start lower.
 
 Do not follow such a rule rigidly. In bad markets, when the rule would take too big a bite, tighten your belt and withdraw less; in good markets, when it gives more than you need, reinvest the surplus for an uncertain future. That way you spend less when markets are depressed and give your capital a chance to recover.
 
@@ -1820,7 +1858,6 @@ Bogle's advice adds up to a short plan you set up once and then mostly leave alo
 
 - Draw income by total return: dividends and interest plus planned withdrawals of capital, around 4 per cent of your starting capital a year, adjusted for inflation (Chapter 19).
 - Spend less after bad market years and reinvest any surplus after good ones (Chapter 19).
-- Weigh claiming Social Security early against deferring it: waiting from 62 to 72 raised the example's monthly payment by almost 70 per cent but forgoes ten years of payments and takes 14 years to break even (Chapter 19).
 
 ## Before you buy any fund: a checklist
 
