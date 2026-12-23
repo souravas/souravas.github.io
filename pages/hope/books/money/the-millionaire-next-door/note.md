@@ -7,7 +7,7 @@ summary: Most American millionaires are frugal, self-made business owners in ord
 
 # The book in brief
 
-*Thomas J. Stanley and William D. Danko, The Millionaire Next Door: The Surprising Secrets of America's Wealthy (1996). A chapter-by-chapter summary of the whole book, from the Preface that Stanley added in 2010 to the third appendix. Everything in it is from the book. The figures are American and mostly from 1995 and 1996, so amounts are in the dollars of that time. Look up current tax rules and limits before acting on any of them. The names in the case studies are pseudonyms.*
+*Thomas J. Stanley and William D. Danko, The Millionaire Next Door: The Surprising Secrets of America's Wealthy (1996). A chapter-by-chapter summary of the whole book, from the Preface that Stanley added in 2010 to the third appendix. Everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 1, 2, 3, 5, 6, 7 and 8. "Later research" is evidence, or a change in the facts, mostly newer than the book. "Fact check" marks a place where the book is wrong, claims more than its evidence shows, or leaves out evidence that disagrees. They cover the clearest cases, not every claim. The figures are American and mostly from 1995 and 1996, so amounts are in the dollars of that time. Look up current tax rules and limits before acting on any of them. The names in the case studies are pseudonyms.*
 
 Most people think they know what a rich person looks like: big house, new luxury car, good suit, expensive watch. Stanley and Danko spent more than twenty years surveying and interviewing America's wealthy, and found that this picture mostly describes people who aren't. Many of those who look rich have high incomes and little else. Many of those who *are* rich live in ordinary neighbourhoods, drive American cars, buy their suits at JC Penney and are taken by their neighbours for nobody in particular.
 
@@ -225,6 +225,8 @@ The authors let the typical millionaire describe himself. They say "he" because 
 
 And he is a tightwad. That is one reason he filled in a long questionnaire for a crisp $1 bill, and why he gave two or three hours of interview for $100, $200 or $250. When the authors offered to give the fee to his favourite charity instead, he said that he was his own favourite charity.
 
+> **Fact check.** The portrait is sound, but it can't show what made these people rich. It describes the millionaires who answered, all found in wealthy neighbourhoods or chosen occupations, and people who lived the same way and never got there are missing from it. The Federal Reserve's own [1995 survey](https://www.federalreserve.gov/econres/scfindex.htm), which samples the whole country, gives a very similar picture. By our sums from its public data, the typical millionaire household was worth about $1.7 million, had an income of about $147,000 and was headed by someone of 58, and 56 per cent of those still working were self-employed. But only about one in eight self-employed households had a million dollars. Read the habits as what millionaires had in common, not as proof that the habits are enough.
+
 ## What "wealthy" means
 
 Ask most Americans, or look in a dictionary, and wealthy means having plenty of possessions. The authors reject this. Many people with a high-consumption lifestyle own few or no investments: no shares, bonds, private business, oil and gas rights or timberland, nothing that produces income or grows. The people they call wealthy take more pleasure in owning a lot of **appreciable assets**, meaning things that grow in value, than in displaying a lifestyle.
@@ -232,6 +234,8 @@ Ask most Americans, or look in a dictionary, and wealthy means having plenty of 
 They use two definitions.
 
 **1. The nominal definition.** **Net worth** is the current value of what you own minus what you owe, leaving out the principal of any trust. A household is wealthy at $1 million or more. By that measure 3.5 million of America's 100 million households qualify, and about 95 per cent of those have between $1 million and $10 million. The book concentrates on this group because ordinary people can reach that level in one generation.
+
+> **Later research.** A million dollars no longer marks out the same people. Prices have a little more than doubled since 1995, so it takes about $2.1 million to match the book's $1 million. In the Federal Reserve's [2025 survey](https://www.federalreserve.gov/econres/scfindex.htm), by our sums from its public data, about 29 million households, more than one in five, had a net worth of $1 million or more. About 16 million, or 12 per cent, had $2.1 million or more. That higher group still looks much like the book's: typically about 64, and about half of those still working are self-employed. More of them are retired than in 1995.
 
 **2. The relative definition.** How much *should* someone like you have? Income and age both matter: the more you earn, and the longer you have been earning it, the more you should have built up. You are wealthy in this sense if you have far more than others of your age and income.
 
@@ -266,6 +270,8 @@ The rule is meant for working people of about 25 to 65 with incomes of $50,000 o
 
 A PAW therefore usually has at least four times the wealth of a UAW with the same age and income. Comparing the two groups is the book's main method. It holds income still, so that what remains is behaviour.
 
+> **Fact check.** The rule is much harsher than "average" suggests. The authors built it from their surveys of wealthy and high-earning people. We tried it on the Federal Reserve's national [survey data](https://www.federalreserve.gov/econres/scfindex.htm) for 1995, on households headed by someone of 25 to 65 with an income of $50,000 or more, without adjusting for inheritances. The typical household had just under half of its "expected" wealth, 54 per cent counted as UAWs and only 6 per cent as PAWs, not a quarter each. Age matters most: three in four of those under 35 were UAWs, because the formula expects someone of 25 to have saved two and a half years' income already. In 2025, at matching incomes, the typical household had about 70 per cent of the expected figure. Use it as a demanding target for middle age, not as a verdict on a young household.
+
 ## Bubba Richards and James Ford
 
 Miller "Bubba" Richards, 50, owns a mobile-home dealership. James H. Ford II, 51, is an attorney who spent seven years at college. Last year they earned almost the same.
@@ -291,6 +297,8 @@ Most people who become millionaires are confident in their own abilities. They d
 - nearly half received no help from parents or relatives with college fees;
 - fewer than 10 per cent expect ever to inherit.
 
+> **Later research.** Most millionaires may not have inherited much, but inheritance still explains a good deal of who holds the wealth. A [2018 Federal Reserve study](https://www.federalreserve.gov/econres/notes/feds-notes/how-does-intergenerational-wealth-transmission-affect-wealth-concentration-20180601.html) used American surveys from 1995 to 2016. Counting past gifts and inheritances with the growth they could have earned, it traced 26 per cent of all household wealth to them if they grew 3 per cent a year after inflation, and 51 per cent at 5 per cent a year. More than half of the money passed on went to the wealthiest tenth of households. The study looks at dollars, and the book counts people, so both can be right.
+
 This isn't new. The economic historian Stanley Lebergott reviewed a study of the 4,047 American millionaires of 1892 and reported that 84 per cent had reached the top without inherited wealth.
 
 ## Where millionaires' families came from
@@ -312,7 +320,11 @@ The authors compare each ancestry group's share of millionaire households with i
 | Native American | 4.9 | 2.6 | 0.53 | 1.99 | 10th |
 | Hungarian | 0.5 | 2.0 | 4.00 | 15.1 | 3rd |
 
+> **Fact check.** The smaller groups in this table rest on very few people. The survey had 385 millionaires, so the 2.0 per cent who were Hungarian were about eight households, and the 6.4 per cent who were Russian about 25. With eight households, chance alone could put the true share of millionaires anywhere from about 1 to 4 per cent, which would make the 15.1 per cent of Hungarian households anything from about 8 to 30. The sample was also drawn mainly from wealthy neighbourhoods, not from the whole country. The broad point, that English descent was no requirement, survives. The exact ranking doesn't.
+
 The English group is overrepresented, and is the largest group of millionaires in number, but it comes only fourth in the share of its own households who are millionaires, despite its long head start. What the present generation does explains wealth better than what earlier ones did. The authors say that a fortune is typically gone by the second or third generation, so there are always people on their way in and others spending their way out.
+
+> **Later research.** Families do fall from the very top, but advantage lasts longer than two or three generations. A [2025 study](https://www.nber.org/papers/w33355) of Americans in the late nineteenth and early twentieth centuries found that most of the extremely wealthy dropped out of the top within their own lifetimes, and that over 90 per cent of the grandchildren of men in the top 1 per cent didn't reach it themselves. Yet having a rich grandparent greatly raised the odds. In Sweden, [grandparents' wealth](https://econpapers.repec.org/RePEc:wly:econjl:v:128:y:2018:i:612:p:f482-f513) still goes with that of their grandchildren, though weakly. In Florence, [surnames that were rich in 1427](https://econpapers.repec.org/RePEc:oup:restud:v:88:y:2021:i:4:p:1863-1891.) still tended to be better off in 2011.
 
 They explain the leading groups by what those groups do:
 
@@ -400,6 +412,8 @@ The authors learned. They now serve millionaires coffee, soft drinks, beer, Scot
 Some people judge others by their food, suits, watches and cars, as if good taste in things showed a superior person. But it is easier to buy things that suggest superiority than to be superior in economic achievement, and time and money spent on looking superior usually lead to doing worse.
 
 If the affluent had to be described in three words, the authors say, those would be *frugal*, *frugal* and *frugal*. **Frugal** means economical in the use of resources. Its opposite is wasteful: lavish spending and what the authors call **hyperconsumption**.
+
+> **Later research.** Spending less than you earn matters, but it is only part of the story. A [Norwegian study](https://www.nber.org/papers/w26588) of whole-population tax records found that, leaving out gains in the value of what they own, richer households save about the same share of their income as poorer ones. What sets them apart is that they own things that rise in value and don't sell them. [Another](https://www.econometricsociety.org/publications/econometrica/2026/11/01/Why-Are-the-Wealthiest-So-Wealthy-New-Longitudinal-Empirical-Evidence-and-Implications-for-Theories-of-Wealth-Inequality/file/ecta70082.pdf), of the richest one in a thousand, put 36 per cent of their lead over the typical household down to higher saving, 31 per cent to inheritances, 28 per cent to better returns and 5 per cent to higher pay. That group is far richer than the book's millionaires. The book's own advice to hold growing assets for years, later in this chapter and in Chapter 3, fits both studies well.
 
 The press reports the exceptions. A ball player on $5 million a year who has $1 million may be a millionaire, but it is no achievement. At 30, he should have $15 million by the wealth equation. The authors believe that only a tiny fraction of highly paid players do, because most have a lavish life that lasts only as long as the income. Fewer than 5,000 of America's nearly 100 million households earn that much, about one in twenty thousand. Most millionaires never earn a tenth of it in a year, don't become millionaires until 50 or later, and could never have paid for a high-consumption life and become rich in the same lifetime.
 
@@ -539,6 +553,8 @@ Others waste what they know:
 
 All three earn more than Mrs. Rule. None is a millionaire.
 
+> **Later research.** For shares, this advice has done badly. A [study of all individual investors in Norway](https://doi.org/10.1111/j.1540-6261.2011.01658.x) over ten years found that, leaving out their own employer, they put 11 per cent of their share portfolios into the industry they worked in. Those shares did worse than they should have, not better, and the authors think that overconfidence is the likeliest reason. There is a second risk: if your industry has a bad year, your job and your savings suffer together. The stories here are about shares that turned out to be winners. The study didn't cover people like Mrs. Rule, who buy and sell goods they appraise for a living.
+
 ## The making of a UAW: Teddy Friend
 
 Theodore "Teddy" Friend is a top salesman of 48 with an income of about $221,000. His expected net worth is $1,060,800. His actual net worth is less than a quarter of that. The authors go back to his childhood to explain it.
@@ -561,6 +577,8 @@ Mr. Friend insists that his parents never had money to invest. The authors work 
 - The cost was about $33,190, more than they paid for their house.
 - In a stock market index fund, the same money would have grown to nearly $100,000.
 - In shares of the tobacco company Philip Morris, with every dividend reinvested and nothing sold, it would have grown to over $2 million.
+
+> **Fact check.** Both figures mislead. The index fund's "nearly $100,000" looks several times too low. The book doesn't say which years it used or what each pack cost, but if cigarettes rose about 5 per cent a year to $1.60 a pack, $33,190 invested over 46 years ending in the early 1990s would have grown to roughly half a million dollars at the [returns of the S&P 500](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html) with dividends reinvested, before costs and taxes. And Philip Morris is a choice made with hindsight. It turned out to be the [best performer](https://rpc.cfainstitute.org/research/financial-analysts-journal/2006/long-term-returns-on-the-original-sp-500-companies) of all the original S&P 500 companies: $1,000 put into it in 1957 became almost $4.6 million by 2003, against almost $125,000 in the index. The lesson about small sums is right, and the plain index fund is enough to make it.
 
 They thought of cigarettes as a small expense, but small expenses become big ones over time, and small regular investments become big ones too. Nobody had shown them the arithmetic, so they couldn't show their son. They did tell him never to smoke, and he listened.
 
@@ -630,6 +648,8 @@ There is a trap here. Your neighbour in the $300,000 house may have bought it *a
 
 A less costly area lowers everything else: the house, the property tax, the cars your neighbours drive and so the ones you feel you need. You can keep up with the Joneses, or even get ahead of them, and still save.
 
+> **Later research.** The rule is much harder to follow now. In the 1990s an existing American home cost about three times the typical household income. In 2025 it cost [about five times](https://foxbusiness.com/economy/income-needed-afford-median-priced-home-has-nearly-doubled-since-2020-report-finds), according to Harvard's housing centre. A typical household buying a typical house with a fifth of the price as a deposit would have to borrow about four times its income, twice the authors' limit. Keeping to the rule today usually means a bigger deposit, a cheaper area or renting for longer. The reason behind it, that an expensive house crowds out investing, hasn't changed.
+
 **Bob**, a 37-year-old stockbroker on $84,000, wanted a $310,000 house with a $250,000 mortgage. The authors advised a $200,000 house with a $140,000 mortgage, which fits the rule. He refused to live among truck drivers and construction workers. He hadn't noticed that many construction workers and their spouses together earn more than he does. His mortgage broker had told him that he qualified, which is like asking a fox to count your chickens.
 
 ## In practice
@@ -670,6 +690,8 @@ Who, the authors ask, recently told them that he was afraid of a big fall in his
 Physicians earn about $140,000 on average, over four times what the average household does. Specialists like these two average more than $300,000, and these two earned over $700,000 each. Yet of all the main high-income occupations, physicians are among the least likely to accumulate wealth. For every doctor among the PAWs there are two among the UAWs. The authors give several reasons.
 
 **1. A late start.** Among people earning $100,000 or more, education and wealth are *negatively* related. High-income PAWs are much less likely than UAWs to have graduate, law or medical degrees. Millionaires typically describe themselves as business owners with some college, a four-year degree or no college. The longer you study, the longer you put off earning and investing.
+
+> **Fact check.** National data doesn't bear this out. In the Federal Reserve's [1995 survey](https://www.federalreserve.gov/econres/scfindex.htm), we compared households headed by someone of 30 to 65 with incomes of $100,000 or more. Typical net worth was about $315,000 without a bachelor's degree, $471,000 with one and $639,000 with a doctorate or a professional degree such as law or medicine. By the book's own formula, 54 per cent of the first group were UAWs, against 33 per cent of the last. The 2025 survey shows the same order. These figures don't separate doctors from other professionals, so they don't test what the book says about physicians. Starting to earn and invest early does help, but don't take this passage as a reason to skip a degree.
 
 The authors add a warning: don't tell your children to drop out and start a business. Most businesses fail within a few years, and only a small minority of owners ever earn six figures. But those who do tend to accumulate more than others with the same income.
 
@@ -836,6 +858,8 @@ People who hardly plan say that it is hopeless, that the more they earn the less
 
 (The 59.6 per cent is as the book prints it, though it is hard to square with an average of $629,400.) PAWs plan for 83 per cent more hours than UAWs, and that still takes only **about eight hours a month**, a little over 1 per cent of all the hours in a year.
 
+> **Later research.** This link has held up. A [2003 study](https://www.nber.org/papers/w8920) of American households found that those more inclined to plan spent more time on financial plans and had more wealth. It wasn't because they were more patient or more eager to leave an inheritance. Part of the explanation was that planners kept a closer eye on their spending, which seems to have helped them to save more. That fits what the authors say about budgeting in Chapter 2.
+
 Doubling your hours won't by itself turn you into a PAW, because planning is one ingredient among many. What marks PAWs is **regularity**: a little every week, month and year, begun at a younger age. UAWs plan as crash dieters diet. A burst of planning at New Year, with cuts so severe that they can't last, is followed by falling off the wagon. Many also hope that a professionally written plan will do it for them, as if someone else could lose the weight. PAWs don't live like Spartans. They have a routine that balances working, planning, investing and consuming.
 
 ## Why the self-employed plan more
@@ -890,6 +914,8 @@ You couldn't get a job at IBM by cold-calling and saying that you were smart and
 This helps explain why business owners accumulate more than any other occupation. They spend their working lives evaluating applicants and suppliers.
 
 **The Martin method.** Mr. Martin had built more than $5 million through shares, although he never earned more than $75,000 a year from a job. Three or four brokers cold-call him each week. He asks whether they are really good. They say that they are. Then he tells them to send their last few years' tax returns and a list of what they have held in their own portfolio for the past three years. If they have made more from investing than he has, he will invest with them. Not one has ever sent anything. If they were that good, he says, they wouldn't spend their time calling him.
+
+> **Later research.** An adviser who invests as he preaches isn't necessarily a good one. A [2021 study](https://econpapers.repec.org/RePEc:bla:jfinan:v:76:y:2021:i:2:p:587-621) of a large sample of Canadian advisers and their clients found that most put their own money into the same things they recommended: they traded often, chased recent winners and chose expensive funds. After costs, they fell behind by about 3 per cent a year, much like their clients, and they carried on after leaving the business. So asking to see an adviser's own portfolio is useful, but look at its costs and how often it is traded, and not only at whether it matches the advice.
 
 The authors allow that not everyone is Mr. Martin. Most advisers know far more about investing than the average high-income UAW, who might do better even with one who cold-called.
 
@@ -1171,6 +1197,8 @@ The authors compared people in their early forties to mid-fifties who do and don
 
 In eight occupations of ten, those who are given money have *less* wealth. With gifts added in, the accountants' incomes come to about 98 per cent of the others', and they still have only 57 per cent of the net worth. The two exceptions, teachers and professors, are explained below.
 
+> **Later research.** This table can't show that gifts do the damage, because parents give more to the children who are struggling. Chapter 6 says so itself. An [American study](https://www.nber.org/papers/w18446) that followed families for 17 years found that gifts rose when a child's income dropped, and differed widely between children of the same family. So low earnings may bring the gifts, and not the other way round. There is some support for the authors' worry: in Sweden, the average heir [used up an inheritance](https://econpapers.repec.org/RePEc:oup:restud:v:90:y:2023:i:1:p:463-498.) within ten years, while wealthy heirs kept theirs. But the researchers put the difference down to the returns that each group earned, not to how much they spent or worked.
+
 ## Four reasons gifts reduce wealth
 
 **1. Giving sets off spending more than saving.** Parents who help with a house often think that it is the last dollar the children will ever need. Nearly half the time they are wrong. An expensive house is in a high-consumption area, and to fit in you need the clothes, landscaping, cars and furniture, besides the property tax. Most of the neighbours pay for theirs themselves, and feel content and confident. The receiver may switch from trying to achieve to hoping for the next gift.
@@ -1345,6 +1373,8 @@ Affluent parents see that men and women don't have the same chances to earn, and
 | Marketing, advertising and PR managers | $58,668 | $35,227 | 60.0 |
 | Nuclear engineers | $51,313 | $36,513 | 71.2 |
 
+> **Later research.** The gap has narrowed a great deal. In [2023](https://www.bls.gov/opub/ted/2024/womens-earnings-were-83-6-percent-of-mens-in-2023.htm) American women who worked full time typically earned 83.6 per cent of what men did. Women lawyers earned 93.0 per cent, and in the Bureau of Labor Statistics' "other physicians" group the figure was 99.6. The comparison with this table isn't exact, because the new figures are weekly pay and cover employees only, not people with their own practice. Women still earned less in most occupations, but parents who favour a daughter because of the figures here would be working from an old picture.
+
 The odds, then, are against women earning high incomes. Bias in the market explains part of it. The authors ask whether the subsidies might be **helping to keep the inequality going**. In over 80 per cent of affluent homes over the past twenty years, the wife did not work full time, and such couples divorce at less than half the usual rate. A daughter sees that her mother didn't work and the marriage lasted. Many parents add the message, in subtle ways, that if she has no career they will help, and if she becomes a great success she will get no gifts or inheritance from them. So dependence is rewarded, and independence costs her money.
 
 ## Ann and Beth: the price of the dole
@@ -1493,6 +1523,8 @@ Household wealth was expected to grow nearly six times faster than the number of
 
 On top of that, living parents and grandparents were expected to give away more than **$1 trillion**, over $600,000 for each child of the affluent, in cash, houses, cars, property, shares and collections. The authors call that conservative, since it is only 6.3 per cent of what millionaires would hold. Much of it is tax-free. Each parent could give each child and grandchild $10,000 a year, so a couple with three children and six grandchildren could give $180,000 a year, and school fees and medical bills don't usually count. People who inherit from affluent parents are also much more likely than others of their age and income to spend it.
 
+> **Later research.** Federal estate tax now touches very few families, so much of the tax planning in Chapters 5 to 7 is out of date. A person who dies in 2027 can leave [$15.48 million](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) free of it, against $675,000 in 2001, and the top rate has fallen from 55 to 40 per cent. The share of deaths that led to any estate tax fell [from 2.1 per cent to 0.07 per cent](https://www.everycrsreport.com/reports/R48183.html) by 2019. The yearly tax-free gift is $20,000 a person in 2027, so the couple in this example could give $360,000. Husbands and wives can still inherit from each other free of the tax. The advice about fairness, trusts and good executors doesn't depend on any of this.
+
 ## Law: three specialities
 
 A father told the authors that his son, a second-year student with straight As, shouldn't become an attorney, because there were too many. There are too many law *graduates*, they said. There is always a demand for very good attorneys, and more still for those who can bring in business. They recommended three fields.
@@ -1600,6 +1632,8 @@ Industries change quickly. In 1984, 91.9 per cent of dry-cleaning partnerships m
 (A selection from the book's table.) High profits attract competitors, tastes change, and government policy shifts. Yet hard times can help those who stay. Nine out of ten coal-mining proprietors left, only 26 of the remaining 76 made money, and those 26 averaged about $600,000. Many successful owners say that they like a short rough spell, because it weeds out the competition.
 
 **Should you go into business for yourself?** Most people, the authors say plainly, have no business doing so. The average net income of America's fifteen million-plus sole proprietorships was **$6,200**. In a typical year about 25 per cent of them make nothing at all, nor do 42 per cent of partnerships, and only 55 per cent of corporations have any taxable income.
+
+> **Later research.** Averages hide two very different groups. A [2017 study](https://researchonline.lse.ac.uk/id/eprint/85971/1/SMARTANDILLICIT.pdf) of American workers separated owners who had set up a company from those who simply worked for themselves. Per hour, the typical owner of an incorporated business earned about 35 per cent more than the typical employee, and worked longer. The typical unincorporated owner, usually a one-person business, earned less than an employee, though some of that may be income they didn't report. The successful owners already stood out as teenagers, with higher test scores and more confidence, so the business alone doesn't explain their pay. The $6,200 in the book is for the second kind only.
 
 ## Why owners want their children to be professionals
 

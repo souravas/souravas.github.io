@@ -62,3 +62,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | Book, under `pages/hope/books/` | Checked | Notes added |
 |---|---|---|
 | `money/the-simple-path-to-wealth` | 23 December 2026 | 20 |
+| `money/the-millionaire-next-door` | 23 December 2026 | 17 |
