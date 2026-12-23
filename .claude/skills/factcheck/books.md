@@ -78,3 +78,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `career/so-good-they-cant-ignore-you` | 23 December 2026 | 19 |
 | `productivity/slow-productivity` | 23 December 2026 | 23 |
 | `thinking/how-to-decide` | 23 December 2026 | 20 |
+| `social/a-little-more-social` | 23 December 2026 | 18 |
