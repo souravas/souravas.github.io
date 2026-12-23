@@ -1,21 +1,21 @@
 ---
 name: booksummary
-description: Read one book from Sourav's Pending folder (C:\Users\sourav\Downloads\books\Pending, .epub) cover to cover and add a detailed, chapter-by-chapter summary of it to souravas.com/books under a category, research its doubtful or dated claims and mark them with sourced "Later research" and "Fact check" notes, then build, commit and push it and move the book to Done. Each run first claims its book by moving it to Processing, so several can run at once. Only when Sourav runs /booksummary, optionally with part of a book's title.
+description: Read one book from Sourav's Pending folder (C:\Users\sourav\Downloads\books\Pending, .epub) cover to cover and add a detailed, chapter-by-chapter summary of it to souravas.com/books under a category, research its doubtful or dated claims and mark them with sourced "Later research" and "Fact check" notes, then build, commit and push it and move the book to Done. Only when Sourav runs /booksummary, optionally with part of a book's title.
 argument-hint: "[part of a book's title]"
 disable-model-invocation: true
 ---
 
 # /booksummary
 
-One run is one book, start to finish: claim it, extract it, read every chapter, write the summary chapter by chapter, fact-check its claims, file it under a category, check the build, commit and push, and move the `.epub` to Done.
+One run is one book, start to finish: take it from Pending, extract it, read every chapter, write the summary chapter by chapter, fact-check its claims, file it under a category, check the build, commit and push, and move the `.epub` to Done.
 
 Running this skill is Sourav's request for all of it, including the commit and the push to `main` (which deploys souravas.com). Work through it without stopping to ask, except where a step says to stop. Book to summarize, if given: `$ARGUMENTS`
 
 | What | Where |
 |---|---|
 | Books waiting | `C:\Users\sourav\Downloads\books\Pending\*.epub` |
-| Books being summarized, each with its draft | `C:\Users\sourav\Downloads\books\Processing\<file>.epub` and `<file>.md` |
-| Claims to check in each, and what the research found | `C:\Users\sourav\Downloads\books\Processing\<file>.claims.md` |
+| The book being summarized, with its draft | `C:\Users\sourav\Downloads\books\Processing\<file>.epub` and `<file>.md` |
+| Its claims to check, and what the research found | `C:\Users\sourav\Downloads\books\Processing\<file>.claims.md` |
 | Books finished | `C:\Users\sourav\Downloads\books\Done\` |
 | Summaries on the site | `pages/hope/books/<category>/<book>/note.md`, served at `https://souravas.com/books/<book>/`; read [pages/hope/books/CLAUDE.md](../../../pages/hope/books/CLAUDE.md) before writing there |
 | EPUB to text | [scripts/extract_epub.py](scripts/extract_epub.py) |
@@ -23,25 +23,15 @@ Running this skill is Sourav's request for all of it, including the commit and t
 ## 1. Get ready
 
 - Be on `main` (`git branch --show-current`). Run `git pull --ff-only` so the push at the end does not collide; if it cannot fast-forward, stop and tell Sourav.
-- Other runs may be working in this same checkout, each on its own book. Whatever is uncommitted and not yours, a book folder under `pages/hope/books/` included, belongs to one of them or to Sourav: never edit, finish, stage, stash or delete it. If git says another process holds its lock, wait a few seconds and try again.
+- Other sessions may be working in this same checkout. Whatever is uncommitted and not yours belongs to one of them or to Sourav: never edit, finish, stage, stash or delete it.
 
-## 2. Claim the book
+## 2. Take the book
 
 - With an argument, match it case-insensitively against the `.epub` names in Pending and Processing: one match is the book; several, list them and ask which; none, say so and list what is pending.
 - Without one, take the first `.epub` in Pending in alphabetical order. None there: tell Sourav the Pending folder is empty, name any book in Processing, and stop.
-- A book still in Pending with an uncommitted folder under `pages/hope/books/` is being written by a run that did not claim it. Pass over it, or with an argument, stop and say so.
-- If the book is in Pending and a committed `pages/hope/books/*/*/note.md` already has it (same `title:` and `author:`), stop and tell Sourav where its summary is rather than writing it twice.
-- **Claim it before anything else**, extracting included, by creating its draft in Processing and then moving the book there:
-
-  ```powershell
-  $books = "C:\Users\sourav\Downloads\books"
-  New-Item -ItemType Directory -Force -Path "$books\Processing" | Out-Null
-  New-Item -ItemType File -Path "$books\Processing\<file>.md" -ErrorAction Stop | Out-Null
-  Move-Item -LiteralPath "$books\Pending\<file>.epub" -Destination "$books\Processing\" -ErrorAction Stop
-  ```
-
-  Creating the draft is the claim, in that order and without `-Force`: Windows lets only one run create a file, but can tell two runs that they both moved one. If the draft already exists, another run has the book: list Pending again and claim the next one (with an argument, stop and say so). If the draft was created but the book is gone from Pending, a run has just finished it: delete the empty draft you made and do the same. Never work on a book this run did not claim.
-- **A book already in Processing is another run's.** Take it only when Sourav's argument names it, which is how he resumes a run that stopped. Look at the `LastWriteTime` of its draft and its claims file first: either changed in the last 30 minutes, its run may still be going, so stop and say so. Otherwise extract it again and carry on from the first section the draft lacks, or, if it has them all, from step 8 with the claims not yet settled in the claims file. With no draft beside it, look for its folder under `pages/hope/books/`: uncommitted, the run stopped while publishing, so carry on from step 9 with that note; committed, only the rest of step 10 is left; none, start the book from the beginning.
+- If a committed `pages/hope/books/*/*/note.md` already has the book (same `title:` and `author:`), stop and tell Sourav where its summary is rather than writing it twice.
+- Move the book from Pending to Processing, creating that folder if need be, and start its empty draft beside it, `<file>.md`. The skill does one book at a time: if Processing already holds another, a run is going or has stopped, so name it in the report and leave it alone.
+- **A book already in Processing** is taken only when Sourav's argument names it, which is how he resumes a run that stopped. Extract it again and carry on from the first section the draft lacks, or, if it has them all, from step 8 with the claims not yet settled in the claims file. With no draft beside it, look for its folder under `pages/hope/books/`: uncommitted, the run stopped while publishing, so carry on from step 9 with that note; committed, only the rest of step 10 is left; none, start the book from the beginning.
 - Say in one line which book you are starting.
 
 ## 3. Extract it
@@ -54,7 +44,7 @@ Make the output folder new and empty, in this session's scratchpad directory (or
 
 ## 4. Plan from the table of contents
 
-From `toc.md`, and the `#`/`##` lines in the chapter files (they are the book's own headings; trust them over a garbled TOC label), list the book's sections in order: the front matter worth covering (author's note, preface, introduction), the parts, every chapter, the conclusion or epilogue and the appendices. Each gets a section in the note. Choose the category and folder name now (step 7), and open the draft, `Processing\<file>.md`, with the front matter and a bare `# The book in brief` heading to fill last. The draft is the note until step 9 moves it into the repository: a half-written note there can fail another run's build.
+From `toc.md`, and the `#`/`##` lines in the chapter files (they are the book's own headings; trust them over a garbled TOC label), list the book's sections in order: the front matter worth covering (author's note, preface, introduction), the parts, every chapter, the conclusion or epilogue and the appendices. Each gets a section in the note. Choose the category and folder name now (step 7), and open the draft, `Processing\<file>.md`, with the front matter and a bare `# The book in brief` heading to fill last. The draft is the note until step 9 moves it into the repository, since a half-written note there can fail the build.
 
 ## 5. Read the whole book, writing as you go
 
@@ -219,13 +209,6 @@ Name only the kinds the note has. With no notes, leave the paragraph as it was.
 ## 9. Check it
 
 - Read the finished draft once from the top against `toc.md`: every section there and in order, every list complete, an `## In practice` closing each chapter, the opening and closing sections written, nothing left as a placeholder, every claim in the claims file settled, and the chapters named in the opening matching where the notes of step 8 are. Fill any gap by reading that part of the book again.
-- **Then take the publishing turn.** Runs share `dist/`, the preview's port and git, so from here to the end of step 10 only one goes at a time:
-
-  ```powershell
-  New-Item -ItemType File -Path "C:\Users\sourav\Downloads\books\Processing\.publishing" -ErrorAction Stop | Out-Null
-  ```
-
-  If it fails because the file exists, another run is publishing: wait, trying again every minute. One whose `LastWriteTime` is over 30 minutes old was left by a run that stopped: remove it and take the turn. Remove the file once step 10 is done, and also if you have to stop before then; if nothing is committed yet, first move `note.md` back to `Processing\<file>.md` and delete the book's folder from the repository.
 - Make the book's folder in the repository: move the draft there as `note.md` (step 7).
 - `npm test` and `npm run build` must both pass. The build fails on a broken in-page link or bad front matter: fix it and run it again.
 - Look at it: start `.claude/launch.json`'s `preview` entry and open `/books/<folder>/` (Contents lists every chapter; the masthead shows the title, author and year) and `/books/` (the book listed when its category is selected). Stop the server afterwards.
@@ -241,8 +224,8 @@ Name only the kinds the note has. With no notes, leave the paragraph as it was.
   Move-Item -LiteralPath "C:\Users\sourav\Downloads\books\Processing\<file>.epub" -Destination "C:\Users\sourav\Downloads\books\Done\"
   ```
 
-- Give up the publishing turn (remove `Processing\.publishing`), then delete the claims file and the extraction folder.
+- Delete the claims file and the extraction folder.
 
 ## 11. Report
 
-A few lines: the book; its category, and whether it is new; the note's length (words, sections); how many fact-check notes of each kind, with the two or three that matter most in a sentence each, and any claim you could not settle; the commit and whether the push went through; the page, `https://souravas.com/books/<folder>/`, live once the deploy workflow finishes; and that the book is in Done. Name anything the note could not cover, such as a chapter that is only an image, and any other book in Processing whose draft has not changed for some hours: its run has probably stopped, and `/booksummary <part of its title>` resumes it.
+A few lines: the book; its category, and whether it is new; the note's length (words, sections); how many fact-check notes of each kind, with the two or three that matter most in a sentence each, and any claim you could not settle; the commit and whether the push went through; the page, `https://souravas.com/books/<folder>/`, live once the deploy workflow finishes; and that the book is in Done. Name anything the note could not cover, such as a chapter that is only an image, and any other book left in Processing: `/booksummary <part of its title>` resumes it.
