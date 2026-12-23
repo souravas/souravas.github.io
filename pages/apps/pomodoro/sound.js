@@ -329,5 +329,3 @@ export const stopAmbient = () => {
   gain.gain.setTargetAtTime(0, t, 0.12)
   src.stop(t + 0.8)
 }
-
-export const ambientPlaying = () => bed?.name ?? null
