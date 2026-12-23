@@ -7,7 +7,7 @@ summary: How to teach yourself hard skills quickly, through nine principles for 
 
 # The book in brief
 
-*Scott H. Young, Ultralearning: Master Hard Skills, Outsmart the Competition, and Accelerate Your Career (2019), with a foreword by James Clear. A chapter-by-chapter summary of the whole book, from the Foreword to the Appendix. The plan in "Putting it into practice" is assembled for this note from the book's advice; everything else is from the book.*
+*Scott H. Young, Ultralearning: Master Hard Skills, Outsmart the Competition, and Accelerate Your Career (2019), with a foreword by James Clear. A chapter-by-chapter summary of the whole book, from the Foreword to the Appendix. The plan in "Putting it into practice" is assembled for this note from the book's advice; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 2 and 5 to 14. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Most of us learned to learn at school: someone else chose the subject, set the pace and decided when we were done. Much of it didn't last, and much of what lasted turned out to be hard to use. Meanwhile the economy rewards people who can pick up difficult skills quickly, tuition keeps rising, and nearly everything worth learning is available free. The book asks what happens when people take charge of their own learning and go at it with full intensity.
 
@@ -246,6 +246,8 @@ This is bleak if you had counted on a basic education and hard work to give you 
 ## Education: tuition is too high
 
 Demand for skilled work has raised demand for college, but tuition has risen much faster than inflation, and decades of debt have become normal. Unless a degree brings a large rise in salary, it may not be worth the cost. Many excellent schools also fail to teach the vocational skills the new jobs need, so even graduates have gaps, and fast-changing fields keep opening new ones.
+
+> **Later research.** What students in the United States actually pay has fallen since then. At public four-year universities, tuition and fees after grants for new full-time in-state students peaked at $4,600 in 2012–13 and are put at $1,920 in 2026–27, in 2026 dollars, according to the [College Board](https://research.collegeboard.org/trends/college-pricing/highlights). Housing and food come on top. A degree also still pays on average: the [New York Fed](https://libertystreeteconomics.newyorkfed.org/2025/04/is-college-still-worth-it/) estimated the yearly return at 12.5 percent in 2024, though it may not be worth it for at least a quarter of graduates. Young's advice to check your own case still stands.
 
 Few people can stop their lives for years to go back to school. Self-directed learning can fit around other commitments and aim at exactly what is needed.
 
@@ -522,6 +524,8 @@ Young stands between them. Some learning is at the right level for flow; he ofte
 
 **How long should you study?** Longer is not always better. People retain more when practice is divided into several periods than when it is crammed, and **interleaving**, alternating between different parts of a skill or subject within a session, also helps. So with several hours to spend, cover a few topics. But chop your time too finely and it becomes hard to learn at all. Fifty minutes to an hour suits many tasks. If you have only one long block a week, take a few minutes' break every hour and split the time between aspects of the subject. These are guidelines: some people do best with twenty minutes, others with a whole day.
 
+> **Later research.** Mixing topics does not suit everything. A [2019 review of 59 studies](https://pubmed.ncbi.nlm.nih.gov/31556629/) found a moderate benefit overall, largest for telling paintings and other pictures apart, and smaller for mathematics. For learning words, studying one kind at a time did better, and for ordinary study texts there was no clear effect. It helps most when the things you are learning are easy to confuse.
+
 If your focus still breaks, look at three sources in turn.
 
 **Source 1: your environment.** Is the phone off? Is there internet, television or noise? Do you have your pens, books and light, or will you have to get up? People often overlook this for the same reason they overlook procrastination. They say music helps them concentrate, when it may really be a mild entertainment that makes an unwanted task bearable. You needn't work in a perfect place, and Young doesn't, but test your assumptions: do you get more done with the television on, or do you just like it? Multitasking may be fun, but it is wrong for ultralearning.
@@ -590,6 +594,8 @@ Ultralearners do the reverse. Craig tested himself on real *Jeopardy!* questions
 
 **Self-taught learners fall into the trap too.** Young's example is the language app Duolingo. It is colourful, fun and gives a strong sense of progress, but he suspects much of that is an illusion if you want to speak. It asks you to choose words from a small bank to translate a sentence. In a conversation there is no bank: you must pull words out of memory, or find a way round the ones you don't know. That is a different and much harder mental task. (He adds that the app can be used in more direct ways, mostly by repeating lessons in its mobile version.)
 
+> **Later research.** The app has since done better in tests than Young suspected, though the tests are mostly the company's own. In a [2021 study](https://doi.org/10.1111/flan.12600), 225 adults who had finished its beginners' Spanish or French course, using nothing else, read and listened about as well as university students after four semesters. When [Duolingo tested the speaking](https://blog.duolingo.com/how-well-does-duolingo-teach-speaking-skills) of 258 such learners, 66 percent in Spanish and 53 percent in French reached the level the course aims at, which is simple talk about everyday topics. University researchers also found [gains in speaking](https://eric.ed.gov/?id=EJ1258413) among 54 people who used a rival app, Babbel, for twelve weeks. These are people who kept going, and many don't. Talking to someone is still the more direct practice.
+
 **Problem sets matter more than lectures.** In the MIT Challenge the most valuable resource was the problem sets. Yet students who write to Young complain of missing lecture videos and almost never of missing problems. They seem to think that listening is where learning happens and that problems just check it. You often do need to cover material first, but much of the learning takes place while doing the thing you want to be good at.
 
 **Directness comes in degrees.** The simplest way to learn directly is to do the thing a lot: speak the language, make the games, solve the kind of problem that will be on the test. Sometimes the real situation is rare, hard to create or closed to you. Craig couldn't appear on the show hundreds of times, and no firm would hire Jaiswal. Then get as close as you can. Old show questions are much closer than random trivia, and a portfolio built with the firms' software in the firms' style is much closer than student projects. If you don't watch for directness, it is easy to slide into something comfortable that doesn't work.
@@ -604,7 +610,11 @@ Ultralearners do the reverse. Craig tested himself on real *Jeopardy!* questions
 - Howard Gardner points to evidence that even honours students in college physics often fail at basic problems posed in a slightly unfamiliar form.
 - Corporate training does no better. John Zenger, who ran a training company, wrote that researchers who evaluate training rigorously have trouble finding any change afterwards.
 
+> **Fact check.** The picture for economics is less bleak than the one study in this list. In a [national survey of American adults](https://minneapolisfed.org/article/1999/how-does-economic-education-impact-economic-literacy), those who had once taken an economics course scored 12 percentage points higher on a test of basic economics than those who had not. The difference remained after allowing for age, gender and whether they had finished college. A survey can't prove that the course was the cause, and the public as a whole did poorly. But "no better" is not the general finding.
+
 The first blow came in 1901, when Edward Thorndike and Robert Woodworth attacked **formal discipline theory**, the idea that the mind is like a muscle, so that Latin and geometry strengthen thinking in general. They showed that transfer is much narrower than people assumed. The theory keeps coming back in new clothes: teach everyone to program, or teach critical thinking, to raise general intelligence, or play brain-training games.
+
+> **Later research.** The verdict on brain training has hardened, but programming is a more open case. A [2023 review of the evidence](https://pubmed.ncbi.nlm.nih.gov/35939827/) concluded that training the mind on such tasks has no overall effect on unrelated abilities. For programming, a [2019 review of 105 studies](https://eric.ed.gov/?id=EJ1220317) found moderate gains in other skills, among them creative thinking and mathematics, with the least gain in school achievement and literacy. The gains looked bigger in studies where the comparison group was given nothing to do, so the true effect is probably smaller.
 
 **But transfer does exist.** Every analogy is transfer, and someone who can ice skate learns to Rollerblade faster. As Wilbert McKeachie put it, transfer is a paradox: it is missing when we want it, yet it happens all the time. Why does school fail to produce it? Haskell's reason is that transfer is hard while our knowledge is thin, and grows easier as knowledge deepens. Young adds his own hypothesis: **most formal learning is badly indirect.**
 
@@ -705,6 +715,8 @@ The usual academic mistake is to skip the direct stage and hope that enough sepa
 4. **The magnifying glass method.** If nothing can be removed, spend far more time on the part you want to improve than you normally would. To get better at research, Young spent about ten times as long on it as before. He still had to write the whole article, but most of his effort went where he wanted to grow.
 5. **Prerequisite chaining.** Begin with something you aren't ready for. When you do badly, step back, learn the one foundation you lacked, and try again. It can be frustrating, but it saves you from learning foundations that turn out not to matter. Barone simply started making pixel art, then studied colour theory when his colours failed. Lewis speaks from a phrasebook first and learns the grammar behind the phrases later.
 
+> **Fact check.** It matters which way you cut a skill up. A [2013 review of 37 studies](https://pubmed.ncbi.nlm.nih.gov/23691838/) found that practising parts separately generally left people worse at the whole task when the parts have to be done at the same time, but not when they come one after another. Practising the whole while giving more attention to one part, then another, worked well. That favours time slicing and the magnifying glass over drilling cognitive components alone, and it makes the return to the whole skill essential. The review also found that experienced learners gained less from such training, or were harmed more, which sits badly with the advice to drill most near mastery.
+
 ## Drilling with a purpose
 
 Many people hate drills because school made them practise things without saying why. When you have found your own bottleneck, the drill has a point, and designing it takes creativity: you are breaking a hard problem into parts and inventing a way at each.
@@ -746,6 +758,8 @@ Two easy explanations fail:
 - **"It is only because the practice resembled the test."** In another experiment the final test *was* to draw a concept map. Free recall still beat studying by concept map.
 - **"It is only the feedback."** The students got no feedback on what they had missed or got wrong. The effort of calling something to mind is a learning tool in itself.
 
+> **Fact check.** Nobody marked the students' answers, but they did get a second look at the text. In [the experiment](https://learninglab.psych.purdue.edu/downloads/2011/2011_Karpicke_Blunt_Science.pdf), the free-recall group read it, wrote down what they remembered, *read it again*, and then recalled it once more. So the study shows that recall and rereading together beat the same time spent on a concept map. It doesn't show that recall works as well when you never check. Treat going back to the text as part of the method.
+
 This is the **testing effect**.
 
 ## Why we don't notice
@@ -753,6 +767,8 @@ This is the **testing effect**.
 If retrieval is so much better, why do students avoid it?
 
 **First, we can't see directly how well we have learned something.** We rely on **judgments of learning**, feelings based partly on how smoothly things go. If studying feels easy, we think we have learned; if it is a struggle, we think we haven't. In the first few minutes the feeling is even right: tested at once, people who reviewed do better. Days later, retrieval wins by a wide margin. What helps now isn't what builds lasting memory.
+
+> **Later research.** A careful test at Harvard found the same illusion. In a [2019 study](https://pubmed.ncbi.nlm.nih.gov/31484770/), physics students were assigned at random either to work actively in class or to hear a lecture from an experienced, highly rated teacher, with the same content and handouts. The active group learned more but *felt* that they had learned less. The authors think that students take the extra effort as a sign that they are learning badly.
 
 **Second, we don't feel ready.** When Karpicke let students choose, the weaker ones went for more review, postponing practice tests until they were ready. When the experiment made them test themselves earlier, they learned more. Retrieval works better whether or not you are ready, especially if you can look up the answers afterwards.
 
@@ -772,6 +788,8 @@ There is a limit. If you wait too long, you may have forgotten the thing complet
 Retrieval does more than strengthen the past. In the **forward-testing effect**, regular testing on earlier material makes it easier to learn new material. It seems to help even when there is nothing yet to retrieve, as when you attempt a problem whose method you haven't been taught.
 
 Researchers offer two explanations. One is that searching for an answer you don't have builds the search route anyway, like laying a road to a building that has not been put up yet. The other is attention: having met a problem, your mind is primed to notice the solution when it comes along. Either way, it can pay to start testing before you could possibly get the answer right.
+
+> **Later research.** Testing first does work, but narrowly. A [2023 review](https://pubmed.ncbi.nlm.nih.gov/37640836/) found that being asked questions before studying gave a moderate boost on the points that were asked about, and practically none on the rest of the material. So ask yourself about what matters most. For problems, a [2021 review of 53 studies](https://eric.ed.gov/?id=EJ1308129) found that trying to solve one before being taught the method usually beat being taught first. The exceptions were children in about the second to fifth grade, and general skills that belong to no one subject.
 
 ## What is worth remembering?
 
@@ -793,6 +811,8 @@ In the MIT Challenge, Young made sure to retain what he needed for the programmi
 3. **The question-book method.** Take notes as questions, with a reference to where the answer is. Write down not the date of Magna Carta but a question asking for it. Avoid the mistake he made with a book on computational neuroscience, where he turned every fact into a question and ended up quizzing himself on firing rates and who proposed what. Turn the *big idea* of a section into a question. That takes thought, because the main idea is often left unstated. A useful limit is **one question per section**.
 4. **Self-generated challenges.** For skills, recalling information isn't enough. As you read or watch, write yourself challenges to do later: when you meet a new programming technique, note that you must use it in a real example. The list becomes a store of practice, and turns things you have heard of into tools you can use.
 5. **Closed-book learning.** Almost any activity becomes retrieval if you take away the chance to look. Concept maps did badly in the experiment, but Young suspects that drawing them with the book shut would have worked much better. The same goes for direct practice and drills.
+
+> **Later research.** Young's guess about concept maps is right, and had already been tested. In a [2014 study](https://eric.ed.gov/?id=EJ1054476) by the same two researchers, maps drawn from memory worked as well as written recall, and both beat more studying. A [2024 study](https://pubmed.ncbi.nlm.nih.gov/38900767/) of 129 pupils in biology classes also found that those who drew their maps without the text learned more than those who kept it open, although their maps were poorer.
 
 ## Retrieval in every biography
 
@@ -839,6 +859,8 @@ The difference lies in the type:
 - It often hurts when it is aimed at the **ego**. Judgments of you as a person, whether flattering ("so smart") or insulting ("lazy"), usually harm learning. So does praise in general, which teachers often give and students enjoy.
 - Even useful feedback can fail if the person rejects it, lowers their standards or gives up. Who gives it matters too, since a teacher or peer brings social pressures along with the information.
 
+> **Fact check.** On praise, this goes further than its source. In [Kluger and DeNisi's figures](https://mrbartonmaths.com/resourcesnew/8.%20Research/Marking%20and%20Feedback/The%20effects%20of%20feedback%20interventions.pdf), feedback that included praise had almost no effect on average (0.09), while feedback without praise had a small to moderate one (0.34). So praise mostly wastes the chance to help, and doesn't usually do harm. A [2020 review of 435 studies](https://pubmed.ncbi.nlm.nih.gov/32038429/) of students agrees that the information is what counts. It found feedback backfiring less often, with [17 percent](https://pmc.ncbi.nlm.nih.gov/articles/PMC6987456/) of the results negative against the 38 percent here.
+
 Young draws two conclusions.
 
 **First, be on guard in two ways.** Don't overreact to feedback, positive or negative, that has no specific information in it. Ultralearners all seek feedback, but don't act on all of it: Barone ignored many comments on his early drafts when they conflicted with his vision. And watch your motivation, which can be damaged by feedback that is too harsh *or* too kind. That is why Rock discounts the applause his fame produces.
@@ -869,6 +891,8 @@ So the aim isn't to collect as much feedback as possible. It is also to know wha
 ## How fast should it be?
 
 In real classrooms, immediate feedback usually beats delayed; a review by James and Chen-Lin Kulik supports this. Ericsson agrees, when it helps you find mistakes and try a corrected version. Laboratory studies tend to favour delay, perhaps because seeing the question and the answer again later works as a second, spaced exposure. If so, the lesson is to get feedback at once *and* review later.
+
+> **Later research.** In real courses the timing may hardly matter. A [2021 experiment](https://doi.org/10.1177/25152459211027575) in 38 college classes compared feedback given at once with feedback given a few days later, and found practically no difference in later scores. There were only hints that a delay may help a little in some kinds of class. That is about marked coursework. It doesn't test correcting yourself after every problem, as Young did.
 
 Young recommends faster feedback, with one warning: **not before you have tried your hardest.** In some early studies in which immediate feedback did not help, people could see the answer before finishing their own, so they copied it. That turns retrieval into passive review. For hard problems, set a timer and keep thinking until it goes off before you look.
 
@@ -919,6 +943,8 @@ Scrabble words may not matter to you. Memory does: programmers need syntax, acco
 
 A review of studies found that doctors who have practised longer tend to give *worse* care, as knowledge from medical school slips away despite full-time work.
 
+> **Fact check.** Forgetting is only one possible reason, and it isn't true of all doctors. In the [review](https://pubmed.ncbi.nlm.nih.gov/15710959/), about half of 62 comparisons found that doctors with more years did worse on everything measured, a fifth found it for some things only, and another fifth found no link. In a [2017 study](https://pubmed.ncbi.nlm.nih.gov/28512089/) of more than 700,000 hospital stays, 10.8 percent of patients died within thirty days when their doctor was under forty, against 12.1 percent when the doctor was sixty or over. But among doctors who saw many patients, age made no difference. Neither proves the cause, but the second suits Young's larger point that skills last when they are used.
+
 In one of the first psychological experiments ever done, Hermann Ebbinghaus spent years memorising nonsense syllables and testing himself. He discovered the **forgetting curve**: we forget very quickly straight after learning, and then more and more slowly. The mind is a leaky bucket with most of its holes near the top, so what sinks to the bottom leaks out slowly.
 
 There are three main theories, and each probably explains part of it:
@@ -941,11 +967,15 @@ Few findings about study are better supported: **don't cram** if you care about 
 - **Simple schedules** work too. After the year of languages, Young booked thirty minutes of conversation a week in each language, by video through a tutoring site, for a year, then once a month for two more. He doesn't know if it was the ideal schedule, but it was far better than doing nothing.
 - **Refresher projects** suit skills that don't fit into half an hour a week, such as programming. The spacing won't be ideal and some relearning will be needed. Put them in the calendar in advance.
 
+> **Later research.** Spacing has since passed a very large test. In a [trial with 26,258 American family doctors and trainees](https://pubmed.ncbi.nlm.nih.gov/39250798/), some were given questions again at intervals and others weren't. Those who were later got 58 percent right, against 43 percent. On reworded questions more than a year afterwards the lead was smaller but still there, 58 percent against 52. Two repeats beat one, and the exact schedule made no real difference, which supports choosing a simple system that you will keep up.
+
 ## Mechanism 2: proceduralization
 
 People say "like riding a bicycle", not "like remembering trigonometry". There is evidence that **procedural** knowledge (knowing how) is stored differently from **declarative** knowledge (knowing that), and is forgotten much less easily.
 
 Many skills begin declarative and become procedural with practice. A new typist has to recall where each letter is. An expert types whole words without thinking and, if asked where the *w* is, may have to move their fingers to find out. The explicit memory has faded and the lasting one is in the hands. A PIN you type by feel is the same.
+
+> **Fact check.** Knowing how is not safe from forgetting unless it has been practised a great deal. A [2012 review of 11 studies](https://pubmed.ncbi.nlm.nih.gov/22391016/) looked at health workers who had taken a course in advanced resuscitation. Both knowledge and skills had faded by six months to a year, and the skills faded *faster*. The authors say that the evidence is thin. The difference from typing is probably the amount of practice: these skills were learned on a course and then, for many, seldom used. If you learn something like first aid, book refreshers.
 
 This suggests a strategy: don't spread practice evenly. **Repeat a core so often that it becomes automatic.** Speaking constantly gave Young and his friend a set of phrases neither will ever forget, whereas a course that keeps moving on to harder material may never make the basics stick. He thinks that this was the main flaw of the MIT Challenge: which skills became automatic was left to chance.
 
@@ -956,6 +986,8 @@ Most skills are only partly automatic, and some may always need thought. You cou
 **Overlearning** is practice beyond the point where you can do something correctly. In a typical experiment people learn a task, such as putting a rifle together or running an emergency checklist, until they get it right once, and some then go on practising. Their performance doesn't improve, but they remember it for longer.
 
 In experiments the extra memory usually lasts only a week or two, which suits skills like first aid that must stay fresh between trainings. Young suspects that combined with spacing and proceduralization over a long project the effect lasts far longer. After one month of portraits he still remembers how to map a face, because he did it so many times. Some patterns from MIT mathematics and programming have stayed too, because they were parts of so many larger problems.
+
+> **Fact check.** For facts and mathematics, extra practice in the same sitting can be poor value, which the book doesn't say. In [one pair of experiments](https://eric.ed.gov/?id=ED505642), students who solved nine problems at one go did no better one or four weeks later than those who solved three. Splitting ten problems across two sessions nearly doubled scores at four weeks. In [another pair](https://eric.ed.gov/?id=ED505637), with geography facts and word meanings, extra practice gave a big lead after a week that then shrank sharply. So once you can do it, stop, and do the extra on another day. That fits Young's hunch that overlearning needs spacing.
 
 It goes well with directness, since using a skill for real repeats its core constantly. School spreads practice evenly over everything. Young knows people who studied a language for years and have larger vocabularies and subtler grammar than he has, but trip over basic phrases.
 
@@ -1038,6 +1070,8 @@ The danger they avoided is the **illusion of explanatory depth**: we think we un
 
 **Rule 4: don't fool yourself.** Feynman liked to say that you are the easiest person for you to fool. In the **Dunning-Kruger effect**, people who know little about a subject think they know more than those who know a lot, since judging your ability takes the same knowledge you lack. The remedy is to ask questions, especially "dumb" ones. Feynman asked them freely, which made people think at first that he was slow, and he noticed things others missed. In Brazil, students complained that his simple questions wasted time. It turned out that they couldn't answer and each thought they were the only one.
 
+> **Later research.** How strong this effect is remains in dispute. Part of the usual pattern would appear anyway, because most people rate themselves above average and any imperfect test pulls extreme scores towards the middle. A [2020 study of 929 people](https://gwern.net/doc/iq/2020-gignac.pdf) that allowed for this found no sign of it for intelligence. A [2023 reply](https://pure.eur.nl/ws/portalfiles/portal/146015357/1-s2.0-S0160289622000988-main.pdf) using a more representative sample did find it, but tiny. For grammar and logic, a [2021 repeat of the original tests](https://pubmed.ncbi.nlm.nih.gov/33633375/), with about 4,000 people in each, supported the idea that weaker performers are worse at telling whether an answer is right. Feynman's rule is sound either way.
+
 ## The Feynman Technique
 
 Young combined these habits into a method he used heavily during the MIT Challenge:
@@ -1047,6 +1081,8 @@ Young combined these habits into a method he used heavily during the MIT Challen
 3. When you get stuck and can't explain clearly, go back to the book, notes or teacher, find the answer, and return.
 
 It works as the bicycle drawing does: having to spell something out exposes the gaps you hadn't noticed. (A footnote admits the name may give Feynman more credit than he is due, as it isn't clear that he ever used this exact method.)
+
+> **Later research.** Explaining does help you learn, but the way you do it seems to matter. A [2018 review of 64 reports](https://eric.ed.gov/?id=EJ1186664) found a moderate gain when learners were prompted to explain the material to themselves. Teaching an imaginary listener has had mixed results. A [2022 review](https://link.springer.com/article/10.1007/s10648-021-09643-4) found that several studies saw no benefit, and that speaking worked more reliably than writing. On limited evidence, its authors advise explaining aloud and from memory, then studying the material again. So once you half know a topic, try the second step out loud with the book shut.
 
 Three ways to use it:
 
@@ -1110,6 +1146,8 @@ The options multiply at each level, so there is a tension between trying things 
 
 Carol Dweck distinguishes a **fixed mindset**, which sees ability as given, from a **growth mindset**, which sees it as something you can improve; each tends to come true. Young's **experimental mindset** builds on the second. It holds that improvement is possible, and also that there are very many routes to it, so you need an active plan to explore them. If you are sure you have a set learning style, or a weakness that can't be changed, you'll never try.
 
+> **Later research.** Teaching people a growth mindset does much less than was once claimed. In a [national American trial](https://pubmed.ncbi.nlm.nih.gov/31391586/), with Dweck among its authors, a lesson of under an hour improved the grades of lower-achieving students. But a [2023 review](https://pubmed.ncbi.nlm.nih.gov/36326645/) of 63 studies found a very small effect overall and no reliable one in the best studies. [Other researchers](https://pubmed.ncbi.nlm.nih.gov/37701627/) who reanalysed its data did find a benefit for students at risk. Young's own version, an active plan to try different methods, doesn't depend on this.
+
 ## Five tactics
 
 Random activity doesn't lead to mastery. An experiment begins with knowing what problem you face and thinking of ways to solve it.
@@ -1159,6 +1197,8 @@ Deciding in advance does two things. It puts the project ahead of other claims o
 1. **How much time?** It may be set by your life: a free month between jobs, or a few hours a week.
 2. **When?** Sunday mornings, an hour before work, lunch breaks: whatever is easiest. Keep it the **same every week**, since consistency turns it into a habit and costs less effort. An irregular schedule is better than none but takes more discipline. Short, spaced sessions are better for memory, but tasks with a long warm-up, such as writing or programming, may need longer blocks. If you take a long time to get going, go longer; if you are working within minutes, go shorter and spread it out.
 3. **For how long?** Prefer short projects. One intense month leaves less room for life to interrupt or motivation to fade. Break a large goal into several projects of a few months each.
+
+> **Later research.** On the second point, a rigid timetable may not be the best way to build a habit. In a [field experiment with 2,508 employees](https://pmc.ncbi.nlm.nih.gov/articles/PMC8734590/) of a large company, some were paid for going to the gym within a daily time slot they had chosen, and others for going at any time. The fixed-slot group went *less*, both while they were paid and afterwards. This was exercise and not study, and money was involved. It is still worth booking your hours, but decide as well when you will make up a session you miss.
 
 Then **put every hour in your calendar.** You will see clashes with holidays and work, you'll be more likely to follow it, and it shows that you are serious. Before the MIT Challenge, Young planned to study from 7 a.m. to 6 p.m. with a short lunch. He almost never managed it, but writing it down prepared him. If you are unwilling to put the hours in the calendar, you are probably unwilling to put them in at all, and your heart may not be in it.
 
@@ -1265,6 +1305,8 @@ He set out his method in a book, *Raise a Genius!* He claimed it would work for 
 4. **Give positive reinforcement.** Failure and fear reduce achievement, and a run of defeats can do lasting harm. Losing too often, or being confused, kills enthusiasm, and so does winning too easily. While he was still the stronger player, László adjusted his play so that the girls were stretched but won often enough. The first aim is to awaken interest, until the child loves the thing almost to the point of obsession.
 5. **Never coerce.** Serious results can't be forced. Discipline and motivation must come from the child, and one of the most important tasks of education is to teach **self-education**. This mattered a great deal, because the girls soon knew more chess than he did.
 
+> **Later research.** On the second principle, early specialising seems to be the usual road to being a very good *young* performer, and not to being among the best as an adult. A [2025 review in *Science*](https://pubmed.ncbi.nlm.nih.gov/41411418/) brought together evidence on top scientists, musicians, athletes and chess players. Those who stood out when young and those who were world-class as adults were mostly different people. The adults had typically done less practice in their own field early on, more in other fields, and had improved more gradually. These are patterns and not experiments, and the Polgárs are a striking exception. They show that the early road can work, not that it is the best bet for another child.
+
 Beyond that, the parents gave the girls every resource: a database of more than 200,000 games, every chess book they could get, tutors, and home schooling.
 
 ## The nine principles in the Polgár home
@@ -1286,6 +1328,8 @@ Beyond that, the parents gave the girls every resource: a database of more than 
 Research has no firm answers here, and emotions, culture and relationships make it more complicated. So Young offers starting points and not rules.
 
 **1. Create an inspiring goal,** or, better, let people design their own. Learning intensely takes a compelling reason. Coding bootcamps can demand up to eighty hours a week because a well-paid job waits at the end. In other cases an existing interest is amplified: Young only mildly regretted not studying computer science until he had the idea of doing a whole degree in a year; Craig liked trivia until he saw a chance of being on the show; Barone loved a childhood game. Look for the sparks that are already there, instead of imposing the subjects you think best. Once people understand what an ultralearning project looks like, they can think of their own.
+
+> **Later research.** The well-paid job at the end of a bootcamp is much less certain now. In December 2024 the education company 2U, whose bootcamps had produced about 96,000 graduates, [said it would drop them](https://www.highereddive.com/news/2u-exit-boot-camps-transition-microcredentials/734798/), after blaming falling demand on fewer entry-level technology jobs and on artificial intelligence. American [payroll records up to June 2026](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) show that employment of people aged 22 to 25 in the work most exposed to AI was 19 percent lower than if it had kept pace with other work, with no such gap for experienced workers. The authors don't claim to have proved that AI is the cause. Before you pay for a course, ask recent graduates what happened to them, as Chapter 4 advises.
 
 **2. Be careful with competition.** You don't need to feel you *are* good at something to work at it, but you do need to feel that you *could* be. People turn feelings of inadequacy into fate: no good at maths, can only draw stick figures. There may be some truth in it, but believing it also takes away the motivation to improve. Much depends on whom you compare yourself with. Many ultralearners chose projects too unusual to compare. De Montebello could put any shortfall down to his inexperience; among a dozen equally new competitors, he might have decided he just wasn't good enough. The Polgárs started so early that competition always flattered them. So:
 
