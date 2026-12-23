@@ -6,7 +6,7 @@ Write summaries only on request. Follow [booksummary](../../../.claude/skills/bo
 
 - Each book needs only `<category>/<slug>/note.md`. Use lowercase words separated by hyphens. The slug must be unique across categories and sets `/books/<slug>/`. The category folder supplies its display name.
 - Open with `title`, `author`, four-digit `year` and `summary` front matter. Use `#` for chapters and parts. See `isPart` in [markdown.js](../../../shared/reader/markdown.js) for part labels and panels.
-- Keep sourced `> **Later research.**` and `> **Fact check.**` blocks separate, immediately after the claim. Name affected chapters in the opening line. Only [factcheck](../../../.claude/skills/factcheck/SKILL.md) adds these, one book per run in [priority order](../../../.claude/skills/factcheck/books.md). Never write them from memory.
+- Keep sourced `> **Later research.**` and `> **Fact check.**` blocks separate, immediately after the claim. Name affected chapters in the opening line. [booksummary](../../../.claude/skills/booksummary/SKILL.md) step 8 has the rules and adds them to each new book. Follow the same step when asked to check a published one. Never write them from memory.
 - [shelf.js](shelf.js) discovers notes. [Vite](../../../build/documents.js) generates each HTML entry in memory from [book.html](book.html). Restart dev after adding a book. Existing notes refresh individually. [Tests](shelf.test.js) render every note.
 
 ## Library
