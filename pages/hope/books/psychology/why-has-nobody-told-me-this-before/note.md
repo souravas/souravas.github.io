@@ -7,7 +7,7 @@ summary: A clinical psychologist's toolbox for low mood, motivation, painful emo
 
 # The book in brief
 
-*Dr Julie Smith, Why Has Nobody Told Me This Before? (2022). A chapter-by-chapter summary of the whole book, from the Introduction to the Resources. Examples marked "Original example" are written for this note, the "In practice" lists restate each chapter's advice as things to do, and the plan in "Putting it into practice" arranges the book's tools in an order of its own; everything else is from the book.*
+*Dr Julie Smith, Why Has Nobody Told Me This Before? (2022). A chapter-by-chapter summary of the whole book, from the Introduction to the Resources. Examples marked "Original example" are written for this note, the "In practice" lists restate each chapter's advice as things to do, and the plan in "Putting it into practice" arranges the book's tools in an order of its own; everything else is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in Chapters 3, 5, 7, 8, 9, 14, 15, 16, 19, 22, 24, 25, 26, 29, 30, 31 and 35. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Julie Smith, a clinical psychologist in Hampshire, England, kept hearing the same question from people in therapy: why had nobody told them this before? They had arrived believing that their painful feelings proved a fault in their brain or character, and that nothing could be done. Many of them did not need years of analysis. They needed to be taught how mind and body work and what to do on a hard day. Smith began passing this on in one-minute videos that reached millions, and wrote the book to give the detail that a minute leaves out.
 
@@ -371,6 +371,8 @@ Gratitude practice is another simple way to train the turning of attention. It s
 2. Spend a few minutes thinking about them, and allow yourself to feel the sensations and emotions that come.
 3. Repeat it every day. Once is pleasant, but daily practice is what builds the muscle.
 
+> **Later research.** Gratitude practice does help, but only a little. A [2025 analysis](https://pubmed.ncbi.nlm.nih.gov/40627390/) of 145 papers, with about 24,800 people in 28 countries, found a small rise in wellbeing. For low mood and anxiety, a [2020 review](https://link.springer.com/article/10.1007/s10902-020-00236-6) of 27 studies, which the book lists among its sources, also found a small effect, and its authors advise people who want relief from those symptoms to choose something with stronger evidence. It is a pleasant habit, not a treatment.
+
 ## In practice
 
 - Hold a painful thought at arm's length: notice it, notice what it does to you, and remember that you are the one looking at it.
@@ -483,6 +485,12 @@ If you are tempted to skip this because you have heard it all before, Smith says
 - Being outside in nature may add to the effect. Adults having cognitive behavioural therapy for depression in a forest setting had a remission rate 61 per cent higher than those who went through the same programme in a hospital (Kim and colleagues, 2009).
 - If you cannot face vigorous exercise, the slower movements of yoga can still have a significant effect on mood, and make it easier to calm mind and body quickly (Josefsson and colleagues, 2013).
 
+> **Fact check.** The forest figure is misread. In the [study](https://pubmed.ncbi.nlm.nih.gov/20140122/), 61 per cent was the remission rate itself, not the gap between the groups: 14 of 23 people recovered in the forest group, against 4 of 19 in the hospital. That gap is larger than the book says, but it rests on very few people. They were not fully randomised, they were also taking medication, and on one of the two depression scales the average scores of the two groups did not differ. The authors themselves ask for large, well-controlled trials.
+
+> **Fact check.** The dopamine claim is less certain than it sounds. The [paper cited](https://pubmed.ncbi.nlm.nih.gov/21459101/) is a review about addiction, and much of its evidence on exercise comes from rats and mice. In people the results are thin and mixed. Brain scans of [12 regular exercisers](https://pubmed.ncbi.nlm.nih.gov/10945526/) showed no change in dopamine after a hard half-hour run. In a [trial with 19 people](https://pubmed.ncbi.nlm.nih.gov/26503310/) being treated for methamphetamine addiction, eight weeks of training did raise the number of available receptors. Whether exercise makes ordinary pleasures stronger in healthy people has not been settled by studies like these.
+
+> **Later research.** Exercise still looks helpful for depression, but "strong" may be too much. The [Cochrane review](https://pubmed.ncbi.nlm.nih.gov/41500513/), updated in January 2026 with 73 trials, found that it may reduce symptoms moderately, and by less in the few best-run trials. It seemed to work about as well as talking therapy, and perhaps as well as medication, though that rests on small trials. Few studies followed people for long. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38355154/) of 218 trials found benefits from walking, jogging, strength training and yoga, but rated its own confidence as low. If you take medication, do not swap it for exercise without talking to your doctor.
+
 Exercise has been sold as pain to be endured for the sake of how you look, and it is no wonder that many people feel it is not for them. How it makes you feel has been left out for too long, though many rediscovered it on their daily walks during the pandemic, when being shut indoors made the effect obvious.
 
 You do not need ultramarathons or an expensive gym. It is easier to build momentum if you start as small as you can: put on music you love at home and dance until you are slightly out of breath. Small and enjoyable is what lasts. A single workout will not change everything, but a small increase in activity that you can keep up may set off much larger changes.
@@ -501,9 +509,13 @@ Deprive anybody of sleep and they become vulnerable to physical and mental illne
 - **Avoid caffeine in the late afternoon and evening.** Energy drinks marketed to young people often contain a lot, which disturbs sleep and causes symptoms of anxiety.
 - **Do not take in too much of anything before bed**, especially big meals high in refined sugar. Anything that makes stress levels spike will not help you to fall asleep or stay asleep.
 
+> **Later research.** Two of these tips can now be made more exact. On exercise, a [2025 study](https://pubmed.ncbi.nlm.nih.gov/40234380/) of 14,689 people who wore a fitness tracker for a year found that hard sessions close to bedtime went with later, shorter and poorer sleep, while exercise that ended at least four hours before sleep made no difference. An evening workout is fine if it is light or early enough. On caffeine, the dose matters. In a [trial with 23 men](https://pubmed.ncbi.nlm.nih.gov/39377163/), 100 mg, about one cup of coffee, did no measurable harm even four hours before bed, but 400 mg disturbed sleep when taken up to 12 hours before. After several strong coffees or a large energy drink, stopping in the late afternoon may be too late.
+
 ## Nutrition
 
 Mental and physical health are woven into the same basket, and when one moves so does the other. How you feed your brain affects how you feel. Improving what you eat can bring large benefits for depressive symptoms (Jacka and colleagues, 2017), and may help to prevent depression as we age (Sanchez-Villegas and colleagues, 2013).
+
+> **Fact check.** The evidence that diet prevents depression is weaker than this. In the [2013 trial cited](https://pubmed.ncbi.nlm.nih.gov/24229349/), older Spanish adults on a Mediterranean diet with nuts did not have significantly less depression than those on a low-fat diet. A clear difference appeared only among those with type 2 diabetes. The [2017 study](https://pubmed.ncbi.nlm.nih.gov/28137247/) of people who were already depressed was more encouraging, with 32 per cent recovering on a better diet against 8 per cent given social support, but it had only 67 people. A larger [2019 trial](https://pubmed.ncbi.nlm.nih.gov/30835307/) gave 1,025 overweight adults supplements, coaching on eating habits, both or neither, and none of it prevented depression. Eating well is worth doing for many reasons, but do not rely on it alone to keep depression away.
 
 There is no single strict diet that protects mental health. The traditional Mediterranean diet has the largest and strongest body of evidence, but the traditional Norwegian, Japanese and Anglo-Saxon diets are also linked with a lower risk of depression (Jacka, 2019). What they share is whole, unprocessed food, healthy fats and wholegrains. There is plenty of misinformation about food, so learn from credible sources (Smith lists some at the end of the book).
 
@@ -522,6 +534,8 @@ Each change looks too small to matter, but they add up. A drop of cordial in a t
 Good relationships are among the most powerful means of staying mentally well throughout life (Waldinger and Schulz, 2010). When they go badly, mood can crash. It works in the other direction too: a falling mood can damage relationships and leave you disconnected and lonely.
 
 This is the trap of depression. It tells you to hide until you feel better, so you wait. Some time alone can recharge you, but it easily becomes a spiral of rumination and self-loathing that keeps depression going. Being with others, even when you do not feel like it, helps to lift mood and pulls you out of your head into the real world. Good social support is linked with better outcomes for mood (Nakahara and colleagues, 2009).
+
+> **Fact check.** The point about social support is sound, but the source given for it is the wrong one. [Nakahara and colleagues](https://pubmed.ncbi.nlm.nih.gov/19673808/) measured the heart rates of 13 pianists as they played and listened to music. Better evidence is elsewhere in the book's own list of references: a [2018 review](https://pubmed.ncbi.nlm.nih.gov/29843662/) of 34 studies found that people with depression who feel poorly supported go on to have worse symptoms and recover less well.
 
 Many people who hide their struggles are convinced that they would be a burden. The evidence says otherwise: social support benefits the person giving it as well as the person receiving it (Inagaki and colleagues, 2012). So one of the strongest things you can do is to swim against the tide that carries you towards isolation. Do not wait until you feel like it. The action comes first and the feeling follows.
 
@@ -617,6 +631,8 @@ The two strongest supports are:
 - **Exercise.** It relieves stress and strengthens willpower both at once and over the long term (Oaten and Cheng, 2006; Rensburg and colleagues, 2009). Whatever change you are working on, being a little more active will help you to keep it up (McGonigal, 2012).
 - **Sleep.** One bad night is enough to bring more stress, poor concentration and low mood the next day. Self-control takes energy, and a tired brain has less of it and reacts more strongly to stress.
 
+> **Fact check.** The science of willpower in this chapter is shakier than it looks. The idea that self-control is a store of energy that runs down has done badly in large tests: [23 laboratories](https://pubmed.ncbi.nlm.nih.gov/27474142/) with 2,141 people, and then [36 more](https://pubmed.ncbi.nlm.nih.gov/34520296/) with 3,531, found almost no effect. The link with heart-rate variability is real but weak, and a [2016 review](https://pubmed.ncbi.nlm.nih.gov/26747415/) warned that even this may be inflated, because studies that find nothing are less often published. The Barton and Pretty study cited earlier for willpower [measured mood and self-esteem](https://pubmed.ncbi.nlm.nih.gov/20337470/), not willpower. Exercise and sleep are still good for you, but they are not proven ways to refill a tank.
+
 ## Change your relationship with failure
 
 The prospect of failure can drain motivation, but how much depends on what failure means to you. If each slip is followed by a vicious attack on yourself, you will feel ashamed and defeated. If failure means being unworthy, starting anything new is overwhelming, and you procrastinate, sabotaging the thing before it starts in order to protect yourself from shame.
@@ -683,6 +699,8 @@ Smith's tips for establishing a habit:
 ## How to persist for the long haul
 
 Research has challenged the belief that success is all inborn talent. Grit (Duckworth and colleagues, 2007), and in particular perseverance (Crede and colleagues, 2017), plays a vital part. But perseverance does not mean driving on until you burn out, as many people learn the hard way.
+
+> **Fact check.** The second paper cited is more critical than "vital" suggests. [Credé and colleagues](https://pubmed.ncbi.nlm.nih.gov/27845531/) pooled 88 groups with nearly 67,000 people and found that grit was only moderately linked with performance. It overlapped so much with being conscientious, a trait psychologists already measured, that they questioned whether it is a separate thing at all. They also expected that training people to be grittier would have only weak effects. Perseverance came out best, as Smith says, so sticking at things does count, but it is one ingredient among several.
 
 **Balance effort with rest.** Long-term goals need the stress of effort to be offset by the replenishment of rest. Elite athletes nap between training sessions, and professional singers may go for days without speaking to rest their voices. You do not have to be working all the time, or feel fresh all the time. You have to listen to your body and step back, so that you can drive forward again.
 
@@ -760,6 +778,8 @@ What do you do when you know that something has to change, but not what or how? 
 Sometimes the change you need is obvious. More often there is a stretch of strain and discomfort in which you can tell that things are not as you would like, without being able to say why or how to improve them.
 
 This is where metacognition, the ability from Chapter 3 to think about your own experience, becomes the centre of the work. Smith recalls a remark attributed to Albert Einstein, that given an hour to solve a problem he would spend 55 minutes thinking about the problem and five on the solution. It comes to her mind when people assume that therapy means sitting in a room and dwelling on your problems. Therapy does involve thinking about them, but with a method, because the most effective way to solve a problem is to know it inside out.
+
+> **Fact check.** Einstein almost certainly never said this. [Quote Investigator](https://quoteinvestigator.com/2014/05/22/solve/) found no good evidence for it. The earliest version it traced, from 1945, credits a mathematics professor at Indiana University, Robert Aley, and Einstein's name was not attached until 1973. The advice is no worse for that.
 
 ## Look back, then catch it live
 
@@ -1025,6 +1045,8 @@ The pain can feel unbearable and terrifying in its size, so it makes perfect sen
 
 You may seem to manage by keeping very busy, by drinking or by denying what has happened. Then something small blows the lid off. The pain bursts out and leaves you shocked and doubting whether you can cope. Unresolved grief is linked with depression, suicidality and alcohol abuse (Zisook and Lyons, 1990).
 
+> **Fact check.** The research on holding grief back is more divided than this. [One study](https://pubmed.ncbi.nlm.nih.gov/15709835/) followed bereaved husbands, wives and parents in the United States and China. Among the Americans, deliberately avoiding grief did predict doing worse later, as Smith says, but so did thinking and talking about it a great deal. Among the Chinese, neither made a clear difference. And a [study of 205 people](https://pubmed.ncbi.nlm.nih.gov/12416919/), first interviewed years before they lost a husband or wife, found that resilience was the most common pattern. So if you are coping fairly well, it need not mean that you are hiding from your grief or that it will catch up with you.
+
 ## A few strides into the ocean
 
 This is easy to say and very hard to live through. Grief looks like an ocean, as deep as it is wide. You start by understanding what to expect, and by learning what helps you to get through it. Then you take one experience at a time. You walk a few strides in, feel it, breathe, and step back to rest. Over time you go further and stay longer, knowing that you can get safely back to the shore. Feeling the grief does not make it disappear. It builds the strength to be reminded and still return to life as it is today.
@@ -1058,6 +1080,8 @@ Anger exists to make us move and get something done. When it is about something 
 1. **Move.** Physical movement uses the arousal in the way it was designed to be used, and brings you back to baseline, at least for a time.
 2. **Then think.** Once the body is calm, you can get clear about your thoughts and feelings and solve any problems. Do this with a friend you trust or on paper. Research shows that brooding alone on anger can make anger and aggression stronger, not weaker (Bushman, 2002).
 3. **Then rest.** Deep relaxation may be too hard before the anger has been expressed. Afterwards, a guided relaxation helps to restore body and mind until the next wave.
+
+> **Later research.** The order may be better the other way round, with calming down first. A [2024 review](https://pubmed.ncbi.nlm.nih.gov/38518585/) of 154 studies, with more than 10,000 people, found that things which calm the body, such as slow breathing, relaxation and mindfulness, reduced anger. Things which rouse it, such as jogging or hitting a bag, made no difference on average. The [2002 experiment](https://doi.org/10.1177/0146167202289002) cited here points the same way: angry people who hit a punchbag while thinking about whoever had annoyed them became angrier, and those who did nothing at all did better. Smith is right that brooding makes anger worse. Exercise is good for you in other ways, but do not count on it to cool a temper.
 
 ## Bargaining
 
@@ -1132,6 +1156,8 @@ The wound left by a loss is not something to be fixed. You do not want to forget
 ## When to get professional help
 
 Seeing a counsellor or therapist does not mean that you are grieving badly. Everybody needs support, and not everybody has a person they trust or want to talk to openly. A therapy room can be a sanctuary where raw emotion can be let out with somebody trained to stay steady. A therapist can help you to make sense of things, teach you skills for managing safely, explain grief, and listen without judging, advising or trying to play it down. They know that the way is through the pain, and they walk it with you.
+
+> **Later research.** Doctors now recognise a form of grief that does need treatment. In 2022 the American Psychiatric Association added [prolonged grief disorder](https://www.psychiatry.org/patients-families/prolonged-grief-disorder) to its manual. It means intense, disabling grief, nearly every day, at least a year after the death for an adult. A [2017 review](https://pubmed.ncbi.nlm.nih.gov/28167398/) suggests that it affects about one bereaved adult in ten. It can be helped. In a [trial with 395 people](https://pubmed.ncbi.nlm.nih.gov/27276373/), 83 per cent improved clearly with a therapy designed for it, against 55 per cent without. Grief still has no timetable, but if yours is as strong as ever after a year and stops you from living, ask for help with that in particular.
 
 ## In practice
 
@@ -1275,11 +1301,15 @@ The trouble lies in "success", which we connect with wealth, winning, standing o
 
 A review by a group of psychologists found that high self-esteem is not linked with better relationships or better performance. It is, however, correlated with arrogance, prejudice and discrimination, and they found no significant evidence that trying to boost it does any good (Baumeister and colleagues, 2003). Smith calls self-esteem that depends on success psychological rent that you can never stop paying. The moment you look like less than others, you call yourself not enough, so you stay on the hamster wheel.
 
+> **Later research.** This is no longer the general view. A [2022 review](https://pubmed.ncbi.nlm.nih.gov/35357851/), which drew on several large analyses, found that high self-esteem is followed by somewhat better relationships, school results, work and health, and by less antisocial behaviour. The effects are small. It also says that self-esteem must not be confused with narcissism. Two authors of the 2003 review [replied](https://pubmed.ncbi.nlm.nih.gov/35357852/) that the benefits lie mostly in how people feel and remember, and less in what can be measured from outside, and the 2022 authors [disagreed](https://pubmed.ncbi.nlm.nih.gov/35357854/). Smith's warning still makes sense for self-esteem that depends on always winning.
+
 ## Ditch the positive affirmations
 
 The idea of affirmations is that if you repeat something often enough, you will come to believe it and become it. For people who already have high self-esteem, this may bring a small lift. But for people with low self-esteem, repeating statements that they did not believe, such as that they were strong or lovable, or dwelling on all the reasons why such a statement was true, tended to make them feel worse (Wood and colleagues, 2009). The reason may be the inner critic, who answers each claim with a list of objections, so that you end up in an internal battle surrounded by the very stories you were trying to escape.
 
 In the same research, when people with low self-esteem were told that it was all right to have negative thoughts, their mood improved. They no longer had to persuade themselves of something they did not believe. So on days when you do not feel strong, you need not say that you are. Accept that feeling like this is part of being human, answer it with compassion and encouragement, and then use your tools to act like the person you want to be. You come to believe better things about yourself by producing evidence through action.
+
+> **Later research.** The harm from affirmations may not be real. When [two other researchers](https://contextualscience.org/publications/flynn_bordieri_2020) repeated the work in 2020, in two studies with about 460 people in all, affirmations made no difference to mood or self-esteem, whether a person's self-esteem was high or low. So if a sentence like that comforts you, there is less reason to avoid it. There is also little reason to expect much from it, which leaves Smith's advice to act first in good shape.
 
 Words still matter. When failure brings a wave of self-attack, do not let it go unchecked. Professional athletes have coaches, and since you do not, you have to be that voice. A good coach would not bully you, or chant things that you cannot believe. They would bring honesty, accountability and unconditional support, whatever the score.
 
@@ -1468,6 +1498,8 @@ If she went back in order to tackle the fear, knowing what she knows today, Smit
 7. Go on breathing slowly for as long as it took for her body to tire itself out, and come down only when the fear had begun to subside.
 8. Repeat this on as many days as possible. Over time the body habituates, and the fear response becomes less intense.
 
+> **Later research.** You may not have to wait for the fear to fall. In a [study of 44 students](https://pubmed.ncbi.nlm.nih.gov/20723886/) with a strong fear of heights, how far their fear dropped while they were up there did not predict how well they did later. A [2014 review](https://pubmed.ncbi.nlm.nih.gov/24864005/) by the same laboratory argues that what counts is finding out that the disaster you expected does not happen. It suggests saying beforehand exactly what you fear, staying long enough to test it, and practising in different places. Facing the fear again and again, without your usual ways of hiding from it, is still the heart of the treatment.
+
 ## In practice
 
 - When you want to escape, ask whether leaving would make you safer or only make you feel safer.
@@ -1520,6 +1552,8 @@ What can you do this minute? Smith gives the two quickest tools she has, slow br
 
 When anxiety is triggered you breathe faster, to take in extra oxygen for the survival response. You feel that you cannot catch your breath, so you take quick, shallow breaths and end up with too much oxygen in your system. Slowing the breath calms the body. If the out-breath is longer or more vigorous than the in-breath, it also helps to slow the heart, and as the pounding eases so does the anxiety.
 
+> **Fact check.** The trouble is not too much oxygen. When you breathe too fast, the oxygen in your blood hardly changes, because it is already close to full. What falls is carbon dioxide, and the [Merck Manual](https://www.merckmanuals.com/professional/pulmonary-disorders/symptoms-of-pulmonary-disorders/hyperventilation-syndrome), a standard guide for doctors, describes over-breathing in exactly those terms. That fall can bring on tingling and other alarming sensations, which are easy to take for something worse. The advice still stands, because slower breathing lets the carbon dioxide recover.
+
 Some people like to count, for instance in for 7 and out for 11, or any variation that suits them. You can do it anywhere, and nobody need know.
 
 ## Toolkit: square breathing
@@ -1535,6 +1569,8 @@ Some people like to count, for instance in for 7 and out for 11, or any variatio
 The shape keeps your attention on the breath and makes you less likely to be distracted too soon. If it does not seem to be working after a few minutes, carry on. The body takes time to respond.
 
 Practise it every day when you are not anxious. A skill that is well rehearsed is far easier to use when you are overwhelmed.
+
+> **Later research.** Breathing exercises have since been tested, and they help modestly. A [2023 analysis](https://pubmed.ncbi.nlm.nih.gov/36624160/) of 12 trials, with 785 people, found small to medium reductions in stress, and similar ones for anxiety, though most of the trials had weaknesses. [Another trial](https://pubmed.ncbi.nlm.nih.gov/36630953/) compared five minutes a day of square breathing, of long sighing out-breaths and of fast breathing with mindfulness meditation. The long out-breaths did best for mood. So if the square does not suit you, simply breathing out for longer is a good choice.
 
 ## Move
 
@@ -1605,6 +1641,8 @@ The world offers endless information, so the brain has to choose. Attention is a
 
 This is not thought-blocking. As soon as you try to get rid of a thought, it comes back more than ever, which is how people get caught in loops of intrusive thoughts. Not wanting the thought is itself a way of shining the light on it.
 
+> **Later research.** Pushing thoughts away may be less harmful than this. A [2020 analysis](https://pubmed.ncbi.nlm.nih.gov/32286932/) of 31 studies found that a blocked thought does tend to come back afterwards. While people were blocking it, though, it returned more often only if their minds were busy with something else as well. Then a [2023 study](https://pubmed.ncbi.nlm.nih.gov/37729415/) trained 120 adults for three days to stop fearful or neutral thoughts. The fears did not rebound. They became less vivid, and people felt less anxious and low, most of all those who had been most anxious. This was one study of guided training, so it does not overturn Smith's advice, but blocking a worry now and then is unlikely to hurt you.
+
 What you dwell on matters for the future as well. Each time you play out a disaster in which you do not cope, you create an experience that the brain uses to build its templates of the world, and that is easier to recreate next time. Where you direct your attention helps to construct your experience, so learning to direct it is an investment.
 
 ## What to focus on instead: a new self-talk
@@ -1663,6 +1701,8 @@ So anxiety about death is not merely a discomfort to be removed. Facing it can h
 
 Smith saw this in her own research with breast cancer survivors. Many described positive changes in their lives that they put down to having faced death. The experience brought a surge of fear, and also an invitation to reconsider what they wanted to do with a finite amount of time. Those with higher scores for trauma reactions also showed more **post-traumatic growth**, the positive transformation that can follow a trauma.
 
+> **Later research.** People often say that they grew after a trauma, but it is harder to show that they did. A [2019 analysis](https://pubmed.ncbi.nlm.nih.gov/30589274/) of 122 studies, which measured people over time and did not ask them to look back, found some gains in self-esteem, relationships and a sense of mastery, after good events as well as bad ones. It found no real growth in meaning or spirituality. Where there was a comparison group, people who had not been through the event had usually changed about as much. If hardship has not made you wiser or stronger, you have not failed at anything.
+
 You do not have to come close to death to ask the same questions. **Acceptance and Commitment Therapy (ACT)** uses exercises such as imagining your own funeral, or thinking about personal heroes who are no longer alive. They invite you to live because life will end and not in spite of it. They can stir up turmoil as well as transformation, but the purpose is choice, not anguish. Imagine that you had been able to live by what matters most to you:
 
 - How would you behave from day to day?
@@ -1693,6 +1733,8 @@ Gesser, Wong and Reker (1988) described three ways in which people come to accep
 **Try this: your epitaph.** Used in ACT (Hayes, 2005). If you could write a few lines for your own gravestone, what would you most want them to say? You are not guessing what others would write. You are exploring what you want to stand for from today.
 
 Look also at your own beliefs about death. Some help and some harm. The belief that death is unfair and that we should not have to go through it, for example, is likely to feed anxiety. Taking time to challenge such beliefs is worthwhile, but it is emotional work, so do it alongside someone you trust or a therapist. Smith advises anyone who struggles with these exercises to have a therapist's support.
+
+> **Later research.** Fear of death can be treated. A [2018 analysis](https://pubmed.ncbi.nlm.nih.gov/30308474/) of 15 trials found that cognitive behavioural therapy reduced it a good deal, while other kinds of therapy showed no clear benefit. The trials were few and mostly weak, so this is a first sign and not proof. If this fear is running your life, it is a reason to ask for that kind of therapy by name.
 
 ## Toolkit: writing to unravel fears about death
 
@@ -1807,6 +1849,8 @@ Being under stress that you cannot change, or cannot bring down, is like driving
 - When adrenaline has been propping up immunity for months and you finally stop, both drop together. That is why people who have worked round the clock often fall ill as soon as they go on holiday.
 - The brain changes. Messages run both ways between brain and body, so a body under long stress alters the very adaptable brain that is trying to regulate it. Every part of you is affected (McEwen and Gianaros, 2010).
 
+> **Fact check.** Two of these points go further than the evidence. The [study cited](https://pubmed.ncbi.nlm.nih.gov/21346074/) for a shorter life did not measure adrenaline. It followed 4,047 British civil servants, and those whose cortisol fell less steeply through the day were more likely to die in the next six years, mainly from diseases of the heart and blood vessels. That is a link and not proof of a cause. Falling ill as soon as a holiday starts does happen, but it seems uncommon. In a [Dutch survey](https://pubmed.ncbi.nlm.nih.gov/12411765/) of nearly 1,900 people, only about 3 per cent said that it described them, and the study did not test whether falling adrenaline was the reason.
+
 ## Burnout
 
 **Burnout** is the response to excessive and prolonged stress at work, but it does not only happen in paid jobs. Carers, parents and volunteers can burn out as well. People describe three things: being emotionally exhausted, as if running on fumes; feeling detached from others or from themselves; and feeling that they are not competent at work or at home, with none of the sense of accomplishment they used to have.
@@ -1818,6 +1862,8 @@ It comes from the short-term stress response being triggered over and over for a
 3. **Community.** You lack positive contact, social support or a sense of belonging.
 4. **Fairness.** Any of the other factors is unequal. Some people have their needs met more than others, or carry more of the load.
 5. **Values.** The demands you face conflict directly with what you believe in.
+
+> **Fact check.** The best-known cause is missing from this list. It matches a [model](https://pubmed.ncbi.nlm.nih.gov/10621016/) by the burnout researchers Michael Leiter and Christina Maslach, which has six areas, and the first of them is workload: simply having too much to do. Check that one too. The wider use of the word is also disputed. The [World Health Organization](https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases) counts burnout as a problem of the workplace, not as a medical condition, and says that the term should not be used for other parts of life. Carers and parents can certainly be worn out in the same way, but a doctor may give it another name.
 
 Burnout is a serious health issue, and anyone who suspects it should act as soon as possible. Smith is also realistic. You can say no to a side job on top of a 50-hour week. You cannot say no to illness, money problems or the strain of a relationship breaking down. A parent working two jobs to keep a roof over the children cannot take up an idyllic morning routine of yoga. Dealing with burnout does not have to look like a holiday photo. It is a balancing act in which you will sway to and fro. There is no single cure, and what works for one person will be unrealistic for another.
 
@@ -1889,6 +1935,8 @@ Fight or flight is not the whole story. Parents lying awake working out how they
 
 This is the **tend-and-befriend** response. It may have evolved to protect offspring, but it works in any situation. Focusing on caring for others under stress changes brain chemistry in a way that produces hope and courage (Inagaki and colleagues, 2012), and it even helps to protect against the effects of chronic stress and trauma, so that it becomes a source of resilience (McGonigal, 2012). Connecting with others helps us to recover from stress. Isolation is itself a great stress on mind and body, and seeing people we love in person and being fully engaged with them softens the effects of stress, short-term and long-term.
 
+> **Fact check.** The study behind "hope and courage" did not measure either. [Inagaki and Eisenberger](https://pubmed.ncbi.nlm.nih.gov/22071630/) scanned the brains of 20 women while each held the arm of her partner, who was being given painful electric shocks. Areas linked with reward and with caring for the young were more active, and the more one of them responded, the quieter an area linked with fear was. That fits the idea that giving support can feel good and steady you. But it is a small study of blood flow in the brain, not of brain chemistry, and not of hope, courage or long-term stress.
+
 ## Goals bigger than yourself
 
 We are told to be our best, stand out and be exceptional. One of the first things we ask new people is what they do. Many goals are competitive, an attempt to prove that we are enough, and happiness is supposed to lie on the far side of being exceptional. Many people find out otherwise only through burnout or a mental health crisis.
@@ -1912,6 +1960,8 @@ Meditation is neither a belief system nor a fad. It is a technique that changes 
 - **Mindfulness meditation**, the most widely promoted, which is part of several psychological therapies. It trains you to stay with the present moment, observe sensations without judging them, and bring your mind back from the past or future.
 - **Meditations with a focus**, such as a picture, an object or a mantra (a word or phrase that means something to you).
 - **Guided meditations for compassion and kindness.**
+
+> **Later research.** Meditation can help with stress, but the claim that it changes the structure of the brain has not held up well. The [largest careful test up to then](https://pubmed.ncbi.nlm.nih.gov/35594344/), published in 2022, gave 218 beginners brain scans before and after an eight-week mindfulness course, another course or no course. It found no structural change from the mindfulness training. The benefits of yoga nidra are also small. A [2025 trial](https://pubmed.ncbi.nlm.nih.gov/40373021/) with 362 people found slight improvements from 11 minutes a day. And the study cited here for better sleep was about something else, the [blood sugar](https://pubmed.ncbi.nlm.nih.gov/19810584/) of 41 people with diabetes.
 
 Being mindful does not require candles or whole days of sitting. It means paying attention to the present and watching sensations come and go, without being carried off by them or struggling against them, open and curious. Meditation is the formal practice, as driving lessons are for driving.
 
@@ -1976,6 +2026,8 @@ Most advice about stress is about removing causes and adding relaxation. That is
 How we think about stress affects how we perform. People who see the stress response as an asset spend less energy on squashing it and more on the demands in front of them. They worry less about the stress, feel more confident and do better, and there is evidence that they are less exhausted by it (Strack and Esteves, 2014). It is the difference between telling yourself to do your best in spite of the stress, and telling yourself to channel its energy and focus into doing your best.
 
 If all your preparation goes into reducing stress, you reinforce the idea that it is a problem. When it turns up on the way to something you want, take it with you. According to the book, simply reminding people that performance improves under pressure raised their actual performance by 33 per cent (Jamieson and colleagues, 2018).
+
+> **Fact check.** Do not expect a gain of 33 per cent. The [paper cited](https://pubmed.ncbi.nlm.nih.gov/29471669/) is a review of other people's and the authors' own work, not an experiment that produced such a figure. When a [2024 analysis](https://pubmed.ncbi.nlm.nih.gov/38575696/) pooled 44 results from trials of this kind of advice, the average improvement in performance was real but small, and a little larger for public performances such as speeches. Its authors say that the method is no "silver bullet", but it costs almost nothing. The advice is sound, and only the number is too good.
 
 ## The language you use
 
@@ -2227,6 +2279,8 @@ Looking after yourself is looking after your relationships, and the reverse. Get
 
 **Attachment** is how the brain ties a child to a caregiver for safety. The child seeks closeness and comfort, and uses the relationship as a **secure base** from which to explore the world. When parents cannot provide consistent connection and security, insecure patterns can carry over into adult relationships (Siegel and Hartzell, 2004). They become the template for what to expect and how to behave. A style is not a life sentence. The brain adapts, and consciously choosing something different, again and again, can become the new normal.
 
+> **Later research.** Childhood leaves a fainter mark than this suggests. A [2013 review](https://pubmed.ncbi.nlm.nih.gov/23210665/) of 127 papers found that attachment is fairly stable over a few years, but found no reliable link across more than 15. A [study published in 2025](https://pubmed.ncbi.nlm.nih.gov/41143788/) followed 705 people from infancy to about the age of 30. The early bond with their mother typically explained about 3 per cent of the differences in how they related to others as adults, and childhood friendships often explained more. That is good news for Smith's main point: a style is not a life sentence. It is also a reason not to read an adult's style backwards as proof of how they were raised.
+
 | Style | How it may have begun | How it shows in adults | What helps |
 |---|---|---|---|
 | **Anxious** | Not feeling sure that caregivers would return, or affection and responsiveness that came and went | Needing frequent reassurance of being loved and not left; people-pleasing; trouble voicing needs; avoiding conflict; putting the partner's needs first | Building a sense of self and learning to soothe yourself; a partner who offers steady connection without being asked |
@@ -2247,6 +2301,8 @@ Recognising your own pattern and the other person's makes it easier not to take 
 Nothing lasting is built by one grand gesture. It comes from small daily choices made on purpose, in line with your values, and from stepping back now and then to ask how you want the picture to look.
 
 John Gottman, who studies relationships, found that for men and women alike the most important factor in how satisfied they are with their relationship (accounting for 70 per cent) is the quality of the friendship (Gottman and Silver, 1999). So work on being a better friend: enjoy each other's company regularly, keep up compassion and respect, know each other in fine detail, and show appreciation and care in everyday ways. The more closeness there is, the better protected you are when disagreements, stress and losses come.
+
+> **Fact check.** The 70 per cent is narrower than this. In Gottman's own book it is about how satisfied people are with the sex, romance and passion in their marriage, not with the relationship as a whole, and he [said the same](https://www.washington.edu/news/1999/03/18/men-women-arent-that-different-says-leading-marital-researcher-who-points-to-friendship-with-spouse-as-glue-that-binds-marriages-together/) to his university in 1999. Friendship is not a clear winner in other research either. A [2020 analysis](https://pubmed.ncbi.nlm.nih.gov/32719123/) pooled 43 studies that followed couples over time. The strongest signs of a happy relationship were believing that your partner is committed, feeling appreciation, a good sex life, believing that your partner is satisfied, and handling conflict. Being good friends probably feeds several of those, so the advice holds.
 
 ## Turning towards each other
 
