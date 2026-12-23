@@ -67,3 +67,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `money/die-with-zero` | 23 December 2026 | 16 |
 | `money/i-will-teach-you-to-be-rich` | 23 December 2026 | 22 |
 | `money/the-psychology-of-money` | 23 December 2026 | 19 |
+| `money/your-money-or-your-life` | 23 December 2026 | 20 |
