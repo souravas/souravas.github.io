@@ -105,3 +105,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `philosophy/meditations` | 23 December 2026 | 18 |
 | `philosophy/how-to-think-like-a-roman-emperor` | 23 December 2026 | 26 |
 | `social/conversationally-speaking` | 23 December 2026 | 30 |
+| `social/improve-your-social-skills` | 23 December 2026 | 27 |

@@ -7,7 +7,7 @@ summary: How to read body language, keep conversation flowing, join groups, buil
 
 # The book in brief
 
-*Daniel Wendler, Improve Your Social Skills (2014). A chapter-by-chapter summary of the whole book, from the Manifesto to the Best Blog Posts. Everything in it is from the book.*
+*Daniel Wendler, Improve Your Social Skills (2014). A chapter-by-chapter summary of the whole book, from the Manifesto to the Best Blog Posts. Everything in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in the Introduction and in Chapters 1, 2, 3, 5, 6, 7, 8, 9, 10 and 11. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Wendler was, by his own description, a painfully awkward child. When he was diagnosed with Asperger's Syndrome in high school he drew a liberating conclusion: his trouble came from missing skills, not from a flawed character, and skills can be learned. He spent more than a decade studying them, founded ImproveYourSocialSkills.com, coached people one to one, gave a TEDx talk on overcoming Asperger's and finding community, and moderates Reddit's social skills forum. This book gathers what he learned into a step-by-step course for anyone, from the socially anxious to the merely rusty.
 
@@ -71,6 +71,8 @@ Wendler opens with a statement of belief rather than a lesson, in five short mov
 
 Wendler describes the book as a complete, practical guide to the core principles of social interaction, set out as clear lessons. It is the guide he needed himself. As a child he was, by his own account, as socially awkward as anyone could be. A diagnosis of **Asperger's Syndrome** in high school changed how he saw it: his difficulties came from missing skills, not from a flaw in his character, and skills can be learned.
 
+> **Later research.** Social skills can be taught, but knowing them is not the same as using them. [A 2017 review](https://pubmed.ncbi.nlm.nih.gov/28130983/) combined 19 trials of group lessons for autistic young people (Asperger's is [now diagnosed as autism](https://www.cdc.gov/autism/hcp/diagnosis/index.html)) and found a medium-sized benefit. But the young people said they had learned what to do, not that they did it more, and their teachers saw no clear change. That supports the book's insistence on daily practice. Nor is the difficulty all on one side. In [a 2020 study](https://pubmed.ncbi.nlm.nih.gov/32431157/), autistic people passed a story along among themselves as well as non-autistic people did, and much was lost only in mixed groups.
+
 He then studied social skills for more than ten years, launched ImproveYourSocialSkills.com on 1 January 2012 (visited by hundreds of thousands of people a year) and coached people one to one for hundreds of hours. The book gathers what he learned and the techniques he built while coaching: detailed blueprints for the basics (conversation and body language) and explanations of harder subjects (empathy, making friends and dating).
 
 The same principles, he says, gave him close friendships, satisfying connection and romance, and he wants every reader to have that life. The promise is the manifesto's: you deserve a place to belong, and a life full of friendship, connection and love is within reach.
@@ -129,6 +131,8 @@ Social fear is almost entirely physical fear. The things you dread (being awkwar
 
 Play out the worst case. You say something deeply awkward: you feel embarrassed, the other person may be upset or laugh, and then the talk moves on, they forgive and forget, and at worst you try again with someone else. Nobody was mauled by a bear. **Failure is not a big deal**: one botched interaction does no lasting harm.
 
+> **Later research.** The fear does tend to exaggerate. After talking to someone new, [people underestimated](https://pubmed.ncbi.nlm.nih.gov/30183512/) how much the other person liked them, and [a 2026 analysis](https://pubmed.ncbi.nlm.nih.gov/41128167/) found the same again. For social anxiety disorder, though, "only physical fear" is too simple. In [a study of 48 patients](https://pubmed.ncbi.nlm.nih.gov/18343089/), they judged their own performance too harshly, above all in a speech, but observers also saw real difficulties in conversation. It can be treated: [a review of 101 trials](https://pubmed.ncbi.nlm.nih.gov/26361000/) found that individual cognitive behavioural therapy worked best, and that self-help beat being left on a waiting list.
+
 The exception is a long-term relationship, such as an old friend or a coworker, where seriously upsetting someone can damage something real. But it takes a serious offence to do lasting harm, which is unlikely if you are trying to be sensitive, and in any case the worst anxiety usually comes from strangers, with whom there is no relationship to damage.
 
 So when anxiety spikes, remind yourself it is only physical fear. The racing heart and sweaty palms may stay, but you can act anyway. Wendler is clear this is a process, especially for someone with **social anxiety disorder** or a history of bullying and rejection:
@@ -137,6 +141,8 @@ So when anxiety spikes, remind yourself it is only physical fear. The racing hea
 - Don't worry if the first attempt fails; failure is not a big deal.
 - Get support from family, friends or a support group.
 - Consider a professional counselor, which carries no shame; he gives a US crisis line (1-800-442-HOPE) for anyone hurting right now.
+
+> **Later research.** In the United States, the number to use now is 988, by call or text. The [988 Lifeline](https://988lifeline.org/about/) opened in July 2022, is free, and answers day and night. It is for emotional distress as well as thoughts of suicide. When this note was added, nothing could be found to confirm that the number in the book is still answered. Elsewhere, use your own country's crisis line.
 
 ## Manipulation versus true intimacy
 
@@ -172,6 +178,8 @@ Treat them as a **red light / green light** system:
 
 Wendler gives his own example. A friend asked him a question and he launched into a very long answer; partway through he noticed several discomfort signals, realised the friend wanted a short reply rather than a lecture, cut it short, and saw the friend's body relax. The friend never said they were bored; their body said it for them.
 
+> **Later research.** Bodies are harder to read than this suggests. [A 2023 review](https://pubmed.ncbi.nlm.nih.gov/36791676/) says there is no rule book that turns a gesture into a meaning: the same behaviour depends on the setting, the person, their culture and what they want. [A 2019 review](https://pubmed.ncbi.nlm.nih.gov/31313636/) says much the same about faces. People do scowl when angry more often than chance would predict, but they vary a great deal, and one expression can go with several emotions. The book gives no evidence for its individual signals, such as the tucked leg or the pointing foot. Its cautions are the well-supported part: look for patterns, weigh the context, and ask.
+
 ## A field guide to comfort
 
 Look for patterns, not single signals: someone truly at ease sends several. The list is not exhaustive, but these signals are common, easy to spot and enough to judge comfort reliably.
@@ -189,6 +197,8 @@ Look for patterns, not single signals: someone truly at ease sends several. The 
 3. Watch for your chosen signals, rewinding to look again, until you are confident you would spot them in real life.
 4. Add a few more signals and repeat until you can watch for the whole list.
 
+> **Later research.** Reading people does seem to be trainable. In [a 2013 review](https://pubmed.ncbi.nlm.nih.gov/23490175/) of courses that taught health workers to notice patients' emotions and pain, 10 of 13 studies found that it helped. The television exercise itself has not been shown to work, and it has a gap: the programme never tells you whether you guessed right. With a friend, you can check by asking.
+
 With practice, reading body language becomes second nature.
 
 ## A field guide to discomfort
@@ -202,6 +212,8 @@ Discomfort signals tell you when to act; once comfort signals return, you know t
 - **Feet pointed away.** Often a sign the person would like to leave. It counts only when facing you would be natural: side by side on a plane it means nothing, but if you are standing face to face and their feet turn toward the door, start closing the conversation gracefully.
 - **The interruption hand.** Less discomfort than a wish to speak: the hand jerks partway up, sometimes with the index finger raised, then stops as the person holds back. Give them the floor.
 - **Very little eye contact.** People glance away, but they come back. Someone looking anywhere but at you is probably uncomfortable. To test it, use their name ("Isn't that right, Carl?"): most people meet your eyes for a few moments on hearing it, so a glance and an immediate look away suggests discomfort. Also notice repeated looks at one particular thing, such as someone over their shoulder they would rather be talking to.
+
+> **Later research.** The claim about nerves in the neck is only partly supported. In [a 2020 trial](https://pubmed.ncbi.nlm.nih.gov/32901072/) with 60 women, a neck massage given by someone else raised a heartbeat measure of relaxation more than resting did, but so did a shoulder massage. In [a 2021 trial](https://pubmed.ncbi.nlm.nih.gov/35757667/) with 159 people, calming self-touch, such as a hand on the heart, lowered a stress hormone but changed neither heart rate nor how stressed they felt. Touching the face is also a weak clue by itself. [A review](https://pubmed.ncbi.nlm.nih.gov/34126163/) found that people do it up to 800 times a day, more when stressed but also when thinking hard.
 
 ## Reading body language in context
 
@@ -218,6 +230,8 @@ Once you have a few candidate causes, try removing them and watch whether they r
 Most people never consciously analyse body language, but everyone reacts to it beneath awareness. Warm, friendly body language lets people relax; bored or uninterested body language makes them think twice before telling you anything personal.
 
 The danger is a mismatch between words and body. You have had a long, hard day, a friend wants to talk about something they are struggling with, and you say you want to listen; but you yawn, glance at the clock and lean back with arms crossed. The friend concludes you do not care and storms off, and you wonder what you said wrong, when the problem was not what you said at all. **When words and body disagree, people believe the body.**
+
+> **Fact check.** This is true of a narrower case than the rule suggests. The best-known research behind the idea is Albert Mehrabian's, on how people judge liking when words, tone and face disagree. [He says himself](http://www.kaaj.com/psych/smorder.html) that his figures do not apply unless someone is talking about their feelings or attitudes. The example here, a tired friend who says "I want to listen", fits. It does not mean that the body outweighs the words in conversation generally.
 
 The cure is **self-awareness**: notice what your body is saying so that it and your words say the same thing. This is not about hiding deception; if your words are untrue, change the words, because relationships built on deceit never satisfy. Instead, express the message that is both true and most important. Tired but caring about your friend, the important truth is "I care about you", not "I'm tired". Nervous but excited to meet someone, it is "I'm glad to meet you", not "I'm nervous", because your wish to make a friend runs deeper than your nerves. Making your body carry the most important message is not deception. Use the comfort and discomfort lists on yourself: mute your discomfort signals and broadcast comfort ones.
 
@@ -252,10 +266,14 @@ An invitation does two things: it makes clear it is now your partner's turn, and
 
 Most invitations are questions, but a good one must also be **open-ended**: it lets your partner talk at length instead of giving a short answer. "Did you have a good weekend?" invites yes or no; "What did you do this weekend?" invites the whole story. Good questions do more than keep things flowing. They show interest: asking insightful questions about someone demonstrates that you want to know them, the conversational version of the writing rule *show, don't tell*.
 
+> **Later research.** Questions do seem to make people like you. In [three studies](https://pubmed.ncbi.nlm.nih.gov/28447835/) of real conversations, people who asked more were liked better, and follow-up questions, which build on what the other person has just said, did the most good. An independent audit later found small reporting errors in the paper but [confirmed its conclusions](https://pubmed.ncbi.nlm.nih.gov/40111841/).
+
 **How deep to go.** Questions that are too superficial ("Do you think it'll rain this week?") reveal little and signal little interest; questions that are too intimate ("What's your deepest secret?") make people uncomfortable. Start shallow and go deeper gradually, watching their comfort: discomfort means pull back, consistent comfort is a green light to dig further. Two warnings:
 
 1. **The progression happens across a relationship, not within one conversation.** At a first meeting, moving from the weather to where they work is fine; moving from the weather to their painful divorce is not. Each later conversation is a chance to go a little deeper, and very personal sharing usually comes after many conversations.
 2. **Match their openness.** If you ask more intimate questions, share more intimate things yourself; someone who opens up while you stay closed will soon feel uncomfortable.
+
+> **Later research.** People may be too cautious here. In [a series of experiments](https://pubmed.ncbi.nlm.nih.gov/34591541/), strangers who discussed deep questions felt less awkward and more connected than they had expected, because they underestimated how much the other person would care. Those who tried both kinds of talk felt closer to the partner they had talked deeply with. These were conversations arranged for research, so watching for discomfort is still wise. But you can probably go deeper, sooner, than feels natural.
 
 Invitations alone cannot carry a conversation, though: a string of explicit invitations feels like an interview. Natural conversation often passes between speakers without one, and that is the job of inspiration.
 
@@ -309,6 +327,8 @@ The chapter ends with a bonus list:
 8. **See a counselor if anxiety or low confidence is the root.** There are effective therapies for both.
 9. **When stuck, tell a story from your life** that connects to something said earlier.
 10. **Practise daily.** Conversation is a skill like any other; aim to do one thing each day to improve it, such as reading a conversation book, talking to a friend or going to a social event.
+
+> **Later research.** Two of these tips need care. On tip 5, people are bad at knowing when a partner wants to stop. In [a study of 932 conversations](https://pubmed.ncbi.nlm.nih.gov/33649209/), they had little idea when the other person had wanted to end, and the talk almost never ended when both wished. So feet that turn away are a hint, not an answer. On tip 2, strangers do notice pauses. [Quick replies](https://pubmed.ncbi.nlm.nih.gov/35042815/) go with feeling connected, and [gaps longer than two seconds](https://pubmed.ncbi.nlm.nih.gov/36871595/) were rated as awkward between strangers. Between friends, the same gaps marked moments of closeness.
 
 ## In practice
 
@@ -394,9 +414,13 @@ To empathise with others you must first empathise with yourself: understand and 
 
 **Exercise: thinking it through.** For one day, notice each time you feel something (frustration, happiness, sadness, boredom, anything) and work out why, going below the surface. Cut off in traffic, you may say you are angry because you were cut off; dig further and you may find it is because you felt disrespected, as you often do in other relationships, or because you are hurting from a hard time you have not acknowledged, or that there is no good reason and the anger fades. Do it however suits you: an evening walk to think, a journal you compare across days to spot trends, or talking it over with a friend or relative.
 
+> **Later research.** How you ask "why" matters. In [two experiments from 2005](https://pubmed.ncbi.nlm.nih.gov/16137257/), people who recalled something that had made them angry could think about the reasons without getting upset all over again, if they first stepped back and watched the scene as an outsider would. Reliving it through their own eyes did not have this effect. If the exercise leaves you going round in circles, try that distance.
+
 ## Understanding others
 
 Self-empathy helps, but understanding others also takes deliberate thought about how they see the world, which comes down to one habit: in every interaction, **ask "How does this situation look to the other person?"** and spend the effort to find a reasonable answer. You are not trying to read minds, only to imagine being them and make sensible guesses.
+
+> **Fact check.** Imagining is not enough to understand someone. In [25 experiments](https://pubmed.ncbi.nlm.nih.gov/29620401/), people told to take another person's perspective became less self-centred but no better at judging what that person thought or felt, and were sometimes more confident. What did help was talking to them. So the question is good for staying patient, as in the sock story, but treat your answer as a guess and ask.
 
 **Empathy and the sock collection.** A friend corners you about a topic you find excruciatingly dull, say their sock collection. From your side you are trapped and may snap at them for not knowing socks bore you. From theirs, they are sharing something exciting, perhaps new alpaca wool socks, and simply forgot your lack of interest; as a friend they are not trying to bore you. Seen that way, you won't snap: you might steer gently to another topic, or take the chance to grow closer by learning about something that matters to them.
 
@@ -451,6 +475,8 @@ Unless you are five, nobody arranges play dates for you: meeting people is your 
 3. **It focuses on improving people skills.** Everyone shares an interest, and you learn skills and make friends at once. The best known is **Toastmasters**, a public speaking club; speaking to an audience differs from conversation but builds poise, confidence and ease. Others: partner dancing (comfort with touch and how to use it appropriately), improv classes (self-confidence and thinking on your feet), and martial arts (discipline and less anxiety).
 4. **It meets regularly.** Repeated meetings give repeated chances to connect. With a weekly group you can meet someone in week one, discover a shared love of fishing in week two and invite them fishing in week three, far easier than doing it all at once or spreading those three meetings over three months.
 
+> **Later research.** The third mark has some support, though the studies are weak. [A 2020 review](https://pubmed.ncbi.nlm.nih.gov/33218541/) of 14 martial arts studies found a small gain in well-being and a medium one for problems such as anxiety and low mood, with results that varied a lot. In [a study of 268 pupils](https://doi.org/10.1016/j.aip.2018.12.001) who took ten weeks of improv at school, those who began with signs of social phobia reported less anxiety at the end. There was no comparison group, so some of them might have improved anyway.
+
 No group has everything; the aim is the right group for you, not a perfect one. Try groups that miss some criteria and add your own. If you enjoy going and feel comfortable making friends there, it is a good group.
 
 ## Everyday connections
@@ -467,6 +493,8 @@ The experiment: next time you order coffee, ask "What do you do when you're not 
 - Ask the fan beside you at a concert whether they have seen the band live before.
 - Ask a fellow train passenger where they are going or coming from.
 - Tell a singer in a coffee shop her music is beautiful and ask what inspired her songs.
+
+> **Later research.** This has been tested, and it works better than people expect. When [commuters were asked to talk to a stranger](https://pubmed.ncbi.nlm.nih.gov/25019381/) on a train or bus, they enjoyed the journey more than those told to keep to themselves. Other commuters had predicted the opposite, partly because they underestimated how willing strangers are to talk.
 
 ## Person-to-person connections
 
@@ -517,6 +545,8 @@ Many people never move from friendly acquaintance to friendship, either because 
 ## Deepening a new friendship
 
 A new friendship is like a flower that wilts with too much water or too little. See someone once and then call daily, and they will feel crowded and back away; see them once and never call again, and they will assume you are not interested. The middle ground depends on how well you get on and how busy you both are, but the rule of thumb is **invite them at least once a month and at most once a week**. It is only a guide: close friends may meet several times a week, and very busy ones less than monthly. The simple way to calibrate is **match their invitations**: if they often invite you, you have a green light to invite more; if they rarely do, invite less.
+
+> **Later research.** No study was found that tests this rhythm, but time matters a great deal. [A 2018 study](https://news.ku.edu/news/article/2018/03/06/study-reveals-number-hours-it-takes-make-friend) asked 355 adults who had recently moved, and 112 new students, about people they had met. It estimated 40 to 60 hours together to become casual friends, 80 to 100 to become friends, and over 200 to become close. At two hours a time, 50 hours takes about six months of weekly meetings, or two years of monthly ones. The figures rest on people's own estimates, and hours spent working together counted for less.
 
 **Becoming a great friend.** Now be for them what you looked for in them:
 
@@ -591,6 +621,8 @@ Use your own stories sparingly and only to encourage, then turn the spotlight ba
 
 **Follow up.** Big problems don't vanish overnight, so check in: a text the next day saying you are thinking of them and fully behind them, or a call a few days later inviting them for coffee. If a friend is generally having a hard time, such as depression or a breakup, ask now and then how they are, and stay to hear the real answer. Depressed people often withdraw, so reach out if you haven't seen them in a while. They may be in too much pain to talk about it (Wendler wants to talk least when a breakup is still raw); then offer good times that are not about the problem (the shopping centre, a film, a run) as a reminder of the good parts of life and a break from brooding. They may decline even these, but knowing you asked still helps. Don't let a struggling friend drop off the radar.
 
+> **Later research.** A short message is worth more than it feels. In [a series of experiments](https://pubmed.ncbi.nlm.nih.gov/35816566/), people who got in touch with someone, by a brief note or a small gift, consistently underestimated how much it was appreciated. The gap was widest when the contact came as a surprise, or when the two were not close. The studies were about keeping in touch generally, not about friends in crisis.
+
 **Don't insist.** Sometimes the best help is backing off: they may not want to talk, may not feel close enough to you, or may already have good support. Pressing makes things worse, since now they have their problem *and* an annoying would-be helper. Men in particular often convince themselves a woman needs their help, especially when attracted to her; insisting is a sure way to annoy her, and caring means respecting her no rather than seeking a chance to show off. Whoever it is, offer and then let go. Wendler asks twice: "You seem down; want to talk about it?" and, after a no, "Are you sure? I'm here if you need me." After a second no, he changes the subject. Even if they do talk, don't assume they want you to fix it. Months earlier, a friend told him about a problem; he suggested a fix, she rejected it, and he carried it out for her anyway. She was hurt and felt disrespected: the problem was hers to solve, and doing it for her said he didn't trust her to look after herself. Let the person who is suffering stay in charge.
 
 **Educate yourself.** It is hard to help with something you don't understand. For a diagnosed condition such as depression or anorexia, read a book or reputable websites; support organisations help too, and Wendler recommends To Write Love on Her Arms. Your friend is also a source: many who won't discuss the problem itself will happily explain how it affects them. Suspend judgement: it may not make sense to you why a breakup hurts so much or why depression makes getting out of bed so hard, but they have no reason to lie, so don't argue with their experience or invalidate their feelings. Be a curious student who wants to learn so as to help better.
@@ -605,6 +637,8 @@ Use your own stories sparingly and only to encourage, then turn the spotlight ba
 - has had the problem a long time without improvement.
 
 The same goes for you. Above all, if they talk about harming themselves or others, or show other warning signs of suicide, get them to a counselor as soon as possible, and if they may be in immediate danger, call 911 or your local emergency number. Cost need not stop anyone: most health insurance covers counselling, many colleges offer free counselling to students, and some counselors charge **sliding-scale fees** by income. To find one, browse the directories at Psychology Today or GoodTherapy, or try online therapy (he names Breakthrough, not available everywhere). Many offer a free phone consultation, so research a few, call each, and book with the best fit. If it isn't working, switch: a good sign to look elsewhere is not getting on at all in the first session, or seeing no progress by the fourth. No therapist is perfect, but most are good.
+
+> **Later research.** If you are worried, ask directly. The [US National Institute of Mental Health](https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide) advises saying "Are you thinking about suicide?", listening without judgement, helping to keep dangerous items out of reach, connecting the person with help, and staying in touch. [A 2014 review](https://pubmed.ncbi.nlm.nih.gov/24998511/) found no study in which asking led to a significant rise in suicidal thoughts, and signs that talking may reduce them. In the United States, you or your friend can call or text 988 at any hour.
 
 ## Taking care of yourself
 
@@ -673,6 +707,8 @@ Your ideal partner will not fall from the sky. You need to meet them, get to kno
 
 **Meet partners the way you meet friends.** Skip singles events and pick-up attempts in bars. Against conventional wisdom, Wendler argues that going somewhere specifically to find a partner makes a bad match more likely: under pressure you focus on making a good impression instead of getting to know people, authenticity and vulnerability (the building blocks of intimacy) vanish, superficial looks and charm take over, and you home in on the most superficially attractive people rather than the best long-term partners. The fix is to get to know an attractive person as a person before thinking of them as a possible partner.
 
+> **Later research.** Starting as friends is common. In [seven samples](https://pubmed.ncbi.nlm.nih.gov/35251491/) with about 1,900 people in all, two thirds said that their relationship began that way, and students preferred it. But looking for a partner on purpose is now normal too. By 2017, [meeting online](https://pubmed.ncbi.nlm.nih.gov/31431531/) was the most common way for heterosexual couples in the United States to meet. [A 2025 study of 6,646 people](https://www.stir.ac.uk/news/2025/08/couples-who-meet-online-are-less-happy-in-love-according-to-new-study/) in 50 countries found that couples who met online were less satisfied on average. It cannot show that meeting online was the cause, and its authors say such couples are not doomed.
+
 **True attraction.** Initial attraction is fine, but remember you don't know them yet. Just as there is true fear and physical fear, there is **true attraction**, the moment you realise you like someone for who they are rather than what they can offer, and **physical attraction**. True attraction takes days or weeks, not minutes. It may seem unromantic (what about love at first sight?), but the foundation is everything: build on true attraction and the relationship stands on rock; rush in on physical attraction and it teeters.
 
 **Three steps to put this into action:**
@@ -688,6 +724,8 @@ You know this person, enjoy their company, feel close, and they seem to enjoy yo
 1. **Gauge their interest.** Hard, because people often treat a good friend and a romantic interest much the same, so false positives are easy. Reading it reliably takes experience of several people treating you as a friend and several as a love interest. The best method is comparison: **how do they treat you versus others of your gender?** Physically affectionate with you but equally so with all their close friends: not a sign. Lots of one-to-one time with you while rarely seeing other friends alone: a much better sign.
 2. **Signal your interest.** With a reasonable suspicion they are interested, let them know you are too, without forcing a decision: ask them on a date, not to be your boyfriend or girlfriend, so they can get used to the idea without the pressure of commitment. Since you already spend time together, another hangout signals nothing; choose something that feels like a traditional date, such as dinner and a film or a school dance. Make it a bit romantic and be a bit more flirtatious, but don't overdo it: stay the person they got to know, since artificial romance makes people uneasy. Relax and enjoy it; the aim is not to woo them but to let you both try out the idea of being more than friends. If they ask whether it is a date, say yes honestly: the point is not coyness but sharing your interest without forcing an immediate answer.
 3. **Declare your interest.** After a date or two that go well, tell them how you feel. No grand gesture is needed: choose a relaxed moment and a quiet place and speak honestly from the heart, without flowery language. A creative route is fine if speaking terrifies you, such as a letter, as long as you are there when they read it. Then give them space to share their feelings; they may be unsure or need more time, so talk it through and be willing to wait.
+
+> **Later research.** Misses may be a bigger problem than false alarms. In [a study of 52 pairs of students](https://news.ku.edu/news/article/2014/06/03/flirting-hard-detect-study-finds) who had just met, people were right more than 80 percent of the time when the other was not flirting. When the other was, only 36 percent of men and 18 percent of women noticed. Outsiders who watched clips did no better. They were strangers, not friends, so comparing how someone treats others may still help you. But it is a good reason to say plainly what you feel, as step 3 advises.
 
 **On rejection.** Sometimes you only learn their feelings by laying your cards on the table, and they don't feel the same. It hurts; acknowledge the pain rather than bottling it up or ignoring it. But it will be all right: you don't need to date someone to be happy, you will find a special connection again, and meanwhile you can have a wonderful friendship with this person. Be grateful for the friendship instead of angry about the romance; retraining your heart takes work but can be done. (This applies to romances that never got going; returning to close friendship after a committed relationship is much harder, though still possible.)
 
@@ -720,6 +758,8 @@ The sides will never move at exactly the same speed; aim for rough balance, not 
 3. **Decide when calm, happy and apart from your partner.** Half past eleven at night, snuggled on the couch, is no time to make a wise decision.
 
 Wendler's own rule of thumb is cuddling only once dating, kissing only once boyfriend and girlfriend, making out only after being a couple for a while, and sex only in marriage. Your boundaries may differ, but choose them and keep them, know your partner's and keep those too, and be sure you are really ready, since this too cannot be uncooked.
+
+> **Later research.** There is some evidence for waiting, but it is not proof. In [a study of 10,932 people](https://pubmed.ncbi.nlm.nih.gov/23121225/) in unmarried relationships, those who had waited to have sex generally reported better ones, most clearly when the relationship had lasted more than two years. [A study of 2,035 married people](https://pubmed.ncbi.nlm.nih.gov/21171775/) found the same after allowing for religion and past partners. Both come from the same team and compare people who chose differently, so other differences between them may explain part of it. Neither shows that early sex makes people feel empty.
 
 **Emotional intimacy** is easy to describe and hard to measure: how close you feel, how much you trust them, how well you know them. Relationships stir up a storm of excitement, nerves, jealousy and joy, and sorting through it takes time and deliberate work. Are you nervous because it is your first relationship and you fear messing up, or because you sense something wrong? Excited because you feel truly close, or because you like having someone to hold? Work through it however you process emotion best (journalling, talking with a friend, going for a run); understanding comes if you keep at it. You may never quantify your closeness, but healthy emotional intimacy brings a growing sense of peace and contentment, that all is well and you can rest; an unhealthy one brings growing unease, a sign to find out what is wrong.
 
@@ -783,6 +823,8 @@ And as ever, a detail that doesn't serve the story's point can go.
 
 **Tell personal stories, but cautiously.** Stories about other people (crazy Uncle Jim, the kind old lady down the street) are fine, but connect less. Stories from your own life connect most. They need not be dramatic: childhood games with friends, your college drama team or the ballet classes you just started all work, since what matters to you is likely to interest others, and listeners learn something about you. You also remember far more of your own experiences, so you can fill them with rich detail, while a secondhand story is thin. But connection builds over time, and an intimate story told too early makes people uneasy. Telling a casual acquaintance about a relative's death from cancer and the depression that followed may make them uncomfortable; telling close friends would be fine. You don't need to wait for best-friend status, but with people you know less well, start with a semi-personal story and watch the reaction: if positive, you can go more personal later; if not, hold back until you know each other better.
 
+> **Later research.** Choose a story that your listeners can connect to their own lives. In [four studies](https://pubmed.ncbi.nlm.nih.gov/28140768/), speakers and listeners both expected that stories about new, unfamiliar experiences would go down best. In fact listeners enjoyed the familiar ones much more, because they could fill in what the teller left out. So childhood games may serve you better than an exotic trip, and an unusual story needs more background.
+
 **Share firsthand thoughts and feelings.** Don't stop at what an outside observer would have seen; give listeners a window into your head so they experience it with you. Wendler contrasts two versions of the same event. In the flat one, he stands up to present on the War of 1812, unprepared and knowing nothing about it, and then a prankster pulls the fire alarm and the class leaves. In the better one, he is so nervous he feels sick, thinks that throwing up would beat failing the presentation, racks his brain for any fact about 1812, and then hears the alarm and feels pure bliss, grinning for the rest of the day. Same events, but only the second lets you know the narrator.
 
 ## A satisfying conclusion
@@ -821,6 +863,8 @@ The last chapter collects eleven short posts from Wendler's website. They are in
 
 His workplace adopted the slogan "Better Every Day", and for once a company slogan holds a real idea. Greatness takes persistence, yet we want quick results: when effort brings no immediate improvement we quit or "take a break", or the gap between where we are and the goal looks so vast we never start. But being **1% better every day** compounds to roughly 38 times better over a year, and 1% a day is achievable: one conversation you would have avoided, one invitation you would have declined, ten minutes with a social skills guide instead of a humour site, asking a friend or relative for help, or phoning to book that counselling appointment. Improvement is slow to show, but when it comes it is remarkable. The question to ask: how can I be better today?
 
+> **Fact check.** The sum is right, but it is arithmetic, not a finding. Nobody has measured a person becoming 38 times better at conversation. Practice does not usually compound either. [A survey of 40 sets of data](https://pubmed.ncbi.nlm.nih.gov/10909131/), on how quickly 475 people did tasks they were practising, found a curve in which the big gains come early and later ones shrink. Expect quick progress at first, then a slower climb. That is a reason to be patient with yourself, not to stop.
+
 ## Give it 100
 
 Practice makes social skills improve, but practice requires starting and continuing, both hard: it is easy to wait until you feel ready (never) or to burn out by chasing a goal unsustainably. The website Give it 100 has people practise something for 100 days, filming a ten-second clip each day. Social skills don't suit ten-second clips (and filming the people you talk to is a bad idea), so Wendler adapts it: **practise social skills for ten minutes a day, ten days running**, for example by:
@@ -837,6 +881,8 @@ That is only 100 minutes, but the point is momentum. You will see some improveme
 Sometimes life is so hard that no encouragement helps, the only feelings on offer are rage, grief or numbness, and each new day feels like stepping into the ring with Muhammad Ali. If that is you, Wendler insists it will get better: you will heal, find people who love you dearly and know moments of great joy; you are not a mistake or a lost cause, and it is good you are alive. But being told to wait for better days does not help much, so he offers something more: the chance to fight back.
 
 Old legends told of dragons, hydras and sphinxes; today's monsters are called depression, loneliness and addiction, and your fight with one may take a long time. But your own fight equips you to fight for others. Viktor Frankl, who survived the Nazi concentration camps, held that suffering stops being mere suffering once it gains a meaning, such as a sacrifice. He observed that prisoners fixated on escape fell ill and died more easily, while those who made meaning (caring for other prisoners, making art, simply keeping their dignity) were likelier to survive and even found moments of joy; his conclusion was that a person with a reason to live can endure almost any circumstance. So rediscover your reason, and let your suffering mean something. Wendler's childhood of rejection taught him to reach out to people on the margins and eventually to write this guide; one friend's survival of abuse led her into a career protecting others; another fills her writing with wisdom learned through pain. Your suffering may equip you to reach people suffering the same way, to make art that touches people deeply, or to keep someone alive simply by sitting with them and saying you understand. Henri Nouwen observed that nobody can lead people out of a desert they have never been in. Even if you can't leave your desert yet, you can be an oasis for someone in theirs, and seeing your power to bring others light may let some into your own life. This is not caring for others *instead* of yourself, but knowing your suffering is not meaningless: as you fight for others, you discover that you are worth fighting for too.
+
+> **Fact check.** The line about a reason to live is Nietzsche's, as Frankl says when he quotes it; a version is in [*Twilight of the Idols*](https://www.gutenberg.org/ebooks/52263). Frankl's *Man's Search for Meaning* does not say that prisoners fixated on escape died sooner. It says that those who lost faith in the future did, and gives the example of a man who died when the liberation he had dreamed of did not come. Nor does it say that meaning decided who lived. Frankl writes that survivors came back through many lucky chances, and that the best did not return. These were one prisoner's observations, not a study.
 
 ## Take care of yourself and others
 
@@ -856,6 +902,8 @@ Many people say they hate small talk, and it can be tedious, especially once you
 1. **Small talk prepares you for connection.** Like stretching before exercise, it lets people get used to you and settle into the conversation. People also expect it before deeper talk; skipping it throws them, like failing to shake an offered hand.
 2. **Small talk communicates interest.** What it conveys matters more than its content: asking about the weather says you want their thoughts; a corny joke says you want to make them laugh; both say you like them and want to know them. That matters because going deeper is risky (share your beliefs and you may get an argument; share a struggle and you may meet callousness), so people need to know it is safe. Showing interest signals safety. It is no guarantee, since some people are pleasant in small talk and still respond badly to depth, but in general it helps people feel comfortable going deeper.
 3. **Small talk establishes common ground.** It reveals what excites you both and which parts of your stories you are keen to share, which leads naturally toward more meaningful talk and helps you bond, as you begin to imagine life through their eyes. Wendler cites the author Donald Miller's view that small talk is how we find what we share so we can understand each other through our own experience. Friendships can take root before the first deep conversation, because small talk showed how much two people resonate.
+
+> **Later research.** The evidence is kinder to small talk than it used to be. A 2010 study had suggested that happier people make less of it. When [a larger analysis](https://pubmed.ncbi.nlm.nih.gov/29969949/) recorded the daily conversations of 486 people, small talk had no reliable link with life satisfaction, good or bad. Time spent talking, and deeper conversation, did go with being more satisfied. So small talk does no harm, but it pays most as a way to something more.
 
 So treat small talk as a chance to connect, guided by three questions: How can I help them feel comfortable? How can I show interest and friendliness? How can I find common ground?
 
@@ -890,6 +938,8 @@ People like hearing their names; using someone's name puts them at ease, and rem
 2. **Make it memorable** by pairing it with an adjective that starts with the same letter or rhymes: "Cool Carl", "Dan the Man". Ideally the adjective fits the person ("Bob from Boston" if he is), but any rhyme or alliteration works. Repeat it to yourself a few times, silently, since Mustache Mike may not appreciate his title.
 3. **Lock it in** by thinking "That's Cool Carl" a few more times during the conversation, whenever it occurs to you, not constantly.
 
+> **Later research.** The part most worth keeping is testing yourself. In an experiment held at a real party, described in [a 2019 review](https://orbi.uliege.be/bitstream/2268/238248/1/NameLearning2019EPVersionOCR.pdf), guests told to recall each name shortly after hearing it, and again later, remembered 24 percent of the names the next day. Those given no method remembered 16 percent. Those who turned names into mental pictures managed 12 percent, no better than no method. Linking a name to its meaning did help in quieter conditions, above all together with recall. So look at the person and try to bring back "Carl", instead of only repeating "Cool Carl".
+
 Getting the name early lets you focus on it before the conversation claims your attention; the memorable pairing fixes it long-term. **Bonus rule:** if you forget, ask again near the end of the conversation. Names are easier to remember once you have memories of the person to pin them to, and they have probably forgotten yours too, so they will welcome the chance to ask. You will still forget some names, but far fewer, and remembering names helps you make good first impressions and, in time, friends.
 
 ## How to make eye contact
@@ -899,6 +949,8 @@ Too much eye contact seems intense or creepy; too little suggests you don't care
 - **Don't mirror exactly**, or they will notice you copying. Occasionally matching instantly is fine, but usually wait: about a second before looking at them and two or three seconds before looking away. These timings are rough guides; experiment, and simply avoid moving like their mirror image.
 - **Emotional conversations change the rules.** People sharing something very personal often look away because it is easier, but you should keep looking at them, since a wandering gaze says you don't care, which hurts most at such moments.
 - **Learn the rhythm from films.** Watching how characters handle eye contact shows what natural matching looks like. Settings differ: flirting lovers match shifts instantly and hold longer gazes, while acquaintances take several seconds to match and look away often. Characters don't match perfectly either: one may look at the other while the other looks away, and that is fine.
+
+> **Later research.** You need less precision than this suggests. When researchers [tracked people's eyes](https://pubmed.ncbi.nlm.nih.gov/29523822/) during a first conversation, partners were looking at each other's faces about 60 percent of the time, but true eye-to-eye contact was brief and sometimes absent. The people thought it had been about 70 percent. [A second experiment](https://pubmed.ncbi.nlm.nih.gov/30714488/) showed that looking anywhere around the face passes for eye contact. That may help if meeting someone's eyes is unpleasant, as [many autistic people describe](https://pubmed.ncbi.nlm.nih.gov/29182643/).
 
 A similar overall level is all you need. Match closely while starting out to stay in the safe zone; with experience you can rely on instinct and settle on what feels natural for both of you, until you stop thinking about eye contact at all.
 
@@ -913,6 +965,8 @@ Fear keeps us from what we want (talking to that man, asking that woman out, goi
 | In 10 years | You are still friends with them | None: nobody remembers an awkward party conversation from ten years ago |
 
 The upside (a new friend) far outweighs the downside (ten awkward minutes), so start the conversation. The same holds in many anxious situations: a long view makes fear easier to overcome, since ten minutes of awkwardness is hard to dread when you are thinking about the next ten years. Next time you hesitate to take the initiative, take a moment to ask what the best and worst reasonable outcomes would be at each of the three horizons.
+
+> **Later research.** The long view has been tested, and it does calm people. In [seven studies](https://pubmed.ncbi.nlm.nih.gov/25603380/) published in 2015, thinking about how a recent upset would look in the distant future made it less distressing than thinking about the near future. It worked by reminding people that the trouble would pass. The studies were about things that had already happened, not about finding the courage to act.
 
 ## Twenty seconds of insane courage
 
