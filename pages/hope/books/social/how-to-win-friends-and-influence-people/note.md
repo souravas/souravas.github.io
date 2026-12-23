@@ -7,7 +7,7 @@ summary: Thirty principles for handling people: stop criticising, appreciate hon
 
 # The book in brief
 
-*Dale Carnegie, How to Win Friends and Influence People (1936; this note follows the 1981 revised edition prepared by Dorothy Carnegie). A chapter-by-chapter summary of the whole book, from its opening pieces to Lowell Thomas's portrait of Carnegie, "A Shortcut to Distinction". Examples marked "Original example" are written for this note; everything else is from the book.*
+*Dale Carnegie, How to Win Friends and Influence People (1936; this note follows the 1981 revised edition prepared by Dorothy Carnegie). A chapter-by-chapter summary of the whole book, from its opening pieces to Lowell Thomas's portrait of Carnegie, "A Shortcut to Distinction". Examples marked "Original example" are written for this note; everything else in it is from the book, except the passages marked "Later research" and "Fact check". Those are not from the book. They were added to this note in December 2026, in "Before the book begins", Part One, Chapters 1 and 2, Part Two, Chapters 1 to 4, Part Three, Chapters 1 to 6, 8, 10 and 12, Part Four, Chapters 1 to 3 and 6 to 9, and "A Shortcut to Distinction". "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Carnegie starts from a plain observation: dealing with people is the biggest problem most of us face, at work and at home, and nobody teaches it. He had run courses for business and professional adults in New York since 1912, first in public speaking and then in getting along with people, and found no practical textbook. So he built one from fifteen years of reading (biographies of great leaders, psychology, philosophy, newspapers), interviews with famous people, and above all a "laboratory" of his own students, who tried each rule in their work and homes and reported back.
 
@@ -99,6 +99,8 @@ Carnegie had taught courses for business and professional adults in New York sin
 
 He argues that dealing with people is the biggest problem most of us face, at work and at home. He cites research under the Carnegie Foundation for the Advancement of Teaching, later confirmed at the Carnegie Institute of Technology, which found that even in engineering only about 15 per cent of financial success comes from technical knowledge and about 85 per cent from skill with people: personality and the ability to lead. The best-paid engineers he taught (more than fifteen hundred of them) were often not the most technically able. John D. Rockefeller said he would pay more for the ability to deal with people than for any other.
 
+> **Fact check.** The 15 and 85 per cent are not a measurement of what makes people earn more. The [Carnegie Foundation says](https://carnegiefoundation.org/faqs/) the figures were extrapolated from two pages of Charles Mann's 1918 *A Study of Engineering Education*. People skills clearly matter at work, but no study has shown that they account for 85 per cent of financial success.
+
 A two-year, $25,000 survey by the University of Chicago and the United Y.M.C.A. Schools, which interviewed every adult in Meriden, Connecticut, found that adults' first interest was health and their second was people: how to understand them, get along with them, make them like you and win them round. Yet when the survey's committee looked for a practical textbook on the subject, none existed.
 
 So Carnegie set out to write one. He read everything he could find, from newspaper columns and family-court records to philosophers and psychologists; hired a researcher for a year and a half to read what he missed, including biographies of great leaders from Julius Caesar to Thomas Edison (over a hundred on Theodore Roosevelt alone); and interviewed successful people such as Marconi, Edison, Franklin D. Roosevelt, James Farley, Owen D. Young, Clark Gable, Mary Pickford and the explorer Martin Johnson.
@@ -147,6 +149,8 @@ If the worst criminals don't blame themselves, Carnegie asks, why expect it of t
 
 Criticism is **futile**, because it puts people on the defensive and sets them justifying themselves, and **dangerous**, because it wounds their pride and sense of importance and breeds resentment. Carnegie cites B. F. Skinner's finding that animals rewarded for good behaviour learn faster and remember better than animals punished for bad behaviour, and later studies showing the same in people. He cites the psychologist Hans Selye on how much we crave approval and dread condemnation.
 
+> **Later research.** Reward does not always teach faster than criticism. In [2015 experiments](https://pubmed.ncbi.nlm.nih.gov/25706473/) on learning a movement, negative feedback sped up learning, while positive feedback did not, but made the learning last longer. A [2020 review of 435 studies](https://pubmed.ncbi.nlm.nih.gov/32038429/) of feedback to students found that it helps on the whole, and that how much depends strongly on the information it carries. Telling people clearly what went wrong can help; that is different from the scolding Carnegie describes.
+
 A safety coordinator in Enid, Oklahoma, George B. Johnston, used to order workers to wear their hard hats and got sullen obedience that lasted until he left. When he instead asked whether the hats were uncomfortable or ill-fitting, and pleasantly reminded the men that the hats were there to protect them, compliance rose with no resentment.
 
 History, Carnegie says, is full of the same lesson. Theodore Roosevelt's attacks on his successor Taft split the Republican Party and handed the presidency to Woodrow Wilson, yet Taft never conceded he was wrong; he only insisted, in tears, that he could not have acted differently. In the Teapot Dome scandal, Interior Secretary Albert Fall gave the Navy's oil reserves to his friend Edward Doheny without bidding, took a $100,000 "loan" from him, and went to prison, yet his wife insisted he was the one betrayed. People blame everyone but themselves. Criticisms, Carnegie says, are like homing pigeons: they come back to you.
@@ -155,13 +159,21 @@ History, Carnegie says, is full of the same lesson. Theodore Roosevelt's attacks
 
 Carnegie, who spent ten years studying Lincoln, shows that Lincoln learned this the hard way. As a young man he ridiculed people in letters and poems left where they would be found. In 1842 he mocked a proud politician, James Shields, in an anonymous newspaper letter; Shields challenged him to a duel, and the two met on a Mississippi sandbar with cavalry broadswords before their seconds stopped it. Lincoln never ridiculed anyone again and from then on almost never criticised anyone. When his Civil War generals blundered one after another, he held his tongue; when people spoke harshly of Southerners, he said they were just what we would be in their place.
 
+> **Fact check.** Lincoln did ridicule people again. In a [speech to Congress in July 1848](https://papersofabrahamlincoln.org/documents/D200516), six years after the duel, he mocked the war record of the Democratic candidate, Lewis Cass, who he said had invaded Canada without resistance and "outvaded" it without pursuit. He compared Cass's biographers to boys tying a dog to a bladder of beans.
+
 His hardest test came after Gettysburg in 1863. Lee's beaten army was trapped against the flooded Potomac, and Lincoln ordered General Meade to attack at once. Meade called a council of war, delayed and made excuses, and Lee escaped. Lincoln wrote Meade a letter of bitter reproach, but never sent it: it was found among his papers after his death. Carnegie imagines Lincoln reasoning that he had not seen the blood Meade had seen, that sending it would relieve his own feelings but make Meade justify himself, condemn Lincoln and perhaps resign. Mark Twain, similarly, wrote scorching letters to blow off steam, which his wife quietly removed from the mail.
+
+> **Fact check.** The letter was never sent, but Meade did hear of Lincoln's anger, and it did much of the harm that Carnegie says Lincoln avoided. On the same day General Halleck [passed on the President's "great dissatisfaction"](https://historynet.com/blue-gray-poor-george-gordon-meade/), and Meade asked to be relieved of his command. The [unsent letter](https://housedivided.dickinson.edu/sites/lincoln/letter-to-george-meade-july-14-1863/) is a reply to that request: Lincoln thanks Meade for Gettysburg, says he is sorry to have caused him pain, and only then sets out his disappointment.
 
 ## Begin with yourself
 
 If you want to improve someone, Carnegie suggests, start on yourself: it is more profitable and much less dangerous. He confesses that as a young man he tried to impress the author Richard Harding Davis by signing a note "Dictated but not read". Davis sent it back with a curt remark about his bad manners. Carnegie deserved the rebuke, but he resented it so much that when Davis died ten years later the hurt was still the first thing he thought of. A little stinging criticism, however justified, can leave a resentment that lasts for life, because people are creatures of emotion, pride and vanity, not logic. Harsh criticism made Thomas Hardy give up writing novels and drove the poet Thomas Chatterton to suicide. Benjamin Franklin, tactless when young, became a skilled diplomat by resolving to speak ill of no one and to say all the good he knew of everybody. Any fool can criticise, condemn and complain; understanding and forgiving takes character and self-control.
 
+> **Later research.** Chatterton may not have killed himself at all. The inquest in 1770 said suicide, but Nick Groom of Bristol University, after [going through the evidence](https://www.bristol.ac.uk/news/2004/493.html), concluded in 2004 that the overdose was accidental. He found that Chatterton was earning decent money and being published, and may have taken the arsenic to treat a sexually transmitted disease while also using opium. The question is not settled, but his death is poor evidence of what criticism does.
+
 The test pilot Bob Hoover shows what that looks like. After both engines of his plane cut out at 300 feet and he crash-landed, he found it had been filled with jet fuel instead of gasoline. The young mechanic responsible was in tears. Instead of scolding him, Hoover put an arm round his shoulder and asked him to service his plane the next day, to show he trusted him not to do it again.
+
+> **Later research.** Forgiving the mechanic was only half of what Hoover did. He also [campaigned to make the mistake harder to repeat](https://www.aopa.org/news-and-media/all-news/2016/october/26/aviation-legend-bob-hoover-dies-at-94). The industry made an oblong nozzle for jet fuel trucks and a matching ring for the tanks of turbine aircraft, and both carry his name.
 
 ## "Father Forgets"
 
@@ -193,9 +205,13 @@ This desire, Carnegie argues, separates people from animals and drives civilisat
 
 Some people even turn invalid to get it. Mrs. McKinley kept the President by her bedside for hours and made scenes when he left her. The novelist Mary Roberts Rinehart told of a young woman who took to her bed for ten years while her mother nursed her, and got up again weeks after the mother died. A psychiatrist told Carnegie that many people whose brains show no physical damage seem to find in insanity the importance reality denied them, such as a woman in a loveless, childless marriage who now believed she had married into the English aristocracy and had a baby every night. If people will go mad for a sense of importance, Carnegie reasons, imagine what honest appreciation can do for them while sane.
 
+> **Fact check.** These are cases of illness, not of a hunger for attention. Ida McKinley [had seizures](https://millercenter.org/president/mckinley/essays/mckinley-1897-firstlady), quite possibly from epilepsy, which her doctors did not understand. She had also lost her mother and both her children. At state dinners the President sat next to her in case she had a seizure. Nor do people go mad to feel important: a [review of twin studies](https://pubmed.ncbi.nlm.nih.gov/14662550/) put about 81 per cent of the differences in the risk of schizophrenia down to genes. Someone who has seizures or delusions needs a doctor.
+
 ## Schwab's secret: appreciation and encouragement
 
 Charles Schwab was paid a million dollars a year by Andrew Carnegie (no relation to the author) as the first president of U.S. Steel. It was not for his knowledge of steel: many of his staff knew more. Schwab said it was for his ability to handle people. His method: arousing enthusiasm is his greatest asset, and the way to bring out the best in people is appreciation and encouragement. Nothing kills ambition like criticism from above, so he never criticised, and was "hearty in his approbation and lavish in his praise". He had never met anyone who did not work better under approval than under criticism.
+
+> **Fact check.** The million-dollar salary was a rumour. Schwab's biographer Robert Hessen [cites a 1901 newspaper report](https://journals.psu.edu/pmhb/article/download/42841/42562) that his pay as president of U.S. Steel was $100,000. The company's Judge Gary said publicly that he was not paid $1 million "or anything approaching that sum". Nor did Andrew Carnegie pay it, since he had sold his company to form U.S. Steel. Schwab's real fortune was his 6 per cent share of Carnegie's firm, worth $25 million at the sale.
 
 Most people do the reverse: they complain when they dislike something and say nothing when they like it. Andrew Carnegie praised his associates in public and private, and wanted his tombstone to say he knew how to surround himself with men cleverer than himself. When Rockefeller's partner Edward Bedford lost a million dollars on a bad deal in South America, Rockefeller praised him for saving 60 per cent of the investment.
 
@@ -204,6 +220,8 @@ Most people do the reverse: they complain when they dislike something and say no
 Carnegie tells a made-up story of a farm woman who served her family a pile of hay, because in twenty years nobody had said a word to show they noticed what they ate. A study of runaway wives found the main reason was lack of appreciation. One student, asked by his wife to list six things she could improve, instead sent her six roses with a note saying he could think of nothing he wanted to change. Florenz Ziegfeld, the Broadway producer, made ordinary chorus girls feel beautiful through his consideration, raised their pay and sent roses to every one of them on opening night.
 
 We would never let our families or employees go six days without food, Carnegie notes, but we let them go years without the appreciation they crave almost as much. He cites Paul Harvey's story of a Detroit teacher who asked a blind boy, Stevie Morris, to help find a lost mouse in the classroom, recognising his remarkable hearing. He later said this was the start of a new life; he became Stevie Wonder.
+
+> **Later research.** This is one of the book's best-supported points. In [five studies from 2021](https://pubmed.ncbi.nlm.nih.gov/32856538/), people who paid a compliment underestimated how good it would make the other person feel, and overestimated how awkward it would be. [Nine more experiments](https://pubmed.ncbi.nlm.nih.gov/34636586/) agreed, and so did a [study of thank-you letters](https://pubmed.ncbi.nlm.nih.gov/29949445/). We hold back praise because we misjudge how welcome it is.
 
 ## Appreciation is not flattery
 
@@ -221,6 +239,8 @@ Carnegie anticipates the objection that this is just flattery. Flattery, he agre
 ## Leave a trail of gratitude
 
 Appreciation is one of the most neglected virtues: praise a child's good report or first cake, tell the chef the steak was excellent, mention it when a tired salesperson is unusually courteous. Pamela Dunham, a supervisor in Connecticut, had a janitor whose poor work made him the butt of his co-workers' jeers. When she began praising his occasional good work in front of others, his work improved steadily until it was excellent and others praised him too. Carnegie keeps a saying on his mirror about doing any good you can now, since you will not pass this way again, and quotes Emerson's remark that every man he meets is his superior in some way, so he can learn from him. Stop thinking of your own achievements, look for the other person's good points, and praise them honestly and generously.
+
+> **Later research.** An experiment backs the idea that public praise lifts work, though not quite in the way the janitor's story suggests. Researchers [hired more than 300 people](https://repub.eur.nl/pub/94293/) for a three-hour data-entry job and, without warning, publicly recognised some of them after two hours. Performance rose substantially, most of all when only the best were praised. But the gain came mainly from the workers who had not been praised.
 
 > **Principle 2:** Give honest and sincere appreciation.
 
@@ -311,6 +331,8 @@ The world's best friend-maker, Carnegie says, is the dog: it is the only animal 
 
 People are not interested in you; they are interested in themselves. A New York Telephone Company study of 500 calls found "I" was the most used word, 3,900 times. In a group photograph, whose face do you look for first? Trying to impress people wins no real friends: Napoleon, for all his fortune, told Josephine at the end that she was the only person he could rely on, and historians doubt even that. The psychologist Alfred Adler wrote that the person who takes no interest in others has the hardest life, does others the most harm, and is the source of all human failures. A magazine editor told Carnegie's writing class he could tell within a few paragraphs whether an author liked people, and readers would not like the stories of one who did not.
 
+> **Later research.** Saying "I" a lot is not a sign of self-importance. A [study of 4,811 people](https://pubmed.ncbi.nlm.nih.gov/25822035/) in English and German compared how often they said it with how they scored on five tests of narcissism, and found practically no link. The telephone count shows that "I" is a common word, not that callers cared only about themselves.
+
 ## Interest that people feel
 
 Howard Thurston, the most famous magician of his day, told Carnegie his success came from two things: showmanship, every gesture rehearsed, and a genuine interest in people. Where other magicians looked at the audience as a crowd of suckers, Thurston told himself before every show that he was grateful to them and would give them his best, repeating "I love my audience". George Dyke, forced to retire from his service station, filled his days by taking a friendly interest in every fiddler he met and became a well-loved figure on the country-music circuit at seventy-two.
@@ -355,7 +377,11 @@ Carnegie asked thousands of students to smile at someone every hour for a week a
 
 If you don't feel like smiling, Carnegie gives two steps: force yourself to smile (or, alone, whistle, hum or sing), and act as if you were already happy. William James argued that action and feeling go together, and since action is under the will's control, acting cheerful is the surest route to feeling cheerful.
 
+> **Later research.** This holds up. James's idea was tested in a [2022 study](https://pubmed.ncbi.nlm.nih.gov/36266452/) of 3,878 people in 19 countries, run by a team that included both believers and doubters. Copying a smile, or moving the face into one on purpose, made people feel happier. The well-known trick of holding a pen in the teeth gave less conclusive results.
+
 Happiness, Carnegie argues, depends on inner conditions, on what you think about your circumstances, not on what you have or where you are. Two people in the same situation can be miserable and happy. He quotes Shakespeare's point that thinking makes things good or bad, and Lincoln's that most people are about as happy as they decide to be. He was struck by a group of disabled boys laughing as they struggled up the stairs of a railway station; their minder said boys usually got over the shock of a lifelong disability and became as happy as any others. Maria Gonzalez, isolated in an office in Guadalajara, decided she could not wait for colleagues to come to her, and began greeting everyone at the water cooler with a bright smile; acquaintances and then friendships followed.
+
+> **Fact check.** Circumstances count for more than this. Two [large surveys](https://pubmed.ncbi.nlm.nih.gov/17469954/) followed people for years before and after they became disabled: their happiness fell by a moderate to large amount, and on average recovered little. That is an average, and it does not rule out cheerful boys on a staircase. Nor is there evidence that Lincoln said the line about happiness: the [earliest known trace](https://quoteinvestigator.com/2012/10/20/happy-minds/) is a newspaper column of 1914, nearly fifty years after his death.
 
 He adds the publisher Elbert Hubbard's advice: stand tall, greet friends with a smile and a firm handshake, waste no thought on enemies, keep your mind on what you want to achieve, and picture the person you want to become, because the thoughts you hold shape you. And a Chinese proverb: a man without a smiling face must not open a shop. The chapter ends with a department store's Christmas advertisement on the value of a smile, which costs nothing, enriches the receiver without impoverishing the giver, and is needed most by those with none left to give.
 
@@ -385,6 +411,8 @@ Getting a name wrong costs you. When French typists misspelled names on Carnegie
 
 Andrew Carnegie knew little about making steel but a great deal about people. As a boy in Scotland with a nest of rabbits and nothing to feed them, he promised the neighbourhood children he would name a bunny after each one who brought clover and dandelions. As an industrialist he named his new Pittsburgh steel mill the Edgar Thomson Steel Works after the president of the Pennsylvania Railroad, whose rails it then supplied. When he and George Pullman were wrecking each other's profits competing for the Union Pacific's sleeping-car business, Carnegie proposed a merger; Pullman was unconvinced until he asked what the new company would be called and Carnegie said, "the Pullman Palace Car Company". Carnegie knew many of his workers by first name and boasted that no strike hit his mills while he ran them.
 
+> **Fact check.** The boast about strikes was not true. In his own [autobiography](https://www.gutenberg.org/ebooks/17976) Carnegie describes how, in the late 1880s, a strike over wages stopped every department of his steel-rail mills, and how he kept them shut until the men voted to return on his terms. The bloody Homestead strike of 1892 also hit his company. He was in Scotland at the time, which is what "while he ran them" leaves out.
+
 A bank chairman, Benton Love, said an executive who can't remember names can't remember an important part of his business. Karen Kirsch, a TWA flight attendant, learned her passengers' names and used them, and won letters of praise and loyal customers. People want their names to live on: P. T. Barnum offered his grandson $25,000 to call himself Barnum Seeley, patrons funded artists for dedications, and libraries, museums, church windows and university buildings carry donors' names.
 
 ## How to remember names
@@ -399,6 +427,8 @@ Napoleon III claimed to remember the name of everyone he met. His method:
 - For important people, he wrote the name down when alone, studied it until it was fixed, and tore up the paper, adding a visual impression to the sound.
 
 It takes effort, but good manners, Emerson said, are made of small sacrifices. And it works for everyone: Ken Nottingham, a General Motors worker, greeted the scowling cafeteria server by her name, Eunice, and got a heaped sandwich instead of a carefully weighed one. A name belongs wholly to its owner and sets them apart; a request made with someone's name carries special weight.
+
+> **Later research.** Both halves of this advice have been tested. In [experiments from 1995](https://ideas.repec.org/a/oup/jconrs/v22y1995i2p200-211.html), people were more likely to agree to buy something from someone who remembered their name, because they took it as a compliment. Forgetting the name did no measurable harm. For remembering, the thing to do is to call the name back from memory: groups who [learned names by a recall game](https://pubmed.ncbi.nlm.nih.gov/10937316/) still knew far more of them 11 months later than groups who were introduced in pairs.
 
 > **Principle 3:** Remember that a person's name is to that person the sweetest and most important sound in any language.
 
@@ -420,6 +450,8 @@ At a bridge party, a woman who knew Carnegie had travelled widely asked him abou
 
 At a publisher's dinner Carnegie spent hours rapt as a botanist talked about exotic plants, plant breeding and even the humble potato, and gave him advice on Carnegie's own indoor garden. Afterwards the botanist told the host Carnegie was a most interesting conversationalist, though he had barely spoken. He had simply listened with genuine interest, which the botanist felt, and praised him sincerely: he had learned a lot, wished he had the botanist's knowledge, and wanted to see him again (and did). Close attention, the novelist Jack Woodford observed, is a form of flattery almost nobody can resist.
 
+> **Later research.** Asking works, but saying almost nothing may not. In a [2017 study](https://pubmed.ncbi.nlm.nih.gov/28447835/) of live conversations, people who asked more questions, above all follow-up questions, were liked better; an [independent audit](https://pubmed.ncbi.nlm.nih.gov/40111841/) later confirmed its conclusions. But when researchers [assigned people to speak](https://pubmed.ncbi.nlm.nih.gov/35818304/) for between 30 and 70 per cent of a chat with a stranger, those who spoke more were liked more, the opposite of what most people expected. Be curious, and tell the other person something about yourself too.
+
 ## Listening in business
 
 Charles W. Eliot, president of Harvard, said there is no mystery to a successful business conversation: give exclusive attention to the person speaking, which flatters like nothing else. Henry James described Eliot's listening as an activity, not mere silence: he sat upright and still, seemed to hear with his eyes as well as his ears, and left people feeling they had had their say. Yet shops spend fortunes on premises, stock and advertising and then hire clerks who interrupt and contradict customers.
@@ -431,6 +463,8 @@ Henrietta Douglas, a regular customer of a Chicago store, brought back a sale co
 Even the fiercest complainer softens before a patient, sympathetic listener. The New York Telephone Company had a customer who cursed its staff, refused charges, wrote to newspapers, filed complaints and sued. Its best troubleshooter visited him four times, listening for hours and agreeing with his grievances, without even raising the dispute until the fourth visit. By then he had joined the man's new "Telephone Subscribers' Protective Association"; the man paid in full and withdrew his complaints. Carnegie concludes that what he had really wanted was a feeling of importance, and once the company gave it to him the grievances vanished.
 
 Julian Detmer, founder of what became the world's largest woollens distributor, had a customer storm into his Chicago office refusing to pay a disputed small bill and swearing never to buy again. Detmer let him talk himself out without interrupting, then thanked him for coming, saying that if the credit department annoyed him it might annoy others. He cancelled the charge (the customer, with one account to watch, was likelier to be right than clerks with thousands), said he would feel the same in his place, and even recommended other suppliers. Over lunch the customer softened, placed his largest order ever, later found the bill he had mislaid and paid it, named his son Detmer, and stayed a customer for twenty-two years.
+
+> **Later research.** What calms people is probably being heard, not letting off steam. A [2024 review of 154 studies](https://pubmed.ncbi.nlm.nih.gov/38518585/) with 10,189 people found that activities which lower arousal, such as slow breathing, clearly reduce anger, while those which raise it do not. Its authors conclude that the evidence does not support venting. The review did not look at customer complaints, so it does not count against listening, only against the idea that anger drains away by being expressed.
 
 ## Edward Bok and other great listeners
 
@@ -541,6 +575,8 @@ At a London banquet for the aviator Sir Ross Smith, whom Carnegie was managing, 
 
 After watching thousands of arguments, Carnegie concludes that nine times in ten each side ends more convinced than before. You can't win: if you lose, you lose; if you win, you have made the other person feel inferior and hurt their pride, and they resent it. As the old couplet says, a man convinced against his will keeps the same opinion still.
 
+> **Later research.** Being contradicted does not usually harden people's views. A [2021 review](https://pubmed.ncbi.nlm.nih.gov/33837144/) found that corrections typically make beliefs at least somewhat more accurate, and that the "backfire effect" had been exaggerated. [Experiments in four countries](https://pubmed.ncbi.nlm.nih.gov/34507996/) found the same for 22 fact-checks, mostly still visible two weeks later. These tests used written corrections, not quarrels, so Carnegie may still be right that winning costs goodwill. But a calm correction on something that matters is not wasted.
+
 Patrick O'Haire, a pugnacious former chauffeur, failed at selling trucks because he fought every customer who criticised them. He won the arguments but made no sales. Carnegie's first task was to teach him to stop talking. Now, when a buyer says he will buy a rival make, O'Haire agrees that it is a good truck from a fine company. There is nothing to argue about, the buyer runs out of steam, and O'Haire moves on to his own truck's merits. Arguing against the rival, he realised, had only made buyers argue themselves into it. He became a star salesman for the White Motor Company.
 
 Benjamin Franklin observed that arguing may win you a victory, but an empty one, because you lose the other person's goodwill; you can rarely have both. A newspaper's mock epitaph for a man killed while insisting on his right of way makes the same point: being right does you no good if the outcome is the same as being wrong.
@@ -599,6 +635,8 @@ Carnegie paid too much for some draperies. When one friend triumphantly told him
 
 As a young man Benjamin Franklin was told by an old Quaker friend that his opinions slapped everyone who disagreed, that his friends enjoyed themselves more without him, and that he knew so much that no one would bother to tell him anything, so he would never know more than his very little. Franklin took the rebuke and changed. He made it a rule to avoid all direct contradiction of others and all positive assertion of his own views. He banned words implying fixed opinion, such as "certainly" and "undoubtedly", and used "I conceive", "I imagine" or "it appears to me at present". When someone said something he thought wrong, he gave up the pleasure of contradicting them, saying instead that in some circumstances their view would be right but in this case there seemed some difference. Conversations became pleasanter, his views met less opposition, he was less embarrassed when wrong, and others more readily joined him when he was right. The habit, forced at first, became so natural that for fifty years no one heard him speak dogmatically, and he credits it (after his integrity) for his influence in public affairs, though he was a poor and hesitant speaker.
 
+> **Later research.** Franklin's rule has been tested, and it works. Researchers used software to find the wording that makes a person sound open to other views; the signs include [acknowledging the other side and hedging your own claims](https://www.scientificamerican.com/article/the-right-way-to-talk-across-divides/). In [their studies](https://www.hks.harvard.edu/publications/conversational-receptiveness-improving-engagement-opposing-views), people taught to write that way were found more persuasive and better to work with, and Wikipedia editors who wrote that way drew fewer personal attacks. It does not require you to hide that you disagree.
+
 ## In business
 
 Katherine Allred, an engineering supervisor at a North Carolina yarn plant, designed a new incentive pay system and presented it by telling management in detail how they were wrong and unfair. It died. After the course she called another meeting, asked them where they saw the problems, discussed each point, asked their views on how to proceed, and with occasional low-key suggestions let them develop her system themselves. When she finally presented it, they accepted it enthusiastically.
@@ -627,11 +665,15 @@ Carnegie used to walk his Boston bulldog Rex off the lead and unmuzzled in a qui
 
 If you know you will be criticised anyway, Carnegie advises, say all the critical things the other person is thinking before they can say them. The odds are a hundred to one they will become generous and play your mistake down.
 
+> **Later research.** This works best for mistakes, and less well when your honesty is in question. In [two experiments from 2004](https://pubmed.ncbi.nlm.nih.gov/14769123/), an apology restored more trust than a denial when the fault was one of competence. When it was one of integrity, a denial restored more. If evidence of guilt came out later, though, those who had apologised came out ahead. That is no reason to lie, but do not expect a quick confession to repair everything.
+
 Ferdinand Warren, a commercial artist, had an art director who loved finding fault. Called in over a small error in a rush job, Warren said that if the man was right, the fault was his alone, he had no excuse, he was ashamed, and he would redo the drawing. The art director began defending him, insisted it was a minor detail that had cost nothing, praised his work, took him to lunch and gave him a cheque and another commission. Bruce Harvey, who had mistakenly paid full wages to an employee on sick leave, went to his boss and said it was his fault. The boss blamed personnel, then accounting, then two colleagues, and each time Harvey repeated it was his own fault, until the boss told him to fix it. It was fixed, no one got into trouble, and the boss respected him more afterwards.
 
 ## The nobility of admitting error
 
 Any fool defends his mistakes, Carnegie says; admitting them lifts you above the herd. After Pickett's charge at Gettysburg, in which four-fifths of Pickett's five thousand men fell and the Confederacy reached its high-water mark and began its decline, Lee could have blamed commanders who failed him or cavalry that came too late. Instead he rode out alone to meet the beaten troops and told them it was all his fault and he alone had lost the battle, and offered Jefferson Davis his resignation.
+
+> **Fact check.** The losses were terrible, but not four in five. Pickett's division lost [2,655 men killed, wounded or captured](https://encyclopediavirginia.org/entries/picketts-charge/), about 42 per cent of its strength. Pettigrew's division, beside it, lost more: 2,700, or 62 per cent.
 
 Michael Cheung, who taught the course in Hong Kong, had a student, a former opium addict, estranged from his son for years. Chinese tradition said the elder could not make the first move, but by the end of the course the father decided that, though too late to admit it quickly, he could admit it emphatically: he had wronged his son and must ask his forgiveness, even at the cost of face. He did, was forgiven, and met his grandchildren for the first time.
 
@@ -655,6 +697,8 @@ How do you open a conversation with someone who is angry with you, or whom you n
 ## Friendliness disarms
 
 Woodrow Wilson put it this way: come at someone with clenched fists and theirs will clench just as fast, but suggest sitting down to understand where you differ, and you find you differ on little and agree on much. In 1915 John D. Rockefeller Jr. was the most hated man in Colorado after two years of a bloody miners' strike at a company he controlled, with property destroyed, troops called in and strikers shot. He spent weeks visiting the mining camps, talking with nearly every miners' representative and meeting their wives and children. Then he opened his speech to the representatives by calling it a red-letter day, saying he was proud to be there, that they met as friends rather than strangers because he had visited their homes, and that he was present only by their courtesy. The strikers went back to work without another word about the wage rise they had fought for. Had he argued and proved them wrong, Carnegie says, there would only have been more hatred.
+
+> **Fact check.** The speech did not end the strike, which was already over. It [ended in December 1914](https://coloradoencyclopedia.org/article/ludlow-massacre) with none of the union's aims met. Rockefeller spoke [ten months later, on 2 October 1915](https://www.gutenberg.org/ebooks/65336), to company officers and representatives chosen by the employees, to present his own plan for handling disputes. His visit and friendly tone may have helped his name, but they did not win over men on strike. They had lost.
 
 No logic can win over someone who is full of ill will towards you. Lincoln said a drop of honey catches more flies than a gallon of gall: to win someone to your cause, first convince them you are their sincere friend, the honey that catches the heart, which is the high road to their reason.
 
@@ -699,6 +743,8 @@ Eddie Snow wanted to rent a bow for his visiting brother. One shop simply said i
 
 Socrates, who changed the course of human thought, never told people they were wrong. His method, now called the **Socratic method**, was a chain of questions his opponent had to agree with, admission after admission, until the opponent found himself accepting a conclusion he would have rejected minutes before. Next time you want to tell someone they are wrong, ask a gentle question that gets a yes. A Chinese proverb puts it: he who treads softly goes far.
 
+> **Fact check.** Socrates is an odd model of tact. In [Plato's *Apology*](https://www.gutenberg.org/ebooks/1656), his defence at his trial, he describes telling a politician that he thought himself wise but was not, "and the consequence was that he hated me". His questioning, he says, made him many enemies "of the worst and most dangerous kind". The jury sentenced him to death. Questions that lead people to see they are wrong can hurt as much as saying so.
+
 > **Principle 5:** Get the other person saying "yes, yes" immediately.
 
 ## In practice
@@ -727,6 +773,8 @@ Roy Bradley, who ran a small brokerage with no benefits, leads or advertising, i
 ## Let your friends excel you
 
 Even friends would rather tell you about their achievements than hear yours. La Rochefoucauld advised that if you want enemies you should excel your friends, and if you want friends you should let them excel you, because when they excel they feel important, and when you excel some feel inferior and envious. Henrietta, a placement counsellor in New York, had no friends at work because she boasted daily about her placements and new accounts. When she began listening to her colleagues' successes and mentioned her own only when asked, she became the best-liked counsellor in the agency.
+
+> **Later research.** Boasting and staying silent both have a cost. In [eight studies with 1,687 people](https://pubmed.ncbi.nlm.nih.gov/32804520/), hiding a success from others harmed the relationship, whether or not it came out later. People felt less close to someone who hid it and more insulted, because they assumed the person thought they could not take the news. Henrietta's way still works if you answer truthfully when asked, and tell close friends your good news.
 
 > **Principle 6:** Let the other person do a great deal of the talking.
 
@@ -775,6 +823,8 @@ The formula is simple: try honestly to see things from the other person's point 
 ## Ask how you would feel in their shoes
 
 Asking yourself how you would feel and react in the other person's position saves time and irritation, because once you are interested in the cause you are less likely to dislike the effect. Kenneth Goode urges you to compare your keen interest in your own affairs with your mild interest in anything else, and realise everyone feels the same; success with people rests on a sympathetic grasp of their viewpoint. Gerald Nirenberg adds that people cooperate in conversation when you show their ideas and feelings matter as much as yours: tell them the purpose of the conversation at the start, say what you would want to hear in their place, and accept their viewpoint.
+
+> **Later research.** Imagining someone's view is not a reliable way to learn it. In [25 experiments published in 2018](https://pubmed.ncbi.nlm.nih.gov/29620401/), people told to take another person's perspective became less self-centred but no better at judging what that person thought or felt, and sometimes more confident. What did help was asking them. So treat your picture of the other side as a guess, and check it in conversation.
 
 Sam Douglas used to tell his wife she wasted her time on a lawn that looked no better than four years earlier, spoiling their evenings. After the course he realised she enjoyed the work and would welcome praise. When she next invited him to weed with her, he went, and they spent a pleasant hour; he began helping and praising the lawn she had made in concrete-hard soil, and both were happier.
 
@@ -845,6 +895,8 @@ How do you change someone's conduct? Appeal to their nobler motives. Everyone th
 
 Carnegie grew up near Jesse James country, where James's daughter-in-law told him how Jesse robbed trains and banks and then paid off local farmers' mortgages; like Capone and other gangsters, he probably saw himself as an idealist. J. P. Morgan observed that people have two reasons for doing anything: one that sounds good, and the real one. People will think of the real one themselves; since we are all idealists at heart, appeal to the one that sounds good: the **nobler motives**.
 
+> **Fact check.** The story of the mortgages is folklore. James's biographer T. J. Stiles found [no evidence](https://www.nybooks.com/articles/2003/02/27/a-confederate-guerrilla/) that the gang did anything with its loot except spend it on themselves. The tale of the outlaw who saved widows from foreclosure was [spread by a newspaper editor](https://www.pbs.org/wgbh/americanexperience/films/james/), John Newman Edwards, who backed him. James robbed both rich and poor.
+
 ## Nobler motives in practice
 
 Hamilton Farrell's tenant announced he was leaving at once, though his lease had four months to run, which would cost Farrell the rent until autumn. Instead of threatening to collect the balance, Farrell said he didn't believe the man really meant to move, since he had judged him a man of his word; he asked him to think it over until the rent was due and promised to accept his decision if he still wanted to go. The tenant came back and paid in person: he and his wife had decided the honourable thing was to honour the lease.
@@ -862,6 +914,8 @@ Carnegie admits no method works with everyone; if you are happy with your result
 5. Once the customer was calm, he appealed to his sense of fair play: he agreed the matter had been badly handled, apologised for the irritation caused, said he was impressed by the customer's fairness and patience, and handed him the bill to adjust as if he were the company's president, promising to accept whatever he decided.
 
 Five of the six paid in full, giving the company the benefit of the doubt; one refused the disputed charge. All six bought new cars from the company within two years. Thomas's conclusion: when you know nothing about a customer, assume they are honest and willing to pay once convinced the charge is right; the few inclined to cheat mostly respond well when treated as honest and fair.
+
+> **Later research.** Assuming that people are honest is a better bet than it looks. Researchers [handed in more than 17,000 "lost" wallets](https://pubmed.ncbi.nlm.nih.gov/31221770/) in 355 cities in 40 countries. In nearly all the countries people were more likely to return a wallet with more money in it, which neither ordinary people nor economists had predicted. Part of the reason seems to be the one Carnegie gives: people do not want to see themselves as thieves.
 
 > **Principle 10:** Appeal to the nobler motives.
 
@@ -917,6 +971,8 @@ Governor Al Smith needed a strong warden for Sing Sing, a scandal-ridden prison 
 
 Harvey Firestone said pay alone never brought together or held good people; it was the game itself. The behavioural scientist Frederick Herzberg, studying the attitudes of thousands of people from factory workers to senior executives, found that the main motivator was not money, conditions or benefits but the work itself: interesting, exciting work makes people want to do it well. Successful people love the game: the chance to express themselves, prove their worth, excel and win. It is the same desire for importance that fuels footraces, hog-calling and pie-eating contests.
 
+> **Later research.** The work itself does matter, but pay is not beside the point. A [2014 review of 183 samples](https://pubmed.ncbi.nlm.nih.gov/24491020/), covering over 212,000 people, found that enjoying a task predicts how well people do it, whether or not they are also rewarded. Interest counted for more in the quality of work, and incentives counted for more in the quantity. The authors conclude that the two are best considered together.
+
 > **Principle 12:** Throw down a challenge.
 
 ## Part Three in a nutshell
@@ -947,6 +1003,8 @@ In 1896 a prominent Republican read McKinley a campaign speech he thought magnif
 ## Lincoln's letter to Hooker
 
 In April 1863, after eighteen months of Union defeats, mass desertions and a Senate revolt, Lincoln gave General Joseph Hooker command of the Army of the Potomac with what Carnegie calls perhaps the sharpest letter of his presidency. Even so, Lincoln began with praise and softened the faults: he said only that there were some things he was "not quite satisfied" with. He told Hooker he believed him brave and skilful, right to keep politics out of his profession, and valuably self-confident and ambitious. Then he said Hooker had let ambition lead him to undermine his predecessor Burnside, wronging both the country and a fine officer; that he had heard Hooker say the army and government needed a dictator, and had appointed him in spite of it, not because of it; that only generals who win can become dictators, so he asked for victories and would risk the dictatorship; and that the spirit of criticising the commander that Hooker had helped spread might now turn on him. He closed by warning against rashness and urging him forward with energy.
+
+> **Fact check.** The date is wrong. [Lincoln's letter](https://www.abrahamlincolnonline.org/lincoln/speeches/hooker.htm) is dated 26 January 1863, as he gave Hooker the command, not April. It was advice to a new commander at the start of the job, not a rebuke after months in it.
 
 ## In business
 
@@ -979,6 +1037,8 @@ Many people start with sincere praise, then say "but" and deliver the criticism:
 
 Marge Jacob's builders did excellent work but left lumber offcuts all over her yard. One evening she and her children stacked the debris in a corner, and next morning she told the foreman how pleased she was that the lawn had been left so clean and tidy for the neighbours. From then on the crew piled their scraps every day, and the foreman came to ask for her approval.
 
+> **Later research.** A hint is easy to miss. In [six studies with 1,883 people](https://ideas.repec.org/a/eee/jobhdp/v144y2018icp171-186.html), including real appraisals in a company, managers overestimated how well their staff had understood their feedback, and the gap was widest when the feedback was negative. Being gentle is fine, but when the problem matters, check that the other person knows there is one.
+
 Master Sergeant Harley Kaiser, training army reservists who resented regulation haircuts, told them they were leaders who led best by example, that he would get his own hair cut that day though it was shorter than many of theirs, and that if they looked in the mirror and felt they needed a haircut to set an example, time would be made for the barber. Several went that afternoon.
 
 When Henry Ward Beecher died in 1887, Lyman Abbott, invited to preach in his place, wrote and polished a sermon and read it to his wife. It was dull, as written speeches usually are. Instead of saying so, she remarked that it would make an excellent article for the *North American Review*. He saw the point, tore it up and preached without notes.
@@ -1006,9 +1066,13 @@ E. G. Dillistone, an engineer, had a secretary whose letters came back with two 
 
 In 1909 Kaiser Wilhelm II made boastful remarks while a guest in England and let the *Daily Telegraph* print them: that he was the only German friendly to England, that his navy was aimed at Japan, that he alone had saved England from Russia and France, that his plan had won the Boer War. Europe was in uproar. The panicked Kaiser asked his chancellor, Prince von Bülow, to take the blame by saying he had advised him. Von Bülow replied that no one could think him capable of advising His Majesty to say such things, and the Kaiser exploded: did von Bülow think him a donkey, capable of blunders von Bülow could never commit? Von Bülow, too late to praise first, praised afterwards: the Kaiser far surpassed him in military and naval knowledge and above all in science, explaining the barometer, wireless and X-rays, while he himself was shamefully ignorant of science and had only some knowledge of history and a few political and diplomatic gifts. The Kaiser beamed, said they complemented each other and must stick together, shook his hand repeatedly, and later declared he would punch anyone who spoke against von Bülow. Even so, Carnegie notes, von Bülow should have begun with his own shortcomings rather than implying the Kaiser needed a guardian.
 
+> **Fact check.** The interview appeared on [28 October 1908](https://germanhistorydocs.org/wilhelmine-germany-and-the-first-world-war-1890-1918/the-daily-telegraph-affair-october-28-1908), not in 1909, and von Bülow was no bystander. The Kaiser had [sent him the text to check](https://www.dhm.de/lemo/kapitel/kaiserreich/innenpolitik/telegraph) before it was printed. According to the German Historical Museum he passed it to an official unread and sent it back, and afterwards he offered to resign as the person really responsible.
+
 ## Admitting a mistake you haven't fixed
 
 Clarence Zerhusen found his fifteen-year-old son experimenting with cigarettes. Both parents smoked. Rather than lecture or threaten, he told his son how he had started at about the same age, how nicotine had got hold of him so that he could now hardly stop, and reminded him of his irritating cough and how the boy had once begged him to quit. His son decided not to smoke until he left school, and never started. The conversation also led the father to give up smoking himself, with his family's support.
+
+> **Later research.** The most useful part of this story may be its end, where the father stops smoking. A [review of 58 studies](https://pubmed.ncbi.nlm.nih.gov/21325144/) found that children's odds of taking up smoking were about 1.7 times as high if one parent smoked, and 2.7 times as high if both did. Such studies cannot prove cause on their own, but they suggest that what parents do matters, not only what they admit.
 
 > **Principle 3:** Talk about your own mistakes before criticising the other person.
 
@@ -1085,9 +1149,13 @@ A ten-year-old factory boy in Naples wanted to sing, but his first teacher said 
 
 B. F. Skinner's experiments with animals and people show that when praise is emphasised and criticism minimised, good behaviour is reinforced and poor behaviour fades from lack of attention. John Ringelspaugh and his wife had fallen into yelling at their children, which made everyone worse. They switched to praise, though at first it was hard to find anything to praise. Within a day or two some of the worst behaviour stopped, other faults followed, and the children began going out of their way to do things right. It didn't stay perfect, but the new normal was far better.
 
+> **Later research.** For children this is well supported. A [2019 analysis of 154 trials](https://pubmed.ncbi.nlm.nih.gov/30738545/) asked which of 26 techniques taught to parents went with better behaviour. Praise was one of only three that stood out. Another was natural or logical consequences, so praise does not mean letting everything pass.
+
 ## Make it specific
 
 Keith Roper, in a California print shop, received unusually good work from a new printer whose supervisor was about to fire him for a poor attitude. Roper went to the shop, told the young man it was the best work he had seen from that shop in a long time, explained exactly why, and said how important his contribution was. The printer told his co-workers someone appreciated good work, and became loyal and dedicated. Because the praise picked out a specific achievement, it came across as sincere rather than flattery.
+
+> **Later research.** Specific and sincere is right, but "lavish" can go wrong. A [2002 review](https://pubmed.ncbi.nlm.nih.gov/12206194/) found that praise helps children's motivation when it seems sincere, points to things they can control and sets standards they can reach. In a [2014 experiment](https://pubmed.ncbi.nlm.nih.gov/24434235/), inflated praise ("incredibly beautiful") made children with low self-esteem avoid harder tasks, though it had the opposite effect on children with high self-esteem.
 
 Carnegie repeats that these principles work only from the heart; he is offering a way of life, not a bag of tricks. Citing William James again on how far within their limits most people live, he argues that by helping people see their hidden abilities you can transform them, not just change them. Abilities wither under criticism and bloom under encouragement.
 
@@ -1116,6 +1184,8 @@ Bill Parker, a food-company salesman, was turned down by a supermarket manager, 
 
 The saying goes that if you give a dog a bad name you may as well hang him; give him a good name and see what happens. Ruth Hopkins, a Brooklyn fourth-grade teacher, was dreading Tommy, the school's most notorious troublemaker, whose only redeeming trait was that he learned quickly. On the first day she greeted each child with a compliment, and told Tommy she understood he was a natural leader and that she would depend on him to help make theirs the best class in the grade. She reinforced it over the next days by praising everything he did as proof he was a good student. He didn't let her down.
 
+> **Later research.** Expectations do shape people, though usually less than Tommy's story suggests. A [review of 35 years of research](https://pubmed.ncbi.nlm.nih.gov/15869379/) on teachers found that the effect is real but typically small, and tends to fade rather than build up, though it may be stronger for pupils from stigmatised groups. Among adults, an [analysis of 17 studies](https://pubmed.ncbi.nlm.nih.gov/10783547/) found large average effects, but they varied widely and were strongest in the military and for people of whom little had been expected.
+
 > **Principle 7:** Give the other person a fine reputation to live up to.
 
 ## In practice
@@ -1132,6 +1202,8 @@ How do you get someone to work at a weakness? Encourage them, and make the fault
 ## The two dancing teachers
 
 A bachelor friend of Carnegie's, engaged at forty, took dancing lessons. His first teacher, probably truthfully, told him he was doing everything wrong and must start again from scratch; it took the heart out of him and he quit. The second said his dancing was a bit old-fashioned but the basics were sound and a few new steps would be easy, praised what he did right, played down his errors, and told him he had a natural sense of rhythm. He knew he was a fourth-rate dancer, but the encouragement gave him hope and made him better than he would otherwise have been.
+
+> **Later research.** It is safer to praise what someone did than to tell them they have a gift. In [six studies from 1998](https://pubmed.ncbi.nlm.nih.gov/9686450/), children praised for intelligence gave up sooner after a failure and enjoyed the task less than children praised for effort. A [2019 repeat](https://pubmed.ncbi.nlm.nih.gov/31464486/) with 624 Chinese children found little or none of this, so the harm may be small. The benefit of being told you have a "natural flair" is not established either.
 
 ## A natural flair
 
@@ -1166,6 +1238,8 @@ The last principle is to make the other person happy about doing what you sugges
 In 1915 Woodrow Wilson chose his adviser Colonel House, not Secretary of State William Jennings Bryan, as his peace emissary to Europe, though Bryan longed to go. House told Bryan the President thought it unwise for anyone to go officially, and that Bryan's going would draw too much attention and make people wonder why he was there; in effect, he was too important for the job, and Bryan was satisfied. Wilson invited William McAdoo into his cabinet in a way that made him feel that by accepting he was doing Wilson a favour.
 
 But Wilson didn't always use such tact. He took no prominent Republicans (such as Elihu Root, Charles Evans Hughes or Henry Cabot Lodge) to the peace conference, only unknown men of his own party, and never let the Republicans feel the League of Nations was partly their idea. As a result, Carnegie argues, he wrecked his career and health, shortened his life, kept America out of the League, and altered world history.
+
+> **Fact check.** There was one Republican among the American commissioners in Paris, and he was not unknown. Henry White had been [ambassador to Italy and France](https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/white-henry). Even so, [Time magazine's account](https://time.com/archive/6742358/political-note-useful-man) supports the wider point: he was taken partly to make the delegation look bipartisan, had little influence, and tried in vain to arrange a compromise with the Senate.
 
 ## Titles, deals and substitutes
 
@@ -1218,6 +1292,10 @@ He failed at selling correspondence courses to ranchers, rode a freight train to
 ## His method
 
 Carnegie held that anyone can talk when angry, and almost anyone can speak acceptably given self-confidence and an idea burning inside them. The way to self-confidence is to do the thing you fear and build up a record of successes, so he made every student speak at every session, before a sympathetic audience in the same boat. He said his real job was not teaching speaking but helping people conquer fear and find courage. Because his students were busy adults who wanted results they could use the next day, the course became a practical mix of public speaking, salesmanship, human relations and applied psychology. Graduates kept meeting for years afterwards; one Philadelphia group met twice a month for seventeen years. Thomas ends with William James's estimate that most people develop only 10 per cent of their latent mental ability, and credits Carnegie with a major movement in adult education.
+
+> **Later research.** Fear of public speaking can be treated, and the gains last. A [2019 review of 30 randomised trials](https://pubmed.ncbi.nlm.nih.gov/30930813/) with 1,355 people found a fairly large drop in fear after psychological treatment, mostly cognitive or behavioural, and people went on improving afterwards. Help given over the internet worked as well as help in person. The review found some signs that weaker results had gone unpublished.
+
+> **Fact check.** The 10 per cent is not William James's figure. James often wrote that people use only a small part of their potential, but a neuroscientist who [searched his work](https://www.scientificamerican.com/article/do-we-really-use-only-10/) never found a percentage. This introduction by Lowell Thomas is what did most to spread the number, which later turned into the myth that we use 10 per cent of our brains.
 
 ## In practice
 

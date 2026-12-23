@@ -97,3 +97,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `social/nonviolent-communication` | 23 December 2026 | 34 |
 | `relationships/all-about-love` | 23 December 2026 | 32 |
 | `social/the-art-of-gathering` | 23 December 2026 | 30 |
+| `social/how-to-win-friends-and-influence-people` | 23 December 2026 | 39 |
