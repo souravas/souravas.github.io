@@ -7,7 +7,7 @@ summary: How to see where you need boundaries, say them plainly and hold them th
 
 # The book in brief
 
-*Nedra Glover Tawwab, Set Boundaries, Find Peace: A Guide to Reclaiming Yourself (2021). A chapter-by-chapter summary of the whole book, from the Preface through Chapter 15, the Self-Assessment Quiz and the Commonly Asked Questions. Everything in it is from the book; the plan in "Putting it into practice" arranges the book's advice in an order of its own.*
+*Nedra Glover Tawwab, Set Boundaries, Find Peace: A Guide to Reclaiming Yourself (2021). A chapter-by-chapter summary of the whole book, from the Preface through Chapter 15, the Self-Assessment Quiz and the Commonly Asked Questions. Everything in it is from the book, except the passages marked "Later research" and "Fact check"; the plan in "Putting it into practice" arranges the book's advice in an order of its own. Those passages are not from the book. They were added to this note in December 2026, in Chapters 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14 and 15. "Later research" is evidence mostly newer than the book. "Fact check" marks a place where the book differs from its source, or leaves out evidence that disagrees. They cover the clearest cases, not every claim.*
 
 Many of the problems people bring to therapy (feeling overwhelmed, resentful, burned out, anxious, stuck in one-sided relationships, glued to their phones) are boundary problems in disguise. Nedra Glover Tawwab, a relationship therapist with fourteen years of practice and a large Instagram following, finds that most of us were never taught to say what we need, fear that anyone we ask will get angry or leave, and so stay silent, hint, complain to third parties or quietly disappear. Her book is a practical guide to noticing where you need limits, stating them, and living with what follows.
 
@@ -150,6 +150,8 @@ Kim began seeing Tawwab two weeks after her honeymoon. Newly married and doing w
 
 She listed what she had promised others in the coming week: a friend who needed help moving, a coworker who could not manage his project without her. Tawwab stopped her and pointed out that nobody can create more time, but she could help Kim carry less. The idea had clearly never occurred to Kim. Tawwab sees this often, especially in women who give until they are exhausted and even depressed, and calls it a culture of burnout.
 
+> **Later research.** The rise in anxiety is real, at least in the United States, though the book names no study for it. In the [government health survey](https://pubmed.ncbi.nlm.nih.gov/39591466/), the share of adults with any anxiety symptoms in the past two weeks went from 15.6 percent in 2019 to 18.2 percent in 2022. The report does not say why, so it neither supports nor rules out the claim that complicated relationships are a leading cause.
+
 Kim mapped out the week's tasks and saw that they did not fit. Asked what she truly had to do and what she could hand off, and whether her friend might find someone else to help with the move, she admitted that was possible but insisted she wanted to help. That was the boundary issue: how much and how often she was willing to help others, which was feeding her anxiety. She meant well, but her level of helping could not be sustained, and she knew only one way to help: doing it herself. Tawwab notes that studies show anxiety rising, that complicated relationships are among its leading causes, and that anxiety and depression are the two most common reasons people seek therapy. The work with Kim was to show her that saying no would give her the time she was looking for, room to settle into marriage, and mornings without dread.
 
 ## Tawwab's definition
@@ -229,6 +231,8 @@ Tawwab warns against fixating on people's reactions but says it helps to know th
 - **Silent treatment.** Milder than ghosting but painful, passive-aggressive and punitive: the person stays present but distant and answers in single words. At a lunch booked before the boundary, Kim's friend is quiet and preoccupied. It looks like hours or days of not talking, or curt answers that signal upset. *Handle it* by saying what you notice (they seem upset; can you talk about what you said?), naming what you think the issue is, challenging the behaviour, and perhaps explaining why you set the limit, such as being too overloaded to take on anything more.
 - **Acceptance.** The healthy response and a sign of a functioning, mutual relationship. Kim's friend thanks her for saying so, and that is the end of it. Despite all the fear around boundaries, Tawwab finds most people accept them graciously. When someone responds badly, it usually means the limit was needed long ago and that the relationship needs a fresh look at whether your needs are being met.
 
+> **Later research.** Experiments published after the book support this. Across several studies, [people who turned down an invitation](https://pubmed.ncbi.nlm.nih.gov/38079463/) overestimated how angry the other person would be, how uncaring they would look and how much it would hurt their chances of being asked again. One reason is that we picture the other person dwelling on the no itself, when they give more thought than we expect to what we weighed up before saying it. The studies were about social invitations, so they say less about a no to a demanding relative or a boss.
+
 ## Talking to someone who is being defensive
 
 Tawwab gives six rules for these conversations:
@@ -239,6 +243,8 @@ Tawwab gives six rules for these conversations:
 - Use feeling words, linking what the person did to how you felt.
 - Speak up in the moment or soon after; do not let things fester for days, weeks or months.
 - Know your audience. Some conversations belong in person, but if you cannot set the boundary face to face, text or email it: set it by whatever means works.
+
+> **Fact check.** "I" statements have some support, but the version that did best adds something this list leaves out. In a [2018 study](https://pubmed.ncbi.nlm.nih.gov/29796350/), people rated possible opening lines for an argument. Lines in "I" language were judged less likely to make the other person defensive, and the best of all also showed an understanding of the other side: I see why you might feel that way, but I feel this way. These were ratings of imagined arguments, not real ones.
 
 ## Signs of an unhealthy relationship
 
@@ -303,6 +309,8 @@ Room to talk openly let her admit the feelings she had been avoiding, and in one
 
 **Burnout** is emotional, mental or physical exhaustion, and in cases like Erica's it shows as chronic frustration, neglected duties, moodiness and avoidance. Tawwab cites a *Harvard Gazette* article reporting that doctor burnout costs the health care system $4.6 billion a year, with burned-out doctors misdiagnosing, prescribing the wrong drugs and missing essential details. She cites Emily and Amelia Nagoski's *Burnout* for the idea that burnout comes from stress, which they describe as the neurological and physiological change your body goes through when it meets a trigger. Boundaries, in Tawwab's view, are the cure.
 
+> **Fact check.** The $4.6 billion is not the cost of medical mistakes. The [study behind the article](https://pubmed.ncbi.nlm.nih.gov/31132791/) counted only doctors leaving their jobs or cutting their hours, and it was an estimate from a model, with a range of $2.6 billion to $6.3 billion. The link with mistakes comes from other research: a [2022 review of 170 studies](https://pubmed.ncbi.nlm.nih.gov/36104064/) found that burned-out doctors were about twice as likely to be involved in patient safety incidents. Those studies show the two going together, not that one causes the other.
+
 She names seven causes of burnout and walks through each in Erica's life, with the boundary that would help:
 
 - **Not knowing when to say no.** Erica knew tax season was coming and planned to do nothing less; she even added an activity to the girls' schedule at her busiest time. Without support her day ran from getting everyone ready, school drop-off and nine to five at work, through pickups, activities, dinner, cleaning, homework and bedtime, to logging back on for work, preparing for tomorrow and sleeping five or six hours, then repeating. *Boundary:* children can be well rounded without costing their parent's sanity. She could ask other parents about carpooling and limit the girls to one activity each per semester.
@@ -340,7 +348,11 @@ Tawwab adds a further list of burnout triggers:
 
 Mental health problems do not cause an inability to say no, be assertive or stand up for yourself, but they can make it worse. **Rumination**, replaying thoughts over and over, comes with some diagnoses, and ruminating on how others might react stops us acting. She cites the Anxiety and Depression Association of America: 40 million American adults diagnosed with anxiety and about 20 million with depression, many with both.
 
+> **Fact check.** These are estimates of how many people have the conditions, not of how many have been diagnosed. The association's page said that anxiety disorders [affect 40 million adults a year](https://web.archive.org/web/2020/https://adaa.org/about-adaa/press-room/facts-statistics), and that only 36.9 percent of them get treatment. The usual American figure for anxiety, [19.1 percent of adults in a year](https://www.nimh.nih.gov/health/statistics/any-anxiety-disorder), comes from interviews with a sample of the public in 2001 to 2003. For depression, the government estimated that [21 million adults had a major episode in 2021](https://www.nimh.nih.gov/health/statistics/major-depression).
+
 **Anxiety.** Anxiety is often set off by unrealistic expectations, not being able to say no, people-pleasing and not being able to assert yourself. In her experience the biggest trigger is the inability to say no, so treating anxiety largely means helping people set boundaries. We agree to things we lack the time or skill for rather than seem mean, then worry about getting them all done and done right, and the worry becomes anxiety. Setting a limit on what we are reasonably able and willing to do manages that trigger.
+
+> **Later research.** That saying no is the biggest trigger is Tawwab's experience with her own clients, not a research finding. One of the best-tested treatments for constant, general worry is cognitive behavioural therapy, which works on worrying thoughts and avoidance: a [2024 review of 65 trials](https://pubmed.ncbi.nlm.nih.gov/37851421/) with 5,048 people found that it, and newer forms of it, clearly reduced symptoms. Learning to be assertive may still help. In a [trial with 100 students in Cairo](https://pubmed.ncbi.nlm.nih.gov/39268439/), eight group sessions that taught assertiveness along with mindfulness and problem-solving lowered anxiety modestly.
 
 Unrealistic expectations of ourselves and others, often drawn from comparison, family, culture or friends, trigger anxiety too. To check whether an expectation is reasonable, ask:
 
@@ -356,6 +368,8 @@ For chronically anxious people the hardest part is fear of what others will thin
 - People will stay in relationship with me after I set limits.
 - I can set standards even while I feel uncomfortable.
 
+> **Fact check.** Affirmations do not help everyone. In [two experiments](https://pubmed.ncbi.nlm.nih.gov/19493324/) published in 2009, people with low self-esteem who repeated "I'm a lovable person" ended up feeling worse than those who did not, while people with high self-esteem felt only slightly better. Tawwab's lines were not tested, and some of them, about what you are entitled to or can do while uncomfortable, are easier to believe. If one feels false when you say it, a milder statement you do believe may be the safer choice.
+
 **Depression.** Treating depression, for Tawwab, means treating hopelessness, and she builds hope partly through tiny boundaries. A depressed client picks a small request and asks someone to honour it: for example, promising themselves that next time a restaurant gets their order wrong, they will ask for it to be fixed. It looks trivial, but depressed people often cannot advocate for themselves anywhere, and seeing a small request honoured lets them move on to harder ones. Other low-stakes boundaries to start with:
 
 - accepting help carrying groceries to your car;
@@ -365,7 +379,11 @@ For chronically anxious people the hardest part is fear of what others will thin
 
 It also helps to limit how much you expect of yourself in a day. A long to-do list without the motivation to tackle it sets you up to fail, and unfinished tasks deepen depression. Celebrate small wins instead: a shower over the weekend, a trip to the gym, an evening with friends. Her affirmations for depression: you can keep small promises to yourself little by little; small wins are big wins; doing one thing beats doing nothing.
 
+> **Later research.** Small, doable steps like these resemble behavioural activation, a treatment that helps people with depression do more of what is rewarding or matters to them. A [2020 Cochrane review](https://pubmed.ncbi.nlm.nih.gov/32628293/) of 53 trials with 5,495 people found that in the short term it probably works better than ordinary care, and about as well as cognitive behavioural therapy. Those were courses of treatment with a therapist, not a few exercises done alone.
+
 **Personality disorders and other conditions.** In **dependent personality disorder (DPD)** a person cannot bear to be alone and feels helpless without someone else's help, which leaves no room for boundaries; they keep seeking attention, advice and comfort, and relying on others for decisions and constant feedback damages their relationships. In **borderline personality disorder (BPD)** attachments are unhealthy and relationships unstable, because the person takes interactions too personally, makes assumptions and overreacts; they struggle to tell where they end and others begin. People with substance use problems, psychotic disorders or eating disorders are also likely to have boundary problems.
+
+> **Later research.** The outlook for borderline personality disorder is better than this description suggests. A [2019 review](https://pubmed.ncbi.nlm.nih.gov/30599336/) pooled 11 studies that followed 837 patients for at least five years, and between 50 and 70 percent no longer met the criteria for the diagnosis in the long term. How well people coped with daily life improved only slightly, and between 2 and 5 percent died by suicide, so it remains a serious condition.
 
 ## What relationships without boundaries look like
 
@@ -472,6 +490,8 @@ Healthy children come from being allowed preferences about what they eat and wea
 **Modelling.** Tawwab quotes James Baldwin's observation that children are bad at listening to their elders but never fail to imitate them. Parents who do not model healthy boundaries teach unhealthy ones. She works with women who struggle to look after themselves, and when she asks whether they saw their mothers care for themselves, the answer is always no. These women not only lack the skill but feel intense guilt when they practise self-care, having learned that it is selfish and makes them bad. Their mothers embodied selfless womanhood, and they repeat it, though their mothers were burned out too; that generation simply believed it had to do everything for others without complaint.
 
 Self-care is now more accepted: a few decades ago there was little written about it, and in 2018 self-care books outsold diet and exercise books at Barnes & Noble. People increasingly see weight problems as a symptom of mental and emotional health, but fewer see that poor self-care is often a boundary problem. Exercising regularly is setting expectations for yourself about which habits you will and will not accept; without boundaries with yourself you will not find time for the gym or eat well.
+
+> **Fact check.** The Barnes & Noble figure was about mental health books, not self-care books. According to the [newspaper report the book cites](https://web.archive.org/web/2019/https://www.latimes.com/books/la-et-jc-mental-heath-book-sales-20190111-story.html), the chain said that books on mental and emotional well-being were outselling those on diet and exercise, in figures gathered around the New Year. The best seller among them was a self-help book by Mark Manson.
 
 **When no is not allowed.** Children learn whether no is acceptable directly and indirectly, especially from how their parents react to being told no by siblings, relatives or other adults. The message need not be spoken. Giving a child the silent treatment, dismissing their concerns or ridiculing them for having a need all say that no is not okay, and a child who absorbs that will struggle to say it.
 
@@ -691,6 +711,8 @@ The term is usually used for racial or LGBTQI+ bias but covers more. Tawwab's ex
 
 Those who commit microaggressions think them harmless, but they express a deeper belief system and, small as they seem, do real harm. *Handle them* by addressing them assertively (for example, asking someone what they meant when they said you don't "sound Black"), or by offering a better description, as Tina could by saying she is simply assertive and willing to lead.
 
+> **Later research.** Researchers disagree about parts of this. A [2017 critique](https://pubmed.ncbi.nlm.nih.gov/28073337/) argued that the idea was too loosely defined, and that there was little evidence that such remarks reveal hidden prejudice or damage mental health; a [2020 reply](https://pubmed.ncbi.nlm.nih.gov/31418642/) answered that both links are well supported. A [review of 141 articles](https://pubmed.ncbi.nlm.nih.gov/35640014/) then found that people who report more microaggressions also report worse well-being and physical health. The harm therefore looks consistent, but most of the evidence is people's own reports, and one remark cannot tell you what the speaker believes.
+
 ## Oversharing
 
 People overshare to connect, but **oversharing** means giving information that does not fit the context, revealing someone else's private information, or going into deep personal detail in a relationship that has not reached that level. Oversharers rarely realise it. People often overshare with Tawwab in social settings, she suspects because she seems interested, lets them talk and gives off the air of someone who likes hearing problems; she does enjoy it, but it can be socially awkward.
@@ -758,6 +780,8 @@ One or both people depend on the other to survive, so codependency leads to rese
 
 In college Tawwab loved the reality show *Intervention*, in which family and friends try to persuade an addicted relative to get treatment. They often describe enabling the addiction with money or a place to stay, some even letting their relative use drugs at home because it felt safer. Midway through, a recovery coach tells them the codependency has to stop if they want to save their loved one, and urges healthy boundaries.
 
+> **Fact check.** The staged family intervention is not the approach with the best results. With CRAFT, a programme of sessions for the family members themselves, about two-thirds of people who had refused treatment went on to start it. A [2010 review of four trials](https://pubmed.ncbi.nlm.nih.gov/20626372/) found that this was twice the rate of the traditional intervention and three times that of Al-Anon-style support groups. A [2020 review](https://pubmed.ncbi.nlm.nih.gov/31770469/) of 14 studies again found it about twice as effective as the alternatives, though results varied a good deal with how it was delivered, and were poor for gambling.
+
 Examples: you stay sober on nights out because your friends will get drunk, buy them drinks because they will be upset if you do not, drive them home and stay the night to make sure they are all right, and worry about their drinking more than they do. Or your sister mismanages money so badly that she cannot support her teenagers, so you have become a stand-in parent whom your niece and nephew call because their mother will say no.
 
 *Boundaries for codependency:*
@@ -779,6 +803,8 @@ Examples: you stay sober on nights out because your friends will get drunk, buy 
 Examples: Jamie took the blame whenever her boyfriend was triggered, though she knew he had problems, and hid the relationship's troubles from friends for fear they would judge them both. A verbally aggressive father says you made him angry by not listening, then turns affectionate and buys you small gifts. A friend is mean to you in front of others, and you shrug it off because you know social situations are hard for him.
 
 *Boundaries for trauma bonding:* be clear about how you expect to be treated; stop people the moment they say something mean or uncomfortable, telling them that what they said makes you uncomfortable; share relationship problems only with people you trust; and act early when you see a pattern forming.
+
+> **Fact check.** If your partner is violent or controlling, plan for safety before standing up to them or leaving. A [study of 220 women killed by a partner](https://pubmed.ncbi.nlm.nih.gov/12835191/) in 11 American cities, compared with 343 abused women who were not killed, found that the danger was higher when the couple had separated, especially if the partner was controlling, and when he had access to a gun or had threatened her with a weapon. That is no reason to stay. It is a reason to get help from a domestic violence service in planning how and when to act.
 
 ## Counterdependency
 
@@ -836,6 +862,8 @@ Eric had never actually set a boundary with his parents. He thought he had, by t
 
 The assertive thought: I know what my needs are, and I will tell you. **Assertiveness** means stating your needs clearly and directly and expressing feelings openly without attacking anyone. It is not demanding; it insists on being heard. It looks like saying no to anything you do not want to do; telling people how their behaviour makes you feel; sharing your honest thoughts about your experiences; responding in the moment; talking to the person you have the problem with rather than a third party; and stating expectations up front instead of assuming people will work them out. Working on boundaries means working on assertiveness: healthy boundaries can only be set assertively.
 
+> **Fact check.** Being direct does not cost everyone the same. A [2016 review](https://pubmed.ncbi.nlm.nih.gov/26689089/) pooled studies of how people judge forceful behaviour, and women who made direct demands were liked less than men who did the same. The effect was small for liking and larger for being hired, while men and women were seen as equally competent. A bad reaction to a woman's clear request may therefore say something about the listener, not about how she put it.
+
 | Style | The thought behind it | What it looks like |
 |---|---|---|
 | Passive | I'll keep my needs to myself | Letting things slide |
@@ -866,6 +894,8 @@ Eric found it hard to name his boundaries, and realised he needed them with his 
 Asked how to set boundaries without guilt, Tawwab says there is no such thing as a guilt-free boundary. Guilt comes from believing that what you are doing is bad, which comes from what you were taught about asking for what you need. Many of us were made to feel guilty for having needs from the start. Caregivers, often without meaning to, make children hug adults they do not want to hug and call them mean or not nice when they refuse; an adult who says they will be so sad without a hug is trying to produce guilt. Telling children they are bad for not complying is manipulation, and it teaches them to feel guilty for honouring their own boundaries. Some children are raised to be seen and not heard and taught that asking for things or having boundaries is disrespectful; as adults they struggle to shed that and may be labelled the troublemaker or the difficult one. But it is fine to ask for what you want, healthy to state needs, and possible to speak up without disrespect.
 
 Guilt is a feeling, not a barrier, and like any feeling it comes and goes. Do not treat it as a catastrophe; it is one part of a complicated process, not the whole of it. Feel it without fixating on it, since dwelling on an emotion prolongs it. Just as you can be excited and still go to work rather than stay in bed, you can feel guilty and carry on with your life.
+
+> **Later research.** Research on emotions in general supports this advice. In a set of [studies published in 2018](https://pubmed.ncbi.nlm.nih.gov/28703602/), people who tended to accept their unpleasant feelings without judging them had better psychological health, even after allowing for how much they brooded and how stressful their lives were. They also felt less upset on stressful days, which partly explained why they were doing better six months later. The studies did not look at guilt over boundaries in particular.
 
 Reminders when you feel guilty:
 
@@ -958,6 +988,8 @@ State the boundary by whatever means you can. Face to face is preferable, but if
 - **Apologising.** In her Instagram poll, 67 percent said they cannot set a boundary without apologising or explaining. An apology implies your expectations are negotiable or that you do not believe you may ask. When saying no, skip it: thanks, but you won't be able to make it; you can't help this time; you hope they enjoy it, but you won't be there.
 - **Wavering.** Do not let a violation pass even once. Once becomes two, three, four times, and you are back at the start.
 - **Saying too much.** Do not lay out the who, what, when, where and how. Answer a question or two at most, briefly and deliberately, since people may be looking for a way to change your mind, and stick as closely as you can to your original statement.
+
+> **Fact check.** The advice not to apologise has some support. In a [2017 set of studies](https://pubmed.ncbi.nlm.nih.gov/28848484/), people who were turned down with an apology felt more hurt, and pressed to forgive when they did not feel forgiving. If you do give a reason, choose it with care: [six later experiments](https://news.osu.edu/how-to-decline-an-invitation-without-hurting-a-relationship/) found that "I don't have time" made the other person feel less valued and less trusting than "I don't have the money", because people assume you control your time. Neither set tested Tawwab's bare no against a short, honest explanation.
 
 ## Why people don't respect boundaries
 
@@ -1066,11 +1098,15 @@ Some ultimatums are harder, those that may end a relationship. Before cutting so
 
 In Dr. Seuss's *Green Eggs and Ham*, Sam is pressed to try green eggs and ham for most of the book. He keeps saying in roundabout ways that he does not like them, here or anywhere, but never tells the other character to stop asking. Reading it to her three-year-old, Tawwab wondered why he did not shut it down with a simple "stop"; near the end, around page 56, he gives in, tries them and likes them. People keep asking because they expect you to give in, and they expect that because you have not said clearly that you will not. Saying stop spares you from fending them off again and again. Be direct and say you are not interested.
 
+> **Fact check.** The story is the other way round. Sam-I-Am is the one [doing the offering](https://www.gradesaver.com/green-eggs-and-ham/study-guide/summary), and the character who keeps refusing has no name. He does ask to be left alone, too: partway through he says "You let me be!", and Sam carries on. So the book is a better example of someone ignoring a clear no than of someone failing to say it, and the answer to that is the action Tawwab recommends elsewhere.
+
 ## Cutoffs and walls
 
 Stating expectations may not be enough for habitual violators. Healthy boundaries combine statements with actions, and reinforcing them is your job.
 
 **Cutoffs.** A **cutoff** is ending an unhealthy relationship. In an Instagram poll, 78 percent said they do not believe people with unhealthy behaviours can change. If someone refuses often enough to honour your boundaries, you may cut them off, and others may cut you off over limits you set. Either way you may feel relief (better without the stress), regret (you should not have asked), guilt (it is all your fault), anger (you cannot believe how they reacted) or sadness (you miss them). These are normal after any ending, even if unsatisfying. Cutoffs happen in two ways: stating clearly why you are ending things, or **ghosting**, leaving with no warning, a deliberate and passive way to sever ties. A cutoff can be deep self-care, since staying with someone unwilling to change can be painful and damaging.
+
+> **Later research.** The people in that poll were too gloomy. A [2017 review of 207 studies](https://pubmed.ncbi.nlm.nih.gov/28054797/) found that therapy and similar help changed people's personality traits noticeably within about six months, above all how easily they became upset, though people treated for drug or alcohol problems changed least. Family cutoffs are often not final either. In a [large American survey](https://pubmed.ncbi.nlm.nih.gov/37304343/) that followed people for years, 6 percent of adult children had been estranged from their mother at some time and 26 percent from their father, and most were later back in contact: 81 percent with the mother and 69 percent with the father. The survey does not show that anyone had changed.
 
 **Walls.** **Walls** are rigid boundaries meant to protect you by keeping everyone out. The same rules apply to everyone, so with almost no flexibility you shut out good people and things along with the harmful ones. Walls are an unhealthy, indiscriminate form of protection. Protecting yourself from abusive or dangerous situations is essential, but that is not the same as building walls: boundaries are decided case by case, while walls keep out everyone, not only the abusive. Boundaries show people how to be in a relationship with you; walls keep them out.
 
@@ -1167,6 +1203,8 @@ Childhood trauma (sexual, physical or emotional abuse, and neglect) affects deve
 
 A score above 4 marks a high score, linked with more health problems, relationship difficulties and mental health problems such as anxiety and depression.
 
+> **Fact check.** The usual cut-off is 4 or more, not above 4, and the score says little about any one person. High scores do go with worse health across large groups. But when researchers [went back to the original data](https://pubmed.ncbi.nlm.nih.gov/34635382/), they found that the score was poor to fair at telling who had a given health problem and who did not: many people with high scores were well, and many who were ill had low scores. It works as a way of thinking about a childhood, not as a forecast.
+
 Amber scored 8 out of 10. Outwardly fine, inwardly sad and lonely, with no healthy relationships and a father just dead, she only wanted to feel better and to stop being flooded with memories and anger. She could not see what boundaries had to do with any of it. Tawwab helped her link her current state to her childhood, and slowly she saw that she had built rigid boundaries to keep people away. She feared emotional connection, felt weak for feeling sad and embarrassed, and hid those feelings; after her father's death she told everyone she was fine while suffering silently, and the buried feelings were now surfacing together. For months she resisted therapy, attending one session and cancelling the next, because she hated needing it. Tawwab reframed it: perhaps she did not need therapy, only to feel better, and therapy was part of getting there.
 
 ## Three kinds of violation that come with trauma
@@ -1253,6 +1291,8 @@ People who have lived through codependency, sexual, physical or verbal abuse, or
 
 Change is possible at any time, whatever you have lived through. If your boundaries are rigid, look for ways to make them healthier. Attachment styles can change when you are aware and ready to work at it. If you avoid commitment, weigh its benefits, and rather than repeating what your trauma made comfortable, do something different: share more about yourself, ask for help with things you would normally do alone, and lean into the give-and-take of healthy relationships.
 
+> **Later research.** The research on attachment is hopeful here. A [review of 127 papers](https://pubmed.ncbi.nlm.nih.gov/23210665/) found only a moderate link between how securely attached people were at one time and at another, and none over gaps longer than 15 years, though insecure children in difficult homes were more likely to stay insecure. In adults, a [study that followed over 4,000 people](https://pubmed.ncbi.nlm.nih.gov/32790474/) looked at life events such as new relationships and changes of job, and found that half of them shifted people's attachment style at once. Most people then drifted back, but about a quarter of the events left a lasting change.
+
 If you are with someone whose attachment is unhealthy, do not just accept what you see; challenge it. Name what you observe, perhaps even offering your theory of why they behave that way. Without that, the relationship stays unhealthy until the underlying problems are faced. If they have experienced trauma, do not do their work for them by enabling them; tell them what you see and refer them to a mental health professional.
 
 ## Exercise
@@ -1288,6 +1328,8 @@ In the second session she had him list his long-term financial goals: retirement
 Tawwab quotes James Clear on how hard it is to change habits without changing the beliefs behind them: a new goal and plan are not enough if you have not changed who you are. We tend to think of boundaries as what others must do for us, but our own daily choices shape our lives, and **self-boundaries** concern how we affect ourselves. Kyle chose to overspend and was the only one responsible.
 
 His situation is common. She cites Debt.org: the average American carries a credit card balance of $8,398 and holds at least four cards, and total US consumer debt (mortgages, car loans, credit cards and student loans) is $13.86 trillion. A Charles Schwab study found that 59 percent of Americans live paycheck to paycheck. Many have no savings, emergency fund or retirement fund, so a small setback can bring everything down. This is a boundary problem: not wanting to tell ourselves no. Saying yes to every urge is dangerous, not because we want to harm ourselves but because our self-boundaries are weak.
+
+> **Fact check.** The first figure is for households, not people: the page says that [each household with a credit card](https://web.archive.org/web/20200301/https://www.debt.org/faqs/americans-in-debt/) owed $8,398 on average. The total has grown since, to [$19.1 trillion in autumn 2026](https://www.newyorkfed.org/newsevents/news/research/2026/20261110), of which $13.4 trillion is mortgages and $1.29 trillion credit cards. "Paycheck to paycheck" is how people described themselves in a survey, and it has no fixed meaning. The Federal Reserve asks something more exact: in 2025, [55 percent of adults](https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf) had three months of expenses set aside, and 30 percent could not have covered three months by any means.
 
 Being able to say no to yourself is a gift. Resisting urges, changing habits and saying yes only to what truly matters is healthy self-boundaries, and caring for yourself without excuses is your responsibility. Self-boundaries help in seven areas: finances, time management, self-care, the treatment you accept from others, your thoughts (you can stop speaking unkindly to yourself just as you would stop someone else), your reactions, and the people you allow in your life.
 
@@ -1363,9 +1405,13 @@ Promise yourself boundaries about how you respond, even when things happen sudde
 - let yourself cry when you need to;
 - when agitated, leave the situation and breathe until calm.
 
+> **Later research.** Breathing and stepping away are the right choices for anger. A [2024 review of 154 studies](https://pubmed.ncbi.nlm.nih.gov/38518585/) with 10,189 people found that activities that calm the body, such as deep breathing, mindfulness and meditation, clearly reduced anger and aggression, for all kinds of people and in all kinds of settings. Activities that stir the body up, such as hitting a bag or going for a run, made no difference overall, so letting it all out is not a cure.
+
 ## The people you allow in your life
 
 Nancy told Tawwab she always dated men who cheated. She had a type, a womaniser she tried to fix, and could not see that by choosing the same man repeatedly she was inviting the dynamic she said she did not want. Tawwab cites figures attributed to the *Journal of Marriage and Family Studies*: 57 percent of men and 54 percent of women admit to infidelity at some point, and 22 percent of married men and 14 percent of married women to an affair during marriage. Not everyone cheats, but Nancy kept choosing men who did, ignoring red flags she knew and hoping for a different ending, then asking why everyone cheated on her. The answer was porous boundaries: she let people do what she disliked, then grew resentful and angry. When she came to therapy she was finally ready for a healthy relationship.
+
+> **Fact check.** These figures are hard to trace. Tawwab's source is a [counselling practice's web page](https://web.archive.org/web/2020/https://perspectivesoftroy.com/men-cheat-women/), which credits a journal with a different name, the *Journal of Marital and Family Therapy*, and names no study. The two about affairs during marriage are close to those of a large, long-running national survey, in which [20 percent of men and 13 percent of women](https://web.archive.org/web/2024/https://ifstudies.org/blog/who-cheats-more-the-demographics-of-cheating-in-america) who had ever married said they had had sex with someone else while married. The claim that more than half of all men and women have cheated at some point should be treated as unproven.
 
 You do not have to have relationships with kinds of people you do not like; doing so is a choice, and to a degree you can curate your relationships by keeping to boundaries. If you keep attracting the same kind of person, ask: what about me attracts this kind of person; what is this person trying to teach me about myself; what am I trying to work through in this relationship? Boundaries to consider: form a picture of the kind of people you want in your life, and when you notice problems in a relationship, honour yourself by speaking up.
 
@@ -1678,6 +1724,8 @@ The most common reason couples come to Tawwab is to improve communication, and s
 
 It matters both that you talk more and what you talk about. Uncomfortable conversations can save relationships; raise issues before they become problems, and you will avoid many future arguments.
 
+> **Fact check.** Good communication and happiness go together, but the first may not produce the second. Researchers who [watched newlyweds talk four times](https://pubmed.ncbi.nlm.nih.gov/27152050/), nine months apart, found that how couples communicated did little to predict how satisfied they were later, and that satisfaction predicted communication about as well. [Three more studies](https://pubmed.ncbi.nlm.nih.gov/34027722/) of couples over time agreed: people were happier at times when they were less negative than usual, but this told little about the future. Asking directly does seem to get results. Among [61 couples filmed](https://pubmed.ncbi.nlm.nih.gov/19254108/) trying to change something about each other, direct requests went down badly at first but led to more change over the next year than softer, indirect ones.
+
 ## Assertiveness prevents repeat arguments
 
 Speaking up is hard when you believe your partner will not care, will refuse, will not take you seriously, will not understand, that it will change nothing, or that you will seem mean. In healthy relationships, stating needs is welcomed; in unhealthy ones it is ignored, resisted or challenged (earlier chapters cover that case). Assuming yours is healthy and your silence is fear, Tawwab is struck by how much partners hold back for fear of the other's reaction.
@@ -1703,6 +1751,8 @@ Tawwab answers three common complaints:
 ## Hard stretches in a long relationship
 
 Most married people report falling satisfaction at three points: the first year, soon after children arrive, and when the children leave home.
+
+> **Fact check.** The first two hold up, with a qualification, but the third seems to be the reverse. A [2021 review of 165 samples](https://pubmed.ncbi.nlm.nih.gov/34928690/) found that satisfaction falls over roughly the first ten years together, not only the first. New parents do become less satisfied, but a [2009 review](https://pubmed.ncbi.nlm.nih.gov/20001143/) found a similar fall in couples without children over the same length of time. When children leave, a [study that followed women for 18 years](https://pubmed.ncbi.nlm.nih.gov/19076493/) found that satisfaction with the marriage went up, because they enjoyed the time with their partner more. The [article Tawwab cites](https://theconversation.com/have-children-heres-how-kids-ruin-your-romantic-relationship-57944) also says that some marriages improve then, while others end.
 
 **The first year.** Learning to share emotions, space and money, while adjusting to extended family and new roles, is hard. With newly married couples Tawwab sees three recurring issues: balancing personal time with work and other roles; dividing household tasks; and managing expectations of and relationships with extended family. The first year is about building a life together, which means being clear about both your individual boundaries (what you each need) and your shared ones (what you need as a couple). Many couples struggle simply because they never defined them.
 
@@ -1781,6 +1831,8 @@ Boundaries with friends cannot be guilt-free, but they are like muscles and get 
 ## Dealing with complaining
 
 Complaining comes in three kinds. **Venting** is letting out frustration without seeking guidance. **Problem-solving** is seeking advice on how to fix something. **Ruminating** is going over the same issue again and again without trying to solve it or work through it, which amounts to dumping on others. People rarely mind venting or problem-solving; rumination is the problem. Everyone complains, but frequency matters, and the friend who complains constantly does so because we have given them the space.
+
+> **Later research.** There is evidence that the third kind is bad for both people. Psychologists call it co-rumination, going over problems again and again with a friend. A [review of 38 studies](https://pubmed.ncbi.nlm.nih.gov/27215974/) with 12,829 children, teenagers and young adults found that those who did more of it had somewhat more depression and anxiety, although they were also more satisfied with the friendship. The studies looked at one moment in time, so being unhappy may lead to the talking as much as the other way round.
 
 Ways to handle a chronic complainer:
 
@@ -1914,6 +1966,8 @@ Reviewing everything at work that frustrated her and made her resentful, they dr
 
 Janine came to see that her workplace was not toxic; she had simply not been setting appropriate boundaries.
 
+> **Later research.** The load is not always down to the person who says yes. In [experiments published in 2017](https://www.aeaweb.org/articles?id=10.1257/aer.20141734), groups had to find someone for a task that everyone would rather leave to somebody else. Women were asked to do it more often than men, volunteered more often and agreed more often, partly, it seems, because everyone expected them to say yes. A personal no helps, but sharing such work out in turn is a fix that only the team or the boss can make.
+
 ## Everyday boundary problems at work
 
 Tawwab first watched the American version of *The Office* in graduate school, just as she was learning about boundaries. Michael Scott, the self-centred boss of a small paper company, has boundaries so poor that his staff are constantly reining him in and warning him about appropriate behaviour; he has no sense of others' needs or of how he affects them. In her favourite episode, "Diversity Day", HR runs a training to teach him workplace etiquette, and he hijacks it with an inappropriate Chris Rock routine and a word-association game built on racial terms, Black historical figures and religions. The joke is that he has no idea how offensive he is, and that, she says, is usually how it is: people crossing boundaries do not know their effect.
@@ -1937,6 +1991,8 @@ Boundary problems at work look like:
 
 Tawwab gives the example of Harvey Weinstein. From 2017, women came forward accusing the media mogul of sexual assault; he allegedly assaulted at least eighty women, many of whom stayed silent for years for fear of being blacklisted in Hollywood (he denies all allegations). His power let him keep crossing boundaries. According to a *New York Times* article, he harassed, assaulted and bullied women at work for three decades and paid off accusers, tolerated because it was the culture and excused as the behaviour of an old dinosaur. Even when "the culture" dismisses your boundaries, they remain relevant and vital. You may need to tell others in the company, find support outside it, or get legal advice. Nobody should feel their job depends on going along with toxic behaviour.
 
+> **Later research.** The courts have since ruled. Weinstein's 2020 conviction in New York was overturned in 2024, but he was tried again and, in September 2026, [sentenced to 15 years](https://www.wgem.com/2026/09/23/harvey-weinstein-sentenced-2006-sex-crime-brought-forth-after-metoo-movement/) for sexually assaulting Miriam Haley in 2006. A California court [upheld his separate conviction in Los Angeles](https://deadline.com/2026/06/harvey-weinstein-conviction-upheld-l-a-1236968805/) in June 2026, while ordering a new sentence. He still says he is innocent, and his lawyers said they would appeal against the New York sentence.
+
 ## A truly toxic workplace
 
 A **toxic work environment** puts your emotional and mental health at risk and spills into your home life and relationships. It might include long hours; gossip among many people; no pay for extra work; cliques; being made to do more work in less time; negative communication among peers or with superiors; a narcissistic boss; bullying; sexual harassment; and mistreatment based on race, physical ability or sexual orientation. Toxic workplaces lack healthy boundaries, but before deciding nothing can improve, it usually makes sense to try setting some and stay consistent long enough to see whether the changes hold.
@@ -1954,6 +2010,8 @@ You do not have to join in. In a toxic workplace:
 ## Burnout and work-life balance
 
 Burnout is a response to unhealthy boundaries. For fourteen years Tawwab has seen clients doing two people's jobs, staying late, working evenings and weekends, leaving holiday unused and volunteering for projects they have no time for, all to be a "good employee". Her warning to them: the more you seem able to handle, the more you will be expected to handle.
+
+> **Fact check.** Changing the job has worked better than changing the worker. A [2017 review](https://pubmed.ncbi.nlm.nih.gov/27918798/) of 19 studies with 1,550 doctors found that changes made by the employer reduced burnout more than twice as much as help aimed at the individual doctor. A [British survey of 46,336 workers](https://wellbeing.hmc.ox.ac.uk/publications/employee-well-being-outcomes-from-individual-level-mental-health-interventions-cross-sectional-evidence-from-the-united-kingdom/), published in 2024, found that those who had taken part in resilience training, mindfulness or well-being apps were no better off than those who had not. Neither tested personal boundaries as such. If yours change nothing, the fault may lie in the workload.
 
 People often assume she must be burned out from listening to problems all day, and are surprised, therapists especially, when she says she is not; is it so hard to believe that someone who talks about boundaries constantly has decent ones? Her own anti-burnout boundaries:
 
@@ -1995,6 +2053,8 @@ Boundaries at work sound like: you cannot take on more projects; you cannot work
 - Close your office door to cut distractions.
 - Find ways to avoid taking work home.
 
+> **Fact check.** Naps do help with focus, a little. A [2021 review of 11 studies](https://pubmed.ncbi.nlm.nih.gov/34639511/) with 381 people found that a short daytime nap improved thinking, and alertness most of all, mainly in the two hours afterwards. The claim about willpower is weaker. The [article the book cites](https://web.archive.org/web/2013/https://hbr.org/2012/12/the-upside-of-downtime) says it of midday breaks, not naps, and relies on the theory that willpower runs down with use. When [36 laboratories tested that theory](https://pubmed.ncbi.nlm.nih.gov/34520296/) on 3,531 people, they found almost no effect.
+
 ## Boundaries away from the office
 
 - **Use all your holiday.** She cites the U.S. Travel Association: in 2018 American workers left 768 million days of paid time off unused, 9 percent more than in 2017.
@@ -2009,6 +2069,8 @@ Boundaries at work sound like: you cannot take on more projects; you cannot work
 - Cut distractions such as chats with coworkers that throw you off course.
 - Ask for help when you need it.
 - Tell your employer when your workload is too heavy.
+
+> **Later research.** Taking the holiday is good advice, and the evidence has become stronger. A [2025 review of 32 studies](https://pubmed.ncbi.nlm.nih.gov/39836131/) found that time off improves well-being a good deal, and that the benefit fades more slowly than earlier research had suggested. Switching off from work completely and being physically active seemed to help most. The 768 million figure should be read with some care: it was [scaled up from an online survey of 1,025 workers](https://www.hotel-online.com/news/study-a-record-768-million-u-s-vacation-days-went-unused-in-18-opportunity-cost-in-the-billions) for the travel industry's own association, and 236 million of those days were lost for good.
 
 ## Boundaries for entrepreneurs
 
@@ -2144,6 +2206,8 @@ Even with clear boundaries, people test them, and upholding them is her job.
 
 **Too much social media.** Citing a *Washington Post* article, she reports 3.725 billion social media users, half the world's population, with the average adult spending about 142 minutes a day on it and the average teenager about nine hours. Idle scrolling while waiting for a friend or standing in a queue adds up. It is a problem only when it takes the place of something you should be doing: if you must be at work at eight, wake at seven with a fifteen-minute commute, and scroll in bed for forty-five minutes, you will be late. What is appropriate depends on your life: five hours a day is hard to square with parenting a young child, but might affect nothing for a single person on a Saturday. Even then she would ask what else you could be doing, what you get from constant connection and what your consumption means; why we use social media matters as much as how much. She cites Nir Eyal's *Indistractable*, which argues that the devices are not the problem; people are, through how they use them. Ask whether your use is intentional, reflexive or problematic.
 
+> **Fact check.** Teenagers did not spend nine hours a day on social media. The [*Washington Post* article](https://web.archive.org/web/2020/https://www.washingtonpost.com/news/the-switch/wp/2015/11/03/teens-spend-nearly-nine-hours-every-day-consuming-media/) is about all entertainment media together, including television, music, games and videos. In the [2015 survey behind it](https://www.commonsensemedia.org/press-releases/landmark-report-us-teens-use-an-average-of-nine-hours-of-media-per-day-tweens-use-six-hours), social media took girls about an hour and a half a day and boys just under an hour. It has grown since: in 2023, [American teenagers reported 4.8 hours a day](https://news.gallup.com/poll/512576/teens-spend-average-hours-social-media-per-day.aspx), counting YouTube.
+
 **Boundaries to consider:**
 
 - **If you cannot get out of bed without grabbing your phone:** do not keep it by the bed; put it far enough away that you have to cross the room; or keep it out of the bedroom entirely. Choose another way to spend the first moments of the day: journalling, cuddling your partner, stretching, brushing your teeth.
@@ -2198,6 +2262,8 @@ Talking these through heads off common threats to the relationship.
 
 A **social media cleanse** can take two forms. *Option one:* stop using social media entirely for a set period; many people delete the apps from their phones to make looking harder. *Option two:* cut back, by following fewer accounts (for example, halving the number), using a timer and keeping to its limit, using social media only at set times, or deleting the apps and using social media only on a computer.
 
+> **Later research.** The second option looks the better bet. A [2025 review of ten studies](https://pubmed.ncbi.nlm.nih.gov/40038410/) with 4,674 people found that giving up social media completely for a while did not, on average, change people's mood or their satisfaction with life. [Another review](https://pubmed.ncbi.nlm.nih.gov/41294782/) that year, of ten trials with 1,491 people, found that cutting down or stopping eased symptoms of depression a little; cutting down had about twice the effect of stopping, though that gap could be chance. [A third](https://pubmed.ncbi.nlm.nih.gov/40453192/) found gains only when the change lasted a week or more.
+
 Technology will remain part of life and our dependence will grow, but you decide how you engage. Neither technology nor social media is the problem; human use and consumption are. You master technology by making it work for you, which takes boundaries. More tips:
 
 - do not keep chargers in several rooms, to limit access;
@@ -2208,6 +2274,8 @@ Technology will remain part of life and our dependence will grow, but you decide
 - set rules for phone use, starting with a generous allowance and lowering it each week until you are comfortable;
 - unfriend people who are not real friends;
 - unfollow people who make you feel bad about yourself.
+
+> **Later research.** Turning off notifications may do less than expected. In a [trial with 205 people](https://dare.uva.nl/id/52ffa506-5c29-4da4-9413-67ca66257615), a week without them changed neither how often people checked their phones nor how long they spent on them, and they worried more about missing out, though checking felt less like a habit. Stronger limits did more. When a [month-long trial](https://pubmed.ncbi.nlm.nih.gov/39967678/) blocked the internet on people's phones for two weeks, leaving calls and texts, their mental health, well-being and concentration improved. A [small trial with 38 people](https://pubmed.ncbi.nlm.nih.gov/32040492/) found that putting the phone away for the last 30 minutes before bed helped them fall asleep sooner and sleep longer.
 
 ## Exercise
 
@@ -2273,6 +2341,8 @@ Situations, relationships and people struggle without boundaries. People with bo
 - feel less stress;
 - feel more joy;
 - gain from setting them both in the short and the long term.
+
+> **Fact check.** The book gives no source for this list. The closest research is on what family therapists call differentiation of self, roughly the ability to stay close to people without losing yourself. A [2022 review of 295 studies](https://pubmed.ncbi.nlm.nih.gov/34823190/) found that people who have more of it tend to have better psychological health and happier marriages, and there are signs of better physical health too. Few of the studies followed people over time or tested whether teaching the skill causes the benefits, so the list is plausible but not proven.
 
 She thanks readers for being brave enough to change, promises the discomfort is worth it, and closes by urging them to set boundaries knowing that they are improving their own lives, not harming anyone else.
 
