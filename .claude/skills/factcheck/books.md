@@ -94,3 +94,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `psychology/mans-search-for-meaning` | 23 December 2026 | 25 |
 | `social/difficult-conversations` | 23 December 2026 | 28 |
 | `social/crucial-conversations` | 23 December 2026 | 26 |
+| `social/nonviolent-communication` | 23 December 2026 | 34 |
