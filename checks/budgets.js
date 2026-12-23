@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
+
+// Per-file limits allow new books and courses without raising a site-wide cap.
+// Text is measured as sent over gzip. Fonts and images are already compressed.
+const limits = [
+  [/^v\d+\/index\.html$/, 18],
+  [/^(?:books\/.+|systemdesign\/.+|code\/python|kannada)\/index\.html$/, 280],
+  [/^(?:books|quotes)\/index\.html$/, 72],
+  [/\.html$/, 16],
+  [/\.js$/, 17],
+  [/\.css$/, 12],
+  [/\.woff2$/, 68],
+  [/\.(?:png|ico|svg|webp|jpe?g)$/, 90],
+]
+const books = new Set()
+let scripts = 0
+let fonts = 0
+let images = 0
+function budget(name, size, kib) {
+  assert.ok(size <= kib * 1024, name + ' is ' + Math.ceil(size / 1024) + ' KiB, over its ' + kib + ' KiB limit')
+}
+for (const file of readdirSync('dist', { recursive: true })) {
+  const path = file.replaceAll('\\', '/')
+  const limit = limits.find(([pattern]) => pattern.test(path))
+  if (!limit) continue
+  const data = readFileSync('dist/' + path)
+  const size = /\.(?:html|js|css)$/.test(path) ? gzipSync(data).length : data.length
+  budget(path, size, limit[1])
+  if (path.endsWith('.js')) scripts += size
+  if (path.endsWith('.woff2')) fonts += size
+  if (/\.(?:png|ico|svg|webp|jpe?g)$/.test(path)) images += size
+  if (/^books\/.+\/index\.html$/.test(path)) {
+    const link = /<link\b[^>]*rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"/.exec(data.toString())
+    assert.ok(link, 'Missing cacheable stylesheet in ' + path)
+    books.add(link[1])
+  }
+}
+assert.equal(books.size, 1, 'Book readers must share a single hashed stylesheet')
+assert.ok(readFileSync('dist' + [...books][0]).length > 0)
+budget('All JS (gzip)', scripts, 90)
+budget('All fonts', fonts, 340)
+budget('All images', images, 380)
+console.log('Build budgets passed (bytes)', { scripts, fonts, images })

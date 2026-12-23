@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { parse } from 'parse5'
 import { ICON_VERSION } from '../shared/components/page-html.js'
 
 // Inline the built stylesheet into <head> in place of its <link>, removing
@@ -19,6 +20,9 @@ export const inlineCss = () => {
       handler(html, ctx) {
         const bundle = ctx.bundle
         if (!bundle) return html
+        // The entire library uses one book stylesheet. Keep its hashed URL
+        // so the browser can reuse it when the reader opens another book.
+        if (/\/pages\/hope\/books\/.+\/index\.html$/.test(ctx.filename.replaceAll('\\', '/'))) return html
         let out = html
         for (const [name, asset] of Object.entries(bundle)) {
           if (asset.type !== 'asset' || !name.endsWith('.css')) continue
@@ -150,6 +154,16 @@ export const htmlMinify = () => ({
 // Check the final HTML so every generated book and course is covered too.
 export function checkPage(html, route, portfolio) {
   const fail = message => { throw new Error('[/' + route + '/] ' + message) }
+  // Parse the assembled document, including reader chrome and inline SVGs.
+  // Code examples, JSON and quoted attribute values are not elements.
+  const ids = new Set()
+  const visit = node => {
+    const id = node.attrs?.find(attr => attr.name === 'id')?.value
+    if (id && ids.has(id)) fail('Duplicate id "' + id + '"')
+    if (id) ids.add(id)
+    for (const child of node.childNodes ?? []) visit(child)
+  }
+  visit(parse(html))
   const head = html.slice(0, html.indexOf('</head>'))
   const policies = [...head.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/gi)]
   if (policies.length !== 1) fail('Expected one CSP meta tag')

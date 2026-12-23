@@ -1,3 +1,5 @@
+@import '../../../shared/portfolio/home-design.css';
+@import '../../../shared/portfolio/menu.css' (max-width: 860px);
 @import '../../../shared/portfolio/type.css';
 
 /* ============================================================
@@ -275,7 +277,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-transform: uppercase;
   padding-block: 1.4em;
   background: var(--paper);
-  color: color-mix(in srgb, var(--ink-2) 80%, var(--paper));
+  color: var(--ink-2);
   writing-mode: vertical-rl;
 }
 .rail-note-l { left: var(--rail); translate: -50% -50%; rotate: 180deg; }
@@ -903,6 +905,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (max-width: 860px) {
   .m-nav {
+    max-height: calc(100dvh - 60px - env(safe-area-inset-bottom));
     position: absolute;
     top: 58px;
     left: 0;
@@ -952,7 +955,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     --band-ink: #111;
     --band-acc: #b33513;
   }
-  .rails, .progress, .m-actions, .hero-cta, .contact-form { display: none; }
+  .rails, .progress, .m-actions, .hero-cta, .contact-form, .design-switch { display: none; }
   .masthead { position: static; background: none; }
   .band { border-block: 2px solid #111; }
   .band-cell + .band-cell { border-color: #ccc; }

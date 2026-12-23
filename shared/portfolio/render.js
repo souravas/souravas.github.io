@@ -167,7 +167,16 @@ export function switcher(page, designs) {
   const pills = designs.map((design) => design.page === page
     ? `<span class="ds-pill is-current" aria-current="page">${escapeHtml(design.name)}</span>`
     : `<a class="ds-pill" href="/${design.page}/">${escapeHtml(design.name)}</a>`)
-  return `<nav class="design-switch" aria-label="Site design">\n<span class="design-switch-label">Design</span>\n${pills.join('\n')}\n</nav>`
+  const choices = designs.map(design => `<option value="${design.page}">${escapeHtml(design.name)}</option>`)
+  return `<nav class="design-switch" aria-label="Site design">
+    <span class="design-switch-label">Design</span>
+    ${pills.join('\n')}
+    <div class="home-design" hidden>
+      <label for="home-design">Homepage</label>
+      <select id="home-design"><option value="">Random</option>${choices.join('')}</select>
+      <span role="status"></span>
+    </div>
+  </nav>`
 }
 
 // The contact form, which shared/portfolio/page.js sends to Formspree

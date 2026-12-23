@@ -240,8 +240,33 @@ a:focus-visible {
   overflow-x: auto;
 }
 
+@media screen {
+  /* Local covers move with the content, uncovering the fixed edge shadows
+     only on sides where more columns are available. */
+  .table.sideways {
+    --shade: color-mix(in srgb, var(--text) 18%, transparent);
+    background:
+      linear-gradient(to right, var(--bg) 50%, transparent) left / 32px 100% local,
+      linear-gradient(to left, var(--bg) 50%, transparent) right / 32px 100% local,
+      linear-gradient(to right, var(--shade), transparent) left / 12px 100% scroll,
+      linear-gradient(to left, var(--shade), transparent) right / 12px 100% scroll;
+    background-repeat: no-repeat;
+  }
+
+  .table.sideways::before {
+    content: "Scroll sideways ↔";
+    display: block;
+    position: sticky;
+    left: 0;
+    padding: 6px 12px;
+    font: 13px var(--font-sans);
+    color: var(--accent);
+    background: var(--soft);
+  }
+}
+
 /* A table that overflows takes focus, so a keyboard can scroll it
-   (shared/reader/document-reader.js). */
+   (shared/reader/tables.js). */
 .table:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

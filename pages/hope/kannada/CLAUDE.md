@@ -18,7 +18,7 @@
 
 ## Progress, layout and offline
 
-- [store.js](store.js) owns `kannada`, Leitner intervals, daily limits and progress. Keep working without storage. Include new fields in `clean()` to survive validated [backup](backup.js) restores. Keep [LAST_LESSON](lessons.js) aligned with the note and Hope. Run tests for speech, rendering and storage.
+- [store.js](store.js) owns `kannada`, Leitner intervals, daily limits and progress. Keep working without storage. Include new fields in [the shared progress validator](progress.js) to survive validated [backup](backup.js) restores. Keep [LAST_LESSON](lessons.js) aligned with the note and Hope. Run tests for speech, rendering and storage.
 - Start here groups backup and reset under Manage progress. Confirm before clearing reviews and activity and opening Lesson 1. Keep downloaded audio.
 - Show Start Lesson 1 and the level roadmap before expandable guides. Centre the active lesson and mark checkpoints. Keep the inline `is-today` script before paint and the three-second CSS fallback if `is-ready` never arrives.
 - Below 760px keep Today and Whole note in the bar, Start here in the footer and just the plan's Review button when Today shows. Test with reviews due. Use zoom-adjusted `--side` and `--side-end`. Measure `section.lesson` boxes to avoid laying out skipped content.

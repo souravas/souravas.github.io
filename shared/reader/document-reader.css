@@ -1117,18 +1117,6 @@ mark {
     padding-top: 24px;
   }
 
-  /* ---------- Tables ---------- */
-  .table.sideways::before {
-    content: "Scroll sideways ↔";
-    display: block;
-    position: sticky;
-    left: 0;
-    padding: 6px 12px;
-    font: 13px var(--font-sans);
-    color: var(--accent);
-    background: var(--soft);
-  }
-
   @media (pointer: coarse) {
     .jump ol a,
     .jump[data-fold] h2 a {

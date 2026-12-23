@@ -21,7 +21,14 @@ export const HEADERS = {
 
 // The design for a request: the one its cookie names while that is still
 // a design, or else a new pick.
+export const preferred = (cookies) => {
+  const choice = /(?:^|;\s*)homeDesign=([^;]*)/.exec(cookies ?? '')?.[1]
+  return DESIGNS.includes(choice) ? choice : null
+}
+
 export const pick = (cookies, random = Math.random) => {
+  const home = preferred(cookies)
+  if (home) return home
   const kept = /(?:^|;\s*)design=([^;]*)/.exec(cookies ?? '')?.[1]
   return DESIGNS.includes(kept) ? kept : DESIGNS[Math.floor(random() * DESIGNS.length)]
 }

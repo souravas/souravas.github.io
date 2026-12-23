@@ -7,7 +7,7 @@
 - Keep `section.group`, its `group-*` class, `h2` and `ul.links`. Each visible link needs `.name` and `.icon`. Use a 24×24 `currentColor` symbol in the sprite (`si-*`, `logo-*` or `mdi-*`). Hidden links need only the name. Keep the screen-reader `h1`.
 - `data-alias` lists space-separated shortcuts. Use `data-search` with `%s` for queries like `y lofi` and `data-search-<alias>` for an override.
 - `data-also` lists extra URLs separated by spaces. Set `data-tabs` to their count plus one for the main link. CSS displays both legends with empty alt text.
-- [Vite](../../../build/routes.js) derives `data-opens` from linked openers' `ol.sites` for host matching. [Downloads](../downloads/CLAUDE.md) stays browser-only.
+- [Vite](../../../build/routes.js) derives `data-opens` from linked openers' `ol.sites` for host matching. Its presence, even empty, marks an opener that must wait for activation. Count fixed destinations in group totals and use a plus for the unknown local list. [Downloads](../downloads/CLAUDE.md) stays browser-only.
 - [layout.js](layout.js) restores order before the prompt reads the links. `keypad` stores order by group title and key name, plus compact sizing and icon colours. Check saved orders when renaming.
 
 ## Prompt and navigation

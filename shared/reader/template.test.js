@@ -13,7 +13,7 @@ for (const [template, parent, index] of [
     const html = readerTemplate(source)
     assert.ok(html.includes('href="' + parent + '"'))
     assert.doesNotMatch(html, /<!--reader(?:-|:)(?!head)/)
-    for (const id of ['skip-tools', 'content', 'jump', 'jump-button', 'find', 'search-button', 'open-settings', 'settings']) {
+    for (const id of ['skip-tools', 'content', 'reader-outline', 'jump-button', 'find', 'search-button', 'open-settings', 'settings']) {
       assert.equal(html.split('id="' + id + '"').length, 2, id)
     }
     assert.ok(html.indexOf('id="skip-tools"') < html.indexOf('<!--sections-->'))

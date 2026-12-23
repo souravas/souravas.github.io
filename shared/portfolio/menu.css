@@ -1,0 +1,45 @@
+/* Imported only at the two designs’ mobile breakpoints. */
+:is(.nav-links, .m-nav) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-height: 410px) {
+  #primary-menu {
+    gap: 0;
+    padding-block: .25rem;
+  }
+  #primary-menu a {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    padding-block: .25rem;
+  }
+}
+
+/* Keep the links in flow if scripts are disabled or the module failed. */
+:root:not(.menu-loading, .menu-ready) {
+  :is(.site-header, .masthead) { position: static; }
+  :is(.nav, .m-inner) { height: auto; flex-wrap: wrap; gap: 0; padding-top: .5rem; }
+  :is(.nav-actions, .m-actions) { margin-left: auto; }
+  .nav-toggle, #themeToggle { display: none; }
+  :is(.nav-links, .m-nav) {
+    position: static;
+    display: flex;
+    order: 1;
+    flex: 0 0 100%;
+    flex-flow: row wrap;
+    gap: 0 .6rem;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  :is(.nav-links, .m-nav) a { font-size: .875rem; border: 0; }
+}

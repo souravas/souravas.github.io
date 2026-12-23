@@ -14,6 +14,7 @@
 - [page.js](page.js) handles the theme switch, year, India time (`data-ist`), résumé prefetch and Formspree contact form with a mail fallback. Use `<!--portfolio-csp-->` to allow Formspree in both `connect-src` and `form-action`.
 - Each `main.js` calls the shared scroll and count-up helpers. v1 and v2 also use the menu. Keep the active section and progress line on the sticky nav. Start counters once, just before they enter view, to avoid flashing the final value before zero.
 - Avoid hero entrances, looping animations and pointer-driven effects. They delay the first render or keep the page repainting. Plain hover effects and the theme wipe are intentional. Switch instantly for reduced motion.
+- The footer's Homepage menu sets an optional cookie for the [Worker](../../worker/CLAUDE.md). Random removes the preference. Preserve draft changes after a contact submission and keep primary navigation usable if modules fail.
 - [theme-head.js](theme-head.js) restores `theme` before paint across designs. Set `data-light` and `data-dark` on the theme-colour meta tag. Name the switch for its action using the visible theme word and retain keyboard focus after activation.
 - Print in light colours from either theme. Hide screen controls, forms and progress, avoid repeated headers and check readability with background printing disabled. v1 and v2 own their print rules. v3 and v4 share [paper.css](paper.css) for print, masthead, sections, form, footer and theme transitions.
 

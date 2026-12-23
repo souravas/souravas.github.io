@@ -56,6 +56,13 @@ export function initAppearance(fields) {
   const page = root.dataset.appearance;
   const key = `${page}-settings`;
   const timer = page === "pomodoro";
+  if (page !== "backup") {
+    const link = document.createElement("a");
+    link.href = "/backup/";
+    link.className = "backup-link";
+    link.textContent = "Backup and restore";
+    fields.closest("dialog").querySelector(".settings-head, .sheet-head").after(link);
+  }
   const reading = page === "learn";
   const meta = document.querySelector('meta[name="theme-color"]');
   const siteKey = "personal-look";

@@ -1,3 +1,4 @@
+import "../../../shared/reader/tables.js";
 import { registerOffline } from "../../../shared/components/offline.js";
 import "../../../shared/appearance/theme-dialog.js";
 import { initBackup } from "./backup.js";

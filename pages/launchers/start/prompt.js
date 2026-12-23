@@ -168,7 +168,11 @@ import { openTabs, visitCandidate } from "./launch.js";
   const groups = [...document.querySelectorAll(".group")].map((section) => {
     const heading = section.querySelector("h2");
     const title = heading.textContent.trim();
-    const hrefs = links.filter(({ a }) => section.contains(a)).flatMap((link) => link.hrefs);
+    const members = links.filter(({ a }) => section.contains(a));
+    const hrefs = members.flatMap(link => link.hrefs);
+    const count = members.reduce((sum, { a, hrefs }) => sum + (Number(a.dataset.tabs) || hrefs.length), 0);
+    const variable = members.some(({ a }) => a.dataset.opens === "");
+    const tabs = count + (variable ? "+" : "") + " tabs";
     // Update in place so a blocked launch can still retry the same group.
     section.addEventListener("keyorder", () => {
       links.sort((x,y) => x.a.compareDocumentPosition(y.a) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
@@ -177,16 +181,16 @@ import { openTabs, visitCandidate } from "./launch.js";
     });
     const button = document.createElement("button");
     button.type = "button";
-    button.title = `Open all ${hrefs.length} in new tabs`;
+    button.title = variable ? "Total depends on your saved Downloads list" : `Open ${tabs}`;
     const glyph = document.createElement("span");
     glyph.setAttribute("aria-hidden", "true");
     glyph.textContent = { Daily: "☀", Misc: "✦" }[title];
-    button.textContent = "Open " + hrefs.length + " tabs ↗";
-    button.setAttribute("aria-label", "Open " + hrefs.length + " tabs in " + title);
+    button.textContent = "Open " + tabs + " ↗";
+    button.setAttribute("aria-label", "Open " + tabs + " in " + title);
     button.addEventListener("click", () => openAll(hrefs));
     heading.prepend(glyph);
     heading.append(button);
-    return { section, title, key: title.toLowerCase(), hrefs };
+    return { section, title, key: title.toLowerCase(), hrefs, tabs };
   });
 
   // Marks each [from, to) range of a link's name.
@@ -270,7 +274,7 @@ import { openTabs, visitCandidate } from "./launch.js";
     // Misc, "isc" nothing.
     for (const group of groups) {
       if (q && group.key.startsWith(needle)) {
-        candidates.push({ group, hrefs: group.hrefs, label: `open all ${group.hrefs.length} in ${group.title}` });
+        candidates.push({ group, hrefs: group.hrefs, label: `open ${group.tabs} in ${group.title}` });
       }
     }
     const address = visitCandidate(q);
@@ -416,7 +420,7 @@ import { openTabs, visitCandidate } from "./launch.js";
     input.value = asked;
     update();
     const [first] = candidates;
-    if (first.hrefs.length === 1 && !first.typed) location.replace(first.hrefs[0]);
+    if (first.hrefs.length === 1 && !first.typed && !first.link?.a.hasAttribute("data-opens")) location.replace(first.hrefs[0]);
     else input.focus();
   }
 })();

@@ -1,0 +1,21 @@
+.home-design:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  font: .875rem/1.4 system-ui, sans-serif;
+}
+
+@media (max-width: 44rem) {
+  .home-design { flex-basis: 100%; }
+}
+
+.home-design select {
+  padding: .35rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  font: inherit;
+  cursor: pointer;
+}

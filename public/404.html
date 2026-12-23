@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, follow">
 <title>Not found · Sourav</title>
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
@@ -18,13 +18,17 @@ h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(
 p{color:var(--muted);margin:1rem 0 0;font-size:1rem}
 a{display:inline-block;margin-top:2rem;padding:.8rem 1.3rem;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:.95rem;transition:border-color .2s,color .2s}
 a:hover{border-color:var(--accent);color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2rem}
+nav a{margin:0}
+nav a:first-child:not(:only-child){color:var(--accent);border-color:currentColor}
 </style>
 </head>
 <body>
 <main>
 <h1>404</h1>
 <p>There is no page at this address.</p>
-<a href="/">Go to souravas.com</a>
+<nav aria-label="Return to the site"><a href="/">Go to souravas.com</a></nav>
 </main>
+<script src="/recover.js" defer></script>
 </body>
 </html>

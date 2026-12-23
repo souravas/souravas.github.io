@@ -1,3 +1,4 @@
+import "./tables.js";
 import { trackReading } from "./reading-tools.js";
 import { READING_KEY as KEY, resetReading } from "./reading-progress.js";
 import { initSearch } from "./document-search.js";
@@ -49,7 +50,7 @@ const now = { section: "", percent: 0 };
   const bar = document.querySelector(".bar");
   const strip = document.querySelector(".bar-links");
   const button = document.getElementById("jump-button");
-  const jump = document.getElementById("jump");
+  const jump = document.getElementById("reader-outline");
   const label = document.getElementById("jump-label");
   const percent = document.getElementById("percent");
   if (!bar || !strip || !button || !jump || !label) return;
@@ -171,34 +172,6 @@ const now = { section: "", percent: 0 };
     if (e.target.closest("a")) hide();
   });
   rail.addEventListener("change", hide);
-})();
-
-/* ---------- Wide tables ----------
-   A table wider than the column scrolls sideways (.table in reader.css),
-   and a keyboard can scroll only what takes focus. So while a table
-   overflows its box, the box is a named stop in the tab order, as a
-   diagram is; a table that fits is not. A ResizeObserver hears of a table
-   once it is laid out, which for one in a skipped section is when that
-   comes on screen, so nothing off screen is laid out for this. */
-(() => {
-  const observer = new ResizeObserver((entries) => {
-    for (const { target: table } of entries) {
-      const box = table.parentElement;
-      const sideways = box.scrollWidth > box.clientWidth + 1;
-      box.classList.toggle("sideways", sideways);
-      const wide = sideways || box.scrollHeight > box.clientHeight;
-      if (!wide && !box.hasAttribute("tabindex")) continue;
-      if (wide) {
-        const topic = box.closest(".sec")?.querySelector("h3")?.textContent.trim();
-        box.tabIndex = 0;
-        box.setAttribute("role", "group");
-        box.setAttribute("aria-label", (topic ? `Table in ${topic}` : "Table") + (sideways ? ", scroll horizontally" : ""));
-      } else {
-        for (const name of ["tabindex", "role", "aria-label"]) box.removeAttribute(name);
-      }
-    }
-  });
-  for (const table of document.querySelectorAll(".table > table")) observer.observe(table);
 })();
 
 /* ---------- Coming back ----------

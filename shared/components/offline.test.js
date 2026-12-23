@@ -10,6 +10,8 @@ test('offline installation caches nested entry scripts and local dependencies on
   const html = `<script src="/assets/code/python-abc.js"></script>
     <link rel="modulepreload" href="/assets/offline-def.js">
     <style>@font-face{src:url(/fonts/inter-tight.woff2)}</style>
+    <link rel="icon" href="/favicon.svg?v=4">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
     <a href="https://example.com/assets/bookmark">Practice</a>`
   const events = {}
   const saved = []
@@ -31,5 +33,6 @@ test('offline installation caches nested entry scripts and local dependencies on
   let installed
   events.install({ waitUntil(promise) { installed = promise } })
   await installed
-  assert.deepEqual(saved, ['/assets/code/python-abc.js', '/assets/offline-def.js', '/fonts/inter-tight.woff2', '/code/python/'])
+  assert.deepEqual(saved, ['/assets/code/python-abc.js', '/assets/offline-def.js', '/fonts/inter-tight.woff2',
+    '/favicon.svg?v=4', '/apple-touch-icon.png?v=4', '/code/python/'])
 })

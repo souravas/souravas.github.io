@@ -46,17 +46,17 @@ export function readerTemplate(html) {
       <ul class="bar-links">
         ${page.links}
       </ul>
-      <button class="bar-button bar-where" id="jump-button" type="button" popovertarget="jump">Sections</button>
+      <button class="bar-button bar-where" id="jump-button" type="button" popovertarget="reader-outline">Sections</button>
       ${page.cover ?? '<p class="bar-percent" id="percent" title="How far through you are" hidden>0%</p>'}
       <button class="bar-button" id="search-button" type="button"${page.search} hidden>Search</button>
     </div>
   </nav>
 
   <div class="layout">
-    <nav class="jump" id="jump" popover aria-label="Sections"${python ? '' : ' data-fold'}>
+    <nav class="reader-outline" id="reader-outline" popover aria-label="Sections"${python ? '' : ' data-fold'}>
       <div class="jump-head">
         <p class="jump-label" id="jump-label">Sections</p>
-        <button class="bar-button" type="button" popovertarget="jump" popovertargetaction="hide">Close</button>
+        <button class="bar-button" type="button" popovertarget="reader-outline" popovertargetaction="hide">Close</button>
       </div>
       <!--sections-->
     </nav>

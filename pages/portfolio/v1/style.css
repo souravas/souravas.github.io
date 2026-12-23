@@ -3,6 +3,8 @@
    Editorial · modern · dark-first with first-class light mode
    ============================================================= */
 
+@import '../../../shared/portfolio/home-design.css';
+@import '../../../shared/portfolio/menu.css' (max-width: 820px);
 @import '../../../shared/base/fonts.css';
 
 /* Italics are unique to Editorial. */
@@ -782,6 +784,7 @@ textarea:focus-visible {
   main { padding-top: 72px; }
   .nav { min-height: 64px; }
   .nav-links {
+    max-height: calc(100dvh - 80px - env(safe-area-inset-bottom));
     position: absolute;
     top: 100%; left: var(--pad-x); right: var(--pad-x);
     flex-direction: column;

@@ -55,6 +55,14 @@ test('passes the method and the browser\'s headers on to the page', async () => 
   assert.equal(asked.headers.get('If-None-Match'), '"abc"')
 })
 
+test('a remembered homepage takes precedence and renews only a valid choice', async () => {
+  const env = { ASSETS: assets() }
+  const response = await worker.fetch(visit('/', { Cookie: 'design=v1; homeDesign=v3' }), env)
+  assert.equal(await response.text(), '/v3/')
+  assert.match(response.headers.get('Set-Cookie'), /^homeDesign=v3; Max-Age=31536000;/)
+  assert.equal(pick('homeDesign=unknown; design=v2'), 'v2')
+})
+
 test('leaves any other path to the static files', async () => {
   const env = { ASSETS: assets() }
   const response = await worker.fetch(visit('/v2/'), env)

@@ -1,6 +1,6 @@
 /* Service worker for the pages that should open without a network:
    /start, the browser homepage, /pomodoro, /hope, /kannada, /code,
-   /systemdesign and /quotes. Each page registers this file with its own scope, and
+   /systemdesign, /backup and /quotes. Each page registers this file with its own scope, and
    each registration is a worker of its own that keeps one page, with
    the script and fonts it loads, in a cache named after it.
 
@@ -32,7 +32,8 @@ const PATIENCE = 3000;
 // would 404 and fail every refresh.
 // Nested routes can emit nested chunks such as /assets/code/python-<hash>.js.
 const ASSET = new RegExp(`["'(](/(?:assets|fonts)/(?:[\\w-]+/)*[\\w.-]+|${PAGE}[\\w.-]+\\.json)`, "g");
-const assetsOf = (html) => new Set(Array.from(html.matchAll(ASSET), (m) => m[1]));
+const ICON = /<link rel="(?:icon|apple-touch-icon)" href="(\/[\w.-]+\?v=\d+)"/g;
+const assetsOf = (html) => new Set([...html.matchAll(ASSET), ...html.matchAll(ICON)].map(m => m[1]));
 
 // Vite names /assets/ files by their content, as the build does the
 // cards, so a cached copy is current forever. /fonts/ are shared with
@@ -69,7 +70,10 @@ async function fetchPage(cached) {
 // page without its assets.
 async function store(cache, response, keep = new Set()) {
   const wanted = assetsOf(await response.clone().text());
-  const held = (await cache.keys()).map((request) => new URL(request.url).pathname);
+  const held = (await cache.keys()).map(request => {
+    const { pathname, search } = new URL(request.url);
+    return pathname + search;
+  });
   // Kannada downloads audio on request. Keep existing and partial downloads
   // in wanted so refreshes retain them while the lesson still uses them.
   const missing = [...wanted].filter((path) =>

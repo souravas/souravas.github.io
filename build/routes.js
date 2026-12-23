@@ -5,7 +5,7 @@ import { COURSES } from '../pages/hope/systemdesign/render.js'
 import { findBooks } from '../pages/hope/books/shelf.js'
 import { checkPage } from './html.js'
 import { DESIGNS } from '../shared/portfolio/designs.js'
-import { designCookie, pick } from '../worker/design.js'
+import { designCookie, pick, preferred } from '../worker/design.js'
 
 // The book summaries, each a folder in its category's folder under
 // pages/hope/books/ (see shelf.js). Read when the config loads, so a
@@ -17,6 +17,7 @@ export const BOOKS = findBooks(BOOKS_DIR)
 // same map supplies Vite's inputs, local routing and the build output paths.
 export const PAGES = new Map(Object.entries({
   ...Object.fromEntries(DESIGNS.map(({ page }) => [page, `pages/portfolio/${page}`])),
+  backup: 'pages/apps/backup',
   chess: 'pages/apps/chess',
   fit: 'pages/apps/fit',
   pomodoro: 'pages/apps/pomodoro',
@@ -58,7 +59,7 @@ const redirectOf = (path) => {
   }
 }
 
-// / is a portfolio design picked at random and kept by a cookie, as the
+// / is the saved portfolio design or a random pick kept by a cookie, as the
 // Worker's script (worker/) answers it in production; the build has no
 // page of its own there.
 export const htmlRoutes = () => {
@@ -75,7 +76,7 @@ export const htmlRoutes = () => {
     let route = bare.replace(/\/index\.html$/, '')
     if (path === '/') {
       route = pick(req.headers.cookie)
-      res.setHeader('Set-Cookie', designCookie(route))
+      if (!preferred(req.headers.cookie)) res.setHeader('Set-Cookie', designCookie(route))
       res.setHeader('Cache-Control', 'no-cache')
     }
     if (PAGES.has(route)) req.url = `/${dev ? pageSource(route) : `${route}/index.html`}${query}`
@@ -113,11 +114,11 @@ export const htmlRoutes = () => {
 // by "kite". /downloads keeps its sites in the browser.
 export const openerSites = () => {
   let root = process.cwd()
-  // The hosts in a page's ol.sites, once each, in order; none if it has
-  // no such list.
-  const hostsOf = (page) => {
+  // An empty list is still an opener. Only Downloads knows its destinations.
+  const openerAttributes = (page) => {
     const file = resolve(root, pageSource(page))
-    const list = /<ol class="sites"[^>]*>([\s\S]*?)<\/ol>/.exec(readFileSync(file, 'utf8'))?.[1] ?? ''
+    const list = /<ol class="sites"[^>]*>([\s\S]*?)<\/ol>/.exec(readFileSync(file, 'utf8'))?.[1]
+    if (list === undefined) return ''
     const hosts = [...list.matchAll(/\shref="([^"]+)"/g)].map(([, href]) => {
       try {
         return new URL(href.replaceAll('&amp;', '&')).host
@@ -125,7 +126,8 @@ export const openerSites = () => {
         throw new Error(`[opener-sites] ${page}/index.html lists "${href}", which is not an address`)
       }
     })
-    return [...new Set(hosts)]
+    const tabs = hosts.length > 1 ? ` data-tabs="${hosts.length}"` : ''
+    return ` data-opens="${[...new Set(hosts)].join(' ')}"${tabs}`
   }
   return {
     name: 'opener-sites',
@@ -137,8 +139,7 @@ export const openerSites = () => {
       handler(html, ctx) {
         if (resolve(ctx.filename) !== resolve(root, pageSource('start'))) return html
         return html.replace(/<a href="\/([\w-]+)\/"/g, (link, page) => {
-          const hosts = PAGES.has(page) ? hostsOf(page) : []
-          return hosts.length ? `${link} data-opens="${hosts.join(' ')}"` : link
+          return PAGES.has(page) ? link + openerAttributes(page) : link
         })
       },
     },

@@ -7,7 +7,7 @@
 - [template.js](template.js) fills navigation, shortcuts, search and settings before Vite parses the HTML. Keep page-specific heads, introductions, footers and asset imports in the templates. [Document content](../../build/documents.js) arrives after parsing, before CSP hashing and minification. Its URLs must resolve as written.
 - [markdown.js](markdown.js) renders documents and estimates reading time and section heights. Recheck `WIDE` (840px column) and `NARROW` (375px phone) after changing type, spacing or wrapping. Measure section boxes to avoid forcing layout inside skipped `content-visibility: auto` sections.
 - [reader-head.js](reader-head.js) sets the outline layout before paint. [reading-tools.js](reading-tools.js) takes over on the body. Preserve inline contents for print, direct fragments and missing scripts. From 1180px the outline is a rail and tools sit in the bar. Below that width the outline opens as a sheet and tools sit at the foot, moving aside on downward scroll.
-- Keep the code element's `textContent` identical to its source, including newlines. Copy, selection and [search](document-search.js) rely on it. An empty top-left table header turns first-column cells into row headings. Make overflowing tables keyboard-scrollable only while they overflow.
+- Keep the code element's `textContent` identical to its source, including newlines. Copy, selection and [search](document-search.js) rely on it. An empty top-left table header turns first-column cells into row headings. [The table observer](tables.js) adds keyboard access and edge hints only while a table overflows. The outline uses `reader-outline` so a heading can use `jump`.
 
 ## Reading position and saved data
 

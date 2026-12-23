@@ -8,6 +8,32 @@
 const root = document.documentElement;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// A separate, opt-in cookie lets the Worker choose before the first paint.
+// The short random assignment stays HttpOnly and is never read here.
+(() => {
+  const control = document.getElementById("home-design");
+  if (!control) return;
+  const restore = () => {
+    try {
+      const saved = document.cookie.match(/(?:^|;\s*)homeDesign=([^;]*)/)?.[1];
+      control.value = saved || "";
+      if (control.selectedIndex < 0) control.value = "";
+      control.parentElement.hidden = false;
+    } catch { control.parentElement.hidden = true; }
+  };
+  control.addEventListener("change", () => {
+    const value = control.value;
+    try {
+      document.cookie = `homeDesign=${value}; Max-Age=${value ? 31536000 : 0}; Path=/; SameSite=Lax; Secure`;
+    } catch { /* Check whether the choice was saved below. */ }
+    restore();
+    control.parentElement.querySelector("[role=status]").textContent =
+      control.value === value ? "Saved" : "Cookies unavailable";
+  });
+  restore();
+  addEventListener("pageshow", restore);
+})();
+
 /* ---------- Theme switch ---------- */
 // The button with id themeToggle switches light and dark. The choice is
 // saved as "theme", which every design reads before it paints
@@ -131,7 +157,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (button?.disabled || !form.reportValidity()) return;
 
     const data = new FormData(form);
     const name = (data.get("name") || "").toString().trim();
@@ -144,8 +170,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
     try {
       const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
-      form.reset();
-      setLabel(words.sent, 4000);
+      // A slow response must not clear changes made after submission.
+      const current = new FormData(form);
+      const edited = ["name", "email", "message"].some(key => data.get(key) !== current.get(key));
+      if (!edited) form.reset();
+      setLabel(edited ? "Sent · new edits unsent" : words.sent, 4000);
     } catch {
       mailApp(name, email, msg);
     } finally {
@@ -203,25 +232,32 @@ export function mobileNav({ links: selector, query }) {
   if (!toggle || !links) return;
 
   const narrow = window.matchMedia(query);
+  root.classList.add("menu-ready");
+  toggle.setAttribute("aria-controls", links.id);
+  toggle.setAttribute("aria-label", "Menu");
   const sync = () => {
     links.inert = narrow.matches && !links.classList.contains("open");
   };
-  sync();
-  narrow.addEventListener("change", sync);
-
   const close = () => {
-    if (!links.classList.contains("open")) return;
     links.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
     sync();
   };
+  close();
+  narrow.addEventListener("change", close);
+  document.addEventListener("focusin", (event) => {
+    if (links.classList.contains("open") && !links.contains(event.target) && event.target !== toggle) close();
+  });
 
   toggle.addEventListener("click", (e) => {
     e.stopPropagation();
     const open = links.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     sync();
-    if (open) links.querySelector("a")?.focus({ preventScroll: true });
+    if (open) {
+      links.scrollTop = 0;
+      links.querySelector("a")?.focus({ preventScroll: true });
+    }
   });
   links.addEventListener("click", (e) => {
     if (e.target.closest("a")) close();

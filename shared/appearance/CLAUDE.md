@@ -8,6 +8,8 @@ Follow [Fit](../../pages/apps/fit/index.html). Set `data-appearance` on `<html>`
 - Import [appearance.css](appearance.css) after the base styles if the shared stylesheet doesn't already include it. The app frame, hubs, readers and openers include it.
 - On Learn pages, apply `zoom: var(--text-size)` to reading content. Keep bars, rails and breakpoints independent of zoom. See `.page` in [reader.css](../reader/reader.css).
 
+The shared picker links to [Backup and restore](../../pages/apps/backup/CLAUDE.md). When adding a saved preference, check whether it belongs in the backup and extend its validation and tests.
+
 ## Saved choices
 
 [theme-head.js](theme-head.js) restores colours before first paint. Keep it in sync with the picker. A route override uses the full path without leading or trailing slashes, even when several pages share `data-appearance="learn"`.

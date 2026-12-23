@@ -198,7 +198,7 @@ if (code) {
   const shortcuts = document.createElement("details");
   shortcuts.className = "shortcuts";
   shortcuts.append(Object.assign(document.createElement("summary"), { textContent: "Frequent sections" }));
-  $("jump").querySelector(".jump-head").after(shortcuts);
+  $("reader-outline").querySelector(".jump-head").after(shortcuts);
   const showFrequent = () => {
     const frequent = $("frequent");
     frequent.replaceChildren();
@@ -255,13 +255,13 @@ $("next-doc").onclick = () => navigate(1);
 $("chapter-info").onclick = openOutline;
 function openOutline() {
   if (matchMedia("(min-width:1180px)").matches) {
-    const rail = $("jump");
+    const rail = $("reader-outline");
     const item = rail.querySelector("[aria-current]") || rail.querySelector("section a");
     item?.focus({ preventScroll: true });
     if (item) rail.scrollTop = item.offsetTop - 50;
   } else $("jump-button").click();
 }
-for (const link of document.querySelectorAll("#jump h2 a")) {
+for (const link of document.querySelectorAll("#reader-outline h2 a")) {
   const minutes = times.get(decodeURIComponent(link.hash.slice(1)));
   if (minutes) {
     link.dataset.time = minutes + " min";

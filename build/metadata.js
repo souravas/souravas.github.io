@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process'
+import { statSync } from 'node:fs'
 import { resume } from '../shared/portfolio/resume.js'
 
 export const SITE_ORIGIN = 'https://souravas.com'
@@ -15,6 +17,27 @@ const SECURITY_CONTACT = 'mailto:' + resume.email
 
 // Dates are YYYY-MM. A change to the earliest job also updates experience counts.
 const [startYear, startMonth] = resume.jobs.map(job => job.start).sort()[0].split('-').map(Number)
+// Ignore unrelated changes and scheduled rebuilds. Experience changes in
+// the anniversary month even when no portfolio source has changed.
+export function modifiedDate(commit, now, month = startMonth) {
+  const year = now.getUTCFullYear() - Number(now.getUTCMonth() + 1 < month)
+  return new Date(Math.max(commit.getTime(), Date.UTC(year, month - 1, 1))).toISOString()
+}
+
+function portfolioCommit() {
+  try {
+    const stamp = execFileSync('git', [
+      'log', '-1', '--format=%cI', '--', 'shared/portfolio', 'pages/portfolio', 'shared/base/fonts.css',
+      'public/assets', 'public/fonts', ':(exclude)**/*.test.js', ':(exclude)**/CLAUDE.md',
+    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    if (stamp) return new Date(stamp)
+  } catch {
+    // An exported source tree may have no Git history.
+  }
+  return statSync(new URL('../shared/portfolio/resume.js', import.meta.url)).mtime
+}
+
+const modified = modifiedDate(portfolioCommit(), new Date())
 const NUMBER_WORDS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
@@ -29,10 +52,10 @@ export const sitemap = () => ({
   name: 'sitemap',
   apply: 'build',
   generateBundle() {
-    const today = new Date().toISOString().slice(0, 10)
+    const lastmod = modified.slice(0, 10)
     const body = SITEMAP_URLS.map(
       ({ loc, changefreq, priority }) =>
-        `  <url>\n    <loc>${SITE_ORIGIN}${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${SITE_ORIGIN}${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`,
     ).join('\n')
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
     this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: xml })
@@ -61,7 +84,7 @@ export const securityTxt = () => ({
 // no token ever shows on screen, and the monthly rebuild rolls the values
 // over without a push. The years count whole years; the year of service
 // is the one in progress, one more (seven years done, so the eighth):
-//   __BUILD_DATE__                 ISO timestamp, the portfolio's dateModified
+//   __BUILD_DATE__                 timestamp of the latest portfolio change
 //   __BUILD_YEAR__                 four-digit year, the footer's no-JS fallback
 //   __YEARS__                      whole years since the first job: 7
 //   __YEARS_00__                   the same, two digits: 07
@@ -81,7 +104,7 @@ export const buildStamps = () => ({
       const service = years + 1
       const ordinal = ORDINAL_WORDS[service] ?? `${service}th`
       return html
-        .replaceAll('__BUILD_DATE__', now.toISOString())
+        .replaceAll('__BUILD_DATE__', modified)
         .replaceAll('__BUILD_YEAR__', String(now.getUTCFullYear()))
         .replaceAll('__SERVICE_YEAR_ORDINAL_CAP__', capitalize(ordinal))
         .replaceAll('__SERVICE_YEAR_00__', String(service).padStart(2, '0'))

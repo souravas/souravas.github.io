@@ -13,6 +13,8 @@ test('generated pages require a CSP, a single beacon, current icons and personal
   const render = s => cspInlineHashes().transformIndexHtml.handler(pageHtml(s))
   const html = render(source)
   checkPage(html, 'example', false)
+  assert.throws(() => checkPage(html + '<nav id="jump"></nav><h3 id=jump>Jump</h3>', 'example', false), /Duplicate id "jump"/)
+  checkPage(html + '<p id="jump"></p><code>&lt;p id="jump"&gt;</code>', 'example', false)
   assert.throws(() => checkPage(pageHtml(source), 'example', false), /unsafe-inline/)
   assert.throws(() => checkPage(render(source.replace('<!--personal-head-->', '')), 'example', false), /CSP/)
   assert.throws(() => checkPage(html.replace('noindex', 'index'), 'example', false), /noindex/)

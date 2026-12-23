@@ -6,7 +6,7 @@ Vanilla HTML, CSS and JavaScript. Vite builds a separate HTML entry for each pub
 
 ## Development
 
-Use the Node major in [.nvmrc](.nvmrc). CI runs lint, tests and the production build in that order.
+Use the Node major in [.nvmrc](.nvmrc). CI runs lint, formatting checks, tests and the production build before checking sizes and running Chrome against local Wrangler.
 
 ```sh
 npm install
@@ -14,6 +14,11 @@ npm run dev -- --open false       # localhost:5173
 npm run lint                      # Oxlint, warnings fail
 npm test                          # node --test, *.test.js beside the code
 npm run build                     # writes dist/
+npm run check:build               # asset budgets and book stylesheet reuse
+npm ci --prefix deploy --ignore-scripts
+npm run check:browser             # production build, local Wrangler and installed Chrome
+npm run check:format              # new JS modules, expand coverage gradually
+npm run format -- path/to/file.js # format the files being migrated
 npm run preview -- --open false   # localhost:4173, serves dist/
 ```
 
@@ -23,7 +28,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 
 | Route | Source and guide |
 |---|---|
-| `/` | [Worker](worker/CLAUDE.md) chooses a portfolio design and renews a ten-minute cookie. There is no root HTML file. |
+| `/` | [Worker](worker/CLAUDE.md) honours the preferred homepage or picks a random design for ten minutes. There is no root HTML file. |
 | `/v1`, `/v2` | [Editorial](pages/portfolio/v1/CLAUDE.md), [Systems Ledger](pages/portfolio/v2/CLAUDE.md) |
 | `/v3`, `/v4` | [Postmark](pages/portfolio/v3/CLAUDE.md), [Sunday](pages/portfolio/v4/CLAUDE.md) |
 | `/start` | [Keypad bookmarks and search](pages/launchers/start/CLAUDE.md) |
@@ -34,6 +39,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 | `/courses` | [Online courses](pages/hope/courses/CLAUDE.md) |
 | `/kannada` | [Kannada lessons and review](pages/hope/kannada/CLAUDE.md) |
 | `/quotes` | [Quote collection](pages/hope/quotes/CLAUDE.md) |
+| `/backup` | [Local backup and restore](pages/apps/backup/CLAUDE.md) |
 | `/chess` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md) |
 | `/fit` | [Workout checklist](pages/apps/fit/CLAUDE.md) |
 | `/pomodoro` | [Focus timer](pages/apps/pomodoro/CLAUDE.md) |
@@ -59,13 +65,13 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 
 ## Build
 
-- [Vite](vite.config.js) orders the plugins. [Documents](build/documents.js) expands templates before HTML processing and inserts long reader content afterwards. [Metadata](build/metadata.js) fills date and experience tokens. [HTML processing](build/html.js) inlines CSS before hashing inline code. Broken content links, unresolved portfolio markers and invalid quotes warn in dev and fail builds.
+- [Vite](vite.config.js) orders the plugins. [Documents](build/documents.js) expands templates before HTML processing and inserts long reader content afterwards. [Metadata](build/metadata.js) fills date and experience tokens. [HTML processing](build/html.js) keeps one cacheable stylesheet for book readers, inlines other CSS and checks duplicate IDs in assembled pages. Broken content links, unresolved portfolio markers and invalid quotes warn in dev and fail builds.
 - Use [shared markers](shared/components/page-html.js) as in [Hope](pages/hope/hub/index.html). Personal pages start with `<!--personal-head-->` (variants for Chess, Fit and openers). Keep title and description local. Follow with `<!--personal-icons-->` for indexing and icons, then list font preloads in `<!--fonts:inter-tight instrument-serif-->`. Keep `<!--analytics-->` before the closing body. The build checks CSP, indexing, icons and analytics.
 - Static files bypass Vite. For favicon changes regenerate PNGs, ICO and maskable icon. Bump `ICON_VERSION` in [page-html.js](shared/components/page-html.js) and match [404](public/404.html) and [manifest](public/manifest.webmanifest). Preserve Pomodoro and Kannada icons.
 
 ## Deployment
 
-Read [worker/CLAUDE.md](worker/CLAUDE.md) before changing `worker/`, `wrangler.jsonc`, `deploy/`, workflows, headers, redirects, DNS, caching or Cloudflare settings. Pushes to `main` deploy. Pull requests only run checks. A monthly rebuild refreshes build dates, experience counts and `/.well-known/security.txt`.
+Read [worker/CLAUDE.md](worker/CLAUDE.md) before changing `worker/`, `wrangler.jsonc`, `deploy/`, workflows, headers, redirects, DNS, caching or Cloudflare settings. Pushes to `main` deploy. Pull requests only run checks. The [deployment checks](checks/hosting.js) also run against the public site after deploy. A monthly rebuild refreshes experience counts and `/.well-known/security.txt`.
 
 - Cloudflare must serve HTML unchanged for CSP hashes to match.
 - Give changed files in `/fonts/` and changed `/assets/*.webp` images new names because browsers cache them for a year. Keep `og-cover.webp` and `resume.pdf` at their stable URLs.

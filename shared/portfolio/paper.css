@@ -5,6 +5,7 @@
    light ones) and its cover in its own style.css, which imports this
    first. */
 @import './type.css';
+@import './home-design.css';
 @import '../base/inter-fallback.css';
 
 @font-face {
