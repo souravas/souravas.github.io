@@ -80,3 +80,4 @@ These are the 48 books that had no notes on 23 December 2026. The leads are clai
 | `thinking/how-to-decide` | 23 December 2026 | 20 |
 | `social/a-little-more-social` | 23 December 2026 | 18 |
 | `social/talk` | 23 December 2026 | 26 |
+| `thinking/the-scout-mindset` | 23 December 2026 | 26 |
