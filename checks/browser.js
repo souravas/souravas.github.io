@@ -166,6 +166,27 @@ async function backup(page) {
   console.log('File download, selective restore and persistence passed')
 }
 
+// From 1180px the outline is a rail beside the content. Below that it opens as
+// a sheet. An outline without its styles is still visible, so measure both.
+async function readerLayouts(page) {
+  const outline = page.locator('#reader-outline')
+  for (const path of ['/books/atomic-habits/', '/code/python/', '/systemdesign/beginners/']) {
+    await page.setViewportSize(desktop)
+    await open(page, path)
+    const rail = await outline.boundingBox()
+    const content = await page.locator('#content').boundingBox()
+    assert.ok(rail && rail.x + rail.width <= content.x, path + ' outline must sit beside the content')
+    assert.ok(content.width >= 800, path + ' content is only ' + content.width + 'px wide')
+    await page.setViewportSize(phone)
+    await page.click('#jump-button')
+    const sheet = await outline.boundingBox()
+    assert.ok(sheet.x === 0 && sheet.width >= 340 && sheet.y > 0, path + ' outline must open as a full-width sheet')
+    assert.equal(Math.round(sheet.y + sheet.height), phone.height, path + ' outline must open from the bottom')
+    await page.keyboard.press('Escape')
+  }
+  console.log('Reader rail, content width and outline sheet passed')
+}
+
 async function readers(page) {
   await open(page, '/books/from-strength-to-strength/#jump')
   assert.equal(await page.locator(':target').evaluate(el => el.tagName), 'H3')
@@ -283,6 +304,7 @@ try {
     console.log('Accessibility checks passed')
     await launchers(page)
     await backup(page)
+    await readerLayouts(page)
     await readers(page)
     await profile(page)
     await page.context().close()

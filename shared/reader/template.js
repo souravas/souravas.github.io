@@ -53,7 +53,7 @@ export function readerTemplate(html) {
   </nav>
 
   <div class="layout">
-    <nav class="reader-outline" id="reader-outline" popover aria-label="Sections"${python ? '' : ' data-fold'}>
+    <nav class="jump" id="reader-outline" popover aria-label="Sections"${python ? '' : ' data-fold'}>
       <div class="jump-head">
         <p class="jump-label" id="jump-label">Sections</p>
         <button class="bar-button" type="button" popovertarget="reader-outline" popovertargetaction="hide">Close</button>
