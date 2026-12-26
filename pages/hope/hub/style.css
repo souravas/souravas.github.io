@@ -102,3 +102,38 @@
   stroke-linejoin: round;
   fill: none;
 }
+
+.dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.resources li {
+  position: relative;
+}
+.resources .entry {
+  padding-inline-end: 3.25rem;
+}
+.resources .entry::after {
+  display: none;
+}
+.pin {
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.pin[aria-pressed='true'],
+.pin:hover {
+  color: var(--accent);
+  background: var(--soft);
+}

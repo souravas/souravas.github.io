@@ -187,7 +187,7 @@ function renderDiagram(source, topic, plain, n, file, warn) {
   if (unset.size) warn(`${where} is painted with ${[...unset].join(', ')}, which style.css does not set`)
   const name = escapeHtml(topic)
   const kind = KINDS[/^\s*([\w-]+)/.exec(source)?.[1]] ?? 'diagram'
-  const html = `<figure class="diagram">
+  const html = `<figure class="diagram" id="reader-diagram-${n}">
     <button class="tool expand" type="button" aria-haspopup="dialog">Expand diagram ↗&#xFE0E;</button>
     <div class="diagram-hint" hidden>Scroll sideways to see the full diagram</div>
     <div class="diagram-view" role="group" tabindex="0" aria-label="${kind[0].toUpperCase()}${kind.slice(1)} for ${name}">

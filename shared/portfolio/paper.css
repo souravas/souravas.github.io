@@ -193,7 +193,7 @@ h4 {
    It and the résumé after it (last, as on v1 and v2) sit at the nav's
    far end. */
 .theme-toggle {
-  margin-inline-start: auto;
+  margin-inline-start: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -431,7 +431,7 @@ input,
 textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--soft);
   border-radius: 0;
   background: transparent;
   color: var(--ink);
@@ -598,5 +598,46 @@ textarea {
   .cert,
   .edu {
     break-inside: avoid;
+  }
+}
+
+@media screen {
+  .contents > a,
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .contents .design-trigger {
+    margin-left: auto;
+  }
+  .contents {
+    gap: clamp(0.6rem, 2vw, 2.2rem);
+  }
+}
+@media screen and (max-width: 44rem) {
+  .mast .contents {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .mast .contents :is(.theme-toggle, .design-trigger, .resume) {
+    position: absolute;
+    top: 6px;
+    margin: 0;
+  }
+  .mast .resume {
+    right: 0;
+  }
+  .mast .theme-toggle {
+    right: 4rem;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .mast .design-trigger {
+    right: 7rem;
+  }
+  .mast .contents > a:not(.resume) {
+    justify-content: center;
+    flex: auto;
   }
 }

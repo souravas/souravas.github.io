@@ -52,7 +52,7 @@
 }
 .postcard {
   display: grid;
-  grid-template-columns: 34% 1fr;
+  grid-template-columns: 30% 1fr;
   background: var(--card);
   border: 1px solid var(--card-line);
   box-shadow: 0.38rem 0.45rem 0 var(--card-shadow);
@@ -71,12 +71,12 @@
   position: relative;
   width: 13.2rem;
   max-width: 100%;
-  height: 10.2rem;
+  height: 12rem;
 }
 .stamp {
   position: absolute;
   inset: 0.3rem auto auto 0.4rem;
-  width: 7.35rem;
+  width: 9rem;
   padding: 0.65rem;
   background: var(--stamp);
   transform: rotate(-6deg);
@@ -164,13 +164,7 @@
 .letter .actions {
   margin-top: 1.8rem;
 }
-.actions a:first-child {
-  background: transparent;
-  color: var(--accent);
-  border: 0;
-  border-bottom: 2px solid;
-  padding: 0;
-}
+
 .identity {
   border-color: var(--rule);
 }
@@ -187,6 +181,7 @@
   .mast {
     --toggle-top: 1.2rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.65rem;
     padding-block: 0.85rem 0.3rem;
   }

@@ -29,7 +29,8 @@ import { readJSON, mergeSettings, writeJSON } from '../../../shared/components/s
 import { initAppearance } from '../../../shared/appearance/theme-picker.js'
 import { localDate } from '../../../shared/components/dates.js'
 import { registerOffline } from '../../../shared/components/offline.js'
-import { week } from '../../../shared/components/week.js'
+import { historyView, setupPanels } from './settings.js'
+import { openMini, updateMini } from './mini-timer.js'
 import * as sound from './sound.js'
 import { advanceTimer } from './timer.js'
 
@@ -43,6 +44,7 @@ const CAP = 120
 const LABEL = { focus: 'Focus', break: 'Break', long: 'Long break' }
 
 const SETTINGS = {
+  shortcuts: 'standard',
   notify: true,
   start: true,
   alarm: true,
@@ -58,6 +60,7 @@ const SETTINGS = {
   wake: matchMedia('(hover: none)').matches,
 }
 const CHOICES = {
+  shortcuts: ['standard', 'letters', 'off'],
   ambient: ['off', ...sound.AMBIENT_NAMES],
   every: [0, 2, 3, 4, 5, 6],
 }
@@ -94,7 +97,7 @@ const loadState = () => {
     focus: clampMinutes(num(s.focus) ?? 25),
     break: clampMinutes(num(s.break) ?? 5),
     long: clampMinutes(num(s.long) ?? 15),
-    mode: s.mode in LABEL ? s.mode : 'focus',
+    mode: Object.hasOwn(LABEL, s.mode) && typeof s.mode === 'string' ? s.mode : 'focus',
     endsAt: num(s.endsAt),
     left: num(s.left),
     // The whole of the timer going, +5s and all, for today's minutes.
@@ -284,36 +287,13 @@ function rememberDay() {
   mergeSettings('pomodoro-history', { [state.day]: { minutes: state.minutes, sessions: state.done } })
 }
 
-function historyView() {
-  const records = readJSON('pomodoro-history')
-  const days = Object.keys(records)
-    .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
-    .sort()
-    .reverse()
-  const minutes = Object.fromEntries(days.map(day => [day, records[day]?.minutes || 0]))
-  week(sheet.querySelector('.week'), minutes, { describe: n => n + ' focus minutes' })
-  const log = $('history')
-  log.replaceChildren(
-    ...days.map(day => {
-      const item = document.createElement('li')
-      const count = records[day]?.sessions
-      item.textContent = day + ' · ' + count + (count === 1 ? ' session · ' : ' sessions · ') + hours(minutes[day])
-      return item
-    }),
-  )
-  if (!days.length)
-    log.append(
-      Object.assign(document.createElement('li'), { textContent: 'Finish a focus session to start your history.' }),
-    )
-}
-
 const settle = () => {
   const completion = advanceTimer(state, settings, Date.now())
   if (completion) {
     writeJSON(KEY, { ...state, completion })
     ring(completion)
     rememberDay()
-    if (sheet.open) historyView()
+    if (sheet.open) historyView(hours)
     if (!completion.late && settings.notify && !document.hasFocus()) {
       const ended = completion.mode
       const [title, body] =
@@ -413,6 +393,7 @@ function renderClock() {
   if (document.title !== title) document.title = title
   const capped = ms >= CAP * 60_000 - 1000
   if (more.disabled !== capped) more.disabled = capped
+  updateMini(LABEL[state.mode], shown, go.textContent)
   arc.setAttribute('stroke-dasharray', `${Math.min(ms / 1000, 3600)} 3600`)
 }
 
@@ -554,7 +535,7 @@ sheet.addEventListener('input', event => {
 
 $('open-settings').hidden = false
 $('open-settings').onclick = () => {
-  historyView()
+  historyView(hours)
   $('permission').textContent =
     'Notification' in window
       ? 'Browser permission · ' + Notification.permission
@@ -562,6 +543,11 @@ $('open-settings').onclick = () => {
   appearance.showControls()
   showSettings()
   sheet.showModal()
+}
+$('mini-timer').onclick = async () => {
+  sheet.close()
+  await openMini(toggle, extend)
+  renderClock()
 }
 $('close-settings').onclick = () => sheet.close()
 
@@ -668,12 +654,19 @@ document.addEventListener(
 
 document.addEventListener('keydown', event => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || sheet.open) return
-  if (event.target.closest('a, input, select, textarea')) return
+  if (
+    event.defaultPrevented ||
+    event.isComposing ||
+    settings.shortcuts === 'off' ||
+    event.target.closest('a, input, select, textarea, dialog, [contenteditable]')
+  )
+    return
+  const letters = settings.shortcuts === 'letters'
   const onButton = event.target.closest('button') != null
-  if (event.key === ' ' && !(onButton && !pointerFocus)) {
+  if (letters ? event.key.toLowerCase() === 's' : event.key === ' ' && !(onButton && !pointerFocus)) {
     event.preventDefault()
     toggle()
-  } else if (event.key === '+' || event.key === '=') {
+  } else if (letters ? event.key.toLowerCase() === 'e' : event.key === '+' || event.key === '=') {
     event.preventDefault()
     extend()
   }
@@ -713,7 +706,7 @@ addEventListener('storage', event => {
     Object.assign(state, loadState())
     schedule()
   }
-  if ((event.key === 'pomodoro-history' || event.key === null) && sheet.open) historyView()
+  if ((event.key === 'pomodoro-history' || event.key === null) && sheet.open) historyView(hours)
   if (event.key === SETTINGS_KEY || event.key === null) {
     Object.assign(settings, loadSettings())
     showSettings()
@@ -722,34 +715,7 @@ addEventListener('storage', event => {
 })
 
 // Keep the original fields and handlers mounted when switching panels.
-const groupFor = id => $(id).closest('.group')
-const notifications = groupFor('notification-title')
-const historyPanel = sheet.querySelector('.focus-log')
-const settingsNav = document.createElement('nav')
-settingsNav.className = 'settings-nav'
-settingsNav.setAttribute('aria-label', 'Settings categories')
-historyPanel.open = true
-historyPanel.querySelector('summary').hidden = true
-sheet.querySelector('.sheet-head').after(settingsNav)
-const panels = [groupFor('timer-title'), groupFor('sound-title'), groupFor('colours-title'), historyPanel]
-const labels = ['Timer', 'Sound', 'Appearance', 'History']
-function showPanel(index) {
-  panels.forEach((panel, i) => {
-    panel.hidden = i !== index
-    settingsNav.children[i].setAttribute('aria-pressed', String(i === index))
-  })
-  notifications.hidden = index !== 0
-  sheet.scrollTop = 0
-}
-labels.forEach((name, i) => {
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = 'tool'
-  button.textContent = name
-  button.onclick = () => showPanel(i)
-  settingsNav.append(button)
-})
-showPanel(0)
+setupPanels()
 const page = document.querySelector('.page')
 function focusMode(on) {
   page.classList.toggle('expanded', on)

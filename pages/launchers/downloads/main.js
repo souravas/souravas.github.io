@@ -48,7 +48,7 @@ const clean = lines =>
   })
 
 const load = () => {
-  const sites = readJSON(KEY)
+  const sites = readJSON(KEY, [])
   return Array.isArray(sites) ? clean(sites) : []
 }
 
@@ -87,17 +87,24 @@ function validate() {
     .map(line => line.trim())
     .filter(Boolean)
   let errors = 0
+  const seen = new Map()
   preview.replaceChildren(
     ...rows.map((line, i) => {
       const li = document.createElement('li')
       const [href] = clean([line])
-      if (!href) errors++
+      const duplicate = seen.get(href)
+      if (!href || duplicate) errors++
+      if (href && !duplicate) seen.set(href, i + 1)
       const number = document.createElement('span')
       number.textContent = i + 1
       number.setAttribute('aria-hidden', 'true')
       const name = document.createElement('span')
-      name.textContent = href ? new URL(href).host : 'Invalid address · use a web address or https:// URL'
-      li.classList.toggle('invalid', !href)
+      name.textContent = duplicate
+        ? 'Duplicate of row ' + duplicate
+        : href
+          ? new URL(href).host
+          : 'Invalid address · use a web address or https:// URL'
+      li.classList.toggle('invalid', !href || !!duplicate)
       li.append(number, name)
       for (const step of [-1, 1]) {
         const button = document.createElement('button')
@@ -118,13 +125,37 @@ function validate() {
       return li
     }),
   )
+  document.getElementById('export').disabled = errors > 0 || rows.length === 0
   box.setAttribute('aria-invalid', String(errors > 0))
   status.textContent = errors
-    ? errors + (errors === 1 ? ' invalid address.' : ' invalid addresses.') + ' Check the numbered rows before saving.'
+    ? errors +
+      (errors === 1 ? ' invalid or duplicate address.' : ' invalid or duplicate addresses.') +
+      ' Check the numbered rows before saving.'
     : plural(rows.length) + ' ready to save.'
   return !errors
 }
 box.addEventListener('input', validate)
+document.getElementById('export').onclick = () => {
+  if (!validate()) return
+  const rows = clean(box.value.split('\n')).map(href => {
+    const link = document.createElement('a')
+    link.href = href
+    link.textContent = new URL(href).host
+    return '<DT>' + link.outerHTML
+  })
+  const html = [
+    '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
+    '<meta charset="utf-8"><title>Bookmarks</title>',
+    '<DL><DT><H3>Downloads</H3><DL>',
+    ...rows,
+    '</DL></DL>',
+  ].join('\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
+  a.download = 'downloads-bookmarks.html'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+}
 
 form.addEventListener('submit', event => {
   event.preventDefault()

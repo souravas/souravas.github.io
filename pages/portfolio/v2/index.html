@@ -17,7 +17,6 @@
   <link rel="preload" as="font" type="font/woff2" href="/pages/portfolio/v2/fonts/big-shoulders-display.woff2" crossorigin fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/shared/portfolio/fonts/newsreader-core.woff2" crossorigin fetchpriority="high" />
   <link rel="preload" as="font" type="font/woff2" href="/shared/portfolio/fonts/newsreader-italic-core.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/shared/portfolio/fonts/ibm-plex-mono-400.woff2" crossorigin />
 
   <link rel="stylesheet" href="/pages/portfolio/v2/style.css" />
   <script type="module" src="/pages/portfolio/v2/main.js"></script>
@@ -45,7 +44,8 @@
       </nav>
 
       <div class="m-actions">
-        <button id="themeToggle" class="ghost-btn" aria-label="Toggle theme" title="Toggle theme">
+        <!--portfolio:design-menu-->
+      <button id="themeToggle" class="ghost-btn" aria-label="Toggle theme" title="Toggle theme">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
           <span class="theme-word" data-light="Night" data-dark="Day"></span>
         </button>
@@ -73,7 +73,7 @@
 
           <div class="hero-cta">
             <a class="btn btn-solid" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
-            <a class="btn btn-line" href="/assets/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé (PDF) <span aria-hidden="true">↗&#xFE0E;</span></a>
+            <a class="btn btn-line" href="/assets/resume.pdf" download="Sourav-resume.pdf">Download résumé</a>
           </div>
 
           <ul class="hero-stats" aria-label="Quick facts">

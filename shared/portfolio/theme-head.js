@@ -4,6 +4,24 @@
 // the system's. The theme-color meta tag before it carries each theme's
 // colour as data-light and data-dark.
 ;(() => {
+  // Sunday at / is complete static HTML. Only an explicit preference
+  // for another design needs a navigation. Direct design links always win.
+  if (location.pathname === '/') {
+    try {
+      const choices = ['v1', 'v2', 'v3', 'v4']
+      let home = document.cookie.match(/(?:^|;\s*)homeDesign=([^;]*)/)?.[1]
+      if (home === 'random') {
+        home = document.cookie.match(/(?:^|;\s*)dailyDesign=([^;]*)/)?.[1]
+        if (!choices.includes(home)) {
+          home = choices[Math.floor(Math.random() * choices.length)]
+          document.cookie = 'dailyDesign=' + home + '; Max-Age=86400; Path=/; SameSite=Lax; Secure'
+        }
+      }
+      if (choices.includes(home) && home !== 'v4') location.replace('/' + home + '/' + location.search + location.hash)
+    } catch {
+      /* Blocked cookies leave Sunday in place. */
+    }
+  }
   const root = document.documentElement
   // Avoid flashing the expanded fallback before mobileNav takes over.
   root.classList.add('menu-loading')

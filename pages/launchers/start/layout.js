@@ -8,7 +8,7 @@ panel.className = 'key-layout'
 panel.innerHTML = `<summary>Keypad layout</summary>
   <label><input type="checkbox" name="brand"> Color icons</label>
   <label><input type="checkbox" name="dense"> Compact keys</label>
-  <p>Move keys within each group</p>`
+  <p>Drag keys or use the arrows to reorder each group.</p>`
 document.querySelector('#settings .appearance').before(panel)
 
 for (const input of panel.querySelectorAll('input')) {
@@ -41,11 +41,37 @@ for (const group of document.querySelectorAll('.group')) {
   }
   const editor = document.createElement('div')
   panel.append(Object.assign(document.createElement('strong'), { textContent: title }), editor)
+  function move(from, to) {
+    items.splice(to, 0, ...items.splice(from, 1))
+    list.append(...items)
+    group.dispatchEvent(new Event('keyorder'))
+    mergeSettings(key, { [title]: items.map(name) })
+    render()
+  }
   function render() {
     editor.replaceChildren()
     items.forEach((item, i) => {
       const row = document.createElement('div')
       row.textContent = name(item)
+      row.draggable = true
+      row.ondragstart = e => {
+        e.dataTransfer.setData('application/x-keypad-' + title.toLowerCase(), String(i))
+        e.dataTransfer.effectAllowed = 'move'
+      }
+      row.ondragover = e => {
+        if (e.dataTransfer.types.includes('application/x-keypad-' + title.toLowerCase())) {
+          e.preventDefault()
+          row.classList.add('drag-over')
+        }
+      }
+      row.ondragleave = () => row.classList.remove('drag-over')
+      row.ondrop = e => {
+        e.preventDefault()
+        row.classList.remove('drag-over')
+        const from = e.dataTransfer.getData('application/x-keypad-' + title.toLowerCase())
+        if (!/^[0-5]$/.test(from)) return
+        move(Number(from), i)
+      }
       for (const direction of [-1, 1]) {
         const button = document.createElement('button')
         button.className = 'tool'
@@ -53,12 +79,7 @@ for (const group of document.querySelectorAll('.group')) {
         button.setAttribute('aria-label', 'Move ' + name(item) + (direction < 0 ? ' up' : ' down'))
         button.disabled = !items[i + direction]
         button.onclick = () => {
-          items.splice(i, 1)
-          items.splice(i + direction, 0, item)
-          list.append(...items)
-          group.dispatchEvent(new Event('keyorder'))
-          mergeSettings(key, { [title]: items.map(name) })
-          render()
+          move(i, i + direction)
           const moved = editor.children[i + direction]
           const sameDirection = moved.children[direction === -1 ? 0 : 1]
           ;(sameDirection.disabled ? moved.querySelector('button:enabled') : sameDirection).focus()

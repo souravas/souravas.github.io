@@ -1,8 +1,13 @@
 import '../../../shared/appearance/theme-dialog.js'
+import { queue, queueButton, collection, openMarks } from '../../../shared/reader/collections.js'
+import { registerOffline } from '../../../shared/components/offline.js'
+import { manageBooks } from '../../../shared/reader/offline.js'
+import { storageWarning } from '../../../shared/components/notice.js'
 import { readJSON } from '../../../shared/components/storage.js'
 import { READING_KEY } from '../../../shared/reader/reading-progress.js'
 import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } from './library.js'
 
+registerOffline('/books')
 const byId = id => document.getElementById(id)
 const sort = byId('sort')
 const catalog = byId('catalog')
@@ -79,6 +84,7 @@ function setupShelf(section) {
 const shelves = [...document.querySelectorAll('.subject')].map(setupShelf)
 
 function filter(reset = true) {
+  byId('jump-letter').disabled = sort.value !== 'title' || catalog.classList.contains('shelf')
   const terms = searchTerms(query.value, books)
   const filters = { terms, status, duration: duration.value }
   // The rail counts matches in each category even when another is selected.
@@ -250,7 +256,9 @@ if (books.length) {
       if (catalog.getBoundingClientRect().top < 0) catalog.scrollIntoView()
       try {
         localStorage.setItem('library-layout', button.dataset.view)
-      } catch {}
+      } catch {
+        storageWarning()
+      }
     }
   for (const button of categoryButtons)
     button.onclick = () => {
@@ -309,4 +317,72 @@ if (books.length) {
     if (event.key === 'library-layout' || event.key === null) switchView(savedLayout())
     if (event.key === READING_KEY || event.key === null) refresh()
   })
+}
+
+if (books.length) {
+  const paths = new Map(books.map(book => [book.path, book]))
+  for (const { row, path, title } of books) row.querySelector('.book').append(queueButton(path, title, true))
+  byId('marks').onclick = openMarks
+  byId('offline-books').onclick = () => manageBooks(paths)
+  byId('queue').onclick = () => {
+    const list = collection('Reading queue')
+    const draw = () => {
+      list.replaceChildren()
+      for (const path of queue()) {
+        const book = paths.get(path)
+        if (!book) continue
+        const row = document.createElement('div')
+        row.className = 'entry-row'
+        const remove = document.createElement('button')
+        remove.className = 'tool'
+        remove.textContent = 'Remove'
+        remove.onclick = () => book.row.querySelector('.queue-toggle').click()
+        row.append(Object.assign(document.createElement('a'), { href: path, textContent: book.title }), remove)
+        list.append(row)
+      }
+      if (!list.children.length) list.textContent = 'Use + beside a title to add it here.'
+    }
+    draw()
+    addEventListener('queuechange', draw)
+    list.parentElement.addEventListener('close', () => removeEventListener('queuechange', draw))
+  }
+  const jump = byId('jump-letter')
+  for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') jump.add(new Option(letter, letter))
+  jump.onchange = () => {
+    const first = books.find(book => !book.row.hidden && normalize(book.title).startsWith(jump.value.toLowerCase()))
+    jump.value = ''
+    if (first) first.row.querySelector('a').focus()
+  }
+  document.addEventListener('click', event => {
+    const a = event.target.closest('a')
+    if (!a || !paths.has(a.pathname) || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const shelf = a.closest('.editions')
+    try {
+      sessionStorage.setItem(
+        'library-visit',
+        JSON.stringify({
+          path: a.pathname,
+          url: location.pathname + location.search + location.hash,
+          y: scrollY,
+          left: shelf?.scrollLeft,
+          expanded: !!shelf?.closest('.expanded'),
+        }),
+      )
+    } catch {
+      /* Browser Back remains available. */
+    }
+  })
+  try {
+    const state = JSON.parse(sessionStorage.getItem('library-return'))
+    sessionStorage.removeItem('library-return')
+    if (state?.url === location.pathname + location.search + location.hash && paths.has(state.path)) {
+      const book = paths.get(state.path)
+      if (state.expanded && !category.value) book.shelf.closest('.subject').querySelector('.expand').click()
+      if (state.left) book.shelf.scrollLeft = state.left
+      scrollTo(0, state.y)
+      book.row.querySelector('a').focus({ preventScroll: true })
+    }
+  } catch {
+    /* No visit to restore. */
+  }
 }

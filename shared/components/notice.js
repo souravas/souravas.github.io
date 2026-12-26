@@ -1,0 +1,31 @@
+let timer
+export function notice(text, persistent = false) {
+  if (typeof document === 'undefined') return
+  let box = document.getElementById('site-notice')
+  if (!box) {
+    box = document.createElement('div')
+    box.id = 'site-notice'
+    box.innerHTML = '<span role="status"></span><button type="button" aria-label="Dismiss notice">×</button>'
+    box.lastElementChild.onclick = () => box.remove()
+  }
+  if (!persistent && box.dataset.important) return
+  clearTimeout(timer)
+  box.firstElementChild.textContent = text
+  const modal = document.querySelector('dialog[open]')
+  if (modal && box.parentElement !== modal) {
+    modal.addEventListener(
+      'close',
+      () => {
+        if (box.parentElement === modal) document.body.append(box)
+      },
+      { once: true },
+    )
+  }
+  ;(modal ?? document.body).append(box)
+  if (persistent) box.dataset.important = 'true'
+  else timer = setTimeout(() => box.remove(), 2500)
+}
+
+export function storageWarning() {
+  notice('Browser storage unavailable. Changes may be lost when you leave.', true)
+}

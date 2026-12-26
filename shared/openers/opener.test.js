@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { runInNewContext } from 'node:vm'
 
-const source = readFileSync(new URL('./opener.js', import.meta.url), 'utf8')
+const source = readFileSync(new URL('./opener.js', import.meta.url), 'utf8').replace(/^import .*storage\.js'$/m, '')
 
-function launcher(prerendering = false) {
+function launcher(prerendering = false, confirm = false) {
   const links = ['a', 'b', 'c', 'd'].map(name => {
     const link = new EventTarget()
     link.href = 'https://' + name + '.example.org/'
@@ -16,6 +16,9 @@ function launcher(prerendering = false) {
   const retry = new EventTarget()
   const blocked = {
     hidden: true,
+    before(button) {
+      this.preview = button
+    },
     prepend(summary, progress) {
       this.summary = summary
       this.progress = progress
@@ -25,7 +28,7 @@ function launcher(prerendering = false) {
     prerendering,
     querySelectorAll: () => links,
     getElementById: id => ({ retry, blocked })[id],
-    createElement: () => ({ setAttribute() {} }),
+    createElement: () => ({ setAttribute() {}, remove() {} }),
   })
   const attempts = []
   const destinations = []
@@ -38,6 +41,8 @@ function launcher(prerendering = false) {
   }
   runInNewContext(source, {
     document,
+    readJSON: () => ({ confirm }),
+    addEventListener() {},
     window,
     URL,
     location: { replace: url => destinations.push(url) },
@@ -85,5 +90,15 @@ test('prerendering opens nothing until activation, then launches once', () => {
     attempts,
     links.slice(1).map(link => link.href),
   )
+  assert.deepEqual(destinations, [links[0].href])
+})
+
+test('confirmation waits for an explicit click before launching tabs', () => {
+  const { blocked, allow, attempts, destinations, links } = launcher(false, true)
+  assert.equal(attempts.length, 0)
+  assert.equal(blocked.preview.textContent, 'Open 4 sites')
+  allow()
+  blocked.preview.onclick()
+  assert.equal(attempts.length, 3)
   assert.deepEqual(destinations, [links[0].href])
 })

@@ -3,13 +3,9 @@ import { readFileSync } from 'node:fs'
 import { parse } from 'parse5'
 import { ICON_VERSION } from '../shared/components/page-html.js'
 
-// Inline the built stylesheet into <head> in place of its <link>, removing
-// the one render-blocking request. Must run before csp-inline-hashes so the
-// resulting <style> body gets a style-src hash. Pages whose CSS is the same
-// (the ones that only import shared/openers/opener.css: /cloud, /invest and /ipo)
-// share one emitted file, so the inlined files leave the bundle only after
-// every page is written (generateBundle, order 'post', runs after Vite's
-// HTML plugin has called this for each page).
+// Inline page-specific styles before hashing for CSP. Reuse the same
+// cacheable file across books and across launchers. Only drop an asset
+// after every page has declared whether it still links to it.
 export const inlineCss = () => {
   const inlined = new Set()
   const linked = new Set()
@@ -21,13 +17,13 @@ export const inlineCss = () => {
       handler(html, ctx) {
         const bundle = ctx.bundle
         if (!bundle) return html
-        // The entire library uses one book stylesheet. Keep its hashed URL
-        // so the browser can reuse it when the reader opens another book.
-        const book = /\/pages\/hope\/books\/.+\/index\.html$/.test(ctx.filename.replaceAll('\\', '/'))
+        const shared = /\/pages\/(?:hope\/books\/.+|launchers\/(?:cloud|invest|ipo))\/index\.html$/.test(
+          ctx.filename.replaceAll('\\', '/'),
+        )
         return html.replace(/<link\b(?=[^>]*\srel="stylesheet")[^>]*\shref="\/([^"]+\.css)"[^>]*>/gi, (link, name) => {
           const asset = bundle[name]
           if (asset?.type !== 'asset') return link
-          if (book) {
+          if (shared) {
             linked.add(name)
             return link
           }
@@ -196,7 +192,7 @@ export function checkPage(html, route, portfolio) {
   if (policies[0][1].includes("'unsafe-inline'")) fail("CSP still allows 'unsafe-inline'")
   if (!portfolio && !/<meta name="robots" content="noindex, nofollow"/.test(head)) fail('Missing noindex')
   const beacons = html.match(/<script\b[^>]*\ssrc=['"]https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js['"]/g)
-  if (beacons?.length !== 1) fail('Expected one analytics beacon')
+  if ((beacons?.length ?? 0) !== Number(portfolio)) fail('Expected a single beacon on portfolio pages only')
   const icons = [...head.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)]
   if (!icons.length || icons.some(([, url]) => !url.endsWith('?v=' + ICON_VERSION))) fail('Missing or outdated favicon')
   if (route === 'quotes') for (const key of ['daily', 'favorites', 'browse']) fragments.add(key)

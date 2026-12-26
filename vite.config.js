@@ -9,7 +9,7 @@ import { fillPageNav } from './shared/components/page-nav.js'
 export default defineConfig({
   base: '/',
   // Separate pages, one for each name in PAGES, with no SPA fallback; /
-  // is one of the portfolio's designs, picked by worker/.
+  // is built from Sunday.
   appType: 'mpa',
   build: {
     outDir: 'dist',

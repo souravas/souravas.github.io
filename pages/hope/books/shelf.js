@@ -252,6 +252,12 @@ export function renderShelf(books, recent = []) {
       <span hidden><b id="estimate"></b> estimated reading time so far</span>
       <progress id="completion" aria-label="Library completed" max="${books.length}" value="0"></progress>
     </div></details>
+    <div class="library-actions">
+      <button id="queue" type="button">Queue</button>
+      <button id="marks" type="button">Bookmarks</button>
+      <button id="offline-books" type="button">Offline</button>
+      <select id="jump-letter" aria-label="Jump to initial"><option value="">A–Z</option></select>
+    </div>
     <section id="reading" hidden>
       <h2>Continue reading</h2>
       <ul class="reading-list" role="list"></ul>

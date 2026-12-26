@@ -5,6 +5,8 @@
    .name.
    ============================================================ */
 
+import { recent } from '../../../shared/components/navigation.js'
+import { readJSON } from '../../../shared/components/storage.js'
 import { openTabs, visitCandidate } from './launch.js'
 
 /* ---------- Quick launch ----------
@@ -41,7 +43,7 @@ import { openTabs, visitCandidate } from './launch.js'
   const hint = document.getElementById('hint')
   const blocked = document.getElementById('blocked-tabs')
   const retry = document.getElementById('retry-tabs')
-  const settings = document.getElementById('settings')
+  const inDialog = () => document.querySelector('dialog[open]')
   if (!input || !hint) return
   // Leave room for Settings even in a narrow desktop window.
   const compact = matchMedia('(hover: none), (max-width: 440px)')
@@ -65,6 +67,10 @@ import { openTabs, visitCandidate } from './launch.js'
     // that opens an app names it in its scheme: "obsidian://…". A page
     // on this site has none, or "sou" would find them all; its path
     // names it instead (words, below).
+    const tabs = Number(a.dataset.tabs)
+    const description =
+      tabs > 1 ? label + ' · ' + tabs + ' tabs' : a.dataset.opens === '' ? label + ' · saved sites' : label
+    if (description !== label) a.setAttribute('aria-label', description)
     const site =
       a.origin === location.origin
         ? ''
@@ -113,6 +119,7 @@ import { openTabs, visitCandidate } from './launch.js'
       a,
       name,
       label,
+      description,
       key: label.toLowerCase(),
       site,
       words,
@@ -183,6 +190,20 @@ import { openTabs, visitCandidate } from './launch.js'
 
   let pendingTabs
   const openAll = hrefs => {
+    if (hrefs.length > 1 && pendingTabs?.hrefs !== hrefs && readJSON('launch-v1').confirm === true) {
+      const preview = hrefs.map(href => {
+        const a = links.find(link => link.a.href === href)?.a
+        return (
+          a?.dataset.opens?.split(' ').join(', ') ||
+          (a?.dataset.opens === ''
+            ? 'Downloads (local list)'
+            : new URL(href).host === location.host
+              ? new URL(href).pathname
+              : new URL(href).hostname)
+        )
+      })
+      if (!confirm('Open these destinations?\n' + preview.join('\n'))) return
+    }
     pendingTabs = openTabs(hrefs, pendingTabs)
     blocked.hidden = !pendingTabs
     if (pendingTabs) {
@@ -262,6 +283,7 @@ import { openTabs, visitCandidate } from './launch.js'
         const hint = document.createElement('kbd')
         hint.textContent = (item.link?.aliases[0] || '') + (i === selected ? ' ↵' : '')
         option.append(item.label, hint)
+        option.onmousedown = e => e.preventDefault()
         option.onclick = e => launch(i, e)
         return option
       }),
@@ -297,7 +319,7 @@ import { openTabs, visitCandidate } from './launch.js'
     // so equally good matches keep page order).
     candidates = hits
       .sort((x, y) => x.rank - y.rank || x.at - y.at)
-      .map(({ link }) => ({ link, hrefs: link.hrefs, label: `open ${link.label}` }))
+      .map(({ link }) => ({ link, hrefs: link.hrefs, label: `open ${link.description}` }))
     if (owner) {
       const { template, host } = owner.searches.get(alias)
       const href = template.replace('%s', encodeURIComponent(query))
@@ -320,6 +342,18 @@ import { openTabs, visitCandidate } from './launch.js'
     paint()
   }
 
+  // Focus the empty prompt to revisit a page without changing the grid.
+  input.addEventListener('focus', () => {
+    if (input.value) return
+    candidates = recent()
+      .slice(0, 4)
+      .map(p => ({ hrefs: ['/' + p.path + '/'], label: 'Recent · ' + p.name }))
+    selected = 0
+    paint()
+  })
+  input.addEventListener('blur', () => {
+    if (!input.value) update()
+  })
   const reset = () => {
     input.value = ''
     update()
@@ -334,10 +368,10 @@ import { openTabs, visitCandidate } from './launch.js'
     else openAll(hrefs)
   }
   document.addEventListener('pointerdown', e => {
-    if (input.value && !input.parentElement.contains(e.target)) reset()
+    if (candidates.length && !input.parentElement.contains(e.target)) reset()
   })
   document.addEventListener('keydown', e => {
-    if (settings.open || e.target === input || e.defaultPrevented || e.isComposing) return
+    if (inDialog() || e.target === input || e.defaultPrevented || e.isComposing) return
     // A click on the page takes the prompt's focus but leaves its query
     // and the dimmed links, so Esc clears those from anywhere too.
     if (e.key === 'Escape' && input.value) {
@@ -354,7 +388,7 @@ import { openTabs, visitCandidate } from './launch.js'
   // Pasting anywhere fills the prompt too, as one line: a pasted address
   // or "y lofi" is then an Enter away.
   document.addEventListener('paste', e => {
-    if (settings.open || e.target === input) return
+    if (inDialog() || e.target === input) return
     const text = e.clipboardData?.getData('text').replace(/\s+/g, ' ').trim()
     if (!text) return
     e.preventDefault()
@@ -365,7 +399,7 @@ import { openTabs, visitCandidate } from './launch.js'
 
   input.addEventListener('input', update)
   input.addEventListener('keydown', e => {
-    if (e.key === 'Tab' && input.value) {
+    if (e.key === 'Tab' && candidates.length) {
       input.value = ''
       update()
     }

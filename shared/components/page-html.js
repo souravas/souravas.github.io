@@ -31,11 +31,11 @@ function policy(kind) {
   const connections = { portfolio: ' https://formspree.io', chess: ' https://api.chess.com https://lichess.org' }
   const directives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    "script-src 'self' 'unsafe-inline'" + (portfolio ? ' https://static.cloudflareinsights.com' : ''),
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
     "img-src 'self'" + (images[kind] ?? ''),
-    "connect-src 'self'" + (connections[kind] ?? '') + ' https://cloudflareinsights.com',
+    "connect-src 'self'" + (connections[kind] ?? '') + (portfolio ? ' https://cloudflareinsights.com' : ''),
     chess && 'frame-src https://lichess.org',
     portfolio && "manifest-src 'self'",
     "base-uri 'self'",
@@ -74,5 +74,5 @@ export function pageHtml(html) {
     .replace(/<!--fonts:([a-z -]+)-->/, (_, fonts) => preloads(fonts))
     .replace('<!--settings-->', settingsDialog)
     .replace('<!--blocked-->', blockedTabs)
-    .replace('<!--analytics-->', beacon)
+    .replace('<!--analytics-->', html.includes('<!--portfolio-csp-->') ? beacon : '')
 }

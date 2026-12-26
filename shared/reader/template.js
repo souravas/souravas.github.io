@@ -104,11 +104,11 @@ export function readerPage({
 
   <dialog class="find" id="find" aria-label="Search">
     <div class="find-head">
-      <input class="find-input" id="find-input" type="search" placeholder="Search" aria-label="Search" aria-controls="find-results" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+      <input class="find-input" id="find-input" type="search" role="combobox" aria-expanded="true" aria-autocomplete="list" placeholder="Search" aria-label="Search" aria-controls="find-results" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
       <button class="bar-button" id="find-close" type="button">Close</button>
     </div>
     <p class="find-status" id="find-status" role="status">${hint}</p>
-    <ol class="find-results" id="find-results"></ol>
+    <ol class="find-results" id="find-results" role="listbox" aria-label="Matches"></ol>
   </dialog>
   <!--settings-->
   <!--analytics-->

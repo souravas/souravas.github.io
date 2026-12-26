@@ -4,7 +4,6 @@ import { SITE_ORIGIN } from './metadata.js'
 import { checkPage } from './html.js'
 import { READERS } from './readers.js'
 import { DESIGNS } from '../shared/portfolio/designs.js'
-import { designCookie, pick, preferred } from '../worker/design.js'
 
 // Public route (without slashes at the ends) to source directory. The
 // same map supplies Vite's inputs, local routing and the build output paths.
@@ -68,9 +67,7 @@ export function checkLinks(pages, assets) {
   }
 }
 
-// / is the saved portfolio design or a random pick kept by a cookie, as the
-// Worker's script (worker/) answers it in production; the build has no
-// page of its own there.
+// Serve the same default design on dev, preview and static hosting.
 export const htmlRoutes = () => {
   const rewrite = dev => (req, res, next) => {
     const path = req.url.split('?', 1)[0]
@@ -82,12 +79,7 @@ export const htmlRoutes = () => {
       return
     }
     const bare = path.replace(/\/$/, '').slice(1)
-    let route = bare.replace(/\/index\.html$/, '')
-    if (path === '/') {
-      route = pick(req.headers.cookie)
-      if (!preferred(req.headers.cookie)) res.setHeader('Set-Cookie', designCookie(route))
-      res.setHeader('Cache-Control', 'no-cache')
-    }
+    const route = path === '/' ? 'v4' : bare.replace(/\/index\.html$/, '')
     if (PAGES.has(route)) req.url = `/${dev ? pageSource(route) : `${route}/index.html`}${query}`
     next()
   }
@@ -119,6 +111,7 @@ export const htmlRoutes = () => {
           )
           const fileName = `${route}/index.html`
           this.emitFile({ type: 'asset', fileName, source: page.source })
+          if (route === 'v4') this.emitFile({ type: 'asset', fileName: 'index.html', source: page.source })
           delete bundle[source]
         }
         const assets = new Set(Object.keys(bundle))

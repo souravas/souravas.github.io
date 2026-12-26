@@ -1,3 +1,4 @@
+import { openPages } from '../components/navigation.js'
 import { DEFAULT_THEME, FAMILIES, MERGED, THEMES } from './themes.js'
 import { knownTheme, TEXT_SIZES, themePaint, wasMerged } from './appearance.js'
 import { readJSON, mergeSettings } from '../components/storage.js'
@@ -51,8 +52,8 @@ function textSizeField() {
 }
 
 function familyGroup(name, i) {
-  return `<section><h3 class="theme-family" id="family-${i}">${name}</h3>
-    <div class="themes" data-group="${name}" role="group" aria-labelledby="family-${i}"></div></section>`
+  return `<details><summary class="theme-family" id="family-${i}">${name}</summary>
+    <div class="themes" data-group="${name}" role="group" aria-labelledby="family-${i}"></div></details>`
 }
 
 export function initAppearance(fields) {
@@ -70,17 +71,30 @@ export function initAppearance(fields) {
   function showControls() {
     if (!built) {
       built = true
-      fields.innerHTML = `<div class="themes" data-group="first" role="group" aria-label="Themes"></div>
+      fields.innerHTML = `${reading ? textSizeField() : ''}
+        <div class="themes" data-group="first" role="group" aria-label="Themes"></div>
         <button type="button" class="settings-chip" data-star></button>
         <p class="settings-note" data-system>${THEMES[DAY].name} in light mode, ${THEMES[DEFAULT_THEME].name} in dark mode.</p>
-        ${Object.keys(FAMILIES).map(familyGroup).join('')}
-        ${reading ? textSizeField() : ''}`
+        ${['start', 'cloud', 'invest', 'ipo', 'downloads'].includes(page) ? '<label class="launch-check"><input type="checkbox" name="confirmLaunch"> Preview sites before opening tabs</label>' : ''}
+        <input type="search" class="tool theme-filter" aria-label="Find a theme" placeholder="Find a theme" autocomplete="off">
+        <p role="status" class="settings-note" data-matches hidden></p>
+        <div class="theme-list">${Object.keys(FAMILIES).map(familyGroup).join('')}</div>
+        <button type="button" class="tool page-keys">Go to page · Shortcuts</button>`
+      fields.querySelector('.theme-filter').oninput = filterThemes
+      fields.querySelector('.page-keys').onclick = () => {
+        fields.closest('dialog').close()
+        openPages(true)
+      }
       for (const key of ['system', ...Object.keys(THEMES)]) fields.querySelector('.themes').append(themeChoice(key))
     }
+    const focused = document.activeElement
     arrange()
+    filterThemes()
+    if (fields.contains(focused) && document.activeElement !== focused) focused.focus({ preventScroll: true })
     for (const input of fields.querySelectorAll('input')) {
       if (input.name === 'theme') input.checked = input.value === (system ? 'system' : theme)
-      else input.checked = Number(input.value) === textSize
+      else if (input.name === 'textSize') input.checked = Number(input.value) === textSize
+      else if (input.name === 'confirmLaunch') input.checked = readJSON('launch-v1').confirm === true
     }
     fields.querySelector('[data-system]').hidden = !system
     const star = fields.querySelector('[data-star]')
@@ -91,8 +105,29 @@ export function initAppearance(fields) {
   // System, the default, the light theme System uses and the favorites come
   // first, then the rest by family. A tile moves only when its place changes,
   // so focus stays put.
+  function filterThemes() {
+    const query = fields.querySelector('.theme-filter').value.trim().toLowerCase()
+    let total = 0
+    for (const tile of fields.querySelectorAll('[data-group="first"] .theme')) {
+      tile.hidden = !tile.textContent.toLowerCase().includes(query)
+      if (!tile.hidden) total++
+    }
+    for (const group of fields.querySelectorAll('.theme-list details')) {
+      let count = 0
+      for (const tile of group.querySelectorAll('.theme')) {
+        tile.hidden = !tile.textContent.toLowerCase().includes(query)
+        if (!tile.hidden) count++
+      }
+      group.hidden = !count
+      total += count
+      if (query) group.open = Boolean(count)
+    }
+    const status = fields.querySelector('[data-matches]')
+    status.hidden = !query
+    status.textContent = total ? total + (total === 1 ? ' theme' : ' themes') : 'No matching themes'
+  }
   function arrange() {
-    const first = ['system', ...new Set([DEFAULT_THEME, DAY, ...favorites])]
+    const first = ['system', ...new Set([DEFAULT_THEME, DAY, theme, ...favorites])]
     const groups = { first }
     for (const [name, keys] of Object.entries(FAMILIES)) groups[name] = keys.filter(key => !first.includes(key))
     for (const [name, keys] of Object.entries(groups)) {
@@ -100,6 +135,7 @@ export function initAppearance(fields) {
       if (name !== 'first') list.parentElement.hidden = !keys.length
       keys.forEach((key, i) => {
         const tile = fields.querySelector(`[data-palette="${key}"]`)
+        if (name === 'first') tile.hidden = false
         if (list.children[i] !== tile) list.insertBefore(tile, list.children[i] ?? null)
       })
     }
@@ -158,7 +194,9 @@ export function initAppearance(fields) {
     mergeSettings(favoritesKey, { ids: favorites })
     showControls()
   })
-  fields.addEventListener('input', ({ target: { name, value } }) => {
+  fields.addEventListener('input', ({ target }) => {
+    const { name, value } = target
+    if (name === 'confirmLaunch') mergeSettings('launch-v1', { confirm: target.checked })
     if (name === 'textSize') {
       resize(Number(value))
       mergeSettings(key, { textSize })

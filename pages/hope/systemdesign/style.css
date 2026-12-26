@@ -227,3 +227,21 @@ body:has(.diagram-modal[open]) {
     display: none !important;
   }
 }
+
+.diagram-link {
+  float: left;
+}
+.diagram-link::after {
+  content: 'Copy link';
+}
+@media print {
+  .diagram-link {
+    display: none;
+  }
+}
+@media (width < 420px) {
+  .diagram .tool {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}

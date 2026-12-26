@@ -23,3 +23,78 @@
   font: inherit;
   cursor: pointer;
 }
+
+.design-trigger {
+  width: 40px;
+  height: 44px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+#design-menu:popover-open {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  inset: 4rem 1rem auto auto;
+  padding: 6px;
+  width: min(12rem, 100% - 24px);
+  box-sizing: border-box;
+  max-height: calc(100dvh - 5rem);
+  background: var(--paper, var(--bg));
+  color: var(--ink, var(--text));
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px #0002;
+}
+#design-menu a {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  min-height: 44px;
+  font:
+    500 15px/1.4 system-ui,
+    sans-serif;
+  color: inherit;
+  text-decoration: none;
+}
+#design-menu a:is(:hover, :focus-visible, [aria-current]) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.design-trigger:hover {
+  color: var(--accent, var(--acc));
+}
+.contact-form [role='status'] {
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+.contact-form [role='status'] a {
+  text-decoration: underline;
+}
+.contact-form :is(input, textarea)::placeholder {
+  color: var(--soft, var(--muted, var(--ink-2)));
+  opacity: 1;
+}
+.contact-form :is(input, textarea):focus-visible,
+.design-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@supports not selector(:popover-open) {
+  .design-trigger,
+  #design-menu {
+    display: none;
+  }
+}
+@media print {
+  .design-trigger,
+  #design-menu {
+    display: none !important;
+  }
+}

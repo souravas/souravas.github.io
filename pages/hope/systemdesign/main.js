@@ -1,4 +1,5 @@
 import '../../../shared/reader/document-reader.js'
+import { notice } from '../../../shared/components/notice.js'
 
 const diagramObserver = new ResizeObserver(entries => {
   requestAnimationFrame(() => {
@@ -74,6 +75,21 @@ canvas.onlostpointercapture = () => {
 }
 for (const button of document.querySelectorAll('.expand')) {
   const view = button.parentElement.querySelector('.diagram-view')
+  const figure = button.closest('.diagram')
+  const link = document.createElement('button')
+  link.className = 'tool diagram-link'
+  link.setAttribute('aria-label', 'Copy diagram link')
+  link.onclick = async () => {
+    const url = new URL(location.href)
+    url.hash = figure.id
+    try {
+      await navigator.clipboard.writeText(url.href)
+      notice('Diagram link copied')
+    } catch {
+      window.prompt('Diagram link', url.href)
+    }
+  }
+  button.before(link)
   button.onclick = () => {
     source = view
     const svg = view.querySelector('svg')
@@ -86,3 +102,30 @@ for (const button of document.querySelectorAll('.expand')) {
     fit()
   }
 }
+
+canvas.addEventListener('dblclick', () => {
+  if (scale < 1) zoom(1)
+  else fit()
+})
+// Preserve the center of the viewport while the diagram changes scale.
+let pinch
+const distance = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+canvas.addEventListener(
+  'touchstart',
+  event => {
+    if (event.touches.length === 2) pinch = { distance: distance(event.touches), scale }
+  },
+  { passive: true },
+)
+canvas.addEventListener(
+  'touchmove',
+  event => {
+    if (!pinch || event.touches.length !== 2) return
+    event.preventDefault()
+    zoom((pinch.scale * distance(event.touches)) / pinch.distance)
+  },
+  { passive: false },
+)
+canvas.addEventListener('touchend', () => {
+  pinch = null
+})

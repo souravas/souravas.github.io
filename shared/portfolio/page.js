@@ -8,8 +8,7 @@
 const root = document.documentElement
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// A separate, opt-in cookie lets the Worker choose before the first paint.
-// The short random assignment stays HttpOnly and is never read here.
+// The static homepage reads this preference before first paint.
 ;(() => {
   const control = document.getElementById('home-design')
   if (!control) return
@@ -36,6 +35,18 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   })
   restore()
   addEventListener('pageshow', restore)
+
+  const menu = document.getElementById('design-menu')
+  const trigger = document.querySelector('.design-trigger')
+  menu.addEventListener('beforetoggle', event => {
+    if (event.newState !== 'open') return
+    const rect = trigger.getBoundingClientRect()
+    menu.style.top = rect.bottom + 4 + 'px'
+    menu.style.right = 'clamp(12px, ' + (innerWidth - rect.right) + 'px, 100% - 12rem - 12px)'
+  })
+  addEventListener('resize', () => {
+    if (menu.matches(':popover-open')) menu.hidePopover()
+  })
 })()
 
 /* ---------- Theme switch ---------- */
@@ -131,9 +142,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 })()
 
 /* ---------- Contact form (Formspree, mail app fallback) ---------- */
-// Posts to Formspree and says so on the button; if that fails, opens the
-// visitor's mail app with the message filled in, to the form's
-// data-email. A design can word the button's progress with data-sending
+// Posts to Formspree and offers a manual fallback. A design can word the button's progress with data-sending
 // and data-sent.
 ;(() => {
   const form = document.getElementById('contact-form')
@@ -142,7 +151,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const button = form.querySelector('button[type="submit"]')
   const label = button ? button.querySelector('span') : null
   const labelText = label ? label.textContent : ''
-  const words = { sending: 'Sending…', sent: 'Message sent ✓', opening: 'Opening your mail app…', ...form.dataset }
+  const words = { sending: 'Sending…', sent: 'Message sent ✓', ...form.dataset }
   let labelTimer = 0
 
   const setLabel = (text, revertAfter) => {
@@ -195,15 +204,14 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
       setLabel(edited ? 'Sent · new edits unsent' : words.sent, 4000)
     } catch (error) {
       const link = mailLink(name, email, msg)
-      if (error.name === 'TimeoutError') {
-        // Delivery is uncertain. Let the sender decide whether to resend.
-        setLabel(labelText)
-        recovery.replaceChildren('Delivery unconfirmed. Your draft is still here. Retry or ', link, '.')
-        recovery.hidden = false
-      } else {
-        link.click()
-        setLabel(words.opening, 2600)
-      }
+      setLabel(labelText)
+      recovery.replaceChildren(
+        error.name === 'TimeoutError' ? 'Delivery unconfirmed. ' : 'Could not confirm delivery. ',
+        'Your draft is still here. Retry or ',
+        link,
+        '.',
+      )
+      recovery.hidden = false
     } finally {
       if (button) button.disabled = false
     }
@@ -328,6 +336,8 @@ export function scrollState({
 
   // Measure after layout, including the initial layout and font swaps.
   // Keep all geometry reads ahead of style and class changes.
+  const designs = document.querySelectorAll('#design-menu a, .design-switch a')
+  let previous
   let headerOffset = 88
   const update = () => {
     const y = window.scrollY
@@ -344,6 +354,10 @@ export function scrollState({
     if (max > 0 && y >= max - 1) {
       const target = sections.find(section => '#' + section.id === location.hash)
       current = target && target.getBoundingClientRect().top >= headerOffset - 1 ? target.id : sections.at(-1)?.id
+    }
+    if (current !== previous) {
+      previous = current
+      for (const link of designs) link.hash = current || ''
     }
     header?.classList.toggle('is-scrolled', y > 8)
     backToTop?.classList.toggle('is-visible', y > backToTopAfter)
