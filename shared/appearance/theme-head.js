@@ -18,7 +18,7 @@
     if (page === 'learn' && legacy?.textSize >= 0.5 && legacy.textSize <= 2)
       root.style.setProperty('--text-size', legacy.textSize)
     const tokens =
-      /^--(?:bg|line|rule|edge|text|heading|body|muted|accent|hover|face|face-hover|face-line|face-lip|icon|legend|code-bg|comment|literal|base-bg|base-line|base-rule|base-muted|focus|break)$/
+      /^--(?:bg|deep|line|rule|edge|text|heading|body|muted|accent|second|red|orange|yellow|green|cyan|blue|purple|pink|hover|face|face-hover|face-line|face-lip|icon|legend|code-(?:keyword|string|function|number|type|param|operator|comment)|base-bg|base-line|base-rule|base-muted|focus|break)$/
     for (const [key, value] of Object.entries(paint ?? {})) {
       const valid =
         key === '--scheme'

@@ -194,13 +194,11 @@ function inline(text, ctx) {
    (.cc), and drops the alignment with it. A line's newline stays in the text, so a block's
    textContent is exactly its source, and wide screens lay the spans out
    inline as the plain text it is.
-   Colour goes to what a reader scans for: keywords, names being defined,
-   literals and comments. */
+   Tokens take the theme's own code colours: keywords (.k), functions (.f),
+   types (.y), parameters and self (.v), strings (.s), numbers and constants
+   (.n), operators (.o) and comments (.c). */
 
 const KEYWORDS = new Set([
-  'False',
-  'None',
-  'True',
   'and',
   'as',
   'assert',
@@ -235,28 +233,60 @@ const KEYWORDS = new Set([
   'yield',
 ])
 
+const CONSTANTS = new Set(['False', 'None', 'True'])
+
 const PY_TOKEN =
-  /(#.*)|((?:\b[rRbBfFuU]{1,2})?(?:"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?))|(\b(?:0[xXbBoO][\da-fA-F_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?)\b)|(@[A-Za-z_][\w.]*)|([A-Za-z_]\w*)/g
+  /(#.*)|((?:\b[rRbBfFuU]{1,2})?(?:"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?))|(\b(?:0[xXbBoO][\da-fA-F_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?)\b)|(@[A-Za-z_][\w.]*)|([A-Za-z_]\w*)|([-+*/%=<>!&|^~]+)/g
 
 function pyTokens(code) {
   const tokens = []
   let last = 0
-  let defining = false
+  // The word a definition opens with, until its name.
+  let defining = ''
+  // Brackets open in a def's signature, null outside one. A lambda counts as
+  // one already open. Then whether the next name in it is a parameter.
+  let depth = null
+  let lambda = false
+  let naming = false
+  function plain(text) {
+    if (!text) return
+    tokens.push(['', text])
+    if (depth === null) return
+    for (const c of text) {
+      if ('([{'.includes(c)) depth++
+      else if (')]}'.includes(c)) depth--
+      if (c === ',' || c === '(') naming = depth === 1
+      else if (c === ':') naming = false
+      if (depth < 1 || (lambda && c === ':')) depth = null
+      if (depth === null) return
+    }
+  }
   for (const m of code.matchAll(PY_TOKEN)) {
-    if (m.index > last) tokens.push(['', code.slice(last, m.index)])
+    plain(code.slice(last, m.index))
     last = m.index + m[0].length
     const [text, comment, string, number, decorator, word] = m
-    let kind = ''
+    let kind = 'o'
     if (comment) kind = 'c'
     else if (string) kind = 's'
-    else if (number) kind = 'n'
+    else if (number || CONSTANTS.has(word)) kind = 'n'
     else if (decorator) kind = 'k'
-    else if (defining) kind = 'f'
-    else if (KEYWORDS.has(word)) kind = 'k'
+    else if (word) {
+      const called = code[last] === '('
+      if (defining) kind = defining === 'class' ? 'y' : 'f'
+      else if (KEYWORDS.has(word)) kind = 'k'
+      else if (naming || word === 'self' || word === 'cls') kind = 'v'
+      else if (/^[A-Z]\w*[a-z]/.test(word)) kind = 'y'
+      else kind = called ? 'f' : ''
+      if (defining === 'def' || word === 'lambda') {
+        lambda = word === 'lambda'
+        depth = lambda ? 1 : 0
+      }
+      naming = lambda && word === 'lambda'
+      defining = word === 'def' || word === 'class' ? word : ''
+    }
     tokens.push([kind, text])
-    defining = word === 'def' || word === 'class'
   }
-  if (last < code.length) tokens.push(['', code.slice(last)])
+  plain(code.slice(last))
   return tokens
 }
 
@@ -384,12 +414,17 @@ function renderList(block, ctx, className = '') {
   return `<${tag}${cls}${start}>${block.items.map(item => `<li>${inline(item, ctx)}</li>`).join('')}</${tag}>`
 }
 
+// The notes a book summary adds to what the book says, by how each opens.
+const NOTES = { 'Fact check': 'fact-check', 'Later research': 'later-research' }
+
 function renderBlock(block, ctx, topic) {
   switch (block.type) {
     case 'paragraph':
       return `<p>${inline(block.text, ctx)}</p>`
-    case 'quote':
-      return `<blockquote><p>${inline(block.text, ctx)}</p></blockquote>`
+    case 'quote': {
+      const kind = NOTES[/^\*\*(.+?)\.\*\*/.exec(block.text)?.[1]]
+      return `<blockquote${kind ? ` class="${kind}"` : ''}><p>${inline(block.text, ctx)}</p></blockquote>`
+    }
     case 'table':
       return renderTable(block, ctx)
     case 'list':

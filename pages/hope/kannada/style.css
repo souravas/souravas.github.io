@@ -77,6 +77,7 @@ h3 {
 
 .part > h2 {
   margin: 0 0 16px;
+  color: var(--accent);
   font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -107,6 +108,7 @@ h3 {
 .lesson > h3,
 .sub > h3 {
   margin: 0 0 14px;
+  color: var(--second);
   font-size: 20px;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -318,7 +320,7 @@ summary .kn {
 .callout summary::before {
   content: '+' / '';
   width: 1ch;
-  color: var(--accent);
+  color: var(--hue, var(--accent));
 }
 
 .callout[open] summary::before {
@@ -467,7 +469,7 @@ summary .kn {
   line-height: 1.2;
   letter-spacing: -0.015em;
   font-size: clamp(25px, 4vw, 34px);
-  color: var(--text);
+  color: var(--second);
 }
 
 .today-note {
@@ -1044,12 +1046,12 @@ body:has(.deck[open]) {
 }
 
 .deck-option.is-right {
-  color: light-dark(#166534, #bbf7d0);
+  color: var(--green);
   border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 
 .deck-option.is-wrong {
-  color: light-dark(#991b1b, #fecaca);
+  color: var(--red);
   border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 
@@ -1231,23 +1233,6 @@ body:has(.deck[open]) {
    Black on white, without the bar, the sheet, the quizzes or the
    footer. */
 @media print {
-  :root {
-    /* The selected screen palette is applied directly to the root. */
-    --bg: #fff !important;
-    --face: #fff !important;
-    --soft: #fff !important;
-    --line: #ddd !important;
-    --rule: #bbb !important;
-    --edge: #999 !important;
-    --text: #000 !important;
-    --heading: #000 !important;
-    --body: #222 !important;
-    --muted: #555 !important;
-    --accent: #3b2fb5 !important;
-
-    color-scheme: light;
-  }
-
   .page-nav,
   .bar,
   .jump,
@@ -1431,13 +1416,17 @@ body:has(.deck[open]) {
   }
 
   .callout-listen {
-    background: var(--soft);
-    border-color: var(--accent);
+    --hue: var(--blue);
+
+    background: color-mix(in srgb, var(--hue) 9%, var(--bg));
+    border-color: color-mix(in srgb, var(--hue) 45%, transparent);
   }
 
   /* ---------- Callouts and tables ---------- */
   .callout-example {
-    border-left: 3px solid var(--edge);
+    --hue: var(--green);
+
+    border-left: 3px solid var(--hue);
   }
 
   .deck-option:is(.is-right, .is-wrong) {

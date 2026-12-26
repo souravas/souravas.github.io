@@ -131,6 +131,34 @@ test('the documents themselves render with nothing to warn about', () => {
   assert.deepEqual(render(sources).warnings, [])
 })
 
+test('Python takes the theme’s code colours by what each word is', () => {
+  const lines = [
+    'class Cache(Node):',
+    '    def get(self, key: str, d=None, *args) -> List[int]:',
+    '        self.items.sort(key=lambda p: (p[0], -key))',
+    '        return Counter(d) if key <= 5 else print("none")',
+  ]
+  const { html } = renderNotebook('# One\n\n```python\n' + lines.join('\n') + '\n```', { file: 'x.md' })
+  const words = kind => [...html.matchAll(new RegExp(`<span class="${kind}">([^<]*)</span>`, 'g'))].map(m => m[1])
+  assert.deepEqual(words('k'), ['class', 'def', 'lambda', 'return', 'if', 'else'])
+  assert.deepEqual(words('y'), ['Cache', 'Node', 'List', 'Counter'])
+  assert.deepEqual(words('f'), ['get', 'sort', 'print'])
+  assert.deepEqual(words('v'), ['self', 'key', 'd', 'args', 'self', 'p'])
+  assert.deepEqual(words('n'), ['None', '0', '5'])
+  assert.deepEqual(words('o'), ['=', '*', '-&gt;', '=', '-', '&lt;='])
+  assert.deepEqual(words('s'), ['&quot;none&quot;'])
+})
+
+test('a book’s added notes are marked by kind, its own quotes are not', () => {
+  const { html } = renderNotebook(
+    '# One\n\n> **Fact check.** A\n\nText\n\n> **Later research.** B\n\nText\n\n> **Growth.** C',
+    { file: 'x.md' },
+  )
+  assert.match(html, /<blockquote class="fact-check"><p><strong>Fact check/)
+  assert.match(html, /<blockquote class="later-research"><p><strong>Later research/)
+  assert.match(html, /<blockquote><p><strong>Growth/)
+})
+
 test('a course renders its quoted formulas and Obsidian links to itself', () => {
   const warnings = []
   const note =

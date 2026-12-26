@@ -95,7 +95,7 @@
 
 .resources svg {
   width: 1.5rem;
-  color: var(--accent);
+  color: var(--hue);
   stroke: currentColor;
   stroke-width: 1.55;
   stroke-linecap: round;

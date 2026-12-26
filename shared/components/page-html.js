@@ -1,3 +1,5 @@
+import { DEFAULT_THEME, THEMES } from '../appearance/themes.js'
+
 // Shared HTML is expanded before Vite discovers assets and hashes inline code.
 export const ICON_VERSION = 4
 
@@ -48,7 +50,7 @@ function personalHead(kind) {
   return `<meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#131418" />
+  <meta name="theme-color" content="${THEMES[DEFAULT_THEME].bg}" />
   <meta name="color-scheme" content="${kind === 'opener' ? 'dark' : 'dark light'}" />
 
   ${policy(kind)}`

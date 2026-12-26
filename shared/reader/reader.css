@@ -68,9 +68,44 @@ body > .page {
   }
 }
 
+/* Paper is black on white, with a little colour in the code. The screen's
+   theme sets these on the root itself. */
 @media print {
+  :root {
+    --bg: #fff !important;
+    --deep: #fff !important;
+    --face: #fff !important;
+    --soft: #fff !important;
+    --line: #ddd !important;
+    --rule: #bbb !important;
+    --edge: #999 !important;
+    --text: #000 !important;
+    --heading: #000 !important;
+    --body: #222 !important;
+    --muted: #555 !important;
+    --accent: #3b2fb5 !important;
+    --second: #000 !important;
+    --yellow: #000 !important;
+    --green: #000 !important;
+    --blue: #000 !important;
+    --code-keyword: #3b2fb5 !important;
+    --code-string: #1d6b2a !important;
+    --code-function: #000 !important;
+    --code-number: #1d6b2a !important;
+    --code-type: #000 !important;
+    --code-param: #000 !important;
+    --code-operator: #000 !important;
+    --code-comment: #555 !important;
+
+    color-scheme: light;
+  }
+
   .page {
     zoom: 1;
+  }
+
+  .page section > h2 {
+    color: var(--text);
   }
 }
 
@@ -92,7 +127,7 @@ body > .page {
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--deep);
 }
 
 .bar-inner {

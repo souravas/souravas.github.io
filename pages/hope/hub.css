@@ -208,6 +208,11 @@ li > .progress-menu {
   font-weight: 590;
 }
 
+.study-paths section + section h2,
+.study-paths section + section .entry::before {
+  color: var(--second);
+}
+
 .study-paths h3 {
   text-wrap: balance;
 }

@@ -2,7 +2,7 @@
 
 .page { max-width: var(--column); }
 section { margin-block: 1.6rem; padding-block: 1.25rem; border-block: 1px solid var(--rule); }
-h2 { margin: 0; color: var(--text); font-size: 1.125rem; font-weight: 580; }
+h2 { margin: 0; color: var(--second); font-size: 1.125rem; font-weight: 580; }
 p { margin: .5rem 0 0; line-height: 1.55; }
 .note, #description, legend { color: var(--muted); font-size: .925rem; }
 fieldset { min-width: 0; margin: 1.25rem 0; padding: 0; border: 0; }

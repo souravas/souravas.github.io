@@ -134,7 +134,7 @@ main section {
 main h2 {
   font-size: 1.55rem;
   font-weight: 580;
-  color: var(--text);
+  color: var(--second);
   letter-spacing: -.025em;
 }
 

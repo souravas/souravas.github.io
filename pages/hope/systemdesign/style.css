@@ -5,17 +5,12 @@
 }
 
 .sec > h3 {
-  border-inline-start: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--second);
   padding-inline-start: 12px;
 }
 
 .page blockquote {
-  margin: 0 0 16px;
-  border-inline-start: 2px solid var(--accent);
   color: var(--heading);
-  padding: 16px;
-  background: var(--soft);
-  border-radius: 0 10px 10px 0;
 }
 
 .diagram {
@@ -107,7 +102,7 @@
   --bg: var(--code-bg);
   --_text: var(--code);
   --_text-sec: var(--body);
-  --_text-muted: var(--comment);
+  --_text-muted: var(--code-comment);
   --_text-faint: var(--muted);
   --_line: color-mix(in srgb, var(--code) 68%, var(--code-bg));
   --_arrow: var(--accent);
@@ -220,14 +215,10 @@ body:has(.diagram-modal[open]) {
   overflow: hidden;
 }
 
-.page h4 {
-  color: var(--accent);
-}
-
 .page .example {
-  border-left: 3px solid var(--literal);
+  border-left: 3px solid var(--green);
   padding: 10px 14px;
-  background: var(--face);
+  background: color-mix(in srgb, var(--green) 9%, var(--bg));
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 

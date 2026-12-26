@@ -233,7 +233,7 @@ select:focus-visible,
 
 #browse-title {
   margin: 0;
-  color: var(--text);
+  color: var(--second);
   font-size: 1.25rem;
   font-weight: 550;
   outline: none;

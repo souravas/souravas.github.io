@@ -1,7 +1,7 @@
 /* ============================================================
    SOURAV — shared by the personal pages
    What every page but the portfolio has in common: the fonts,
-   Graphite with its lavender accent, the row at the top with
+   Tokyo Night as the theme to start in, the row at the top with
    the way back and Settings, the page's title, and the buttons.
    Each page's style.css imports this first, directly or through
    reader.css, app-frame.css, hub.css or opener.css, and adds
@@ -13,25 +13,51 @@
 @import './inter-fallback.css';
 
 /* ---------- Tokens ----------
-   Graphite, until the saved palette is put on (theme-head.js). --frame is
+   Tokyo Night, until the saved theme is put on (theme-head.js). These are
+   themePaint's colours for it (appearance.test.js compares them). --deep is
+   the darker ground of code and outlines, --second the colour of a heading
+   under the accent's, and the hues are for icons and notes. --frame is
    how wide the row at the top is, on every page, and the widest a page's
    content goes; --column is the narrower measure of the hubs, the daily
    tools and the openers. --side and --side-end are the space at a
    window's edges, or a notch's width. The gutter keeps a scrollbar's room
    on pages too short to scroll, so nothing shifts from one to the next. */
 :root {
-  --bg: #131418;
-  --face: #1d1e24;
+  --bg: #1a1b26;
+  --deep: #16161e;
+  --line: #292e42;
+  --rule: #424969;
+  --edge: #545c7e;
+  --text: #c0caf5;
+  --heading: #c0caf5;
+  --body: #a9b1d6;
+  --muted: #8a92bb;
+  --accent: #7aa2f7;
+  --second: #bb9af7;
+  --red: #f7768e;
+  --orange: #ff9e64;
+  --yellow: #e0af68;
+  --green: #9ece6a;
+  --cyan: #7dcfff;
+  --blue: #7aa2f7;
+  --purple: #bb9af7;
+  --pink: #ff9cc2;
+  --hover: #262b3d;
+  --face: #222534;
+  --face-hover: #262b3d;
+  --face-line: #292e42;
+  --face-lip: #25293b;
+  --icon: #9199c1;
+  --legend: #8f97bd;
+  --code-keyword: #bb9af7;
+  --code-string: #9ece6a;
+  --code-function: #7aa2f7;
+  --code-number: #ff9e64;
+  --code-type: #2ac3de;
+  --code-param: #e0af68;
+  --code-operator: #89ddff;
+  --code-comment: #767fa9;
   --soft: color-mix(in srgb, var(--accent) 12%, var(--bg));
-  --line: #27282f;
-  --rule: #43454f;
-  --edge: #626575;
-  --hover: #23242b;
-  --text: #f6f6fa;
-  --heading: var(--text);
-  --body: #c0c1cb;
-  --muted: #9799a8;
-  --accent: #bcb4ff;
   --radius: 10px;
   --panel-radius: 14px;
   --control: 40px;
@@ -153,7 +179,7 @@ h1 {
   width: 0.72em;
   height: 0.72em;
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--hue, var(--accent));
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -161,6 +187,40 @@ h1 {
 
 :where(h1, h2, h3) {
   text-wrap: balance;
+}
+
+/* ---------- Hues ----------
+   An icon's own colour from the theme, for the element or what holds it. */
+.red {
+  --hue: var(--red);
+}
+
+.orange {
+  --hue: var(--orange);
+}
+
+.yellow {
+  --hue: var(--yellow);
+}
+
+.green {
+  --hue: var(--green);
+}
+
+.cyan {
+  --hue: var(--cyan);
+}
+
+.blue {
+  --hue: var(--blue);
+}
+
+.purple {
+  --hue: var(--purple);
+}
+
+.pink {
+  --hue: var(--pink);
 }
 
 /* ---------- Controls ---------- */

@@ -12,21 +12,22 @@
 @import '../../../shared/components/week.css';
 
 /* ---------- Tokens ----------
-   Defaults, until main.js (and the inline script, before the first
-   paint) put on the theme and colours chosen (themes.js), as the --base-* greys, --edge, --text,
+   The default theme's (appearance.test.js compares them), until main.js
+   (and the inline script, before the first paint) put on the theme and colours chosen (themes.js), as the --base-* greys, --edge, --text,
    --body, --focus and --break. --mode is the colour of the timer
    pressed. A tinted background is 12% of it on the theme's ground,
    with the quiet text lifted toward the body's grey so it still
    reads at 4.5:1 on every theme's colours. */
 :root {
-  --focus: #b8b1ff;
-  --break: #a9c9a4;
+  --focus: #7aa2f7;
+  --break: #9ece6a;
   --mode: var(--focus);
   --accent: var(--focus);
-  --base-bg: #131418;
-  --base-line: #1c1c1c;
-  --base-rule: #2a2a2a;
-  --base-muted: #767676;
+  --base-bg: #1a1b26;
+  --base-line: #292e42;
+  --base-rule: #3b4261;
+  --base-muted: #7b82aa;
+  --face: #212433;
   --bg: var(--base-bg);
   --line: var(--base-line);
   --rule: var(--base-rule);

@@ -1,4 +1,4 @@
-import { MERGED, THEMES } from './themes.js'
+import { DEFAULT_THEME, MERGED, THEMES } from './themes.js'
 
 export function readSettings(key) {
   try {
@@ -32,7 +32,7 @@ export const wasMerged = theme => typeof theme === 'string' && Object.hasOwn(MER
 export function normalizeAppearance(saved) {
   const merged = wasMerged(saved?.theme)
   const asked = merged ? MERGED[saved.theme] : saved?.theme
-  const theme = typeof asked === 'string' && Object.hasOwn(THEMES, asked) ? asked : 'graphite'
+  const theme = typeof asked === 'string' && Object.hasOwn(THEMES, asked) ? asked : DEFAULT_THEME
   return {
     theme,
     accent: color(merged ? null : (saved?.accent ?? saved?.focusColor), THEMES[theme].focus),
@@ -67,91 +67,92 @@ function luminance(color) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-// Move low-contrast colours toward the palette's ink, in either direction.
-function readableColor(color, background, text) {
-  const ground = luminance(background) + 0.05
+const contrast = (a, b) => {
+  const [low, high] = [luminance(a) + 0.05, luminance(b) + 0.05].sort((x, y) => x - y)
+  return high / low
+}
+
+// Move a colour toward the palette's ink, in either direction, until it
+// reads at 4.5:1 on each ground. A ground can depend on the colour itself.
+function readable(color, grounds, text) {
   for (let step = 0; step < 20; step++) {
     const ink = step === 0 ? color : blend(text, color, step / 20)
-    const light = luminance(ink) + 0.05
-    if (Math.max(light, ground) / Math.min(light, ground) >= 4.5) return ink
+    if (grounds.every(ground => contrast(ink, typeof ground === 'function' ? ground(ink) : ground) >= 4.5)) return ink
   }
   return text
 }
 
+const mapValues = (record, change) => Object.fromEntries(Object.entries(record).map(([k, v]) => [k, change(v)]))
+const prefixed = (prefix, record) => Object.fromEntries(Object.entries(record).map(([k, v]) => [prefix + k, v]))
+
 export function themePaint(settings, page) {
   const theme = THEMES[settings.theme]
-  const scheme = theme.scheme ?? 'dark'
   const { accent } = settings
+  const light = theme.scheme === 'light'
+  const tinted = settings.background === 'tint'
   // The dial switches between Focus and Break without changing the saved
   // appearance. Its stylesheet tints these base colours with the active mode.
   if (page === 'pomodoro') {
     // Check both modes against the brighter (or darker) of the two tints.
-    function safe(value) {
-      for (let i = 0; i <= 20; i++) {
-        const ink = blend(theme.text, value, i / 20)
-        const grounds = [theme.bg]
-        if (settings.background === 'tint')
-          grounds.push(
-            ...[ink, theme.focus, theme.break, accent, settings.breakColor].map(c => blend(c, theme.bg, 0.12)),
-          )
-        if (grounds.every(bg => readableColor(ink, bg, theme.text) === ink)) return ink
-      }
-      return theme.text
-    }
+    const tints = [theme.focus, theme.break, accent, settings.breakColor].map(c => blend(c, theme.bg, 0.12))
+    const grounds = tinted ? [theme.bg, ...tints, ink => blend(ink, theme.bg, 0.12)] : [theme.bg]
     return {
-      '--scheme': scheme,
+      '--scheme': theme.scheme,
       '--base-bg': theme.bg,
       '--face': blend(theme.line, theme.bg, 0.45),
       '--base-line': theme.line,
       '--base-rule': theme.rule,
-      '--base-muted': theme.muted,
+      '--base-muted': readable(theme.muted, grounds, theme.text),
       '--edge': theme.edge,
       '--text': theme.text,
-      '--body': theme.body,
-      '--focus': safe(accent),
-      '--break': safe(settings.breakColor),
+      '--body': readable(theme.body, [theme.bg, theme.line], theme.text),
+      '--focus': readable(accent, grounds, theme.text),
+      '--break': readable(settings.breakColor, grounds, theme.text),
     }
   }
-  const tinted = settings.background === 'tint'
   const black = settings.theme === 'black' && !tinted
   const bg = tinted ? blend(accent, theme.bg, 0.12) : theme.bg
+  const deep = tinted ? blend(accent, theme.deep, 0.12) : theme.deep
   const line = tinted ? blend(accent, theme.line, 0.14) : theme.line
   const rule = tinted ? blend(accent, theme.rule, 0.16) : theme.rule
-  const muted = tinted ? blend(theme.body, theme.muted, 0.6) : theme.muted
-  const face = black ? '#0b0b0b' : blend(line, bg, scheme === 'light' ? 0.36 : 0.5)
+  const quiet = tinted ? blend(theme.body, theme.muted, 0.6) : theme.muted
+  const face = black ? '#0b0b0b' : blend(line, bg, light ? 0.36 : 0.5)
   const faceHover = black ? '#121212' : blend(line, bg, 0.82)
-  const text = readableColor(theme.text, faceHover, scheme === 'light' ? '#000000' : '#ffffff')
-  // Selection fills use the adjusted accent. Check ink against both the
-  // hover surface and that fill, including a second tint on tinted pages.
-  let active = readableColor(accent, faceHover, text)
-  let soft = blend(active, bg, 0.12)
-  for (let i = 1; i <= 20 && readableColor(active, soft, text) !== active; i++) {
-    active = readableColor(blend(text, accent, i / 20), faceHover, text)
-    soft = blend(active, bg, 0.12)
-  }
-  const onSurface = color => readableColor(readableColor(color, face, text), soft, text)
-  const legend = black ? '#7d7d7d' : blend(theme.body, muted, 0.52)
+  // A selection and a note are their own colour at 12% over the page. Check
+  // inks against that too, including a second tint on tinted pages.
+  const tint = ink => blend(ink, bg, 0.12)
+  const text = readable(theme.text, [faceHover, tint], light ? '#000000' : '#ffffff')
+  const active = readable(accent, [bg, deep, faceHover, tint], text)
+  const soft = tint(active)
+  const hue = mapValues(theme.hue, color => readable(color, [bg, deep, face, tint], text))
+  const notes = [hue.yellow, hue.green, hue.blue].map(tint)
+  const second = readable(accent === theme.second ? theme.focus : theme.second, [bg, face, deep], text)
+  const muted = readable(quiet, [bg, deep, face, soft], text)
 
   return {
-    '--scheme': scheme,
+    '--scheme': theme.scheme,
     '--bg': bg,
+    '--deep': deep,
     '--line': line,
     '--rule': blend(theme.text, rule, 0.055),
     '--edge': theme.edge,
     '--text': text,
     '--heading': black ? '#d4d4d4' : theme.text,
-    '--body': onSurface(theme.body),
-    '--muted': onSurface(muted),
+    '--body': readable(theme.body, [bg, deep, face, soft, ...notes], text),
+    '--muted': muted,
     '--accent': active,
+    '--second': second,
+    ...prefixed('--', hue),
     '--hover': black ? '#0f0f0f' : faceHover,
     '--face': face,
     '--face-hover': faceHover,
     '--face-line': black ? '#1e1e1e' : line,
     '--face-lip': black ? '#171717' : blend(line, bg, 0.76),
     '--icon': black ? '#8a8a8a' : blend(theme.body, muted, 0.24),
-    '--legend': readableColor(legend, faceHover, text),
-    '--code-bg': black ? '#0a0a0a' : face,
-    '--comment': black ? '#8f8f8f' : readableColor(legend, face, text),
-    '--literal': readableColor(theme.break, face, text),
+    '--legend': readable(black ? '#7d7d7d' : blend(theme.body, quiet, 0.52), [faceHover], text),
+    ...prefixed(
+      '--code-',
+      mapValues(theme.code, color => readable(color, [deep], text)),
+    ),
   }
 }

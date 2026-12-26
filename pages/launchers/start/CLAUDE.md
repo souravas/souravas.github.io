@@ -8,7 +8,7 @@
 - `data-alias` lists space-separated shortcuts. Use `data-search` with `%s` for queries like `y lofi` and `data-search-<alias>` for an override.
 - `data-also` lists extra URLs separated by spaces. Set `data-tabs` to their count plus one for the main link. CSS displays both legends with empty alt text.
 - [Vite](../../../build/routes.js) derives `data-opens` from linked openers' `ol.sites` for host matching. Its presence, even empty, marks an opener that must wait for activation. Count fixed destinations in group totals and use a plus for the unknown local list. [Downloads](../downloads/CLAUDE.md) stays browser-only.
-- [layout.js](layout.js) restores order before the prompt reads the links. `keypad` stores order by group title and key name, plus compact sizing and icon colours. Check saved orders when renaming.
+- [layout.js](layout.js) restores order before the prompt reads the links. `keypad` stores order by group title and key name, plus compact sizing and icon colours. Icons take their theme's colours through a hue class in the HTML, and Color icons turns them grey. Check saved orders when renaming.
 
 ## Prompt and navigation
 

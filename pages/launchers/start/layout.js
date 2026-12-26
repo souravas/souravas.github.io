@@ -12,48 +12,27 @@ panel.innerHTML = `<summary>Keypad layout</summary>
 document.querySelector('#settings .appearance').before(panel)
 
 for (const input of panel.querySelectorAll('input')) {
-  input.checked = prefs[input.name] === true
-  function apply() {
-    document.body.classList.toggle(input.name, input.checked)
+  // Icons have their theme's colours until turned off. The class turns them
+  // off, so the usual page needs no script to show them.
+  const color = input.name === 'brand'
+  function apply(saved) {
+    input.checked = color ? saved.brand !== false : saved[input.name] === true
+    document.body.classList.toggle(color ? 'plain-icons' : input.name, input.checked !== color)
   }
-  apply()
-  restorers.push(next => {
-    input.checked = next[input.name] === true
-    apply()
-  })
+  apply(prefs)
+  restorers.push(apply)
   input.onchange = () => {
-    apply()
-    saveSettings(key, { [input.name]: input.checked })
+    const change = { [input.name]: input.checked }
+    apply(change)
+    saveSettings(key, change)
   }
 }
 
-const colors = [
-  '#4388ff',
-  '#9887ff',
-  '#51beb2',
-  '#f37448',
-  '#b48afb',
-  '#3694ee',
-  '#ea9b44',
-  '#ef544f',
-  '#ff9255',
-  '#4e94fc',
-  '#23b49f',
-  '#ad65ff',
-  '#ff4343',
-  '#eb6257',
-  '#80b947',
-  '#5598f9',
-  '#ec9365',
-  '#76a3ed',
-]
-let index = 0
 for (const group of document.querySelectorAll('.group')) {
   const title = group.querySelector('h2').textContent
   const list = group.querySelector('ul')
   const items = [...list.children]
   const name = item => item.querySelector('.name').textContent.trim()
-  for (const item of items) item.style.setProperty('--brand', colors[index++])
   const original = items.slice()
   function restore(next) {
     const order = Array.isArray(next[title]) ? [...next[title]] : []

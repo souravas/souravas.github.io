@@ -1,4 +1,4 @@
-import { MERGED, THEMES } from './themes.js'
+import { DEFAULT_THEME, FAMILIES, MERGED, THEMES } from './themes.js'
 import {
   blend,
   normalizeAppearance,
@@ -9,19 +9,17 @@ import {
   wasMerged,
 } from './appearance.js'
 
-// Each radio shows a theme's background and two accents in its own colours.
-// System's shows the grounds of the two themes it goes between.
+// System is the default theme in dark mode and this one in light mode.
+const DAY = 'paper'
+
+// Each radio shows a theme's background and four of its colours. System's
+// shows the grounds of the two themes it goes between.
 function themeChoice(key) {
   const theme = THEMES[key]
   const label = document.createElement('label')
   label.className = 'theme'
   label.dataset.palette = key
-  if (theme)
-    for (const token of ['bg', 'rule', 'text', 'focus', 'break']) label.style.setProperty(`--t-${token}`, theme[token])
-  else {
-    label.style.setProperty('--t-focus', THEMES.graphite.bg)
-    label.style.setProperty('--t-break', THEMES.paper.bg)
-  }
+  if (theme) for (const token of ['bg', 'rule', 'text']) label.style.setProperty(`--t-${token}`, theme[token])
 
   const input = document.createElement('input')
   input.type = 'radio'
@@ -33,7 +31,12 @@ function themeChoice(key) {
   const dots = document.createElement('span')
   dots.className = 'theme-dots'
   dots.setAttribute('aria-hidden', 'true')
-  dots.append(document.createElement('i'), document.createElement('i'))
+  const { focus, second, hue } = theme ?? {}
+  for (const color of theme ? [focus, second, hue.yellow, hue.green] : [THEMES[DEFAULT_THEME].bg, THEMES[DAY].bg]) {
+    const dot = document.createElement('i')
+    dot.style.background = color
+    dots.append(dot)
+  }
   const title = document.createElement('span')
   title.className = 'theme-name'
   title.textContent = theme?.name ?? 'System'
@@ -60,6 +63,11 @@ function textSizeField() {
     <legend>Text size for learning pages</legend>
     <div class="settings-choices">${sizes.join('')}</div>
   </fieldset>`
+}
+
+function familyGroup(name, i) {
+  return `<section><h3 class="theme-family" id="family-${i}">${name}</h3>
+    <div class="themes" data-group="${name}" role="group" aria-labelledby="family-${i}"></div></section>`
 }
 
 export function initAppearance(fields) {
@@ -99,11 +107,8 @@ export function initAppearance(fields) {
     if (!controlsTheme) {
       fields.innerHTML = `<div class="themes" data-group="first" role="group" aria-label="Themes"></div>
         <button type="button" class="settings-chip" data-star></button>
-        <p class="settings-note" data-system>Paper in light mode, Graphite in dark mode.</p>
-        <p class="theme-scheme" id="dark-themes">Dark</p>
-        <div class="themes" data-group="dark" role="group" aria-labelledby="dark-themes"></div>
-        <p class="theme-scheme" id="light-themes">Light</p>
-        <div class="themes" data-group="light" role="group" aria-labelledby="light-themes"></div>
+        <p class="settings-note" data-system>${THEMES[DAY].name} in light mode, ${THEMES[DEFAULT_THEME].name} in dark mode.</p>
+        ${Object.keys(FAMILIES).map(familyGroup).join('')}
         ${reading ? textSizeField() : ''}
         <details class="palette-gallery"><summary>Accent and background</summary>
           ${accentField('accent', timer ? 'Focus' : 'Accent')}
@@ -161,14 +166,16 @@ export function initAppearance(fields) {
     star.textContent = favorites.includes(settings.theme) ? '★ Remove favorite' : '☆ Add favorite'
   }
 
-  // System, Graphite, Paper and the favorites come first, then the rest by
-  // scheme. A tile moves only when its place changes, so focus stays put.
+  // System, the default, the light theme System uses and the favorites come
+  // first, then the rest by family. A tile moves only when its place changes,
+  // so focus stays put.
   function arrange() {
-    const first = new Set(['system', 'graphite', 'paper', ...favorites])
-    const groups = { first: [...first], dark: [], light: [] }
-    for (const [key, theme] of Object.entries(THEMES)) if (!first.has(key)) groups[theme.scheme ?? 'dark'].push(key)
+    const first = ['system', ...new Set([DEFAULT_THEME, DAY, ...favorites])]
+    const groups = { first }
+    for (const [name, keys] of Object.entries(FAMILIES)) groups[name] = keys.filter(key => !first.includes(key))
     for (const [name, keys] of Object.entries(groups)) {
       const list = fields.querySelector(`[data-group="${name}"]`)
+      if (name !== 'first') list.parentElement.hidden = !keys.length
       keys.forEach((key, i) => {
         const tile = fields.querySelector(`[data-palette="${key}"]`)
         if (list.children[i] !== tile) list.insertBefore(tile, list.children[i] ?? null)
@@ -192,6 +199,21 @@ export function initAppearance(fields) {
     if (controlsTheme) showControls()
   }
 
+  const systemTheme = () => (media.matches ? DAY : DEFAULT_THEME)
+
+  // The colours chosen, as theme-head.js paints them before the next page.
+  function record() {
+    function colors(value) {
+      const { textSize: _textSize, ...choice } = value
+      return { ...choice, paint: themePaint(value, 'site'), timerPaint: themePaint(value, 'pomodoro') }
+    }
+    return {
+      ...colors(system ? normalizeAppearance() : settings),
+      system,
+      day: system ? colors(normalizeAppearance({ theme: DAY })) : null,
+    }
+  }
+
   function restore() {
     const override = readSettings(localKey)
     const global = readSettings(siteKey)
@@ -205,27 +227,25 @@ export function initAppearance(fields) {
           id => typeof id === 'string' && Object.hasOwn(THEMES, id),
         )
       : []
-    apply({ ...(system ? { theme: media.matches ? 'paper' : 'graphite' } : active), textSize: legacy.textSize })
-    // Save a merged theme's twin, so the next first paint has its colours.
-    if (!system && wasMerged(active.theme) && active !== legacy) persist()
+    apply({ ...(system ? { theme: systemTheme() } : active), textSize: legacy.textSize })
+    return active
   }
 
-  function persist() {
-    function record(value) {
-      const { textSize: _textSize, ...colors } = value
-      return { ...colors, paint: themePaint(value, 'site'), timerPaint: themePaint(value, 'pomodoro') }
-    }
-    const value = system ? normalizeAppearance() : settings
-    saveSettings(local ? localKey : siteKey, {
-      ...record(value),
-      system,
-      day: system ? record(normalizeAppearance({ theme: 'paper' })) : null,
-    })
+  const persist = () => saveSettings(local ? localKey : siteKey, record())
+
+  // A theme changed or merged since it was saved leaves its old colours in
+  // the record. Save the new ones, so the next first paint has them. Only on
+  // load: tabs on two versions of the site would answer each other forever.
+  function refresh(active) {
+    if (!active.theme) return
+    const now = record()
+    if (JSON.stringify(now.paint) === JSON.stringify(active.paint)) return
+    saveSettings(local ? localKey : readSettings(siteKey).theme ? siteKey : key, now)
   }
 
   function choose(theme) {
     system = theme === 'system'
-    if (system) apply({ theme: media.matches ? 'paper' : 'graphite', textSize: settings.textSize })
+    if (system) apply({ theme: systemTheme(), textSize: settings.textSize })
     else apply({ theme, background: settings.background, textSize: settings.textSize })
     persist()
   }
@@ -268,7 +288,7 @@ export function initAppearance(fields) {
     persist()
   })
 
-  restore()
+  refresh(restore())
   media.addEventListener('change', () => {
     if (system) restore()
   })

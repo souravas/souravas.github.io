@@ -9,20 +9,13 @@
 @import '../../../shared/appearance/appearance.css';
 
 /* ---------- Tokens ----------
-   A key's face, its edge, the lip along its bottom that makes it
-   read as a key, and its face under the pointer. --legend is the
-   grey of the tab counts printed on the keys (4.8:1 on the face).
-   The rest is the layout's (see it below): --key is a key's
-   height, the gaps are between keys, between the groups of a row
+   The layout's (see it below). The theme has a key's face, its edge, the
+   lip along its bottom that makes it read as a key, its face under the
+   pointer and --legend, the grey of the tab counts printed on it. --key is
+   a key's height, the gaps are between keys, between the groups of a row
    and between the rows, --cols is how many columns of keys the
    page has. Each group sets its own number of keys per row. */
 :root {
-  --face: #0b0b0b;
-  --face-hover: #121212;
-  --face-line: #1e1e1e;
-  --face-lip: #171717;
-  --icon: #8a8a8a;
-  --legend: #7d7d7d;
   --heading-height: 40px;
   --key: 84px;
   --key-gap: 8px;
@@ -307,7 +300,7 @@ svg {
   min-height: var(--heading-height);
   margin: 0;
   padding: 0 2px;
-  color: var(--heading);
+  color: var(--second);
   font-size: clamp(13px, calc(var(--key) * 0.115), 16px);
   line-height: 1.5;
   transition: color 0.12s ease;
@@ -408,7 +401,7 @@ svg {
 .icon {
   display: flex;
   flex-shrink: 0;
-  color: var(--icon);
+  color: var(--hue, var(--icon));
   transition: color 0.12s ease;
 }
 
@@ -583,8 +576,8 @@ svg {
 }
 
 /* ---------- Icon colours and compact keys ---------- */
-.brand .group .icon {
-  color: color-mix(in srgb, var(--brand) 82%, var(--text));
+.plain-icons .icon {
+  --hue: var(--icon);
 }
 
 .dense .links a {

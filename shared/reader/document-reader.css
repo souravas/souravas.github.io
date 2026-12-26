@@ -10,15 +10,12 @@
 @import './reader.css';
 
 /* ---------- Tokens ----------
-   The shared greys and accent, and the code's own colours: names
-   being defined take the near-white, keywords the accent and
-   literals a quiet green; comments stay readable (6.5:1 on black),
-   because they carry the reason for each step. */
+   Code sits on the theme's darker ground, in its own code colours
+   (themes.js). Comments stay readable, because they carry the reason for
+   each step. */
 :root {
-  --code-bg: #0a0a0a;
+  --code-bg: var(--deep);
   --code: var(--heading);
-  --comment: #8f8f8f;
-  --literal: #a9c9a4;
   --rail: 240px;
 
   /* A jump lands clear of the controls along the foot of the window. */
@@ -162,6 +159,7 @@ h6 {
 
 .doc > h2 {
   margin: 0 0 14px;
+  color: var(--accent);
   font-size: 30px;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -189,6 +187,7 @@ h6 {
 .sec > h3,
 .doc > h3 {
   margin: 0 0 14px;
+  color: var(--second);
   font-size: 21px;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -362,6 +361,36 @@ pre,
   }
 }
 
+/* ---------- Quotes and notes ----------
+   A book's two kinds of note each have a colour, so what the book says and
+   what was added to it are told apart at a glance. */
+.page blockquote {
+  --hue: var(--accent);
+
+  max-width: 68ch;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-inline-start: 3px solid var(--hue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: color-mix(in srgb, var(--hue) 9%, var(--bg));
+}
+
+.page .fact-check {
+  --hue: var(--yellow);
+}
+
+.page .later-research {
+  --hue: var(--blue);
+}
+
+.page :is(.fact-check, .later-research) strong:first-child {
+  color: var(--hue);
+}
+
+.page blockquote > :last-child {
+  margin-bottom: 0;
+}
+
 /* ---------- Code ----------
    On a phone, a band from edge to edge. Wider, a box in the column,
    wide enough that the longest line never wraps. */
@@ -388,22 +417,36 @@ pre:focus-visible {
 }
 
 .c {
-  color: var(--comment);
+  color: var(--code-comment);
   font-style: italic;
 }
 
 .k {
-  color: var(--accent);
-  font-weight: 650;
-}
-
-.s,
-.n {
-  color: var(--literal);
+  color: var(--code-keyword);
 }
 
 .f {
-  color: color-mix(in srgb, var(--literal) 45%, var(--text));
+  color: var(--code-function);
+}
+
+.y {
+  color: var(--code-type);
+}
+
+.v {
+  color: var(--code-param);
+}
+
+.s {
+  color: var(--code-string);
+}
+
+.n {
+  color: var(--code-number);
+}
+
+.o {
+  color: var(--code-operator);
 }
 
 .c a {
@@ -757,18 +800,18 @@ pre:focus-visible {
   .jump {
     position: sticky;
     inset: auto;
-    top: calc(var(--bar) + 1px);
+    top: calc(var(--bar) + 25px);
     display: block;
     width: auto;
     height: auto;
-    margin: 0;
-    padding: 40px 12px 40px 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
+    margin: 24px 0;
+    padding: 14px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    background: var(--deep);
     scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
-    max-height: calc(100dvh - var(--bar) - 1px);
+    scrollbar-color: var(--rule) transparent;
+    max-height: calc(100dvh - var(--bar) - 49px);
   }
 
   .jump-head,
@@ -954,7 +997,7 @@ body:has(.find[open]) {
 .hit-path {
   display: block;
   margin-top: 2px;
-  color: var(--comment);
+  color: var(--code-comment);
   font-size: 13px;
   line-height: 1.35;
 }
@@ -1000,26 +1043,6 @@ mark {
    Black on white, the whole of it, without the bar, the sheet or the
    footer. */
 @media print {
-  :root {
-    /* The screen theme sets these properties directly on the root. */
-    --bg: #fff !important;
-    --face: #fff !important;
-    --soft: #fff !important;
-    --line: #ddd !important;
-    --rule: #bbb !important;
-    --text: #000 !important;
-    --heading: #000 !important;
-    --body: #222 !important;
-    --muted: #555 !important;
-    --accent: #3b2fb5 !important;
-    --code-bg: #fff !important;
-    --code: #000;
-    --comment: #555 !important;
-    --literal: #1d6b2a !important;
-
-    color-scheme: light;
-  }
-
   .page-nav,
   .bar,
   .jump,
@@ -1128,7 +1151,7 @@ mark {
     gap: 4px;
     padding: 5px 5px max(5px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--rule);
-    background: var(--bg);
+    background: var(--deep);
     transition: opacity 0.15s;
   }
 
@@ -1321,10 +1344,6 @@ mark {
 
   .py .l:hover {
     background-color: color-mix(in srgb, var(--accent) 7%, transparent);
-  }
-
-  .py .n {
-    color: color-mix(in srgb, var(--accent) 72%, var(--text));
   }
 
   .read-options select {
