@@ -306,6 +306,7 @@ async function stability(browser, origin) {
     '/books/#psychology',
     '/books/?q=sleep',
     '/books/atomic-habits/',
+    '/quotes/',
     '/quotes/#browse',
     '/cloud/',
     '/hope/',
@@ -337,9 +338,13 @@ async function stability(browser, origin) {
   await open(page, '/quotes/')
   const bottom = await page.evaluate(() => {
     document.documentElement.style.setProperty('--text-size', '1.3')
-    const { quotes, paint } = window.quotes
-    const longest = quotes.reduce((best, [words], i) => (words.length > quotes[best][0].length ? i : best), 0)
-    paint(longest, false)
+    const { quotes, pool, ofDay, paint, day } = window.quotes
+    const days = quotes.map((_, i) => day - i)
+    const length = day => quotes[ofDay(pool(-1), day)][0].length
+    paint(
+      -1,
+      days.reduce((longest, day) => (length(day) > length(longest) ? day : longest)),
+    )
     return document.querySelector('#another').getBoundingClientRect().bottom
   })
   assert.ok(bottom > 0 && bottom <= phone.height, 'Quote actions must remain on screen with large text')

@@ -1,93 +1,231 @@
 @import '../../../shared/components/app-frame.css';
 
 /* ---------- Page ----------
-   One column, and the words in it grow with the Learn pages' text size. */
-h1,
-.stage,
-.controls,
-#browse {
-  max-width: var(--column);
-  margin-inline: auto;
+   The words grow with the Learn pages' text size, and the controls stay
+   as they are. The day's quote and the list under it share two columns,
+   the dates in the first. */
+.page {
+  --dates: 13rem;
+  --gap: 2rem;
 }
 
-.stage > *,
+.stage,
+#days,
 #directory,
 #results {
   zoom: var(--text-size);
 }
 
-/* ---------- The quote ----------
-   Tall enough for all but the longest quotes, so Another stays put
-   from one quote to the next; the words sit in its middle. */
-.stage {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: clamp(17rem, 40svh, 26rem);
-  margin-block: 0;
-  padding-block: 2rem;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.stage-meta {
-  min-height: 16px;
-  margin: 0 0 1.25rem;
-  color: var(--accent);
-  font: 520 14px var(--font-sans);
-  letter-spacing: 0.02em;
-}
-
-.stage blockquote {
-  margin: 0;
-}
-
-.stage-text {
-  margin: 0;
-  color: var(--text);
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-  font: 400 clamp(1.95rem, 4vw, 3.2rem) / 1.13 var(--font-title);
-  overflow-wrap: anywhere;
-}
-
-.stage-text::before,
-.stage-text::after {
-  color: var(--accent);
-}
-
-.stage-text::before {
-  content: '“' / '';
-}
-
-.stage-text::after {
-  content: '”' / '';
-}
-
-.stage-who {
-  margin-top: 1.25rem;
-  color: var(--body);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.stage-who::before {
-  content: '— ';
-  color: var(--muted);
-}
-
-/* ---------- Controls ---------- */
-.controls {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  background: var(--bg);
+.title-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-block: 1rem max(1rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+  gap: 0.75rem 1.5rem;
+  margin-block: clamp(1.25rem, 3vw, 2rem);
+}
+
+.title-bar h1 {
+  margin: 0;
+}
+
+.quote-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.quote-tabs a {
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  color: var(--body);
+  font-weight: 540;
+  text-decoration: none;
+}
+
+.quote-tabs [aria-current] {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+#quote-status:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: start;
+}
+
+/* ---------- The day ----------
+   Tall enough for most quotes, and for Back to today under the date, so
+   the buttons stay put from one day to the next. */
+.stage {
+  display: grid;
+  grid-template-columns: var(--dates) minmax(0, 1fr);
+  gap: 0 var(--gap);
+  margin: 0;
+  padding-top: clamp(0.5rem, 3svh, 2rem);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.date time {
+  display: block;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.date b {
+  display: block;
+  margin: -0.13em 0 0.02em -0.03em;
+  color: var(--accent);
+  font: 400 8.5rem/0.9 var(--font-title);
+  letter-spacing: -0.05em;
+}
+
+.date span span {
+  display: block;
+}
+
+#today {
+  margin-top: 0.75rem;
+}
+
+.said {
+  min-height: 13.25rem;
+}
+
+.stage blockquote,
+.stage blockquote p {
+  margin: 0;
+}
+
+#quote-text {
+  color: var(--text);
+  font: 400 calc(clamp(2rem, 1.3rem + 2.2vw, 3.3rem) * var(--fit, 1)) / 1.08 var(--font-title);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* today.js counts the quote's length in six steps. */
+[data-fit='1'] {
+  --fit: 1.7;
+}
+
+[data-fit='2'] {
+  --fit: 1.35;
+}
+
+[data-fit='3'] {
+  --fit: 1.1;
+}
+
+[data-fit='4'] {
+  --fit: 0.92;
+}
+
+[data-fit='5'] {
+  --fit: 0.8;
+}
+
+[data-fit='6'] {
+  --fit: 0.72;
+}
+
+.stage figcaption {
+  margin-top: 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* Beside a name in the text's own colour, a link needs more than its own. */
+.stage a,
+#results .text-button,
+#find-quotes {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Its buttons ----------
+   Under the quote, and at the foot of the window when a long quote on a
+   phone would push them off it. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  padding-inline-start: calc((var(--dates) + var(--gap)) * var(--text-size));
+  background: var(--bg);
+}
+
+.actions > .tool {
+  min-width: 44px;
+}
+
+#save {
+  min-width: 5.25rem;
+}
+
+#more-actions {
+  anchor-name: --more-actions;
+}
+
+#more-options {
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  background: var(--face);
+  box-shadow: 0 8px 30px #0003;
+}
+
+#more-options:popover-open {
+  display: grid;
+  gap: 4px;
+}
+
+#more-options .tool {
+  justify-content: start;
+  min-width: 144px;
+  border: 0;
+}
+
+@supports (position-anchor: --more-actions) {
+  #more-options {
+    position-anchor: --more-actions;
+    inset: auto anchor(right) calc(anchor(top) + 6px) auto;
+    margin: 0;
+    position-try-fallbacks: flip-block;
+  }
+}
+
+/* ---------- The days before ---------- */
+.days-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(1rem, 4svh, 2.5rem);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.days-head h2,
+#browse-title {
+  margin: 0;
+  color: var(--second);
+  font-size: 1.25rem;
+  font-weight: 550;
+  line-height: 1.3;
 }
 
 .pick {
@@ -95,13 +233,10 @@ h1,
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-width: 0;
-  flex: 1 1 14rem;
-  max-width: 25rem;
 }
 
 .pick label {
-  color: var(--body);
+  flex: none;
   font: 520 14px/1 var(--font-sans);
 }
 
@@ -119,9 +254,9 @@ h1,
 }
 
 select {
+  width: 16rem;
   min-width: 0;
-  width: 100%;
-  min-height: 2.75rem;
+  min-height: var(--control);
   padding: 0 2.25rem 0 0.75rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -131,79 +266,134 @@ select {
   font-size: 0.9375rem;
   text-overflow: ellipsis;
   appearance: none;
-  cursor: pointer;
 }
 
-.actions {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
+#days,
+#results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* On a phone the picker takes the row, and the two buttons share the
-   next one, Another under the right thumb. */
-@media (width < 32rem) {
-  .actions {
-    flex: 1 1 100%;
+#days button {
+  display: grid;
+  grid-template-columns: var(--dates) minmax(0, 1fr) minmax(0, 15rem);
+  align-items: baseline;
+  gap: 0 var(--gap);
+  width: 100%;
+  padding: 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--body);
+  font: 0.9375rem/1.5 var(--font-sans);
+  text-align: start;
+}
+
+#days time {
+  color: var(--muted);
+}
+
+#days b {
+  margin-inline: 0.2rem 0.1rem;
+  color: var(--text);
+  font: 400 1.6rem/1 var(--font-title);
+}
+
+#days .words {
+  color: var(--text);
+  font: 400 1.45rem/1.25 var(--font-title);
+  text-wrap: pretty;
+}
+
+#days .by {
+  text-align: end;
+}
+
+#earlier {
+  min-height: 44px;
+  margin-top: 0.75rem;
+}
+
+@media (width < 60rem) {
+  #days button {
+    grid-template-columns: var(--dates) minmax(0, 1fr);
+    row-gap: 0.2rem;
   }
 
-  .actions .action {
+  #days .by {
+    grid-column: 2;
+    text-align: start;
+  }
+}
+
+@media (width < 47.5rem) {
+  .page {
+    --dates: 4.25rem;
+    --gap: 0.75rem;
+  }
+
+  .title-bar {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-top: 0;
+  }
+
+  .date,
+  .date time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .date b {
+    margin: 0;
+    font-size: 5rem;
+  }
+
+  #today {
+    margin: 0 0 0 auto;
+  }
+
+  .said {
+    min-height: 11.5rem;
+  }
+
+  .actions {
+    padding-inline-start: 0;
+  }
+
+  .pick,
+  select {
+    width: 100%;
+  }
+}
+
+/* The buttons share the row on a phone, Another day the widest. */
+@media (width < 30rem) {
+  .actions {
+    gap: 6px;
+  }
+
+  .actions > .tool {
+    padding-inline: 0.5rem;
+  }
+
+  #another {
     flex: 1;
   }
 }
 
-.action {
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: none;
-  color: var(--body);
-  cursor: pointer;
-  font: 550 15px var(--font-sans);
-}
-
-.action-main {
-  border-color: var(--accent);
-  color: var(--bg);
-  background: var(--accent);
-}
-
-.action:disabled {
-  border-color: var(--line);
-  color: var(--muted);
-  cursor: default;
-}
-
-select:focus-visible,
-.action:focus-visible,
-#browse :is(input, button):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  select:hover {
-    border-color: var(--edge);
-  }
-
-  .action:not(:disabled):hover {
-    border-color: var(--edge);
-    color: var(--text);
-  }
-
-  .action-main:not(:disabled):hover {
-    border-color: var(--accent);
-    color: var(--bg);
-    filter: brightness(0.93);
-  }
-}
-
-/* ---------- Browse ---------- */
+/* ---------- Explore and Favorites ---------- */
 #browse {
   /* Keep the search field in place even with only one match. */
   min-height: 100svh;
-  border-top: 1px solid var(--rule);
 }
 
 /* Opened at Explore, the page never shows Today first. */
@@ -222,48 +412,8 @@ select:focus-visible,
   position: sticky;
   top: 0;
   z-index: 1;
+  padding-block: 0.5rem 0.75rem;
   background: var(--bg);
-  padding-block: 1.25rem 0.875rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.browse-head .title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1rem;
-  margin-bottom: 0.75rem;
-}
-
-#browse-title {
-  margin: 0;
-  color: var(--second);
-  font-size: 1.25rem;
-  font-weight: 550;
-  outline: none;
-}
-
-#categories,
-#clear {
-  border: none;
-  padding: 0.375rem 0;
-  background: none;
-  color: var(--accent);
-  cursor: pointer;
-  text-decoration: none;
-  font: 500 0.9375rem/1.4 var(--font-sans);
-}
-
-#count,
-#position,
-.categories span {
-  color: var(--body);
-  font: 500 0.8125rem/1.5 var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-
-#count {
-  margin-inline-start: auto;
 }
 
 .search {
@@ -275,9 +425,9 @@ select:focus-visible,
   position: absolute;
   top: 50%;
   left: 0.875rem;
-  transform: translateY(-50%);
   width: 1.125rem;
   color: var(--body);
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
@@ -287,260 +437,170 @@ select:focus-visible,
   padding: 0.625rem 0.75rem 0.625rem 2.625rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--hover);
-  font: inherit;
+  background: var(--face);
   color: var(--text);
+  font: inherit;
 }
 
 .search input::placeholder {
   color: var(--body);
 }
 
-#directory h3 {
-  color: var(--accent);
-  font: 600 16px var(--font-sans);
-  margin: 20px 0 10px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 2rem;
-}
-
-#directory .categories {
-  background: var(--face);
-  border-radius: 12px;
-  padding: 4px 14px;
-}
-
-.categories button {
+.title-row {
   display: flex;
-  scroll-margin-top: 10rem;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0.5rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  color: var(--heading);
-  text-align: start;
-  font: inherit;
-  cursor: pointer;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: 1rem;
 }
 
-.categories span {
+/* The groups under it need no title of their own on screen. */
+.browsing .title-row {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+
+#browse-title {
+  outline: none;
+}
+
+#count,
+#position {
+  font: 500 0.875rem/1.5 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+#count {
   margin-inline-start: auto;
 }
 
-.categories button::after {
-  content: '';
-  width: 0.375rem;
-  height: 0.375rem;
-  border-top: 1px solid var(--muted);
-  border-right: 1px solid var(--muted);
-  margin-right: 0.25rem;
-  transform: rotate(45deg);
+/* Every category, on one screen where three columns fit. */
+#directory:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem 3rem;
+  margin-top: 0.5rem;
 }
 
-#results {
+#directory h3 {
   margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--hue);
+  font: 600 1rem/1.5 var(--font-sans);
+}
+
+#directory button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2rem;
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+}
+
+#directory span {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  #directory button {
+    min-height: 44px;
+  }
+}
+
+/* A quote, who said it, and what to do with it beside them. */
+#results {
+  border-top: 1px solid var(--rule);
 }
 
 #results li {
-  padding: 1.6rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.15rem;
   border-bottom: 1px solid var(--line);
 }
 
 #results blockquote {
   margin: 0;
   color: var(--text);
-  font: 400 clamp(1.4rem, 3vw, 1.8rem) / 1.3 var(--font-title);
+  font: 400 clamp(1.4rem, 3vw, 1.65rem) / 1.25 var(--font-title);
   text-wrap: pretty;
 }
 
 #results p {
-  margin: 0.5rem 0 0;
-  color: var(--body);
+  grid-column: 1;
+  margin: 0;
   font-size: 0.9375rem;
   line-height: 1.5;
 }
 
-#results span {
+.quote-actions {
+  display: flex;
+  grid-area: 1 / 2 / 3;
+  align-self: start;
+}
+
+.quote-actions button {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
   color: var(--muted);
+  font: 520 0.875rem/1 var(--font-sans);
+}
+
+.quote-actions .star {
+  font-size: 1.125rem;
+}
+
+.quote-actions [aria-pressed='true'] {
+  color: var(--yellow);
+}
+
+@media (pointer: coarse) {
+  .quote-actions button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (width < 47.5rem) {
+  #results blockquote {
+    grid-column: 1 / -1;
+  }
+
+  #results p {
+    align-self: center;
+  }
+
+  .quote-actions {
+    grid-area: 2 / 2;
+    margin-inline-end: -0.5rem;
+  }
 }
 
 #pages:not([hidden]) {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
   margin-top: 1rem;
-}
-
-@media (width < 36rem) {
-  .categories {
-    grid-template-columns: 1fr;
-  }
-
-  #pages .action {
-    padding-inline: 0.5rem;
-  }
-}
-
-@media (hover: hover) {
-  .categories button:hover {
-    background: var(--hover);
-    color: var(--accent);
-  }
-
-  #categories:hover,
-  #clear:hover {
-    text-decoration: underline;
-  }
-}
-
-/* ---------- Tabs, saving and sharing ---------- */
-.quote-tabs,
-.quote-actions {
-  display: flex;
-  gap: 8px;
-  max-width: var(--column);
-  margin: 0 auto;
-  flex-wrap: wrap;
-}
-
-.quote-tabs a {
-  color: var(--body);
-  text-decoration: none;
-  padding: 11px 14px;
-  border-radius: 10px;
-  font-weight: 540;
-}
-
-.quote-tabs [aria-current] {
-  color: var(--accent);
-  background: var(--soft);
-}
-
-.quote-actions {
-  margin-top: 10px;
-}
-
-#quote-status {
-  max-width: var(--column);
-  margin: 10px auto;
-}
-
-#results .quote-actions button {
-  font-size: 13px;
-}
-
-/* ---------- Fullscreen ---------- */
-.display-mode {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  padding: 60px 7vw;
-  background: var(--bg);
-  overflow: auto;
-}
-
-.display-mode .stage {
-  min-height: calc(100dvh - 120px);
-  max-width: 56rem;
-}
-
-.display-mode .stage-text {
-  font-size: clamp(2rem, 5vw, 4.75rem);
-}
-
-.display-mode :is(.controls, #quote-actions) {
-  display: none;
-}
-
-#exit-display {
-  position: fixed;
-  right: 16px;
-  top: 12px;
-}
-
-body:has(.display-mode) {
-  overflow: hidden;
-}
-
-@media (max-width: 370px) {
-  .quote-tabs a {
-    padding-inline: 9px;
-  }
-
-  .quote-actions .tool {
-    padding-inline: 8px;
-  }
-}
-
-#quote-actions .quote-actions {
-  margin: 0;
-}
-
-#quote-actions .tool,
-#more-actions {
-  min-height: 44px;
-  min-width: 44px;
-}
-
-#more-actions {
-  anchor-name: --more-actions;
-}
-
-#more-options {
-  background: var(--face);
-  border: 1px solid var(--rule);
-  border-radius: var(--panel-radius);
-  padding: 6px;
-  box-shadow: 0 8px 30px #0003;
-}
-
-#more-options:popover-open {
-  display: grid;
-  gap: 4px;
-}
-
-#more-options .tool {
-  justify-content: start;
-  border: 0;
-  min-width: 144px;
-}
-
-@supports (position-anchor: --more-actions) {
-  #more-options {
-    position-anchor: --more-actions;
-    inset: auto anchor(right) calc(anchor(top) + 6px) auto;
-    margin: 0;
-    position-try-fallbacks: flip-block;
-  }
-}
-
-#today {
-  margin: 0 auto;
-}
-
-.display-mode #today {
-  display: none;
-}
-
-.source-link,
-#find-quotes {
-  color: var(--accent);
-  font: inherit;
-  padding: 0;
-  border: none;
-  background: none;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 #empty {
@@ -550,16 +610,72 @@ body:has(.display-mode) {
   line-height: 1.65;
 }
 
-@media (max-width: 510px) {
-  #quote-actions {
-    flex: 1;
+@media (hover: hover) {
+  .quote-tabs a:hover,
+  .quote-actions button:hover {
+    color: var(--text);
   }
 
-  #quote-actions .tool {
-    width: 100%;
+  .quote-tabs [aria-current]:hover,
+  #days button:hover .words,
+  #directory button:hover {
+    color: var(--accent);
   }
 
-  #another {
-    padding-inline: 6px;
+  .quote-actions .star:hover {
+    color: var(--yellow);
   }
+
+  select:hover {
+    border-color: var(--edge);
+  }
+
+  .stage a:hover,
+  #results .text-button:hover,
+  .text-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- Fullscreen ----------
+   The quote alone. */
+.display-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  padding: 60px 7vw;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.display-mode > :not(.stage, #exit-display),
+.display-mode .date {
+  display: none;
+}
+
+.display-mode .stage {
+  grid-template-columns: minmax(0, 56rem);
+  align-content: center;
+  justify-content: center;
+  min-height: calc((100dvh - 120px) / var(--text-size));
+  padding: 0;
+}
+
+.display-mode .said {
+  min-height: 0;
+}
+
+.display-mode #quote-text {
+  font-size: calc(clamp(2rem, 5vw, 4.75rem) * var(--fit));
+}
+
+#exit-display {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+}
+
+body:has(.display-mode) {
+  overflow: hidden;
 }

@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { createSearch, directory } from './browse.js'
+import { createSearch, directory, hues } from './browse.js'
 import { renderQuotes } from './render.js'
 
 test('each section is listed once and opens all its quotes in note order', () => {
   const { sections, quotes } = renderQuotes(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
   const groups = directory(sections)
   assert.ok(!groups.some(([title]) => title === 'More categories'))
+  assert.deepEqual(
+    groups.map(([title]) => title),
+    Object.keys(hues),
+  )
   const names = groups.flatMap(([, names]) => names)
   assert.deepEqual(names.toSorted(), sections.toSorted())
   const find = createSearch(sections, quotes)

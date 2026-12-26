@@ -38,6 +38,16 @@ const groups = {
   ],
 }
 
+// Each group's colour in the directory, from the hue classes in base.css.
+export const hues = {
+  'Habits & growth': 'green',
+  'Courage & resilience': 'orange',
+  'Everyday life': 'cyan',
+  'Words & philosophy': 'purple',
+  'Books & screen': 'pink',
+  'People & places': 'yellow',
+}
+
 export function directory(sections) {
   const remaining = new Set(sections)
   const entries = Object.entries(groups).map(([title, names]) => [title, names.filter(name => remaining.delete(name))])

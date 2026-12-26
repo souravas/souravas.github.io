@@ -1,29 +1,34 @@
-// /quotes: the controls around the day's quote, which today.js (inlined
-// in the page by the quotes-note plugin) has already put on the stage,
-// and which hands over the collection and its helpers as self.quotes.
+// /quotes: the controls around the day's quote and the days before it,
+// which today.js (inlined in the page by the quotes-note plugin) has
+// already put on the page, and which hands over the collection and its
+// helpers as self.quotes.
 //
-// Another, Space or → shows a quote picked at random from the pool, the
-// section chosen in the picker or every quote; on a touch screen a tap
-// on the quote does too. ← steps back through the quotes this visit has
-// shown. The keys act only while the stage is in view, so they scroll
-// the list below as usual. Today brings back the day's quote of the
-// pool. Choosing a section shows its quote of the day, and the choice is
-// saved under "quotes" (by name, so it survives a reordered note) for
-// the next visit. A day's quote still on screen at midnight gives way to
-// the next day's. The searchable directory below has its own selection.
+// Every date has its quote, so Another day, Space or → opens a past date
+// picked at random, from as many days as the pool has quotes: the section
+// chosen in the picker or the whole collection. On a touch screen a tap
+// on the quote does too. ← steps back through the days this visit has
+// opened. The keys act only while the stage is in view, so they scroll
+// the list below as usual. A day in the list opens it, and Back to today
+// or the Today tab returns. The section is saved under "quotes" (by name,
+// so it survives a reordered note) for the next visit. A day still on
+// screen as today at midnight gives way to the next. Explore has its own
+// selection.
 import '../../../shared/appearance/theme-dialog.js'
 import { readJSON, writeJSON } from '../../../shared/components/storage.js'
 import { registerOffline } from '../../../shared/components/offline.js'
-import { directory, createSearch } from './browse.js'
+import { createSearch, directory, hues } from './browse.js'
 
 const { sections, quotes, dayOf, pool, ofDay, paint } = self.quotes
-const stage = document.getElementById('stage')
-const select = document.getElementById('section')
-const todayButton = document.getElementById('today')
-const anotherButton = document.getElementById('another')
+const find = id => document.getElementById(id)
+const daily = find('daily')
+const stage = find('stage')
+const select = find('section')
+const todayButton = find('today')
+const anotherButton = find('another')
+const exit = find('exit-display')
+const status = find('quote-status')
 
-const daily = document.getElementById('daily')
-const exit = document.getElementById('exit-display')
+// ---------- Favorites ----------
 function savedFavorites() {
   const list = readJSON('favorite-quotes')
   return new Set(Array.isArray(list) ? list : [])
@@ -32,125 +37,115 @@ let favorites = savedFavorites()
 let temporary = false
 const favoriteView = () => location.hash === '#favorites'
 
-function actions([words, by], featured = false) {
-  const row = document.createElement('div')
-  row.className = 'quote-actions'
-  const text = words + ' — ' + by
-  function action(name, handle) {
-    const button = document.createElement('button')
-    button.className = 'tool'
-    button.textContent = name
-    button.onclick = handle
-    row.append(button)
-    return button
-  }
-  const saved = favorites.has(words)
-  const star = action(saved ? '★ Saved' : '☆ Save', () => {
-    if (!temporary) favorites = savedFavorites()
-    if (saved) favorites.delete(words)
-    else favorites.add(words)
-    temporary = !writeJSON('favorite-quotes', [...favorites])
-    if (temporary) {
-      document.getElementById('quote-status').textContent = 'Favorites are available for this visit only.'
-    }
-    if (favoriteView()) {
-      const index = [...results.children].indexOf(row.closest('li'))
-      refresh(true)
-      ;(
-        results.children[index]?.querySelector('button') ??
-        results.lastElementChild?.querySelector('button') ??
-        title
-      ).focus()
-    } else {
-      const replacement = actions([words, by], featured)
-      row.replaceWith(replacement)
-      replacement.firstElementChild.focus({ preventScroll: true })
-    }
-  })
-  star.setAttribute('aria-pressed', String(saved))
-  const copy = action('Copy', async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      copy.textContent = 'Copied'
-    } catch {
-      copy.textContent = 'Copy failed'
-    }
-    setTimeout(() => (copy.textContent = 'Copy'), 1600)
-  })
-  if (navigator.share)
-    action('Share', async () => {
-      try {
-        await navigator.share({ text })
-      } catch {}
-    })
-  if (featured)
-    action('Fullscreen', async () => {
-      document.getElementById('more-options').hidePopover()
-      daily.classList.add('display-mode')
-      exit.hidden = false
-      try {
-        await daily.requestFullscreen()
-      } catch {}
-      exit.focus()
-    })
-  if (featured) {
-    const extra = document.getElementById('more-options')
-    extra.replaceChildren(...Array.from(row.children).slice(1))
-  }
-  return row
+function toggleFavorite([words]) {
+  if (!temporary) favorites = savedFavorites()
+  if (!favorites.delete(words)) favorites.add(words)
+  temporary = !writeJSON('favorite-quotes', [...favorites])
+  if (temporary) status.textContent = 'Favorites are available for this visit only.'
 }
-function collapse() {
-  daily.classList.remove('display-mode')
-  exit.hidden = true
-  if (document.fullscreenElement === daily) document.exitFullscreen()
-}
-exit.onclick = collapse
-document.addEventListener('fullscreenchange', () => {
-  if (!document.fullscreenElement) collapse()
-})
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') collapse()
-})
 
+// ---------- Copy and Share ----------
+const spoken = ([words, by]) => words + ' — ' + by
+
+async function copy(button, quote) {
+  try {
+    await navigator.clipboard.writeText(spoken(quote))
+    button.textContent = 'Copied'
+  } catch {
+    button.textContent = 'Copy failed'
+  }
+  setTimeout(() => (button.textContent = 'Copy'), 1600)
+}
+
+async function share(quote) {
+  try {
+    await navigator.share({ text: spoken(quote) })
+  } catch {}
+}
+
+// ---------- The day ----------
+const WEEK = 7
 let section = self.quotes.section
-let day = self.quotes.day
-// The quotes this visit has shown, and which of them is on the stage.
-let trail = [self.quotes.shown]
+let today = self.quotes.day
+// The days this visit has opened, and which of them is on the stage.
+let trail = [today]
 let at = 0
+let before = WEEK
 
-const todays = () => ofDay(pool(section), day)
+const shown = () => quotes[ofDay(pool(section), trail[at])]
+
+function showSaved() {
+  const saved = favorites.has(shown()[0])
+  find('save').textContent = saved ? '★ Saved' : '☆ Save'
+  find('save').setAttribute('aria-pressed', String(saved))
+}
 
 function show() {
-  const today = trail[at] === todays()
-  paint(trail[at], today)
+  paint(section, trail[at], before)
+  showSaved()
   if (daily.classList.contains('display-mode')) daily.scrollTop = 0
-  document.getElementById('quote-actions').replaceChildren(actions(quotes[trail[at]], true))
-  todayButton.hidden = today
+  todayButton.hidden = trail[at] === today
   anotherButton.disabled = pool(section).length < 2
 }
 
-function go(index) {
-  trail = [...trail.slice(0, at + 1), index]
+function go(day) {
+  trail = [...trail.slice(0, at + 1), day]
   at = trail.length - 1
+  before = WEEK
   show()
 }
 
-function another() {
-  const others = pool(section).filter(index => index !== trail[at])
-  if (others.length) go(others[Math.floor(Math.random() * others.length)])
+function start() {
+  trail = [today]
+  at = 0
+  before = WEEK
+  show()
 }
 
-function back() {
+// Counted back from today, the pool's quotes fill its last n days, once
+// each. Any of them but the one on the stage.
+function another() {
+  const n = pool(section).length
+  if (n < 2) return
+  const current = (((today - trail[at]) % n) + n) % n
+  go(today - ((current + 1 + Math.floor(Math.random() * (n - 1))) % n))
+}
+
+function stepBack() {
   if (at === 0) return
   at--
+  before = WEEK
   show()
 }
 
 anotherButton.addEventListener('click', another)
 todayButton.addEventListener('click', () => {
-  go(todays())
+  go(today)
   anotherButton.focus({ preventScroll: true })
 })
+document.querySelector('.quote-tabs [href="#daily"]').addEventListener('click', () => {
+  if (trail[at] !== today) go(today)
+})
+find('days').addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  go(Number(button.dataset.day))
+  anotherButton.focus({ preventScroll: true })
+  scrollTo(0, 0)
+})
+find('earlier').addEventListener('click', () => {
+  const first = before
+  before += WEEK
+  show()
+  find('days').children[first]?.querySelector('button').focus({ preventScroll: true })
+})
+find('save').addEventListener('click', () => {
+  toggleFavorite(shown())
+  showSaved()
+})
+find('copy').addEventListener('click', event => copy(event.currentTarget, shown()))
+find('share').hidden = !navigator.share
+find('share').addEventListener('click', () => share(shown()))
 
 select.addEventListener('change', () => {
   section = select.value === '' ? -1 : Number(select.value)
@@ -160,12 +155,32 @@ select.addEventListener('change', () => {
   } catch {
     // The section still holds for this visit.
   }
-  trail = [todays()]
-  at = 0
-  show()
+  start()
 })
 
+// ---------- Fullscreen ----------
+function collapse() {
+  daily.classList.remove('display-mode')
+  exit.hidden = true
+  if (document.fullscreenElement === daily) document.exitFullscreen()
+}
+find('fullscreen').addEventListener('click', async () => {
+  find('more-options').hidePopover()
+  daily.classList.add('display-mode')
+  exit.hidden = false
+  try {
+    await daily.requestFullscreen()
+  } catch {}
+  exit.focus()
+})
+exit.addEventListener('click', collapse)
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) collapse()
+})
+
+// ---------- Keys and taps ----------
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') collapse()
   if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   const displaying = daily.classList.contains('display-mode')
   if (
@@ -179,7 +194,7 @@ document.addEventListener('keydown', event => {
     another()
   } else if (event.key === 'ArrowLeft') {
     event.preventDefault()
-    back()
+    stepBack()
   }
 })
 
@@ -188,22 +203,19 @@ let pointer = ''
 stage.addEventListener('pointerdown', event => {
   pointer = event.pointerType
 })
-stage.addEventListener('click', () => {
-  if (pointer === 'touch' && getSelection().isCollapsed) another()
+stage.addEventListener('click', event => {
+  if (pointer === 'touch' && !event.target.closest('a, button') && getSelection().isCollapsed) another()
 })
 
 let midnight
 function checkDay() {
   const now = new Date()
   const next = dayOf(now)
-  if (next !== day) {
-    const wasToday = trail[at] === todays()
-    day = next
-    if (wasToday) {
-      trail = [todays()]
-      at = 0
-    }
-    show()
+  if (next !== today) {
+    const wasToday = trail[at] === today
+    today = next
+    if (wasToday) start()
+    else show()
   }
   clearTimeout(midnight)
   midnight = setTimeout(checkDay, new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now)
@@ -214,54 +226,87 @@ checkDay()
 window.addEventListener('pageshow', checkDay)
 document.addEventListener('visibilitychange', checkDay)
 
-// Browsing never changes the saved pool for Today and Another.
-const browse = document.getElementById('browse')
-const title = document.getElementById('browse-title')
-const count = document.getElementById('count')
-const categories = document.getElementById('categories')
-const search = document.getElementById('search')
+// ---------- Explore and Favorites ----------
+// Browsing never changes the section saved for the days.
+const browse = find('browse')
+const title = find('browse-title')
+const count = find('count')
+const categories = find('categories')
+const search = find('search')
 const hint = search.placeholder
 const searchLabel = search.getAttribute('aria-label')
-const directoryList = document.getElementById('directory')
-const results = document.getElementById('results')
-const empty = document.getElementById('empty')
-const pages = document.getElementById('pages')
-const previous = document.getElementById('previous')
-const next = document.getElementById('next')
-const position = document.getElementById('position')
-const find = createSearch(sections, quotes)
+const directoryList = find('directory')
+const results = find('results')
+const empty = find('empty')
+const pages = find('pages')
+const previous = find('previous')
+const next = find('next')
+const position = find('position')
+const match = createSearch(sections, quotes)
 const pageSize = 10
 
 let category = -1
+// A category to open Explore at, from the quote on the stage.
+let asked = -1
 let matches = []
 let page = 0
 let opener
 
-function result([words, by, s]) {
+const categoryButton = s => directoryList.querySelector(`[data-category="${s}"]`)
+
+function button(name, className, handle) {
+  const made = document.createElement('button')
+  made.type = 'button'
+  made.className = className
+  made.textContent = name
+  made.addEventListener('click', handle)
+  return made
+}
+
+function result(quote) {
+  const [words, by, s] = quote
   const item = document.createElement('li')
-  const quote = document.createElement('blockquote')
+  const block = document.createElement('blockquote')
   const who = document.createElement('p')
-  quote.textContent = words
+  const row = document.createElement('div')
+  block.textContent = words
   who.textContent = by
-  if (category < 0) {
-    const source = document.createElement('span')
-    source.textContent = ` · ${sections[s]}`
-    if (favoriteView()) who.append(source)
-    else {
-      const link = document.createElement('button')
-      link.className = 'source-link'
-      link.textContent = sections[s]
-      link.onclick = () => {
+  if (category < 0)
+    who.append(
+      ' · ',
+      button(sections[s], 'text-button', () => {
+        if (favoriteView()) {
+          asked = s
+          location.hash = '#browse'
+          return
+        }
         category = s
         search.value = ''
-        opener = [...directoryList.querySelectorAll('button')].find(b => Number(b.dataset.category) === s)
+        opener = categoryButton(s)
         refresh()
         readFromTop()
-      }
-      who.append(' · ', link)
-    }
+      }),
+    )
+  row.className = 'quote-actions'
+  row.append(button('Copy', '', event => copy(event.currentTarget, quote)))
+  if (navigator.share) row.append(button('Share', '', () => share(quote)))
+  const star = button('', 'star', () => {
+    toggleFavorite(quote)
+    if (!favoriteView()) return drawStar()
+    const index = [...results.children].indexOf(item)
+    refresh(true)
+    const left = results.children[index] ?? results.lastElementChild
+    ;(left?.querySelector('.star') ?? title).focus()
+  })
+  const drawStar = () => {
+    const saved = favorites.has(words)
+    star.textContent = saved ? '★' : '☆'
+    star.setAttribute('aria-pressed', String(saved))
   }
-  item.append(quote, who, actions([words, by]))
+  star.setAttribute('aria-label', 'Save')
+  drawStar()
+  row.append(star)
+  item.append(block, who, row)
   return item
 }
 
@@ -278,23 +323,30 @@ function showPage(number) {
 
 function refresh(keepPage = false) {
   const browsing = !favoriteView() && category === -1 && !search.value.trim()
-  title.textContent = favoriteView() ? 'Favorites' : category < 0 ? 'Browse' : sections[category]
+  title.textContent = favoriteView()
+    ? 'Favorites'
+    : category >= 0
+      ? sections[category]
+      : browsing
+        ? 'Categories'
+        : 'Results'
   search.placeholder = category < 0 ? hint : 'Search this category'
   search.setAttribute('aria-label', category < 0 ? searchLabel : 'Search this category')
+  browse.classList.toggle('browsing', browsing)
   categories.hidden = category < 0
   directoryList.hidden = !browsing
   results.hidden = browsing
-  matches = browsing ? [] : find(search.value, category)
+  matches = browsing ? [] : match(search.value, category)
   if (favoriteView()) matches = matches.filter(([words]) => favorites.has(words))
   const total = browsing ? quotes.length : matches.length
   count.textContent = total === 1 ? '1 quote' : `${total} quotes`
   empty.hidden = total > 0
   const noFavorites = favoriteView() && !search.value.trim()
-  document.getElementById('empty-message').textContent = noFavorites
+  find('empty-message').textContent = noFavorites
     ? 'Save a quote with the star to see it here.'
     : 'No quotes match this search.'
-  document.getElementById('find-quotes').hidden = !noFavorites
-  document.getElementById('clear').hidden = noFavorites
+  find('find-quotes').hidden = !noFavorites
+  find('clear').hidden = noFavorites
   showPage(keepPage ? Math.min(page, Math.max(0, Math.ceil(matches.length / pageSize) - 1)) : 0)
 }
 
@@ -304,28 +356,27 @@ function readFromTop() {
 }
 
 for (const [group, names] of directory(sections)) {
+  const block = document.createElement('div')
   const heading = document.createElement('h3')
+  block.className = hues[group] ?? 'blue'
   heading.textContent = group
-  const links = document.createElement('div')
-  links.className = 'categories'
+  block.append(heading)
   for (const name of names) {
     const s = sections.indexOf(name)
-    const button = document.createElement('button')
     const size = document.createElement('span')
-    button.type = 'button'
-    button.dataset.category = s
     size.textContent = pool(s).length
     const label = name.replace(/^(On|From) /, '')
-    button.append(label[0].toUpperCase() + label.slice(1), size)
-    button.addEventListener('click', () => {
-      opener = button
+    const link = button(label[0].toUpperCase() + label.slice(1), '', () => {
+      opener = link
       category = s
       refresh()
       readFromTop()
     })
-    links.append(button)
+    link.dataset.category = s
+    link.append(size)
+    block.append(link)
   }
-  directoryList.append(heading, links)
+  directoryList.append(block)
 }
 
 categories.addEventListener('click', () => {
@@ -341,7 +392,7 @@ search.addEventListener('input', () => {
   // should still show the first match.
   if (browse.getBoundingClientRect().top < 0) browse.scrollIntoView()
 })
-document.getElementById('clear').addEventListener('click', () => {
+find('clear').addEventListener('click', () => {
   search.value = ''
   refresh()
   search.focus()
@@ -354,6 +405,13 @@ next.addEventListener('click', () => {
   showPage(page + 1)
   readFromTop()
 })
+find('quote-section').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return
+  event.preventDefault()
+  asked = shown()[2]
+  location.hash = '#browse'
+})
+
 function view() {
   const target = ['#favorites', '#browse'].includes(location.hash) ? location.hash : '#daily'
   for (const link of document.querySelectorAll('.quote-tabs a')) {
@@ -363,23 +421,28 @@ function view() {
   if (target !== '#daily' && daily.classList.contains('display-mode')) collapse()
   daily.hidden = target !== '#daily'
   browse.hidden = !daily.hidden
-  category = -1
+  category = asked
+  asked = -1
   search.value = ''
   if (daily.hidden) refresh()
   else show()
+  if (category >= 0) {
+    opener = categoryButton(category)
+    title.focus({ preventScroll: true })
+  }
   scrollTo(0, 0)
 }
 function syncFavorites() {
   if (temporary) return
   favorites = savedFavorites()
   if (daily.hidden) refresh(true)
-  else show()
+  else showSaved()
 }
-addEventListener('storage', e => {
-  if (!e.key || e.key === 'favorite-quotes') syncFavorites()
+addEventListener('storage', event => {
+  if (!event.key || event.key === 'favorite-quotes') syncFavorites()
 })
-addEventListener('pageshow', e => {
-  if (e.persisted) syncFavorites()
+addEventListener('pageshow', event => {
+  if (event.persisted) syncFavorites()
 })
 addEventListener('hashchange', view)
 view()
