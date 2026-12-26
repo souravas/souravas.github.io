@@ -1,72 +1,82 @@
-// Shared markup is inserted before Vite parses the page. Markdown fills
-// the sections, modules and docs markers later in the build.
-import { settingsDialog } from '../components/page-html.js'
-import { pageNav } from '../components/page-nav.js'
+import { escapeHtml } from '../components/page-html.js'
 
-const pages = {
-  book: {
-    above: ['start', 'hope', 'books'],
-    links: '<li><a href="#contents">Contents</a></li>',
-    search: '',
-    hint: 'Search headings and text in this summary.',
-  },
-  course: {
-    above: ['start', 'hope', 'systemdesign'],
-    links: '<li><a href="#modules">Modules</a></li>',
-    search: ' title="Search the note, or just start typing"',
-    hint: 'Search headings, code and text in this course.',
-  },
-  kannada: {
-    above: ['start', 'hope'],
-    links: '<li><a href="#contents">Contents</a></li>',
-    search: '',
-    hint: 'Search the lessons in English or Kannada.',
-  },
-  python: {
-    above: ['start', 'hope', 'code'],
-    links:
-      '<li><a href="#patterns">Patterns</a></li><li><a href="#cheatsheet">Cheatsheet</a></li><li><a href="#overview">Overview</a></li>',
-    search: ' title="Search everything, or just start typing"',
-    hint: 'Headings, code and text. Try lis, bisect_left or word ladder.',
-    cover:
-      '<button class="bar-button" id="cover" type="button" aria-pressed="false" title="Hide the code and keep its comments; tap a line to show it" hidden>Cover</button>',
-  },
-}
+// The whole page of any reader, from its entry in build/readers.js. Vite gets
+// this first, to find the script and stylesheet. The notes themselves are long,
+// so the build puts them at the docs, sections and modules markers afterwards.
+//
+//   title         the heading, and the browser tab unless `tab` says otherwise
+//   description   for the page's head
+//   above         the pages it goes back to (page-nav.js)
+//   byline        a line under the title, as text
+//   intro         a paragraph under that, as HTML
+//   contents      what its list of chapters is called
+//   documents     the bar's links, [id, name], for several notes on one page.
+//                 Such a page is for looking things up, so it has Cover in
+//                 place of the list of chapters and how far they are read
+//   hint          what the search box says before a search
+//   foot          a link for the foot of the page, as HTML
+//   fonts         to load early, besides the title's and the text's
+//   style, script when it needs more than the shared ones
+export function readerPage({
+  title,
+  tab = title,
+  description,
+  above,
+  byline,
+  intro,
+  contents = 'Contents',
+  documents,
+  hint = 'Search headings and text.',
+  foot = '',
+  fonts = [],
+  style = '/shared/reader/document-reader.css',
+  script = '/shared/reader/document-reader.js',
+}) {
+  const id = contents.toLowerCase()
+  const links = documents ?? [[id, contents]]
+  return `<!doctype html>
+<html data-appearance="learn" lang="en" dir="ltr">
+<head>
+  <!--personal-head-->
 
-export function readerTemplate(html) {
-  const marker = html.match(/<!--reader:(book|course|kannada|python)-->/)
-  if (!marker) return html
-  const kind = marker[1]
-  const page = pages[kind]
-  const python = kind === 'python'
-  const label = kind === 'course' ? 'Modules' : 'Contents'
-  const id = label.toLowerCase()
-  const contents = `<nav class="contents" aria-labelledby="${id}">
-        <h2 class="label" id="${id}">${label}</h2>
-        <!--modules-->
-      </nav>`
-  return html
-    .replace(
-      marker[0],
-      () => `<a class="reader-skip tool" href="#content">Skip to content</a>
+  <title>${escapeHtml(tab)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
+  <!--personal-icons-->
+
+  <!--fonts:${['inter-tight', 'instrument-serif', ...fonts].join(' ')}-->
+
+  <!--theme-head-->
+  <!--reader-head-->
+  <link rel="stylesheet" href="${style}" />
+  <script type="module" src="${script}"></script>
+</head>
+<body>
+  <a class="reader-skip tool" href="#content">Skip to content</a>
   <button class="reader-skip tool" type="button" id="skip-tools" hidden>Reading tools</button>
-  ${pageNav(page.above)}`,
-    )
-    .replace(
-      '<!--reader-layout-->',
-      () => `<nav class="bar" aria-label="${python ? 'Documents' : 'Note navigation'}">
+  <!--page-nav:${above.join(' ')}-->
+  <section class="masthead" aria-labelledby="page-title">
+    <h1 id="page-title">${escapeHtml(title)}</h1>
+    ${byline ? `<p class="byline">${escapeHtml(byline)}</p>` : ''}
+    ${intro ? `<p>${intro}</p>` : ''}
+  </section>
+
+  <nav class="bar" aria-label="${documents ? 'Documents' : 'Note navigation'}">
     <div class="bar-inner">
       <ul class="bar-links">
-        ${page.links}
+        ${links.map(([id, name]) => `<li><a href="#${id}">${name}</a></li>`).join('')}
       </ul>
       <button class="bar-button bar-where" id="jump-button" type="button" popovertarget="reader-outline">Sections</button>
-      ${page.cover ?? '<p class="bar-percent" id="percent" title="How far through you are" hidden>0%</p>'}
-      <button class="bar-button" id="search-button" type="button"${page.search} hidden>Search</button>
+      ${
+        documents
+          ? '<button class="bar-button" id="cover" type="button" aria-pressed="false" title="Hide the code and keep its comments; tap a line to show it" hidden>Cover</button>'
+          : '<p class="bar-percent" id="percent" title="How far through you are" hidden>0%</p>'
+      }
+      <button class="bar-button" id="search-button" type="button" title="Search, or just start typing" hidden>Search</button>
     </div>
   </nav>
 
   <div class="layout">
-    <nav class="jump" id="reader-outline" popover aria-label="Sections"${python ? '' : ' data-fold'}>
+    <nav class="jump" id="reader-outline" popover aria-label="Sections"${documents ? '' : ' data-fold'}>
       <div class="jump-head">
         <p class="jump-label" id="jump-label">Sections</p>
         <button class="bar-button" type="button" popovertarget="reader-outline" popovertargetaction="hide">Close</button>
@@ -75,21 +85,34 @@ export function readerTemplate(html) {
     </nav>
 
     <main class="page" id="content" tabindex="-1">
-      ${python ? '' : contents}
+      ${
+        documents
+          ? ''
+          : `<nav class="contents" aria-labelledby="${id}">
+        <h2 class="label" id="${id}">${contents}</h2>
+        <!--modules-->
+      </nav>`
+      }
       <!--docs-->
     </main>
-  </div>`,
-    )
-    .replace(
-      '<!--reader-dialogs-->',
-      () => `<dialog class="find" id="find" aria-label="Search">
+  </div>
+
+  <footer class="foot">
+    ${foot}
+    <a href="#top">Top</a>
+  </footer>
+
+  <dialog class="find" id="find" aria-label="Search">
     <div class="find-head">
       <input class="find-input" id="find-input" type="search" placeholder="Search" aria-label="Search" aria-controls="find-results" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
       <button class="bar-button" id="find-close" type="button">Close</button>
     </div>
-    <p class="find-status" id="find-status" role="status">${page.hint}</p>
+    <p class="find-status" id="find-status" role="status">${hint}</p>
     <ol class="find-results" id="find-results"></ol>
   </dialog>
-  ${settingsDialog}`,
-    )
+  <!--settings-->
+  <!--analytics-->
+</body>
+</html>
+`
 }

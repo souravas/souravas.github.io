@@ -2,12 +2,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
+import { readerPage } from './template.js'
 
 test('readers start with the compact outline and release it if modules fail', () => {
-  for (const template of ['books/book.html', 'code/python/index.html', 'systemdesign/reader.html']) {
-    const html = readFileSync(new URL(`../../pages/hope/${template}`, import.meta.url), 'utf8')
-    assert.ok(html.split('</head>')[0].includes('<!--reader-head-->'), template)
-  }
+  const page = readerPage({ title: 'Note', description: 'A note.', above: ['start'] })
+  assert.ok(page.split('</head>')[0].includes('<!--reader-head-->'))
   const root = new EventTarget()
   const classes = new Set()
   root.documentElement = { classList: { add: name => classes.add(name), remove: name => classes.delete(name) } }

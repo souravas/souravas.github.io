@@ -4,6 +4,7 @@ import test from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { blend, normalizeAppearance, themePaint } from './appearance.js'
 import { FAMILIES, MERGED, THEMES } from './themes.js'
+import { readerPage } from '../reader/template.js'
 
 function contrast(a, b) {
   const luminance = hex => {
@@ -48,11 +49,15 @@ test("first paint restores the page's own colours, one set for all of Learn, inc
     .map(file => `hope/${file.replaceAll('\\', '/')}`)
     .filter(file => file.endsWith('.html') && readFileSync(new URL(file, pages), 'utf8').includes('<!--theme-head-->'))
   assert.ok(learn.length >= 6, 'Learn pages found')
-  const sources = [
+  const files = [
     ['start', 'launchers/start/index.html'],
     ['pomodoro', 'apps/pomodoro/index.html'],
     ['fit', 'apps/fit/index.html'],
     ...learn.map(file => ['learn', file]),
+  ]
+  const sources = [
+    ...files.map(([page, file]) => [page, file, readFileSync(new URL(file, pages), 'utf8')]),
+    ['learn', 'every reader', readerPage({ title: 'Note', description: 'A note.', above: ['start'] })],
   ]
   const themes = { start: 'nord', pomodoro: 'paper', fit: 'glacier', learn: 'blossom' }
   const storage = new Map([['pomodoro', JSON.stringify({ mode: 'break' })]])
@@ -63,8 +68,7 @@ test("first paint restores the page's own colours, one set for all of Learn, inc
     storage.set(`${page}-settings`, JSON.stringify({ ...settings, paint: paints[page] }))
   }
 
-  for (const [page, file] of sources) {
-    const html = readFileSync(new URL(file, pages), 'utf8')
+  for (const [page, file, html] of sources) {
     assert.ok(html.includes(`data-appearance="${page}"`), file)
     assert.match(html, /<!--theme-head-->[\s\S]*?<link rel="stylesheet"/, file)
     const applied = {}

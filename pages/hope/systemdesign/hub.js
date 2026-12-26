@@ -1,6 +1,6 @@
 import '../../../shared/appearance/theme-dialog.js'
+import { registerOffline } from '../../../shared/components/offline.js'
 import { initProgressResets } from '../../../shared/reader/reading-progress.js'
-import './offline.js'
 
 // Old bookmarks to sections of the original /systemdesign reader.
 if (location.hash && !document.getElementById(location.hash.slice(1))) {
@@ -8,3 +8,4 @@ if (location.hash && !document.getElementById(location.hash.slice(1))) {
 }
 
 initProgressResets()
+registerOffline('/systemdesign')

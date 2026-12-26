@@ -1,11 +1,10 @@
 import { defineConfig } from 'vite'
 import { PAGES, pageSource, htmlRoutes, openerSites } from './build/routes.js'
-import { books, kannadaNote, portfolio, quotesNote, referenceDocs, systemdesignDocs } from './build/documents.js'
+import { portfolio, quotesNote, readers } from './build/documents.js'
 import { inlineCss, cspInlineHashes, inlineScript, jsonLdMinify, htmlMinify } from './build/html.js'
 import { buildStamps, securityTxt, sitemap } from './build/metadata.js'
 import { pageHtml } from './shared/components/page-html.js'
 import { fillPageNav } from './shared/components/page-nav.js'
-import { readerTemplate } from './shared/reader/template.js'
 
 export default defineConfig({
   base: '/',
@@ -36,9 +35,7 @@ export default defineConfig({
   },
   plugins: [
     htmlRoutes(),
-    systemdesignDocs(),
-    books(),
-    { name: 'reader-template', transformIndexHtml: { order: 'pre', handler: readerTemplate } },
+    readers(),
     { name: 'page-html', transformIndexHtml: { order: 'pre', handler: pageHtml } },
     { name: 'page-nav', transformIndexHtml: { order: 'pre', handler: fillPageNav } },
     inlineScript('appearance', 'theme-head'),
@@ -46,8 +43,6 @@ export default defineConfig({
     inlineScript('reader', 'resume'),
     portfolio(),
     buildStamps(),
-    kannadaNote(),
-    referenceDocs(),
     quotesNote(),
     openerSites(),
     jsonLdMinify(),

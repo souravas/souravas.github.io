@@ -1,6 +1,4 @@
-import '../../../shared/appearance/theme-dialog.js'
 import '../../../shared/reader/document-reader.js'
-import './offline.js'
 
 const diagramObserver = new ResizeObserver(entries => {
   requestAnimationFrame(() => {

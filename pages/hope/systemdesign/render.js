@@ -4,7 +4,6 @@ import { renderNotebook } from '../../../shared/reader/markdown.js'
 
 const mastery = {
   path: 'systemdesign/mastery',
-  file: 'mastery/note.md',
   title: 'System Design Mastery',
   description: 'Design a URL shortener and explore how distributed systems scale.',
 }
@@ -12,7 +11,6 @@ const mastery = {
 const beginners = {
   provider: 'NeetCode',
   path: 'systemdesign/beginners',
-  file: 'beginners/Neetcode System Design for Beginners.md',
   title: 'System Design for Beginners',
   description: 'Follow a request through networks, APIs, caches and storage.',
 }
@@ -20,7 +18,6 @@ const beginners = {
 const patterns = {
   provider: 'NeetCode',
   path: 'systemdesign/design-patterns',
-  file: 'design-patterns/NeetCode Object-Oriented Design Patterns.md',
   title: 'Object-Oriented Design Patterns',
   description: 'Compare 17 design patterns with UML diagrams and Python examples.',
 }
@@ -28,12 +25,12 @@ const patterns = {
 const ood = {
   provider: 'NeetCode',
   path: 'systemdesign/ood-interview',
-  file: 'ood-interview/NeetCode Object-Oriented Design Interview.md',
   title: 'Object-Oriented Design Interview',
   description: 'Solve 10 interview problems, from chess to elevator scheduling.',
 }
 
-// Keep all reader routes available, including bookmarks into Mastery.
+// The courses read here, each in the note.md of its folder. Keep every
+// address available, including bookmarks into Mastery.
 export const COURSES = [mastery, beginners, patterns, ood]
 
 const HELLO_INTERVIEW = 'http://hope.local:8765/'

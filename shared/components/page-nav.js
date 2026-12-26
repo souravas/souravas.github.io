@@ -1,8 +1,7 @@
 // The row at the top of every page but /start: the way back, from Start
 // down to the page above this one, then Settings. A page asks for it with
 // <!--page-nav:…-->, naming the pages above it in order, as in
-// <!--page-nav:start hope-->. The readers' template calls pageNav itself
-// (shared/reader/template.js). shared/base/base.css has its styles.
+// <!--page-nav:start hope-->. shared/base/base.css has its styles.
 const ABOVE = {
   start: ['/start/', 'Start'],
   hope: ['/hope/', 'Hope'],

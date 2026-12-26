@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { READERS } from '../../build/readers.js'
 import { fillPageNav, pageNav } from './page-nav.js'
 
 const pages = new URL('../../pages/', import.meta.url)
@@ -22,16 +23,22 @@ test('every personal page but Start has one trail, and the pages in Hope go back
     .filter(
       file => file.endsWith('.html') && !file.startsWith('portfolio/') && html(file).includes('<!--theme-head-->'),
     )
-  assert.ok(files.length > 12)
+  assert.ok(files.length > 12, String(files.length))
   for (const file of files) {
     if (file === 'launchers/start/index.html') continue
     const source = html(file)
-    const reader = /<!--reader:/.test(source)
     const trails = [...source.matchAll(/<!--page-nav:([\w ]+)-->/g)].map(m => m[1])
-    assert.equal(trails.length, reader ? 0 : 1, file)
-    if (reader) continue
+    assert.equal(trails.length, 1, file)
     const inHope = file.startsWith('hope/') && file !== 'hope/hub/index.html'
     assert.equal(trails[0], inHope ? 'start hope' : 'start', file)
     assert.ok(!fillPageNav(source).includes('<!--page-nav'), file)
+  }
+  // The readers have no file. Each goes back through the hub that lists it.
+  for (const { route, files: notes, page } of READERS) {
+    const above = page(notes.map(() => '# Note'))
+      .above.map(name => '/' + name + '/')
+      .join(' ')
+    const hub = route.includes('/') ? ' /' + route.split('/')[0] + '/' : ''
+    assert.equal(above, '/start/ /hope/' + hub, route)
   }
 })

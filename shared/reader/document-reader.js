@@ -1,3 +1,5 @@
+import '../appearance/theme-dialog.js'
+import { registerOffline } from '../components/offline.js'
 import './tables.js'
 import './code-tools.js'
 import { trackReading } from './reading-tools.js'
@@ -392,3 +394,7 @@ function jumpTo(el, anchor, toTop) {
 }
 
 initSearch({ onJump: jumpTo })
+
+// Every reader but the books opens without a network too.
+const address = location.pathname.replace(/(?:\/index\.html|\/)$/, '')
+if (!address.startsWith('/books/')) registerOffline(address)

@@ -2,7 +2,7 @@
 
 ## Hub and migration
 
-Keep Python at 00, followed by NeetCode 150 and AlgoMonster. Keep TuF and LeetCode under collapsed Others. Use [hub.css](../hub.css). [hub.js](hub.js) redirects old reference fragments to `/code/python/`. Import [moved.js](python/moved.js) before reader initialization to migrate `reader:/code` pins and highlights once. Register separate offline scopes for the hub and Python.
+Keep Python at 00, followed by NeetCode 150 and AlgoMonster. Keep TuF and LeetCode under collapsed Others. Use [hub.css](../hub.css). [hub.js](hub.js) redirects old reference fragments to `/code/python/`. [moved.js](python/moved.js) migrates `reader:/code` pins and highlights once. The hub and Python have separate offline scopes.
 
 ## Editing the reference
 
@@ -13,6 +13,6 @@ Keep Python at 00, followed by NeetCode 150 and AlgoMonster. Keep TuF and LeetCo
 
 ## Rendering
 
-[render.js](render.js) lists the documents. [Vite](../../../build/documents.js) fills hub reading time and renders the [Python template](python/index.html). Follow the [reader guide](../../../shared/reader/CLAUDE.md). [Tests](render.test.js) verify exact source text. Keep the 36px code header in height estimates, indentation guides in CSS and mobile document links on the first sticky row.
+[render.js](render.js) lists the documents. [Vite](../../../build/documents.js) fills hub reading time and renders the page from its entry in [readers.js](../../../build/readers.js). Follow the [reader guide](../../../shared/reader/CLAUDE.md). [Tests](render.test.js) verify exact source text. Keep the 36px code header in height estimates, indentation guides in CSS and mobile document links on the first sticky row.
 
 Keep frequent sections after four seconds at rest in the rail and mobile outline. Back to start clears only the current history position and fragment. Preserve frequent sections, bookmarks and highlights.

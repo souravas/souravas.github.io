@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { READERS } from '../../../build/readers.js'
 import { renderNotebook } from '../../../shared/reader/markdown.js'
 
 const file = 'pages/hope/kannada/note.md'
@@ -27,6 +28,6 @@ test('every recording is used once', () => {
 })
 
 test('the page counts its lessons', () => {
-  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
-  for (const [, count] of html.matchAll(/(\d+) lessons/g)) assert.equal(Number(count), lessons.length)
+  const { description, byline } = READERS.find(reader => reader.route === 'kannada').page()
+  for (const text of [description, byline]) assert.equal(Number(/(\d+) lessons/.exec(text)[1]), lessons.length)
 })

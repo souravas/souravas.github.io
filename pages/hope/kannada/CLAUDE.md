@@ -1,6 +1,6 @@
 # /kannada
 
-[The note](note.md) teaches speaking and listening through 89 lessons, in the [shared document reader](../../../shared/reader/CLAUDE.md). It has no code of its own beyond [callout colours](style.css). Keep it that way. The user removed its quizzes, review, daily plan and progress backup on 26 December 2026 so that it works like the other courses.
+[The note](note.md) teaches speaking and listening through 89 lessons, in the [shared document reader](../../../shared/reader/CLAUDE.md). It has no code of its own, only an entry in [readers.js](../../../build/readers.js). Keep it that way. The user removed its quizzes, review, daily plan and progress backup on 26 December 2026 so that it works like the other courses.
 
 - Use `#` for levels and `## Lesson N — Title` for lessons. Keep the Ending Sheet after the final checkpoint.
 - Write Kannada in English-letter pronunciation cues and put every bit of it in backticks, table cells included. Backticks set it in JetBrains Mono, which tells the `I` of `iddIra` from an `l`. Leave English outside them, as in "`ooTa` — meal".

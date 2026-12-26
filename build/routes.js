@@ -1,17 +1,9 @@
 import { resolve } from 'node:path'
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { COURSES } from '../pages/hope/systemdesign/render.js'
-import { findBooks } from '../pages/hope/books/shelf.js'
 import { checkPage } from './html.js'
+import { READERS } from './readers.js'
 import { DESIGNS } from '../shared/portfolio/designs.js'
 import { designCookie, pick, preferred } from '../worker/design.js'
-
-// The book summaries, each a folder in its category's folder under
-// pages/hope/books/ (see shelf.js). Read when the config loads, so a
-// new book needs the dev server restarted.
-const BOOKS_DIR = fileURLToPath(new URL('../pages/hope/books/', import.meta.url))
-export const BOOKS = findBooks(BOOKS_DIR)
 
 // Public route (without slashes at the ends) to source directory. The
 // same map supplies Vite's inputs, local routing and the build output paths.
@@ -23,14 +15,11 @@ export const PAGES = new Map(
     pomodoro: 'pages/apps/pomodoro',
     hope: 'pages/hope/hub',
     books: 'pages/hope/books',
-    ...Object.fromEntries(BOOKS.map(({ route, dir }) => [route, dir])),
     code: 'pages/hope/code',
-    'code/python': 'pages/hope/code/python',
     courses: 'pages/hope/courses',
-    kannada: 'pages/hope/kannada',
     quotes: 'pages/hope/quotes',
     systemdesign: 'pages/hope/systemdesign',
-    ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/hope/${path}`])),
+    ...Object.fromEntries(READERS.map(({ route, dir }) => [route, dir])),
     cloud: 'pages/launchers/cloud',
     downloads: 'pages/launchers/downloads',
     invest: 'pages/launchers/invest',
@@ -144,7 +133,7 @@ export const openerSites = () => {
       handler(html, ctx) {
         if (resolve(ctx.filename) !== resolve(root, pageSource('start'))) return html
         return html.replace(/<a href="\/([\w-]+)\/"/g, (link, page) => {
-          return PAGES.has(page) ? link + openerAttributes(page) : link
+          return PAGES.get(page)?.startsWith('pages/launchers/') ? link + openerAttributes(page) : link
         })
       },
     },

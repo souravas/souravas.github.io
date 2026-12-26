@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
+import { READERS } from '../build/readers.js'
 import { PAGES } from '../build/routes.js'
 import { DESIGNS } from '../worker/design.js'
 import { checkHosting } from './hosting.js'
@@ -277,6 +278,14 @@ async function highlights(page) {
     await page.reload()
     assert.deepEqual(await drawn(), [quote], path + ' must keep its highlight after a reload')
   }
+  // The Python reference's bookmarks from when it was /code show on the first visit.
+  await page.evaluate(() => {
+    localStorage.clear()
+    localStorage.setItem('reader:/code', JSON.stringify({ marks: [{ id: 'sorting', title: 'Sorting' }] }))
+  })
+  await open(page, '/code/python/')
+  assert.equal(await page.locator('#saved-places a').textContent(), 'Sorting')
+  await page.evaluate(() => localStorage.clear())
   console.log('Saved highlights passed')
 }
 
@@ -288,13 +297,8 @@ async function offline(browser, origin) {
     'pomodoro',
     'quotes',
     'code',
-    'code/python',
     'systemdesign',
-    'systemdesign/beginners',
-    'systemdesign/design-patterns',
-    'systemdesign/mastery',
-    'systemdesign/ood-interview',
-    'kannada',
+    ...READERS.map(reader => reader.route).filter(route => !route.startsWith('books/')),
   ]
   for (const scope of scopes) {
     await open(page, '/' + scope + '/')

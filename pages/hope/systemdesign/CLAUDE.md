@@ -2,14 +2,14 @@
 
 ## Hub and courses
 
-- [render.js](render.js) defines `HIGH_LEVEL` and `LOW_LEVEL` for the two columns. Continue numbering across columns. Keep Mastery and the three site homepages in collapsed `OTHERS`. `COURSES` independently maps reader routes to their Markdown files, including Mastery. Forward old hub fragments to `/systemdesign/mastery/`.
+- [render.js](render.js) defines `HIGH_LEVEL` and `LOW_LEVEL` for the two columns. Continue numbering across columns. Keep Mastery and the three site homepages in collapsed `OTHERS`. `COURSES` lists the courses read here, including Mastery, each in the `note.md` of its folder. Forward old hub fragments to `/systemdesign/mastery/`.
 - Use `HELLO_INTERVIEW` for local network links. Keep direct links to the system design course and low-level section. Use `description` only for reader metadata.
 - Only local courses show time, progress and Start, Continue or Read again. Narrow cards use arrows. Keep Reset progress outside the link. Follow [reader reset semantics](../../../shared/reader/CLAUDE.md).
-- [Vite](../../../build/documents.js) fills [reader.html](reader.html) and offers the complete original Markdown download, including YAML. Keep separate offline scopes for the hub and each reader via [offline.js](offline.js).
+- [Readers](../../../build/readers.js) sets what a course's page shows and offers the complete original Markdown download, including YAML. The hub and each course have separate offline scopes.
 
 ## Writing a course
 
-Keep each course in its Markdown file. Use `#` for modules, `##` for topics and deeper headings within topics. Use full `https://souravas.com/…` URLs across courses because fragments resolve inside one note.
+Keep each course in its `note.md`. Use `#` for modules, `##` for topics and deeper headings within topics. Use full `https://souravas.com/…` URLs across courses because fragments resolve inside one note.
 
 Make the note self-contained. Give inputs and assumptions, trace the example and explain the takeaway. Use local diagrams for packets, message flows and failures. Present company-inspired designs and sizing as interview scenarios. The build sets apart a paragraph that opens with Example, For example, Scenario or Walkthrough.
 

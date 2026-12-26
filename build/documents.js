@@ -1,14 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { DOCS as CODE_DOCS, renderDocs } from '../pages/hope/code/render.js'
-import { escapeHtml } from '../shared/components/page-html.js'
-import { noteTime, renderNotebook } from '../shared/reader/markdown.js'
-import { COURSES, renderCourseList, renderSystem } from '../pages/hope/systemdesign/render.js'
-import { byline, readMetadata, recentlyAdded, renderShelf } from '../pages/hope/books/shelf.js'
+import { DOCS as CODE_DOCS } from '../pages/hope/code/render.js'
+import { noteTime } from '../shared/reader/markdown.js'
+import { readerPage } from '../shared/reader/template.js'
+import { renderCourseList } from '../pages/hope/systemdesign/render.js'
+import { readMetadata, recentlyAdded, renderShelf } from '../pages/hope/books/shelf.js'
 import { renderQuotes } from '../pages/hope/quotes/render.js'
 import { DESIGNS } from '../shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from '../shared/portfolio/render.js'
-import { BOOKS, pageSource } from './routes.js'
+import { BOOKS, READERS } from './readers.js'
+import { pageSource } from './routes.js'
 import { SITE_ORIGIN } from './metadata.js'
 
 // Warn during editing and fail builds before broken content ships.
@@ -27,10 +28,10 @@ const problems = name => {
       strict = config.command === 'build'
     },
     // Every #link in the finished page has to land on an id.
-    checkLinks(html) {
+    checkLinks(html, page) {
       const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))
       const missing = new Set([...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]).filter(id => !ids.has(id)))
-      for (const id of missing) warn(`#${id} links to nothing`)
+      for (const id of missing) warn(`${page}: #${id} links to nothing`)
     },
     // Called once the page is rendered and checked.
     settle() {
@@ -40,34 +41,8 @@ const problems = name => {
   }
 }
 
-// /kannada is a course in a single note.md, with a page of its own.
-export const kannadaNote = () => {
-  const name = 'kannada-note'
-  const found = problems(name)
-  const file = pageSource('kannada', 'note.md')
-  let root
-  return {
-    name,
-    configResolved(config) {
-      root = config.root
-      found.configure(config)
-    },
-    configureServer(server) {
-      watchReferences(server, [resolve(root, file)])
-    },
-    transformIndexHtml: {
-      order: 'post',
-      handler(html, ctx) {
-        if (resolve(ctx.filename) !== resolve(root, pageSource('kannada'))) return html
-        const source = readFileSync(resolve(root, file), 'utf8')
-        return fillReference(html, renderNotebook(source, { file, warn: found.warn }), found)
-      },
-    },
-  }
-}
-
-// The reference readers refresh on Markdown edits and check their generated anchor links.
-function watchReferences(server, files) {
+// Reload the page when one of its notes changes.
+function watchNotes(server, files) {
   const watched = new Set(files)
   for (const file of watched) server.watcher.add(file)
   server.watcher.on('change', file => {
@@ -75,131 +50,114 @@ function watchReferences(server, files) {
   })
 }
 
-// Vite needs the template early to find scripts and styles. Insert the long
+// The readers (build/readers.js) and what their hubs say about them.
+//
+// A reader has notes and no HTML file, so its index.html is virtual: Vite is
+// given the template early, to find the script and stylesheet, and the long
 // chapters and inline SVGs after its HTML parser, before CSP and minification.
-// Generated content must use final URLs, since Vite won't rewrite them here.
-function readerContent(name, render) {
-  return {
-    name: `${name}-content`,
-    transformIndexHtml: {
-      order: 'post',
-      handler(html, ctx) {
-        return render(html, resolve(ctx.filename))
-      },
-    },
-  }
-}
-
-function fillReference(html, docs, found) {
-  for (const marker of docs.contents == null ? ['docs', 'sections'] : ['docs', 'sections', 'modules']) {
-    if (!html.includes(`<!--${marker}-->`)) throw new Error(`Missing reader marker <!--${marker}-->`)
-  }
-  const out = html
-    .replace('<!--docs-->', () => docs.html)
-    .replace('<!--sections-->', () => docs.sections)
-    .replace('<!--modules-->', () => docs.contents)
-  found.checkLinks(out)
-  found.settle()
-  return out
-}
-
-// Render Markdown into a reference page and its navigation. The documents
-// live in the folder of the hub that links to the reference (/code, for
-// /code/python), whose <!--reference-time--> gets their reading time.
-export const referenceDocs = () => {
-  const files = CODE_DOCS.map(doc => doc.file)
+// The notes must use final URLs, since Vite won't rewrite them here.
+export const readers = () => {
+  const found = problems('readers')
+  const pages = new Map()
+  // Books whose notes changed in dev, to read the title and time again.
+  const stale = new Set()
   let root = process.cwd()
-  const name = 'code-docs'
-  const found = problems(name)
-  const { warn } = found
-  const path = file => resolve(root, pageSource('code', file))
-  const read = () => Object.fromEntries(files.map(file => [file, readFileSync(path(file), 'utf8')]))
-  return {
-    name,
-    configResolved(config) {
-      root = config.root
-      found.configure(config)
-    },
-    configureServer(server) {
-      watchReferences(server, files.map(path))
-    },
-    transformIndexHtml: {
-      order: 'post',
-      handler(html, ctx) {
-        const file = resolve(ctx.filename)
-        if (file === path('index.html')) {
-          return html.replace('<!--reference-time-->', () => noteTime(Object.values(read()).join('\n\n')))
-        }
-        if (file !== resolve(root, pageSource('code/python'))) return html
-        return fillReference(html, renderDocs(read(), { warn }), found)
-      },
-    },
-  }
-}
+  const read = file => readFileSync(resolve(root, file), 'utf8')
+  const noteOf = book => resolve(root, book.dir, 'note.md')
+  const entryOf = reader => `${reader.dir}/index.html`
 
-// Fill the /systemdesign hub and its four reader entries. This runs before
-// theme-head, so that plugin also sees the marker in the shared reader.
-export const systemdesignDocs = () => {
-  const name = 'systemdesign-docs'
-  const found = problems(name)
-  const template = pageSource('systemdesign', 'reader.html')
-  const sourceFile = course => pageSource('systemdesign', course.file)
-  const sourceAsset = course => `${course.path}/note.md`
-  let root
-  let build
-  let readers
+  const hubs = {
+    '<!--shelf-->': () => renderShelf(BOOKS, recentlyAdded(BOOKS, root)),
+    '<!--courses-->': () => renderCourseList(course => noteTime(read(`pages/hope/${course.path}/note.md`))),
+    '<!--reference-time-->': () => noteTime(CODE_DOCS.map(doc => read(pageSource('code', doc.file))).join('\n\n')),
+  }
+
   const templates = {
-    name,
+    name: 'readers',
     configResolved(config) {
       root = config.root
-      build = config.command === 'build'
-      readers = new Map(COURSES.map(course => [resolve(root, pageSource(course.path)), course]))
       found.configure(config)
+      for (const reader of READERS) pages.set(resolve(root, entryOf(reader)), reader)
+    },
+    resolveId(id) {
+      if (id.endsWith('/index.html') && pages.has(resolve(root, id))) return resolve(root, id).replaceAll('\\', '/')
+    },
+    load(id) {
+      if (id.endsWith('/index.html') && pages.has(resolve(id))) return '<!--reader-->'
     },
     configureServer(server) {
-      watchReferences(
+      // The dev HTML middleware only reads physical files. Pass the same
+      // virtual entry through Vite after htmlRoutes rewrites the public URL.
+      const paths = new Set(READERS.map(reader => '/' + entryOf(reader)))
+      const downloads = new Map(READERS.filter(r => r.download).map(r => ['/' + r.download, r.files[0]]))
+      server.middlewares.use(async (req, res, next) => {
+        const path = req.url.split('?', 1)[0]
+        if (!['GET', 'HEAD'].includes(req.method)) return next()
+        if (downloads.has(path)) {
+          res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+          res.end(read(downloads.get(path)))
+          return
+        }
+        if (!paths.has(path)) return next()
+        try {
+          const html = await server.transformIndexHtml(path, '<!--reader-->', req.originalUrl)
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.setHeader('Cache-Control', 'no-cache')
+          res.end(html)
+        } catch (error) {
+          next(error)
+        }
+      })
+      const notes = new Map(BOOKS.map(book => [noteOf(book), book]))
+      server.watcher.on('change', file => {
+        const book = notes.get(resolve(file))
+        if (book) stale.add(book)
+      })
+      watchNotes(
         server,
-        [template, ...COURSES.map(sourceFile)].map(file => resolve(root, file)),
+        READERS.flatMap(reader => reader.files.map(file => resolve(root, file))),
       )
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        const file = resolve(ctx.filename)
-        if (file === resolve(root, pageSource('systemdesign'))) {
-          return html.replace('<!--courses-->', () =>
-            renderCourseList(course => noteTime(readFileSync(resolve(root, sourceFile(course)), 'utf8'))),
-          )
+        for (const book of stale) {
+          Object.assign(book, readMetadata(noteOf(book)))
+          stale.delete(book)
         }
-        const course = readers.get(file)
-        if (!course) return html
-
-        const markdown = sourceFile(course)
-        const sourceUrl = build ? sourceAsset(course) : markdown.split('/').map(encodeURIComponent).join('/')
-        return readFileSync(resolve(root, template), 'utf8')
-          .replaceAll('<!--course-title-->', () => escapeHtml(course.title))
-          .replace('<!--course-description-->', () => escapeHtml(course.description))
-          .replace('<!--course-source-->', () => `/${sourceUrl}`)
+        const reader = pages.get(resolve(ctx.filename))
+        if (reader) return readerPage(reader.page(reader.files.map(read)))
+        for (const [marker, render] of Object.entries(hubs)) {
+          if (html.includes(marker)) html = html.replace(marker, render)
+        }
+        return html
       },
     },
     generateBundle() {
-      for (const course of COURSES) {
-        this.emitFile({
-          type: 'asset',
-          fileName: sourceAsset(course),
-          source: readFileSync(resolve(root, sourceFile(course))),
-        })
+      for (const { download, files } of READERS) {
+        if (download) this.emitFile({ type: 'asset', fileName: download, source: read(files[0]) })
       }
     },
   }
-  const content = readerContent(name, (html, file) => {
-    const course = readers.get(file)
-    if (!course) return html
-    const markdown = sourceFile(course)
-    const source = readFileSync(resolve(root, markdown), 'utf8')
-    const reader = html.replace('<!--course-time-->', () => noteTime(source))
-    return fillReference(reader, renderSystem(source, { file: markdown, warn: found.warn }), found)
-  })
+
+  const content = {
+    name: 'readers-content',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const reader = pages.get(resolve(ctx.filename))
+        if (!reader) return html
+        const notes = reader.render(reader.files.map(read), { warn: found.warn })
+        const out = html
+          .replace('<!--docs-->', () => notes.html)
+          .replace('<!--sections-->', () => notes.sections)
+          .replace('<!--modules-->', () => notes.contents)
+        found.checkLinks(out, reader.route)
+        found.settle()
+        return out
+      },
+    },
+  }
   return [templates, content]
 }
 
@@ -223,7 +181,7 @@ export const quotesNote = () => {
       found.configure(config)
     },
     configureServer(server) {
-      watchReferences(
+      watchNotes(
         server,
         [QUOTES_NOTE, QUOTES_TODAY].map(file => resolve(root, file)),
       )
@@ -246,83 +204,6 @@ export const quotesNote = () => {
       },
     },
   }
-}
-
-// A book has a real note.md and a virtual index.html. Keep each entry's
-// source path distinct so Vite processes book.html once per route.
-const BOOK_TEMPLATE = pageSource('books', 'book.html')
-
-export const books = () => {
-  const found = problems('books')
-  const dirty = new Set()
-  let readers, notes
-  let root = process.cwd()
-  const templates = {
-    name: 'books',
-    resolveId(id) {
-      if (id.endsWith('/index.html') && readers.has(resolve(root, id))) {
-        return resolve(root, id).replaceAll('\\', '/')
-      }
-    },
-    load(id) {
-      if (id.endsWith('/index.html') && readers.has(resolve(id))) return '<!--book-->'
-    },
-    configResolved(config) {
-      root = config.root
-      found.configure(config)
-      readers = new Map(BOOKS.map(book => [resolve(root, pageSource(book.route)), book]))
-      notes = new Map(BOOKS.map(book => [resolve(root, book.dir, 'note.md'), book]))
-    },
-    configureServer(server) {
-      // The dev HTML middleware only reads physical files. Pass the same
-      // virtual entry through Vite after htmlRoutes rewrites the public URL.
-      const paths = new Set(BOOKS.map(book => '/' + pageSource(book.route)))
-      server.middlewares.use(async (req, res, next) => {
-        const path = req.url.split('?', 1)[0]
-        if (!paths.has(path) || !['GET', 'HEAD'].includes(req.method)) return next()
-        try {
-          const html = await server.transformIndexHtml(path, '<!--book-->', req.originalUrl)
-          res.setHeader('Content-Type', 'text/html; charset=utf-8')
-          res.setHeader('Cache-Control', 'no-cache')
-          res.end(html)
-        } catch (error) {
-          next(error)
-        }
-      })
-      server.watcher.on('change', file => {
-        const book = notes.get(resolve(file))
-        if (book) dirty.add(book)
-      })
-      watchReferences(server, [resolve(root, BOOK_TEMPLATE), ...notes.keys()])
-    },
-    transformIndexHtml: {
-      order: 'pre',
-      handler(html, ctx) {
-        const file = resolve(ctx.filename)
-        const library = file === resolve(root, pageSource('books'))
-        const book = readers.get(file)
-        if (!library && !book) return html
-        for (const entry of dirty) {
-          Object.assign(entry, readMetadata(resolve(root, entry.dir, 'note.md')))
-          dirty.delete(entry)
-        }
-        if (library) return html.replace('<!--shelf-->', () => renderShelf(BOOKS, recentlyAdded(BOOKS, root)))
-        return readFileSync(resolve(root, BOOK_TEMPLATE), 'utf8')
-          .replaceAll('<!--book-title-->', () => escapeHtml(book.title))
-          .replaceAll('<!--book-summary-->', () => escapeHtml(book.summary))
-          .replace('<!--book-byline-->', () => escapeHtml(byline(book)))
-          .replace('<!--book-category-->', () => book.category)
-      },
-    },
-  }
-  const content = readerContent('books', (html, file) => {
-    const book = readers.get(file)
-    if (!book) return html
-    const note = `${book.dir}/note.md`
-    const source = readFileSync(resolve(root, note), 'utf8')
-    return fillReference(html, renderNotebook(source, { file: note, warn: found.warn }), found)
-  })
-  return [templates, content]
 }
 
 // The portfolio's designs (v1–v4) show one résumé, kept in
@@ -353,7 +234,7 @@ export const portfolio = () => {
         const out = fillPage(html, blocks, {
           missing: marker => found.warn(`${design.page}/index.html has ${marker}, which nothing fills`),
         })
-        found.checkLinks(out)
+        found.checkLinks(out, design.page)
         found.settle()
         return out
       },

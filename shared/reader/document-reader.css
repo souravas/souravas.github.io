@@ -390,6 +390,55 @@ pre,
   margin-bottom: 0;
 }
 
+/* ---------- Callouts ----------
+   A note's `> [!kind]`. One that stays open is a quote, in a colour of its own
+   for the kinds that have one, and one that folds is a details. */
+.page .callout-say {
+  --hue: var(--pink);
+}
+
+.page .callout-practice {
+  --hue: var(--green);
+}
+
+.page blockquote.callout > p:first-child strong {
+  color: var(--hue);
+}
+
+details.callout {
+  margin: 0 0 16px;
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.callout > summary {
+  width: fit-content;
+  min-height: var(--control);
+  padding-block: 10px;
+  color: var(--accent);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.callout > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.callout audio {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* A table in a callout stays inside it. */
+.callout .table {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
 /* ---------- Code ----------
    On a phone, a band from edge to edge. Wider, a box in the column,
    wide enough that the longest line never wraps. */

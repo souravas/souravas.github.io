@@ -12,6 +12,7 @@ import { ICON_VERSION } from '../shared/components/page-html.js'
 // HTML plugin has called this for each page).
 export const inlineCss = () => {
   const inlined = new Set()
+  const linked = new Set()
   return {
     name: 'inline-css',
     apply: 'build',
@@ -22,13 +23,17 @@ export const inlineCss = () => {
         if (!bundle) return html
         // The entire library uses one book stylesheet. Keep its hashed URL
         // so the browser can reuse it when the reader opens another book.
-        if (/\/pages\/hope\/books\/.+\/index\.html$/.test(ctx.filename.replaceAll('\\', '/'))) return html
+        const book = /\/pages\/hope\/books\/.+\/index\.html$/.test(ctx.filename.replaceAll('\\', '/'))
         let out = html
         for (const [name, asset] of Object.entries(bundle)) {
           if (asset.type !== 'asset' || !name.endsWith('.css')) continue
           const href = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
           const link = new RegExp(`<link\\b[^>]*\\bhref="/${href}"[^>]*>`)
           if (!link.test(out)) continue
+          if (book) {
+            linked.add(name)
+            continue
+          }
           const css = typeof asset.source === 'string' ? asset.source : Buffer.from(asset.source).toString()
           out = out.replace(link, `<style>${css.trim()}</style>`)
           inlined.add(name)
@@ -39,8 +44,9 @@ export const inlineCss = () => {
     generateBundle: {
       order: 'post',
       handler(_options, bundle) {
-        for (const name of inlined) delete bundle[name]
+        for (const name of inlined) if (!linked.has(name)) delete bundle[name]
         inlined.clear()
+        linked.clear()
       },
     },
   }
