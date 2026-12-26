@@ -1,24 +1,26 @@
 ---
 name: booksummary
-description: Read one EPUB from Sourav's Pending folder cover to cover and write a detailed, chapter-by-chapter summary for souravas.com/books. Research doubtful or dated claims and add sourced "Later research" and "Fact check" notes. Run the book tests, commit the note locally and move the EPUB to Done. Each run claims its own book so several can run at once. Only when Sourav runs /booksummary, optionally with part of a book's title.
+description: Read one EPUB or AZW3 from Sourav's Pending folder cover to cover and write a detailed, chapter-by-chapter summary for souravas.com/books. Research doubtful or dated claims and add sourced "Later research" and "Fact check" notes. Run the book tests, commit the note locally and move the original book to Done. Each run claims its own book so several can run at once. Only when Sourav runs /booksummary, optionally with part of a book's title.
 argument-hint: "[part of a book's title]"
 disable-model-invocation: true
 ---
 
 # /booksummary
 
-One run covers one book. Claim it, extract it, read and summarize each chapter, fact-check its claims, file it under a category, run the book tests, commit the note locally and move the `.epub` to Done.
+One run covers one book. Claim it, extract it, read and summarize each chapter, fact-check its claims, file it under a category, run the book tests, commit the note locally and move the original book to Done.
 
 Running this skill authorizes the local commit on `main`. **Do not pull, rebase or push.** Sourav pushes the commits together later. Skip the full site build and browser preview. Work through the steps without stopping to ask, except where a step says to stop. Book to summarize, if given: `$ARGUMENTS`
 
 | What | Where |
 |---|---|
-| Books waiting | `C:\Users\sourav\Downloads\books\Pending\*.epub` |
-| Books being summarized, each with its draft | `C:\Users\sourav\Downloads\books\Processing\<file>.epub` and `<file>.md` |
+| Books waiting | `C:\Users\sourav\Downloads\books\Pending\` (`.epub` and `.azw3`) |
+| Books being summarized, each with its draft | `C:\Users\sourav\Downloads\books\Processing\<filename>` and `<file>.md` |
 | Claims to check in each, and what the research found | `C:\Users\sourav\Downloads\books\Processing\<file>.claims.md` |
 | Books finished | `C:\Users\sourav\Downloads\books\Done\` |
 | Summaries on the site | `pages/hope/books/<category>/<book>/note.md`, served at `https://souravas.com/books/<book>/`; read [pages/hope/books/CLAUDE.md](../../../pages/hope/books/CLAUDE.md) before writing there |
-| EPUB to text | [scripts/extract_epub.py](scripts/extract_epub.py) |
+| EPUB or AZW3 to text | [scripts/extract_epub.py](scripts/extract_epub.py) |
+
+Use the exact original name including its extension for `<filename>`. Use the same name without the final extension for `<file>`, so both formats of the same name share one draft and claim.
 
 ## 1. Get ready
 
@@ -27,8 +29,9 @@ Running this skill authorizes the local commit on `main`. **Do not pull, rebase 
 
 ## 2. Claim the book
 
-- With an argument, match it case-insensitively against the `.epub` names in Pending and Processing: one match is the book; several, list them and ask which; none, say so and list what is pending.
-- Without one, take the first `.epub` in Pending in alphabetical order. None there: tell Sourav the Pending folder is empty, name any book in Processing, and stop.
+- Include both `.epub` and `.azw3` files, regardless of case, whenever listing Pending or Processing.
+- With an argument, match it case-insensitively against the filenames in Pending and Processing. For several matches, list the full filenames and ask which. For none, say so and list what is pending.
+- Without an argument, take the first book in Pending in alphabetical order across both formats. If there are no supported books there, tell Sourav, name any book in Processing and stop.
 - A book still in Pending with an uncommitted folder under `pages/hope/books/` is being written by a run that did not claim it. Pass over it, or with an argument, stop and say so.
 - If the book is in Pending and a committed `pages/hope/books/*/*/note.md` already has it (same `title:` and `author:`), stop and tell Sourav where its summary is rather than writing it twice.
 - **Claim it before anything else**, extracting included, by creating its draft in Processing and then moving the book there:
@@ -37,22 +40,26 @@ Running this skill authorizes the local commit on `main`. **Do not pull, rebase 
   $books = "C:\Users\sourav\Downloads\books"
   New-Item -ItemType Directory -Force -Path "$books\Processing" | Out-Null
   New-Item -ItemType File -Path "$books\Processing\<file>.md" -ErrorAction Stop | Out-Null
-  Move-Item -LiteralPath "$books\Pending\<file>.epub" -Destination "$books\Processing\" -ErrorAction Stop
+  Move-Item -LiteralPath "$books\Pending\<filename>" -Destination "$books\Processing\" -ErrorAction Stop
   ```
 
   Creating the draft is the claim, in that order and without `-Force`: Windows lets only one run create a file, but can tell two runs that they both moved one. If the draft already exists, another run has the book: list Pending again and claim the next one (with an argument, stop and say so). If the draft was created but the book is gone from Pending, a run has just finished it: delete the empty draft you made and do the same. Never work on a book this run did not claim.
 - **Resume a book in Processing only when Sourav's argument names it.** If the draft, claims file or matching uncommitted `note.md` changed in the last 30 minutes, another run may still be working. Stop and say so.
   - With a draft, extract the book again and continue from the first missing section. If all sections are present, resume step 8 with any unsettled claims.
-  - With no draft, look for the matching title and author under `pages/hope/books/`. If the note is already committed locally, finish filing the EPUB in step 10. If the interrupted run left an uncommitted note, extract the book again and use that note in place for step 9. If there's no note, start the draft from the beginning.
+  - With no draft, look for the matching title and author under `pages/hope/books/`. If the note is already committed locally, finish filing the original book in step 10. If the interrupted run left an uncommitted note, extract the book again and use that note in place for step 9. If there's no note, start the draft from the beginning.
 - Say in one line which book you are starting.
 
 ## 3. Extract it
 
 ```bash
-python -I .claude/skills/booksummary/scripts/extract_epub.py "<path to the .epub in Processing>" "<new empty folder>"
+python -I .claude/skills/booksummary/scripts/extract_epub.py "<path to the original .epub or .azw3 in Processing>" "<new empty folder>"
 ```
 
-Make the output folder new and empty, in this session's scratchpad directory (or a fresh temp folder), never in the repository. The script prints `index.md`: the book's metadata, its length, and every file in reading order with the table-of-contents entries it holds, flagged `skip?` (cover, copyright, contents, index, acknowledgments and the like) or `skim` (endnotes). `toc.md` has the book's table of contents; `images/` its pictures. If it reports DRM, move the book back to Pending, delete its empty draft, stop and tell Sourav. If it fails on a malformed file, Calibre is installed: `ebook-convert "<epub>" "<folder>/book.txt"` gives the whole text as one file.
+Use a new, empty output folder in this session's scratchpad or a fresh temp folder outside the repository. The script reads EPUB directly. For AZW3 it runs Calibre's `ebook-convert` and removes the temporary EPUB automatically.
+
+The script prints `index.md` with the book's metadata, length and every file in reading order with its table-of-contents entries. It flags likely front or back matter as `skip?` and endnotes as `skim`. Look in `toc.md` for the book's table of contents and `images/` for its pictures.
+
+If the script or Calibre reports DRM, move the original book back to Pending, delete only its empty draft, stop and tell Sourav. For a malformed file, try `ebook-convert "<path to the original book>" "<folder>/book.txt"` to get the whole text in one file.
 
 ## 4. Plan from the table of contents
 
@@ -223,7 +230,7 @@ Name only the kinds the note has. With no notes, leave the paragraph as it was.
 - Read the finished draft once from the top against `toc.md`: every section there and in order, every list complete, an `## In practice` closing each chapter, the opening and closing sections written, nothing left as a placeholder, every claim in the claims file settled, and the chapters named in the opening matching where the notes of step 8 are. Fill any gap by reading that part of the book again.
 - Before moving the draft, recheck the title and author and the folder name across all categories. Another run may have added a book since step 2. If either the book or its URL is taken, leave the draft in Processing and report the conflict. Otherwise create the folder from step 7 and move the draft there as `note.md` without overwriting anything. Skip the move when resuming a note already in place.
 - Run `node --test pages/hope/books/shelf.test.js` from the repository root. Fix any problems in this note and rerun the tests. If another book causes a failure, leave it alone and retry after a short wait. Only commit after the tests pass.
-- If you must stop before the tests pass, move the note you just added back to `Processing\<file>.md` without overwriting anything. Leave the EPUB and claims there and report the failure. This keeps an invalid draft from blocking other runs.
+- If you must stop before the tests pass, move the note you just added back to `Processing\<file>.md` without overwriting anything. Leave the original book and claims there and report the failure. This keeps an invalid draft from blocking other runs.
 
 ## 10. Commit locally and file the book
 
@@ -238,14 +245,14 @@ Name only the kinds the note has. With no notes, leave the paragraph as it was.
   ```
 
 - Use a subject like `Add the Atomic Habits summary under Habits`. In a sentence or two, give the chapter count, word count, number of "Later research" and "Fact check" notes and any new category. End with the session's `Co-Authored-By` trailer.
-- Verify the local commit for this note with `git log -1 --oneline -- "$note"`. If the commit failed, keep the EPUB and claims in Processing and report the error. Once the commit exists, move the book to Done.
+- Verify the local commit for this note with `git log -1 --oneline -- "$note"`. If the commit failed, keep the original book and claims in Processing and report the error. Once the commit exists, move the book to Done.
 
   ```powershell
-  Move-Item -LiteralPath "C:\Users\sourav\Downloads\books\Processing\<file>.epub" -Destination "C:\Users\sourav\Downloads\books\Done\" -ErrorAction Stop
+  Move-Item -LiteralPath "C:\Users\sourav\Downloads\books\Processing\<filename>" -Destination "C:\Users\sourav\Downloads\books\Done\" -ErrorAction Stop
   ```
 
 - After the move succeeds, delete this book's claims file and this run's extraction folder.
 
 ## 11. Report
 
-Give the book, its category and whether it's new, word and section counts, the number of each kind of fact-check note, the two or three most important findings and any unresolved claims or gaps in coverage. Report the book test result, the local commit hash and whether the EPUB reached Done. Give `/books/<folder>/` as the future page after Sourav pushes and deployment succeeds. Mention any other book in Processing whose draft and claims have been idle for several hours and how to resume it with `/booksummary <part of its title>`.
+Give the book, its category and whether it's new, word and section counts, the number of each kind of fact-check note, the two or three most important findings and any unresolved claims or gaps in coverage. Report the book test result, the local commit hash and whether the original book reached Done. Give `/books/<folder>/` as the future page after Sourav pushes and deployment succeeds. Mention any other book in Processing whose draft and claims have been idle for several hours and how to resume it with `/booksummary <part of its title>`.

@@ -1,6 +1,7 @@
-"""Turn an .epub into plain-text files, one per document in reading order.
+"""Turn an EPUB or AZW3 into plain-text files, one per document in reading order.
 
     python -I extract_epub.py BOOK.epub OUT_DIR
+    python -I extract_epub.py BOOK.azw3 OUT_DIR
 
 OUT_DIR must be new or empty. It gets:
 
@@ -14,15 +15,19 @@ OUT_DIR must be new or empty. It gets:
                    table-of-contents entry starts
     images/        the book's images, for figures worth looking at
 
-Standard library only. Reads the EPUB as data and runs nothing from it.
+EPUB uses only the standard library. AZW3 needs Calibre's ebook-convert
+on PATH to make a temporary EPUB. The original book stays untouched.
 """
 
 import html
 import posixpath
 import re
+import subprocess
 import sys
+import tempfile
 import textwrap
 import zipfile
+from contextlib import contextmanager
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
@@ -227,17 +232,41 @@ def toc_entries(book, opf_path, manifest, spine_toc):
     return entries
 
 
+@contextmanager
+def as_epub(source):
+    """Keep a converted AZW3 available only while the EPUB reader needs it."""
+    extension = source.suffix.lower()
+    if extension == ".epub":
+        yield source
+        return
+    if extension != ".azw3":
+        sys.exit("Expected an .epub or .azw3 file.")
+
+    with tempfile.TemporaryDirectory(prefix="booksummary-") as folder:
+        epub = Path(folder) / "book.epub"
+        try:
+            result = subprocess.run(
+                ["ebook-convert", source.resolve(), epub, "--no-default-epub-cover"],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace",
+            )
+        except FileNotFoundError:
+            sys.exit("AZW3 extraction requires Calibre's ebook-convert on PATH.")
+        if result.returncode:
+            sys.exit(f"Calibre could not convert {source.name}:\n{result.stdout.strip()}")
+        yield epub
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    epub, dest = Path(sys.argv[1]), Path(sys.argv[2])
+    source, dest = Path(sys.argv[1]), Path(sys.argv[2])
     if dest.exists() and any(dest.iterdir()):
         sys.exit(f"{dest} is not empty; give a new folder")
-    dest.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(epub) as book:
+    with as_epub(source) as epub, zipfile.ZipFile(epub) as book:
+        dest.mkdir(parents=True, exist_ok=True)
         names = set(book.namelist())
         if "META-INF/encryption.xml" in names:
             enc = ET.fromstring(book.read("META-INF/encryption.xml"))
@@ -328,13 +357,13 @@ def main():
             rows.append((name, words, text.count("\n") + 1, about.replace("|", "/"), skip))
 
     lines = [
-        f"# {'; '.join(dc('title')) or epub.stem}",
+        f"# {'; '.join(dc('title')) or source.stem}",
         "",
         f"- Author: {'; '.join(dc('creator')) or 'unknown'}",
         f"- Date: {'; '.join(dc('date')) or 'unknown'}",
         f"- Publisher: {'; '.join(dc('publisher')) or 'unknown'}",
         f"- Language: {'; '.join(dc('language')) or 'unknown'}",
-        f"- Source: {epub.name}",
+        f"- Source: {source.name}",
         f"- Words: about {total:,} in {len(rows)} files; {len(saved)} images in images/",
         "",
         "Read every file not marked skip? or skim in order, each from first line to last.",
