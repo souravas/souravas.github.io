@@ -233,9 +233,9 @@ if (books.length) {
   }
   function savedLayout() {
     try {
-      if (localStorage.getItem('library-layout') === 'compact') return 'compact'
+      if (localStorage.getItem('library-layout') === 'shelf') return 'shelf'
     } catch {}
-    return 'shelf'
+    return 'compact'
   }
   function switchView(view) {
     if (catalog.classList.contains(view)) return

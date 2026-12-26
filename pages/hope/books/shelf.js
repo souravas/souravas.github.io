@@ -200,7 +200,7 @@ function subject({ key, name, books, hue }, ranks, total) {
 }
 
 // The static shelves are ready to read. Only hold back the list when a
-// saved layout or a URL will change which books appear in the first row.
+// layout or a URL will change which books appear in the first row.
 const RESTORE_SHELF = `<script>
     (() => {
       const params = new URLSearchParams(location.search);
@@ -213,9 +213,9 @@ const RESTORE_SHELF = `<script>
       const results = document.getElementById("results");
       const applied = document.getElementById("applied");
       if (filters || sorted) applied.classList.add("pending");
-      let compact = false;
-      try { compact = localStorage.getItem("library-layout") === "compact"; } catch {}
-      if (compact || filters || sorted || params.get("q")) {
+      let shelf = false;
+      try { shelf = localStorage.getItem("library-layout") === "shelf"; } catch {}
+      if (!shelf || filters || sorted || params.get("q")) {
         results.hidden = true;
         addEventListener("DOMContentLoaded", () => {
           if (!results.hidden) return;
@@ -285,7 +285,7 @@ export function renderShelf(books, recent = []) {
             <option value="progress">Progress</option>
           </select>
         </label>
-        <div class="views" role="group" aria-label="Library view"><button data-view="shelf">Shelf</button><button data-view="compact">Compact</button></div>
+        <div class="views" role="group" aria-label="Library view"><button data-view="compact">Compact</button><button data-view="shelf">Shelf</button></div>
         <div id="applied"></div>
       </div>
       <dialog class="settings-sheet" id="filter-sheet" aria-labelledby="filter-title">

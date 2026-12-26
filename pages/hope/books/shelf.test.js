@@ -114,7 +114,7 @@ test('the static library has one shelf per subject and only one copy of each tit
     { ...book, title: 'Platonic', slug: 'platonic' },
   ])
   assert.match(html, /id="catalog" class="shelf"/)
-  assert.match(html, /data-view="shelf">Shelf<\/button><button data-view="compact">Compact/)
+  assert.match(html, /data-view="compact">Compact<\/button><button data-view="shelf">Shelf/)
   assert.deepEqual(
     [...html.matchAll(/data-shelf="(.*?)"/g)].map(match => match[1]),
     ['habits', 'social'],
