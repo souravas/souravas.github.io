@@ -296,8 +296,61 @@ button:disabled {
   border-radius: 2px;
 }
 
-:where(progress, input) {
+:where(input) {
   accent-color: var(--accent);
+}
+
+/* ---------- Checkboxes and progress bars ----------
+   Drawn here, because a browser's own keep a grey of theirs on every theme.
+   High contrast mode has its own colours, so it keeps the browser's. */
+@media (forced-colors: none) {
+  :where(progress) {
+    overflow: hidden;
+    border: 0;
+    border-radius: 99px;
+    background: var(--rule);
+    appearance: none;
+  }
+
+  progress::-webkit-progress-bar {
+    background: none;
+  }
+
+  progress::-webkit-progress-value {
+    border-radius: 99px;
+    background: var(--accent);
+  }
+
+  progress::-moz-progress-bar {
+    border-radius: 99px;
+    background: var(--accent);
+  }
+
+  :where(input[type='checkbox']) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1px solid var(--muted);
+    border-radius: 5px;
+    background: none;
+    appearance: none;
+  }
+
+  :where(input[type='checkbox']):checked {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  :where(input[type='checkbox']):checked::before {
+    width: 60%;
+    height: 60%;
+    background: var(--bg);
+    clip-path: polygon(14% 44%, 0 60%, 40% 96%, 100% 18%, 84% 4%, 38% 66%);
+    content: '';
+  }
 }
 
 /* ---------- Motion ---------- */

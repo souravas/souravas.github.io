@@ -441,7 +441,6 @@ progress {
   display: block;
   width: 100%;
   height: 5px;
-  accent-color: var(--accent);
 }
 
 #empty {
