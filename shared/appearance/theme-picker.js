@@ -61,10 +61,9 @@ export function initAppearance(fields) {
   const reading = page === 'learn'
   const meta = document.querySelector('meta[name="theme-color"]')
   const siteKey = 'personal-look'
-  const localKey = 'look:' + location.pathname.replace(/^\/|\/$/g, '')
   const favoritesKey = 'favorite-themes'
   const media = matchMedia('(prefers-color-scheme: light)')
-  let local, system, favorites, theme, textSize
+  let system, favorites, theme, textSize
   let built = false
 
   function showControls() {
@@ -74,26 +73,14 @@ export function initAppearance(fields) {
         <button type="button" class="settings-chip" data-star></button>
         <p class="settings-note" data-system>${THEMES[DAY].name} in light mode, ${THEMES[DEFAULT_THEME].name} in dark mode.</p>
         ${Object.keys(FAMILIES).map(familyGroup).join('')}
-        ${reading ? textSizeField() : ''}
-        <fieldset class="settings-field">
-          <legend>Apply colors to</legend>
-          <div class="settings-choices split">
-            <label><input type="radio" name="local" value="0"><span class="settings-chip">Personal pages</span></label>
-            <label><input type="radio" name="local" value="1"><span class="settings-chip">Only this page</span></label>
-          </div>
-          <p class="settings-note" data-scope></p>
-        </fieldset>`
+        ${reading ? textSizeField() : ''}`
       for (const key of ['system', ...Object.keys(THEMES)]) fields.querySelector('.themes').append(themeChoice(key))
     }
     arrange()
     for (const input of fields.querySelectorAll('input')) {
       if (input.name === 'theme') input.checked = input.value === (system ? 'system' : theme)
-      else if (input.name === 'local') input.checked = Boolean(Number(input.value)) === local
       else input.checked = Number(input.value) === textSize
     }
-    fields.querySelector('[data-scope]').textContent = local
-      ? 'This page overrides your site colors.'
-      : 'Pages with their own colors keep them.'
     fields.querySelector('[data-system]').hidden = !system
     const star = fields.querySelector('[data-star]')
     star.hidden = system
@@ -139,11 +126,9 @@ export function initAppearance(fields) {
   const record = () => ({ ...colors(system ? DEFAULT_THEME : theme), system, day: system ? colors(DAY) : null })
 
   function restore() {
-    const override = readSettings(localKey)
     const global = readSettings(siteKey)
     const legacy = readSettings(key)
-    local = Boolean(override.theme)
-    const active = local ? override : global.theme ? global : legacy
+    const active = global.theme ? global : legacy
     system = Boolean(active.system)
     const ids = readSettings(favoritesKey).ids
     favorites = Array.isArray(ids)
@@ -156,8 +141,6 @@ export function initAppearance(fields) {
     return active
   }
 
-  const persist = () => saveSettings(local ? localKey : siteKey, record())
-
   // A theme changed or merged since it was saved leaves its old colours in
   // the record. Save the new ones, so the next first paint has them. Only on
   // load: tabs on two versions of the site would answer each other forever.
@@ -165,7 +148,7 @@ export function initAppearance(fields) {
     if (!active.theme) return
     const now = record()
     if (JSON.stringify(now.paint) === JSON.stringify(active.paint)) return
-    saveSettings(local ? localKey : readSettings(siteKey).theme ? siteKey : key, now)
+    saveSettings(readSettings(siteKey).theme ? siteKey : key, now)
   }
 
   fields.addEventListener('click', ({ target }) => {
@@ -181,18 +164,7 @@ export function initAppearance(fields) {
     } else if (name === 'theme') {
       system = value === 'system'
       apply(system ? systemTheme() : value)
-      persist()
-    } else if (name === 'local') {
-      local = value === '1'
-      if (local) {
-        showControls()
-        persist()
-        return
-      }
-      try {
-        localStorage.removeItem(localKey)
-      } catch {}
-      restore()
+      saveSettings(siteKey, record())
     }
   })
 
@@ -201,7 +173,7 @@ export function initAppearance(fields) {
     if (system) restore()
   })
   window.addEventListener('storage', event => {
-    if ([siteKey, localKey, favoritesKey, key, null].includes(event.key)) restore()
+    if ([siteKey, favoritesKey, key, null].includes(event.key)) restore()
   })
   addEventListener('pageshow', e => {
     if (e.persisted) restore()

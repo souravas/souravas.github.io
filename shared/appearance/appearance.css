@@ -149,29 +149,8 @@
   background: var(--soft);
 }
 
-/* ---------- Choices ---------- */
 .appearance [data-star] {
   margin-top: 12px;
-}
-
-.appearance .split {
-  flex-wrap: nowrap;
-  padding: 3px;
-  gap: 3px;
-  background: var(--face);
-  border-radius: var(--radius);
-}
-
-.split label {
-  flex: 1;
-}
-
-.split .settings-chip {
-  width: 100%;
-  justify-content: center;
-  border: 0;
-  text-align: center;
-  padding: 4px;
 }
 
 .settings-sheet .settings-head {

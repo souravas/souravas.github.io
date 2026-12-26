@@ -122,12 +122,11 @@ test("the stylesheet starts in the default theme's own colours", () => {
   assert.deepEqual(base, paint)
 })
 
-test('first paint honors page overrides and system light mode', () => {
+test('first paint follows the shared choice, in system light mode too', () => {
   const script = readFileSync(new URL('./theme-head.js', import.meta.url), 'utf8')
   const record = theme => ({ theme, paint: themePaint(theme) })
   const store = {
     'personal-look': { ...record('tokyonight'), system: true, day: record('paper') },
-    'look:books/atomic-habits': record('nord'),
     'learn-settings': { textSize: 1.15 },
   }
   function restore(pathname, page, matches) {
@@ -152,7 +151,10 @@ test('first paint honors page overrides and system light mode', () => {
     return applied
   }
   assert.deepEqual(restore('/books/', 'learn', true), { ...record('paper').paint, '--text-size': 1.15 })
-  assert.deepEqual(restore('/books/atomic-habits/', 'learn', true), { ...record('nord').paint, '--text-size': 1.15 })
+  assert.deepEqual(restore('/books/atomic-habits/', 'learn', false), {
+    ...record('tokyonight').paint,
+    '--text-size': 1.15,
+  })
   assert.deepEqual(restore('/pomodoro/', 'pomodoro', false), record('tokyonight').paint)
   assert.deepEqual(restore('/pomodoro', 'pomodoro', true), record('paper').paint)
 })

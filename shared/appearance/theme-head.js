@@ -5,8 +5,7 @@
     const page = root.dataset.appearance
     const read = key => JSON.parse(localStorage.getItem(key))
     const legacy = read(page + '-settings')
-    const scope = globalThis.location?.pathname.replace(/^\/|\/$/g, '') || page
-    const choice = read('look:' + scope) || read('personal-look') || legacy
+    const choice = read('personal-look') || legacy
     const light = choice?.system && globalThis.matchMedia?.('(prefers-color-scheme: light)').matches
     const paint = (light ? choice.day : choice)?.paint
     if (page === 'pomodoro') {

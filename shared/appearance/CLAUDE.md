@@ -10,17 +10,16 @@ Follow [Fit](../../pages/apps/fit/index.html). Set `data-appearance` on `<html>`
 
 ## Saved choices
 
-[theme-head.js](theme-head.js) restores colours before first paint. Keep it in sync with the picker. A route override uses the full path without leading or trailing slashes, even when several pages share `data-appearance="learn"`.
+[theme-head.js](theme-head.js) restores colours before first paint. Keep it in sync with the picker. One choice covers every personal page. The *Only this page* override went on 26 December 2026, and its old `look:<route>` records are left unread.
 
 | Priority | Storage key | Purpose |
 |---|---|---|
-| 1 | `look:<route>` | Only this page, e.g. `look:code/python` |
-| 2 | `personal-look` | Shared personal page palette |
-| 3 | `<page>-settings` | Legacy colours when no newer choice exists |
+| 1 | `personal-look` | Shared personal page palette |
+| 2 | `<page>-settings` | Legacy colours when no newer choice exists |
 
 The picker saves a record's colours again on load when its theme has changed since. Keep that to page load, because tabs on two versions of the site would otherwise answer each other's storage events forever.
 
-Keep `learn-settings.textSize` independent of palette scope. Timer preferences stay in `pomodoro-settings`. Favourites use `favorite-themes`. A theme is the whole choice of colour: custom accents and tinted backgrounds went on 26 December 2026, because they clashed with full palettes. Records from before may still hold them, and nothing reads them.
+Keep `learn-settings.textSize` independent of the palette. Timer preferences stay in `pomodoro-settings`. Favourites use `favorite-themes`. A theme is the whole choice of colour: custom accents and tinted backgrounds went on 26 December 2026, because they clashed with full palettes. Records from before may still hold them, and nothing reads them.
 
 ## Using the colours
 
