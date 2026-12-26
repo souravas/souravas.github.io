@@ -2,12 +2,17 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
+const files = readdirSync('dist', { recursive: true }).map(file => file.replaceAll('\\', '/'))
+const reader = /^books\/.+\/index\.html$/
+const bookCount = files.filter(path => reader.test(path)).length
+
 // Per-file limits allow new books and courses without raising a site-wide cap.
+// The library lists every book, so its limit is a page plus a share for each.
 // Text is measured as sent over gzip. Fonts and images are already compressed.
 const limits = [
   [/^v\d+\/index\.html$/, 18],
   [/^(?:books\/.+|systemdesign\/.+|code\/python|kannada)\/index\.html$/, 280],
-  [/^books\/index\.html$/, 96],
+  [/^books\/index\.html$/, 16 + bookCount / 2],
   [/^quotes\/index\.html$/, 72],
   [/\.html$/, 16],
   [/\.js$/, 17],
@@ -22,8 +27,7 @@ let images = 0
 function budget(name, size, kib) {
   assert.ok(size <= kib * 1024, name + ' is ' + Math.ceil(size / 1024) + ' KiB, over its ' + kib + ' KiB limit')
 }
-for (const file of readdirSync('dist', { recursive: true })) {
-  const path = file.replaceAll('\\', '/')
+for (const path of files) {
   const limit = limits.find(([pattern]) => pattern.test(path))
   if (!limit) continue
   const data = readFileSync('dist/' + path)
@@ -32,7 +36,7 @@ for (const file of readdirSync('dist', { recursive: true })) {
   if (path.endsWith('.js')) scripts += size
   if (path.endsWith('.woff2')) fonts += size
   if (/\.(?:png|ico|svg|webp|jpe?g)$/.test(path)) images += size
-  if (/^books\/.+\/index\.html$/.test(path)) {
+  if (reader.test(path)) {
     const link = /<link\b[^>]*rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"/.exec(data.toString())
     assert.ok(link, 'Missing cacheable stylesheet in ' + path)
     books.add(link[1])
