@@ -69,6 +69,19 @@ async function portfolio(browser, origin) {
     await page.setViewportSize(desktop)
     await open(page, '/' + design + '/')
     await checkAccessibility(page)
+    await page.setViewportSize({ width: 3840, height: 2160 })
+    for (const id of ['work', 'about', 'skills', 'credentials', 'contact']) {
+      const link = page.locator('header a[href="#' + id + '"]').first()
+      await link.click()
+      await page.waitForFunction(hash => document.querySelector('header a[aria-current]')?.hash === hash, '#' + id)
+      const header = await page.locator('header').first().boundingBox()
+      const section = await page.locator('#' + id).boundingBox()
+      assert.ok(
+        section.y >= header.y + header.height - 1 && section.y < 2160,
+        design + ' ' + id + ' must clear the sticky header',
+      )
+    }
+    await open(page, '/' + design + '/')
     await page.setViewportSize({ width: 667, height: 320 })
     if (await page.locator('#navToggle').count()) {
       const button = page.locator('#navToggle')
@@ -88,6 +101,22 @@ async function portfolio(browser, origin) {
       await page.keyboard.press('Escape')
       assert.equal(await page.evaluate(() => document.activeElement.id), 'navToggle')
     }
+    // A timeout is ambiguous. Never retry or open a mail app automatically.
+    await page.evaluate(() => {
+      window.fetch = async (_, options) => {
+        if (!options.signal) throw new Error('Missing timeout')
+        throw new DOMException('Timed out', 'TimeoutError')
+      }
+    })
+    await page.fill('#name', 'Browser check')
+    await page.fill('#email', 'check@example.invalid')
+    await page.fill('#message', 'Unconfirmed message')
+    await page.click('#contact-form button[type=submit]')
+    const fallback = page.locator('#contact-form [role=status] a')
+    await fallback.waitFor()
+    assert.match(await fallback.getAttribute('href'), /^mailto:.*Unconfirmed%20message/)
+    assert.equal(await page.inputValue('#message'), 'Unconfirmed message')
+    assert.ok(await page.isEnabled('#contact-form button[type=submit]'))
     // Hold the response so editing during submission is deterministic.
     await page.evaluate(() => {
       window.fetch = () =>
@@ -95,8 +124,6 @@ async function portfolio(browser, origin) {
           window.finishSend = () => done(new Response('{}'))
         })
     })
-    await page.fill('#name', 'Browser check')
-    await page.fill('#email', 'check@example.invalid')
     await page.fill('#message', 'Original message')
     await page.click('#contact-form button[type=submit]')
     await page.fill('#message', 'New draft')
@@ -128,20 +155,86 @@ async function portfolio(browser, origin) {
 
 // Every page, and the designs in dark too (portfolio() has them in light).
 // The books share one reader, so one stands for them all.
+const book = [...PAGES.keys()].find(route => route.startsWith('books/'))
+const routes = [...PAGES.keys()].filter(route => !route.startsWith('books/') || route === book)
+
 async function accessibility(browser, origin) {
   const page = await session(browser, origin, { colorScheme: 'dark' })
   // The openers stay on their page, saying the browser blocked their tabs.
   await page.addInitScript(() => {
     window.open = () => null
   })
-  const book = [...PAGES.keys()].find(route => route.startsWith('books/'))
-  const routes = [...PAGES.keys()].filter(route => !route.startsWith('books/') || route === book)
   for (const route of [...routes, 'missing-page-check']) {
     await open(page, '/' + route + '/')
+    if (route === 'fit') await page.click('.week + details summary')
     await checkAccessibility(page)
+    if (route === book) {
+      await page.click('#search-button')
+      await page.fill('#find-input', 'a')
+      await page.locator('.hit-path').first().waitFor()
+      await checkAccessibility(page)
+    }
   }
   await page.context().close()
   console.log('Accessibility passed on ' + (routes.length + 1) + ' pages')
+}
+
+// Exercise the production styles on a fresh wide load. A missing reader
+// stylesheet can leave a visible outline stacked above the whole document.
+async function wideLayouts(browser, origin) {
+  const page = await session(browser, origin, { viewport: { width: 3440, height: 1440 } })
+  await page.addInitScript(() => {
+    window.open = () => null
+  })
+  for (const route of routes) {
+    await open(page, '/' + route + '/')
+    const visible = await page.evaluate(() => {
+      const visibleBox = el => {
+        const r = el.getBoundingClientRect()
+        return (
+          el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+          r.left >= 0 &&
+          r.right <= innerWidth &&
+          r.top >= 0 &&
+          r.top < innerHeight &&
+          r.width > 10 &&
+          r.height > 10
+        )
+      }
+      const main = document.querySelector('main')
+      const heading = document.querySelector('#q') || document.querySelector('h1')
+      const menu = document.querySelector('#open-settings, header a')
+      return (
+        document.documentElement.scrollWidth <= innerWidth + 1 &&
+        visibleBox(main) &&
+        visibleBox(heading) &&
+        visibleBox(menu) &&
+        document.styleSheets.length > 0
+      )
+    })
+    assert.ok(visible, route + ' must show its main area and navigation on ultrawide screens')
+    if (await page.locator('#reader-outline').count()) await checkRail(page, route)
+    if (route === 'start') {
+      const keys = page.locator('.group .links a')
+      assert.ok(await keys.count())
+      assert.ok(
+        await keys.evaluateAll(items =>
+          items.every(item => {
+            const r = item.getBoundingClientRect()
+            return r.width > 40 && r.height > 40 && r.top >= 0 && r.bottom <= innerHeight
+          }),
+        ),
+        'Every launcher key must fit on screen',
+      )
+    }
+    if (route === 'chess') {
+      const left = await page.locator('.goal').boundingBox()
+      const right = await page.locator('.moves').boundingBox()
+      assert.ok(left.x + left.width <= right.x, 'Chess must keep its two columns on failure')
+    }
+  }
+  await page.context().close()
+  console.log('Ultrawide layouts passed on ' + routes.length + ' pages')
 }
 
 async function launchers(page) {
@@ -187,41 +280,99 @@ async function stability(browser, origin) {
   })
   await page.addInitScript(() => {
     window.open = () => null
-    const place = { place: 'x', child: 0, offset: 0, section: 'One', percent: 40, title: 'Atomic Habits', at: 1 }
+    if (window.top !== window) return
+    const place = {
+      place: 'x',
+      child: 0,
+      offset: 0,
+      section: 'One',
+      percent: 40,
+      title: 'Atomic Habits',
+      at: Date.now(),
+    }
+    localStorage.setItem('fit-options', JSON.stringify({ sets: true, all: true }))
+    localStorage.setItem('keypad', JSON.stringify({ dense: true }))
+    if (location.hash) localStorage.setItem('library-layout', 'shelf')
     localStorage.setItem('learn-reading', JSON.stringify({ '/books/atomic-habits/': place }))
     window.shift = 0
     new PerformanceObserver(list => {
       for (const entry of list.getEntries()) window.shift += entry.value
     }).observe({ type: 'layout-shift', buffered: true })
   })
-  for (const path of ['/start/', '/books/', '/books/atomic-habits/', '/quotes/#browse', '/cloud/']) {
+  for (const path of [
+    '/start/',
+    '/books/',
+    '/books/?sort=recent',
+    '/books/#psychology',
+    '/books/?q=sleep',
+    '/books/atomic-habits/',
+    '/quotes/#browse',
+    '/cloud/',
+    '/hope/',
+    '/fit/',
+    '/chess/',
+  ]) {
     await open(page, path)
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
     await page.waitForTimeout(200)
     const shift = await page.evaluate(() => window.shift)
+    if (path.startsWith('/books/?') || path.startsWith('/books/#')) {
+      assert.ok(await page.locator('#results .book:visible').count(), path + ' must show matching results')
+      assert.equal(await page.locator('#reading').isVisible(), path.includes('sort='))
+    }
     assert.ok(shift < 0.02, path + ' shifts by ' + shift.toFixed(3) + ' once its scripts run')
   }
+  await page.setViewportSize(desktop)
+  await open(page, '/start/')
+  await page.waitForSelector('body.dense #open-settings:not([hidden])')
+  await page.waitForTimeout(200)
+  assert.ok((await page.evaluate(() => window.shift)) < 0.02, 'Compact keys shifted on desktop')
+  await page.setViewportSize(phone)
   await open(page, '/books/')
   await page.click('#filter-button')
   const spilled = await page.$$eval('#filter-sheet button', buttons =>
     buttons.filter(button => button.scrollWidth > button.clientWidth).map(button => button.textContent),
   )
   assert.deepEqual(spilled, [], 'Library filters must fit their words')
+  await open(page, '/quotes/')
+  const bottom = await page.evaluate(() => {
+    document.documentElement.style.setProperty('--text-size', '1.3')
+    const { quotes, paint } = window.quotes
+    const longest = quotes.reduce((best, [words], i) => (words.length > quotes[best][0].length ? i : best), 0)
+    paint(longest, false)
+    return document.querySelector('#another').getBoundingClientRect().bottom
+  })
+  assert.ok(bottom > 0 && bottom <= phone.height, 'Quote actions must remain on screen with large text')
+  // Even when the module fails, a filtered link must still show the static catalog.
+  await page.route('**/*.js', route => route.abort())
+  await open(page, '/books/?q=sleep')
+  assert.ok(await page.locator('#results .book').first().isVisible())
   await page.context().close()
   console.log('Layout stability with slow scripts and filter labels passed')
 }
 
 // From 1180px the outline is a rail beside the content. Below that it opens as
 // a sheet. An outline without its styles is still visible, so measure both.
+async function checkRail(page, path) {
+  const rail = await page.locator('#reader-outline').boundingBox()
+  const content = await page.locator('#content').boundingBox()
+  assert.ok(rail && rail.width > 100 && rail.x + rail.width <= content.x, path + ' outline must sit beside the content')
+  assert.ok(
+    content.width >= 800 && content.y < page.viewportSize().height,
+    path + ' content must be visible and readable',
+  )
+}
+
 async function readerLayouts(page) {
   const outline = page.locator('#reader-outline')
   for (const path of ['/books/atomic-habits/', '/code/python/', '/systemdesign/beginners/', '/kannada/']) {
     await page.setViewportSize(desktop)
     await open(page, path)
-    const rail = await outline.boundingBox()
-    const content = await page.locator('#content').boundingBox()
-    assert.ok(rail && rail.x + rail.width <= content.x, path + ' outline must sit beside the content')
-    assert.ok(content.width >= 800, path + ' content is only ' + content.width + 'px wide')
+    await checkRail(page, path)
+    await page.setViewportSize({ width: 1180, height: 820 })
+    await checkRail(page, path)
+    await page.setViewportSize({ width: 1179, height: 820 })
+    assert.ok(await page.locator('#jump-button').isVisible())
     await page.setViewportSize(phone)
     await page.click('#jump-button')
     const sheet = await outline.boundingBox()
@@ -263,10 +414,17 @@ async function highlights(page) {
   await page.setViewportSize(desktop)
   for (const path of ['/code/python/', '/systemdesign/design-patterns/']) {
     await open(page, path)
-    const quote = await page.evaluate(() => {
+    const quote = await page.evaluate(async () => {
       const text = [...document.querySelectorAll('.sec > .code ~ p, .sec > .diagram ~ p')].find(
         p => p.firstChild.nodeType === Node.TEXT_NODE && p.firstChild.length > 20,
       )
+      const copy = text.closest('.sec').querySelector('.copy')
+      if (copy) {
+        navigator.clipboard.writeText = async () => {}
+        copy.click()
+        await Promise.resolve()
+        if (copy.dataset.feedback !== 'Copied') throw new Error('Missing Copy feedback')
+      }
       text.scrollIntoView({ block: 'center' })
       getSelection().setBaseAndExtent(text.firstChild, 0, text.firstChild, 20)
       return getSelection().toString()
@@ -277,16 +435,114 @@ async function highlights(page) {
     assert.deepEqual(await drawn(), [quote], path)
     await page.reload()
     assert.deepEqual(await drawn(), [quote], path + ' must keep its highlight after a reload')
+    if (path === '/code/python/') {
+      await page.evaluate(() => {
+        const key = 'reader:/code/python'
+        const saved = JSON.parse(localStorage.getItem(key))
+        saved.marks[0].start += 2
+        saved.marks[0].end += 2
+        localStorage.setItem(key, JSON.stringify(saved))
+      })
+      await page.reload()
+      assert.deepEqual(await drawn(), [quote], 'Recover a highlight made while an older Copy button said Copied')
+    }
   }
+  await open(page, '/kannada/')
+  await page.evaluate(() => {
+    const text = document.querySelector('.sec details p')
+    text.closest('details').open = true
+    getSelection().selectAllChildren(text)
+  })
+  await page.click('#reader-options')
+  await page.click('#save-selection')
+  await page.reload()
+  await page.click('#reader-options')
+  await page.click('#saved-places a')
+  assert.ok(await page.locator('.sec details p').first().isVisible())
   // The Python reference's bookmarks from when it was /code show on the first visit.
   await page.evaluate(() => {
     localStorage.clear()
     localStorage.setItem('reader:/code', JSON.stringify({ marks: [{ id: 'sorting', title: 'Sorting' }] }))
+    localStorage.setItem('reader:/code/python', JSON.stringify({ visited: { arrays: 3 } }))
   })
   await open(page, '/code/python/')
   assert.equal(await page.locator('#saved-places a').textContent(), 'Sorting')
+  await page.reload()
+  assert.equal(await page.locator('#saved-places a').count(), 1)
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('reader:/code/python')).visited.arrays), 3)
+  assert.equal(await page.evaluate(() => localStorage.getItem('reader:/code')), null)
+  await page.evaluate(() => {
+    localStorage.setItem('reader:/code', localStorage.getItem('reader:/code/python'))
+    localStorage.removeItem('reader:/code/python')
+  })
+  await page.addInitScript(() => {
+    if (location.search !== '?quota') return
+    const write = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'reader:/code/python') throw new DOMException('Full', 'QuotaExceededError')
+      write.call(this, key, value)
+    }
+  })
+  await open(page, '/code/python/?quota')
+  assert.ok(await page.evaluate(() => localStorage.getItem('reader:/code')))
   await page.evaluate(() => localStorage.clear())
-  console.log('Saved highlights passed')
+  console.log('Saved highlights, disclosures and bookmark migration passed')
+}
+
+// Only the tab with a user gesture can play sound. Hold one tab's timers
+// back to test both possible writers without relying on scheduler timing.
+async function alarms(browser, origin) {
+  const controller = await session(browser, origin)
+  await open(controller, '/hope/')
+  const context = controller.context()
+  await controller.evaluate(() => {
+    localStorage.setItem(
+      'pomodoro-settings',
+      JSON.stringify({ notify: false, start: false, autoBreak: false, alarm: true }),
+    )
+  })
+  await context.addInitScript(() => {
+    window.notes = 0
+    const create = AudioContext.prototype.createOscillator
+    AudioContext.prototype.createOscillator = function () {
+      window.notes++
+      return create.call(this)
+    }
+    const timeout = window.setTimeout
+    const interval = window.setInterval
+    window.setTimeout = (fn, ms, ...args) => timeout(fn, window.lag && ms < 1000 ? 5000 : ms, ...args)
+    window.setInterval = (fn, ms, ...args) => interval(fn, window.lag && ms === 250 ? 5000 : ms, ...args)
+  })
+  const a = await context.newPage()
+  const b = await context.newPage()
+  await open(a, '/pomodoro/')
+  await open(b, '/pomodoro/')
+  await a.locator('#dial').press('ArrowRight')
+  for (const [index, first] of [b, a, b].entries()) {
+    // Both tabs can play in the last round.
+    if (index === 2) await b.locator('#dial').press('ArrowRight')
+    for (const tab of [a, b])
+      await tab.evaluate(lag => {
+        window.lag = lag
+      }, tab !== first)
+    await controller.evaluate(() => {
+      const timer = JSON.parse(localStorage.getItem('pomodoro'))
+      localStorage.setItem(
+        'pomodoro',
+        JSON.stringify({ ...timer, mode: 'focus', endsAt: Date.now() + 300, total: 60000 }),
+      )
+    })
+    await controller.waitForFunction(() => {
+      const state = JSON.parse(localStorage.getItem('pomodoro'))
+      return state.mode === 'break' && state.completion?.end === Number(localStorage.getItem('pomodoro-alarm'))
+    })
+    for (const tab of [a, b]) await tab.waitForSelector('html[data-mode=break]')
+    const notes = await Promise.all([a, b].map(tab => tab.evaluate(() => window.notes)))
+    assert.equal(notes[0] + notes[1], (index + 1) * 6, 'Exactly one chime per completion')
+    assert.equal(await controller.evaluate(() => JSON.parse(localStorage.getItem('pomodoro')).done), index + 1)
+  }
+  await context.close()
+  console.log('One chime and one session across two Pomodoro tabs passed')
 }
 
 async function offline(browser, origin) {
@@ -364,11 +620,13 @@ const dev = await unstable_dev('worker/index.js', {
 try {
   const origin = 'http://127.0.0.1:' + dev.port
   await checkHosting(origin)
-  const browser = await chromium.launch({ channel: 'chrome' })
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] })
   try {
     await portfolio(browser, origin)
     const page = await session(browser, origin)
     await accessibility(browser, origin)
+    await wideLayouts(browser, origin)
+    await alarms(browser, origin)
     await stability(browser, origin)
     await launchers(page)
     await savedChoices(page)

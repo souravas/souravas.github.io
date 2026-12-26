@@ -20,7 +20,7 @@ for (const [route, parent, index] of [
 ]) {
   test(route + ' keeps navigation, keyboard access and rendering hooks', () => {
     const { page } = READERS.find(reader => reader.route === route)
-    const html = fillPageNav(readerPage(page(['# Note', '', '']))).replace('<!--settings-->', settingsDialog)
+    const html = fillPageNav(readerPage(page(() => '# Note'))).replace('<!--settings-->', settingsDialog)
     assert.ok(html.includes('href="' + parent + '"'))
     assert.doesNotMatch(html, /undefined|\[object/)
     for (const id of [

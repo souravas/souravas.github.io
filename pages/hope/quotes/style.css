@@ -77,12 +77,16 @@ h1,
 
 /* ---------- Controls ---------- */
 .controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--bg);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-block: 1rem;
+  padding-block: 1rem max(1rem, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
 }
 

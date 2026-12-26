@@ -20,17 +20,18 @@ for (const block of document.querySelectorAll('.code')) {
   button.type = 'button'
   button.textContent = 'Copy'
   button.setAttribute('aria-label', 'Copy this code')
+  // Keep the text node stable. Saved highlights count it in their offsets.
   let timer
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(block.querySelector('code').textContent.replace(/\n$/, ''))
-      button.textContent = 'Copied'
+      button.dataset.feedback = 'Copied'
     } catch {
-      button.textContent = 'Not copied'
+      button.dataset.feedback = 'Not copied'
     }
     clearTimeout(timer)
     timer = setTimeout(() => {
-      button.textContent = 'Copy'
+      delete button.dataset.feedback
     }, 1400)
   })
   head.append(button)

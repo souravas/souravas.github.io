@@ -67,9 +67,9 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 
 ## Build
 
-- [Vite](vite.config.js) orders the plugins. [Documents](build/documents.js) makes the [readers](build/readers.js) and expands templates before HTML processing, and inserts long reader content afterwards. [Metadata](build/metadata.js) fills date and experience tokens. [HTML processing](build/html.js) keeps one cacheable stylesheet for book readers, inlines other CSS and checks duplicate IDs in assembled pages. Broken content links, unresolved portfolio markers and invalid quotes warn in dev and fail builds.
+- [Vite](vite.config.js) orders the plugins. [Documents](build/documents.js) makes the [readers](build/readers.js) and expands templates before HTML processing, and inserts long reader content afterwards. [Metadata](build/metadata.js) fills date and experience tokens. [HTML processing](build/html.js) keeps one cacheable stylesheet for book readers, inlines other CSS and checks IDs, CSP order and links in assembled pages. [Routes](build/routes.js) resolves internal links against generated pages, fragments, redirects and assets. Reader and portfolio fragment errors, unresolved portfolio markers and invalid quotes also warn in dev.
 - Use [shared markers](shared/components/page-html.js) as in [Hope](pages/hope/hub/index.html). Personal pages start with `<!--personal-head-->` (variants for Chess, Fit and openers). Keep title and description local. Follow with `<!--personal-icons-->` for indexing and icons, then list font preloads in `<!--fonts:inter-tight instrument-serif-->`. Keep `<!--analytics-->` before the closing body. The build checks CSP, indexing, icons and analytics.
-- Static files bypass Vite. For favicon changes regenerate PNGs, ICO and maskable icon. Bump `ICON_VERSION` in [page-html.js](shared/components/page-html.js) and match [404](public/404.html) and [manifest](public/manifest.webmanifest). Preserve the Pomodoro icons.
+- Static files bypass Vite. When changing the 404 stylesheet, update its CSP hash in [404.html](public/404.html). For favicon changes regenerate PNGs, ICO and maskable icon. Bump `ICON_VERSION` in [page-html.js](shared/components/page-html.js) and match [404](public/404.html) and [manifest](public/manifest.webmanifest). Preserve the Pomodoro icons.
 
 ## Deployment
 

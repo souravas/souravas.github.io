@@ -100,8 +100,9 @@ test('headings, icons, notes, controls and code read on each palette', () => {
     for (const ink of ['--accent', '--break', ...hues.map(hue => '--' + hue)])
       reads(ink, blend(p[ink], p['--bg'], 0.12))
     for (const hue of ['yellow', 'blue', 'green']) reads('--body', blend(p['--' + hue], p['--bg'], 0.09))
-    for (const ink of ['--body', '--muted']) reads(ink, blend(p['--accent'], p['--bg'], 0.12))
+    for (const ink of ['--body', '--muted', '--text']) reads(ink, blend(p['--accent'], p['--bg'], 0.12))
     for (const ink of ['--accent', '--legend']) reads(ink, '--face-hover')
+    for (const ground of ['--bg', '--hover']) reads('--legend', ground)
     assert.notEqual(p['--second'], p['--accent'], theme)
     assert.notEqual(p['--break'], p['--accent'], theme)
   }

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, globSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { test } from 'node:test'
 import { ICON_VERSION, pageHtml } from '../shared/components/page-html.js'
-import { checkPage, cspInlineHashes } from './html.js'
+import { checkPage, cspInlineHashes, inlineCss } from './html.js'
+import { checkLinks } from './routes.js'
 
 const root = resolve(import.meta.dirname, '..')
 const read = file => readFileSync(resolve(root, file), 'utf8')
@@ -13,6 +15,7 @@ test('generated pages require a CSP, a single beacon, current icons and personal
   const render = s => cspInlineHashes().transformIndexHtml.handler(pageHtml(s))
   const html = render(source)
   checkPage(html, 'example', false)
+  assert.throws(() => checkPage(html.replace('<head>', '<head><script>1</script>'), 'example', false), /precede/)
   assert.throws(
     () => checkPage(html + '<nav id="jump"></nav><h3 id=jump>Jump</h3>', 'example', false),
     /Duplicate id "jump"/,
@@ -26,6 +29,52 @@ test('generated pages require a CSP, a single beacon, current icons and personal
   assert.throws(() => checkPage(render(source.replace('<!--analytics-->', '')), 'example', false), /beacon/)
 })
 
+test('shared book CSS survives inlining on another page, in either build order', () => {
+  for (const bookFirst of [true, false]) {
+    const plugin = inlineCss()
+    const file = 'assets/shared.css'
+    const css = 'a::after{content:"$&"}'
+    const bundle = { [file]: { type: 'asset', source: css }, 'assets/solo.css': { type: 'asset', source: 'p{}' } }
+    const link = '<link rel="stylesheet" crossorigin href="/assets/shared.css">'
+    const inline = filename => plugin.transformIndexHtml.handler(link, { filename, bundle })
+    const book = () => assert.equal(inline('/pages/hope/books/example/index.html'), link)
+    if (bookFirst) book()
+    assert.equal(inline('/pages/hope/kannada/index.html'), '<style>' + css + '</style>')
+    if (!bookFirst) book()
+    plugin.transformIndexHtml.handler(link.replace('shared', 'solo'), {
+      filename: '/pages/apps/fit/index.html',
+      bundle,
+    })
+    plugin.generateBundle.handler({}, bundle)
+    assert.deepEqual(Object.keys(bundle), [file])
+  }
+})
+
+test('same-site links must resolve to a page, asset, redirect or application fragment', () => {
+  const render = (route, body) =>
+    checkPage(
+      cspInlineHashes().transformIndexHtml.handler(
+        pageHtml(
+          '<head><!--personal-head--><!--personal-icons--><script>1</script></head>' + body + '<!--analytics-->',
+        ),
+      ),
+      route,
+      false,
+    )
+  const page = render('example', '<p id="ok"></p><a href="#ok"></a><a href="/cv"></a><a href="/books/#social"></a>')
+  const pages = new Map([
+    ['example', page],
+    ['books', render('books', '<select id="category"><option value="social">Social</option></select>')],
+  ])
+  const assets = new Set([...page.links].filter(link => link.includes('?v=')).map(link => link.split('?')[0].slice(1)))
+  checkLinks(pages, assets)
+  for (const missing of ['#no-such-id', '/books/#typo', '../missing/', 'https://souravas.com/assets/missing.js']) {
+    page.links.add(missing)
+    assert.throws(() => checkLinks(pages, assets), /Broken link/)
+    page.links.delete(missing)
+  }
+})
+
 test('only pages using external services allow their origins', () => {
   const policy = kind => pageHtml('<!--personal-head' + kind + '-->')
   assert.match(policy(':chess'), /connect-src 'self' https:\/\/api.chess.com https:\/\/lichess.org/)
@@ -33,6 +82,14 @@ test('only pages using external services allow their origins', () => {
   assert.match(policy(':fit'), /img-src 'self' https:\/\/i.ytimg.com/)
   assert.match(pageHtml('<!--portfolio-csp-->'), /form-action 'self' https:\/\/formspree.io/)
   assert.doesNotMatch(policy(''), /chess.com|lichess.org|ytimg.com|formspree.io/)
+})
+
+test('the static 404 policy allows its own inline stylesheet', () => {
+  const html = read('public/404.html').replaceAll('\r\n', '\n')
+  const css = html.match(/<style>([^]*?)<\/style>/)[1]
+  const hash = createHash('sha256').update(css).digest('base64')
+  assert.ok(html.includes("style-src 'sha256-" + hash + "'"), 'Update the 404 stylesheet hash after editing it')
+  assert.doesNotMatch(html, /unsafe-inline/)
 })
 
 test('static icons match the generated pages', () => {

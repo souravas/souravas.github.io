@@ -27,8 +27,9 @@ const problems = name => {
       logger = config.logger
       strict = config.command === 'build'
     },
-    // Every #link in the finished page has to land on an id.
+    // The production build checks all links together in html-routes.
     checkLinks(html, page) {
+      if (strict) return
       const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))
       const missing = new Set([...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]).filter(id => !ids.has(id)))
       for (const id of missing) warn(`${page}: #${id} links to nothing`)
@@ -126,7 +127,7 @@ export const readers = () => {
           stale.delete(book)
         }
         const reader = pages.get(resolve(ctx.filename))
-        if (reader) return readerPage(reader.page(reader.files.map(read)))
+        if (reader) return readerPage(reader.page(read))
         for (const [marker, render] of Object.entries(hubs)) {
           if (html.includes(marker)) html = html.replace(marker, render)
         }

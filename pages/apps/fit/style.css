@@ -297,6 +297,14 @@ h2 {
   background: var(--hover);
 }
 
+/* Hold the saved set rows until the interactive controls are ready. */
+[data-pending-sets='all'] .checklist li:not(.warmup)::after,
+[data-pending-sets='one'] .warmup + li::after {
+  content: '';
+  grid-column: 1 / -1;
+  height: calc(var(--control) + 18px);
+}
+
 .set-row {
   display: flex;
   grid-column: 1/-1;

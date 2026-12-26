@@ -1,4 +1,6 @@
 import '../../../shared/appearance/theme-dialog.js'
+import { readJSON } from '../../../shared/components/storage.js'
+import { READING_KEY } from '../../../shared/reader/reading-progress.js'
 import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } from './library.js'
 
 const byId = id => document.getElementById(id)
@@ -56,9 +58,11 @@ function filter() {
         if (field === sort) reorder()
       })
   }
+  byId('applied').classList.remove('pending')
   byId('applied').replaceChildren(...chips)
   byId('all-title').textContent = active ? 'Results' : sort.value === 'recent' ? 'Recently added' : 'All books'
   reading.hidden = active || !reading.querySelector('li')
+  results.hidden = false
   byId('empty').hidden = count > 0
   byId('count').textContent = active ? `${count} of ${books.length}` : String(count)
 }
@@ -89,7 +93,7 @@ function change(event) {
   history.replaceState(history.state, '', url)
 }
 
-function restore() {
+function restoreFilters() {
   const params = new URLSearchParams(location.search)
   query.value = params.get('q') || ''
   status = buttons.find(button => button.dataset.status === params.get('status'))?.dataset.status || ''
@@ -99,15 +103,10 @@ function restore() {
   for (const select of [category, duration]) if (select.selectedIndex < 0) select.selectedIndex = 0
   sort.value = params.get('sort') || 'title'
   if (!sort.value) sort.value = 'title'
-  reorder()
-  filter()
 }
 
 function refresh() {
-  let saved
-  try {
-    saved = JSON.parse(localStorage.getItem('learn-reading'))
-  } catch {}
+  const saved = readJSON(READING_KEY)
   const stats = progress(books, saved)
   for (const book of books) {
     book.percent = Math.min(100, Number(saved?.[book.path]?.percent) || 0)
@@ -182,8 +181,9 @@ if (books.length) {
   open.hidden = false
   open.onclick = () => sheet.showModal()
   byId('filter-done').onclick = () => sheet.close()
+  restoreFilters()
+  if (sort.value !== 'title' && sort.value !== 'progress') reorder()
   refresh()
-  restore()
   query.addEventListener('input', change)
   category.addEventListener('change', change)
   duration.addEventListener('change', change)
@@ -220,9 +220,13 @@ if (books.length) {
       refresh()
     }
   })
-  addEventListener('hashchange', restore)
+  addEventListener('hashchange', () => {
+    restoreFilters()
+    reorder()
+    filter()
+  })
   addEventListener('storage', event => {
     if (event.key === 'library-layout' || event.key === null) restoreLayout()
-    if (event.key === 'learn-reading' || event.key === null) refresh()
+    if (event.key === READING_KEY || event.key === null) refresh()
   })
 }

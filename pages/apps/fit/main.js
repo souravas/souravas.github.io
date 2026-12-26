@@ -1,7 +1,7 @@
 import '../../../shared/appearance/theme-dialog.js'
 import { localDate } from '../../../shared/components/dates.js'
 import { week } from '../../../shared/components/week.js'
-import { readSettings, saveSettings } from '../../../shared/appearance/appearance.js'
+import { readJSON, mergeSettings, writeJSON } from '../../../shared/components/storage.js'
 
 const boxes = [...document.querySelectorAll('.checklist input')]
 const clear = document.getElementById('clear')
@@ -10,7 +10,7 @@ const toggle = document.getElementById('track-sets')
 const meter = document.getElementById('workout-meter')
 const prefix = 'fit-workout-'
 const historyKey = 'fit-history'
-let history = readSettings(historyKey)
+let history = readJSON(historyKey)
 let sets = {}
 let snapshot
 let day
@@ -18,7 +18,8 @@ let resetTimer
 let persistent = true
 const rows = new Map()
 const showAll = document.getElementById('show-sets')
-let all = readSettings('fit-options').all === true
+const options = readJSON('fit-options')
+let all = options.all === true
 let active
 
 function showSets() {
@@ -47,7 +48,7 @@ showAll.onclick = () => {
   all = !all
   active ??= boxes.slice(1).find(item => !item.checked)
   showSets()
-  saveSettings('fit-options', { all })
+  mergeSettings('fit-options', { all })
 }
 
 for (const [index, box] of boxes.entries()) {
@@ -130,7 +131,8 @@ function paint() {
   log.replaceChildren(
     ...dates.map(d => Object.assign(document.createElement('li'), { textContent: d + ' · ' + history[d] + '/' + max })),
   )
-  if (!dates.length) log.textContent = 'Your first exercise will appear here.'
+  if (!dates.length)
+    log.append(Object.assign(document.createElement('li'), { textContent: 'Your first exercise will appear here.' }))
 }
 
 function update() {
@@ -140,8 +142,7 @@ function update() {
       if (box.checked) localStorage.setItem(prefix + box.name, new Date().toDateString())
       else localStorage.removeItem(prefix + box.name)
     }
-    localStorage.setItem('fit-sets', JSON.stringify({ day, sets }))
-    localStorage.setItem(historyKey, JSON.stringify(history))
+    if (!writeJSON('fit-sets', { day, sets }) || !writeJSON(historyKey, history)) persistent = false
   } catch {
     persistent = false
   }
@@ -155,8 +156,8 @@ function restore() {
     active = undefined
   }
   day = localDate(now)
-  const record = readSettings('fit-sets')
-  if (persistent) history = readSettings(historyKey)
+  const record = readJSON('fit-sets')
+  if (persistent) history = readJSON(historyKey)
   if (persistent || changed) {
     for (const box of boxes) {
       try {
@@ -175,11 +176,11 @@ function restore() {
   resetTimer = setTimeout(restore, midnight - now)
 }
 
-toggle.checked = readSettings('fit-options').sets === true
-showSets()
+toggle.checked = options.sets === true
+delete showAll.closest('.workout').dataset.pendingSets
 toggle.onchange = () => {
   showSets()
-  saveSettings('fit-options', { sets: toggle.checked })
+  mergeSettings('fit-options', { sets: toggle.checked })
 }
 clear.onclick = () => {
   active = undefined
@@ -209,8 +210,9 @@ addEventListener('focus', restore)
 document.addEventListener('visibilitychange', restore)
 addEventListener('storage', e => {
   if (!e.key || e.key === 'fit-options') {
-    all = readSettings('fit-options').all === true
-    toggle.checked = readSettings('fit-options').sets === true
+    const saved = readJSON('fit-options')
+    all = saved.all === true
+    toggle.checked = saved.sets === true
     showSets()
   }
   if (!e.key || e.key.startsWith('fit-')) restore()

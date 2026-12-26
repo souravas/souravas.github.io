@@ -159,7 +159,7 @@ body {
   }
 
   .back + .back::before {
-    margin-inline: 0.35em;
+    margin-inline: 0.18em;
   }
 }
 

@@ -1,20 +1,5 @@
 import { DEFAULT_THEME, MERGED, THEMES } from './themes.js'
 
-export function readSettings(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? {}
-  } catch {
-    return {}
-  }
-}
-
-// Pomodoro keeps its timer preferences in the same record as its colours.
-export function saveSettings(key, changes) {
-  try {
-    localStorage.setItem(key, JSON.stringify({ ...readSettings(key), ...changes }))
-  } catch {}
-}
-
 // How large the Learn pages set their reading, against their usual size.
 export const TEXT_SIZES = new Map([
   [0.9, 'Small'],

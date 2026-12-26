@@ -1,5 +1,6 @@
-import { resolve } from 'node:path'
-import { readFileSync } from 'node:fs'
+import { resolve, relative } from 'node:path'
+import { readFileSync, readdirSync } from 'node:fs'
+import { SITE_ORIGIN } from './metadata.js'
 import { checkPage } from './html.js'
 import { READERS } from './readers.js'
 import { DESIGNS } from '../shared/portfolio/designs.js'
@@ -49,6 +50,24 @@ const redirectOf = path => {
   }
 }
 
+// Resolve links from their public URLs, including links between generated pages.
+export function checkLinks(pages, assets) {
+  for (const [route, { links }] of pages) {
+    const base = new URL('/' + route + '/', SITE_ORIGIN)
+    for (const link of links) {
+      const url = new URL(link, base)
+      if (url.origin !== SITE_ORIGIN || url.pathname === '/' || redirectOf(url.pathname)) continue
+      const path = decodeURIComponent(url.pathname).slice(1)
+      if (assets.has(path)) continue
+      const target = pages.get(path.replace(/\/(?:index\.html)?$/, ''))
+      const id = decodeURIComponent(url.hash.slice(1))
+      if (!target || (id && !target.ids.has(id) && !target.fragments.has(id))) {
+        throw new Error(`[/${route}/] Broken link "${link}"`)
+      }
+    }
+  }
+}
+
 // / is the saved portfolio design or a random pick kept by a cookie, as the
 // Worker's script (worker/) answers it in production; the build has no
 // page of its own there.
@@ -85,19 +104,29 @@ export const htmlRoutes = () => {
       // after Vite has rewritten their asset URLs and all transforms have run.
       order: 'post',
       handler(_options, bundle) {
+        const pages = new Map()
         for (const route of PAGES.keys()) {
           const source = pageSource(route)
           const page = bundle[source]
           if (!page || page.type !== 'asset') throw new Error(`[html-routes] Missing built HTML for /${route}/`)
-          checkPage(
-            String(page.source),
+          pages.set(
             route,
-            DESIGNS.some(design => design.page === route),
+            checkPage(
+              String(page.source),
+              route,
+              DESIGNS.some(design => design.page === route),
+            ),
           )
           const fileName = `${route}/index.html`
           this.emitFile({ type: 'asset', fileName, source: page.source })
           delete bundle[source]
         }
+        const assets = new Set(Object.keys(bundle))
+        const root = resolve(import.meta.dirname, '../public')
+        for (const file of readdirSync(root, { recursive: true, withFileTypes: true })) {
+          if (file.isFile()) assets.add(relative(root, resolve(file.parentPath, file.name)).replaceAll('\\', '/'))
+        }
+        checkLinks(pages, assets)
       },
     },
   }

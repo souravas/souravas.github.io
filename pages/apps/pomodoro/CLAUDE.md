@@ -4,7 +4,7 @@
 
 - [main.js](main.js) schedules one timeout against `endsAt`. Display ticks may be throttled. [timer.js](timer.js) advances expired sessions even days later. Credit focus to the deadline's local date. Preserve a running or paused session's duration when settings change.
 - Keep timer state in `pomodoro`, preferences in `pomodoro-settings` and cumulative daily sessions and minutes in `pomodoro-history`. Synchronize tabs via storage events. Never increment history independently per tab. Keep the timer usable without storage.
-- Only a tab able to play sound may request the `pomodoro-alarm` lock. Only the holder rings. [sound.js](sound.js) uses Web Audio after user interaction. There is one start sound and one chime by choice, each on or off, and three for the background. At volume 100 the chime is near full scale without clipping and the start under half that.
+- Only a tab able to play sound may request the `pomodoro-alarm` lock. Only the holder rings. Keep the completed deadline in the storage event so a sound-ready tab can ring even if another tab advanced the timer first. [sound.js](sound.js) uses Web Audio after user interaction. There is one start sound and one chime by choice, each on or off, and three for the background. At volume 100 the chime is near full scale without clipping and the start under half that.
 - A frozen phone tab cannot ring. Default Keep the screen on for devices without hover, respecting saved choices. Gate permission requests and delivery on Notifications. Android uses the service worker when `new Notification` is unavailable.
 
 ## Settings and layout

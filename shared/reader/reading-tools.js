@@ -1,4 +1,4 @@
-import { readSettings, saveSettings } from '../appearance/appearance.js'
+import { readJSON, mergeSettings } from '../components/storage.js'
 
 const $ = id => document.getElementById(id)
 const body = document.body
@@ -9,7 +9,7 @@ const chapters = [...document.querySelectorAll('.doc:not(.part)')]
 const sections = [...document.querySelectorAll('.sec')]
 const stops = code ? sections : chapters
 const label = el => el.dataset.name || el.querySelector('h3')?.textContent
-const saved = readSettings(key)
+const saved = readJSON(key)
 function validMarks(value) {
   return Array.isArray(value)
     ? value.filter(
@@ -79,7 +79,7 @@ $('type-size').onclick = () => {
   $('open-settings').click()
 }
 
-const prefs = readSettings(preference)
+const prefs = readJSON(preference)
 for (const field of panel.querySelectorAll('[name]')) {
   const name = field.name
   const check = field.type === 'checkbox'
@@ -91,7 +91,7 @@ for (const field of panel.querySelectorAll('[name]')) {
   apply()
   field.onchange = () => {
     apply()
-    saveSettings(preference, { [name]: check ? field.checked : field.value })
+    mergeSettings(preference, { [name]: check ? field.checked : field.value })
     dispatchEvent(new CustomEvent('textsize', { detail: 1 }))
   }
 }
@@ -100,6 +100,17 @@ for (const field of panel.querySelectorAll('[name]')) {
 function locate(mark) {
   const root = $(mark.id)?.closest('.sec,.doc')
   if (!root || !mark.quote) return
+  const exact = rangeAt(root, mark)
+  if (exact || !root.querySelector('.copy')) return exact
+  // Older saves made during "Copied" or "Not copied" counted two or six
+  // extra characters. Recover only an unambiguous, exact text match.
+  const text = root.textContent
+  const start = text.indexOf(mark.quote)
+  if (start < 0 || ![2, 6].includes(mark.start - start) || start !== text.lastIndexOf(mark.quote)) return
+  return rangeAt(root, { ...mark, start, end: start + mark.quote.length })
+}
+
+function rangeAt(root, mark) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   const range = new Range()
   let pos = 0
@@ -144,7 +155,9 @@ function drawMarks() {
       panel.close()
       if (range) {
         e.preventDefault()
-        range.startContainer.parentElement.scrollIntoView({ block: 'center' })
+        const target = range.startContainer.parentElement
+        for (let fold = target.closest('details'); fold; fold = fold.parentElement.closest('details')) fold.open = true
+        target.scrollIntoView({ block: 'center' })
       }
     }
     const remove = document.createElement('button')
@@ -162,9 +175,8 @@ function drawMarks() {
   if (CSS.highlights) CSS.highlights.set('saved', new Highlight(...ranges))
 }
 function store() {
-  saveSettings(key, { marks })
+  temporary = !mergeSettings(key, { marks })
   drawMarks()
-  temporary = JSON.stringify(readSettings(key).marks) !== JSON.stringify(marks)
   $('mark-status').textContent = temporary ? 'Storage unavailable. Changes last for this visit.' : 'Saved'
 }
 $('pin-place').onclick = () => {
@@ -202,7 +214,7 @@ drawMarks()
 
 function syncMarks() {
   if (temporary) return
-  const next = validMarks(readSettings(key).marks)
+  const next = validMarks(readJSON(key).marks)
   if (JSON.stringify(next) === JSON.stringify(marks)) return
   marks = next
   drawMarks()
@@ -215,7 +227,7 @@ addEventListener('pageshow', e => {
 })
 
 if (code) {
-  const visited = { ...saved.visited }
+  let visited = { ...saved.visited }
   const shortcuts = document.createElement('details')
   shortcuts.className = 'shortcuts'
   shortcuts.append(Object.assign(document.createElement('summary'), { textContent: 'Frequent sections' }))
@@ -240,6 +252,11 @@ if (code) {
     }
   }
   showFrequent()
+  addEventListener('storage', event => {
+    if (event.key && event.key !== key) return
+    visited = { ...readJSON(key).visited }
+    showFrequent()
+  })
   let timer
   addEventListener(
     'scroll',
@@ -248,9 +265,9 @@ if (code) {
       timer = setTimeout(() => {
         if (!current?.matches('.sec')) return
         const id = current.dataset.id
-        Object.assign(visited, readSettings(key).visited)
+        Object.assign(visited, readJSON(key).visited)
         visited[id] = (Number(visited[id]) || 0) + 1
-        saveSettings(key, { visited })
+        mergeSettings(key, { visited })
         showFrequent()
       }, 4000)
     },

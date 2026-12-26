@@ -152,19 +152,19 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     if (revertAfter) labelTimer = setTimeout(() => (label.textContent = labelText), revertAfter)
   }
 
-  const mailApp = (name, email, msg) => {
+  const recovery = document.createElement('p')
+  recovery.setAttribute('role', 'status')
+  recovery.hidden = true
+  form.append(recovery)
+
+  const mailLink = (name, email, msg) => {
     const subject = encodeURIComponent(`Website contact from ${name}`)
     const body = encodeURIComponent(`From: ${name} <${email}>\n\n${msg}`)
-    // Through a synthetic <a>, so a device without a mail handler does
-    // what its system does with mailto: links instead of leaving the page.
     const a = document.createElement('a')
     a.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`
     a.rel = 'noopener'
-    a.hidden = true
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    setLabel(words.opening, 2600)
+    a.textContent = 'Open your mail app'
+    return a
   }
 
   form.addEventListener('submit', async e => {
@@ -178,17 +178,32 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     data.set('_subject', `Website contact from ${name}`)
 
     if (button) button.disabled = true
+    recovery.hidden = true
     setLabel(words.sending)
     try {
-      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000),
+      })
       if (!res.ok) throw new Error(`Formspree responded ${res.status}`)
       // A slow response must not clear changes made after submission.
       const current = new FormData(form)
       const edited = ['name', 'email', 'message'].some(key => data.get(key) !== current.get(key))
       if (!edited) form.reset()
       setLabel(edited ? 'Sent · new edits unsent' : words.sent, 4000)
-    } catch {
-      mailApp(name, email, msg)
+    } catch (error) {
+      const link = mailLink(name, email, msg)
+      if (error.name === 'TimeoutError') {
+        // Delivery is uncertain. Let the sender decide whether to resend.
+        setLabel(labelText)
+        recovery.replaceChildren('Delivery unconfirmed. Your draft is still here. Retry or ', link, '.')
+        recovery.hidden = false
+      } else {
+        link.click()
+        setLabel(words.opening, 2600)
+      }
     } finally {
       if (button) button.disabled = false
     }
@@ -317,14 +332,18 @@ export function scrollState({
   const update = () => {
     const y = window.scrollY
     const max = document.documentElement.scrollHeight - window.innerHeight
-    // The current section is the last whose top has entered the upper
-    // third of the view below the header, so a short last section
-    // (Contact) lights up once it fills the screen, even when the page
-    // can't scroll its top up to the header.
-    const threshold = headerOffset + Math.max(80, (window.innerHeight - headerOffset) / 3)
+    // On tall screens the upper third can span two entire sections. Keep
+    // a short section current when its heading lands below the header.
+    const threshold = headerOffset + Math.min(300, Math.max(80, (window.innerHeight - headerOffset) / 3))
     let current = ''
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= threshold) current = section.id
+    }
+    // Several links may reach the same bottom scroll position on a 4K
+    // screen. Honour the chosen section when it is fully in view.
+    if (max > 0 && y >= max - 1) {
+      const target = sections.find(section => '#' + section.id === location.hash)
+      current = target && target.getBoundingClientRect().top >= headerOffset - 1 ? target.id : sections.at(-1)?.id
     }
     header?.classList.toggle('is-scrolled', y > 8)
     backToTop?.classList.toggle('is-visible', y > backToTopAfter)
@@ -362,6 +381,7 @@ export function scrollState({
     })
   }
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('hashchange', onScroll)
   window.addEventListener('resize', onScroll)
   if (header) new ResizeObserver(measureHeader).observe(header)
   else onScroll()

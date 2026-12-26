@@ -12,6 +12,7 @@
 // the next visit. A day's quote still on screen at midnight gives way to
 // the next day's. The searchable directory below has its own selection.
 import '../../../shared/appearance/theme-dialog.js'
+import { readJSON, writeJSON } from '../../../shared/components/storage.js'
 import { registerOffline } from '../../../shared/components/offline.js'
 import { directory, createSearch } from './browse.js'
 
@@ -24,12 +25,8 @@ const anotherButton = document.getElementById('another')
 const daily = document.getElementById('daily')
 const exit = document.getElementById('exit-display')
 function savedFavorites() {
-  try {
-    const list = JSON.parse(localStorage.getItem('favorite-quotes'))
-    return new Set(Array.isArray(list) ? list : [])
-  } catch {
-    return new Set()
-  }
+  const list = readJSON('favorite-quotes')
+  return new Set(Array.isArray(list) ? list : [])
 }
 let favorites = savedFavorites()
 let temporary = false
@@ -52,10 +49,8 @@ function actions([words, by], featured = false) {
     if (!temporary) favorites = savedFavorites()
     if (saved) favorites.delete(words)
     else favorites.add(words)
-    try {
-      localStorage.setItem('favorite-quotes', JSON.stringify([...favorites]))
-    } catch {
-      temporary = true
+    temporary = !writeJSON('favorite-quotes', [...favorites])
+    if (temporary) {
       document.getElementById('quote-status').textContent = 'Favorites are available for this visit only.'
     }
     if (favoriteView()) {
@@ -161,7 +156,7 @@ select.addEventListener('change', () => {
   section = select.value === '' ? -1 : Number(select.value)
   try {
     if (section < 0) localStorage.removeItem('quotes')
-    else localStorage.setItem('quotes', JSON.stringify({ section: sections[section] }))
+    else writeJSON('quotes', { section: sections[section] })
   } catch {
     // The section still holds for this visit.
   }

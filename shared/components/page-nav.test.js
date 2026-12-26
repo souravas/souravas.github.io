@@ -34,8 +34,8 @@ test('every personal page but Start has one trail, and the pages in Hope go back
     assert.ok(!fillPageNav(source).includes('<!--page-nav'), file)
   }
   // The readers have no file. Each goes back through the hub that lists it.
-  for (const { route, files: notes, page } of READERS) {
-    const above = page(notes.map(() => '# Note'))
+  for (const { route, page } of READERS) {
+    const above = page(() => '# Note')
       .above.map(name => '/' + name + '/')
       .join(' ')
     const hub = route.includes('/') ? ' /' + route.split('/')[0] + '/' : ''

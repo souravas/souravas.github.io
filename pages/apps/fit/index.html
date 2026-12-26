@@ -29,6 +29,17 @@
         <button class="tool" id="show-sets" hidden>Show all sets</button>
         <button class="tool" id="undo" hidden>Undo clear</button>
       </div>
+      <script>
+        try {
+          const options = JSON.parse(localStorage.getItem('fit-options'))
+          if (options?.sets === true) {
+            const button = document.getElementById('show-sets')
+            button.hidden = false
+            if (options.all === true) button.textContent = 'One exercise'
+            button.closest('.workout').dataset.pendingSets = options.all === true ? 'all' : 'one'
+          }
+        } catch {}
+      </script>
       <ul class="checklist" role="list">
         <li class="warmup">
           <label class="warmup-check"><input type="checkbox" name="warmup" aria-labelledby="warmup-name" /></label>

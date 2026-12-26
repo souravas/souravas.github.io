@@ -166,7 +166,7 @@
 }
 
 /* In the corner, where coming and going moves nothing. */
-#status.loading {
+#loading {
   position: absolute;
   top: clamp(14px, 2vw, 24px);
   right: clamp(14px, 2vw, 24px);
@@ -462,29 +462,38 @@
   }
 }
 
-/* ---------- Nothing answered ----------
-   With both services unavailable, pair the checks with the play links
-   and use a single row for the puzzle fallback. Keep saved data intact. */
-@media (min-width: 62rem) {
-  .board:has(.no-rating):has(#others-section[hidden]):has(#puzzle[hidden]) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
+/* Keep both columns and the dash placeholders when neither API answers. */
+.unavailable .periods,
+.unavailable #trend,
+.unavailable #inspect,
+.unavailable #goal-meter {
+  visibility: hidden;
+}
 
-  .board:has(.no-rating):has(#others-section[hidden]):has(#puzzle[hidden]) .side-col {
-    display: contents;
-  }
+.unavailable .feedback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+  pointer-events: none;
+}
 
-  .puzzle:has(#puzzle[hidden]) {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+.unavailable #retry {
+  pointer-events: auto;
+}
 
-  .puzzle:has(#puzzle[hidden]) :is(.label, .when) {
-    margin: 0;
-  }
+.puzzle:has(#puzzle[hidden]) .when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 24rem;
+  aspect-ratio: 400 / 444;
+  margin-top: 0;
+  background: var(--bg);
+  border-radius: var(--radius);
 }

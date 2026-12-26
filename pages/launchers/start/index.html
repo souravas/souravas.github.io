@@ -15,6 +15,11 @@
   <script type="module" src="/pages/launchers/start/main.js"></script>
 </head>
 <body>
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('keypad'))?.dense === true) document.body.classList.add('dense')
+    } catch {}
+  </script>
   <!-- The browser homepage: the bookmarks as keys, each group a block
        of keys under its name. A bookmark is added, moved or removed in
        this file. -->

@@ -22,6 +22,8 @@ function run(saved, { cards = [], hub = false } = {}) {
     }
   })
   const parts = { a: {}, h3: {}, p: {}, progress: {} }
+  const activity = {}
+  const books = { dataset: { progress: '/books/' } }
   const group = { hidden: true, querySelector: name => parts[name] }
   const listeners = {}
   runInNewContext(script, {
@@ -29,8 +31,8 @@ function run(saved, { cards = [], hub = false } = {}) {
       listeners[name] = callback
     },
     document: {
-      querySelectorAll: () => slots,
-      getElementById: () => (hub ? group : null),
+      querySelectorAll: selector => (selector === '[data-read]' ? slots : [books]),
+      getElementById: id => (id === 'activity' ? activity : hub ? group : null),
     },
     localStorage: { getItem: key => (key === 'learn-reading' ? saved : null) },
   })
@@ -40,6 +42,8 @@ function run(saved, { cards = [], hub = false } = {}) {
       listeners.readingreset()
     },
     slots,
+    activity,
+    books,
     group,
     parts,
     read: slots.map(({ textContent }) => textContent),
@@ -52,6 +56,19 @@ function run(saved, { cards = [], hub = false } = {}) {
 }
 
 const place = fields => ({ title: 'Talk', section: '2 › Asking', percent: 39, at: 1, ...fields })
+
+test('the dashboard counts recent and completed books from the same saved places as Continue', () => {
+  const page = run(
+    JSON.stringify({ '/books/current/': place({ at: Date.now() }), '/books/done/': place({ percent: 100 }) }),
+    { hub: true },
+  )
+  assert.equal(page.activity.hidden, false)
+  assert.match(page.activity.textContent, /1 title visited/)
+  assert.equal(page.books.textContent, '1 in progress · 1 finished')
+  page.refresh('{}')
+  assert.equal(page.activity.hidden, true)
+  assert.equal(page.books.textContent, '')
+})
 
 test('reset clears only the selected card and Continue falls back or disappears', t => {
   const course = '/systemdesign/beginners/'

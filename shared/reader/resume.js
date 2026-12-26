@@ -31,6 +31,22 @@
 
     const group = document.getElementById('continue')
     if (!group) return
+    // The dashboard and Continue use the same snapshot before first paint.
+    const activity = document.getElementById('activity')
+    const week = left.filter(([, p]) => Date.now() - p.at < 7 * 86400000).length
+    activity.hidden = !week
+    activity.textContent = week ? 'Last 7 days · ' + week + (week === 1 ? ' title' : ' titles') + ' visited' : ''
+    for (const meta of document.querySelectorAll('.resources [data-progress]')) {
+      const path = meta.dataset.progress
+      const items = left.filter(([url]) => url.startsWith(path))
+      const done = items.filter(([, p]) => p.percent >= 100).length
+      meta.textContent = !items.length
+        ? ''
+        : path === '/kannada/'
+          ? far(items[0][1])
+          : items.length - done + ' in progress · ' + done + ' finished'
+    }
+
     const [latest] = left.filter(([, { percent }]) => percent < 100).sort((a, b) => b[1].at - a[1].at)
     group.hidden = !latest
     if (!latest) return

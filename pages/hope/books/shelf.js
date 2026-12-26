@@ -171,15 +171,41 @@ function row(book, rank) {
   </li>`
 }
 
-// Runs before the rest of the library is parsed. With a book under way and no
-// filter in the address, it holds the row main.js fills, so the catalog below
-// does not jump down once the script has loaded.
-const HOLD_CONTINUE = `<script>
+// Reserve space for the active chips and unfinished books while the module loads.
+// Sorting alone leaves Continue visible. Check the actual filter options so
+// old or unknown links fall back to the unfiltered library.
+const RESTORE_SHELF = `<script>
+  (() => {
     try {
+      const params = new URLSearchParams(location.search);
+      const selected = (id, value) => value && [...document.getElementById(id).options].some(option => option.index && option.value === value);
+      const category = location.hash.slice(1) || params.get("category");
+      const results = document.getElementById("results");
+      results.classList.toggle("shelf", localStorage.getItem("library-layout") === "shelf");
+      const filters = selected("category", category)
+        || selected("duration", params.get("time"))
+        || [...document.querySelectorAll("[data-status]")].some(button => button.dataset.status && button.dataset.status === params.get("status"));
+      if (filters || selected("sort", params.get("sort"))) document.getElementById("applied").classList.add("pending");
+      // Avoid flashing the wrong books on a filtered return. If the module
+      // fails, DOMContentLoaded still reveals the complete static catalog.
+      if (filters || params.get("q")) {
+        const count = document.getElementById("count");
+        count.textContent = "Filtering…";
+        results.hidden = true;
+        addEventListener("DOMContentLoaded", () => {
+          if (!results.hidden) return;
+          results.hidden = false;
+          count.textContent = "";
+          document.getElementById("applied").classList.remove("pending");
+        }, { once: true });
+        return;
+      }
       const places = Object.entries(JSON.parse(localStorage.getItem("learn-reading")) ?? {});
-      document.getElementById("reading").hidden = Boolean(location.search || location.hash)
-        || !places.some(([path, place]) => path.startsWith("/books/") && place?.percent < 100);
+      document.getElementById("reading").hidden = !places.some(([path, place]) =>
+        Number.isFinite(place?.percent) && place.percent >= 0 && place.percent < 100 &&
+        results.querySelector('a[href="' + CSS.escape(path) + '"]'));
     } catch {}
+  })()
   </script>`
 
 export function renderShelf(books, recent = []) {
@@ -202,7 +228,6 @@ export function renderShelf(books, recent = []) {
     <h2>Continue reading</h2>
     <ul class="reading-list" role="list"></ul>
   </section>
-  ${HOLD_CONTINUE}
 
   <section id="catalog" aria-labelledby="all-title">
     <div class="catalog-tools">
@@ -249,6 +274,7 @@ export function renderShelf(books, recent = []) {
       </div>
     </dialog>
     <ul id="results" role="list">${sorted.map(book => row(book, ranks.get(book.slug) ?? books.length)).join('')}</ul>
+    ${RESTORE_SHELF}
     <p id="empty" hidden>No books match these filters.</p>
   </section>`
 }

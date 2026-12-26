@@ -25,7 +25,7 @@
 // of the page share it: each takes what the other writes, so they show
 // one timer, and one of them rings.
 
-import { readSettings, saveSettings } from '../../../shared/appearance/appearance.js'
+import { readJSON, mergeSettings, writeJSON } from '../../../shared/components/storage.js'
 import { initAppearance } from '../../../shared/appearance/theme-picker.js'
 import { localDate } from '../../../shared/components/dates.js'
 import { registerOffline } from '../../../shared/components/offline.js'
@@ -85,17 +85,11 @@ const modeButtons = [...document.querySelectorAll('.mode')]
 
 // ---------- Storage ----------
 
-const write = (key, value) => {
-  try {
-    localStorage.setItem(key, JSON.stringify(value))
-  } catch {}
-}
-
 const clampMinutes = n => Math.min(MAX, Math.max(MIN, Math.round(n)))
 const num = v => (Number.isFinite(v) ? v : null)
 
 const loadState = () => {
-  const s = readSettings(KEY)
+  const s = readJSON(KEY)
   return {
     focus: clampMinutes(num(s.focus) ?? 25),
     break: clampMinutes(num(s.break) ?? 5),
@@ -114,7 +108,7 @@ const loadState = () => {
 }
 
 const loadSettings = () => {
-  const s = readSettings(SETTINGS_KEY)
+  const s = readJSON(SETTINGS_KEY)
   // Until December 2026 there were several of each, and off was one of them.
   for (const key of ['start', 'alarm']) if (typeof s[key] === 'string') s[key] = s[key] !== 'off'
   const out = {}
@@ -130,7 +124,7 @@ const loadSettings = () => {
 
 const state = loadState()
 const settings = loadSettings()
-const save = () => write(KEY, state)
+const save = () => writeJSON(KEY, state)
 
 const phase = () => (state.endsAt != null ? 'running' : state.left != null ? 'paused' : 'idle')
 const fullLength = (mode = state.mode) => state[mode] * 60_000
@@ -169,20 +163,25 @@ const notify = (title, body) => {
   }
 }
 
-// Two tabs of the page reach the same end at the same moment, before
-// either has heard from the other. The one that asks first holds a lock
-// while it rings, and the other, finding it taken, stays quiet. A tab
-// that cannot make a sound yet does not ask, so it never keeps one that
-// can from ringing.
-const once = tell => {
-  if (!navigator.locks || !sound.ready()) return tell()
-  navigator.locks
-    .request('pomodoro-alarm', { ifAvailable: true }, async lock => {
-      if (!lock) return
-      tell()
-      await new Promise(done => setTimeout(done, 2000))
-    })
-    .catch(tell)
+// Completing the timer and playing the chime are separate. A tab without
+// audio can advance the timer first. An unlocked tab can still ring on
+// receiving that exact completion, even after its own timeout is cancelled.
+function once(key, end, action) {
+  const claim = () => {
+    const delay = Date.now() - end
+    if (!Number.isFinite(end) || delay < 0 || delay > 60_000 || readJSON(key, 0) >= end) return
+    writeJSON(key, end)
+    action()
+  }
+  if (navigator.locks) navigator.locks.request(key, claim).catch(claim)
+  else claim()
+}
+
+function ring(completion) {
+  if (!completion || completion.late || !settings.alarm || !sound.ready()) return
+  once('pomodoro-alarm', completion.end, () => {
+    sound.chime(completion.mode === 'focus' ? 'rest' : 'work', settings.alarmVolume)
+  })
 }
 
 // ---------- Side effects of the phase ----------
@@ -258,21 +257,19 @@ let midnightTimer = 0
 // chained off the display's ticks, so a hidden tab still runs it within
 // a second. The ticks redraw, and end the timer too should the timeout
 // come late.
-const tick = () => (state.endsAt != null && Date.now() >= state.endsAt ? settle() : render())
+const tick = () => (state.endsAt != null && Date.now() >= state.endsAt ? settle() : renderClock())
 
 const schedule = () => {
   clearTimeout(endTimer)
   clearInterval(tickTimer)
   clearTimeout(midnightTimer)
-  if (state.endsAt == null) {
-    // An idle or paused page has no display ticks to clear yesterday's tally.
-    if (state.day === localDate() && (state.done || state.round)) {
-      const midnight = new Date()
-      midnight.setHours(24, 0, 0, 0)
-      midnightTimer = setTimeout(render, midnight.getTime() - Date.now())
-    }
-    return
+  // Clock ticks leave the tally alone. Clear it at midnight in every phase.
+  if (state.day === localDate() && (state.done || state.round)) {
+    const midnight = new Date()
+    midnight.setHours(24, 0, 0, 0)
+    midnightTimer = setTimeout(render, midnight.getTime() - Date.now())
   }
+  if (state.endsAt == null) return
   endTimer = setTimeout(settle, Math.max(0, state.endsAt - Date.now()) + 20)
   tickTimer = setInterval(tick, 250)
 }
@@ -284,11 +281,11 @@ const schedule = () => {
 function rememberDay() {
   if (!state.done) return
   // Store the day's cumulative total. Two tabs finishing together must not add it twice.
-  saveSettings('pomodoro-history', { [state.day]: { minutes: state.minutes, sessions: state.done } })
+  mergeSettings('pomodoro-history', { [state.day]: { minutes: state.minutes, sessions: state.done } })
 }
 
 function historyView() {
-  const records = readSettings('pomodoro-history')
+  const records = readJSON('pomodoro-history')
   const days = Object.keys(records)
     .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
     .sort()
@@ -313,19 +310,17 @@ function historyView() {
 const settle = () => {
   const completion = advanceTimer(state, settings, Date.now())
   if (completion) {
-    save()
+    writeJSON(KEY, { ...state, completion })
+    ring(completion)
     rememberDay()
     if (sheet.open) historyView()
-    if (!completion.late) {
+    if (!completion.late && settings.notify && !document.hasFocus()) {
       const ended = completion.mode
       const [title, body] =
         ended === 'focus'
           ? ['Focus done', `${LABEL[state.mode]} for ${state[state.mode]} min.`]
           : [`${LABEL[ended]} over`, `Back to focus: ${state.focus} min.`]
-      once(() => {
-        if (settings.alarm) sound.chime(ended === 'focus' ? 'rest' : 'work', settings.alarmVolume)
-        notify(title, body)
-      })
+      once('pomodoro-notification', completion.end, () => notify(title, body))
     }
   }
   schedule()
@@ -409,9 +404,20 @@ const hours = m => (m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 60 ? ` ${pad
 let lastLabel = ''
 let lastRound = ''
 
+function renderClock() {
+  const ms = remaining()
+  const p = phase()
+  const shown = clock(ms)
+  const title = p === 'idle' ? 'Pomodoro' : `${p === 'paused' ? 'Paused' : shown} · ${LABEL[state.mode]}`
+  if (time.textContent !== shown) time.textContent = shown
+  if (document.title !== title) document.title = title
+  const capped = ms >= CAP * 60_000 - 1000
+  if (more.disabled !== capped) more.disabled = capped
+  arc.setAttribute('stroke-dasharray', `${Math.min(ms / 1000, 3600)} 3600`)
+}
+
 const render = () => {
   const p = phase()
-  const ms = remaining()
   const mode = state.mode
   const set = state[mode]
 
@@ -436,13 +442,10 @@ const render = () => {
   }
   durationNote.hidden = p === 'idle'
 
-  // The arc is in seconds of a 3600-second face; past an hour it is full.
-  arc.setAttribute('stroke-dasharray', `${Math.min(ms / 1000, 3600)} 3600`)
   const angle = (set / 60) * 2 * Math.PI
   knob.setAttribute('cx', (150 + 118 * Math.sin(angle)).toFixed(2))
   knob.setAttribute('cy', (150 - 118 * Math.cos(angle)).toFixed(2))
 
-  time.textContent = clock(ms)
   const label = p === 'running' ? `Ends ${at(state.endsAt)}` : p === 'paused' ? 'Paused' : 'Drag to set'
   if (label !== lastLabel) {
     stateLabel.textContent = label
@@ -458,7 +461,6 @@ const render = () => {
   go.textContent = p === 'running' ? 'Pause' : p === 'paused' ? 'Resume' : 'Start'
   reset.hidden = p === 'idle'
   more.hidden = p === 'idle'
-  more.disabled = ms >= CAP * 60_000 - 1000
 
   // The round to a long break, as dots: one lit for each focus done,
   // and how many are left.
@@ -488,7 +490,7 @@ const render = () => {
   tallyText.hidden = done === 0
   tallyText.textContent = `${done} session${done === 1 ? '' : 's'} · ${hours(today ? state.minutes : 0)} today`
 
-  document.title = p === 'idle' ? 'Pomodoro' : `${p === 'paused' ? 'Paused' : clock(ms)} · ${LABEL[mode]}`
+  renderClock()
   syncSide()
 }
 
@@ -508,7 +510,7 @@ const showSettings = () => {
 
 const change = (name, value) => {
   settings[name] = value
-  saveSettings(SETTINGS_KEY, settings)
+  mergeSettings(SETTINGS_KEY, settings)
   showSettings()
   render()
 }
@@ -703,6 +705,11 @@ document.addEventListener('visibilitychange', () => {
 // (no key) is read as both.
 addEventListener('storage', event => {
   if (event.key === KEY || event.key === null) {
+    if (event.newValue) {
+      try {
+        ring(JSON.parse(event.newValue)?.completion)
+      } catch {}
+    }
     Object.assign(state, loadState())
     schedule()
   }
@@ -766,7 +773,7 @@ document.addEventListener('keydown', e => {
 })
 showSettings()
 rememberDay()
-saveSettings(SETTINGS_KEY, settings)
+mergeSettings(SETTINGS_KEY, settings)
 settle()
 
 // ---------- Offline ----------

@@ -1,7 +1,7 @@
-import { readSettings, saveSettings } from '../../../shared/appearance/appearance.js'
+import { readJSON, mergeSettings } from '../../../shared/components/storage.js'
 
 const key = 'keypad'
-const prefs = readSettings(key)
+const prefs = readJSON(key)
 const restorers = []
 const panel = document.createElement('details')
 panel.className = 'key-layout'
@@ -21,7 +21,7 @@ for (const input of panel.querySelectorAll('input')) {
   input.onchange = () => {
     const change = { [input.name]: input.checked }
     apply(change)
-    saveSettings(key, change)
+    mergeSettings(key, change)
   }
 }
 
@@ -57,7 +57,7 @@ for (const group of document.querySelectorAll('.group')) {
           items.splice(i + direction, 0, item)
           list.append(...items)
           group.dispatchEvent(new Event('keyorder'))
-          saveSettings(key, { [title]: items.map(name) })
+          mergeSettings(key, { [title]: items.map(name) })
           render()
           const moved = editor.children[i + direction]
           const sameDirection = moved.children[direction === -1 ? 0 : 1]
@@ -73,7 +73,7 @@ for (const group of document.querySelectorAll('.group')) {
 }
 
 function sync() {
-  const next = readSettings(key)
+  const next = readJSON(key)
   for (const restore of restorers) restore(next)
 }
 addEventListener('storage', e => {

@@ -24,21 +24,17 @@ export const inlineCss = () => {
         // The entire library uses one book stylesheet. Keep its hashed URL
         // so the browser can reuse it when the reader opens another book.
         const book = /\/pages\/hope\/books\/.+\/index\.html$/.test(ctx.filename.replaceAll('\\', '/'))
-        let out = html
-        for (const [name, asset] of Object.entries(bundle)) {
-          if (asset.type !== 'asset' || !name.endsWith('.css')) continue
-          const href = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-          const link = new RegExp(`<link\\b[^>]*\\bhref="/${href}"[^>]*>`)
-          if (!link.test(out)) continue
+        return html.replace(/<link\b(?=[^>]*\srel="stylesheet")[^>]*\shref="\/([^"]+\.css)"[^>]*>/gi, (link, name) => {
+          const asset = bundle[name]
+          if (asset?.type !== 'asset') return link
           if (book) {
             linked.add(name)
-            continue
+            return link
           }
-          const css = typeof asset.source === 'string' ? asset.source : Buffer.from(asset.source).toString()
-          out = out.replace(link, `<style>${css.trim()}</style>`)
           inlined.add(name)
-        }
-        return out
+          const css = typeof asset.source === 'string' ? asset.source : Buffer.from(asset.source).toString()
+          return `<style>${css.trim()}</style>`
+        })
       },
     },
     generateBundle: {
@@ -168,20 +164,42 @@ export function checkPage(html, route, portfolio) {
   // Parse the assembled document, including reader chrome and inline SVGs.
   // Code examples, JSON and quoted attribute values are not elements.
   const ids = new Set()
+  const links = new Set()
+  const fragments = new Set()
   const visit = node => {
-    const id = node.attrs?.find(attr => attr.name === 'id')?.value
-    if (id && ids.has(id)) fail('Duplicate id "' + id + '"')
-    if (id) ids.add(id)
+    for (const { name, value } of node.attrs ?? []) {
+      if (!value) continue
+      if (name === 'id') {
+        if (ids.has(value)) fail('Duplicate id "' + value + '"')
+        ids.add(value)
+      }
+      if (name === 'href' || name === 'src' || name === 'action' || name === 'poster') links.add(value)
+      if ((name === 'srcset' || name === 'imagesrcset') && !value.includes('data:')) {
+        for (const item of value.split(',')) links.add(item.trim().split(/\s+/)[0])
+      }
+      // The library accepts category keys in the fragment as well as IDs.
+      if (
+        route === 'books' &&
+        node.tagName === 'option' &&
+        name === 'value' &&
+        node.parentNode.attrs.some(attr => attr.name === 'id' && attr.value === 'category')
+      )
+        fragments.add(value)
+    }
     for (const child of node.childNodes ?? []) visit(child)
   }
   visit(parse(html))
   const head = html.slice(0, html.indexOf('</head>'))
   const policies = [...head.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/gi)]
   if (policies.length !== 1) fail('Expected one CSP meta tag')
+  if (/<script\b/i.test(head.slice(0, policies[0].index))) fail('CSP must precede scripts')
   if (policies[0][1].includes("'unsafe-inline'")) fail("CSP still allows 'unsafe-inline'")
   if (!portfolio && !/<meta name="robots" content="noindex, nofollow"/.test(head)) fail('Missing noindex')
   const beacons = html.match(/<script\b[^>]*\ssrc=['"]https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js['"]/g)
   if (beacons?.length !== 1) fail('Expected one analytics beacon')
   const icons = [...head.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)]
   if (!icons.length || icons.some(([, url]) => !url.endsWith('?v=' + ICON_VERSION))) fail('Missing or outdated favicon')
+  if (route === 'quotes') for (const key of ['daily', 'favorites', 'browse']) fragments.add(key)
+  if (route === 'downloads') fragments.add('edit')
+  return { ids, links, fragments }
 }

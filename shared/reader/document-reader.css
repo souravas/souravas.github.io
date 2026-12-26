@@ -618,6 +618,15 @@ pre:focus-visible {
   font: 550 14px var(--font-sans);
 }
 
+.copy[data-feedback] {
+  font-size: 0;
+}
+
+.copy[data-feedback]::after {
+  content: attr(data-feedback);
+  font-size: 14px;
+}
+
 .copy:hover {
   color: var(--text);
 }
@@ -1045,14 +1054,15 @@ body:has(.find[open]) {
 .hit-path {
   display: block;
   margin-top: 2px;
-  color: var(--code-comment);
+  color: var(--legend);
   font-size: 13px;
   line-height: 1.35;
 }
 
 mark {
   border-radius: 2px;
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: var(--soft);
+  text-decoration: underline var(--accent);
   color: var(--text);
 }
 

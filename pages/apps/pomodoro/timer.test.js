@@ -23,10 +23,17 @@ const timer = endsAt => ({
   left: null,
 })
 
+test('a paused timer cannot credit a session or trigger an alarm', () => {
+  const state = { ...timer(null), left: minute }
+  assert.equal(advanceTimer(state, settings, midnight), null)
+  assert.equal(state.done, 3)
+  assert.equal(state.left, minute)
+})
+
 test('reopening the next morning credits the extended focus to yesterday and leaves the long break idle', () => {
   const state = timer(midnight - minute)
   const now = midnight + 8 * 60 * minute
-  assert.deepEqual(advanceTimer(state, settings, now), { mode: 'focus', late: true })
+  assert.deepEqual(advanceTimer(state, settings, now), { mode: 'focus', end: midnight - minute, late: true })
   assert.equal(state.day, yesterday)
   assert.equal(state.done, 4)
   assert.equal(state.minutes, 105)
@@ -40,7 +47,7 @@ test('reopening the next morning credits the extended focus to yesterday and lea
 test('a focus ending at midnight starts a new day and anchors the break to the deadline', () => {
   const state = timer(midnight)
   assert.equal(advanceTimer(state, settings, midnight - 1), null)
-  assert.deepEqual(advanceTimer(state, settings, midnight + 100), { mode: 'focus', late: false })
+  assert.deepEqual(advanceTimer(state, settings, midnight + 100), { mode: 'focus', end: midnight, late: false })
   assert.equal(state.day, today)
   assert.equal(state.done, 1)
   assert.equal(state.minutes, 30)
@@ -52,7 +59,7 @@ test('a focus ending at midnight starts a new day and anchors the break to the d
 test('a delay across midnight can finish a one-minute break without moving the focus tally', () => {
   const state = timer(midnight - minute)
   state.long = 1
-  assert.deepEqual(advanceTimer(state, settings, midnight), { mode: 'long', late: false })
+  assert.deepEqual(advanceTimer(state, settings, midnight), { mode: 'long', end: midnight, late: false })
   assert.equal(state.mode, 'focus')
   assert.equal(state.endsAt, null)
   assert.equal(state.round, 0)

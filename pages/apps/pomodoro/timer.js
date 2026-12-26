@@ -10,7 +10,7 @@ export const advanceTimer = (state, settings, now) => {
   while (state.endsAt != null && state.endsAt <= now) {
     const end = state.endsAt
     const late = now - end > MINUTE
-    completion = { mode: state.mode, late }
+    completion = { mode: state.mode, end, late }
     let auto
     if (state.mode === 'focus') {
       const day = localDate(new Date(end))

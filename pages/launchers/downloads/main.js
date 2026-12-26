@@ -19,6 +19,7 @@
    ============================================================ */
 
 import '../../../shared/appearance/theme-dialog.js'
+import { readJSON, writeJSON } from '../../../shared/components/storage.js'
 
 const KEY = 'downloads:sites'
 
@@ -46,23 +47,9 @@ const clean = lines =>
     }
   })
 
-// localStorage can be missing or throw (a private window, blocked site data).
 const load = () => {
-  try {
-    const sites = JSON.parse(localStorage.getItem(KEY))
-    return Array.isArray(sites) ? clean(sites) : []
-  } catch {
-    return []
-  }
-}
-
-const save = sites => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(sites))
-    return true
-  } catch {
-    return false
-  }
+  const sites = readJSON(KEY)
+  return Array.isArray(sites) ? clean(sites) : []
 }
 
 const plural = n => `${n} site${n === 1 ? '' : 's'}`
@@ -145,7 +132,7 @@ form.addEventListener('submit', event => {
   const lines = box.value.split('\n').filter(line => line.trim())
   const sites = clean(lines)
   box.value = sites.join('\n')
-  if (!save(sites)) {
+  if (!writeJSON(KEY, sites)) {
     status.textContent =
       'This browser would not keep the list: a private window, or site data blocked for souravas.com.'
     return

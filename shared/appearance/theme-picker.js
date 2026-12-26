@@ -1,5 +1,6 @@
 import { DEFAULT_THEME, FAMILIES, MERGED, THEMES } from './themes.js'
-import { knownTheme, readSettings, saveSettings, TEXT_SIZES, themePaint, wasMerged } from './appearance.js'
+import { knownTheme, TEXT_SIZES, themePaint, wasMerged } from './appearance.js'
+import { readJSON, mergeSettings } from '../components/storage.js'
 
 // System is the default theme in dark mode and this one in light mode.
 const DAY = 'paper'
@@ -126,11 +127,11 @@ export function initAppearance(fields) {
   const record = () => ({ ...colors(system ? DEFAULT_THEME : theme), system, day: system ? colors(DAY) : null })
 
   function restore() {
-    const global = readSettings(siteKey)
-    const legacy = readSettings(key)
+    const global = readJSON(siteKey)
+    const legacy = readJSON(key)
     const active = global.theme ? global : legacy
     system = Boolean(active.system)
-    const ids = readSettings(favoritesKey).ids
+    const ids = readJSON(favoritesKey).ids
     favorites = Array.isArray(ids)
       ? [...new Set(ids.map(id => (wasMerged(id) ? MERGED[id] : id)))].filter(
           id => typeof id === 'string' && Object.hasOwn(THEMES, id),
@@ -148,23 +149,23 @@ export function initAppearance(fields) {
     if (!active.theme) return
     const now = record()
     if (JSON.stringify(now.paint) === JSON.stringify(active.paint)) return
-    saveSettings(readSettings(siteKey).theme ? siteKey : key, now)
+    mergeSettings(readJSON(siteKey).theme ? siteKey : key, now)
   }
 
   fields.addEventListener('click', ({ target }) => {
     if (!target.hasAttribute('data-star')) return
     favorites = favorites.includes(theme) ? favorites.filter(id => id !== theme) : [...favorites, theme]
-    saveSettings(favoritesKey, { ids: favorites })
+    mergeSettings(favoritesKey, { ids: favorites })
     showControls()
   })
   fields.addEventListener('input', ({ target: { name, value } }) => {
     if (name === 'textSize') {
       resize(Number(value))
-      saveSettings(key, { textSize })
+      mergeSettings(key, { textSize })
     } else if (name === 'theme') {
       system = value === 'system'
       apply(system ? systemTheme() : value)
-      saveSettings(siteKey, record())
+      mergeSettings(siteKey, record())
     }
   })
 

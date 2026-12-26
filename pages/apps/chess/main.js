@@ -20,6 +20,7 @@
 // games, a step across for each game, under a dashed line at the goal.
 // It is drawn at the size it is shown, again whenever that changes.
 import '../../../shared/appearance/theme-dialog.js'
+import { readJSON, writeJSON } from '../../../shared/components/storage.js'
 import {
   chartPoints,
   chessComStats,
@@ -49,23 +50,12 @@ const stamp = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short',
 // { user, stats, lichess, months: { "2026/11": games }, read: { "2026/11":
 // when that month was read }, at }, where at is when Chess.com last
 // answered in full. Another account's numbers are left behind.
-let data = {}
-try {
-  const saved = JSON.parse(localStorage.getItem(STORE))
-  if (saved?.user === CHESS_COM) data = saved
-} catch {}
+const saved = readJSON(STORE)
+const data = saved.user === CHESS_COM ? saved : {}
 
 // Until the first answers are in, whatever has no number yet keeps the
 // dash and the room index.html gives it, so nothing moves when they come.
 let settled = false
-
-function save() {
-  try {
-    localStorage.setItem(STORE, JSON.stringify({ ...data, user: CHESS_COM }))
-  } catch {
-    // The page still shows this visit's numbers.
-  }
-}
 
 async function getJson(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(10_000) })
@@ -220,8 +210,8 @@ function render() {
 }
 
 async function refresh() {
-  $('status').classList.add('loading')
-  $('status').textContent = data.at ? 'Updating…' : 'Loading…'
+  $('status').textContent = ''
+  $('loading').textContent = data.at ? 'Updating…' : 'Loading…'
   $('retry').hidden = true
   const lichess = getJson(`https://lichess.org/api/user/${LICHESS}`)
     .then(lichessPerfs)
@@ -258,14 +248,17 @@ async function refresh() {
   // Keep the board available independently when just one ratings API is down.
   $('puzzle').hidden = !navigator.onLine || (!answered && !perfs)
   $('reload-board').textContent = $('puzzle').hidden ? 'Try board' : 'Reload board'
-  save()
-  settled = true
+  writeJSON(STORE, { ...data, user: CHESS_COM })
+  // Without any answers, keep the original placeholders and put Retry
+  // in the space reserved for the chart. Cached data remains usable.
+  settled = Boolean(data.stats || data.months || data.lichess)
+  document.querySelector('.goal').classList.toggle('unavailable', !settled)
   render()
   const warnings = []
   if (!answered)
     warnings.push(data.at ? 'Chess.com unavailable · saved ' + stamp.format(data.at) : 'Chess.com unavailable.')
   if (!perfs) warnings.push('Lichess unavailable.' + (data.lichess ? ' Showing saved ratings.' : ''))
-  $('status').classList.remove('loading')
+  $('loading').textContent = ''
   $('status').textContent = warnings.join(' ')
   $('retry').hidden = !warnings.length
 }

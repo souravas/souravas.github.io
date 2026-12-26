@@ -1,5 +1,6 @@
 import '../appearance/theme-dialog.js'
 import { registerOffline } from '../components/offline.js'
+import { readJSON, mergeSettings } from '../components/storage.js'
 import './tables.js'
 import './code-tools.js'
 import { trackReading } from './reading-tools.js'
@@ -202,13 +203,7 @@ const now = { section: '', percent: 0 }
   const places = [...document.querySelectorAll('.doc, .sec')]
   const path = location.pathname.replace(/(?:index\.html)?$/, '').replace(/\/?$/, '/')
   const keeps = document.getElementById('percent') !== null
-  const kept = () => {
-    try {
-      return JSON.parse(localStorage.getItem(KEY)) ?? {}
-    } catch {
-      return {}
-    }
-  }
+  const kept = () => readJSON(KEY)
 
   // The place at the top of the screen, as the section tracker finds it,
   // and the last of its blocks to start above that line. A document's
@@ -243,9 +238,7 @@ const now = { section: '', percent: 0 }
     } catch {}
     if (!keeps || !reading) return
     const title = document.querySelector('h1').textContent
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ ...kept(), [path]: { ...reading, ...now, title, at: Date.now() } }))
-    } catch {}
+    mergeSettings(KEY, { [path]: { ...reading, ...now, title, at: Date.now() } })
   }
   let timer
   addEventListener(

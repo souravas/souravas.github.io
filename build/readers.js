@@ -5,7 +5,7 @@
 //   route    its address, without slashes at the ends
 //   dir      the folder its page is built as, in the page's index.html
 //   files    its Markdown
-//   page     what template.js needs, given the text of those files
+//   page     template options, with a read(file) callback for metadata that needs the text
 //   render   the notes as HTML (shared/reader/markdown.js)
 //   download the address its Markdown can be downloaded from, if it can
 import { fileURLToPath } from 'node:url'
@@ -52,11 +52,11 @@ const course = ({ path, title, description }) => {
     dir,
     files: [file],
     download,
-    page: ([source]) => ({
+    page: read => ({
       title,
       description,
       above: ['start', 'hope', 'systemdesign'],
-      byline: `${noteTime(source)} to read`,
+      byline: `${noteTime(read(file))} to read`,
       contents: 'Modules',
       hint: 'Search headings, code and text in this course.',
       foot: `<a href="/${download}" download>Source Markdown</a>`,
