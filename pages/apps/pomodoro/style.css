@@ -596,7 +596,7 @@ body {
   border-top: 1px solid var(--line);
 }
 
-.group h3 {
+.group > h3 {
   margin: 0 0 14px;
   color: var(--text);
   font-size: 14px;
