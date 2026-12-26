@@ -1,0 +1,2 @@
+# Text files keep LF on every system, so Windows tools never mix line endings.
+* text=auto eol=lf

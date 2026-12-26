@@ -1,0 +1,5 @@
+# Commits that only reformat. GitHub skips them in blame. Locally, run once:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format all JavaScript with Prettier
+1599b5ab9accd405e4a3e05339f8a5e5c039911a
