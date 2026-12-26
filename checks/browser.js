@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
+import { PAGES } from '../build/routes.js'
+import { DESIGNS } from '../worker/design.js'
 import { checkHosting } from './hosting.js'
 
 const require = createRequire(import.meta.url)
@@ -42,6 +44,12 @@ async function open(page, route) {
 }
 
 async function checkAccessibility(page) {
+  // Lay out the sections a long page skips while they are off screen. axe
+  // measures inside them, but their wide tables take focus only once drawn.
+  await page.evaluate(async () => {
+    for (const el of document.querySelectorAll('.sec, .lesson')) el.style.contentVisibility = 'visible'
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+  })
   await page.evaluate(axe)
   const failures = await page.evaluate(async () => {
     const result = await window.axe.run(document, {
@@ -56,7 +64,7 @@ async function checkAccessibility(page) {
 
 async function portfolio(browser, origin) {
   const page = await session(browser, origin)
-  for (const design of ['v1', 'v2', 'v3', 'v4']) {
+  for (const design of DESIGNS) {
     await page.setViewportSize(desktop)
     await open(page, '/' + design + '/')
     await checkAccessibility(page)
@@ -115,6 +123,24 @@ async function portfolio(browser, origin) {
   }
   await plain.context().close()
   console.log('Portfolio menus, forms, preferences and script-free navigation passed')
+}
+
+// Every page, and the designs in dark too (portfolio() has them in light).
+// The books share one reader, so one stands for them all.
+async function accessibility(browser, origin) {
+  const page = await session(browser, origin, { colorScheme: 'dark' })
+  // The openers stay on their page, saying the browser blocked their tabs.
+  await page.addInitScript(() => {
+    window.open = () => null
+  })
+  const book = [...PAGES.keys()].find(route => route.startsWith('books/'))
+  const routes = [...PAGES.keys()].filter(route => !route.startsWith('books/') || route === book)
+  for (const route of [...routes, 'missing-page-check']) {
+    await open(page, '/' + route + '/')
+    await checkAccessibility(page)
+  }
+  await page.context().close()
+  console.log('Accessibility passed on ' + (routes.length + 1) + ' pages')
 }
 
 async function launchers(page) {
@@ -247,6 +273,30 @@ async function readers(page) {
   console.log('Reader fragments, outline and horizontal keyboard scrolling passed')
 }
 
+// Code and diagrams get a header with a Copy button. A highlight below one
+// has to find its words again after a reload.
+async function highlights(page) {
+  await page.setViewportSize(desktop)
+  for (const path of ['/code/python/', '/systemdesign/design-patterns/']) {
+    await open(page, path)
+    const quote = await page.evaluate(() => {
+      const text = [...document.querySelectorAll('.sec > .code ~ p, .sec > .diagram ~ p')].find(
+        p => p.firstChild.nodeType === Node.TEXT_NODE && p.firstChild.length > 20,
+      )
+      text.scrollIntoView({ block: 'center' })
+      getSelection().setBaseAndExtent(text.firstChild, 0, text.firstChild, 20)
+      return getSelection().toString()
+    })
+    await page.click('#reader-options')
+    await page.click('#save-selection')
+    const drawn = () => page.evaluate(() => [...CSS.highlights.get('saved')].map(String))
+    assert.deepEqual(await drawn(), [quote], path)
+    await page.reload()
+    assert.deepEqual(await drawn(), [quote], path + ' must keep its highlight after a reload')
+  }
+  console.log('Saved highlights passed')
+}
+
 async function offline(browser, origin) {
   const page = await session(browser, origin, { serviceWorkers: 'allow' })
   const scopes = [
@@ -332,16 +382,13 @@ try {
   try {
     await portfolio(browser, origin)
     const page = await session(browser, origin)
-    for (const path of ['/start/', '/hope/', '/backup/', '/books/', '/fit/', '/pomodoro/', '/quotes/', '/downloads/']) {
-      await open(page, path)
-      await checkAccessibility(page)
-    }
-    console.log('Accessibility checks passed')
+    await accessibility(browser, origin)
     await stability(browser, origin)
     await launchers(page)
     await backup(page)
     await readerLayouts(page)
     await readers(page)
+    await highlights(page)
     await profile(page)
     await page.context().close()
     await offline(browser, origin)

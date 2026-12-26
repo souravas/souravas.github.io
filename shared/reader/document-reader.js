@@ -1,4 +1,5 @@
 import './tables.js'
+import './code-tools.js'
 import { trackReading } from './reading-tools.js'
 import { READING_KEY as KEY, resetReading } from './reading-progress.js'
 import { initSearch } from './document-search.js'
@@ -370,43 +371,6 @@ const now = { section: '', percent: 0 }
     const show = !line.classList.contains('is-shown')
     for (const each of line.querySelector('.t') ? [line] : snippet(line)) each.classList.toggle('is-shown', show)
   })
-})()
-
-/* ---------- Copy ----------
-   Keep controls outside the source text for copying and search. */
-;(() => {
-  for (const block of document.querySelectorAll('.code')) {
-    const head = document.createElement('div')
-    head.className = 'code-tools'
-    head.textContent = block.closest('.diagram-source')
-      ? 'Mermaid'
-      : block.matches('.py')
-        ? 'Python'
-        : block.matches('.plain')
-          ? 'Text'
-          : 'Console'
-    block.prepend(head)
-    if (!navigator.clipboard) continue
-    const button = document.createElement('button')
-    button.className = 'copy'
-    button.type = 'button'
-    button.textContent = 'Copy'
-    button.setAttribute('aria-label', 'Copy this code')
-    let timer
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(block.querySelector('code').textContent.replace(/\n$/, ''))
-        button.textContent = 'Copied'
-      } catch {
-        button.textContent = 'Not copied'
-      }
-      clearTimeout(timer)
-      timer = setTimeout(() => {
-        button.textContent = 'Copy'
-      }, 1400)
-    })
-    head.append(button)
-  }
 })()
 
 /* ---------- Search ----------
