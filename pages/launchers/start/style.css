@@ -301,7 +301,7 @@ svg {
   min-height: var(--heading-height);
   margin: 0;
   padding: 0 2px;
-  color: var(--second);
+  color: var(--heading);
   font-size: clamp(13px, calc(var(--key) * 0.115), 16px);
   line-height: 1.5;
   transition: color 0.12s ease;
@@ -409,7 +409,7 @@ svg {
 .icon {
   display: flex;
   flex-shrink: 0;
-  color: var(--hue, var(--icon));
+  color: var(--icon);
   transition: color 0.12s ease;
 }
 
@@ -584,8 +584,8 @@ svg {
 }
 
 /* ---------- Icon colours and compact keys ---------- */
-.plain-icons .icon {
-  --hue: var(--icon);
+.brand .group .icon {
+  color: var(--hue);
 }
 
 .dense .links a {

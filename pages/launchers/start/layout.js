@@ -12,12 +12,9 @@ panel.innerHTML = `<summary>Keypad layout</summary>
 document.querySelector('#settings .appearance').before(panel)
 
 for (const input of panel.querySelectorAll('input')) {
-  // Icons have their theme's colours until turned off. The class turns them
-  // off, so the usual page needs no script to show them.
-  const color = input.name === 'brand'
   function apply(saved) {
-    input.checked = color ? saved.brand !== false : saved[input.name] === true
-    document.body.classList.toggle(color ? 'plain-icons' : input.name, input.checked !== color)
+    input.checked = saved[input.name] === true
+    document.body.classList.toggle(input.name, input.checked)
   }
   apply(prefs)
   restorers.push(apply)

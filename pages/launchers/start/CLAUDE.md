@@ -8,7 +8,7 @@
 - `data-alias` lists space-separated shortcuts. Use `data-search` with `%s` for queries like `y lofi` and `data-search-<alias>` for an override.
 - `data-also` lists extra URLs separated by spaces. Set `data-tabs` to their count plus one for the main link. CSS displays both legends with empty alt text.
 - [Vite](../../../build/routes.js) derives `data-opens` from linked openers' `ol.sites` for host matching. Its presence, even empty, marks an opener that must wait for activation. Count fixed destinations in group totals and use a plus for the unknown local list. [Downloads](../downloads/CLAUDE.md) stays browser-only.
-- [layout.js](layout.js) restores order before the prompt reads the links. `keypad` stores order by group title and key name, plus compact sizing and icon colours. Icons take their theme's colours through a hue class in the HTML, and Color icons turns them grey. Check saved orders when renaming.
+- [layout.js](layout.js) restores order before the prompt reads the links. `keypad` stores order by group title and key name, plus compact sizing and icon colours. Check saved orders when renaming.
 
 ## Prompt and navigation
 
@@ -17,6 +17,10 @@ Keep `.prompt`, `#q` and `#hint`. See [prompt.js](prompt.js) for ranking. Mirror
 The browser search engine URL is `https://souravas.com/start/?q=%s`. **Arbitrary addresses and multi-tab launches always wait for user activation.** Only known bookmarks, their searches and Google may automatically replace the page. Normal links use this tab.
 
 Only the dedicated heading button launches a group. Count extra destinations. On blocked pop-ups, **Open remaining** or activating the same group or key retries only the latest blocked set. After success the next launch opens everything again.
+
+## Colours
+
+Start keeps to the theme's one accent over its greys, unlike the other personal pages, because the full palette was too much on a grid of keys. Icons are grey and group headings neutral. Color icons, off by default, gives each icon its hue class from the HTML.
 
 ## Layout and offline
 
