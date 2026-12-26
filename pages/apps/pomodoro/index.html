@@ -80,7 +80,7 @@
   <!-- Settings: a sheet from the bottom on phones, a panel in the middle
        wider. Every change is kept at once, and a sound plays as it is
        picked, so it can be heard before a timer ends. main.js fills in the
-       themes and the theme's colours, and ticks what is chosen. -->
+       themes and ticks what is chosen. -->
   <dialog class="sheet" id="settings" closedby="any" aria-labelledby="settings-title">
     <div class="sheet-head">
       <h2 id="settings-title">Settings</h2>
@@ -133,26 +133,8 @@
 
     <section class="group" aria-labelledby="sound-title">
       <h3 id="sound-title">Sound</h3>
-      <fieldset class="field">
-        <legend class="field-label">When a timer starts</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="start" value="wind" /><span>Wind-up</span></label>
-          <label class="chip"><input type="radio" name="start" value="click" /><span>Click</span></label>
-          <label class="chip"><input type="radio" name="start" value="bowl" /><span>Bowl</span></label>
-          <label class="chip"><input type="radio" name="start" value="rise" /><span>Rise</span></label>
-          <label class="chip"><input type="radio" name="start" value="off" /><span>Off</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="field">
-        <legend class="field-label">When a timer ends</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="alarm" value="chime" /><span>Chime</span></label>
-          <label class="chip"><input type="radio" name="alarm" value="bell" /><span>Bell</span></label>
-          <label class="chip"><input type="radio" name="alarm" value="digital" /><span>Digital</span></label>
-          <label class="chip"><input type="radio" name="alarm" value="marimba" /><span>Marimba</span></label>
-          <label class="chip"><input type="radio" name="alarm" value="off" /><span>Off</span></label>
-        </div>
-      </fieldset>
+      <label class="check"><input type="checkbox" name="start" /><span>Wind up when a timer starts</span></label>
+      <label class="check"><input type="checkbox" name="alarm" /><span>Chime when a timer ends</span></label>
       <label class="field range">
         <span class="field-label">Start and end volume</span>
         <input type="range" name="alarmVolume" min="0" max="100" step="5" />

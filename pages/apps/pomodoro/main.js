@@ -11,8 +11,8 @@
 // When Focus ends, a break follows: a long one after every few focus
 // sessions (Settings), else a short one. Breaks start on their own and
 // Focus waits for Start, unless Settings say otherwise. Start and Resume
-// make the chosen cue; each end rings the chosen alarm and, when the
-// page is not in front, shows a notification. A sound can play while
+// make a wind-up sound; each end rings a chime and, when the page is not
+// in front, shows a notification. A sound can play while
 // Focus runs (sound.js).
 //
 // The page takes its colours from the shared theme, whose accent is
@@ -44,8 +44,8 @@ const LABEL = { focus: 'Focus', break: 'Break', long: 'Long break' }
 
 const SETTINGS = {
   notify: true,
-  start: 'wind',
-  alarm: 'chime',
+  start: true,
+  alarm: true,
   alarmVolume: 70,
   ambient: 'off',
   ambientVolume: 50,
@@ -58,8 +58,6 @@ const SETTINGS = {
   wake: matchMedia('(hover: none)').matches,
 }
 const CHOICES = {
-  start: [...sound.CUE_NAMES, 'off'],
-  alarm: [...sound.ALARM_NAMES, 'off'],
   ambient: ['off', ...sound.AMBIENT_NAMES],
   every: [0, 2, 3, 4, 5, 6],
 }
@@ -117,6 +115,8 @@ const loadState = () => {
 
 const loadSettings = () => {
   const s = readSettings(SETTINGS_KEY)
+  // Until December 2026 there were several of each, and off was one of them.
+  for (const key of ['start', 'alarm']) if (typeof s[key] === 'string') s[key] = s[key] !== 'off'
   const out = {}
   for (const [key, fallback] of Object.entries(SETTINGS)) {
     const v = s[key]
@@ -323,8 +323,7 @@ const settle = () => {
           ? ['Focus done', `${LABEL[state.mode]} for ${state[state.mode]} min.`]
           : [`${LABEL[ended]} over`, `Back to focus: ${state.focus} min.`]
       once(() => {
-        if (settings.alarm !== 'off')
-          sound.alarm(settings.alarm, ended === 'focus' ? 'rest' : 'work', settings.alarmVolume)
+        if (settings.alarm) sound.chime(ended === 'focus' ? 'rest' : 'work', settings.alarmVolume)
         notify(title, body)
       })
     }
@@ -337,8 +336,8 @@ const settle = () => {
 
 const start = () => {
   sound.unlock()
-  if (settings.start !== 'off') sound.cue(settings.start, settings.alarmVolume)
-  else sound.stopAlarm()
+  if (settings.start) sound.windUp(settings.alarmVolume)
+  else sound.stop()
   askToNotify()
   if (state.left == null) state.total = fullLength()
   state.endsAt = Date.now() + (state.left ?? fullLength())
@@ -359,7 +358,7 @@ const pause = () => {
 const toggle = () => (phase() === 'running' ? pause() : start())
 
 const stop = () => {
-  sound.stopAlarm()
+  sound.stop()
   state.endsAt = null
   state.left = null
   state.total = null
@@ -525,20 +524,20 @@ sheet.addEventListener('change', event => {
   const { name } = input
   if (!Object.hasOwn(settings, name)) return
   sound.unlock()
-  if (input.type === 'checkbox') return change(name, input.checked)
+  if (input.type === 'checkbox') {
+    change(name, input.checked)
+    if (name === 'start' && input.checked) sound.windUp(settings.alarmVolume)
+    else if (name === 'alarm' && input.checked) sound.chime('rest', settings.alarmVolume, 1)
+    else if (name === 'start' || name === 'alarm') sound.stop()
+    return
+  }
   if (input.type === 'range') {
     change(name, Number(input.value))
-    if (name === 'alarmVolume')
-      sound.alarm(settings.alarm === 'off' ? 'chime' : settings.alarm, 'rest', settings.alarmVolume, 1)
+    if (name === 'alarmVolume') sound.chime('rest', settings.alarmVolume, 1)
     else previewAmbient()
     return
   }
   change(name, name === 'every' ? Number(input.value) : input.value)
-  if (name === 'start' || name === 'alarm') {
-    if (input.value === 'off') sound.stopAlarm()
-    else if (name === 'start') sound.cue(input.value, settings.alarmVolume)
-    else sound.alarm(input.value, 'rest', settings.alarmVolume, 1)
-  }
   if (name === 'ambient') previewAmbient()
 })
 
