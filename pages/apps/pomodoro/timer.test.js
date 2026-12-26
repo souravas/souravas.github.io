@@ -9,9 +9,18 @@ const yesterday = localDate(new Date(midnight - 1))
 const today = localDate(new Date(midnight))
 const settings = { every: 4, autoBreak: true, autoFocus: false }
 
-const timer = (endsAt) => ({
-  mode: 'focus', focus: 25, break: 5, long: 15, total: 30 * minute,
-  day: yesterday, done: 3, minutes: 75, round: 3, endsAt, left: null,
+const timer = endsAt => ({
+  mode: 'focus',
+  focus: 25,
+  break: 5,
+  long: 15,
+  total: 30 * minute,
+  day: yesterday,
+  done: 3,
+  minutes: 75,
+  round: 3,
+  endsAt,
+  left: null,
 })
 
 test('reopening the next morning credits the extended focus to yesterday and leaves the long break idle', () => {

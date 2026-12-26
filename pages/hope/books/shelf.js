@@ -45,10 +45,10 @@ export function frontMatter(source, file) {
   return fields
 }
 
-const folders = (dir) =>
+const folders = dir =>
   readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
 
 // Every book under `dir` (pages/hope/books), sorted by category and then
 // title. `base` is that folder relative to the project, for the routes map.
@@ -59,62 +59,93 @@ export function findBooks(dir, base = 'pages/hope/books') {
       const folder = `${base}/${category}/${slug}`
       const note = join(dir, category, slug, 'note.md')
       if (!existsSync(note)) continue
-      if (!SLUG.test(category)) throw new Error(`${base}/${category}: a category folder is lowercase words joined by hyphens`)
+      if (!SLUG.test(category))
+        throw new Error(`${base}/${category}: a category folder is lowercase words joined by hyphens`)
       if (!SLUG.test(slug)) throw new Error(`${folder}: a book folder is lowercase words joined by hyphens`)
       books.push({ ...readMetadata(note), category, slug, route: `books/${slug}`, dir: folder })
     }
   }
   const seen = new Map()
   for (const book of books) {
-    if (seen.has(book.slug)) throw new Error(`${book.dir} and ${seen.get(book.slug)} would both be /books/${book.slug}/`)
+    if (seen.has(book.slug))
+      throw new Error(`${book.dir} and ${seen.get(book.slug)} would both be /books/${book.slug}/`)
     seen.set(book.slug, book.dir)
   }
   return books.sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title))
 }
 
 // "social" is Social, "personal-finance" Personal Finance.
-export const categoryName = (category) =>
-  category.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ')
+export const categoryName = category =>
+  category
+    .split('-')
+    .map(word => word[0].toUpperCase() + word.slice(1))
+    .join(' ')
 
 export function readMetadata(file) {
   const source = readFileSync(file, 'utf8')
   return { ...frontMatter(source, file), ...noteDetails(source) }
 }
 
-export const byline = (book) => `${book.author} · ${book.year} · ${book.time}`
+export const byline = book => `${book.author} · ${book.year} · ${book.time}`
 
 // A fresh checkout gives every file the same timestamp. Read additions in
 // one pass instead. Keep a preview of a new, uncommitted note at the front.
 export function recentlyAdded(books, root) {
   let files
   try {
-    files = execFileSync('git', ['log', '--format=', '--name-only', '--diff-filter=A', '--', 'pages/hope/books/*/*/note.md'],
-      { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split(/\r?\n/)
+    files = execFileSync(
+      'git',
+      ['log', '--format=', '--name-only', '--diff-filter=A', '--', 'pages/hope/books/*/*/note.md'],
+      { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+    )
+      .trim()
+      .split(/\r?\n/)
   } catch {
     return [] // Source archive without Git history.
   }
   const rank = new Map()
   for (const file of files) if (!rank.has(file)) rank.set(file, rank.size)
-  const order = (book) => rank.get(`${book.dir}/note.md`) ?? -1
+  const order = book => rank.get(`${book.dir}/note.md`) ?? -1
   return [...books].sort((a, b) => order(a) - order(b))
 }
 
 // A series of illustrated jackets. The slug keeps each design stable
 // across reordering and new additions. Symbols are shared by all sizes.
-const designs = ['hills', 'voices', 'eye', 'rings', 'stairs', 'tiles', 'arch', 'orbit', 'peaks', 'eclipse', 'tide', 'weave']
+const designs = [
+  'hills',
+  'voices',
+  'eye',
+  'rings',
+  'stairs',
+  'tiles',
+  'arch',
+  'orbit',
+  'peaks',
+  'eclipse',
+  'tide',
+  'weave',
+]
 const jackets = {
-  'the-art-of-thinking-clearly': 'orbit', 'the-art-of-gathering': 'arch', 'the-art-of-learning': 'hills',
-  'the-7-habits-of-highly-effective-people': 'peaks', 'the-art-of-spending-money': 'voices',
+  'the-art-of-thinking-clearly': 'orbit',
+  'the-art-of-gathering': 'arch',
+  'the-art-of-learning': 'hills',
+  'the-7-habits-of-highly-effective-people': 'peaks',
+  'the-art-of-spending-money': 'voices',
   'a-little-more-social': 'voices',
-  'atomic-habits': 'rings', 'how-to-change': 'eclipse',
-  outlive: 'hills', 'nonviolent-communication': 'voices', mindwise: 'eye',
-  'mating-in-captivity': 'rings', 'mans-search-for-meaning': 'stairs', 'make-it-stick': 'tiles',
+  'atomic-habits': 'rings',
+  'how-to-change': 'eclipse',
+  outlive: 'hills',
+  'nonviolent-communication': 'voices',
+  mindwise: 'eye',
+  'mating-in-captivity': 'rings',
+  'mans-search-for-meaning': 'stairs',
+  'make-it-stick': 'tiles',
 }
 function cover({ slug, title, author }, small = false) {
   let seed = 0
   for (const char of slug) seed = (seed * 31 + char.charCodeAt(0)) >>> 0
   const design = Object.hasOwn(jackets, slug) ? jackets[slug] : designs[seed % designs.length]
-  const longest = Math.max(...title.split(' ').map((word) => word.length))
+  const longest = Math.max(...title.split(' ').map(word => word.length))
   const size = title.length > 30 || longest > 12 ? 'compact' : title.length > 14 || longest > 8 ? 'medium' : 'large'
   const credit = author.length > 48 ? author.replace(/(, | and ).*$/, ' et al.') : author
   return `<span class="cover ${design} ${size}" aria-hidden="true">
@@ -155,10 +186,11 @@ export function renderShelf(books, recent = []) {
   if (!books.length) return '<p>No book summaries yet.</p>'
   const categories = new Map()
   for (const { category } of books) categories.set(category, (categories.get(category) ?? 0) + 1)
-  const options = [...categories].map(([key, count]) =>
-    `<option value="${key}">${categoryName(key)} (${count})</option>`)
+  const options = [...categories].map(
+    ([key, count]) => `<option value="${key}">${categoryName(key)} (${count})</option>`,
+  )
   const sorted = [...books].sort((a, b) => a.title.localeCompare(b.title))
-  const ranks = new Map(recent.map(({slug}, i) => [slug, i]))
+  const ranks = new Map(recent.map(({ slug }, i) => [slug, i]))
   return `<details class="statistics"><summary>Reading statistics</summary><div class="stats">
     <span><b>${books.length}</b> books</span>
     <span><b>${categories.size}</b> categories</span>

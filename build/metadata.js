@@ -8,15 +8,17 @@ export const SITE_ORIGIN = 'https://souravas.com'
 // résumé, so each names / as its canonical rather than competing with
 // it in search. /cv and /resume redirect to the PDF, and the personal
 // pages (/start/ and the rest: every page but the portfolio) are noindex.
-const SITEMAP_URLS = [
-  { loc: '/', changefreq: 'monthly', priority: '1.0' },
-]
+const SITEMAP_URLS = [{ loc: '/', changefreq: 'monthly', priority: '1.0' }]
 
 // Contact for security.txt, the file emitted by the security-txt plugin.
 const SECURITY_CONTACT = 'mailto:' + resume.email
 
 // Dates are YYYY-MM. A change to the earliest job also updates experience counts.
-const [startYear, startMonth] = resume.jobs.map(job => job.start).sort()[0].split('-').map(Number)
+const [startYear, startMonth] = resume.jobs
+  .map(job => job.start)
+  .sort()[0]
+  .split('-')
+  .map(Number)
 // Ignore unrelated changes and scheduled rebuilds. Experience changes in
 // the anniversary month even when no portfolio source has changed.
 export function modifiedDate(commit, now, month = startMonth) {
@@ -26,10 +28,23 @@ export function modifiedDate(commit, now, month = startMonth) {
 
 function portfolioCommit() {
   try {
-    const stamp = execFileSync('git', [
-      'log', '-1', '--format=%cI', '--', 'shared/portfolio', 'pages/portfolio', 'shared/base/fonts.css',
-      'public/assets', 'public/fonts', ':(exclude)**/*.test.js', ':(exclude)**/CLAUDE.md',
-    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    const stamp = execFileSync(
+      'git',
+      [
+        'log',
+        '-1',
+        '--format=%cI',
+        '--',
+        'shared/portfolio',
+        'pages/portfolio',
+        'shared/base/fonts.css',
+        'public/assets',
+        'public/fonts',
+        ':(exclude)**/*.test.js',
+        ':(exclude)**/CLAUDE.md',
+      ],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+    ).trim()
     if (stamp) return new Date(stamp)
   } catch {
     // An exported source tree may have no Git history.
@@ -39,14 +54,52 @@ function portfolioCommit() {
 
 const modified = modifiedDate(portfolioCommit(), new Date())
 const NUMBER_WORDS = [
-  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+  'thirteen',
+  'fourteen',
+  'fifteen',
+  'sixteen',
+  'seventeen',
+  'eighteen',
+  'nineteen',
+  'twenty',
 ]
 const ORDINAL_WORDS = [
-  'zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth',
-  'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth',
+  'zeroth',
+  'first',
+  'second',
+  'third',
+  'fourth',
+  'fifth',
+  'sixth',
+  'seventh',
+  'eighth',
+  'ninth',
+  'tenth',
+  'eleventh',
+  'twelfth',
+  'thirteenth',
+  'fourteenth',
+  'fifteenth',
+  'sixteenth',
+  'seventeenth',
+  'eighteenth',
+  'nineteenth',
+  'twentieth',
 ]
-const capitalize = (s) => s[0].toUpperCase() + s.slice(1)
+const capitalize = s => s[0].toUpperCase() + s.slice(1)
 
 export const sitemap = () => ({
   name: 'sitemap',

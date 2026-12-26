@@ -13,7 +13,10 @@ test('dev serves distinct virtual book entries with the normal HTML transforms',
   await server.listen()
   const origin = server.resolvedUrls.local[0]
   const get = path => fetch(origin + path, { headers: { accept: 'text/html' } })
-  for (const [book, suffix] of [[BOOKS[0], '/'], [BOOKS.at(-1), '/index.html?test=1']]) {
+  for (const [book, suffix] of [
+    [BOOKS[0], '/'],
+    [BOOKS.at(-1), '/index.html?test=1'],
+  ]) {
     const response = await get(book.route + suffix)
     assert.equal(response.status, 200)
     const html = await response.text()

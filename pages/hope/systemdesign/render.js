@@ -99,13 +99,14 @@ export function renderCourseList(timeOf) {
 }
 
 function renderLinks(courses, timeOf, heading) {
-  return courses.map((course) => {
-    const { title, path, href, provider } = course
-    const url = href ?? `/${path}/`
-    const details = []
-    if (provider) details.push(escapeHtml(provider))
-    if (path) details.push(`${escapeHtml(timeOf(course))}<span class="read" data-read="${url}"></span>`)
-    return `
+  return courses
+    .map(course => {
+      const { title, path, href, provider } = course
+      const url = href ?? `/${path}/`
+      const details = []
+      if (provider) details.push(escapeHtml(provider))
+      if (path) details.push(`${escapeHtml(timeOf(course))}<span class="read" data-read="${url}"></span>`)
+      return `
       <li>
         <a class="entry${path ? ' course' : ''}" href="${escapeHtml(url)}">
           <div>
@@ -114,28 +115,48 @@ function renderLinks(courses, timeOf, heading) {
           </div>
           ${path ? `<progress max="100" value="0" aria-label="${escapeHtml(title)}"></progress>` : ''}
         </a>
-        ${path ? `<details class="progress-menu" hidden>
+        ${
+          path
+            ? `<details class="progress-menu" hidden>
           <summary aria-label="Reading options for ${escapeHtml(title)}">•••</summary>
           <button class="reset-progress" type="button" aria-label="Reset progress for ${escapeHtml(title)}">Reset progress</button>
-        </details>` : ''}
+        </details>`
+            : ''
+        }
       </li>`
-  }).join('\n')
+    })
+    .join('\n')
 }
 
 // The custom properties the renderer paints a diagram with. style.css sets
 // each of them from the page's theme (.diagram-view svg), so keep the two
 // lists the same.
 const PAINTS = new Set([
-  '--bg', '--_text', '--_text-sec', '--_text-muted', '--_text-faint', '--_line', '--_arrow',
-  '--_node-fill', '--_node-stroke', '--_group-fill', '--_group-hdr', '--_inner-stroke', '--_key-badge',
+  '--bg',
+  '--_text',
+  '--_text-sec',
+  '--_text-muted',
+  '--_text-faint',
+  '--_line',
+  '--_arrow',
+  '--_node-fill',
+  '--_node-stroke',
+  '--_group-fill',
+  '--_group-hdr',
+  '--_inner-stroke',
+  '--_key-badge',
 ])
 
 // What a screen reader calls each kind of diagram, by the word its Mermaid
 // source starts with. With its topic, it tells apart two diagrams under one
 // heading, such as a class diagram and the flowchart beside it.
 const KINDS = {
-  flowchart: 'flowchart', graph: 'flowchart', sequenceDiagram: 'sequence diagram',
-  classDiagram: 'class diagram', stateDiagram: 'state diagram', 'stateDiagram-v2': 'state diagram',
+  flowchart: 'flowchart',
+  graph: 'flowchart',
+  sequenceDiagram: 'sequence diagram',
+  classDiagram: 'class diagram',
+  stateDiagram: 'state diagram',
+  'stateDiagram-v2': 'state diagram',
   erDiagram: 'entity-relationship diagram',
 }
 
@@ -154,7 +175,9 @@ const KINDS = {
 // the page could not paint warns in dev and fails the build. Its height
 // goes back with it, for its section's estimate (shared/reader/markdown.js).
 function renderDiagram(source, topic, plain, n, file, warn) {
-  const drawn = /^\s*erDiagram\b/.test(source) ? source.replace(/\b(PK|FK|UK)\s*,\s*(?=(?:PK|FK|UK)\b)/g, '$1 ') : source
+  const drawn = /^\s*erDiagram\b/.test(source)
+    ? source.replace(/\b(PK|FK|UK)\s*,\s*(?=(?:PK|FK|UK)\b)/g, '$1 ')
+    : source
   const svg = renderMermaidSVG(drawn, { font: 'Arial' })
     .replace(/<style>[\s\S]*?<\/style>\s*/, '')
     .replace(/^(<svg\b[^>]*?)\sstyle="[^"]*"/, '$1')
@@ -163,7 +186,7 @@ function renderDiagram(source, topic, plain, n, file, warn) {
     .replace(/(\sid="|\shref="#|url\(#)/g, `$1diagram-${n}-`)
   const where = `${file}: the diagram in "${topic}"`
   if (/<style\b|\sstyle="/.test(svg)) warn(`${where} keeps a style, which the page's CSP blocks`)
-  const unset = new Set([...svg.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((paint) => !PAINTS.has(paint)))
+  const unset = new Set([...svg.matchAll(/var\((--[\w-]+)/g)].map(m => m[1]).filter(paint => !PAINTS.has(paint)))
   if (unset.size) warn(`${where} is painted with ${[...unset].join(', ')}, which style.css does not set`)
   const name = escapeHtml(topic)
   const kind = KINDS[/^\s*([\w-]+)/.exec(source)?.[1]] ?? 'diagram'

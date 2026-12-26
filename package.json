@@ -12,8 +12,8 @@
     "check:build": "node checks/budgets.js",
     "check:browser": "node checks/browser.js",
     "check:live": "node checks/live.js",
-    "format": "prettier --write",
-    "check:format": "prettier --check \"checks/*.js\" \"pages/apps/backup/*.js\" shared/reader/tables.js pages/hope/kannada/progress.js public/recover.js build/metadata.test.js"
+    "format": "prettier --write \"**/*.js\"",
+    "check:format": "prettier --check \"**/*.js\""
   },
   "devDependencies": {
     "axe-core": "4.14.1",

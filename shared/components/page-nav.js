@@ -25,5 +25,5 @@ export function pageNav(above) {
   </header>`
 }
 
-export const fillPageNav = (html) =>
+export const fillPageNav = html =>
   html.replace(/<!--page-nav:([\w ]+)-->/g, (_, above) => pageNav(above.trim().split(/\s+/)))

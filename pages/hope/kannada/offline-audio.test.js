@@ -39,16 +39,26 @@ test('install caches the course and cards, keeps current audio and skips missing
   const handlers = {}
   const self = {
     registration: { scope: origin + '/kannada' },
-    addEventListener(name, handler) { handlers[name] = handler },
+    addEventListener(name, handler) {
+      handlers[name] = handler
+    },
     skipWaiting() {},
   }
-  const html = '<audio src="/assets/kept.mp3"></audio><audio src="/assets/new.mp3"></audio>' +
+  const html =
+    '<audio src="/assets/kept.mp3"></audio><audio src="/assets/new.mp3"></audio>' +
     '<meta name="cards" content="/kannada/cards.abc.json"><script src="/assets/course.js"></script>'
   runInNewContext(readFileSync(new URL('../../../public/sw.js', import.meta.url), 'utf8'), {
-    self, URL, caches: { open: async () => cache }, fetch: async () => new Response(html),
+    self,
+    URL,
+    caches: { open: async () => cache },
+    fetch: async () => new Response(html),
   })
   let installed
-  handlers.install({ waitUntil(promise) { installed = promise } })
+  handlers.install({
+    waitUntil(promise) {
+      installed = promise
+    },
+  })
   await installed
   assert.deepEqual(held, new Set(['/kannada/', '/assets/course.js', '/kannada/cards.abc.json', '/assets/kept.mp3']))
 })
@@ -59,14 +69,25 @@ test('the worker serves a seek into a saved recording without a network request'
   const self = {
     location: { origin },
     registration: { scope: origin + '/kannada' },
-    addEventListener(name, handler) { handlers[name] = handler },
+    addEventListener(name, handler) {
+      handlers[name] = handler
+    },
   }
   runInNewContext(readFileSync(new URL('../../../public/sw.js', import.meta.url), 'utf8'), {
-    self, location: self.location, URL, Response, caches: { match: async () => new Response('abcdef') },
+    self,
+    location: self.location,
+    URL,
+    Response,
+    caches: { match: async () => new Response('abcdef') },
   })
   const request = new Request(origin + '/assets/lesson.mp3', { headers: { Range: 'bytes=2-4' } })
   let result
-  handlers.fetch({ request, respondWith(promise) { result = promise } })
+  handlers.fetch({
+    request,
+    respondWith(promise) {
+      result = promise
+    },
+  })
   const response = await result
   assert.equal(response.status, 206)
   assert.equal(response.headers.get('Content-Range'), 'bytes 2-4/6')

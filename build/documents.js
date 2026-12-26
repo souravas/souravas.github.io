@@ -14,11 +14,11 @@ import { BOOKS, pageSource } from './routes.js'
 import { SITE_ORIGIN } from './metadata.js'
 
 // Warn during editing and fail builds before broken content ships.
-const problems = (name) => {
+const problems = name => {
   let logger = console
   let strict = false
   const found = []
-  const warn = (message) => {
+  const warn = message => {
     found.push(message)
     logger.warn(`[${name}] ${message}`)
   }
@@ -30,8 +30,8 @@ const problems = (name) => {
     },
     // Every #link in the finished page has to land on an id.
     checkLinks(html) {
-      const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
-      const missing = new Set([...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]).filter((id) => !ids.has(id)))
+      const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))
+      const missing = new Set([...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]).filter(id => !ids.has(id)))
       for (const id of missing) warn(`#${id} links to nothing`)
     },
     // Called once the page is rendered and checked.
@@ -108,7 +108,7 @@ export const kannadaNote = () => {
 function watchReferences(server, files) {
   const watched = new Set(files)
   for (const file of watched) server.watcher.add(file)
-  server.watcher.on('change', (file) => {
+  server.watcher.on('change', file => {
     if (watched.has(resolve(file))) server.ws.send({ type: 'full-reload' })
   })
 }
@@ -150,8 +150,8 @@ export const referenceDocs = () => {
   const name = 'code-docs'
   const found = problems(name)
   const { warn } = found
-  const path = (file) => resolve(root, pageSource('code', file))
-  const read = () => Object.fromEntries(files.map((file) => [file, readFileSync(path(file), 'utf8')]))
+  const path = file => resolve(root, pageSource('code', file))
+  const read = () => Object.fromEntries(files.map(file => [file, readFileSync(path(file), 'utf8')]))
   return {
     name,
     configResolved(config) {
@@ -181,8 +181,8 @@ export const systemdesignDocs = () => {
   const name = 'systemdesign-docs'
   const found = problems(name)
   const template = pageSource('systemdesign', 'reader.html')
-  const sourceFile = (course) => pageSource('systemdesign', course.file)
-  const sourceAsset = (course) => `${course.path}/note.md`
+  const sourceFile = course => pageSource('systemdesign', course.file)
+  const sourceAsset = course => `${course.path}/note.md`
   let root
   let build
   let readers
@@ -191,18 +191,23 @@ export const systemdesignDocs = () => {
     configResolved(config) {
       root = config.root
       build = config.command === 'build'
-      readers = new Map(COURSES.map((course) => [resolve(root, pageSource(course.path)), course]))
+      readers = new Map(COURSES.map(course => [resolve(root, pageSource(course.path)), course]))
       found.configure(config)
     },
     configureServer(server) {
-      watchReferences(server, [template, ...COURSES.map(sourceFile)].map((file) => resolve(root, file)))
+      watchReferences(
+        server,
+        [template, ...COURSES.map(sourceFile)].map(file => resolve(root, file)),
+      )
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
         const file = resolve(ctx.filename)
         if (file === resolve(root, pageSource('systemdesign'))) {
-          return html.replace('<!--courses-->', () => renderCourseList((course) => noteTime(readFileSync(resolve(root, sourceFile(course)), 'utf8'))))
+          return html.replace('<!--courses-->', () =>
+            renderCourseList(course => noteTime(readFileSync(resolve(root, sourceFile(course)), 'utf8'))),
+          )
         }
         const course = readers.get(file)
         if (!course) return html
@@ -217,7 +222,11 @@ export const systemdesignDocs = () => {
     },
     generateBundle() {
       for (const course of COURSES) {
-        this.emitFile({ type: 'asset', fileName: sourceAsset(course), source: readFileSync(resolve(root, sourceFile(course))) })
+        this.emitFile({
+          type: 'asset',
+          fileName: sourceAsset(course),
+          source: readFileSync(resolve(root, sourceFile(course))),
+        })
       }
     },
   }
@@ -252,7 +261,10 @@ export const quotesNote = () => {
       found.configure(config)
     },
     configureServer(server) {
-      watchReferences(server, [QUOTES_NOTE, QUOTES_TODAY].map(file => resolve(root, file)))
+      watchReferences(
+        server,
+        [QUOTES_NOTE, QUOTES_TODAY].map(file => resolve(root, file)),
+      )
     },
     transformIndexHtml: {
       order: 'pre',
@@ -263,7 +275,10 @@ export const quotesNote = () => {
         const out = html
           .replace('<!--sections-->', () => note.options)
           .replaceAll('<!--count-->', () => String(note.quotes.length))
-          .replace('<!--quotes-->', () => `<script type="application/json" id="quotes-data">${note.json}</script><script>${today}</script>`)
+          .replace(
+            '<!--quotes-->',
+            () => `<script type="application/json" id="quotes-data">${note.json}</script><script>${today}</script>`,
+          )
         found.settle()
         return out
       },
@@ -293,8 +308,8 @@ export const books = () => {
     configResolved(config) {
       root = config.root
       found.configure(config)
-      readers = new Map(BOOKS.map((book) => [resolve(root, pageSource(book.route)), book]))
-      notes = new Map(BOOKS.map((book) => [resolve(root, book.dir, 'note.md'), book]))
+      readers = new Map(BOOKS.map(book => [resolve(root, pageSource(book.route)), book]))
+      notes = new Map(BOOKS.map(book => [resolve(root, book.dir, 'note.md'), book]))
     },
     configureServer(server) {
       // The dev HTML middleware only reads physical files. Pass the same
@@ -312,7 +327,7 @@ export const books = () => {
           next(error)
         }
       })
-      server.watcher.on('change', (file) => {
+      server.watcher.on('change', file => {
         const book = notes.get(resolve(file))
         if (book) dirty.add(book)
       })
@@ -374,7 +389,7 @@ export const portfolio = () => {
         if (!design) return html
         const blocks = renderPortfolio(design, { designs: DESIGNS, origin: SITE_ORIGIN })
         const out = fillPage(html, blocks, {
-          missing: (marker) => found.warn(`${design.page}/index.html has ${marker}, which nothing fills`),
+          missing: marker => found.warn(`${design.page}/index.html has ${marker}, which nothing fills`),
         })
         found.checkLinks(out)
         found.settle()

@@ -1,4 +1,4 @@
-import { registerOffline } from "../../../shared/components/offline.js";
+import { registerOffline } from '../../../shared/components/offline.js'
 
-const scope = location.pathname.replace(/(?:\/index\.html|\/)$/, "");
-registerOffline(scope);
+const scope = location.pathname.replace(/(?:\/index\.html|\/)$/, '')
+registerOffline(scope)

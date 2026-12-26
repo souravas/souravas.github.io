@@ -15,28 +15,30 @@ export const BOOKS = findBooks(BOOKS_DIR)
 
 // Public route (without slashes at the ends) to source directory. The
 // same map supplies Vite's inputs, local routing and the build output paths.
-export const PAGES = new Map(Object.entries({
-  ...Object.fromEntries(DESIGNS.map(({ page }) => [page, `pages/portfolio/${page}`])),
-  backup: 'pages/apps/backup',
-  chess: 'pages/apps/chess',
-  fit: 'pages/apps/fit',
-  pomodoro: 'pages/apps/pomodoro',
-  hope: 'pages/hope/hub',
-  books: 'pages/hope/books',
-  ...Object.fromEntries(BOOKS.map(({ route, dir }) => [route, dir])),
-  code: 'pages/hope/code',
-  'code/python': 'pages/hope/code/python',
-  courses: 'pages/hope/courses',
-  kannada: 'pages/hope/kannada',
-  quotes: 'pages/hope/quotes',
-  systemdesign: 'pages/hope/systemdesign',
-  ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/hope/${path}`])),
-  cloud: 'pages/launchers/cloud',
-  downloads: 'pages/launchers/downloads',
-  invest: 'pages/launchers/invest',
-  ipo: 'pages/launchers/ipo',
-  start: 'pages/launchers/start',
-}))
+export const PAGES = new Map(
+  Object.entries({
+    ...Object.fromEntries(DESIGNS.map(({ page }) => [page, `pages/portfolio/${page}`])),
+    backup: 'pages/apps/backup',
+    chess: 'pages/apps/chess',
+    fit: 'pages/apps/fit',
+    pomodoro: 'pages/apps/pomodoro',
+    hope: 'pages/hope/hub',
+    books: 'pages/hope/books',
+    ...Object.fromEntries(BOOKS.map(({ route, dir }) => [route, dir])),
+    code: 'pages/hope/code',
+    'code/python': 'pages/hope/code/python',
+    courses: 'pages/hope/courses',
+    kannada: 'pages/hope/kannada',
+    quotes: 'pages/hope/quotes',
+    systemdesign: 'pages/hope/systemdesign',
+    ...Object.fromEntries(COURSES.map(({ path }) => [path, `pages/hope/${path}`])),
+    cloud: 'pages/launchers/cloud',
+    downloads: 'pages/launchers/downloads',
+    invest: 'pages/launchers/invest',
+    ipo: 'pages/launchers/ipo',
+    start: 'pages/launchers/start',
+  }),
+)
 export const pageSource = (route, file = 'index.html') => `${PAGES.get(route)}/${file}`
 
 // public/_redirects, which Cloudflare applies in production, for the
@@ -44,13 +46,13 @@ export const pageSource = (route, file = 'index.html') => `${PAGES.get(route)}/$
 // path, handed to :splat), to and status.
 const REDIRECTS = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8')
   .split('\n')
-  .map((line) => line.trim())
-  .filter((line) => line && !line.startsWith('#'))
-  .map((line) => {
+  .map(line => line.trim())
+  .filter(line => line && !line.startsWith('#'))
+  .map(line => {
     const [from, to, status = '302'] = line.split(/\s+/)
     return { from, to, status: Number(status) }
   })
-const redirectOf = (path) => {
+const redirectOf = path => {
   for (const { from, to, status } of REDIRECTS) {
     if (from === path) return { to, status }
     if (from.endsWith('*') && path.startsWith(from.slice(0, -1))) {
@@ -63,7 +65,7 @@ const redirectOf = (path) => {
 // Worker's script (worker/) answers it in production; the build has no
 // page of its own there.
 export const htmlRoutes = () => {
-  const rewrite = (dev) => (req, res, next) => {
+  const rewrite = dev => (req, res, next) => {
     const path = req.url.split('?', 1)[0]
     const query = req.url.slice(path.length)
     const redirect = redirectOf(path)
@@ -99,7 +101,11 @@ export const htmlRoutes = () => {
           const source = pageSource(route)
           const page = bundle[source]
           if (!page || page.type !== 'asset') throw new Error(`[html-routes] Missing built HTML for /${route}/`)
-          checkPage(String(page.source), route, DESIGNS.some(design => design.page === route))
+          checkPage(
+            String(page.source),
+            route,
+            DESIGNS.some(design => design.page === route),
+          )
           const fileName = `${route}/index.html`
           this.emitFile({ type: 'asset', fileName, source: page.source })
           delete bundle[source]
@@ -115,7 +121,7 @@ export const htmlRoutes = () => {
 export const openerSites = () => {
   let root = process.cwd()
   // An empty list is still an opener. Only Downloads knows its destinations.
-  const openerAttributes = (page) => {
+  const openerAttributes = page => {
     const file = resolve(root, pageSource(page))
     const list = /<ol class="sites"[^>]*>([\s\S]*?)<\/ol>/.exec(readFileSync(file, 'utf8'))?.[1]
     if (list === undefined) return ''

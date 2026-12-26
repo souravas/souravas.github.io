@@ -18,10 +18,12 @@ const pages = {
   },
   python: {
     above: ['start', 'hope', 'code'],
-    links: '<li><a href="#patterns">Patterns</a></li><li><a href="#cheatsheet">Cheatsheet</a></li><li><a href="#overview">Overview</a></li>',
+    links:
+      '<li><a href="#patterns">Patterns</a></li><li><a href="#cheatsheet">Cheatsheet</a></li><li><a href="#overview">Overview</a></li>',
     search: ' title="Search everything, or just start typing"',
     hint: 'Headings, code and text. Try lis, bisect_left or word ladder.',
-    cover: '<button class="bar-button" id="cover" type="button" aria-pressed="false" title="Hide the code and keep its comments; tap a line to show it" hidden>Cover</button>',
+    cover:
+      '<button class="bar-button" id="cover" type="button" aria-pressed="false" title="Hide the code and keep its comments; tap a line to show it" hidden>Cover</button>',
   },
 }
 
@@ -38,10 +40,15 @@ export function readerTemplate(html) {
         <!--modules-->
       </nav>`
   return html
-    .replace(marker[0], () => `<a class="reader-skip tool" href="#content">Skip to content</a>
+    .replace(
+      marker[0],
+      () => `<a class="reader-skip tool" href="#content">Skip to content</a>
   <button class="reader-skip tool" type="button" id="skip-tools" hidden>Reading tools</button>
-  ${pageNav(page.above)}`)
-    .replace('<!--reader-layout-->', () => `<nav class="bar" aria-label="${python ? 'Documents' : 'Note navigation'}">
+  ${pageNav(page.above)}`,
+    )
+    .replace(
+      '<!--reader-layout-->',
+      () => `<nav class="bar" aria-label="${python ? 'Documents' : 'Note navigation'}">
     <div class="bar-inner">
       <ul class="bar-links">
         ${page.links}
@@ -65,8 +72,11 @@ export function readerTemplate(html) {
       ${python ? '' : contents}
       <!--docs-->
     </main>
-  </div>`)
-    .replace('<!--reader-dialogs-->', () => `<dialog class="find" id="find" aria-label="Search">
+  </div>`,
+    )
+    .replace(
+      '<!--reader-dialogs-->',
+      () => `<dialog class="find" id="find" aria-label="Search">
     <div class="find-head">
       <input class="find-input" id="find-input" type="search" placeholder="Search" aria-label="Search" aria-controls="find-results" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
       <button class="bar-button" id="find-close" type="button">Close</button>
@@ -74,5 +84,6 @@ export function readerTemplate(html) {
     <p class="find-status" id="find-status" role="status">${page.hint}</p>
     <ol class="find-results" id="find-results"></ol>
   </dialog>
-  ${settingsDialog}`)
+  ${settingsDialog}`,
+    )
 }

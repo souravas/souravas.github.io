@@ -20,21 +20,21 @@ function load({ sections = ['Mantras', 'The Stoics'], quotes, saved = null } = {
   }
   const context = {
     self: {},
-    document: { getElementById: (id) => elements[id] },
+    document: { getElementById: id => elements[id] },
     localStorage: { getItem: () => (typeof saved === 'function' ? saved() : saved) },
   }
   vm.runInNewContext(SCRIPT, context)
   return { api: context.self.quotes, elements }
 }
 
-const range = (n) => Array.from({ length: n }, (_, i) => i)
+const range = n => Array.from({ length: n }, (_, i) => i)
 
 test('every quote comes round once in as many days as there are quotes', () => {
   const { api } = load()
   for (const n of [1, 2, 3, 7, 35, 56, 796, 800, 1000]) {
     const indexes = range(n)
     const start = api.dayOf(new Date(2026, 11, 2))
-    const days = new Set(range(n).map((d) => api.ofDay(indexes, start + d)))
+    const days = new Set(range(n).map(d => api.ofDay(indexes, start + d)))
     assert.equal(days.size, n, `${n} quotes`)
   }
 })
@@ -80,7 +80,13 @@ test('opens on the day’s quote from the section picked last time', () => {
 })
 
 test('falls back to every quote when the saved section is gone or storage fails', () => {
-  for (const saved of [JSON.stringify({ section: 'Renamed' }), 'not json', () => { throw new Error('blocked') }]) {
+  for (const saved of [
+    JSON.stringify({ section: 'Renamed' }),
+    'not json',
+    () => {
+      throw new Error('blocked')
+    },
+  ]) {
     const { api, elements } = load({ saved })
     assert.equal(api.section, -1)
     assert.equal(elements.section.value, '')

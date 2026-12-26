@@ -47,7 +47,8 @@ export const resume = {
     ['stack', 'Python · Rails · AWS · K8s'],
     ['based', 'India · open to remote'],
   ],
-  contactNote: 'Got a role, a problem, or just curious about my work? Drop a line — I read everything that lands in my inbox.',
+  contactNote:
+    'Got a role, a problem, or just curious about my work? Drop a line — I read everything that lands in my inbox.',
 
   // Newest first. A job without `end` is the current one.
   jobs: [
@@ -109,35 +110,103 @@ export const resume = {
   // `label` is the small caption over a group; `short` is the heading
   // Systems Ledger uses where it differs from `title`.
   skills: [
-    { label: 'programming · web', title: 'Languages & APIs', items: ['Python', 'Ruby on Rails', 'REST API', 'Java', 'Spring Boot', 'JavaScript', 'HTML & CSS'] },
+    {
+      label: 'programming · web',
+      title: 'Languages & APIs',
+      items: ['Python', 'Ruby on Rails', 'REST API', 'Java', 'Spring Boot', 'JavaScript', 'HTML & CSS'],
+    },
     { label: 'cloud · infra', title: 'Cloud & Infra', items: ['AWS', 'Docker', 'Kubernetes', 'Kafka', 'Linux'] },
     { label: 'databases', title: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Elasticsearch'] },
-    { label: 'practice · approach', title: 'How I work', short: 'Practice', items: ['System Design', 'Microservices', 'TDD', 'Query Optimization', 'Backend Automation', 'Observability'] },
+    {
+      label: 'practice · approach',
+      title: 'How I work',
+      short: 'Practice',
+      items: ['System Design', 'Microservices', 'TDD', 'Query Optimization', 'Backend Automation', 'Observability'],
+    },
   ],
   // The topics the structured data lists under knowsAbout.
-  knowsAbout: ['Python', 'Ruby on Rails', 'REST APIs', 'Java', 'Spring Boot', 'JavaScript', 'AWS', 'Docker', 'Kubernetes', 'Apache Kafka', 'Linux', 'PostgreSQL', 'MySQL', 'MongoDB', 'Elasticsearch', 'Backend Development', 'Microservices', 'Database Performance Optimization'],
+  knowsAbout: [
+    'Python',
+    'Ruby on Rails',
+    'REST APIs',
+    'Java',
+    'Spring Boot',
+    'JavaScript',
+    'AWS',
+    'Docker',
+    'Kubernetes',
+    'Apache Kafka',
+    'Linux',
+    'PostgreSQL',
+    'MySQL',
+    'MongoDB',
+    'Elasticsearch',
+    'Backend Development',
+    'Microservices',
+    'Database Performance Optimization',
+  ],
 
   // `icon` names one of the logos in render.js.
   certifications: [
-    { title: 'AWS Certified Solutions Architect — Associate', issuer: 'Amazon Web Services', date: 'Nov 2024 → Nov 2027', url: 'https://www.credly.com/badges/362b5b69-0043-4d71-a50d-0f904d90a381/linked_in_profile', icon: 'aws' },
-    { title: 'Software Engineer', issuer: 'HackerRank', date: 'Jan 2025', url: 'https://www.hackerrank.com/certificates/b68104bff25e', icon: 'hackerrank' },
-    { title: 'Problem Solving — Intermediate', issuer: 'HackerRank', date: 'Jan 2025', url: 'https://www.hackerrank.com/certificates/daa8afc85ee8', icon: 'hackerrank' },
-    { title: 'Algorithmic Toolbox', issuer: 'Coursera', date: 'Feb 2025', url: 'https://www.coursera.org/account/accomplishments/verify/YI0FLK5Q1BNZ', icon: 'coursera' },
+    {
+      title: 'AWS Certified Solutions Architect — Associate',
+      issuer: 'Amazon Web Services',
+      date: 'Nov 2024 → Nov 2027',
+      url: 'https://www.credly.com/badges/362b5b69-0043-4d71-a50d-0f904d90a381/linked_in_profile',
+      icon: 'aws',
+    },
+    {
+      title: 'Software Engineer',
+      issuer: 'HackerRank',
+      date: 'Jan 2025',
+      url: 'https://www.hackerrank.com/certificates/b68104bff25e',
+      icon: 'hackerrank',
+    },
+    {
+      title: 'Problem Solving — Intermediate',
+      issuer: 'HackerRank',
+      date: 'Jan 2025',
+      url: 'https://www.hackerrank.com/certificates/daa8afc85ee8',
+      icon: 'hackerrank',
+    },
+    {
+      title: 'Algorithmic Toolbox',
+      issuer: 'Coursera',
+      date: 'Feb 2025',
+      url: 'https://www.coursera.org/account/accomplishments/verify/YI0FLK5Q1BNZ',
+      icon: 'coursera',
+    },
   ],
 
   // Newest first. `schemaName` is the name the structured data gives, where
   // it differs.
   education: [
-    { name: 'NSS College of Engineering, Palakkad', url: 'https://www.nssce.ac.in/', logo: '/assets/nss.webp', degree: 'BTech · Computer Science', when: 'Aug 2015 — Mar 2019', college: true },
-    { name: 'Jawahar Navodaya Vidyalaya', schemaName: 'Jawahar Navodaya Vidyalaya (JNV)', url: 'https://www.navodaya.gov.in/', logo: '/assets/jnv.webp', degree: 'High School', when: '2008 — 2015' },
+    {
+      name: 'NSS College of Engineering, Palakkad',
+      url: 'https://www.nssce.ac.in/',
+      logo: '/assets/nss.webp',
+      degree: 'BTech · Computer Science',
+      when: 'Aug 2015 — Mar 2019',
+      college: true,
+    },
+    {
+      name: 'Jawahar Navodaya Vidyalaya',
+      schemaName: 'Jawahar Navodaya Vidyalaya (JNV)',
+      url: 'https://www.navodaya.gov.in/',
+      logo: '/assets/jnv.webp',
+      degree: 'High School',
+      when: '2008 — 2015',
+    },
   ],
 
   // The page's title and descriptions, for the tab, search results and
   // link previews.
   meta: {
     title: 'Sourav — Senior Software Engineer · Backend Systems & APIs',
-    description: 'Senior Software Engineer (__YEARS__ years) shipping REST APIs, optimizing databases, and automating backends. Python · Rails · AWS · Kubernetes · PostgreSQL.',
-    summary: 'Senior Software Engineer with __YEARS__ years of experience in backend development: REST APIs, database performance, and backend automation across monoliths and microservices.',
+    description:
+      'Senior Software Engineer (__YEARS__ years) shipping REST APIs, optimizing databases, and automating backends. Python · Rails · AWS · Kubernetes · PostgreSQL.',
+    summary:
+      'Senior Software Engineer with __YEARS__ years of experience in backend development: REST APIs, database performance, and backend automation across monoliths and microservices.',
     site: 'Portfolio of Sourav, a Senior Software Engineer specializing in backend development, REST APIs, and system optimization.',
     imageAlt: 'Sourav — Senior Software Engineer building backends that cut manual work.',
   },

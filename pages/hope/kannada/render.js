@@ -18,19 +18,39 @@ const LESSON_HEADING = /^Lesson (\d+) — (.+)$/
 // which is set in the mono face (it tells the I of iddIra from an l)
 // and hidden by the Cover button.
 const ENGLISH_COLUMNS = new Set([
-  'Meaning', 'What it means', 'Word for word', 'Use', 'Topic', 'Listen', 'Who', 'What changes',
-  'What happened', 'Which one this note uses', 'Sound', 'Speaker', 'Case', 'Level',
-  'Time', 'Register', 'Language', 'Order', 'Follows', 'Formula', 'Number', 'Letter',
-  'Lesson', 'Lessons',
+  'Meaning',
+  'What it means',
+  'Word for word',
+  'Use',
+  'Topic',
+  'Listen',
+  'Who',
+  'What changes',
+  'What happened',
+  'Which one this note uses',
+  'Sound',
+  'Speaker',
+  'Case',
+  'Level',
+  'Time',
+  'Register',
+  'Language',
+  'Order',
+  'Follows',
+  'Formula',
+  'Number',
+  'Letter',
+  'Lesson',
+  'Lessons',
 ])
-const isEnglishColumn = (header) => header.startsWith('English') || ENGLISH_COLUMNS.has(header)
+const isEnglishColumn = header => header.startsWith('English') || ENGLISH_COLUMNS.has(header)
 
 // A cell of a Kannada column that says something in English instead:
 // one with backticks marks its own Kannada ("`-ri` on a plain command"),
 // and one set whole in italics has none ("*bare stem*" under Verb), as
 // italics in the text mark an English gloss. Neither is set as Kannada,
 // covered, read out by the voice or made a card.
-const isEnglishCell = (cell) => cell.includes('`') || /^\*[^*]+\*$/.test(cell)
+const isEnglishCell = cell => cell.includes('`') || /^\*[^*]+\*$/.test(cell)
 
 // Lists, callouts and the odd paragraph carry Kannada without backticks
 // (the exercises and their answers, the story in Lesson 83). Their words
@@ -39,21 +59,89 @@ const isEnglishCell = (cell) => cell.includes('`') || /^\*[^*]+\*$/.test(cell)
 // common words and single letters are English, and any other word is
 // Kannada if the note's Kannada columns or backticks use it.
 const ENGLISH_WORDS = new Set([
-  'the', 'an', 'is', 'are', 'am', 'was', 'were', 'be', 'been', 'to', 'of', 'in', 'on', 'at',
-  'by', 'for', 'with', 'and', 'or', 'but', 'not', 'no', 'it', 'its', 'this', 'that', 'these',
-  'those', 'you', 'your', 'he', 'him', 'his', 'she', 'her', 'we', 'us', 'our', 'they', 'them',
-  'their', 'my', 'me', 'do', 'does', 'did', 'have', 'has', 'had', 'will', 'would', 'can',
-  'could', 'what', 'where', 'when', 'how', 'who', 'why', 'which', 'as', 'if', 'so', 'from',
-  'there', 'here', 'all', 'one', 'some', 'any',
+  'the',
+  'an',
+  'is',
+  'are',
+  'am',
+  'was',
+  'were',
+  'be',
+  'been',
+  'to',
+  'of',
+  'in',
+  'on',
+  'at',
+  'by',
+  'for',
+  'with',
+  'and',
+  'or',
+  'but',
+  'not',
+  'no',
+  'it',
+  'its',
+  'this',
+  'that',
+  'these',
+  'those',
+  'you',
+  'your',
+  'he',
+  'him',
+  'his',
+  'she',
+  'her',
+  'we',
+  'us',
+  'our',
+  'they',
+  'them',
+  'their',
+  'my',
+  'me',
+  'do',
+  'does',
+  'did',
+  'have',
+  'has',
+  'had',
+  'will',
+  'would',
+  'can',
+  'could',
+  'what',
+  'where',
+  'when',
+  'how',
+  'who',
+  'why',
+  'which',
+  'as',
+  'if',
+  'so',
+  'from',
+  'there',
+  'here',
+  'all',
+  'one',
+  'some',
+  'any',
 ])
 const WORD = /[A-Za-z][A-Za-z'’-]*/g
 
 // Header text without its backticks, for matching ("to — `-ge`").
-const plainText = (s) => s.replace(/`/g, '').trim()
+const plainText = s => s.replace(/`/g, '').trim()
 
-const slug = (s) =>
-  plainText(s).toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+const slug = s =>
+  plainText(s)
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 
 /* ---------- Blocks ---------- */
 
@@ -63,8 +151,13 @@ const QUOTE = /^\s*>/
 const ORDERED = /^\s*(\d+)[.)]\s+(.*)$/
 const BULLET = /^\s*[-*+]\s+(.*)$/
 const RULE = /^\s*([-*_])(?:\s*\1){2,}\s*$/
-const startsBlock = (line) =>
-  HEADING.test(line) || TABLE_ROW.test(line) || QUOTE.test(line) || ORDERED.test(line) || BULLET.test(line) || RULE.test(line)
+const startsBlock = line =>
+  HEADING.test(line) ||
+  TABLE_ROW.test(line) ||
+  QUOTE.test(line) ||
+  ORDERED.test(line) ||
+  BULLET.test(line) ||
+  RULE.test(line)
 
 function parseBlocks(lines) {
   const blocks = []
@@ -88,7 +181,13 @@ function parseBlocks(lines) {
       // > [!success]- Answers: an Obsidian callout, folded when it ends in -.
       const head = /^\[!(\w+)\]([+-]?)\s*(.*)$/.exec(inner[0])
       if (head) {
-        blocks.push({ type: 'callout', kind: head[1].toLowerCase(), fold: head[2], title: head[3], body: parseBlocks(inner.slice(1)) })
+        blocks.push({
+          type: 'callout',
+          kind: head[1].toLowerCase(),
+          fold: head[2],
+          title: head[3],
+          body: parseBlocks(inner.slice(1)),
+        })
       } else {
         blocks.push({ type: 'quote', body: parseBlocks(inner) })
       }
@@ -127,7 +226,7 @@ function assignIds(blocks) {
   const byText = new Map()
   const parts = []
   let lesson = null
-  const unique = (base) => {
+  const unique = base => {
     let id = base || 'section'
     for (let n = 2; used.has(id); n++) id = `${base}-${n}`
     used.add(id)
@@ -156,18 +255,18 @@ function assignIds(blocks) {
 // Every word the note marks as Kannada: its Kannada table columns and
 // everything in backticks.
 function collectKannada(blocks, lexicon = new Set()) {
-  const add = (text) => {
+  const add = text => {
     for (const word of text.match(WORD) ?? []) {
       lexicon.add(word)
       for (const part of word.split('-')) if (part) lexicon.add(part)
     }
   }
-  const addCode = (text) => {
+  const addCode = text => {
     for (const [, code] of text.matchAll(/`([^`]+)`/g)) add(code)
   }
   for (const block of blocks) {
     if (block.type === 'table') {
-      const english = block.header.map((h) => isEnglishColumn(plainText(h)))
+      const english = block.header.map(h => isEnglishColumn(plainText(h)))
       for (const row of block.rows) {
         row.forEach((cell, i) => (english[i] || isEnglishCell(cell) ? addCode(cell) : add(cell)))
       }
@@ -183,18 +282,19 @@ function collectKannada(blocks, lexicon = new Set()) {
 
 // How much of a stretch of text reads as Kannada (see ENGLISH_WORDS).
 function weigh(text, lexicon) {
-  const words = text
-    .replace(/`[^`]*`/g, ' ')
-    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, ' $1 ')
-    .replace(/\]\([^)]*\)/g, ']')
-    .match(WORD) ?? []
+  const words =
+    text
+      .replace(/`[^`]*`/g, ' ')
+      .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, ' $1 ')
+      .replace(/\]\([^)]*\)/g, ']')
+      .match(WORD) ?? []
   let kannada = 0
   let english = 0
   for (const word of words) {
     if (/[a-z][A-Z]/.test(word)) kannada++
     else if (/^[A-Z]/.test(word)) continue
     else if (word.length < 2 || ENGLISH_WORDS.has(word.toLowerCase())) english++
-    else if (lexicon.has(word) || word.split('-').every((part) => !part || lexicon.has(part))) kannada++
+    else if (lexicon.has(word) || word.split('-').every(part => !part || lexicon.has(part))) kannada++
     else english++
   }
   return { kannada, share: kannada / (kannada + english || 1) }
@@ -224,18 +324,18 @@ const LESSON_REF = /\bLesson (\d+)\b|\bLessons (\d+(?:(?:,? and |, | to | or )\d
 // after a hyphen, which would leave the hyphen on its own. It runs on
 // escaped text, so it stops at an &, short of a quote's &quot;.
 const ENDING = /(^|[\s(])(-[A-Za-z][^\s,;:.!?)&]*)/g
-const keepEndings = (html) => html.replace(ENDING, '$1<span class="nw">$2</span>')
+const keepEndings = html => html.replace(ENDING, '$1<span class="nw">$2</span>')
 
 function plain(text, ctx, links) {
   let html = keepEndings(escapeHtml(text))
   if (links) {
     html = html.replace(LESSON_REF, (all, one) => {
       if (one) return ctx.lessons.has(Number(one)) ? `<a href="#lesson-${one}">${all}</a>` : all
-      return all.replace(/\d+/g, (n) => (ctx.lessons.has(Number(n)) ? `<a href="#lesson-${n}">${n}</a>` : n))
+      return all.replace(/\d+/g, n => (ctx.lessons.has(Number(n)) ? `<a href="#lesson-${n}">${n}</a>` : n))
     })
   }
   // Mark any Kannada-script text for assistive technology.
-  return html.replace(/\p{Script=Kannada}+(?:\s+\p{Script=Kannada}+)*/gu, (s) => `<span lang="kn">${s}</span>`)
+  return html.replace(/\p{Script=Kannada}+(?:\s+\p{Script=Kannada}+)*/gu, s => `<span lang="kn">${s}</span>`)
 }
 
 function inline(text, ctx, { links = true } = {}) {
@@ -248,7 +348,9 @@ function inline(text, ctx, { links = true } = {}) {
     if (code !== undefined) html += `<i class="kn">${keepEndings(escapeHtml(code))}</i>`
     else if (target !== undefined) html += wikiLink(target, alias, ctx)
     else if (label !== undefined) {
-      html += SAFE_URL.test(url) ? `<a href="${escapeHtml(url)}">${inline(label, ctx, { links: false })}</a>` : inline(label, ctx, { links })
+      html += SAFE_URL.test(url)
+        ? `<a href="${escapeHtml(url)}">${inline(label, ctx, { links: false })}</a>`
+        : inline(label, ctx, { links })
     } else if (bold !== undefined) html += `<strong>${inline(bold, ctx, { links })}</strong>`
     else html += `<em>${inline(italic, ctx, { links })}</em>`
   }
@@ -297,8 +399,9 @@ const DRILL_MIN = 3
 const cardId = (...parts) => createHash('sha1').update(parts.join('\n')).digest('hex').slice(0, 10)
 
 // A cell as plain text: no backticks, emphasis or link syntax.
-const stripInline = (s) =>
-  s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) => alias ?? target.replace(/^#/, ''))
+const stripInline = s =>
+  s
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) => alias ?? target.replace(/^#/, ''))
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/\*([^*\s][^*]*?)\*/g, '$1')
@@ -335,16 +438,19 @@ function tableCards(block, ctx) {
   }
 
   const english = headers.map(isEnglishColumn)
-  const prompts = PROMPT_COLUMNS.map((re) => headers.flatMap((h, i) => (english[i] && re.test(h) ? [i] : []))).find((cols) => cols.length) ?? []
+  const prompts =
+    PROMPT_COLUMNS.map(re => headers.flatMap((h, i) => (english[i] && re.test(h) ? [i] : []))).find(
+      cols => cols.length,
+    ) ?? []
   if (!prompts.length) return []
   let answers = headers.flatMap((h, i) => (!english[i] && !SKIP_COLUMNS.has(h) ? [i] : []))
-  if (headers.includes('Kannada')) answers = answers.filter((i) => headers[i] === 'Kannada')
+  if (headers.includes('Kannada')) answers = answers.filter(i => headers[i] === 'Kannada')
   const found = []
   for (const row of block.rows) {
     for (const k of answers) {
       // The English nearest the left of the answer, as in English | Kannada
       // | English | Kannada, or else the first.
-      const e = [...prompts].reverse().find((i) => i < k) ?? prompts[0]
+      const e = [...prompts].reverse().find(i => i < k) ?? prompts[0]
       const raw = row[k] ?? ''
       const en = stripInline(row[e] ?? '')
       const kn = stripInline(raw)
@@ -352,13 +458,17 @@ function tableCards(block, ctx) {
       if (KANNADA_SCRIPT.test(en) || !/[a-z]/i.test(kn) || en.length > MAX_CARD || kn.length > MAX_CARD) continue
       // The rest of the row's English says which form it is: Lesson 2's
       // "spoken", Lesson 13's "100", a speaker in a conversation.
-      const extra = english.flatMap((isEnglish, i) => (isEnglish && i !== e && !prompts.includes(i) && !HINT_SKIP.has(headers[i]) && row[i] ? [stripInline(row[i])] : []))
+      const extra = english.flatMap((isEnglish, i) =>
+        isEnglish && i !== e && !prompts.includes(i) && !HINT_SKIP.has(headers[i]) && row[i]
+          ? [stripInline(row[i])]
+          : [],
+      )
       found.push({ en, kn, k, extra })
     }
   }
   // A folded table can name its verb in the prompt heading ("English — Eat").
   // Keep the verb in the hint so the saved English/Kannada card id stays stable.
-  const many = new Set(found.map((f) => headers[f.k])).size > 1
+  const many = new Set(found.map(f => headers[f.k])).size > 1
   const topic = headers[0].match(/^English — (.+)$/)?.[1]
   const sub = (topic || (many && ctx.sub) || '').toLowerCase()
   for (const { en, kn, k, extra } of found) {
@@ -378,7 +488,7 @@ function tableCards(block, ctx) {
 function checkCards(block, answers, ctx) {
   const ids = []
   if (block.type === 'list') {
-    const list = answers.body.find((b) => b.type === 'list')
+    const list = answers.body.find(b => b.type === 'list')
     if (!list || list.items.length !== block.items.length) return { ids }
     block.items.forEach((item, i) => {
       const at = dashAt(item)
@@ -392,7 +502,10 @@ function checkCards(block, answers, ctx) {
     return { ids, mode: 'recall' }
   }
   if (block.type === 'table') {
-    const text = answers.body.filter((b) => b.type === 'paragraph').map((b) => b.text).join(' ')
+    const text = answers.body
+      .filter(b => b.type === 'paragraph')
+      .map(b => b.text)
+      .join(' ')
     for (const [, kn, en] of text.matchAll(/`([^`]+)`\s+([^,`.]+)/g)) {
       ids.push(addCard(ctx, cardId(en.trim(), kn), { en: en.trim(), kn, hint: '', lesson: ctx.lesson.n }))
     }
@@ -419,12 +532,12 @@ function markExercises(blocks) {
 function cardData(ctx) {
   const cards = {}
   // The last field is flags: 1 a sound pair, 2 a prompt in Kannada.
-  for (const [id, c] of ctx.cards) cards[id] = [c.en, c.kn, c.hint ?? '', c.lesson, (c.pair ? 1 : 0) | (c.knPrompt ? 2 : 0)]
+  for (const [id, c] of ctx.cards)
+    cards[id] = [c.en, c.kn, c.hint ?? '', c.lesson, (c.pair ? 1 : 0) | (c.knPrompt ? 2 : 0)]
   const say = {}
   for (const [n, l] of ctx.lessonCards) if (l.say.length) say[n] = l.say
   return { cards, decks: ctx.decks, drills: ctx.drills, checks: ctx.checks, say }
 }
-
 
 /* ---------- Rendering ---------- */
 
@@ -440,7 +553,8 @@ function renderParagraph(block, ctx) {
   // A standalone link to one of the course recordings stays playable in
   // both reader views, even with JavaScript disabled. Vite bundles the MP3.
   const audio = /^\[([^\]]+)\]\(audio\/([a-z0-9-]+\.mp3)\)$/.exec(block.text)
-  if (audio) return `<audio controls preload="none" aria-label="${escapeHtml(audio[1])}" src="/pages/hope/kannada/audio/${audio[2]}"></audio>`
+  if (audio)
+    return `<audio controls preload="none" aria-label="${escapeHtml(audio[1])}" src="/pages/hope/kannada/audio/${audio[2]}"></audio>`
   const { kannada, share } = weigh(block.text, ctx.lexicon)
   return `<p${kannada >= 5 && share >= 0.7 ? ' class="kn"' : ''}>${inline(block.text, ctx)}</p>`
 }
@@ -456,7 +570,7 @@ function renderItem(text, ctx) {
 function renderList(block, ctx) {
   const tag = block.ordered ? 'ol' : 'ul'
   const start = block.ordered && block.start !== 1 ? ` start="${block.start}"` : ''
-  return `<${tag}${start}>${block.items.map((item) => `<li>${renderItem(item, ctx)}</li>`).join('')}</${tag}>`
+  return `<${tag}${start}>${block.items.map(item => `<li>${renderItem(item, ctx)}</li>`).join('')}</${tag}>`
 }
 
 // Lesson numbers in a table cell, as links: the Lesson Index's
@@ -466,7 +580,11 @@ function lessonLinks(text, ctx) {
   for (const [all, target, alias, n] of text.matchAll(/\[\[#([^\]|]+)\|([^\]]+)\]\]|\b(\d+)\b/g)) {
     const id = target ? headingId(target, ctx) : ctx.lessons.has(Number(n)) && `lesson-${n}`
     const label = escapeHtml(target ?? `Lesson ${n} — ${ctx.lessons.get(Number(n))}`)
-    links.push(id ? `<a class="chip" href="#${id}" aria-label="${label}" title="${label}">${escapeHtml(alias ?? n)}</a>` : escapeHtml(alias ?? all))
+    links.push(
+      id
+        ? `<a class="chip" href="#${id}" aria-label="${label}" title="${label}">${escapeHtml(alias ?? n)}</a>`
+        : escapeHtml(alias ?? all),
+    )
   }
   return links.length ? `<span class="chips">${links.join('')}</span>` : inline(text, ctx)
 }
@@ -483,8 +601,8 @@ function renderTable(block, ctx) {
     if (english[i] || isEnglishCell(text)) return `<td>${inline(text, ctx)}</td>`
     return `<td class="kn${covered[i] ? ' c' : ''}">${inline(text, ctx)}</td>`
   }
-  const head = block.header.map((h) => `<th scope="col">${inline(h, ctx, { links: false })}</th>`).join('')
-  const rows = block.rows.map((row) => `<tr>${headers.map((_, i) => cell(row[i] ?? '', i)).join('')}</tr>`).join('\n')
+  const head = block.header.map(h => `<th scope="col">${inline(h, ctx, { links: false })}</th>`).join('')
+  const rows = block.rows.map(row => `<tr>${headers.map((_, i) => cell(row[i] ?? '', i)).join('')}</tr>`).join('\n')
   // A table that gives cards gets a key, lesson and table number, that
   // names its cards in the cards file, for drilling it on its own, and
   // data-size, how many. A lesson's own tables (not its For later ones)
@@ -521,38 +639,49 @@ function renderCallout(block, ctx) {
   const outer = { later: ctx.later, say: ctx.say }
   ctx.later ||= block.kind === 'later'
   ctx.say ||= block.kind === 'say'
-  const body = block.body.map((b) => renderBlock(b, ctx)).join('\n')
+  const body = block.body.map(b => renderBlock(b, ctx)).join('\n')
   Object.assign(ctx, outer)
   const kind = /^[a-z]+$/.test(block.kind) ? ` callout-${block.kind}` : ''
   const anchor = block.kind === 'listen' || block.kind === 'practice'
   const id = anchor && ctx.lesson ? ` id="lesson-${ctx.lesson.n}-${block.kind}"` : ''
-  if (!block.fold) return `<div class="callout${kind}"${id}><p class="callout-title">${title}</p><div class="callout-body">${body}</div></div>`
+  if (!block.fold)
+    return `<div class="callout${kind}"${id}><p class="callout-title">${title}</p><div class="callout-body">${body}</div></div>`
   return `<details class="callout${kind}"${block.fold === '+' ? ' open' : ''}><summary>${title}</summary><div class="callout-body">${body}</div></details>`
 }
 
 function renderBlock(block, ctx) {
   switch (block.type) {
-    case 'heading': return renderHeading(block, ctx)
-    case 'paragraph': return renderParagraph(block, ctx)
-    case 'table': return renderTable(block, ctx)
-    case 'list': return renderList(block, ctx)
-    case 'callout': return renderCallout(block, ctx)
-    case 'quote': return `<blockquote>${block.body.map((b) => renderBlock(b, ctx)).join('\n')}</blockquote>`
-    case 'rule': return '<hr />'
+    case 'heading':
+      return renderHeading(block, ctx)
+    case 'paragraph':
+      return renderParagraph(block, ctx)
+    case 'table':
+      return renderTable(block, ctx)
+    case 'list':
+      return renderList(block, ctx)
+    case 'callout':
+      return renderCallout(block, ctx)
+    case 'quote':
+      return `<blockquote>${block.body.map(b => renderBlock(b, ctx)).join('\n')}</blockquote>`
+    case 'rule':
+      return '<hr />'
   }
 }
 
 // The lesson grid in the bar's Lessons sheet, one list per block of
 // lessons (Beginner, Intermediate, Advanced).
 function renderJump(parts) {
-  return parts.filter((part) => part.lessons.length).map((part) => {
-    const first = part.lessons[0].n
-    const last = part.lessons.at(-1).n
-    const items = part.lessons
-      .map((l) => `<li><a href="#${l.id}" title="${escapeHtml(plainText(l.title))}">${l.n}</a></li>`)
-      .join('')
-    return `<section aria-labelledby="jump-${part.id}"><h2 id="jump-${part.id}">${escapeHtml(part.title)} <span>${first}–${last}</span></h2><ol>${items}</ol></section>`
-  }).join('\n')
+  return parts
+    .filter(part => part.lessons.length)
+    .map(part => {
+      const first = part.lessons[0].n
+      const last = part.lessons.at(-1).n
+      const items = part.lessons
+        .map(l => `<li><a href="#${l.id}" title="${escapeHtml(plainText(l.title))}">${l.n}</a></li>`)
+        .join('')
+      return `<section aria-labelledby="jump-${part.id}"><h2 id="jump-${part.id}">${escapeHtml(part.title)} <span>${first}–${last}</span></h2><ol>${items}</ol></section>`
+    })
+    .join('\n')
 }
 
 /* ---------- The note ----------
@@ -566,7 +695,7 @@ export function renderNote(markdown, { warn = () => {} } = {}) {
   const { byText, parts } = assignIds(blocks)
   const ctx = {
     ids: byText,
-    lessons: new Map(parts.flatMap((part) => part.lessons.map((l) => [l.n, l.title]))),
+    lessons: new Map(parts.flatMap(part => part.lessons.map(l => [l.n, l.title]))),
     lexicon: collectKannada(blocks),
     warn,
     // Where the renderer is: the lesson, the subheading inside it, and
@@ -594,9 +723,11 @@ export function renderNote(markdown, { warn = () => {} } = {}) {
     const quiz = size
       ? `<button class="action" type="button" data-quiz="${n}" data-size="${size}">Quiz</button><p class="lesson-end-note">${size} cards from Lesson ${n}</p>`
       : ''
-    html.push(`<div class="lesson-end" hidden>${quiz}<button class="action quiet lesson-done" type="button" data-done="${n}">Done with Lesson ${n}</button></div>`)
+    html.push(
+      `<div class="lesson-end" hidden>${quiz}<button class="action quiet lesson-done" type="button" data-done="${n}">Done with Lesson ${n}</button></div>`,
+    )
   }
-  const close = (level) => {
+  const close = level => {
     while (open.length && open.at(-1) >= level) {
       if (open.at(-1) === 2) end()
       html.push('</section>')
@@ -623,7 +754,9 @@ export function renderNote(markdown, { warn = () => {} } = {}) {
       if (ids.length) {
         const key = `${ctx.lesson.n}.c${ctx.lessonCards.get(ctx.lesson.n).checks++}`
         ctx.checks[key] = { ids, mode, title: ctx.sub ?? 'Test' }
-        html.push(`<div class="check-row" hidden><button class="action" type="button" data-check="${key}">Run as cards</button><p class="lesson-end-note">${ids.length} cards, then the answers</p></div>`)
+        html.push(
+          `<div class="check-row" hidden><button class="action" type="button" data-check="${key}">Run as cards</button><p class="lesson-end-note">${ids.length} cards, then the answers</p></div>`,
+        )
       }
     }
   })

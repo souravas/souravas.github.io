@@ -64,7 +64,7 @@ const CHOICES = {
   every: [0, 2, 3, 4, 5, 6],
 }
 
-const $ = (id) => document.getElementById(id)
+const $ = id => document.getElementById(id)
 const root = document.documentElement
 const dial = $('dial')
 const arc = $('arc')
@@ -93,8 +93,8 @@ const write = (key, value) => {
   } catch {}
 }
 
-const clampMinutes = (n) => Math.min(MAX, Math.max(MIN, Math.round(n)))
-const num = (v) => (Number.isFinite(v) ? v : null)
+const clampMinutes = n => Math.min(MAX, Math.max(MIN, Math.round(n)))
+const num = v => (Number.isFinite(v) ? v : null)
 
 const loadState = () => {
   const s = readSettings(KEY)
@@ -134,8 +134,7 @@ const save = () => write(KEY, state)
 
 const phase = () => (state.endsAt != null ? 'running' : state.left != null ? 'paused' : 'idle')
 const fullLength = (mode = state.mode) => state[mode] * 60_000
-const remaining = () =>
-  state.endsAt != null ? Math.max(0, state.endsAt - Date.now()) : (state.left ?? fullLength())
+const remaining = () => (state.endsAt != null ? Math.max(0, state.endsAt - Date.now()) : (state.left ?? fullLength()))
 
 // ---------- Notifications ----------
 // Asked for once, on the first Start. Android has no Notification to
@@ -165,7 +164,7 @@ const notify = (title, body) => {
   } catch {
     navigator.serviceWorker
       ?.getRegistration('/pomodoro')
-      .then((registration) => registration?.showNotification(title, options))
+      .then(registration => registration?.showNotification(title, options))
       .catch(() => {})
   }
 }
@@ -175,13 +174,13 @@ const notify = (title, body) => {
 // while it rings, and the other, finding it taken, stays quiet. A tab
 // that cannot make a sound yet does not ask, so it never keeps one that
 // can from ringing.
-const once = (tell) => {
+const once = tell => {
   if (!navigator.locks || !sound.ready()) return tell()
   navigator.locks
-    .request('pomodoro-alarm', { ifAvailable: true }, async (lock) => {
+    .request('pomodoro-alarm', { ifAvailable: true }, async lock => {
       if (!lock) return
       tell()
-      await new Promise((done) => setTimeout(done, 2000))
+      await new Promise(done => setTimeout(done, 2000))
     })
     .catch(tell)
 }
@@ -290,17 +289,25 @@ function rememberDay() {
 
 function historyView() {
   const records = readSettings('pomodoro-history')
-  const days = Object.keys(records).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().reverse()
+  const days = Object.keys(records)
+    .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+    .sort()
+    .reverse()
   const minutes = Object.fromEntries(days.map(day => [day, records[day]?.minutes || 0]))
   week(sheet.querySelector('.week'), minutes, { describe: n => n + ' focus minutes' })
   const log = $('history')
-  log.replaceChildren(...days.map(day => {
-    const item = document.createElement('li')
-    const count = records[day]?.sessions
-    item.textContent = day + ' · ' + count + (count === 1 ? ' session · ' : ' sessions · ') + hours(minutes[day])
-    return item
-  }))
-  if (!days.length) log.append(Object.assign(document.createElement('li'), { textContent: 'Finish a focus session to start your history.' }))
+  log.replaceChildren(
+    ...days.map(day => {
+      const item = document.createElement('li')
+      const count = records[day]?.sessions
+      item.textContent = day + ' · ' + count + (count === 1 ? ' session · ' : ' sessions · ') + hours(minutes[day])
+      return item
+    }),
+  )
+  if (!days.length)
+    log.append(
+      Object.assign(document.createElement('li'), { textContent: 'Finish a focus session to start your history.' }),
+    )
 }
 
 const settle = () => {
@@ -316,7 +323,8 @@ const settle = () => {
           ? ['Focus done', `${LABEL[state.mode]} for ${state[state.mode]} min.`]
           : [`${LABEL[ended]} over`, `Back to focus: ${state.focus} min.`]
       once(() => {
-        if (settings.alarm !== 'off') sound.alarm(settings.alarm, ended === 'focus' ? 'rest' : 'work', settings.alarmVolume)
+        if (settings.alarm !== 'off')
+          sound.alarm(settings.alarm, ended === 'focus' ? 'rest' : 'work', settings.alarmVolume)
         notify(title, body)
       })
     }
@@ -375,7 +383,7 @@ const extend = () => {
 
 // Switching modes drops a timer that was going, on purpose: pressing
 // Break mid-focus means taking the break now.
-const setMode = (mode) => {
+const setMode = mode => {
   if (mode === state.mode) return
   state.mode = mode
   stop()
@@ -391,13 +399,13 @@ const setLength = (minutes, mode = state.mode) => {
 
 // ---------- Drawing ----------
 
-const pad = (n) => String(n).padStart(2, '0')
-const clock = (ms) => {
+const pad = n => String(n).padStart(2, '0')
+const clock = ms => {
   const secs = Math.ceil(ms / 1000)
   return `${Math.floor(secs / 60)}:${pad(secs % 60)}`
 }
-const at = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
-const hours = (m) => (m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 60 ? ` ${pad(m % 60)}m` : ''}`)
+const at = ms => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+const hours = m => (m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 60 ? ` ${pad(m % 60)}m` : ''}`)
 
 let lastLabel = ''
 let lastRound = ''
@@ -509,7 +517,7 @@ const change = (name, value) => {
   render()
 }
 
-sheet.addEventListener('change', (event) => {
+sheet.addEventListener('change', event => {
   const input = event.target
   if (input.dataset.length) {
     const mode = input.dataset.length
@@ -523,7 +531,8 @@ sheet.addEventListener('change', (event) => {
   if (input.type === 'checkbox') return change(name, input.checked)
   if (input.type === 'range') {
     change(name, Number(input.value))
-    if (name === 'alarmVolume') sound.alarm(settings.alarm === 'off' ? 'chime' : settings.alarm, 'rest', settings.alarmVolume, 1)
+    if (name === 'alarmVolume')
+      sound.alarm(settings.alarm === 'off' ? 'chime' : settings.alarm, 'rest', settings.alarmVolume, 1)
     else previewAmbient()
     return
   }
@@ -537,7 +546,7 @@ sheet.addEventListener('change', (event) => {
 })
 
 // Ambient volume follows the pointer as it moves.
-sheet.addEventListener('input', (event) => {
+sheet.addEventListener('input', event => {
   const input = event.target
   if (input.name === 'ambientVolume') {
     settings.ambientVolume = Number(input.value)
@@ -548,7 +557,10 @@ sheet.addEventListener('input', (event) => {
 $('open-settings').hidden = false
 $('open-settings').onclick = () => {
   historyView()
-  $('permission').textContent = 'Notification' in window ? 'Browser permission · ' + Notification.permission : 'Notifications unavailable in this browser.'
+  $('permission').textContent =
+    'Notification' in window
+      ? 'Browser permission · ' + Notification.permission
+      : 'Notifications unavailable in this browser.'
   appearance.showControls()
   showSettings()
   sheet.showModal()
@@ -574,7 +586,7 @@ const minutesAt = (event, from) => {
 
 let dragging = null
 
-dial.addEventListener('pointerdown', (event) => {
+dial.addEventListener('pointerdown', event => {
   if (phase() !== 'idle' || event.button > 0) return
   const n = minutesAt(event, null)
   if (n == null) return
@@ -586,12 +598,12 @@ dial.addEventListener('pointerdown', (event) => {
   setLength(n)
 })
 
-dial.addEventListener('pointermove', (event) => {
+dial.addEventListener('pointermove', event => {
   if (event.pointerId !== dragging) return
   setLength(minutesAt(event, state[state.mode]))
 })
 
-const endDrag = (event) => {
+const endDrag = event => {
   if (event.pointerId !== dragging) return
   dragging = null
   dial.classList.remove('is-dragging')
@@ -599,7 +611,7 @@ const endDrag = (event) => {
 dial.addEventListener('pointerup', endDrag)
 dial.addEventListener('pointercancel', endDrag)
 
-dial.addEventListener('keydown', (event) => {
+dial.addEventListener('keydown', event => {
   if (phase() !== 'idle') return
   const n = state[state.mode]
   const next = {
@@ -621,7 +633,7 @@ dial.addEventListener('keydown', (event) => {
 let wheel = 0
 dial.addEventListener(
   'wheel',
-  (event) => {
+  event => {
     if (phase() !== 'idle') return
     event.preventDefault()
     wheel += event.deltaMode === 0 ? event.deltaY : event.deltaY * 40
@@ -650,13 +662,13 @@ let pointerFocus = false
 document.addEventListener('pointerdown', () => (pointerFocus = true), { capture: true })
 document.addEventListener(
   'keydown',
-  (event) => {
+  event => {
     if (event.key === 'Tab') pointerFocus = false
   },
   { capture: true },
 )
 
-document.addEventListener('keydown', (event) => {
+document.addEventListener('keydown', event => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || sheet.open) return
   if (event.target.closest('a, input, select, textarea')) return
   const onButton = event.target.closest('button') != null
@@ -693,7 +705,7 @@ document.addEventListener('visibilitychange', () => {
 // taken up here at once, so a timer paused there is paused here too, and
 // an end it has already moved past is not rung again. A cleared storage
 // (no key) is read as both.
-addEventListener('storage', (event) => {
+addEventListener('storage', event => {
   if (event.key === KEY || event.key === null) {
     Object.assign(state, loadState())
     schedule()
@@ -748,7 +760,9 @@ $('expand').onclick = async () => {
   try {
     if (on) await page.requestFullscreen()
     else if (document.fullscreenElement) await document.exitFullscreen()
-  } catch { /* In-page mode still works without the Fullscreen API. */ }
+  } catch {
+    /* In-page mode still works without the Fullscreen API. */
+  }
 }
 document.addEventListener('fullscreenchange', () => focusMode(document.fullscreenElement === page))
 document.addEventListener('keydown', e => {

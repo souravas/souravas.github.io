@@ -20,14 +20,21 @@ import { escapeHtml } from '../../../shared/components/page-html.js'
 
 // Two quotes are the same if their words are, whatever the case and
 // punctuation.
-const sameWords = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+const sameWords = text =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
 
 export function renderQuotes(source, { warn = () => {} } = {}) {
   const sections = []
   // [words, who, section], in the note's order.
   const quotes = []
   const seen = new Map()
-  const lines = source.replace(/\r\n?/g, '\n').split('\n').map((line) => line.trimEnd())
+  const lines = source
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map(line => line.trimEnd())
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
@@ -64,7 +71,7 @@ export function renderQuotes(source, { warn = () => {} } = {}) {
     warn(`${where}: "${line.slice(0, 48)}" is neither a section heading nor a quote`)
   }
 
-  const counts = sections.map((_, s) => quotes.filter((quote) => quote[2] === s).length)
+  const counts = sections.map((_, s) => quotes.filter(quote => quote[2] === s).length)
   sections.forEach((name, s) => {
     if (!counts[s]) warn(`quotes/note.md: section "${name}" has no quotes`)
   })

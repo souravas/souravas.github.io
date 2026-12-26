@@ -25,14 +25,26 @@ test('offline installation caches nested entry scripts and local dependencies on
     self: {
       registration: { scope },
       skipWaiting() {},
-      addEventListener(name, handler) { events[name] = handler },
+      addEventListener(name, handler) {
+        events[name] = handler
+      },
     },
     caches: { open: async () => cache },
     fetch: async () => new Response(html),
   })
   let installed
-  events.install({ waitUntil(promise) { installed = promise } })
+  events.install({
+    waitUntil(promise) {
+      installed = promise
+    },
+  })
   await installed
-  assert.deepEqual(saved, ['/assets/code/python-abc.js', '/assets/offline-def.js', '/fonts/inter-tight.woff2',
-    '/favicon.svg?v=4', '/apple-touch-icon.png?v=4', '/code/python/'])
+  assert.deepEqual(saved, [
+    '/assets/code/python-abc.js',
+    '/assets/offline-def.js',
+    '/fonts/inter-tight.woff2',
+    '/favicon.svg?v=4',
+    '/apple-touch-icon.png?v=4',
+    '/code/python/',
+  ])
 })

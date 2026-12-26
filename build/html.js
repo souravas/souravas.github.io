@@ -62,7 +62,7 @@ export const cspInlineHashes = () => ({
   transformIndexHtml: {
     order: 'post',
     handler(html) {
-      const hashAll = (re) => {
+      const hashAll = re => {
         const hashes = new Set()
         let m
         while ((m = re.exec(html)) !== null) {
@@ -96,7 +96,10 @@ export const inlineScript = (folder, name) => ({
     handler(html) {
       const marker = `<!--${name}-->`
       if (!html.includes(marker)) return html
-      const script = readFileSync(new URL(`../shared/${folder}/${name}.js`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+      const script = readFileSync(new URL(`../shared/${folder}/${name}.js`, import.meta.url), 'utf8').replaceAll(
+        '\r\n',
+        '\n',
+      )
       return html.replace(marker, () => `<script>${script}</script>`)
     },
   },
@@ -139,9 +142,9 @@ export const htmlMinify = () => ({
     order: 'post',
     handler(html) {
       const guards = []
-      const stash = (s) => `\x00${guards.push(s) - 1}\x00`
+      const stash = s => `\x00${guards.push(s) - 1}\x00`
       const out = html
-        .replace(/<(pre|textarea|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, (m) => stash(m))
+        .replace(/<(pre|textarea|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, m => stash(m))
         .replace(/<!--(?!\s*\[if)[\s\S]*?-->/g, '')
         .replace(/\s+/g, ' ')
         // oxlint-disable-next-line no-control-regex -- Restore the NUL-delimited placeholders created by stash.
@@ -153,7 +156,9 @@ export const htmlMinify = () => ({
 
 // Check the final HTML so every generated book and course is covered too.
 export function checkPage(html, route, portfolio) {
-  const fail = message => { throw new Error('[/' + route + '/] ' + message) }
+  const fail = message => {
+    throw new Error('[/' + route + '/] ' + message)
+  }
   // Parse the assembled document, including reader chrome and inline SVGs.
   // Code examples, JSON and quoted attribute values are not elements.
   const ids = new Set()

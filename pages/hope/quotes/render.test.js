@@ -21,9 +21,9 @@ const NOTE = `# Mantras
 > *Marcus Aurelius*
 `
 
-const render = (source) => {
+const render = source => {
   const warnings = []
-  const result = renderQuotes(source, { warn: (message) => warnings.push(message) })
+  const result = renderQuotes(source, { warn: message => warnings.push(message) })
   return { ...result, warnings }
 }
 

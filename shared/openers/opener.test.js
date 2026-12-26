@@ -1,67 +1,89 @@
-import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import test from "node:test";
-import { runInNewContext } from "node:vm";
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+import { runInNewContext } from 'node:vm'
 
-const source = readFileSync(new URL("./opener.js", import.meta.url), "utf8");
+const source = readFileSync(new URL('./opener.js', import.meta.url), 'utf8')
 
 function launcher(prerendering = false) {
-  const links = ["a", "b", "c", "d"].map(name => {
-    const link = new EventTarget();
-    link.href = "https://" + name + ".example.org/";
-    link.dataset = {};
-    link.prepend = () => {};
-    return link;
-  });
-  const retry = new EventTarget();
-  const blocked = { hidden: true, prepend(summary, progress) { this.summary = summary; this.progress = progress; } };
+  const links = ['a', 'b', 'c', 'd'].map(name => {
+    const link = new EventTarget()
+    link.href = 'https://' + name + '.example.org/'
+    link.dataset = {}
+    link.prepend = () => {}
+    return link
+  })
+  const retry = new EventTarget()
+  const blocked = {
+    hidden: true,
+    prepend(summary, progress) {
+      this.summary = summary
+      this.progress = progress
+    },
+  }
   const document = Object.assign(new EventTarget(), {
     prerendering,
     querySelectorAll: () => links,
     getElementById: id => ({ retry, blocked })[id],
     createElement: () => ({ setAttribute() {} }),
-  });
-  const attempts = [];
-  const destinations = [];
-  let allowed = false;
+  })
+  const attempts = []
+  const destinations = []
+  let allowed = false
   const window = {
     open(url) {
-      attempts.push(url);
-      return allowed ? {} : null;
+      attempts.push(url)
+      return allowed ? {} : null
     },
-  };
+  }
   runInNewContext(source, {
-    document, window, URL, location: { replace: url => destinations.push(url) },
-  });
-  return { document, links, attempts, destinations, retry, blocked, allow() { allowed = true; } };
+    document,
+    window,
+    URL,
+    location: { replace: url => destinations.push(url) },
+  })
+  return {
+    document,
+    links,
+    attempts,
+    destinations,
+    retry,
+    blocked,
+    allow() {
+      allowed = true
+    },
+  }
 }
 
-test("a manual launch is excluded from retry, and the first site stays in the original tab", () => {
-  const { links, attempts, destinations, retry, blocked, allow } = launcher();
-  const [a, b, c, d] = links;
-  assert.equal(blocked.hidden, false);
-  assert.equal(blocked.progress.max, 3);
-  assert.equal(blocked.progress.value, 0);
-  assert.deepEqual(attempts, [b.href, c.href, d.href]);
-  assert.deepEqual(destinations, []);
-  allow();
-  const click = new Event("click", { cancelable: true });
-  c.dispatchEvent(click);
-  assert.equal(blocked.progress.value, 1);
-  assert.equal(click.defaultPrevented, true);
-  assert.equal(retry.textContent, "Open remaining tabs (2)");
-  retry.dispatchEvent(new Event("click"));
-  assert.deepEqual(attempts.slice(3), [c.href, b.href, d.href]);
-  assert.deepEqual(destinations, [a.href]);
-});
+test('a manual launch is excluded from retry, and the first site stays in the original tab', () => {
+  const { links, attempts, destinations, retry, blocked, allow } = launcher()
+  const [a, b, c, d] = links
+  assert.equal(blocked.hidden, false)
+  assert.equal(blocked.progress.max, 3)
+  assert.equal(blocked.progress.value, 0)
+  assert.deepEqual(attempts, [b.href, c.href, d.href])
+  assert.deepEqual(destinations, [])
+  allow()
+  const click = new Event('click', { cancelable: true })
+  c.dispatchEvent(click)
+  assert.equal(blocked.progress.value, 1)
+  assert.equal(click.defaultPrevented, true)
+  assert.equal(retry.textContent, 'Open remaining tabs (2)')
+  retry.dispatchEvent(new Event('click'))
+  assert.deepEqual(attempts.slice(3), [c.href, b.href, d.href])
+  assert.deepEqual(destinations, [a.href])
+})
 
-test("prerendering opens nothing until activation, then launches once", () => {
-  const { document, links, attempts, destinations, allow } = launcher(true);
-  assert.deepEqual(attempts, []);
-  assert.deepEqual(destinations, []);
-  allow();
-  document.dispatchEvent(new Event("prerenderingchange"));
-  document.dispatchEvent(new Event("prerenderingchange"));
-  assert.deepEqual(attempts, links.slice(1).map(link => link.href));
-  assert.deepEqual(destinations, [links[0].href]);
-});
+test('prerendering opens nothing until activation, then launches once', () => {
+  const { document, links, attempts, destinations, allow } = launcher(true)
+  assert.deepEqual(attempts, [])
+  assert.deepEqual(destinations, [])
+  allow()
+  document.dispatchEvent(new Event('prerenderingchange'))
+  document.dispatchEvent(new Event('prerenderingchange'))
+  assert.deepEqual(
+    attempts,
+    links.slice(1).map(link => link.href),
+  )
+  assert.deepEqual(destinations, [links[0].href])
+})

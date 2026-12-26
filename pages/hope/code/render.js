@@ -12,10 +12,10 @@ export const DOCS = [
 
 // "PATTERNS.md" and "PATTERNS" in the running text read as the page's name.
 const DOC_NAME = /\b(CHEATSHEET|PATTERNS)(?:\.md)?\b/g
-const docName = (s) => s.replace(DOC_NAME, (_, name) => name[0] + name.slice(1).toLowerCase())
+const docName = s => s.replace(DOC_NAME, (_, name) => name[0] + name.slice(1).toLowerCase())
 
 export function renderDocs(sources, { warn = () => {} } = {}) {
-  const docs = DOCS.map((doc) => ({
+  const docs = DOCS.map(doc => ({
     ...doc,
     blocks: parseBlocks(sources[doc.file].replace(/\r\n?/g, '\n').split('\n')),
   }))

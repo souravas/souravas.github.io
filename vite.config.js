@@ -23,7 +23,7 @@ export default defineConfig({
     // Browsers without it can follow the imports from the entry module.
     modulePreload: { polyfill: false },
     rolldownOptions: {
-      input: Object.fromEntries([...PAGES.keys()].map((route) => [route, pageSource(route)])),
+      input: Object.fromEntries([...PAGES.keys()].map(route => [route, pageSource(route)])),
       output: {
         assetFileNames: 'assets/[name]-[hash][extname]',
         chunkFileNames: 'assets/[name]-[hash].js',

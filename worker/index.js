@@ -22,9 +22,12 @@ export default {
     const page = await env.ASSETS.fetch(new Request(new URL(`/${design}/`, request.url), request))
     const response = new Response(page.body, page)
     for (const [name, value] of Object.entries(HEADERS)) response.headers.set(name, value)
-    response.headers.append('Set-Cookie', preferred(cookies)
-      ? `homeDesign=${design}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`
-      : designCookie(design))
+    response.headers.append(
+      'Set-Cookie',
+      preferred(cookies)
+        ? `homeDesign=${design}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`
+        : designCookie(design),
+    )
     return response
   },
 }

@@ -18,7 +18,7 @@
    without its scheme (example.com/files) is taken as https.
    ============================================================ */
 
-import "../../../shared/appearance/theme-dialog.js";
+import '../../../shared/appearance/theme-dialog.js'
 
 const KEY = 'downloads:sites'
 
@@ -35,8 +35,8 @@ const file = document.getElementById('import')
 const BARE = /^(?:[\p{L}\p{N}_-]+\.)+\p{L}{2,}(?::\d+)?(?:[/?#]\S*)?$/u
 
 // The web addresses among some lines, normalised; the rest are dropped.
-const clean = (lines) =>
-  lines.flatMap((line) => {
+const clean = lines =>
+  lines.flatMap(line => {
     const text = String(line).trim()
     try {
       const url = new URL(BARE.test(text) ? `https://${text}` : text)
@@ -56,7 +56,7 @@ const load = () => {
   }
 }
 
-const save = (sites) => {
+const save = sites => {
   try {
     localStorage.setItem(KEY, JSON.stringify(sites))
     return true
@@ -65,12 +65,12 @@ const save = (sites) => {
   }
 }
 
-const plural = (n) => `${n} site${n === 1 ? '' : 's'}`
+const plural = n => `${n} site${n === 1 ? '' : 's'}`
 
 // Each site a link named by its host, as on the other opener pages.
-const render = (sites) => {
+const render = sites => {
   list.replaceChildren(
-    ...sites.map((href) => {
+    ...sites.map(href => {
       const li = document.createElement('li')
       const a = document.createElement('a')
       a.href = href
@@ -91,62 +91,71 @@ const edit = () => {
   validate()
 }
 
-const preview = document.createElement("ol")
-preview.className = "preview"
+const preview = document.createElement('ol')
+preview.className = 'preview'
 box.after(preview)
 function validate() {
-  const rows = box.value.split("\n").map(line => line.trim()).filter(Boolean)
+  const rows = box.value
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean)
   let errors = 0
-  preview.replaceChildren(...rows.map((line, i) => {
-    const li = document.createElement("li")
-    const [href] = clean([line])
-    if (!href) errors++
-    const number = document.createElement("span")
-    number.textContent = i + 1
-    number.setAttribute("aria-hidden", "true")
-    const name = document.createElement("span")
-    name.textContent = href ? new URL(href).host : "Invalid address · use a web address or https:// URL"
-    li.classList.toggle("invalid", !href)
-    li.append(number, name)
-    for (const step of [-1, 1]) {
-      const button = document.createElement("button")
-      button.className = "tool"
-      button.type = "button"
-      button.disabled = !rows[i + step]
-      button.textContent = step === 1 ? "↓" : "↑"
-      button.setAttribute("aria-label", "Move row " + (i+1) + (step === 1 ? " down" : " up"))
-      button.onclick = () => {
-        rows.splice(i,1)
-        rows.splice(i+step,0,line)
-        box.value = rows.join("\n")
-        validate()
-        preview.children[i+step].querySelector("button:enabled").focus()
+  preview.replaceChildren(
+    ...rows.map((line, i) => {
+      const li = document.createElement('li')
+      const [href] = clean([line])
+      if (!href) errors++
+      const number = document.createElement('span')
+      number.textContent = i + 1
+      number.setAttribute('aria-hidden', 'true')
+      const name = document.createElement('span')
+      name.textContent = href ? new URL(href).host : 'Invalid address · use a web address or https:// URL'
+      li.classList.toggle('invalid', !href)
+      li.append(number, name)
+      for (const step of [-1, 1]) {
+        const button = document.createElement('button')
+        button.className = 'tool'
+        button.type = 'button'
+        button.disabled = !rows[i + step]
+        button.textContent = step === 1 ? '↓' : '↑'
+        button.setAttribute('aria-label', 'Move row ' + (i + 1) + (step === 1 ? ' down' : ' up'))
+        button.onclick = () => {
+          rows.splice(i, 1)
+          rows.splice(i + step, 0, line)
+          box.value = rows.join('\n')
+          validate()
+          preview.children[i + step].querySelector('button:enabled').focus()
+        }
+        li.append(button)
       }
-      li.append(button)
-    }
-    return li
-  }))
-  box.setAttribute("aria-invalid", String(errors > 0))
-  status.textContent = errors ? errors + (errors === 1 ? " invalid address." : " invalid addresses.") + " Check the numbered rows before saving." : plural(rows.length) + " ready to save."
+      return li
+    }),
+  )
+  box.setAttribute('aria-invalid', String(errors > 0))
+  status.textContent = errors
+    ? errors + (errors === 1 ? ' invalid address.' : ' invalid addresses.') + ' Check the numbered rows before saving.'
+    : plural(rows.length) + ' ready to save.'
   return !errors
 }
-box.addEventListener("input", validate)
+box.addEventListener('input', validate)
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', event => {
   event.preventDefault()
   if (!validate()) return box.focus()
-  const lines = box.value.split('\n').filter((line) => line.trim())
+  const lines = box.value.split('\n').filter(line => line.trim())
   const sites = clean(lines)
   box.value = sites.join('\n')
   if (!save(sites)) {
-    status.textContent = 'This browser would not keep the list: a private window, or site data blocked for souravas.com.'
+    status.textContent =
+      'This browser would not keep the list: a private window, or site data blocked for souravas.com.'
     return
   }
   // Saved from #edit, the address would open the editor again; without
   // it, a reload opens the sites, as the line below says.
   if (location.hash === '#edit') history.replaceState(null, '', location.pathname + location.search)
-  status.textContent =
-    (sites.length ? `Saved ${plural(sites.length)}. They open the next time this page loads.` : 'Saved an empty list.')
+  status.textContent = sites.length
+    ? `Saved ${plural(sites.length)}. They open the next time this page loads.`
+    : 'Saved an empty list.'
 })
 
 // A bookmarks export (the Netscape format every browser writes): a
@@ -156,20 +165,21 @@ file.addEventListener('change', async () => {
   file.value = ''
   if (!chosen) return
   let html
-  try { html = await chosen.text() }
-  catch {
+  try {
+    html = await chosen.text()
+  } catch {
     status.textContent = 'Unable to read the bookmarks file. Your list is unchanged.'
     return
   }
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  const folder = [...doc.querySelectorAll('h3')].find((h3) => h3.textContent.trim().toLowerCase() === 'downloads')
+  const folder = [...doc.querySelectorAll('h3')].find(h3 => h3.textContent.trim().toLowerCase() === 'downloads')
   let links = folder?.nextElementSibling
   while (links && links.tagName !== 'DL') links = links.nextElementSibling
   if (!links) {
     status.textContent = 'That file has no folder named Downloads.'
     return
   }
-  const sites = clean([...links.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')))
+  const sites = clean([...links.querySelectorAll('a[href]')].map(a => a.getAttribute('href')))
   if (!sites.length) {
     status.textContent = 'No web addresses found in Downloads. Your list is unchanged.'
     return

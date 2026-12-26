@@ -13,7 +13,10 @@ test('each section is listed once and opens all its quotes in note order', () =>
   const find = createSearch(sections, quotes)
   for (const name of names) {
     const s = sections.indexOf(name)
-    assert.deepEqual(find('', s), quotes.filter((quote) => quote[2] === s))
+    assert.deepEqual(
+      find('', s),
+      quotes.filter(quote => quote[2] === s),
+    )
   }
 })
 

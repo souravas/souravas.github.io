@@ -48,13 +48,18 @@ See [patterns](PATTERNS.md#fast--slow-pointers).
   'README.md': '# Code\n\nHello.\n',
 }
 
-const render = (sources) => {
+const render = sources => {
   const warnings = []
-  return { ...renderDocs(sources, { warn: (message) => warnings.push(message) }), warnings }
+  return { ...renderDocs(sources, { warn: message => warnings.push(message) }), warnings }
 }
 
-const text = (html) =>
-  html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+const text = html =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
 
 test("headings take GitHub's anchors as ids, so a file link works on both", () => {
   const { html, warnings } = render(SOURCES)
@@ -65,7 +70,7 @@ test("headings take GitHub's anchors as ids, so a file link works on both", () =
 })
 
 test('a table with an empty corner heads its rows, so every cell has a heading both ways', () => {
-  const table = (rows) => render({ ...SOURCES, 'README.md': `# Code\n\n${rows}\n` }).html
+  const table = rows => render({ ...SOURCES, 'README.md': `# Code\n\n${rows}\n` }).html
   const twoWays = table('| | Local | Chain |\n| --- | --- | --- |\n| Scale | 1 site | 50 sites |')
   assert.match(twoWays, /<thead><tr><td><\/td><th scope="col">Local<\/th><th scope="col">Chain<\/th><\/tr><\/thead>/)
   assert.match(twoWays, /<tr><th scope="row">Scale<\/th><td>1 site<\/td><td>50 sites<\/td><\/tr>/)
@@ -75,7 +80,10 @@ test('a table with an empty corner heads its rows, so every cell has a heading b
 })
 
 test('a link to a heading that is not there warns, and is left as text', () => {
-  const { html, warnings } = render({ ...SOURCES, 'CHEATSHEET.md': '# Cheatsheet\n\n## Sorting & Keys\n\nSee [nowhere](PATTERNS.md#gone).\n' })
+  const { html, warnings } = render({
+    ...SOURCES,
+    'CHEATSHEET.md': '# Cheatsheet\n\n## Sorting & Keys\n\nSee [nowhere](PATTERNS.md#gone).\n',
+  })
   assert.deepEqual(warnings, ['CHEATSHEET.md: PATTERNS.md#gone links to nothing'])
   assert.match(html, /<p>See nowhere\.<\/p>/)
 })
@@ -94,15 +102,21 @@ test("a comment's PATTERNS.md → Heading is a link to it", () => {
 
 test('every section is in the Sections sheet, under its document', () => {
   const { sections } = render(SOURCES)
-  assert.match(sections, /<h2><a href="#patterns">Patterns<\/a><\/h2><ol><li><a href="#sorting">Sorting<\/a><\/li><li><a href="#fast--slow-pointers">Fast &amp; Slow Pointers<\/a><\/li><\/ol>/)
+  assert.match(
+    sections,
+    /<h2><a href="#patterns">Patterns<\/a><\/h2><ol><li><a href="#sorting">Sorting<\/a><\/li><li><a href="#fast--slow-pointers">Fast &amp; Slow Pointers<\/a><\/li><\/ol>/,
+  )
 })
 
 // The page's length before its sections are laid out, and where a reload
 // lands, depend on these estimates.
 test('a section estimates its height in the column and on a phone, a diagram by its drawn height', () => {
   const note = `# Module\n\n## Topic\n\n${'Words that wrap. '.repeat(40)}\n\n\`\`\`mermaid\nflowchart TB\n  A --> B\n\`\`\`\n`
-  const heights = (drawn) => {
-    const { html } = renderNotebook(note, { file: 'note.md', renderDiagram: () => ({ html: '<figure></figure>', height: drawn }) })
+  const heights = drawn => {
+    const { html } = renderNotebook(note, {
+      file: 'note.md',
+      renderDiagram: () => ({ html: '<figure></figure>', height: drawn }),
+    })
     return /data-h="(\d+)" data-h-narrow="(\d+)"/.exec(html).slice(1).map(Number)
   }
   const [wide, narrow] = heights(400)
@@ -111,33 +125,50 @@ test('a section estimates its height in the column and on a phone, a diagram by 
 })
 
 test('the documents themselves render with nothing to warn about', () => {
-  const sources = Object.fromEntries(DOCS.map((doc) => [doc.file, readFileSync(new URL(`./${doc.file}`, import.meta.url), 'utf8')]))
+  const sources = Object.fromEntries(
+    DOCS.map(doc => [doc.file, readFileSync(new URL(`./${doc.file}`, import.meta.url), 'utf8')]),
+  )
   assert.deepEqual(render(sources).warnings, [])
 })
 
 test('a course renders its quoted formulas and Obsidian links to itself', () => {
   const warnings = []
-  const note = '# Introduction\n\n## Availability\n\n> **Availability** = uptime ÷ total time\n\nRelated: [[Course Notes]].'
-  const { html } = renderNotebook(note, { file: '_NEW/Course Notes.md', warn: (message) => warnings.push(message) })
+  const note =
+    '# Introduction\n\n## Availability\n\n> **Availability** = uptime ÷ total time\n\nRelated: [[Course Notes]].'
+  const { html } = renderNotebook(note, { file: '_NEW/Course Notes.md', warn: message => warnings.push(message) })
   assert.match(html, /<blockquote><p><strong>Availability<\/strong> = uptime ÷ total time<\/p><\/blockquote>/)
   assert.match(html, /Related: <a href="#introduction">Course Notes<\/a>\./)
   assert.deepEqual(warnings, [])
 })
 
 const BOOK = [
-  '---', 'title: A Book', '---',
-  '# The book in brief', 'In short.',
-  '# Introduction', 'Why.',
-  '# Part One: The Start', 'What this part does.',
-  '# 1. First', 'Opens.', '## A topic', `${'word '.repeat(480)}`, '## In practice', '- Do it.',
-  '# The 2nd Law: Keep Going', 'Another part.',
-  '# 2. Second', '## Another topic', 'Text.',
-  '# Key terms', 'Terms.',
+  '---',
+  'title: A Book',
+  '---',
+  '# The book in brief',
+  'In short.',
+  '# Introduction',
+  'Why.',
+  '# Part One: The Start',
+  'What this part does.',
+  '# 1. First',
+  'Opens.',
+  '## A topic',
+  `${'word '.repeat(480)}`,
+  '## In practice',
+  '- Do it.',
+  '# The 2nd Law: Keep Going',
+  'Another part.',
+  '# 2. Second',
+  '## Another topic',
+  'Text.',
+  '# Key terms',
+  'Terms.',
 ].join('\n\n')
 
 test('a book marks its parts, and never what opens or closes it', () => {
   const { html, sections, contents } = renderNotebook(BOOK, { file: 'note.md' })
-  const parts = [...html.matchAll(/<section class="doc part" data-id="[^"]+" data-name="([^"]+)">/g)].map((m) => m[1])
+  const parts = [...html.matchAll(/<section class="doc part" data-id="[^"]+" data-name="([^"]+)">/g)].map(m => m[1])
   assert.deepEqual(parts, ['Part One: The Start', 'The 2nd Law: Keep Going'])
   assert.equal(sections.match(/<section class="part">/g).length, 2)
   assert.equal(contents.match(/<li class="part">/g).length, 2)
@@ -145,7 +176,10 @@ test('a book marks its parts, and never what opens or closes it', () => {
 
 test('the overview lists a chapter with its topics, and one without topics on its own', () => {
   const { sections } = renderNotebook(BOOK, { file: 'note.md' })
-  assert.match(sections, /1\. First<\/a><\/h2><ol><li><a href="#a-topic">A topic<\/a><\/li><li><a href="#in-practice">In practice<\/a><\/li><\/ol>/)
+  assert.match(
+    sections,
+    /1\. First<\/a><\/h2><ol><li><a href="#a-topic">A topic<\/a><\/li><li><a href="#in-practice">In practice<\/a><\/li><\/ol>/,
+  )
   assert.match(sections, /Key terms<\/a><\/h2><\/section>/)
 })
 
@@ -157,7 +191,7 @@ test('the contents say how long each chapter takes, which a part does not need',
 })
 
 test('a note says how long it takes to read, in minutes and then to the half hour, code left out', () => {
-  const words = (n) => noteTime(`# Note\n\n${'word '.repeat(n)}`)
+  const words = n => noteTime(`# Note\n\n${'word '.repeat(n)}`)
   assert.equal(words(10), '1 min')
   assert.equal(words(240 * 25), '25 min')
   assert.equal(words(240 * 60), '1 hour')

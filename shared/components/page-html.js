@@ -14,7 +14,9 @@ export function icons(portfolio = false) {
   const sizes = portfolio ? [16, 32, 48] : [32]
   return [
     `<link rel="icon" href="/favicon.ico?v=${ICON_VERSION}" sizes="48x48" />`,
-    ...sizes.map(n => `<link rel="icon" href="/favicon-${n}x${n}.png?v=${ICON_VERSION}" sizes="${n}x${n}" type="image/png" />`),
+    ...sizes.map(
+      n => `<link rel="icon" href="/favicon-${n}x${n}.png?v=${ICON_VERSION}" sizes="${n}x${n}" type="image/png" />`,
+    ),
     `<link rel="icon" href="/favicon.svg?v=${ICON_VERSION}" type="image/svg+xml" />`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${ICON_VERSION}" />`,
   ].join('\n  ')
@@ -53,9 +55,13 @@ function personalHead(kind) {
 }
 
 function preloads(fonts) {
-  return fonts.split(' ').map(font =>
-    `<link rel="preload" as="font" type="font/woff2" href="/fonts/${font}.woff2" crossorigin fetchpriority="high" />`
-  ).join('\n  ')
+  return fonts
+    .split(' ')
+    .map(
+      font =>
+        `<link rel="preload" as="font" type="font/woff2" href="/fonts/${font}.woff2" crossorigin fetchpriority="high" />`,
+    )
+    .join('\n  ')
 }
 
 export function pageHtml(html) {

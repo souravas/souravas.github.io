@@ -20,7 +20,7 @@ const open = () => ctx != null && ctx.state === 'running'
 export const ready = open
 
 // A volume of 0–100, heard as roughly even steps.
-const level = (volume) => (Math.max(0, Math.min(100, volume)) / 100) ** 2
+const level = volume => (Math.max(0, Math.min(100, volume)) / 100) ** 2
 
 // The alarms' notes are written at a quiet level, so that several at
 // once never clip; this brings the loudest of them close to full scale
@@ -57,7 +57,12 @@ const ALARMS = {
   // A struck bell: a few out-of-tune partials, the high ones dying first.
   bell(out, t, to, rounds) {
     const base = to === 'rest' ? 523 : 659
-    const partials = [[1, 0.22, 2.8], [2.76, 0.1, 1.6], [5.4, 0.045, 0.9], [8.93, 0.022, 0.5]]
+    const partials = [
+      [1, 0.22, 2.8],
+      [2.76, 0.1, 1.6],
+      [5.4, 0.045, 0.9],
+      [8.93, 0.022, 0.5],
+    ]
     for (let r = 0; r < rounds; r++) {
       for (const [ratio, peak, decay] of partials) {
         note(out, t + r * 2.2, base * ratio, { peak, decay, attack: 0.004 })
@@ -119,9 +124,12 @@ const play = (make, volume, now) => {
   out.connect(ctx.destination)
   const length = make(out, ctx.currentTime + 0.03)
   ringing = out
-  setTimeout(() => {
-    if (ringing === out) ringing = null
-  }, (length + 2) * 1000)
+  setTimeout(
+    () => {
+      if (ringing === out) ringing = null
+    },
+    (length + 2) * 1000,
+  )
 }
 
 // Rings the alarm `name` at `volume`. A preview, picked with a tap,
@@ -190,7 +198,11 @@ const CUES = {
   // A singing bowl, struck once: each partial twice, a breath apart in
   // pitch, so it beats slowly as it fades.
   bowl(out, t) {
-    for (const [ratio, peak, decay] of [[1, 0.065, 6], [2.71, 0.035, 4.5], [5.15, 0.0125, 2.5]]) {
+    for (const [ratio, peak, decay] of [
+      [1, 0.065, 6],
+      [2.71, 0.035, 4.5],
+      [5.15, 0.0125, 2.5],
+    ]) {
       for (const shift of [0, 1.3]) note(out, t, 262 * ratio + shift, { peak, decay, attack: 0.006 })
     }
     return 6
@@ -246,22 +258,29 @@ const AMBIENTS = {
   clock: {
     gain: 1.1,
     make: () =>
-      loop(2, (x, rate) => {
-        for (const [at, freq] of [[0, 2600], [1, 1900]]) {
-          const start = Math.round(at * rate)
-          for (let j = 0; j < 0.04 * rate; j++) {
-            const t = j / rate
-            const v = (Math.sin(2 * Math.PI * freq * t) * 0.6 + (Math.random() * 2 - 1) * 0.4) * Math.exp(-t / 0.004)
-            x[start + j] += v
+      loop(
+        2,
+        (x, rate) => {
+          for (const [at, freq] of [
+            [0, 2600],
+            [1, 1900],
+          ]) {
+            const start = Math.round(at * rate)
+            for (let j = 0; j < 0.04 * rate; j++) {
+              const t = j / rate
+              const v = (Math.sin(2 * Math.PI * freq * t) * 0.6 + (Math.random() * 2 - 1) * 0.4) * Math.exp(-t / 0.004)
+              x[start + j] += v
+            }
           }
-        }
-      }, 0),
+        },
+        0,
+      ),
   },
   // Deep and soft, like a distant waterfall.
   brown: {
     gain: 0.8,
     make: () =>
-      loop(8, (x) => {
+      loop(8, x => {
         let b = 0
         for (let i = 0; i < x.length; i++) {
           b = (b + 0.02 * (Math.random() * 2 - 1)) / 1.02
@@ -273,7 +292,7 @@ const AMBIENTS = {
   pink: {
     gain: 0.6,
     make: () =>
-      loop(8, (x) => {
+      loop(8, x => {
         let b0 = 0
         let b1 = 0
         let b2 = 0
@@ -315,7 +334,7 @@ export const playAmbient = (name, volume, delay = 0) => {
   bed = { name, src, gain }
 }
 
-export const setAmbientVolume = (volume) => {
+export const setAmbientVolume = volume => {
   if (!bed) return
   bed.gain.gain.setTargetAtTime(level(volume) * AMBIENTS[bed.name].gain, ctx.currentTime, 0.05)
 }

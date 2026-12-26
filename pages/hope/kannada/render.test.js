@@ -35,9 +35,9 @@ Say \`namaskaara\` to anyone. See [[#Lesson 2 — Thanks|the next lesson]], or L
 |casual|*bare stem*|baa|
 `
 
-const render = (markdown) => {
+const render = markdown => {
   const warnings = []
-  return { ...renderNote(markdown, { warn: (message) => warnings.push(message) }), warnings }
+  return { ...renderNote(markdown, { warn: message => warnings.push(message) }), warnings }
 }
 
 test('a lesson is a section with its number as its id', () => {
@@ -76,8 +76,8 @@ test("a card's id is the start of the SHA-1 of its English and Kannada", () => {
 
 test("a lesson's cards are its own tables', its For later ones only drills", () => {
   const { cards, html } = render(NOTE)
-  assert.deepEqual(cards.decks, { '1.1': ['37ec14b940', 'f44f407b61', '979934ae67'], '1.3': ['37ec14b940'] })
-  assert.deepEqual(cards.drills, { '1.2': ['fccb994f1e', 'bfb079c5fa', '78a3a4790d'] })
+  assert.deepEqual(cards.decks, { 1.1: ['37ec14b940', 'f44f407b61', '979934ae67'], 1.3: ['37ec14b940'] })
+  assert.deepEqual(cards.drills, { 1.2: ['fccb994f1e', 'bfb079c5fa', '78a3a4790d'] })
   assert.deepEqual(cards.say, { 1: ['37ec14b940'] })
   assert.match(html, /data-quiz="1" data-size="3"/)
   // Lesson 2's only table has no English to ask from, so no quiz.
@@ -97,19 +97,22 @@ test('speaking tasks have lines for beginners, folded models later and a check e
     if (n <= 32) assert.ok(cards.say[n]?.length >= 1 && cards.say[n].length <= 2, `Say it today in lesson ${n}`)
     else if (![33, 69, 89].includes(n)) assert.match(lesson, /<summary>Compare your answer<\/summary>/)
     assert.equal(lesson.includes(`id="lesson-${n}-practice"`), n % 5 === 0, `Speaking check in lesson ${n}`)
-    if (n % 5 === 0) assert.match(lesson, /<details class="callout callout-example"><summary>One possible answer<\/summary>/)
+    if (n % 5 === 0)
+      assert.match(lesson, /<details class="callout callout-example"><summary>One possible answer<\/summary>/)
   }
 })
 
 test('drills exclude English annotations and name the verb for each tense table', () => {
-  const { cards: { cards, drills, decks } } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
+  const {
+    cards: { cards, drills, decks },
+  } = render(readFileSync(new URL('./note.md', import.meta.url), 'utf8'))
   for (const [, answer] of Object.values(cards)) {
     assert.doesNotMatch(String(answer), /^(the root verb|the personal pronouns)$/i)
   }
   const lesson = ([key]) => key.startsWith('29.')
   const tables = Object.entries(drills).filter(lesson)
   assert.equal(tables.length, 10)
-  const examples = tables.flatMap(([, ids]) => ids.map((id) => cards[id]))
+  const examples = tables.flatMap(([, ids]) => ids.map(id => cards[id]))
   assert.equal(examples.find(([, kn]) => kn === 'tinde')?.[2], 'eat · past')
   for (const [, ids] of tables) {
     for (const id of ids) assert.match(cards[id][2], /^.+ · (past|present|future or habit)$/)
@@ -124,10 +127,10 @@ test('the index links to every lesson and listening exercise in its level, in or
   for (const level of ['beginner', 'intermediate', 'advanced']) {
     const index = html.split(`id="${level}-lessons"`)[1].split('</table>')[0]
     const lessons = html.split(`id="${level}"`)[1].split('<section class="part">')[0]
-    const targets = [...lessons.matchAll(/id="(lesson-\d+(?:-listen)?)"/g)].map((m) => m[1])
-    const links = [...index.matchAll(/href="#(lesson-\d+(?:-listen)?)"/g)].map((m) => m[1])
+    const targets = [...lessons.matchAll(/id="(lesson-\d+(?:-listen)?)"/g)].map(m => m[1])
+    const links = [...index.matchAll(/href="#(lesson-\d+(?:-listen)?)"/g)].map(m => m[1])
     for (const listening of [false, true]) {
-      const matches = (id) => id.endsWith('-listen') === listening
+      const matches = id => id.endsWith('-listen') === listening
       assert.deepEqual(links.filter(matches), targets.filter(matches), level)
     }
     assert.doesNotMatch(index, /<td class="kn/)
@@ -142,11 +145,16 @@ test('every lesson has its own local recording and folded transcript', () => {
     assert.equal(lesson.match(/class="callout callout-listen"/g)?.length, 1, `listening exercises in lesson ${n}`)
     assert.ok(lesson.includes(`id="lesson-${n}-listen"`), `listening link in lesson ${n}`)
     assert.equal(lesson.match(/<audio /g)?.length, 1, `players in lesson ${n}`)
-    const clip = lesson.match(/<audio controls preload="none" aria-label="[^"]+" src="\/pages\/hope\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/)
+    const clip = lesson.match(
+      /<audio controls preload="none" aria-label="[^"]+" src="\/pages\/hope\/kannada\/(audio\/[a-z0-9-]+\.mp3)"><\/audio>/,
+    )
     assert.ok(clip, `missing player in lesson ${n}`)
     assert.ok(!files.has(clip[1]), `reused recording in lesson ${n}`)
     files.add(clip[1])
     assert.ok(readFileSync(new URL(clip[1], import.meta.url)).length > 0)
-    assert.match(lesson.slice(clip.index + clip[0].length), /^\s*<details class="callout callout-example"><summary>Transcript and answer<\/summary>/)
+    assert.match(
+      lesson.slice(clip.index + clip[0].length),
+      /^\s*<details class="callout callout-example"><summary>Transcript and answer<\/summary>/,
+    )
   }
 })

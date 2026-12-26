@@ -17,8 +17,7 @@ npm run build                     # writes dist/
 npm run check:build               # asset budgets and book stylesheet reuse
 npm ci --prefix deploy --ignore-scripts
 npm run check:browser             # production build, local Wrangler and installed Chrome
-npm run check:format              # new JS modules, expand coverage gradually
-npm run format -- path/to/file.js # format the files being migrated
+npm run check:format              # Prettier on every .js file, npm run format fixes them
 npm run preview -- --open false   # localhost:4173, serves dist/
 ```
 
