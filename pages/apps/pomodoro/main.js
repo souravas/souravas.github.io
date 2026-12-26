@@ -15,8 +15,8 @@
 // page is not in front, shows a notification. A sound can play while
 // Focus runs (sound.js).
 //
-// The page takes its greys from the shared theme, and Focus
-// and the breaks take a colour each, from the theme's or any other.
+// The page takes its colours from the shared theme, whose accent is
+// Focus's, with one of the theme's own for the breaks.
 //
 // localStorage keeps the timer under `pomodoro` (the lengths, the mode,
 // a running or paused timer, the round to a long break and today's
@@ -416,10 +416,7 @@ const render = () => {
   const mode = state.mode
   const set = state[mode]
 
-  if (root.dataset.mode !== mode) {
-    root.dataset.mode = mode
-    appearance.updateBrowserColor()
-  }
+  root.dataset.mode = mode
   root.dataset.phase = p
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode))

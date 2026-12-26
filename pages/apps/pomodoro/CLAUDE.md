@@ -9,7 +9,7 @@
 
 ## Settings and layout
 
-Embed the [shared picker](../../../shared/appearance/CLAUDE.md). Focus and break accents must reach 4.5:1 contrast on the background and their own tint. Keep all panels mounted across switches for event handlers and sound previews. Notifications belong under Timer.
+Embed the [shared picker](../../../shared/appearance/CLAUDE.md). Focus takes the theme's accent and breaks its `--break`. Keep all panels mounted across switches for event handlers and sound previews. Notifications belong under Timer.
 
 Fit without scrolling even with the daily tally. [style.css](style.css) subtracts all other heights from `100dvh` for the dial. Check 320×640, landscape phones, the 680px and 820px height breakpoints, laptop and ultrawide. Landscape phones hide the title and put controls beside the dial. Fullscreen falls back to in-page focus.
 

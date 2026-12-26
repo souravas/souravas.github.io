@@ -15,10 +15,6 @@ export function saveSettings(key, changes) {
   } catch {}
 }
 
-function color(value, fallback) {
-  return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : fallback
-}
-
 // How large the Learn pages set their reading, against their usual size.
 export const TEXT_SIZES = new Map([
   [0.9, 'Small'],
@@ -29,17 +25,11 @@ export const TEXT_SIZES = new Map([
 
 export const wasMerged = theme => typeof theme === 'string' && Object.hasOwn(MERGED, theme)
 
-export function normalizeAppearance(saved) {
-  const merged = wasMerged(saved?.theme)
-  const asked = merged ? MERGED[saved.theme] : saved?.theme
-  const theme = typeof asked === 'string' && Object.hasOwn(THEMES, asked) ? asked : DEFAULT_THEME
-  return {
-    theme,
-    accent: color(merged ? null : (saved?.accent ?? saved?.focusColor), THEMES[theme].focus),
-    breakColor: color(merged ? null : saved?.breakColor, THEMES[theme].break),
-    background: saved?.background === 'tint' ? 'tint' : 'plain',
-    textSize: TEXT_SIZES.has(saved?.textSize) ? saved.textSize : 1,
-  }
+// A theme by its saved name. One merged into another opens as that one, and
+// one that is gone as the default.
+export function knownTheme(saved) {
+  const id = wasMerged(saved) ? MERGED[saved] : saved
+  return typeof id === 'string' && Object.hasOwn(THEMES, id) ? id : DEFAULT_THEME
 }
 
 function rgb(hex) {
@@ -85,49 +75,25 @@ function readable(color, grounds, text) {
 const mapValues = (record, change) => Object.fromEntries(Object.entries(record).map(([k, v]) => [k, change(v)]))
 const prefixed = (prefix, record) => Object.fromEntries(Object.entries(record).map(([k, v]) => [prefix + k, v]))
 
-export function themePaint(settings, page) {
-  const theme = THEMES[settings.theme]
-  const { accent } = settings
+// Everything a page is painted with. --break is for Pomodoro, whose Focus
+// takes the accent.
+export function themePaint(id) {
+  const theme = THEMES[id]
+  const { bg, deep, line, rule } = theme
   const light = theme.scheme === 'light'
-  const tinted = settings.background === 'tint'
-  // The dial switches between Focus and Break without changing the saved
-  // appearance. Its stylesheet tints these base colours with the active mode.
-  if (page === 'pomodoro') {
-    // Check both modes against the brighter (or darker) of the two tints.
-    const tints = [theme.focus, theme.break, accent, settings.breakColor].map(c => blend(c, theme.bg, 0.12))
-    const grounds = tinted ? [theme.bg, ...tints, ink => blend(ink, theme.bg, 0.12)] : [theme.bg]
-    return {
-      '--scheme': theme.scheme,
-      '--base-bg': theme.bg,
-      '--face': blend(theme.line, theme.bg, 0.45),
-      '--base-line': theme.line,
-      '--base-rule': theme.rule,
-      '--base-muted': readable(theme.muted, grounds, theme.text),
-      '--edge': theme.edge,
-      '--text': theme.text,
-      '--body': readable(theme.body, [theme.bg, theme.line], theme.text),
-      '--focus': readable(accent, grounds, theme.text),
-      '--break': readable(settings.breakColor, grounds, theme.text),
-    }
-  }
-  const black = settings.theme === 'black' && !tinted
-  const bg = tinted ? blend(accent, theme.bg, 0.12) : theme.bg
-  const deep = tinted ? blend(accent, theme.deep, 0.12) : theme.deep
-  const line = tinted ? blend(accent, theme.line, 0.14) : theme.line
-  const rule = tinted ? blend(accent, theme.rule, 0.16) : theme.rule
-  const quiet = tinted ? blend(theme.body, theme.muted, 0.6) : theme.muted
+  const black = id === 'black'
   const face = black ? '#0b0b0b' : blend(line, bg, light ? 0.36 : 0.5)
   const faceHover = black ? '#121212' : blend(line, bg, 0.82)
   // A selection and a note are their own colour at 12% over the page. Check
-  // inks against that too, including a second tint on tinted pages.
+  // inks against that too.
   const tint = ink => blend(ink, bg, 0.12)
   const text = readable(theme.text, [faceHover, tint], light ? '#000000' : '#ffffff')
-  const active = readable(accent, [bg, deep, faceHover, tint], text)
-  const soft = tint(active)
+  const active = color => readable(color, [bg, deep, faceHover, tint], text)
+  const accent = active(theme.focus)
+  const soft = tint(accent)
   const hue = mapValues(theme.hue, color => readable(color, [bg, deep, face, tint], text))
   const notes = [hue.yellow, hue.green, hue.blue].map(tint)
-  const second = readable(accent === theme.second ? theme.focus : theme.second, [bg, face, deep], text)
-  const muted = readable(quiet, [bg, deep, face, soft], text)
+  const muted = readable(theme.muted, [bg, deep, face, soft], text)
 
   return {
     '--scheme': theme.scheme,
@@ -140,8 +106,9 @@ export function themePaint(settings, page) {
     '--heading': black ? '#d4d4d4' : theme.text,
     '--body': readable(theme.body, [bg, deep, face, soft, ...notes], text),
     '--muted': muted,
-    '--accent': active,
-    '--second': second,
+    '--accent': accent,
+    '--second': readable(theme.second, [bg, face, deep], text),
+    '--break': active(theme.break),
     ...prefixed('--', hue),
     '--hover': black ? '#0f0f0f' : faceHover,
     '--face': face,
@@ -149,7 +116,7 @@ export function themePaint(settings, page) {
     '--face-line': black ? '#1e1e1e' : line,
     '--face-lip': black ? '#171717' : blend(line, bg, 0.76),
     '--icon': black ? '#8a8a8a' : blend(theme.body, muted, 0.24),
-    '--legend': readable(black ? '#7d7d7d' : blend(theme.body, quiet, 0.52), [faceHover], text),
+    '--legend': readable(black ? '#7d7d7d' : blend(theme.body, theme.muted, 0.52), [faceHover], text),
     ...prefixed(
       '--code-',
       mapValues(theme.code, color => readable(color, [deep], text)),

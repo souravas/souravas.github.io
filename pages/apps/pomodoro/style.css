@@ -2,9 +2,8 @@
    SOURAV — /pomodoro
    Focus and break timers in the chosen theme's ground and greys.
    One dial sets and shows them all: a 60-minute face whose arc is
-   the time left, in Focus's colour or the breaks'. Both colours are
-   the reader's to pick (Settings), and the page's accent follows
-   Focus's.
+   the time left, in the theme's accent for Focus or its colour for
+   breaks.
    ============================================================ */
 
 @import '../../../shared/base/base.css';
@@ -12,27 +11,9 @@
 @import '../../../shared/components/week.css';
 
 /* ---------- Tokens ----------
-   The default theme's (appearance.test.js compares them), until main.js
-   (and the inline script, before the first paint) put on the theme and colours chosen (themes.js), as the --base-* greys, --edge, --text,
-   --body, --focus and --break. --mode is the colour of the timer
-   pressed. A tinted background is 12% of it on the theme's ground,
-   with the quiet text lifted toward the body's grey so it still
-   reads at 4.5:1 on every theme's colours. */
+   --mode is the colour of the timer pressed. */
 :root {
-  --focus: #7aa2f7;
-  --break: #9ece6a;
-  --mode: var(--focus);
-  --accent: var(--focus);
-  --base-bg: #1a1b26;
-  --base-line: #292e42;
-  --base-rule: #3b4261;
-  --base-muted: #7b82aa;
-  --face: #212433;
-  --bg: var(--base-bg);
-  --line: var(--base-line);
-  --rule: var(--base-rule);
-  --hover: color-mix(in srgb, var(--text) 4%, transparent);
-  --muted: var(--base-muted);
+  --mode: var(--accent);
 }
 
 :root[data-mode='break'],
@@ -40,19 +21,11 @@
   --mode: var(--break);
 }
 
-:root[data-bg='tint'] {
-  --bg: color-mix(in srgb, var(--mode) 12%, var(--base-bg));
-  --line: color-mix(in srgb, var(--mode) 14%, var(--base-line));
-  --rule: color-mix(in srgb, var(--mode) 16%, var(--base-rule));
-  --muted: color-mix(in srgb, var(--base-muted) 40%, var(--body));
-}
-
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  transition: background-color 0.4s ease;
 }
 
 /* ---------- Layout ----------
@@ -101,14 +74,14 @@ body {
   display: flex;
   justify-content: center;
   padding: 4px;
-  background: var(--base-line);
+  background: var(--line);
   gap: 2px;
   border-radius: 14px;
   flex-wrap: nowrap;
 }
 
 .mode {
-  --c: var(--focus);
+  --c: var(--accent);
 
   display: inline-flex;
   height: 36px;
@@ -425,8 +398,8 @@ body {
 }
 
 .rounds .on {
-  border-color: var(--focus);
-  background: var(--focus);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .round,
@@ -761,7 +734,6 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body,
   .mode,
   .arc,
   .knob,

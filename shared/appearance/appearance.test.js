@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { blend, normalizeAppearance, themePaint } from './appearance.js'
-import { FAMILIES, MERGED, THEMES } from './themes.js'
+import { blend, knownTheme, themePaint } from './appearance.js'
+import { DEFAULT_THEME, FAMILIES, MERGED, THEMES } from './themes.js'
 import { readerPage } from '../reader/template.js'
 
 function contrast(a, b) {
@@ -21,23 +21,13 @@ function contrast(a, b) {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
-test('existing Start and Pomodoro choices keep their colours and background', () => {
-  const start = normalizeAppearance({ theme: 'nord', accent: '#AABBCC', background: 'tint' })
-  assert.equal(start.accent, '#aabbcc')
-  assert.equal(start.background, 'tint')
-  const timer = normalizeAppearance({
-    theme: 'nord',
-    focusColor: '#AABBCC',
-    breakColor: '#112233',
-    background: 'black',
-  })
-  assert.deepEqual(timer, { ...start, breakColor: '#112233', background: 'plain' })
-  assert.deepEqual(normalizeAppearance({ theme: 'constructor', accent: 'red' }), normalizeAppearance())
-})
-
-test('a text size is one of the sizes offered, or the usual one', () => {
-  assert.equal(normalizeAppearance({ textSize: 1.3 }).textSize, 1.3)
-  for (const textSize of [undefined, 40, '1.3', null]) assert.equal(normalizeAppearance({ textSize }).textSize, 1)
+test('a saved theme opens as itself, in its twin if merged, or as the default if gone', () => {
+  assert.equal(knownTheme('nord'), 'nord')
+  for (const [old, twin] of Object.entries(MERGED)) {
+    assert.ok(!Object.hasOwn(THEMES, old) && Object.hasOwn(THEMES, twin), old)
+    assert.equal(knownTheme(old), twin)
+  }
+  for (const gone of ['constructor', 'porridge', 7, null, undefined]) assert.equal(knownTheme(gone), DEFAULT_THEME)
 })
 
 // Every Learn page with a theme picker shares one appearance, saved as
@@ -63,9 +53,8 @@ test("first paint restores the page's own colours, one set for all of Learn, inc
   const storage = new Map([['pomodoro', JSON.stringify({ mode: 'break' })]])
   const paints = {}
   for (const [page, theme] of Object.entries(themes)) {
-    const settings = normalizeAppearance({ theme, background: 'tint', textSize: 1.15 })
-    paints[page] = themePaint(settings, page)
-    storage.set(`${page}-settings`, JSON.stringify({ ...settings, paint: paints[page] }))
+    paints[page] = themePaint(theme)
+    storage.set(`${page}-settings`, JSON.stringify({ theme, textSize: 1.15, paint: paints[page] }))
   }
 
   for (const [page, file, html] of sources) {
@@ -92,52 +81,29 @@ test("first paint restores the page's own colours, one set for all of Learn, inc
     const size = page === 'learn' ? { '--text-size': 1.15 } : {}
     assert.deepEqual(applied, { ...paints[page], ...size }, file)
     assert.equal(applied['--scheme'], THEMES[themes[page]].scheme ?? 'dark')
-    if (page === 'pomodoro') {
-      assert.equal(root.dataset.mode, 'break')
-      assert.equal(root.dataset.bg, 'tint')
-    } else {
-      assert.equal(meta.content, applied['--bg'])
-    }
+    assert.equal(meta.content, applied['--bg'])
+    if (page === 'pomodoro') assert.equal(root.dataset.mode, 'break')
   }
 })
 
-test("Pomodoro's starting accents read on each palette and their tinted backgrounds", () => {
-  for (const [name, theme] of Object.entries(THEMES)) {
-    for (const background of ['plain', 'tint']) {
-      const paint = themePaint(normalizeAppearance({ theme: name, background }), 'pomodoro')
-      for (const ink of [paint['--focus'], paint['--break']]) {
-        const ground = background === 'tint' ? blend(ink, theme.bg, 0.12) : theme.bg
-        assert.ok(contrast(ink, ground) >= 4.5, [name, background, ink].join(' '))
-        assert.ok(contrast(paint['--base-muted'], ground) >= 4.5, [name, background, 'muted'].join(' '))
-      }
-      assert.ok(contrast(paint['--body'], theme.line) >= 4.5, name)
-    }
-  }
-})
-
-test('headings, icons, notes and code read on each palette', () => {
+test('headings, icons, notes, controls and code read on each palette', () => {
   const hues = ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'pink']
   for (const theme of Object.keys(THEMES)) {
-    for (const background of ['plain', 'tint']) {
-      const p = themePaint(normalizeAppearance({ theme, background }), 'site')
-      const reads = (ink, ground) =>
-        assert.ok(contrast(p[ink] ?? ink, p[ground] ?? ground) >= 4.5, [theme, background, ink, ground].join(' '))
-      for (const ink of ['--accent', '--second', '--text', '--body', '--muted', ...hues.map(hue => '--' + hue)])
-        for (const ground of ['--bg', '--deep', '--face']) reads(ink, ground)
-      for (const ink of Object.keys(p).filter(key => key.startsWith('--code-'))) reads(ink, '--deep')
-      // Notes and answers are tinted with their own colour, up to 12%.
-      for (const hue of hues) reads('--' + hue, blend(p['--' + hue], p['--bg'], 0.12))
-      for (const hue of ['yellow', 'blue', 'green']) reads('--body', blend(p['--' + hue], p['--bg'], 0.09))
-    }
-  }
-})
-
-test('a second heading differs from the accent, even one picked to match it', () => {
-  for (const [name, theme] of Object.entries(THEMES)) {
-    for (const accent of [theme.focus, theme.second]) {
-      const paint = themePaint(normalizeAppearance({ theme: name, accent }), 'site')
-      assert.notEqual(paint['--second'], paint['--accent'], name)
-    }
+    const p = themePaint(theme)
+    const reads = (ink, ground) =>
+      assert.ok(contrast(p[ink] ?? ink, p[ground] ?? ground) >= 4.5, [theme, ink, ground].join(' '))
+    const inks = ['--accent', '--break', '--second', '--text', '--body', '--muted', ...hues.map(hue => '--' + hue)]
+    for (const ink of inks) for (const ground of ['--bg', '--deep', '--face']) reads(ink, ground)
+    for (const ink of Object.keys(p).filter(key => key.startsWith('--code-'))) reads(ink, '--deep')
+    // Notes and answers are tinted with their own colour, up to 12%, as is a
+    // pressed control. Its text is the accent or one of the greys.
+    for (const ink of ['--accent', '--break', ...hues.map(hue => '--' + hue)])
+      reads(ink, blend(p[ink], p['--bg'], 0.12))
+    for (const hue of ['yellow', 'blue', 'green']) reads('--body', blend(p['--' + hue], p['--bg'], 0.09))
+    for (const ink of ['--body', '--muted']) reads(ink, blend(p['--accent'], p['--bg'], 0.12))
+    for (const ink of ['--accent', '--legend']) reads(ink, '--face-hover')
+    assert.notEqual(p['--second'], p['--accent'], theme)
+    assert.notEqual(p['--break'], p['--accent'], theme)
   }
 })
 
@@ -148,57 +114,17 @@ test('every theme is in the picker once, light ones together', () => {
 })
 
 // A first visit has only the stylesheet until the picker runs.
-test("the stylesheets start in the default theme's own colours", () => {
-  const starting = file => {
-    const css = readFileSync(new URL(file, import.meta.url), 'utf8')
-    return Object.fromEntries([...css.matchAll(/^ {2}(--[a-z-]+): (#[0-9a-f]{6});$/gm)].map(m => [m[1], m[2]]))
-  }
-  const base = starting('../base/base.css')
-  const { '--scheme': scheme, ...site } = themePaint(normalizeAppearance(), 'site')
+test("the stylesheet starts in the default theme's own colours", () => {
+  const css = readFileSync(new URL('../base/base.css', import.meta.url), 'utf8')
+  const base = Object.fromEntries([...css.matchAll(/^ {2}(--[a-z-]+): (#[0-9a-f]{6});$/gm)].map(m => [m[1], m[2]]))
+  const { '--scheme': scheme, ...paint } = themePaint(DEFAULT_THEME)
   assert.equal(scheme, 'dark')
-  assert.deepEqual(base, site)
-  const { '--scheme': _, ...timer } = themePaint(normalizeAppearance(), 'pomodoro')
-  assert.deepEqual({ ...base, ...starting('../../pages/apps/pomodoro/style.css') }, { ...base, ...timer })
+  assert.deepEqual(base, paint)
 })
 
-test('light and dark palettes keep readable accents and adjust low-contrast custom colours', () => {
-  for (const [name, theme] of Object.entries(THEMES)) {
-    for (const background of ['plain', 'tint']) {
-      const ink = theme.scheme === 'light' ? '#000000' : '#ffffff'
-      for (const accent of [ink, theme.bg]) {
-        const paint = themePaint(normalizeAppearance({ theme: name, accent, background }), 'code')
-        if (accent === ink) assert.equal(paint['--accent'], ink, name)
-        for (const [foreground, surface] of [
-          ['--accent', '--face-hover'],
-          ['--legend', '--face-hover'],
-          ['--code-string', '--deep'],
-          ['--code-comment', '--deep'],
-          ['--muted', '--bg'],
-        ]) {
-          assert.ok(contrast(paint[foreground], paint[surface]) >= 4.5, name + ' ' + foreground)
-        }
-      }
-    }
-  }
-})
-
-test('timer custom colors stay readable in either mode', () => {
-  for (const [theme, { bg }] of Object.entries(THEMES)) {
-    for (const background of ['plain', 'tint']) {
-      const p = themePaint(normalizeAppearance({ theme, accent: bg, breakColor: bg, background }), 'pomodoro')
-      for (const ink of [p['--focus'], p['--break']]) {
-        assert.ok(contrast(ink, background === 'plain' ? bg : blend(ink, bg, 0.12)) >= 4.5, theme)
-      }
-    }
-  }
-})
-
-test('first paint honors page overrides, system light mode and timer-specific paint', () => {
+test('first paint honors page overrides and system light mode', () => {
   const script = readFileSync(new URL('./theme-head.js', import.meta.url), 'utf8')
-  const record = theme => {
-    const value = normalizeAppearance({ theme })
-    return { theme, paint: themePaint(value, 'site'), timerPaint: themePaint(value, 'pomodoro') }
-  }
+  const record = theme => ({ theme, paint: themePaint(theme) })
   const store = {
     'personal-look': { ...record('tokyonight'), system: true, day: record('paper') },
     'look:books/atomic-habits': record('nord'),
@@ -227,36 +153,6 @@ test('first paint honors page overrides, system light mode and timer-specific pa
   }
   assert.deepEqual(restore('/books/', 'learn', true), { ...record('paper').paint, '--text-size': 1.15 })
   assert.deepEqual(restore('/books/atomic-habits/', 'learn', true), { ...record('nord').paint, '--text-size': 1.15 })
-  assert.deepEqual(restore('/pomodoro/', 'pomodoro', false), record('tokyonight').timerPaint)
-  assert.deepEqual(restore('/pomodoro', 'pomodoro', true), record('paper').timerPaint)
-})
-
-test('text and accents stay readable on cards and selected controls', () => {
-  for (const [theme, palette] of Object.entries(THEMES)) {
-    for (const background of ['plain', 'tint']) {
-      for (const accent of [palette.focus, palette.bg, '#ff0000', '#888888']) {
-        const p = themePaint(normalizeAppearance({ theme, background, accent }), 'site')
-        const selected = blend(p['--accent'], p['--bg'], 0.12)
-        for (const ink of ['--accent', '--body', '--muted']) {
-          for (const surface of [p['--face'], selected]) {
-            assert.ok(contrast(p[ink], surface) >= 4.5, [theme, background, accent, ink, surface].join(' '))
-          }
-        }
-      }
-    }
-  }
-})
-
-test("a theme merged into another opens in that one's own colours", () => {
-  for (const [old, twin] of Object.entries(MERGED)) {
-    assert.ok(!Object.hasOwn(THEMES, old) && Object.hasOwn(THEMES, twin), old)
-    const saved = normalizeAppearance({
-      theme: old,
-      accent: '#ff0000',
-      breakColor: '#00ff00',
-      background: 'tint',
-      textSize: 1.15,
-    })
-    assert.deepEqual(saved, { ...normalizeAppearance({ theme: twin }), background: 'tint', textSize: 1.15 })
-  }
+  assert.deepEqual(restore('/pomodoro/', 'pomodoro', false), record('tokyonight').paint)
+  assert.deepEqual(restore('/pomodoro', 'pomodoro', true), record('paper').paint)
 })

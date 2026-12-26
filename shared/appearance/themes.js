@@ -21,15 +21,11 @@ const CODE = {
   comment: 'muted',
 }
 
-const title = word => word[0].toUpperCase() + word.slice(1)
-
-function theme(name, grounds, hues, [focus, rest, second], { scheme = 'dark', code, accents, more = [] } = {}) {
+function theme(name, grounds, hues, [focus, rest, second], { scheme = 'dark', code } = {}) {
   const [bg, deep, line, rule, edge, text, body, muted] = grounds.split(' ')
   const hue = Object.fromEntries(hues.split(' ').map((color, i) => [HUES[i], color]))
   const inks = { ...hue, text, body, muted }
   const pick = value => inks[value] ?? value
-  // Two hues can share a colour, which makes one swatch.
-  const named = Object.entries(hue).filter(([, color], i, all) => all.findIndex(([, c]) => c === color) === i)
   return {
     name,
     scheme,
@@ -46,7 +42,6 @@ function theme(name, grounds, hues, [focus, rest, second], { scheme = 'dark', co
     second: pick(second),
     hue,
     code: Object.fromEntries(Object.entries({ ...CODE, ...code }).map(([role, value]) => [role, pick(value)])),
-    colors: [...(accents ?? named.map(([word, color]) => [title(word), color])), ...more],
   }
 }
 
@@ -54,10 +49,6 @@ function theme(name, grounds, hues, [focus, rest, second], { scheme = 'dark', co
 const MOCHA = '#f38ba8 #fab387 #f9e2af #a6e3a1 #94e2d5 #89b4fa #cba6f7 #f5c2e7'
 const MOCHA_ROLES = {
   code: { param: '#eba0ac', operator: '#89dceb' },
-  more: [
-    ['Lavender', '#b4befe'],
-    ['Sapphire', '#74c7ec'],
-  ],
 }
 const TOKYO = '#f7768e #ff9e64 #e0af68 #9ece6a #7dcfff #7aa2f7 #bb9af7 #ff9cc2'
 const tokyoCode = comment => ({ code: { type: '#2ac3de', param: 'yellow', operator: '#89ddff', comment } })
@@ -248,7 +239,6 @@ export const THEMES = {
         operator: 'pink',
         comment: '#6272a4',
       },
-      more: [['Foreground', '#f8f8f2']],
     },
   ),
   nord: theme(
@@ -266,7 +256,6 @@ export const THEMES = {
         operator: 'blue',
         comment: '#616e88',
       },
-      more: [['Ice', '#88c0d0']],
     },
   ),
   nightowl: theme(
@@ -380,12 +369,6 @@ export const THEMES = {
     ['orange', 'green', 'green'],
     {
       code: { keyword: 'muted', function: 'orange', param: 'text', operator: 'muted', comment: '#8b8b8b' },
-      accents: [
-        ['Peach', '#ffc799'],
-        ['Mint', '#99ffe4'],
-        ['Red', '#ff8080'],
-        ['White', '#ffffff'],
-      ],
     },
   ),
 
@@ -394,14 +377,14 @@ export const THEMES = {
     '#16120e #110e0a #2a231b #40362a #6b5b48 #ead9bf #cbb99f #998871',
     '#d9776a #dd8f5b #e3c27a #a9b37a #8fb3a1 #9db0bd #c09bb0 #d99a8c',
     ['#e8b168', 'green', 'green'],
-    { code: { keyword: '#e8b168', param: 'pink', operator: 'muted' }, more: [['Amber', '#e8b168']] },
+    { code: { keyword: '#e8b168', param: 'pink', operator: 'muted' } },
   ),
   ember: theme(
     'Ember',
     '#1a1213 #140d0e #2e2122 #473435 #735556 #ecd5c9 #cfb3a9 #a08279',
     '#e8746b #e89a5f #dfb872 #b0ab78 #9fb0a2 #a9a7b8 #c899ad #e59a97',
     ['#f08a6c', 'green', 'yellow'],
-    { code: { keyword: '#f08a6c', param: 'pink', operator: 'muted' }, more: [['Coral', '#f08a6c']] },
+    { code: { keyword: '#f08a6c', param: 'pink', operator: 'muted' } },
   ),
   moss: theme(
     'Moss',
@@ -428,7 +411,6 @@ export const THEMES = {
     '#000000 #0a0a0a #1c1c1c #2a2a2a #3a3a3a #f5f5f5 #a3a3a3 #767676',
     '#ff7d66 #f7a072 #f4c06a #a9c9a4 #6fd3c8 #82b4ff #b8b1ff #f59ac0',
     ['purple', 'green', 'blue'],
-    { more: [['White', '#e5e5e5']] },
   ),
   aubergine: theme(
     'Aubergine',
@@ -447,7 +429,6 @@ export const THEMES = {
     '#1c1714 #15110e #362b24 #534138 #91786a #fff3e1 #dfcbb9 #b09b8b',
     '#e89a8c #e7b98a #e6cf8f #b9cf96 #a5cabb #a9bfd0 #cdb0cf #eeaaaa',
     ['orange', 'green', 'green'],
-    { more: [['Cream', '#fff3e1']] },
   ),
   // Greys, but for a trace of red and green where they mean wrong and right.
   ink: theme(
@@ -457,11 +438,6 @@ export const THEMES = {
     ['purple', '#bcbcbc', '#bcbcbc'],
     {
       code: { string: '#bcbcbc', type: 'text', param: 'body', operator: 'muted' },
-      accents: [
-        ['Silver', '#e8e8e8'],
-        ['Grey', '#bcbcbc'],
-        ['White', '#ffffff'],
-      ],
     },
   ),
 
@@ -470,21 +446,21 @@ export const THEMES = {
     '#faf6eb #f2ecdd #e7dfcf #d0c5af #ad9e86 #322c25 #564c40 #6c6154',
     '#9c3427 #884322 #785715 #4c612e #2f6663 #375779 #6a4a7c #8e3a58',
     ['orange', 'green', 'blue'],
-    { scheme: 'light', more: [['Ink', '#433a34']] },
+    { scheme: 'light' },
   ),
   glacier: theme(
     'Glacier',
     '#eff6fb #e4eef5 #dae6ee #becfdd #90a9bb #182d42 #3c5266 #536679',
     '#9b3340 #8a4a1d #6f5a10 #2c6a45 #19635d #245699 #534889 #8e3752',
     ['blue', 'cyan', 'purple'],
-    { scheme: 'light', more: [['Slate', '#425467']] },
+    { scheme: 'light' },
   ),
   blossom: theme(
     'Blossom',
     '#fcf1f4 #f6e6eb #eedde3 #d9c2cc #b297a3 #362533 #584354 #715b6a',
     '#9b3340 #89462e #775417 #376053 #2b6470 #3f5793 #63468b #93385d',
     ['pink', 'purple', 'purple'],
-    { scheme: 'light', more: [['Mulberry', '#664056']] },
+    { scheme: 'light' },
   ),
   sage: theme(
     'Sage',

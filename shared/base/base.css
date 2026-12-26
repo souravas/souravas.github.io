@@ -16,7 +16,8 @@
    Tokyo Night, until the saved theme is put on (theme-head.js). These are
    themePaint's colours for it (appearance.test.js compares them). --deep is
    the darker ground of code and outlines, --second the colour of a heading
-   under the accent's, and the hues are for icons and notes. --frame is
+   under the accent's, --break Pomodoro's breaks, and the hues are for
+   icons and notes. --frame is
    how wide the row at the top is, on every page, and the widest a page's
    content goes; --column is the narrower measure of the hubs, the daily
    tools and the openers. --side and --side-end are the space at a
@@ -34,6 +35,7 @@
   --muted: #8a92bb;
   --accent: #7aa2f7;
   --second: #bb9af7;
+  --break: #9ece6a;
   --red: #f7768e;
   --orange: #ff9e64;
   --yellow: #e0af68;
