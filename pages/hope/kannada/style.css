@@ -212,7 +212,10 @@ summary .kn {
   font: 540 13px/1 var(--font-sans);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease;
 }
 
 @media (hover: hover) {
@@ -524,7 +527,9 @@ summary .kn {
   text-decoration: underline var(--edge) 1px;
   text-underline-offset: 0.2em;
   cursor: pointer;
-  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    text-decoration-color 0.12s ease;
 }
 
 @media (hover: hover) {
@@ -639,7 +644,10 @@ summary .kn {
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease;
 }
 
 .action.quiet {
@@ -999,7 +1007,10 @@ body:has(.deck[open]) {
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease;
   padding: 16px;
   background: var(--face);
   border-color: var(--rule);
@@ -1133,7 +1144,7 @@ body:has(.deck[open]) {
 .jump h2 {
   margin: 0 0 6px;
   font: 600 17px/1.35 var(--font-sans);
-  letter-spacing: -.015em;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
@@ -1348,7 +1359,7 @@ body:has(.deck[open]) {
   }
 
   #next-step:hover {
-    filter: brightness(.95);
+    filter: brightness(0.95);
   }
 
   .step.is-current {
@@ -1394,7 +1405,7 @@ body:has(.deck[open]) {
   }
 
   .jump .checkpoint::before {
-    content: "◆";
+    content: '◆';
     position: absolute;
     top: 1px;
     left: 3px;
@@ -1406,12 +1417,12 @@ body:has(.deck[open]) {
     position: absolute;
     right: 2px;
     top: 1px;
-    content: "✓";
+    content: '✓';
     font-size: 11px;
   }
 
   .jump a.is-next::after {
-    content: "●";
+    content: '●';
     color: var(--accent);
   }
 
@@ -1435,12 +1446,12 @@ body:has(.deck[open]) {
   }
 
   .deck-option.is-right::after {
-    content: "✓";
+    content: '✓';
     margin-left: auto;
   }
 
   .deck-option.is-wrong::after {
-    content: "×";
+    content: '×';
     margin-left: auto;
   }
 }

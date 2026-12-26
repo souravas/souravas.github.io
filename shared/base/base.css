@@ -170,7 +170,7 @@ h1 {
   gap: 0.28em;
   margin: clamp(1.25rem, 3vw, 2rem) 0;
   color: var(--text);
-  font: 400 clamp(2.5rem, 2rem + 2vw, 3.25rem)/1.05 var(--font-title);
+  font: 400 clamp(2.5rem, 2rem + 2vw, 3.25rem) / 1.05 var(--font-title);
   letter-spacing: -0.02em;
 }
 
@@ -272,7 +272,11 @@ h1 {
 
 :where(button, a, summary) {
   touch-action: manipulation;
-  transition: background-color 0.16s, color 0.16s, border-color 0.16s, box-shadow 0.16s;
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
 }
 
 button:active:not(:disabled) {

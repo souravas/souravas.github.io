@@ -83,7 +83,9 @@
 }
 
 .theme input:checked + .theme-face {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--accent);
 }
 
 .theme input:focus-visible + .theme-face {

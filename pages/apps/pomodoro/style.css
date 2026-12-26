@@ -117,7 +117,9 @@ body {
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.12s ease, border-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease;
   font: 550 14px/1.1 var(--font-sans);
   align-items: center;
   min-height: var(--control);
@@ -272,7 +274,7 @@ body {
   line-height: 1;
   font-variant-numeric: tabular-nums;
   font-weight: 480;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
 }
 
 :root[data-phase='paused'] .time {
@@ -307,7 +309,10 @@ body {
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease;
   font: 550 14px/1.1 var(--font-sans);
   align-items: center;
 }
@@ -338,7 +343,7 @@ body {
 }
 
 #go:hover {
-  filter: brightness(.94);
+  filter: brightness(0.94);
 }
 
 #more {
@@ -539,7 +544,8 @@ body {
   width: 100%;
   max-height: min(90dvh, 820px);
   margin: 0;
-  padding: 0 max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: 0 max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 0;
@@ -691,7 +697,9 @@ body {
   color: var(--body);
   font: 540 14px/1 var(--font-sans);
   white-space: nowrap;
-  transition: color 0.12s ease, border-color 0.12s ease;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease;
 }
 
 @media (min-width: 400px) {
@@ -842,7 +850,7 @@ body:has(.expanded) .page-nav,
   padding: 8px 0;
 }
 
-@media(max-width: 420px), (max-height: 480px) {
+@media (max-width: 420px), (max-height: 480px) {
   .mode {
     font-size: 13px;
     padding: 0 8px;
@@ -857,7 +865,7 @@ body:has(.expanded) .page-nav,
   }
 }
 
-@media(max-width: 370px) {
+@media (max-width: 370px) {
   .mode {
     padding: 0 6px;
   }

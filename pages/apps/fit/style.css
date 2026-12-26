@@ -30,7 +30,7 @@ h2 {
 }
 
 #clear:disabled {
-  opacity: .55;
+  opacity: 0.55;
 }
 
 .checklist,
@@ -350,7 +350,7 @@ h2 {
   flex-shrink: 0;
 }
 
-.checklist .set-row .tool[aria-pressed=true] {
+.checklist .set-row .tool[aria-pressed='true'] {
   color: var(--bg);
   background: var(--accent);
 }
@@ -384,8 +384,8 @@ h2 {
   padding-inline: 4px;
 }
 
-.set-row .tool[aria-pressed=true]::before {
-  content: "✓";
+.set-row .tool[aria-pressed='true']::before {
+  content: '✓';
 }
 
 .consistency {
@@ -405,7 +405,7 @@ h2 {
 }
 
 .video .frame img {
-  opacity: .94;
+  opacity: 0.94;
 }
 
 .video .name {
@@ -426,11 +426,11 @@ h2 {
   .workout-progress,
   .checklist label,
   .checklist li {
-    transition: background-color .16s ease;
+    transition: background-color 0.16s ease;
   }
 
   .active .set-row {
-    animation: reveal .15s ease-out;
+    animation: reveal 0.15s ease-out;
   }
 }
 

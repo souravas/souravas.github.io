@@ -65,7 +65,8 @@ svg {
   align-content: start;
   width: 100%;
   margin: 0 auto auto;
-  padding: 16px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: 16px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
 }
 
 .prompt,
@@ -306,7 +307,7 @@ svg {
   transition: color 0.12s ease;
   display: flex;
   align-items: center;
-  gap: .5em;
+  gap: 0.5em;
   font-weight: 590;
 }
 
@@ -392,10 +393,17 @@ svg {
   text-align: center;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease, transform 0.06s ease;
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    opacity 0.12s ease,
+    transform 0.06s ease;
   background: linear-gradient(160deg, color-mix(in srgb, var(--text) 3%, var(--face)), var(--face));
   border-color: color-mix(in srgb, var(--rule) 68%, var(--face));
-  box-shadow: inset 0 -3px var(--face-lip), 0 3px 6px #0000000b;
+  box-shadow:
+    inset 0 -3px var(--face-lip),
+    0 3px 6px #0000000b;
 }
 
 .icon {
@@ -524,7 +532,7 @@ svg {
   overflow: auto;
 }
 
-#matches [role=option] {
+#matches [role='option'] {
   display: flex;
   gap: 12px;
   padding: 12px;
@@ -540,17 +548,17 @@ svg {
   white-space: nowrap;
 }
 
-#matches [role=option]:hover {
+#matches [role='option']:hover {
   background: var(--hover);
 }
 
-#matches [aria-selected=true] {
+#matches [aria-selected='true'] {
   color: var(--accent);
   background: var(--soft);
 }
 
 .prompt:has(#matches:not([hidden])) ~ .group .links a:not(.is-selected) {
-  opacity: .25;
+  opacity: 0.25;
 }
 
 .group h2 span {
@@ -585,7 +593,7 @@ svg {
   --between: 5px;
 }
 
-@media(width >= 760px) and (height < 455px) {
+@media (width >= 760px) and (height < 455px) {
   .dense .links a {
     --key: 80px;
   }
@@ -596,13 +604,13 @@ svg {
   --key-gap: 8px;
 }
 
-@media(width >= 760px) {
+@media (width >= 760px) {
   .dense main {
     max-width: min(100%, calc(var(--cols) * 156px));
   }
 }
 
-@media(pointer: coarse) {
+@media (pointer: coarse) {
   :root {
     --heading-height: 44px;
   }
@@ -640,7 +648,7 @@ svg {
 }
 
 .key-layout button:disabled {
-  opacity: .35;
+  opacity: 0.35;
 }
 
 /* Two groups side by side on a landscape phone. */

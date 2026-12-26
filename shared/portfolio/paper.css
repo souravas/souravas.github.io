@@ -18,7 +18,9 @@
 :root {
   --serif: 'Newsreader', 'Newsreader Fallback', 'Newsreader Fallback Noto', Georgia, serif;
   --sans: 'Inter Tight', 'Inter Tight Fallback', Arial, sans-serif;
-  --mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', 'IBM Plex Mono Fallback Menlo', 'IBM Plex Mono Fallback Droid', Consolas, monospace;
+  --mono:
+    'IBM Plex Mono', 'IBM Plex Mono Fallback', 'IBM Plex Mono Fallback Menlo', 'IBM Plex Mono Fallback Droid', Consolas,
+    monospace;
   --display: var(--serif);
   --gutter: clamp(1.15rem, 5.3vw, 6rem);
   /* Anchors stop below the sticky masthead (main.js measures it). */
@@ -26,22 +28,84 @@
   color-scheme: light;
 }
 @media screen {
-  :root[data-theme='dark'] { color-scheme: dark; }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
-a { color: inherit; text-underline-offset: .22em; }
-a:hover { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-button, input, textarea { font: inherit; }
-h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
-h1, h2, h3, h4 { text-wrap: balance; }
-::selection { background: var(--accent); color: var(--paper); }
-.shell, .section { width: min(81rem, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
-.skip, .sr-only, .hp {
-  position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+* {
+  box-sizing: border-box;
 }
-.skip:focus { width: auto; height: auto; clip-path: none; top: .4rem; left: .4rem; z-index: 10; padding: .5rem 1rem; color: var(--ink); background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  color: var(--accent);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+.shell,
+.section {
+  width: min(81rem, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+.skip,
+.sr-only,
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip:focus {
+  width: auto;
+  height: auto;
+  clip-path: none;
+  top: 0.4rem;
+  left: 0.4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+  background: var(--paper);
+}
 
 /* The masthead sticks to the top. Where the nav has a line of its own
    (Sunday, and Postmark on phones), main.js lifts it by what stands above
@@ -49,123 +113,448 @@ h1, h2, h3, h4 { text-wrap: balance; }
    The border image carries its paper to the window's edges, so nothing
    shows beside it in the margins. */
 .mast {
-  position: sticky; top: var(--header-lift, 0px); z-index: 5;
+  position: sticky;
+  top: var(--header-lift, 0px);
+  z-index: 5;
   background: var(--paper);
-  border-image: conic-gradient(var(--paper) 0 0) fill 0 / / 0 100vw;
+  border-image: conic-gradient(var(--paper) 0 0) fill 0 / /0 100vw;
 }
 /* How far down the page is read, on a hairline over the masthead. */
-.progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 6; pointer-events: none; }
-.progress span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 6;
+  pointer-events: none;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
 
-.mast-id, .contents, .actions, .identity, .identity-stats, .socials, .footer nav { display: flex; align-items: center; }
-.mast-id { justify-content: space-between; }
-.mast-role, .mast-location, .kicker, .t-when, .tile header .mono, .small { font: .8125rem/1.5 var(--mono); }
-.nameplate, .signature { text-decoration: none; font: 500 4rem/.93 var(--display); letter-spacing: -.065em; }
-.nameplate span { color: var(--accent); }
-.contents { gap: clamp(.9rem, 2.8vw, 3rem); flex-wrap: wrap; }
-.contents a, .socials a, .footer nav a { font-size: .94rem; }
-.contents a { text-decoration: none; }
-.contents a:hover, .footer nav a:hover { text-decoration: underline; }
+.mast-id,
+.contents,
+.actions,
+.identity,
+.identity-stats,
+.socials,
+.footer nav {
+  display: flex;
+  align-items: center;
+}
+.mast-id {
+  justify-content: space-between;
+}
+.mast-role,
+.mast-location,
+.kicker,
+.t-when,
+.tile header .mono,
+.small {
+  font: 0.8125rem/1.5 var(--mono);
+}
+.nameplate,
+.signature {
+  text-decoration: none;
+  font: 500 4rem/0.93 var(--display);
+  letter-spacing: -0.065em;
+}
+.nameplate span {
+  color: var(--accent);
+}
+.contents {
+  gap: clamp(0.9rem, 2.8vw, 3rem);
+  flex-wrap: wrap;
+}
+.contents a,
+.socials a,
+.footer nav a {
+  font-size: 0.94rem;
+}
+.contents a {
+  text-decoration: none;
+}
+.contents a:hover,
+.footer nav a:hover {
+  text-decoration: underline;
+}
 /* The section being read (main.js marks it). */
-.contents a[aria-current] { color: var(--accent); }
-.contents .resume { text-decoration: underline; }
+.contents a[aria-current] {
+  color: var(--accent);
+}
+.contents .resume {
+  text-decoration: underline;
+}
 /* The theme switch reads like the links beside it and names the theme it
    switches to. It needs the script, so it waits for it to mark the page.
    It and the résumé after it (last, as on v1 and v2) sit at the nav's
    far end. */
-.theme-toggle { margin-inline-start: auto; padding: 0; border: 0; background: none; color: inherit; font-size: .94rem; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
-.theme-toggle:hover { color: var(--accent); }
-:root[data-theme='light'] .theme-word::after { content: attr(data-light); }
-:root[data-theme='dark'] .theme-word::after { content: attr(data-dark); }
-:root:not([data-theme]) .theme-toggle { display: none; }
-.kicker { color: var(--accent); }
-.intro { max-width: 54ch; text-wrap: pretty; }
-.actions { gap: 1.55rem; flex-wrap: wrap; }
-.actions a { font-weight: 600; }
-.actions a:first-child { padding: .72em 1.15em; color: var(--paper); background: var(--accent); text-decoration: none; border: 1px solid var(--accent); }
-.actions a:first-child:hover, .btn:hover { filter: brightness(.9); }
-.actions a:last-child { text-decoration-thickness: 1px; }
-.identity { border-block: 1px solid var(--ink); padding-block: .95rem; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; }
-.identity-stats, .socials { flex-wrap: wrap; gap: .35rem 1.25rem; }
-.identity-stats b { font-family: var(--display); font-size: 1.4em; padding-right: .12em; font-weight: 500; }
-.socials a { color: var(--soft); }
-.section { padding-block: clamp(3.6rem, 6vw, 6.5rem); border-bottom: 1px solid var(--rule); }
-.section-head { margin-bottom: 2.1rem; }
-.section-title { max-width: 24ch; font: 460 clamp(2.4rem, 4.25vw, 4.8rem)/1.04 var(--display); letter-spacing: -.055em; }
-.about-grid, .contact-wrap { display: grid; gap: clamp(1.5rem, 4vw, 4.5rem); }
-.about-grid { grid-template-columns: 1fr 1fr .9fr; }
-.prose, .contact-side .lead { font: 1.22rem/1.55 var(--serif); }
-.kv, .timeline { list-style: none; padding: 0; }
-.kv li { padding: .45rem 0; display: grid; grid-template-columns: 5.8rem 1fr; gap: .6rem; border-top: 1px solid var(--rule); align-items: baseline; }
-.kv .mono { font: .8125rem var(--mono); color: var(--soft); }
-.kv a { overflow-wrap: anywhere; }
-.t-item { border-top: 1px solid var(--ink); padding-block: 1.6rem 2rem; display: grid; grid-template-columns: minmax(12rem,.75fr) minmax(0,1.5fr); gap: 2rem; }
-.t-org, .cert, .edu { display: flex; align-items: flex-start; gap: 1rem; }
-.t-org img, .edu img { object-fit: contain; background: #fff; border-radius: 2px; }
-.t-org h3, .tile h3, .sub-title { font: 500 1.85rem/1.2 var(--display); letter-spacing: -.035em; }
-.t-org h3 a, .edu h4 a { text-decoration: none; }
-.t-org h3 a:hover, .edu h4 a:hover { text-decoration: underline; }
-.t-when { display: block; margin-top: .75rem; color: var(--soft); }
-.t-bullets { padding-left: 1.15rem; max-width: 78ch; }
-.t-bullets li { text-wrap: pretty; }
-.t-bullets li + li { margin-top: .65rem; }
+.theme-toggle {
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.94rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--accent);
+}
+:root[data-theme='light'] .theme-word::after {
+  content: attr(data-light);
+}
+:root[data-theme='dark'] .theme-word::after {
+  content: attr(data-dark);
+}
+:root:not([data-theme]) .theme-toggle {
+  display: none;
+}
+.kicker {
+  color: var(--accent);
+}
+.intro {
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+.actions {
+  gap: 1.55rem;
+  flex-wrap: wrap;
+}
+.actions a {
+  font-weight: 600;
+}
+.actions a:first-child {
+  padding: 0.72em 1.15em;
+  color: var(--paper);
+  background: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+.actions a:first-child:hover,
+.btn:hover {
+  filter: brightness(0.9);
+}
+.actions a:last-child {
+  text-decoration-thickness: 1px;
+}
+.identity {
+  border-block: 1px solid var(--ink);
+  padding-block: 0.95rem;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.identity-stats,
+.socials {
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+.identity-stats b {
+  font-family: var(--display);
+  font-size: 1.4em;
+  padding-right: 0.12em;
+  font-weight: 500;
+}
+.socials a {
+  color: var(--soft);
+}
+.section {
+  padding-block: clamp(3.6rem, 6vw, 6.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+.section-head {
+  margin-bottom: 2.1rem;
+}
+.section-title {
+  max-width: 24ch;
+  font: 460 clamp(2.4rem, 4.25vw, 4.8rem) / 1.04 var(--display);
+  letter-spacing: -0.055em;
+}
+.about-grid,
+.contact-wrap {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+}
+.about-grid {
+  grid-template-columns: 1fr 1fr 0.9fr;
+}
+.prose,
+.contact-side .lead {
+  font: 1.22rem/1.55 var(--serif);
+}
+.kv,
+.timeline {
+  list-style: none;
+  padding: 0;
+}
+.kv li {
+  padding: 0.45rem 0;
+  display: grid;
+  grid-template-columns: 5.8rem 1fr;
+  gap: 0.6rem;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+}
+.kv .mono {
+  font: 0.8125rem var(--mono);
+  color: var(--soft);
+}
+.kv a {
+  overflow-wrap: anywhere;
+}
+.t-item {
+  border-top: 1px solid var(--ink);
+  padding-block: 1.6rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.75fr) minmax(0, 1.5fr);
+  gap: 2rem;
+}
+.t-org,
+.cert,
+.edu {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.t-org img,
+.edu img {
+  object-fit: contain;
+  background: #fff;
+  border-radius: 2px;
+}
+.t-org h3,
+.tile h3,
+.sub-title {
+  font: 500 1.85rem/1.2 var(--display);
+  letter-spacing: -0.035em;
+}
+.t-org h3 a,
+.edu h4 a {
+  text-decoration: none;
+}
+.t-org h3 a:hover,
+.edu h4 a:hover {
+  text-decoration: underline;
+}
+.t-when {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--soft);
+}
+.t-bullets {
+  padding-left: 1.15rem;
+  max-width: 78ch;
+}
+.t-bullets li {
+  text-wrap: pretty;
+}
+.t-bullets li + li {
+  margin-top: 0.65rem;
+}
 /* Inline-block, so the width main.js holds while the figure counts up
    applies and the line around it never moves. */
-.with-metric { white-space: nowrap; }
-.metric { display: inline-block; color: var(--accent); font-weight: 710; }
-.tile { display: grid; align-items: center; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.5fr); gap: 2rem; border-top: 1px solid var(--rule); padding: 1.15rem 0; }
-.tile header .mono, .muted, .small { color: var(--soft); }
-.chips { line-height: 1.9; }
-.chip { white-space: nowrap; }
-.chip:not(:last-child)::after { content: ' ·'; padding-inline: .24rem; color: var(--accent); }
-.cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 3rem; }
-.cert, .edu { padding: 1rem 0; border-top: 1px solid var(--rule); text-decoration: none; }
-.cert h4, .edu h4 { font: 600 1.12rem/1.4 var(--sans); }
-.cert-icon { color: var(--accent); }
-.cert-icon svg { fill: currentColor; }
-.sub-title { margin: 1.7rem 0 .6rem; }
-.contact-wrap { grid-template-columns: 1fr 1fr; }
-.contact-side .lead { max-width: 40ch; margin-bottom: 1.2rem; }
-.contact-form .row:not(.hp) { display: grid; gap: .35rem; margin-bottom: 1rem; }
-input, textarea { width: 100%; min-width: 0; border: 1px solid var(--rule); border-radius: 0; background: transparent; color: var(--ink); padding: .65rem .8rem; }
-textarea { resize: vertical; }
-.btn { background: var(--accent); color: var(--paper); border: 0; padding: .7rem 1.2rem; cursor: pointer; }
-.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-block: 2.2rem; gap: 1rem 2rem; }
-.signature { font-size: 2.5rem; }
-.footer p { color: var(--soft); font-size: .9rem; }
-.footer nav { gap: 1rem; flex-wrap: wrap; }
+.with-metric {
+  white-space: nowrap;
+}
+.metric {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 710;
+}
+.tile {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.5fr);
+  gap: 2rem;
+  border-top: 1px solid var(--rule);
+  padding: 1.15rem 0;
+}
+.tile header .mono,
+.muted,
+.small {
+  color: var(--soft);
+}
+.chips {
+  line-height: 1.9;
+}
+.chip {
+  white-space: nowrap;
+}
+.chip:not(:last-child)::after {
+  content: ' ·';
+  padding-inline: 0.24rem;
+  color: var(--accent);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3rem;
+}
+.cert,
+.edu {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.cert h4,
+.edu h4 {
+  font: 600 1.12rem/1.4 var(--sans);
+}
+.cert-icon {
+  color: var(--accent);
+}
+.cert-icon svg {
+  fill: currentColor;
+}
+.sub-title {
+  margin: 1.7rem 0 0.6rem;
+}
+.contact-wrap {
+  grid-template-columns: 1fr 1fr;
+}
+.contact-side .lead {
+  max-width: 40ch;
+  margin-bottom: 1.2rem;
+}
+.contact-form .row:not(.hp) {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.65rem 0.8rem;
+}
+textarea {
+  resize: vertical;
+}
+.btn {
+  background: var(--accent);
+  color: var(--paper);
+  border: 0;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 2.2rem;
+  gap: 1rem 2rem;
+}
+.signature {
+  font-size: 2.5rem;
+}
+.footer p {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.footer nav {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
 
 @media (max-width: 57rem) {
-  .about-grid { grid-template-columns: 1fr 1fr; }
-  .about-grid .kv { grid-column: 1/-1; }
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-grid .kv {
+    grid-column: 1/-1;
+  }
 }
 @media (max-width: 44rem) {
   /* The nav fills its one line on a phone, so the theme switch moves up
      to the masthead's corner, level with the name (each design sets
      --toggle-top). */
-  .theme-toggle { position: absolute; top: var(--toggle-top, 1.2rem); right: 0; }
-  .contents { gap: .65rem; justify-content: space-between; }
-  .contents a { font-size: .875rem; }
-  .actions { gap: .8rem 1.2rem; }
-  .identity { gap: .55rem; }
-  .identity-stats, .socials { gap: .2rem .9rem; }
-  .socials a { font-size: .875rem; }
-  .section { display: block; padding-block: 2.9rem; }
-  .about-grid, .contact-wrap, .cards { grid-template-columns: 1fr; }
-  .t-item, .tile { grid-template-columns: 1fr; gap: .8rem; }
-  .section-head { margin-bottom: 1.4rem; }
-  .footer { display: grid; gap: .85rem; }
+  .theme-toggle {
+    position: absolute;
+    top: var(--toggle-top, 1.2rem);
+    right: 0;
+  }
+  .contents {
+    gap: 0.65rem;
+    justify-content: space-between;
+  }
+  .contents a {
+    font-size: 0.875rem;
+  }
+  .actions {
+    gap: 0.8rem 1.2rem;
+  }
+  .identity {
+    gap: 0.55rem;
+  }
+  .identity-stats,
+  .socials {
+    gap: 0.2rem 0.9rem;
+  }
+  .socials a {
+    font-size: 0.875rem;
+  }
+  .section {
+    display: block;
+    padding-block: 2.9rem;
+  }
+  .about-grid,
+  .contact-wrap,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .t-item,
+  .tile {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .section-head {
+    margin-bottom: 1.4rem;
+  }
+  .footer {
+    display: grid;
+    gap: 0.85rem;
+  }
 }
 
-.design-switch-label { font: .8125rem var(--mono); color: var(--soft); }
-.footer [aria-current="page"] { color: var(--accent); font-weight: 650; }
+.design-switch-label {
+  font: 0.8125rem var(--mono);
+  color: var(--soft);
+}
+.footer [aria-current='page'] {
+  color: var(--accent);
+  font-weight: 650;
+}
 
 /* Links and buttons ease into their hover colour. */
-.contents a, .socials a, .kv a, .footer a, .t-org h3 a, .edu h4 a, .theme-toggle { transition: color .16s ease; }
-.actions a:first-child, .btn { transition: filter .16s ease; }
+.contents a,
+.socials a,
+.kv a,
+.footer a,
+.t-org h3 a,
+.edu h4 a,
+.theme-toggle {
+  transition: color 0.16s ease;
+}
+.actions a:first-child,
+.btn {
+  transition: filter 0.16s ease;
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 
   /* The theme switch's wipe. page.js switches the theme inside a view
      transition and gives the button's centre (--vt-x, --vt-y) and the
@@ -179,17 +568,35 @@ textarea { resize: vertical; }
   }
   ::view-transition-new(root) {
     clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%));
-    animation: theme-wipe .5s cubic-bezier(.2, .7, .2, 1) forwards;
+    animation: theme-wipe 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   }
 }
 @keyframes theme-wipe {
-  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%)); }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%));
+  }
 }
 
 /* On paper: the light colours (the dark ones are for screens only), and
    none of what only works on a screen. */
 @media print {
-  .skip, .progress, .contents, .actions, .contact-form, .design-switch, .footer nav { display: none; }
-  .mast { position: static; border-image-source: none; }
-  .t-item, .tile, .cert, .edu { break-inside: avoid; }
+  .skip,
+  .progress,
+  .contents,
+  .actions,
+  .contact-form,
+  .design-switch,
+  .footer nav {
+    display: none;
+  }
+  .mast {
+    position: static;
+    border-image-source: none;
+  }
+  .t-item,
+  .tile,
+  .cert,
+  .edu {
+    break-inside: avoid;
+  }
 }

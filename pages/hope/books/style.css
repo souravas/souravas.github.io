@@ -60,8 +60,8 @@ main :is(h2, h3, p, ul) {
   background: color-mix(in srgb, var(--text) 5%, var(--bg));
   border: 1px solid var(--rule);
   border-radius: 10px;
-  padding: 0 .9rem;
-  gap: .8rem;
+  padding: 0 0.9rem;
+  gap: 0.8rem;
   height: 3.1rem;
 }
 
@@ -91,7 +91,7 @@ main :is(h2, h3, p, ul) {
 
 kbd {
   font: 13px/1.5 var(--font-mono);
-  padding: 0 .4rem;
+  padding: 0 0.4rem;
   border: 1px solid var(--edge);
   border-radius: 4px;
 }
@@ -99,8 +99,8 @@ kbd {
 .stats {
   flex-wrap: wrap;
   margin-top: 1rem;
-  gap: .55rem 1.7rem;
-  font-size: .96rem;
+  gap: 0.55rem 1.7rem;
+  font-size: 0.96rem;
   overflow: hidden;
 }
 
@@ -111,7 +111,7 @@ kbd {
 .stats span + span::before {
   content: '·' / '';
   position: absolute;
-  right: calc(100% + .75rem);
+  right: calc(100% + 0.75rem);
   color: var(--muted);
 }
 
@@ -125,7 +125,7 @@ main section {
 }
 
 .section-head {
-  gap: .75rem;
+  gap: 0.75rem;
   min-height: calc(var(--control) + 6px);
   margin-top: 9px;
   flex-wrap: wrap;
@@ -135,7 +135,7 @@ main h2 {
   font-size: 1.55rem;
   font-weight: 580;
   color: var(--second);
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
 }
 
 .cover {
@@ -154,7 +154,17 @@ main h2 {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(90deg, #0003, #ffffff40 1.5%, #0002 4%, #0003 5%, #fff2 6%, transparent 9%, transparent 97%, #0001);
+  background: linear-gradient(
+    90deg,
+    #0003,
+    #ffffff40 1.5%,
+    #0002 4%,
+    #0003 5%,
+    #fff2 6%,
+    transparent 9%,
+    transparent 97%,
+    #0001
+  );
   box-shadow: inset 0 0 0 1px #0002;
 }
 
@@ -197,8 +207,8 @@ main h2 {
 
 .cover strong {
   display: block;
-  font: 400 21cqw/.98 var(--font-title);
-  letter-spacing: -.025em;
+  font: 400 21cqw/0.98 var(--font-title);
+  letter-spacing: -0.025em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -223,7 +233,7 @@ main h2 {
 .cover.tiles strong,
 .cover.eye strong {
   font: 740 18cqw/1 var(--font-sans);
-  letter-spacing: -.055em;
+  letter-spacing: -0.055em;
 }
 
 .cover:is(.tiles, .eye).medium strong {
@@ -263,14 +273,14 @@ main h2 {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   min-height: var(--control);
-  padding: .4rem .75rem;
+  padding: 0.4rem 0.75rem;
   color: var(--text);
   background: var(--face);
   font: 540 14px var(--font-sans);
 }
 
 #filter-done,
-.filters [aria-pressed=true] {
+.filters [aria-pressed='true'] {
   background: var(--accent);
   color: var(--bg);
 }
@@ -292,7 +302,7 @@ main h2 {
 /* As wide as their words, so the longest never spills on a phone. */
 .filters div button {
   flex: auto;
-  padding-inline: .5rem;
+  padding-inline: 0.5rem;
 }
 
 .filters :is(strong, label) {
@@ -322,7 +332,7 @@ main h2 {
   outline-offset: -2px;
 }
 
-.filters [aria-pressed="false"]:hover,
+.filters [aria-pressed='false']:hover,
 .book:hover,
 .reading-list a:hover {
   background: var(--hover);
@@ -348,7 +358,7 @@ main h2 {
   gap: 1.5rem;
   padding: 1rem 0;
   line-height: 1.4;
-  font-size: .94rem;
+  font-size: 0.94rem;
 }
 
 .book .cover {
@@ -365,7 +375,7 @@ main h3 {
   font-size: 1.24rem;
   color: var(--text);
   font-weight: 590;
-  letter-spacing: -.015em;
+  letter-spacing: -0.015em;
 }
 
 main a:hover h3,
@@ -395,13 +405,13 @@ main a:hover h3,
 }
 
 .book .summary {
-  margin-top: .5rem;
+  margin-top: 0.5rem;
 }
 
 .category,
 .duration,
 .progress {
-  font-size: .87rem;
+  font-size: 0.87rem;
 }
 
 .progress {
@@ -424,7 +434,7 @@ main a:hover h3,
   text-overflow: ellipsis;
   overflow: hidden;
   margin: 0;
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 progress {
@@ -441,7 +451,7 @@ progress {
 @media (max-width: 980px) {
   .book {
     grid-template-columns: 3rem minmax(0, 1fr) auto;
-    gap: .45rem 1rem;
+    gap: 0.45rem 1rem;
   }
 
   .book .cover {
@@ -459,7 +469,7 @@ progress {
 
 @media (max-width: 660px) {
   .stats {
-    font-size: .88rem;
+    font-size: 0.88rem;
   }
 
   kbd {
@@ -470,7 +480,7 @@ progress {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: .7rem;
+    gap: 0.7rem;
   }
 
   .book .cover {
@@ -497,7 +507,7 @@ progress {
   }
 
   .stats span + span::before {
-    right: calc(100% + .45rem);
+    right: calc(100% + 0.45rem);
   }
 }
 
@@ -553,7 +563,7 @@ main .reading-list {
   gap: 12px;
   overflow: auto;
   scroll-snap-type: x mandatory;
-  margin-top: .65rem;
+  margin-top: 0.65rem;
   padding: 4px;
 }
 
@@ -595,7 +605,7 @@ main .reading-list {
 .views:not([hidden]) {
   display: flex;
   align-items: center;
-  gap: .7rem;
+  gap: 0.7rem;
 }
 
 /* The search box and Filters come with the script. */
@@ -626,7 +636,7 @@ main .reading-list {
   border-radius: 7px;
 }
 
-.views [aria-pressed=true] {
+.views [aria-pressed='true'] {
   color: var(--accent);
   background: var(--soft);
 }
@@ -643,7 +653,7 @@ main .reading-list {
 }
 
 /* ---------- Shelf ---------- */
-.shelf .cover[data-badge]:not([data-badge=""])::before {
+.shelf .cover[data-badge]:not([data-badge=''])::before {
   content: attr(data-badge);
   position: absolute;
   z-index: 1;
@@ -657,7 +667,8 @@ main .reading-list {
 }
 
 .shelf .cover::after {
-  background: linear-gradient(var(--accent) 0 0) left bottom / var(--read, 0%) 5px no-repeat,
+  background:
+    linear-gradient(var(--accent) 0 0) left bottom / var(--read, 0%) 5px no-repeat,
     linear-gradient(90deg, #0003, #fff4 2%, #0002 5%, transparent 9%);
 }
 
@@ -693,7 +704,7 @@ main .reading-list {
 }
 
 .shelf .book .byline {
-  font-size: .88rem;
+  font-size: 0.88rem;
   margin: 4px 0;
 }
 
@@ -705,7 +716,7 @@ main .reading-list {
   display: none;
 }
 
-@media(max-width: 660px) {
+@media (max-width: 660px) {
   .catalog-tools {
     padding: 8px 0;
   }
@@ -732,7 +743,7 @@ main .reading-list {
   }
 
   #results:not(.shelf) .summary {
-    font-size: .9rem;
+    font-size: 0.9rem;
   }
 
   #results.shelf {
@@ -750,7 +761,7 @@ main .reading-list {
   }
 }
 
-@media(max-height: 510px) {
+@media (max-height: 510px) {
   .catalog-tools {
     position: static;
   }

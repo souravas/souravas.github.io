@@ -110,7 +110,7 @@
   overflow: visible;
 }
 
-.trend [id=trend] {
+.trend [id='trend'] {
   cursor: crosshair;
 }
 
@@ -424,7 +424,7 @@
   display: none;
 }
 
-.periods [aria-pressed=true] {
+.periods [aria-pressed='true'] {
   background: var(--soft);
   color: var(--accent);
 }

@@ -67,7 +67,9 @@ main nav :is(ul, ol) {
 .entry::after {
   content: '→' / '';
   color: var(--muted);
-  font: 1.125rem system-ui, sans-serif;
+  font:
+    1.125rem system-ui,
+    sans-serif;
 }
 
 .entry[href^='http']::after {

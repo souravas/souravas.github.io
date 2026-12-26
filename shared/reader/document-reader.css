@@ -1098,7 +1098,7 @@ mark {
   }
 
   .jump h2 a[data-time]::after {
-    content: attr(data-time) / "";
+    content: attr(data-time) / '';
     display: block;
     margin-top: 3px;
     color: var(--muted);
@@ -1307,22 +1307,22 @@ mark {
   }
 
   /* ---------- Reading preferences ---------- */
-  [data-spacing=open] .doc :is(p, li) {
+  [data-spacing='open'] .doc :is(p, li) {
     line-height: 1.92;
   }
 
-  [data-face=serif] .doc :is(p, li):not(nav *) {
+  [data-face='serif'] .doc :is(p, li):not(nav *) {
     font-family: Georgia, serif;
     font-size: 1.06rem;
     line-height: 1.65;
     max-width: 66ch;
   }
 
-  [data-width=narrow] .doc :is(p, ul, ol, blockquote) {
+  [data-width='narrow'] .doc :is(p, ul, ol, blockquote) {
     max-width: 53ch;
   }
 
-  [data-width=wide] .doc :is(p, ul, ol, blockquote) {
+  [data-width='wide'] .doc :is(p, ul, ol, blockquote) {
     max-width: none;
   }
 
@@ -1350,18 +1350,18 @@ mark {
     max-width: 100%;
   }
 
-  [data-numbers=true] .py pre {
+  [data-numbers='true'] .py pre {
     counter-reset: line;
     padding-left: calc(4ch + var(--side));
   }
 
-  [data-numbers=true] .py .l {
+  [data-numbers='true'] .py .l {
     position: relative;
     counter-increment: line;
   }
 
-  [data-numbers=true] .py .l::before {
-    content: counter(line) / "";
+  [data-numbers='true'] .py .l::before {
+    content: counter(line) / '';
     position: absolute;
     left: -4ch;
     width: 3ch;
@@ -1371,20 +1371,20 @@ mark {
     user-select: none;
   }
 
-  [data-scroll=true] .wrap pre {
+  [data-scroll='true'] .wrap pre {
     overflow: auto;
     white-space: pre;
     overflow-wrap: normal;
   }
 
-  [data-scroll=true] .wrap :is(.l, .l.e, .a, .t, .cc .w) {
+  [data-scroll='true'] .wrap :is(.l, .l.e, .a, .t, .cc .w) {
     display: inline;
     padding: 0;
     margin: 0;
     text-indent: 0;
   }
 
-  [data-scroll=true] .wrap .w {
+  [data-scroll='true'] .wrap .w {
     letter-spacing: normal;
   }
 

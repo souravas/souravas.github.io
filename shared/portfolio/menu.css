@@ -7,30 +7,42 @@
 @media (max-height: 410px) {
   #primary-menu {
     gap: 0;
-    padding-block: .25rem;
+    padding-block: 0.25rem;
   }
   #primary-menu a {
     display: flex;
     align-items: center;
-    gap: .4rem;
+    gap: 0.4rem;
     min-height: 44px;
-    padding-block: .25rem;
+    padding-block: 0.25rem;
   }
 }
 
 /* Keep the links in flow if scripts are disabled or the module failed. */
 :root:not(.menu-loading, .menu-ready) {
-  :is(.site-header, .masthead) { position: static; }
-  :is(.nav, .m-inner) { height: auto; flex-wrap: wrap; gap: 0; padding-top: .5rem; }
-  :is(.nav-actions, .m-actions) { margin-left: auto; }
-  .nav-toggle, #themeToggle { display: none; }
+  :is(.site-header, .masthead) {
+    position: static;
+  }
+  :is(.nav, .m-inner) {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 0.5rem;
+  }
+  :is(.nav-actions, .m-actions) {
+    margin-left: auto;
+  }
+  .nav-toggle,
+  #themeToggle {
+    display: none;
+  }
   :is(.nav-links, .m-nav) {
     position: static;
     display: flex;
     order: 1;
     flex: 0 0 100%;
     flex-flow: row wrap;
-    gap: 0 .6rem;
+    gap: 0 0.6rem;
     max-height: none;
     margin: 0;
     padding: 0;
@@ -41,5 +53,8 @@
     transform: none;
     pointer-events: auto;
   }
-  :is(.nav-links, .m-nav) a { font-size: .875rem; border: 0; }
+  :is(.nav-links, .m-nav) a {
+    font-size: 0.875rem;
+    border: 0;
+  }
 }
