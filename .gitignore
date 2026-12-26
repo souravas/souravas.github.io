@@ -5,6 +5,9 @@ dist/
 # wrangler dev's local state
 .wrangler/
 
+# Other sessions' checkouts
+.claude/worktrees/
+
 # Logs
 *.log
 

@@ -19,6 +19,7 @@ permissions:
 jobs:
   dispatch:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Run the deploy workflow
         run: gh workflow run deploy.yml --ref main
