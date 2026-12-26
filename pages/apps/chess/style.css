@@ -91,7 +91,6 @@
 #inspect {
   display: block;
   width: 100%;
-  accent-color: var(--accent);
 }
 
 /* The chart keeps its height while the games load, so nothing moves. */

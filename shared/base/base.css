@@ -302,7 +302,7 @@ button:disabled {
   accent-color: var(--accent);
 }
 
-/* ---------- Checkboxes and progress bars ----------
+/* ---------- Checkboxes, sliders and progress bars ----------
    Drawn here, because a browser's own keep a grey of theirs on every theme.
    High contrast mode has its own colours, so it keeps the browser's. */
 @media (forced-colors: none) {
@@ -352,6 +352,48 @@ button:disabled {
     background: var(--bg);
     clip-path: polygon(14% 44%, 0 60%, 40% 96%, 100% 18%, 84% 4%, 38% 66%);
     content: '';
+  }
+
+  :where(input[type='range']) {
+    height: 24px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  :where(input[type='range']:disabled) {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  input[type='range']::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--rule);
+  }
+
+  input[type='range']::-moz-range-track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--rule);
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--accent);
+    appearance: none;
+  }
+
+  input[type='range']::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
   }
 }
 
