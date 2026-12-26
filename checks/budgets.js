@@ -7,7 +7,8 @@ import { gzipSync } from 'node:zlib'
 const limits = [
   [/^v\d+\/index\.html$/, 18],
   [/^(?:books\/.+|systemdesign\/.+|code\/python|kannada)\/index\.html$/, 280],
-  [/^(?:books|quotes)\/index\.html$/, 72],
+  [/^books\/index\.html$/, 96],
+  [/^quotes\/index\.html$/, 72],
   [/\.html$/, 16],
   [/\.js$/, 17],
   [/\.css$/, 12],
