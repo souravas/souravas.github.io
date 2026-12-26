@@ -561,7 +561,13 @@ svg {
 }
 
 .group h2 span {
+  display: flex;
   color: var(--accent);
+}
+
+.group h2 svg {
+  width: 0.85em;
+  height: 0.85em;
 }
 
 @media (max-width: 759px) {

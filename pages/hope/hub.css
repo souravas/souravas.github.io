@@ -71,7 +71,7 @@ main nav :is(ul, ol) {
 }
 
 .entry[href^='http']::after {
-  content: '↗' / 'External site';
+  content: '↗\FE0E' / 'External site';
 }
 
 .entry:is(:hover, :focus-visible) {

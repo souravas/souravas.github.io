@@ -31,7 +31,7 @@
 }
 .stamp img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) sepia(.15); }
 .postseal { position: absolute; top: 4.4rem; left: 6.1rem; width: 4.75rem; height: 4.75rem; border: 3px double #ccd9fa; border-radius: 50%; display: grid; align-content: center; text-align: center; transform: rotate(-16deg); color: #fff; text-shadow: 0 1px 2px #274981; font: .81rem/1.05 var(--mono); letter-spacing: .09em; }
-.postseal span { font-size: 1.45rem; }
+.postseal svg { justify-self: center; width: 1.29rem; height: 1.52rem; }
 .cancel-waves { position: absolute; top: 5.65rem; left: 10.7rem; width: 4.5rem; height: 1.5rem; transform: rotate(-12deg); border-block: 1px solid #c5d7fa; }
 .cancel-waves::after { content: ''; display: block; margin-top: .7rem; border-top: 1px solid #c5d7fa; }
 .return-address { display: grid; }
@@ -59,7 +59,7 @@
   .postage { width: 7.2rem; height: 6.7rem; flex: none; }
   .stamp { width: 4.35rem; padding: .38rem; left: 0; }
   .postseal { width: 3.25rem; height: 3.25rem; left: 3.2rem; top: 2.6rem; font-size: .62rem; }
-  .postseal span { font-size: 1rem; }
+  .postseal svg { width: .89rem; height: 1.05rem; }
   .cancel-waves { top: 3.5rem; left: 6.2rem; }
   .return-address strong { font-size: clamp(1.8rem, 7vw, 2.3rem); }
   .return-address span { font-size: .75rem; }

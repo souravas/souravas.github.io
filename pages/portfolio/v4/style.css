@@ -19,7 +19,7 @@
 .contents { border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); padding: .55rem 0; }
 .cover { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.2rem, 4vw, 4.2rem); }
 .cover .kicker { display: flex; align-items: center; gap: .62rem; }
-.sunburst { font: 1.8rem/1 Georgia, serif; }
+.sunburst { flex: none; width: 1.6rem; height: 1.8rem; }
 .story h1 { max-width: 17ch; font: 460 clamp(3.4rem, 6.05vw, 6.7rem)/.96 var(--serif); letter-spacing: -.062em; margin: 1.15rem 0 1.1rem; text-wrap: pretty; }
 .story h1 em { color: var(--accent); font-weight: 440; }
 .story .keep { display: inline-block; }

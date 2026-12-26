@@ -254,7 +254,7 @@ a:focus-visible {
   }
 
   .table.sideways::before {
-    content: "Scroll sideways ↔";
+    content: "Scroll sideways ↔\FE0E";
     display: block;
     position: sticky;
     left: 0;

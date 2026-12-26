@@ -719,7 +719,7 @@ summary .kn {
 }
 
 .hear::before {
-  content: '▶' / '';
+  content: '▶\FE0E' / '';
   margin-right: 8px;
   color: var(--accent);
   font-size: 10px;

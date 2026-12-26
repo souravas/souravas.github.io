@@ -123,7 +123,7 @@ export default function ledger(r) {
           `<li><a class="row" ${external(cert.url)}>`,
           `<span class="row-title">${escapeHtml(cert.title)}</span>`,
           `<span class="row-meta mono">${escapeHtml(cert.issuer)} · ${escapeHtml(cert.date)}</span>`,
-          '<span class="row-arrow" aria-hidden="true">↗</span>',
+          '<span class="row-arrow" aria-hidden="true">↗&#xFE0E;</span>',
           '</a></li>',
         ].join('\n'),
       ),
@@ -136,7 +136,7 @@ export default function ledger(r) {
           `<img src="${school.logo}" alt="" width="36" height="36" loading="lazy" decoding="async" />`,
           `<span class="row-title">${escapeHtml(school.name)} <span class="row-sub">${escapeHtml(school.degree)}</span></span>`,
           `<span class="row-meta mono">${escapeHtml(school.when)}</span>`,
-          '<span class="row-arrow" aria-hidden="true">↗</span>',
+          '<span class="row-arrow" aria-hidden="true">↗&#xFE0E;</span>',
           '</a></li>',
         ].join('\n'),
       ),
@@ -156,8 +156,8 @@ export default function ledger(r) {
       '<dl class="spec">',
       `<div class="spec-row"><dt class="mono">Email</dt><dd><a href="mailto:${r.email}">${r.email}</a></dd></div>`,
       `<div class="spec-row"><dt class="mono">Phone</dt><dd><a href="tel:${r.phone.tel}">${r.phone.text}</a></dd></div>`,
-      `<div class="spec-row"><dt class="mono">LinkedIn</dt><dd><a ${external(r.linkedin.url)}>/in/${r.linkedin.handle}&nbsp;↗</a></dd></div>`,
-      `<div class="spec-row"><dt class="mono">GitHub</dt><dd><a ${external(r.github.url)}>@${r.github.handle}&nbsp;↗</a></dd></div>`,
+      `<div class="spec-row"><dt class="mono">LinkedIn</dt><dd><a ${external(r.linkedin.url)}>/in/${r.linkedin.handle}&nbsp;↗&#xFE0E;</a></dd></div>`,
+      `<div class="spec-row"><dt class="mono">GitHub</dt><dd><a ${external(r.github.url)}>@${r.github.handle}&nbsp;↗&#xFE0E;</a></dd></div>`,
       '</dl>',
       '</div>',
       contactForm({
@@ -177,8 +177,8 @@ export default function ledger(r) {
   const socials = [
     `<li><a href="mailto:${r.email}">${r.email}</a></li>`,
     `<li><a href="tel:${r.phone.tel}">${r.phone.text}</a></li>`,
-    `<li><a ${external(r.github.url)}>${bareUrl(r.github.url).replace('.com', '')}&nbsp;↗</a></li>`,
-    `<li><a ${external(r.linkedin.url)}>${bareUrl(r.linkedin.url).replace('.com/in', '')}&nbsp;↗</a></li>`,
+    `<li><a ${external(r.github.url)}>${bareUrl(r.github.url).replace('.com', '')}&nbsp;↗&#xFE0E;</a></li>`,
+    `<li><a ${external(r.linkedin.url)}>${bareUrl(r.linkedin.url).replace('.com/in', '')}&nbsp;↗&#xFE0E;</a></li>`,
   ].join('\n')
 
   return { socials, sections: [work, band, about, skills, credentials, contact].join('\n\n') }

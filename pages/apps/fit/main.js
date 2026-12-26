@@ -83,7 +83,7 @@ for (const [index, box] of boxes.entries()) {
   const link = document.createElement('a')
   link.href = video.href
   link.className = 'demo'
-  link.textContent = '▶'
+  link.textContent = '▶\uFE0E'
   link.setAttribute('aria-label', 'Watch ' + video.querySelector('.name').textContent)
   controls.append(...buttons)
   controls.id = 'sets-' + box.name

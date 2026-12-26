@@ -45,6 +45,22 @@ test('static icons match the generated pages', () => {
   }
 })
 
+test('symbols that phones can draw as emoji ask for their text form', () => {
+  const found = []
+  for (const file of globSync('{pages,shared,public}/**/*.{js,css,html}', { cwd: root })) {
+    if (file.endsWith('.test.js')) continue
+    const source = read(file).replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|^\s*\/\/.*$/gm, '')
+    // Digits, #, * and ©®™ count as emoji too, but only become one when asked.
+    // The variation selector FE0E asks for text, however the file writes it.
+    for (const [symbol] of source.matchAll(
+      /(?![\d#*©®™]|\p{Emoji_Presentation})\p{Emoji}(?!\uFE0E|\\u?FE0E|&#xFE0E;)/gu,
+    )) {
+      found.push(file + ' ' + symbol)
+    }
+  }
+  assert.deepEqual(found, [])
+})
+
 test('local links in repository and page guides resolve, including section links', () => {
   const guides = globSync(['AGENTS.md', 'CLAUDE.md', '{pages,shared,worker}/**/CLAUDE.md'], { cwd: root })
   assert.ok(guides.includes('CLAUDE.md') && guides.some(file => file.startsWith('pages')))

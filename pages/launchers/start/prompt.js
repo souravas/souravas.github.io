@@ -211,8 +211,8 @@ import { openTabs, visitCandidate } from './launch.js'
     button.title = variable ? 'Total depends on your saved Downloads list' : `Open ${tabs}`
     const glyph = document.createElement('span')
     glyph.setAttribute('aria-hidden', 'true')
-    glyph.textContent = { Daily: '☀', Misc: '✦' }[title]
-    button.textContent = 'Open ' + tabs + ' ↗'
+    glyph.innerHTML = `<svg><use href="#${{ Daily: 'icon-sun', Misc: 'icon-star' }[title]}"/></svg>`
+    button.textContent = 'Open ' + tabs + ' ↗\uFE0E'
     button.setAttribute('aria-label', 'Open ' + tabs + ' in ' + title)
     button.addEventListener('click', () => openAll(hrefs))
     heading.prepend(glyph)
