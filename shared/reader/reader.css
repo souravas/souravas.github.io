@@ -1,5 +1,5 @@
 /* ============================================================
-   SOURAV — shared by /kannada, /code and /systemdesign
+   SOURAV — shared by /kannada and the document readers
    The long reading pages are built alike: a masthead, a bar
    that sticks to the top, one column of text and tables, a sheet
    of places to jump to, and a footer. This is what they share;
@@ -30,7 +30,7 @@ body {
 /* ---------- Layout ----------
    One column: the full width less the space at the sides, and at most
    840px wide. The column itself is
-   /kannada's main and .layout on /code and /systemdesign, which holds the rail. */
+   /kannada's main and .layout in the document readers, which holds the rail. */
 .masthead,
 .bar-inner,
 .layout,
@@ -298,7 +298,7 @@ th {
   text-align: left;
 }
 
-/* Where a table heads its rows (code/render.js), a row's heading reads
+/* Where a table heads its rows (markdown.js), a row's heading reads
    like the cells beside it. */
 tbody th {
   color: inherit;

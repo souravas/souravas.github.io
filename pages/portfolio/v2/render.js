@@ -4,7 +4,8 @@
 // contact form. The portfolio plugin puts them at index.html's
 // <!--portfolio:sections--> marker.
 
-import { bareUrl, contactForm, escapeHtml, external, facts, inline, jobDates } from '../../../shared/portfolio/render.js'
+import { escapeHtml } from '../../../shared/components/page-html.js'
+import { bareUrl, contactForm, external, facts, inline, jobDates } from '../../../shared/portfolio/render.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1)

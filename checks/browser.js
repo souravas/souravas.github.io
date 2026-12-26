@@ -166,6 +166,41 @@ async function backup(page) {
   console.log('File download, selective restore and persistence passed')
 }
 
+// Hold the scripts back until the page has painted. What they add must already
+// have its room, or everything below it jumps.
+async function stability(browser, origin) {
+  const page = await session(browser, origin)
+  await page.route('**/*.js', async route => {
+    await new Promise(resolve => setTimeout(resolve, 400))
+    // On to the session's own rule, which blocks other origins.
+    await route.fallback()
+  })
+  await page.addInitScript(() => {
+    window.open = () => null
+    const place = { place: 'x', child: 0, offset: 0, section: 'One', percent: 40, title: 'Atomic Habits', at: 1 }
+    localStorage.setItem('learn-reading', JSON.stringify({ '/books/atomic-habits/': place }))
+    window.shift = 0
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) window.shift += entry.value
+    }).observe({ type: 'layout-shift', buffered: true })
+  })
+  for (const path of ['/start/', '/books/', '/books/atomic-habits/', '/quotes/#browse', '/cloud/']) {
+    await open(page, path)
+    await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
+    await page.waitForTimeout(200)
+    const shift = await page.evaluate(() => window.shift)
+    assert.ok(shift < 0.02, path + ' shifts by ' + shift.toFixed(3) + ' once its scripts run')
+  }
+  await open(page, '/books/')
+  await page.click('#filter-button')
+  const spilled = await page.$$eval('#filter-sheet button', buttons =>
+    buttons.filter(button => button.scrollWidth > button.clientWidth).map(button => button.textContent),
+  )
+  assert.deepEqual(spilled, [], 'Library filters must fit their words')
+  await page.context().close()
+  console.log('Layout stability with slow scripts and filter labels passed')
+}
+
 // From 1180px the outline is a rail beside the content. Below that it opens as
 // a sheet. An outline without its styles is still visible, so measure both.
 async function readerLayouts(page) {
@@ -302,6 +337,7 @@ try {
       await checkAccessibility(page)
     }
     console.log('Accessibility checks passed')
+    await stability(browser, origin)
     await launchers(page)
     await backup(page)
     await readerLayouts(page)

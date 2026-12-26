@@ -1,4 +1,3 @@
-import { registerOffline } from '../../../shared/components/offline.js'
 // /pomodoro: focus, break and long-break timers on one dial.
 //
 // Each mode keeps its own length, 1 to 60 minutes, set in Settings or
@@ -26,10 +25,13 @@ import { registerOffline } from '../../../shared/components/offline.js'
 // of the page share it: each takes what the other writes, so they show
 // one timer, and one of them rings.
 
-import * as sound from './sound.js'
-import { advanceTimer, dayKey } from './timer.js'
 import { readSettings, saveSettings } from '../../../shared/appearance/appearance.js'
 import { initAppearance } from '../../../shared/appearance/theme-picker.js'
+import { localDate } from '../../../shared/components/dates.js'
+import { registerOffline } from '../../../shared/components/offline.js'
+import { week } from '../../../shared/components/week.js'
+import * as sound from './sound.js'
+import { advanceTimer } from './timer.js'
 
 const KEY = 'pomodoro'
 const SETTINGS_KEY = 'pomodoro-settings'
@@ -39,8 +41,6 @@ const MAX = 60
 const EXTRA = 5
 const CAP = 120
 const LABEL = { focus: 'Focus', break: 'Break', long: 'Long break' }
-
-import { week } from '../../../shared/components/week.js'
 
 const SETTINGS = {
   notify: true,
@@ -108,7 +108,7 @@ const loadState = () => {
     // The whole of the timer going, +5s and all, for today's minutes.
     total: num(s.total),
     round: num(s.round) ?? 0,
-    day: typeof s.day === 'string' ? s.day : dayKey(),
+    day: typeof s.day === 'string' ? s.day : localDate(),
     done: num(s.done) ?? 0,
     minutes: num(s.minutes) ?? 0,
     asked: s.asked === true,
@@ -267,7 +267,7 @@ const schedule = () => {
   clearTimeout(midnightTimer)
   if (state.endsAt == null) {
     // An idle or paused page has no display ticks to clear yesterday's tally.
-    if (state.day === dayKey() && (state.done || state.round)) {
+    if (state.day === localDate() && (state.done || state.round)) {
       const midnight = new Date()
       midnight.setHours(24, 0, 0, 0)
       midnightTimer = setTimeout(render, midnight.getTime() - Date.now())
@@ -458,7 +458,7 @@ const render = () => {
 
   // The round to a long break, as dots: one lit for each focus done,
   // and how many are left.
-  const today = state.day === dayKey()
+  const today = state.day === localDate()
   const every = settings.every
   const filled = today ? Math.min(state.round, every) : 0
   const roundKey = `${every}|${filled}|${mode === 'long'}`

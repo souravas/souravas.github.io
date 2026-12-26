@@ -66,10 +66,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 16px;
 }
 
 .import {
   position: relative;
+  cursor: pointer;
 }
 
 .import input {

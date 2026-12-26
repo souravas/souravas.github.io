@@ -15,7 +15,8 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { escapeHtml, noteDetails } from '../../../shared/reader/markdown.js'
+import { escapeHtml } from '../../../shared/components/page-html.js'
+import { noteDetails } from '../../../shared/reader/markdown.js'
 
 const FIELDS = ['title', 'author', 'year', 'summary']
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -139,6 +140,17 @@ function row(book, rank) {
   </li>`
 }
 
+// Runs before the rest of the library is parsed. With a book under way and no
+// filter in the address, it holds the row main.js fills, so the catalog below
+// does not jump down once the script has loaded.
+const HOLD_CONTINUE = `<script>
+    try {
+      const places = Object.entries(JSON.parse(localStorage.getItem("learn-reading")) ?? {});
+      document.getElementById("reading").hidden = Boolean(location.search || location.hash)
+        || !places.some(([path, place]) => path.startsWith("/books/") && place?.percent < 100);
+    } catch {}
+  </script>`
+
 export function renderShelf(books, recent = []) {
   if (!books.length) return '<p>No book summaries yet.</p>'
   const categories = new Map()
@@ -158,6 +170,7 @@ export function renderShelf(books, recent = []) {
     <h2>Continue reading</h2>
     <ul class="reading-list" role="list"></ul>
   </section>
+  ${HOLD_CONTINUE}
 
   <section id="catalog" aria-labelledby="all-title">
     <div class="catalog-tools">
@@ -191,11 +204,11 @@ export function renderShelf(books, recent = []) {
         </select>
         <label for="category">Category</label>
         <select aria-label="Category" id="category">
-          <option value="">Category</option>${options.join('')}
+          <option value="">All categories</option>${options.join('')}
         </select>
         <label for="duration">Reading time</label>
         <select aria-label="Reading time" id="duration">
-          <option value="">Length</option>
+          <option value="">Any length</option>
           <option value="short">Up to 2 hours</option>
           <option value="medium">Over 2 to 3 hours</option>
           <option value="long">Over 3 hours</option>

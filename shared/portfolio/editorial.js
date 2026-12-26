@@ -6,7 +6,8 @@
 // puts an arrow on each certification, has its own submit button and gives
 // its contact links icons.
 
-import { LOGOS, bareUrl, contactForm, escapeHtml, external, facts, inline, jobDates } from './render.js'
+import { escapeHtml } from '../components/page-html.js'
+import { LOGOS, bareUrl, contactForm, external, facts, inline, jobDates } from './render.js'
 
 const CERT_ARROW = '<svg class="cert-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
 

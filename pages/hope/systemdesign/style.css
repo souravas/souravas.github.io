@@ -178,8 +178,15 @@
 }
 
 .diagram .expand {
-  display: block;
+  display: flex;
   margin: 0 0 6px auto;
+}
+
+/* It opens a dialog, so it needs the script. */
+@media (scripting: none) {
+  .diagram .expand {
+    display: none;
+  }
 }
 
 .diagram-modal[open] {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { dayKey } from '../pomodoro/timer.js'
+import { localDate } from '../../../shared/components/dates.js'
 import { collect, groups, parseBackup, restore, serialize } from './data.js'
 
 function store(initial = {}) {
@@ -83,7 +83,7 @@ test('a damaged record leaves other categories available with a warning', () => 
 
 test('restoring history keeps other days and preserves the active deadline', () => {
   const storage = store({ pomodoro: '{"endsAt":3000,"done":1}', 'fit-history': '{"2020-01-02":2}' })
-  const day = dayKey()
+  const day = localDate()
   restore(storage, { 'fit-history': { '2020-01-01': 1 }, 'pomodoro-history': { [day]: { sessions: 3, minutes: 80 } } })
   assert.deepEqual(JSON.parse(storage.getItem('fit-history')), { '2020-01-01': 1, '2020-01-02': 2 })
   assert.deepEqual(JSON.parse(storage.getItem('pomodoro')), { endsAt: 3000, done: 3, minutes: 80, day })

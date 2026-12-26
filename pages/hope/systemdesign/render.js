@@ -1,5 +1,6 @@
 import { renderMermaidSVG } from 'beautiful-mermaid'
-import { escapeHtml, renderNotebook } from '../../../shared/reader/markdown.js'
+import { escapeHtml } from '../../../shared/components/page-html.js'
+import { renderNotebook } from '../../../shared/reader/markdown.js'
 
 const mastery = {
   path: 'systemdesign/mastery',
@@ -167,6 +168,7 @@ function renderDiagram(source, topic, plain, n, file, warn) {
   const name = escapeHtml(topic)
   const kind = KINDS[/^\s*([\w-]+)/.exec(source)?.[1]] ?? 'diagram'
   const html = `<figure class="diagram">
+    <button class="tool expand" type="button" aria-haspopup="dialog">Expand diagram ↗</button>
     <div class="diagram-hint" hidden>Scroll sideways to see the full diagram</div>
     <div class="diagram-view" role="group" tabindex="0" aria-label="${kind[0].toUpperCase()}${kind.slice(1)} for ${name}">
       ${svg.replace(/^<svg\b/, `<svg role="img" aria-label="${name} ${kind}"`)}
@@ -176,11 +178,16 @@ function renderDiagram(source, topic, plain, n, file, warn) {
   return { html, height: Number(/^<svg\b[^>]*?\sheight="([\d.]+)"/.exec(svg)?.[1] ?? 0) }
 }
 
+// A paragraph that opens on one of these words is a worked example, which
+// style.css sets apart.
+const EXAMPLE = /<p>(?=(?:<(?:strong|em)>)*(?:example|scenario|walkthrough|for example)\b)/gi
+
 export function renderSystem(source, { file, warn = () => {} }) {
   let n = 0
-  return renderNotebook(source, {
+  const page = renderNotebook(source, {
     file,
     warn,
     renderDiagram: (source, topic, plain) => renderDiagram(source, topic, plain, ++n, file, warn),
   })
+  return { ...page, html: page.html.replace(EXAMPLE, '<p class="example">') }
 }

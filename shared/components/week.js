@@ -1,8 +1,6 @@
-// Use local calendar dates so a DST transition never drops a day.
-export function localDate(d = new Date()) {
-  return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-");
-}
+import { localDate } from "./dates.js";
 
+// Fills a list with the last seven days, each a bar of its value in records.
 export function week(container, records, { max, describe }) {
   const now = new Date();
   const days = Array.from({length:7}, (_,i) => new Date(now.getFullYear(), now.getMonth(), now.getDate()-6+i));

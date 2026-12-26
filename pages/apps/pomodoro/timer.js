@@ -1,7 +1,6 @@
-const MINUTE = 60_000
+import { localDate } from '../../../shared/components/dates.js'
 
-export const dayKey = (d = new Date()) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+const MINUTE = 60_000
 
 // Catch up from the saved deadline. After a long absence, leave the next
 // timer ready for Start. A short delay still uses the original deadline
@@ -14,7 +13,7 @@ export const advanceTimer = (state, settings, now) => {
     completion = { mode: state.mode, late }
     let auto
     if (state.mode === 'focus') {
-      const day = dayKey(new Date(end))
+      const day = localDate(new Date(end))
       if (state.day !== day) {
         state.day = day
         state.done = 0

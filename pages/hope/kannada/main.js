@@ -1,6 +1,6 @@
+import "../../../shared/appearance/theme-dialog.js";
 import "../../../shared/reader/tables.js";
 import { registerOffline } from "../../../shared/components/offline.js";
-import "../../../shared/appearance/theme-dialog.js";
 import { initBackup } from "./backup.js";
 import { initOfflineAudio } from "./offline-audio.js";
 import { loadCards, preloadCards, shuffle } from "./cards.js";
@@ -144,6 +144,16 @@ import { initToday } from "./today.js";
   });
 })();
 
+// The cards, or null once the deck has said why they did not come.
+async function cardsFor(title) {
+  try {
+    return await loadCards();
+  } catch (error) {
+    deckMessage(title, `${error.message} Check the connection and try again.`);
+    return null;
+  }
+}
+
 /* ---------- Quiz ----------
    Each lesson with cards ends on a Quiz button (render.js writes it,
    hidden until this shows it). A quiz is up to eight of the lesson's
@@ -172,29 +182,25 @@ async function startQuiz(n) {
   const quiz = document.querySelector(`[data-quiz="${n}"]`);
   if (!quiz || quiz.getAttribute("aria-busy") === "true") return;
   quiz.setAttribute("aria-busy", "true");
-  try {
-    const cards = await loadCards();
-    openDeck({
-      title: `Lesson ${n} quiz`,
-      items: lessonQuiz(cards, n, Number(quiz.dataset.size) || 8),
-      pool: () => cards.near(n),
-      // The answers set each card's place in the review; a quiz seen
-      // through brings the rest of the lesson in behind them, and ticks
-      // the day's plan.
-      onDone(results, ended) {
-        schedule(results);
-        if (ended) {
-          enter(cards.lesson(n).cards);
-          setStep(n, "quiz", true);
-        }
-      },
-      note: () => `Lesson ${n}'s cards join your review. Misses come back tomorrow.`,
-    });
-  } catch (error) {
-    deckMessage(`Lesson ${n} quiz`, `${error.message} Check the connection and try again.`);
-  } finally {
-    quiz.removeAttribute("aria-busy");
-  }
+  const cards = await cardsFor(`Lesson ${n} quiz`);
+  quiz.removeAttribute("aria-busy");
+  if (!cards) return;
+  openDeck({
+    title: `Lesson ${n} quiz`,
+    items: lessonQuiz(cards, n, Number(quiz.dataset.size) || 8),
+    pool: () => cards.near(n),
+    // The answers set each card's place in the review; a quiz seen
+    // through brings the rest of the lesson in behind them, and ticks
+    // the day's plan.
+    onDone(results, ended) {
+      schedule(results);
+      if (ended) {
+        enter(cards.lesson(n).cards);
+        setStep(n, "quiz", true);
+      }
+    },
+    note: () => `Lesson ${n}'s cards join your review. Misses come back tomorrow.`,
+  });
 }
 
 (() => {
@@ -217,13 +223,8 @@ const DRILL_SIZE = 25;
 
 async function startDrill(key) {
   const n = Number.parseInt(key, 10);
-  let cards;
-  try {
-    cards = await loadCards();
-  } catch (error) {
-    deckMessage(`Lesson ${n} drill`, `${error.message} Check the connection and try again.`);
-    return;
-  }
+  const cards = await cardsFor(`Lesson ${n} drill`);
+  if (!cards) return;
   const order = shuffle(cards.deck(key).slice());
   const run = (from) =>
     openDeck({
@@ -255,13 +256,8 @@ async function startDrill(key) {
    like a quiz's. */
 async function startCheck(key) {
   const n = Number.parseInt(key, 10);
-  let cards;
-  try {
-    cards = await loadCards();
-  } catch (error) {
-    deckMessage(`Lesson ${n} test`, `${error.message} Check the connection and try again.`);
-    return;
-  }
+  const cards = await cardsFor(`Lesson ${n} test`);
+  if (!cards) return;
   const check = cards.check(key);
   if (!check?.cards.length) return;
   const title = check.title === "Test" ? `Lesson ${n} test` : `Lesson ${n}: ${check.title}`;
@@ -294,13 +290,8 @@ async function startCheck(key) {
 const REVIEW_SIZE = 30;
 
 async function startReview() {
-  let cards;
-  try {
-    cards = await loadCards();
-  } catch (error) {
-    deckMessage("Review", `${error.message} Check the connection and try again.`);
-    return;
-  }
+  const cards = await cardsFor("Review");
+  if (!cards) return;
   const due = dueCards(cards.byId);
   if (!due.length) {
     deckMessage("Review", "Nothing is due today. A lesson's quiz adds its cards, and they start coming back tomorrow.");

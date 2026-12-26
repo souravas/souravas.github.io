@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createServer } from 'vite'
 import { BOOKS } from './routes.js'
-import { escapeHtml } from '../shared/reader/markdown.js'
+import { escapeHtml } from '../shared/components/page-html.js'
 
 test('dev serves distinct virtual book entries with the normal HTML transforms', async t => {
   const server = await createServer({

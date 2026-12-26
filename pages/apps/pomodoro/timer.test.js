@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { advanceTimer, dayKey } from './timer.js'
+import { localDate } from '../../../shared/components/dates.js'
+import { advanceTimer } from './timer.js'
 
 const minute = 60_000
 const midnight = new Date(2026, 0, 11).getTime()
-const yesterday = dayKey(new Date(midnight - 1))
-const today = dayKey(new Date(midnight))
+const yesterday = localDate(new Date(midnight - 1))
+const today = localDate(new Date(midnight))
 const settings = { every: 4, autoBreak: true, autoFocus: false }
 
 const timer = (endsAt) => ({

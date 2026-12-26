@@ -11,11 +11,11 @@
 
 Keep each course in its Markdown file. Use `#` for modules, `##` for topics and deeper headings within topics. Use full `https://souravas.com/…` URLs across courses because fragments resolve inside one note.
 
-Make the note self-contained. Give inputs and assumptions, trace the example and explain the takeaway. Use local diagrams for packets, message flows and failures. Present company-inspired designs and sizing as interview scenarios.
+Make the note self-contained. Give inputs and assumptions, trace the example and explain the takeaway. Use local diagrams for packets, message flows and failures. Present company-inspired designs and sizing as interview scenarios. The build sets apart a paragraph that opens with Example, For example, Scenario or Walkthrough.
 
 ## Mermaid
 
-- Fences render to inline SVG with source below. Match theme variables in [render.js](render.js) and [style.css](style.css). Unmapped properties or remaining style attributes fail the build because of CSP. Include rendered height in section estimates.
+- Fences render to inline SVG with an Expand button above and the source below. Match theme variables in [render.js](render.js) and [style.css](style.css). Unmapped properties or remaining style attributes fail the build because of CSP. Include rendered height in section estimates.
 - Check SVG `width` against the 838px column. For long chains prefer `flowchart TB`. Keep participant labels and diamond questions short. Subgraphs sit side by side and cannot wrap chains.
 - For beautiful-mermaid class diagrams use `+Type name`. `+name: Type` reverses the text. Omit `*` and `$` method markers, `note for` and sequence `rect` colours, which print literally. Class diagrams ignore `direction`. To split wide sibling rows, reverse some arrow declarations while preserving meaning (`Knight --|> Piece`, `Lockable --o Door`). Preserve diamond re-anchoring outside owners.
 - Index only visible labels as one result per diagram. Accessible names include diagram kind, heading and parent section for repeated subheadings.

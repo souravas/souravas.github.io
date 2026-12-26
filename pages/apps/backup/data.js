@@ -1,5 +1,5 @@
 import { clean as cleanKannada } from '../../hope/kannada/progress.js'
-import { dayKey } from '../pomodoro/timer.js'
+import { localDate } from '../../../shared/components/dates.js'
 
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value)
 const text = value => typeof value === 'string'
@@ -145,7 +145,7 @@ export function restore(storage, data) {
   const incoming = { ...validate(data) }
   // The timer writes its cumulative totals back to history on launch. Keep
   // today's imported totals in sync without copying a live session.
-  const day = dayKey()
+  const day = localDate()
   const today = incoming['pomodoro-history']?.[day]
   if (today) incoming.pomodoro = { ...incoming.pomodoro, day, done: today.sessions, minutes: today.minutes }
   const changes = Object.entries(incoming).map(([key, value]) => {

@@ -202,6 +202,13 @@ select:focus-visible,
   border-top: 1px solid var(--rule);
 }
 
+/* Opened at Explore, the page never shows Today first. */
+@media (scripting: enabled) {
+  #daily:has(~ #browse:target) {
+    display: none;
+  }
+}
+
 #browse[hidden],
 #daily[hidden] {
   display: none;

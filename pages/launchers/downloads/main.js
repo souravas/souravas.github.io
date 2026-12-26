@@ -1,4 +1,3 @@
-import "../../../shared/appearance/theme-dialog.js";
 /* ============================================================
    /downloads: opens a list of sites as /cloud and /invest
    do (../../../shared/openers/opener.js), but the list is kept in this
@@ -18,6 +17,8 @@ import "../../../shared/appearance/theme-dialog.js";
    souravas.com link can send a visitor elsewhere. One typed
    without its scheme (example.com/files) is taken as https.
    ============================================================ */
+
+import "../../../shared/appearance/theme-dialog.js";
 
 const KEY = 'downloads:sites'
 

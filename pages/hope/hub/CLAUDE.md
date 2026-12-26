@@ -4,4 +4,4 @@ Edit links and decorative SVGs in [index.html](index.html) using public routes. 
 
 - Inline [resume.js](../../../shared/reader/resume.js) at `<!--resume-->` immediately after Continue to avoid layout shifts. Show the last unfinished book or course. Hide if none.
 - Reset only the displayed title via [reading-progress.js](../../../shared/reader/reading-progress.js). Refresh Continue and dashboard on `readingreset` locally and storage events in other tabs.
-- [Dashboard](main.js) counts distinct titles last visited in seven days and Kannada active days. Use `LAST_LESSON` for completion. Start’s Daily key opens Hope and `l` opens Kannada directly.
+- [Dashboard](main.js) counts distinct titles last visited in seven days and Kannada active days, leaving out either at zero. Use `LAST_LESSON` for completion. Start’s Daily key opens Hope and `l` opens Kannada directly.

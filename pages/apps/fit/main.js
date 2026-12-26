@@ -1,9 +1,10 @@
 import "../../../shared/appearance/theme-dialog.js";
-import { localDate, week } from "../../../shared/components/week.js";
+import { localDate } from "../../../shared/components/dates.js";
+import { week } from "../../../shared/components/week.js";
 import { readSettings, saveSettings } from "../../../shared/appearance/appearance.js";
 
 const boxes = [...document.querySelectorAll(".checklist input")];
-const clear = document.querySelector(".clear-checklist");
+const clear = document.getElementById("clear");
 const undo = document.getElementById("undo");
 const toggle = document.getElementById("track-sets");
 const meter = document.getElementById("workout-meter");

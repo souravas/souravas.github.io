@@ -38,7 +38,7 @@ dock.innerHTML = `
   <button id="chapter-info" class="tool" aria-label="Chapter navigation"></button>
   <button id="next-doc" aria-label="Next" class="tool">→</button>
   <button id="reader-options" class="tool">Aa · Tools</button>
-  <button id="focus-reading" class="tool" aria-label="Focus mode"><span aria-hidden="true">⛶</span></button>`;
+  <button id="focus-reading" class="tool" aria-label="Focus mode">⛶</button>`;
 const panel = document.createElement("dialog");
 panel.className = "settings-sheet reader-panel";
 panel.innerHTML = `<header class="settings-head"><h2>Reading tools</h2><button class="tool" autofocus>Close</button></header>
@@ -234,14 +234,15 @@ if (code) {
 $("focus-reading").onclick = () => {
   const on = body.classList.toggle("quiet-reading");
   $("focus-reading").textContent = on ? "Exit focus" : "⛶";
-  $("focus-reading").setAttribute("aria-pressed", String(on));
+  $("focus-reading").setAttribute("aria-label", on ? "Exit focus" : "Focus mode");
   dispatchEvent(new CustomEvent("textsize", { detail: 1 }));
 };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && body.classList.contains("quiet-reading") && !document.querySelector("dialog[open]")) $("focus-reading").click();
 });
-const times = new Map([...document.querySelectorAll(".toc .minutes")].map(el =>
-  [decodeURIComponent(el.closest("a").hash.slice(1)), parseInt(el.textContent, 10)]));
+// How long each chapter takes, which the build writes in the outline.
+const times = new Map([...document.querySelectorAll("#reader-outline [data-time]")].map(link =>
+  [decodeURIComponent(link.hash.slice(1)), parseInt(link.dataset.time, 10)]));
 function navigate(delta) {
   const target = delta === 1 ? next : previous;
   if (target) {
@@ -260,13 +261,6 @@ function openOutline() {
     item?.focus({ preventScroll: true });
     if (item) rail.scrollTop = item.offsetTop - 50;
   } else $("jump-button").click();
-}
-for (const link of document.querySelectorAll("#reader-outline h2 a")) {
-  const minutes = times.get(decodeURIComponent(link.hash.slice(1)));
-  if (minutes) {
-    link.dataset.time = minutes + " min";
-    link.setAttribute("aria-label", link.textContent + ", " + minutes + " minutes");
-  }
 }
 
 export function trackReading(place, atEnd) {

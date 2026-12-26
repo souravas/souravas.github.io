@@ -1,9 +1,13 @@
 // Shared HTML is expanded before Vite discovers assets and hashes inline code.
 export const ICON_VERSION = 4
+
+export const escapeHtml = text =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
 export const settingsDialog = '<dialog class="settings-sheet" id="settings" aria-labelledby="settings-title"></dialog>'
 // What the opener pages say when the browser blocks their tabs (shared/openers/opener.js).
 const blockedTabs = `<p>The browser blocked the new tabs. Allow pop-ups for souravas.com in its site settings and this page opens them all as it loads. Until then, each click opens one more.</p>
-      <button class="retry" id="retry" type="button">Open the rest</button>`
+      <button class="tool primary" id="retry" type="button">Open the rest</button>`
 const beacon = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40e800aeadd0416d922cd4df15f80f38"}'></script><!-- End Cloudflare Web Analytics -->`
 
 export function icons(portfolio = false) {

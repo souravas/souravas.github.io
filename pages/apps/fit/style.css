@@ -25,23 +25,11 @@ h2 {
   margin-bottom: 0.75rem;
 }
 
-.clear-checklist {
-  min-height: 2.75rem;
-  padding: 0.375rem 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--body);
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
 #undo {
   margin-left: auto;
 }
 
-.clear-checklist:disabled {
+#clear:disabled {
   opacity: .55;
 }
 
@@ -241,7 +229,6 @@ h2 {
   margin-top: 0.5rem;
 }
 
-.clear-checklist:focus-visible,
 .checklist input:focus-visible,
 .references summary:focus-visible,
 .video:focus-visible {
@@ -250,13 +237,11 @@ h2 {
 }
 
 @media (hover: hover) {
-  .clear-checklist:hover,
   .checklist label:hover,
   .warmup-link:hover {
     background: var(--hover);
   }
 
-  .clear-checklist:hover,
   .references summary:hover,
   .video:hover {
     color: var(--text);

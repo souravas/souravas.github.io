@@ -8,23 +8,19 @@
 main {
   width: min(var(--frame), 100% - var(--side) - var(--side-end));
   margin-inline: auto;
+  padding-bottom: max(4rem, env(safe-area-inset-bottom));
 }
 
 .stats,
 .section-head,
 .filters,
-.search,
-[data-status] {
+.search {
   display: flex;
   align-items: center;
 }
 
 main [hidden] {
   display: none;
-}
-
-main {
-  padding-bottom: max(4rem, env(safe-area-inset-bottom));
 }
 
 main :is(button, select, input) {
@@ -130,7 +126,7 @@ main section {
 
 .section-head {
   gap: .75rem;
-  min-height: 2.2rem;
+  min-height: calc(var(--control) + 6px);
   margin-top: 9px;
   flex-wrap: wrap;
 }
@@ -146,6 +142,7 @@ main h2 {
   display: block;
   position: relative;
   aspect-ratio: 2 / 3;
+  padding: 13cqw 7cqw 0 11cqw;
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -196,10 +193,6 @@ main h2 {
 .tiles {
   --paper: #f8c653;
   --ink: #181d29;
-}
-
-.cover {
-  padding: 13cqw 7cqw 0 11cqw;
 }
 
 .cover strong {
@@ -296,8 +289,10 @@ main h2 {
   flex-wrap: wrap;
 }
 
+/* As wide as their words, so the longest never spills on a phone. */
 .filters div button {
-  flex: 1;
+  flex: auto;
+  padding-inline: .5rem;
 }
 
 .filters :is(strong, label) {
@@ -548,6 +543,11 @@ progress {
   font-size: 1.12rem;
 }
 
+/* The height of a card with a one-line title, until main.js adds them. */
+.reading-list:empty {
+  min-height: 97px;
+}
+
 main .reading-list {
   display: flex;
   gap: 12px;
@@ -596,6 +596,13 @@ main .reading-list {
   display: flex;
   align-items: center;
   gap: .7rem;
+}
+
+/* The search box and Filters come with the script. */
+@media (scripting: enabled) {
+  .library-top {
+    min-height: 44px;
+  }
 }
 
 .library-top .search {

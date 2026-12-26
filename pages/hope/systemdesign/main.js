@@ -15,7 +15,6 @@ for (const view of document.querySelectorAll(".diagram-view")) {
   diagramObserver.observe(view);
 }
 
-
 const modal = document.createElement("dialog");
 modal.className = "diagram-modal";
 modal.setAttribute("aria-label","Diagram viewer");
@@ -71,12 +70,8 @@ canvas.onpointerdown = e => {
   canvas.onpointermove = event => canvas.scrollBy(-event.movementX, -event.movementY);
 };
 canvas.onlostpointercapture = () => { canvas.onpointermove = null; };
-for (const view of document.querySelectorAll("figure .diagram-view")) {
-  const button = document.createElement("button");
-  button.className = "tool expand";
-  button.textContent = "Expand diagram ↗";
-  button.setAttribute("aria-haspopup", "dialog");
-  view.previousElementSibling.before(button);
+for (const button of document.querySelectorAll(".expand")) {
+  const view = button.parentElement.querySelector(".diagram-view");
   button.onclick = () => {
     source = view;
     const svg = view.querySelector("svg");
@@ -88,7 +83,4 @@ for (const view of document.querySelectorAll("figure .diagram-view")) {
     canvas.focus();
     fit();
   };
-}
-for (const paragraph of document.querySelectorAll(".sec p")) {
-  if (/^(example|scenario|walkthrough|for example)\b/i.test(paragraph.textContent.trim())) paragraph.classList.add("example");
 }

@@ -8,7 +8,8 @@
    ============================================================ */
 
 import { createHash } from 'node:crypto'
-import { escapeHtml, splitRow } from '../../../shared/reader/markdown.js'
+import { escapeHtml } from '../../../shared/components/page-html.js'
+import { splitRow } from '../../../shared/reader/markdown.js'
 
 // "## Lesson 12 — Numbers 1 to 100" is a lesson; its id is lesson-12.
 const LESSON_HEADING = /^Lesson (\d+) — (.+)$/

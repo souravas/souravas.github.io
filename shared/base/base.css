@@ -191,6 +191,21 @@ h1 {
   display: none;
 }
 
+/* The one a page is for. */
+.tool.primary:enabled {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.tool.primary:enabled:hover {
+  filter: brightness(0.93);
+}
+
+.tool.primary:disabled {
+  opacity: 0.65;
+}
+
 :where(button, summary, select) {
   cursor: pointer;
 }

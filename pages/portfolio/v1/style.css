@@ -162,6 +162,11 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.015em; }
   text-wrap: balance;
 }
 .display .line { display: block; }
+/* Below this the first line no longer fits, and would leave "engineer" on
+   a line of its own: run the lines together instead. */
+@media (max-width: 410px) {
+  .display .line { display: inline; }
+}
 /* The accent words: italic in the accent's one colour. The headline has
    the page's only ones. */
 .display em {

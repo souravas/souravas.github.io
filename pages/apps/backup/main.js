@@ -1,4 +1,5 @@
 import '../../../shared/appearance/theme-dialog.js'
+import { localDate } from '../../../shared/components/dates.js'
 import { registerOffline } from '../../../shared/components/offline.js'
 import { collect, groups, parseBackup, restore, serialize } from './data.js'
 
@@ -116,7 +117,7 @@ save.onclick = () => {
     const blob = new Blob([serialize(data)], { type: 'application/json' })
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = 'souravas-backup-' + new Date().toISOString().slice(0, 10) + '.json'
+    link.download = 'souravas-backup-' + localDate() + '.json'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
     status.textContent = 'Backup created. Check your downloads.'

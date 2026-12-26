@@ -92,8 +92,6 @@
   display: block;
   width: 100%;
   accent-color: var(--accent);
-  margin: 12px 0;
-  height: 10px;
 }
 
 /* The chart keeps its height while the games load, so nothing moves. */
@@ -359,6 +357,11 @@
 }
 
 /* ---------- Goal meter, game slider and periods ---------- */
+#goal-meter {
+  height: 10px;
+  margin: 12px 0;
+}
+
 #inspect {
   height: 24px;
   margin: 4px 0;
@@ -452,8 +455,6 @@
 
 #retry {
   margin-top: 12px;
-  background: var(--accent);
-  color: var(--bg);
 }
 
 @media (pointer: coarse) {

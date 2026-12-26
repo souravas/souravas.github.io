@@ -8,8 +8,7 @@
    italics and links.
    ============================================================ */
 
-export const escapeHtml = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+import { escapeHtml } from '../components/page-html.js'
 
 // Running text: the page's names, and a bound that stays in one piece, as
 // in a narrow table's "≤ 1,000".
@@ -449,12 +448,16 @@ function renderDoc(doc, ctx) {
   return { html: html.join('\n'), groups }
 }
 
-// The bar's Sections sheet, and on wide screens the rail beside the page.
+// The bar's Sections sheet, and on wide screens the rail beside the page. A
+// chapter with a reading time shows it under its name.
 function renderSections(docs) {
   return docs.map(({ doc, groups }) => {
     const items = groups.map(({ id, title }) => `<li><a href="#${id}">${escapeHtml(title)}</a></li>`).join('')
     const list = items && `<ol>${items}</ol>`
-    return `<section${doc.part ? ' class="part"' : ''}><h2><a href="#${doc.id}">${escapeHtml(doc.name)}</a></h2>${list}</section>`
+    const time = doc.minutes
+      ? ` data-time="${doc.minutes} min" aria-label="${escapeHtml(doc.name)}, ${doc.minutes} ${doc.minutes === 1 ? 'minute' : 'minutes'}"`
+      : ''
+    return `<section${doc.part ? ' class="part"' : ''}><h2><a href="#${doc.id}"${time}>${escapeHtml(doc.name)}</a></h2>${list}</section>`
   }).join('\n')
 }
 
@@ -472,12 +475,12 @@ const textOf = (block) => {
 const wordsIn = (blocks) =>
   blocks.reduce((sum, block) => sum + stripInline(textOf(block)).split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length, 0)
 
-const minutes = (words) => `${Math.max(1, Math.round(words / WORDS_A_MINUTE))} min`
+const minutes = (words) => Math.max(1, Math.round(words / WORDS_A_MINUTE))
 
 // "25 min", or from an hour up, to the nearest half: "3½ hours".
 function readingTime(words) {
   const halves = Math.round(words / WORDS_A_MINUTE / 30)
-  if (halves < 2) return { time: minutes(words), minutes: Math.max(1, Math.round(words / WORDS_A_MINUTE)) }
+  if (halves < 2) return { time: `${minutes(words)} min`, minutes: minutes(words) }
   const time = `${Math.floor(halves / 2)}${halves % 2 ? '½' : ''} ${halves === 2 ? 'hour' : 'hours'}`
   return { time, minutes: halves * 30 }
 }
@@ -530,10 +533,13 @@ export function renderNotebook(source, { file, warn = () => {}, renderDiagram })
     if (!docs.length) throw new Error(`${file}: the note must begin with a module heading`)
     docs.at(-1).blocks.push(block)
   }
-  docs.forEach((doc, i) => { doc.part = isPart(doc, docs[i + 1]) })
+  docs.forEach((doc, i) => {
+    doc.part = isPart(doc, docs[i + 1])
+    if (!doc.part) doc.minutes = minutes(wordsIn(doc.blocks))
+  })
   const page = renderReferences(docs, { warn, rename: (s) => s, renderDiagram })
-  const items = docs.map(({ id, name, part, blocks }) => part
-    ? `<li class="part"><a href="#${id}">${escapeHtml(name)}</a></li>`
-    : `<li><a href="#${id}">${escapeHtml(name)} <span class="minutes">${minutes(wordsIn(blocks))}</span></a></li>`)
+  const items = docs.map((doc) => doc.part
+    ? `<li class="part"><a href="#${doc.id}">${escapeHtml(doc.name)}</a></li>`
+    : `<li><a href="#${doc.id}">${escapeHtml(doc.name)} <span class="minutes">${doc.minutes} min</span></a></li>`)
   return { ...page, contents: `<ul class="toc">${items.join('')}</ul>` }
 }

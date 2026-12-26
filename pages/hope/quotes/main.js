@@ -1,4 +1,3 @@
-import { registerOffline } from "../../../shared/components/offline.js";
 // /quotes: the controls around the day's quote, which today.js (inlined
 // in the page by the quotes-note plugin) has already put on the stage,
 // and which hands over the collection and its helpers as self.quotes.
@@ -13,6 +12,7 @@ import { registerOffline } from "../../../shared/components/offline.js";
 // the next visit. A day's quote still on screen at midnight gives way to
 // the next day's. The searchable directory below has its own selection.
 import "../../../shared/appearance/theme-dialog.js";
+import { registerOffline } from "../../../shared/components/offline.js";
 import { directory, createSearch } from "./browse.js";
 
 const { sections, quotes, dayOf, pool, ofDay, paint } = self.quotes;

@@ -515,31 +515,19 @@ pre:focus-visible {
   }
 }
 
-/* Where a pointer can hover, a block offers its text. */
+/* Each block offers its text. */
 .copy {
-  top: 6px;
-  right: 6px;
-  padding: 0 8px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: opacity 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  position: static;
-  height: 100%;
   min-width: 60px;
-  opacity: 1;
+  height: 100%;
+  padding: 0 8px;
   border: none;
+  border-radius: var(--radius);
   background: none;
-  font: 550 14px var(--font-sans);
   color: var(--accent);
-}
-
-.code:hover .copy,
-.copy:focus-visible {
-  opacity: 1;
+  font: 550 14px var(--font-sans);
 }
 
 .copy:hover {
-  border-color: var(--edge);
   color: var(--text);
 }
 
@@ -671,7 +659,6 @@ pre:focus-visible {
   flex: 1;
   min-width: 0;
   color: var(--body);
-  padding: 7px 10px;
 }
 
 .jump[data-fold] .part a {
@@ -999,7 +986,6 @@ mark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy,
   .find-head {
     transition: none;
   }
@@ -1244,6 +1230,7 @@ mark {
   }
 
   .quiet-reading #focus-reading {
+    color: var(--accent);
     font-size: 14px;
   }
 

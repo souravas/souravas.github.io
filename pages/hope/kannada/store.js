@@ -13,6 +13,7 @@
    in lesson order, and the review lets NEW_PER_DAY of them in a day,
    so a long lesson trickles in rather than landing all at once. */
 
+import { dayNumber } from "../../../shared/components/dates.js";
 import { clean, fresh, INTERVALS } from "./progress.js";
 import { LAST_LESSON } from "./lessons.js";
 
@@ -76,11 +77,7 @@ addEventListener("storage", (e) => {
   for (const listener of listeners) listener();
 });
 
-// Today as a day number, by the local clock, so a day turns at midnight.
-export function today() {
-  const now = new Date();
-  return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
-}
+export const today = () => dayNumber();
 
 // How many waiting cards the review may still let in today.
 function allowance(day) {

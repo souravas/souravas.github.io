@@ -20,6 +20,4 @@ legend { padding: 0 0 .4rem; }
 #categories strong { font-weight: 560; color: var(--text); }
 #categories small { display: block; margin-top: .125rem; color: var(--muted); font-size: .875rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 1rem; }
-.primary:enabled { color: var(--bg); background: var(--accent); border-color: var(--accent); }
-.primary:disabled { cursor: default; opacity: .65; }
 #status:not(:empty) { margin-top: 1rem; color: var(--accent); }

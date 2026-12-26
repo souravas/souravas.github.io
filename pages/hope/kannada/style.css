@@ -898,7 +898,6 @@ body:has(.deck[open]) {
   color: var(--muted);
   font: 500 13px/20px var(--font-sans);
   white-space: nowrap;
-  font-size: 13px;
 }
 
 .deck-progress {
@@ -958,12 +957,15 @@ body:has(.deck[open]) {
   margin: 12px 0;
 }
 
-.deck .deck-prompt.kn,
-.deck .deck-answer.kn {
+.deck :is(.deck-prompt, .deck-answer).kn {
   font-size: 21px;
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.4;
+}
+
+.deck .deck-prompt.kn {
+  font-size: clamp(22px, 5vw, 27px);
 }
 
 .deck-hint {
@@ -1302,15 +1304,10 @@ body:has(.deck[open]) {
     min-height: max(44px, calc(44px / var(--text-size)));
   }
 
-  #start-go {
+  #start-go,
+  #next-step {
     background: var(--accent);
     color: var(--bg);
-  }
-
-  #start-go {
-    font: 550 15px var(--font-sans);
-    text-transform: none;
-    letter-spacing: 0;
   }
 
   @media (max-width: 359px) {
@@ -1360,16 +1357,8 @@ body:has(.deck[open]) {
     font: 550 15px var(--font-sans);
   }
 
-  .step-summary .action {
-    min-height: 44px;
-    font: 580 15px var(--font-sans);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
   #next-step {
-    background: var(--accent);
-    color: var(--bg);
+    font: 580 15px var(--font-sans);
     white-space: normal;
   }
 
@@ -1449,10 +1438,6 @@ body:has(.deck[open]) {
   /* ---------- Callouts and tables ---------- */
   .callout-example {
     border-left: 3px solid var(--edge);
-  }
-
-  .deck .deck-prompt.kn {
-    font-size: clamp(22px, 5vw, 27px);
   }
 
   .deck-option:is(.is-right, .is-wrong) {

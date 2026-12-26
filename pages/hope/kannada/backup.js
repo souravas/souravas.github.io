@@ -5,9 +5,8 @@
    reads one back in place of what this browser has, after saying what
    would replace what. The page then loads again from it. */
 
+import { localDate } from "../../../shared/components/dates.js";
 import { LAST_LESSON, progress, readSnapshot, resetProgress, restore, snapshot, summary } from "./store.js";
-
-const pad = (n) => String(n).padStart(2, "0");
 
 // "Lesson 23, 412 cards in review"
 function describe(p) {
@@ -26,11 +25,10 @@ export function initBackup() {
   note.hidden = false;
 
   save.addEventListener("click", () => {
-    const now = new Date();
     const url = URL.createObjectURL(new Blob([snapshot()], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `spoken-kannada-progress-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.json`;
+    a.download = `spoken-kannada-progress-${localDate()}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     status.textContent = "Saved to your downloads.";

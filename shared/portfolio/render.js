@@ -8,11 +8,9 @@
 // fills each one with renderPortfolio(): the blocks below, plus the ones
 // the design's own renderer adds (designs.js lists them).
 
-import { icons } from '../components/page-html.js'
 import { readFileSync } from 'node:fs'
+import { escapeHtml, icons } from '../components/page-html.js'
 import { resume } from './resume.js'
-
-export const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
 // Résumé text to HTML: **bold**, *italic*, and [outcome] as a metric with
 // the design's class for it. An outcome is set in one unbroken span with
@@ -31,13 +29,13 @@ const month = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)
 export const jobDates = (job) => `${month(job.start)} — ${job.end ? month(job.end) : 'Present'}`
 
 // The current role, as the About section and the heroes give it.
-export const currentRole = (r = resume) => `${r.jobs[0].role} · ${r.jobs[0].org}`
+const currentRole = (r = resume) => `${r.jobs[0].role} · ${r.jobs[0].org}`
 
 // The About section's facts, the current role first.
 export const facts = (r = resume) => [['role', currentRole(r)], ...r.facts]
 
 // Where Sourav works from: "India · Remote / Hybrid / On-site".
-export const whereabouts = (r = resume) => `${r.location} · ${r.workModes}`
+const whereabouts = (r = resume) => `${r.location} · ${r.workModes}`
 
 // The opening of a link that leaves the site.
 export const external = (url) => `href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"`
@@ -94,7 +92,7 @@ export function head({ r = resume, origin } = {}) {
 // The structured data (schema.org JSON-LD): the person, the site, and this
 // design's page. __BUILD_DATE__ and __YEARS__ are filled by build-stamps,
 // which runs after this.
-export function jsonLd(url, { r = resume, origin } = {}) {
+function jsonLd(url, { r = resume, origin } = {}) {
   const org = (job) => ({ '@type': 'Organization', name: job.org, url: job.url })
   const [current] = r.jobs
   const person = {
@@ -250,7 +248,8 @@ export function renderPortfolio(design, { designs, origin, r = resume }) {
     title: escapeHtml(r.title),
     current: escapeHtml(currentRole(r)),
     location: escapeHtml(r.location),
-    'work-modes': escapeHtml(r.workModes),
+    // A word joiner keeps "On-site" from breaking at its hyphen.
+    'work-modes': escapeHtml(r.workModes).replaceAll('-', '-\u2060'),
     whereabouts: escapeHtml(whereabouts(r)),
     companies: String(companies),
     'companies-00': String(companies).padStart(2, '0'),

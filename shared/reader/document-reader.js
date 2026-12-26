@@ -5,7 +5,7 @@ import { initSearch } from "./document-search.js";
 
 /* ---------- How long the page is ----------
    A section off screen is skipped (content-visibility: auto in document-reader.css),
-   and takes the height it is given until it has been laid out. code/render.js
+   and takes the height it is given until it has been laid out. markdown.js
    estimates each, in the 840px column (data-h) and on a 375px phone
    (data-h-narrow), so the scrollbar is about right from the start. A width
    in between takes a height in between: lines of text go as one over the

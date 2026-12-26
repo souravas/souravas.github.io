@@ -16,7 +16,7 @@
 // collection) goes to `warn`, which fails the build, so a slip in the
 // note never reaches the page as a broken quote.
 
-import { escapeHtml } from '../../../shared/reader/markdown.js'
+import { escapeHtml } from '../../../shared/components/page-html.js'
 
 // Two quotes are the same if their words are, whatever the case and
 // punctuation.

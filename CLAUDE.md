@@ -53,6 +53,8 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 - Edit résumé facts, dates and contacts only in [resume.js](shared/portfolio/resume.js). Use build tokens such as `__YEARS__` for experience counts. All designs use `/` as their canonical URL and `og:url`. Only `/` appears in the sitemap.
 - Personal pages use `noindex`. [Response headers](public/_headers) cover System Design downloads and Kannada cards and audio. Keep shared colours, typography, navigation and buttons in [base.css](shared/base/base.css). Use Inter Tight for labels at 13px or larger, Instrument Serif for titles and JetBrains Mono for code, Kannada pronunciation and typed addresses.
 - The breadcrumb and Settings row spans `--frame` (70rem). Use `--frame` for wide content and `--column` (46rem) for narrow content. Kannada uses 840px. Keep the stable scrollbar gutter so pages line up.
+- Scripts run after the first paint. Give whatever they add its room in the HTML or CSS, or hold it with a small inline script as [the library](pages/hope/books/CLAUDE.md) does. `check:browser` delays the scripts and fails on a layout shift.
+- Reuse [dates.js](shared/components/dates.js) for local days, `escapeHtml` from [page-html.js](shared/components/page-html.js) in build-time renderers and `.tool.primary` from base.css for a page's main button.
 - Offline pages use [registerOffline](shared/components/offline.js) to register [sw.js](public/sw.js) in production with a separate scope per route. Start serves cached HTML and refreshes in the background, so changes appear on the second open. Other registrations try the network first and fall back on failure or after three seconds.
 
 ## Adding a page

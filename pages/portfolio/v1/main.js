@@ -1,4 +1,3 @@
-import "./style.css";
 import { colophon, countUp, mobileNav, scrollState } from "../../../shared/portfolio/page.js";
 
 // The theme switch, footer, contact form and the rest every design has

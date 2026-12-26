@@ -11,7 +11,7 @@
 /* ---------- Tokens ----------
    A key's face, its edge, the lip along its bottom that makes it
    read as a key, and its face under the pointer. --legend is the
-   grey of the short codes printed on the keys (4.8:1 on the face).
+   grey of the tab counts printed on the keys (4.8:1 on the face).
    The rest is the layout's (see it below): --key is a key's
    height, the gaps are between keys, between the groups of a row
    and between the rows, --cols is how many columns of keys the
@@ -23,6 +23,7 @@
   --face-lip: #171717;
   --icon: #8a8a8a;
   --legend: #7d7d7d;
+  --heading-height: 40px;
   --key: 84px;
   --key-gap: 8px;
   --group-gap: 16px;
@@ -301,7 +302,9 @@ svg {
   min-width: 0;
 }
 
+/* The height of the button prompt.js adds, so the keys stay put. */
 .group h2 {
+  min-height: var(--heading-height);
   margin: 0;
   padding: 0 2px;
   color: var(--heading);
@@ -315,7 +318,7 @@ svg {
 }
 
 .group h2 button {
-  min-height: var(--heading-height, 40px);
+  min-height: var(--heading-height);
   margin-left: auto;
   padding: 0 12px;
   border: 1px solid var(--rule);
@@ -434,9 +437,7 @@ svg {
 .links a[data-tabs]::after {
   position: absolute;
   top: max(7px, calc(var(--key) * 0.07));
-  color: var(--legend);
   font-family: var(--font-mono);
-  font-size: clamp(10px, calc(var(--key) * 0.095), 13px);
   line-height: 1;
 }
 
@@ -452,6 +453,8 @@ svg {
   content: '×' attr(data-tabs);
   content: '×' attr(data-tabs) / '';
   right: max(8px, calc(var(--key) * 0.08));
+  color: var(--legend);
+  font-size: clamp(10px, calc(var(--key) * 0.095), 13px);
 }
 
 @media (hover: hover) {
