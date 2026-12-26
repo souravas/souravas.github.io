@@ -44,7 +44,7 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Check JavaScript formatting
+      - name: Check JavaScript and CSS formatting
         run: npm run check:format
 
       - name: Test

@@ -12,8 +12,8 @@
     "check:build": "node checks/budgets.js",
     "check:browser": "node checks/browser.js",
     "check:live": "node checks/live.js",
-    "format": "prettier --write \"**/*.js\"",
-    "check:format": "prettier --check \"**/*.js\""
+    "format": "prettier --write \"**/*.{js,css}\"",
+    "check:format": "prettier --check \"**/*.{js,css}\""
   },
   "devDependencies": {
     "axe-core": "4.14.1",
