@@ -510,6 +510,10 @@
 >
 > *Horace*
 
+> Come, my friends, 'tis not too late to seek a newer world.
+>
+> *Alfred, Lord Tennyson, Ulysses*
+
 # On Perseverance
 
 > Until death, all defeat is psychological.
@@ -1108,6 +1112,10 @@
 >
 > *Chinese proverb*
 
+> It is a capital mistake to theorize before one has data.
+>
+> *Sherlock Holmes, A Scandal in Bohemia*
+
 # On Fear and Courage
 
 > Courage is not the absence of fear, but the triumph over it.
@@ -1201,6 +1209,10 @@
 > Only when we are no longer afraid do we begin to live.
 >
 > *Dorothy Thompson*
+
+> Our doubts are traitors and make us lose the good we oft might win by fearing to attempt.
+>
+> *William Shakespeare, Measure for Measure*
 
 # On Failure
 
@@ -1411,6 +1423,10 @@
 > Growth is painful. Change is painful. But nothing is as painful as staying stuck somewhere you don't belong.
 >
 > *Attributed to Mandy Hale*
+
+> Just keep going. No feeling is final.
+>
+> *Rainer Maria Rilke, Go to the Limits of Your Longing*
 
 # On Money
 
@@ -1731,6 +1747,10 @@
 > Associate with people who are likely to improve you.
 >
 > *Seneca*
+
+> If I can stop one heart from breaking, I shall not live in vain.
+>
+> *Emily Dickinson*
 
 # On Character
 
@@ -2220,6 +2240,42 @@
 >
 > *Ray Bradbury, Fahrenheit 451*
 
+> I'm not afraid of storms, for I'm learning how to sail my ship.
+>
+> *Louisa May Alcott, Little Women*
+
+> There are years that ask questions and years that answer.
+>
+> *Zora Neale Hurston, Their Eyes Were Watching God*
+
+> My courage always rises at every attempt to intimidate me.
+>
+> *Jane Austen, Pride and Prejudice*
+
+> The world is full of obvious things which nobody by any chance ever observes.
+>
+> *Sherlock Holmes, The Hound of the Baskervilles*
+
+> What do we live for, if it is not to make life less difficult to each other?
+>
+> *George Eliot, Middlemarch*
+
+> It's no use going back to yesterday, because I was a different person then.
+>
+> *Lewis Carroll, Alice's Adventures in Wonderland*
+
+> It is not down in any map; true places never are.
+>
+> *Herman Melville, Moby-Dick*
+
+> All human wisdom is summed up in these two words, "Wait and hope."
+>
+> *Alexandre Dumas, The Count of Monte Cristo*
+
+> Marilla, isn't it nice to think that tomorrow is a new day with no mistakes in it yet?
+>
+> *Anne Shirley, Anne of Green Gables*
+
 # From Movies and Shows
 
 > Why do we fall? So we can learn to pick ourselves up.
@@ -2353,6 +2409,216 @@
 > Tomorrow the sun will rise. Who knows what the tide could bring?
 >
 > *Chuck Noland, Cast Away*
+
+> It is possible to commit no mistakes and still lose. That is not a weakness. That is life.
+>
+> *Jean-Luc Picard, Star Trek: The Next Generation*
+
+> All the pieces matter.
+>
+> *Lester Freamon, The Wire*
+
+> I burn my life to make a sunrise that I know I'll never see.
+>
+> *Luthen Rael, Andor*
+
+> We're all stories in the end. Just make it a good one, eh?
+>
+> *The Eleventh Doctor, Doctor Who*
+
+> Never forget what you are. The rest of the world will not. Wear it like armor and it can never be used to hurt you.
+>
+> *Tyrion Lannister, Game of Thrones*
+
+> What is happiness? It's a moment before you need more happiness.
+>
+> *Don Draper, Mad Men*
+
+> No more half measures, Walter.
+>
+> *Mike Ehrmantraut, Breaking Bad*
+
+> What we know is a drop. What we don't know is an ocean.
+>
+> *Dark*
+
+> If we can't live together, we're gonna die alone.
+>
+> *Jack Shephard, Lost*
+
+> You can't take a picture of this. It's already gone.
+>
+> *Nate Fisher, Six Feet Under*
+
+> What is grief, if not love persevering?
+>
+> *Vision, WandaVision*
+
+> Be a goldfish.
+>
+> *Ted Lasso*
+
+> It gets easier. Every day it gets a little easier. But you gotta do it every day. That's the hard part.
+>
+> *Jogging Baboon, BoJack Horseman*
+
+> Dude, sucking at something is the first step towards being sort of good at something.
+>
+> *Jake the Dog, Adventure Time*
+
+> Pride is not the opposite of shame, but its source.
+>
+> *Uncle Iroh, Avatar: The Last Airbender*
+
+> You are who you choose to be.
+>
+> *Hogarth Hughes, The Iron Giant*
+
+> I never saved anything for the swim back.
+>
+> *Vincent Freeman, Gattaca*
+
+> It's supposed to be hard. If it wasn't hard, everyone would do it. The hard is what makes it great.
+>
+> *Jimmy Dugan, A League of Their Own*
+
+> We accept the love we think we deserve.
+>
+> *Mr. Anderson, The Perks of Being a Wallflower*
+
+> To see the world, things dangerous to come to, to see behind walls, draw closer, to find each other, and to feel.
+>
+> *Life magazine motto, The Secret Life of Walter Mitty*
+
+> Babumoshai, zindagi badi honi chahiye, lambi nahin.
+>
+> *Anand Sehgal, Anand*
+
+> Picture abhi baaki hai, mere dost.
+>
+> *Om Kapoor, Om Shanti Om*
+
+# From Comedy Shows
+
+> You need to find your reason for living. You gotta find your big, gigantic drum kit.
+>
+> *Nick Andopolis, Freaks and Geeks*
+
+> I don't really like jokes. I don't think they're funny.
+>
+> *Bill Haverchuck, Freaks and Geeks*
+
+> All my new friends think I'm some goody-two-shoes and all my old friends think I'm throwing my life away.
+>
+> *Lindsay Weir, Freaks and Geeks*
+
+> The dance is tomorrow. She's a cheerleader. You've seen Star Wars 27 times. You do the math.
+>
+> *Neal Schweiber, Freaks and Geeks*
+
+> I hate astrology. What, everybody born in the same month is gonna have the same life?
+>
+> *Daniel Desario, Freaks and Geeks*
+
+> When it's your house, you can wear a tuxedo to breakfast.
+>
+> *Harold Weir, Freaks and Geeks*
+
+> "Dad, are any of your friends alive?" "The smart ones."
+>
+> *Sam and Harold Weir, Freaks and Geeks*
+
+> Welcome to the real world! It sucks. You're gonna love it!
+>
+> *Monica Geller, Friends*
+
+> I'm not great at the advice. Can I interest you in a sarcastic comment?
+>
+> *Chandler Bing, Friends*
+
+> Oh, I wish I could, but I don't want to.
+>
+> *Phoebe Buffay, Friends*
+
+> It's like a cow's opinion. It just doesn't matter. It's moo.
+>
+> *Joey Tribbiani, Friends*
+
+> I grew up with Monica! If you didn't eat fast, you didn't eat!
+>
+> *Ross Geller, Friends*
+
+> No uterus, no opinion.
+>
+> *Rachel Green, Friends*
+
+> Whatever you do in this life, it's not legendary unless your friends are there to see it.
+>
+> *Barney Stinson, How I Met Your Mother*
+
+> "If you have chemistry, you only need one other thing." "What's that?" "Timing. But timing's a bitch."
+>
+> *Robin Scherbatsky and Ted Mosby, How I Met Your Mother*
+
+> You can't just skip ahead to where you think your life should be.
+>
+> *Lily Aldrin, How I Met Your Mother*
+
+> Why can't two guys who are friends go to brunch?
+>
+> *Marshall Eriksen, How I Met Your Mother*
+
+> Nothing good happens after 2 a.m.
+>
+> *Ted Mosby quoting his mother, How I Met Your Mother*
+
+> Love is the best thing we do.
+>
+> *Ted Mosby, How I Met Your Mother*
+
+> I wish there was a way to know you're in the good old days before you've actually left them.
+>
+> *Andy Bernard, The Office*
+
+> There's a lot of beauty in ordinary things. Isn't that kind of the point?
+>
+> *Pam Beesly, The Office*
+
+> Never half-ass two things. Whole-ass one thing.
+>
+> *Ron Swanson, Parks and Recreation*
+
+> Every time someone steps up and says who they are, the world becomes a better, more interesting place.
+>
+> *Raymond Holt, Brooklyn Nine-Nine*
+
+> I need help reacting to something.
+>
+> *Abed Nadir, Community*
+
+> When life gives you lemonade, make lemons. Life will be all like, "Whaaaat?"
+>
+> *Phil Dunphy, Modern Family*
+
+> I'm not convinced I know how to read. I've just memorized a lot of words.
+>
+> *Nick Miller, New Girl*
+
+> Just remember, it's not a lie if you believe it.
+>
+> *George Costanza, Seinfeld*
+
+> I like the wine and not the label.
+>
+> *David Rose, Schitt's Creek*
+
+> People improve when they get external love and support.
+>
+> *Michael, The Good Place*
+
+> The wave was just a different way for the water to be for a little while.
+>
+> *Chidi Anagonye, The Good Place*
 
 # From Dwight Schrute
 
@@ -2652,6 +2918,102 @@
 >
 > *Spike Spiegel, Cowboy Bebop*
 
+> Talent is something you make bloom. Instinct is something you polish!
+>
+> *Toru Oikawa, Haikyu!!*
+
+> If you give up, that's when the game is over.
+>
+> *Coach Anzai, Slam Dunk*
+
+> If you can only do one thing, hone it to perfection.
+>
+> *Jigoro Kuwajima, Demon Slayer*
+
+> Believe in the me that believes in you!
+>
+> *Kamina, Gurren Lagann*
+
+> It's not about winning or losing! It's about me taking you on right here, right now!
+>
+> *Mumen Rider, One Punch Man*
+
+> You, too, can become a hero.
+>
+> *All Might, My Hero Academia*
+
+> I want to live!
+>
+> *Nico Robin, One Piece*
+
+> A man dies when people forget him.
+>
+> *Dr. Hiriluk, One Piece*
+
+> I knew human lives were short, but... Why didn't I try to get to know him better?
+>
+> *Frieren, Frieren: Beyond Journey's End*
+
+> A place where someone thinks of you, that's where home is.
+>
+> *Jiraiya, Naruto Shippuden*
+
+> It's a terrible day for rain.
+>
+> *Roy Mustang, Fullmetal Alchemist: Brotherhood*
+
+> This world is cruel, but it's also very beautiful.
+>
+> *Mikasa Ackerman, Attack on Titan*
+
+> If the king doesn't move, then his subjects won't follow.
+>
+> *Lelouch, Code Geass*
+
+> When things go south, it's okay to run away!
+>
+> *Reigen Arataka, Mob Psycho 100*
+
+> Work hard, study well, and eat and sleep plenty.
+>
+> *Master Roshi, Dragon Ball Super*
+
+> Fun things are fun.
+>
+> *Yui Hirasawa, K-On!*
+
+> Take long walks. Look at the scenery. Doze off at noon. Don't even think about flying. And then pretty soon, you'll be flying again.
+>
+> *Ursula, Kiki's Delivery Service*
+
+> To see with eyes unclouded by hate.
+>
+> *Ashitaka, Princess Mononoke*
+
+> Once you've met someone, you never really forget them. It just takes a while for your memories to return.
+>
+> *Zeniba, Spirited Away*
+
+> I'm always searching for something, or someone.
+>
+> *Taki Tachibana, Your Name*
+
+> It is what you do with the gift of life that determines who you are.
+>
+> *Mewtwo, Pokémon: The First Movie*
+
+> Anywhere can be paradise as long as you have the will to live.
+>
+> *Yui Ikari, The End of Evangelion*
+
+> I'm not going there to die. I'm going to find out if I'm really alive.
+>
+> *Spike Spiegel, Cowboy Bebop*
+
+> As long as I'm here, you're invincible.
+>
+> *Tobio Kageyama, Haikyu!!*
+
 # From Scientists
 
 > If I have seen further it is by standing on the shoulders of giants.
@@ -2721,6 +3083,22 @@
 > The present is theirs; the future, for which I really worked, is mine.
 >
 > *Nikola Tesla*
+
+> We can only see a short distance ahead, but we can see plenty there that needs to be done.
+>
+> *Alan Turing, Computing Machinery and Intelligence*
+
+> Imagination is the Discovering Faculty, pre-eminently.
+>
+> *Ada Lovelace*
+
+> For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.
+>
+> *Richard Feynman, Challenger report*
+
+> We must know. We will know.
+>
+> *David Hilbert*
 
 # From Founders and Makers
 
@@ -2877,6 +3255,30 @@
 > The most dangerous phrase in the language is: we've always done it this way.
 >
 > *Grace Hopper*
+
+> Talk is cheap. Show me the code.
+>
+> *Linus Torvalds*
+
+> A language that doesn't affect the way you think about programming is not worth knowing.
+>
+> *Alan Perlis, Epigrams on Programming*
+
+> For each desired change, make the change easy (warning: this may be hard), then make the easy change.
+>
+> *Kent Beck*
+
+> A little copying is better than a little dependency.
+>
+> *Rob Pike, Go Proverbs*
+
+> Good programmers know what to write. Great ones know what to rewrite (and reuse).
+>
+> *Eric S. Raymond, The Cathedral and the Bazaar*
+
+> Now is better than never. Although never is often better than right now.
+>
+> *Tim Peters, The Zen of Python*
 
 # From Athletes and Fighters
 
@@ -3125,6 +3527,22 @@
 > Love your job, but never fall in love with your company.
 >
 > *N.R. Narayana Murthy*
+
+> The butterfly counts not months but moments, and has time enough.
+>
+> *Rabindranath Tagore, Fireflies*
+
+> Satisfaction lies in the effort, not in the attainment.
+>
+> *Mahatma Gandhi*
+
+> They alone live who live for others.
+>
+> *Swami Vivekananda*
+
+> If you shed tears when you miss the sun, you also miss the stars.
+>
+> *Rabindranath Tagore, Stray Birds*
 
 # Short and Sharp
 

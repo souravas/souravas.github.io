@@ -28,7 +28,14 @@ const groups = {
     'On Mortality',
   ],
   'Words & philosophy': ['The Stoics', 'Zen and the Tao', 'Latin', 'Words from Other Languages', 'Short and Sharp'],
-  'Books & screen': ['From Books', 'From Movies and Shows', 'From Anime', 'From Dwight Schrute', 'From Michael Scott'],
+  'Books & screen': [
+    'From Books',
+    'From Movies and Shows',
+    'From Comedy Shows',
+    'From Anime',
+    'From Dwight Schrute',
+    'From Michael Scott',
+  ],
   'People & places': [
     'From Scientists',
     'From Founders and Makers',
