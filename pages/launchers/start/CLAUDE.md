@@ -12,7 +12,7 @@
 
 ## Prompt and navigation
 
-Keep `.prompt`, `#q` and `#hint`. See [prompt.js](prompt.js) for ranking. Mirror ranked candidates, including hidden keys, in the listbox. During composition leave arrows, Enter and Escape to the input method. [launch.js](launch.js) validates addresses. Leave invalid input editable and ↓ available for Google.
+Keep `.prompt`, `#q` and `#hint`, which shows from 760px. See [prompt.js](prompt.js) for ranking. Mirror ranked candidates, including hidden keys, in the listbox. During composition leave arrows, Enter and Escape to the input method. [launch.js](launch.js) validates addresses. Leave invalid input editable and ↓ available for Google.
 
 The browser search engine URL is `https://souravas.com/start/?q=%s`. **Arbitrary addresses and multi-tab launches always wait for user activation.** Only known bookmarks, their searches and Google may automatically replace the page. Normal links use this tab.
 
@@ -24,6 +24,6 @@ Start keeps to the theme's one accent over its greys, unlike the other personal 
 
 ## Layout and offline
 
-Keep row counts and gap ratios aligned with `--key` in [style.css](style.css). Check stacked 3×4, side-by-side 6×2 (including landscape phones) and ultrawide 12×1. Check compact mode, two-line “YouTube Music”, the extra hint line below 760px and fit without scrolling from 760px. Test near 760px and the 4:1 breakpoint.
+Keep row counts and gap ratios aligned with `--key` in [style.css](style.css). Check stacked 3×4, side-by-side 6×2 (including landscape phones) and ultrawide 12×1. Check compact mode, two-line “YouTube Music” and fit without scrolling from 760px. Test near 760px and the 4:1 breakpoint.
 
 Black on plain keeps the original surfaces. The gear opens [Settings](../../../shared/appearance/CLAUDE.md). [Offline behaviour](../../../CLAUDE.md#shared-conventions) means a deploy appears on the second open. A 304 keeps cached fonts. Old `/start/vN` workers may need manual removal via browser site settings.
