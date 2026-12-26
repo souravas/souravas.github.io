@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "oxlint --deny-warnings .",
     "test": "node --test",
+    "check": "npm run lint && npm run check:format && npm test && npm run build && npm run check:build && npm run check:browser",
     "check:build": "node checks/budgets.js",
     "check:browser": "node checks/browser.js",
     "check:live": "node checks/live.js",

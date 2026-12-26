@@ -11,11 +11,12 @@ Use the Node major in [.nvmrc](.nvmrc). CI runs lint, formatting checks, tests a
 ```sh
 npm install
 npm run dev -- --open false       # localhost:5173
+npm run check                     # every check below in CI's order, with a fresh build
 npm run lint                      # Oxlint, warnings fail
 npm test                          # node --test, *.test.js beside the code
 npm run build                     # writes dist/
 npm run check:build               # asset budgets and book stylesheet reuse
-npm ci --prefix deploy --ignore-scripts
+npm ci --prefix deploy --ignore-scripts  # once, for check:browser
 npm run check:browser             # production build, local Wrangler and installed Chrome
 npm run check:format              # Prettier on every .js and .css file, npm run format fixes them
 npm run preview -- --open false   # localhost:4173, serves dist/
