@@ -14,3 +14,5 @@ Embed the [shared picker](../../../shared/appearance/CLAUDE.md). Focus takes the
 Fit without scrolling even with the daily tally. [style.css](style.css) subtracts all other heights from `100dvh` for the dial. Check 320×640, landscape phones, the 680px and 820px height breakpoints, laptop and ultrawide. Landscape phones hide the title and put controls beside the dial. Fullscreen falls back to in-page focus.
 
 Keep the [standalone manifest](../../../public/pomodoro.webmanifest), offline scope `/pomodoro` and countdown in the window title. Use the 192px dial icon for notifications and keep the maskable mark inside the central 80%.
+
+- [Settings](settings.js) owns history and panels. Shortcuts can use Space and +, S and E, or be disabled. The [floating timer](mini-timer.js) only reflects the main clock and routes commands to it. Keep the popup fallback for browsers without document picture-in-picture.

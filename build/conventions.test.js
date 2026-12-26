@@ -10,7 +10,7 @@ import { checkLinks } from './routes.js'
 const root = resolve(import.meta.dirname, '..')
 const read = file => readFileSync(resolve(root, file), 'utf8')
 
-test('generated pages require a CSP, a single beacon, current icons and personal page noindex', () => {
+test('generated pages require a CSP, portfolio-only analytics, current icons and personal page noindex', () => {
   const source = '<head><!--personal-head--><!--personal-icons--><script>1</script></head><!--analytics-->'
   const render = s => cspInlineHashes().transformIndexHtml.handler(pageHtml(s))
   const html = render(source)
@@ -25,8 +25,10 @@ test('generated pages require a CSP, a single beacon, current icons and personal
   assert.throws(() => checkPage(render(source.replace('<!--personal-head-->', '')), 'example', false), /CSP/)
   assert.throws(() => checkPage(html.replace('noindex', 'index'), 'example', false), /noindex/)
   assert.throws(() => checkPage(html.replace('favicon.ico?v=', 'favicon.ico?v=0'), 'example', false), /favicon/)
-  assert.throws(() => checkPage(html + pageHtml('<!--analytics-->'), 'example', false), /beacon/)
-  assert.throws(() => checkPage(render(source.replace('<!--analytics-->', '')), 'example', false), /beacon/)
+  const withBeacon = render(source.replace('<!--personal-head-->', '<!--portfolio-csp-->'))
+  checkPage(withBeacon, 'v4', true)
+  assert.throws(() => checkPage(withBeacon, 'example', false), /beacon/)
+  assert.throws(() => checkPage(html, 'v4', true), /beacon/)
 })
 
 test('shared book CSS survives inlining on another page, in either build order', () => {
@@ -39,6 +41,8 @@ test('shared book CSS survives inlining on another page, in either build order',
     const inline = filename => plugin.transformIndexHtml.handler(link, { filename, bundle })
     const book = () => assert.equal(inline('/pages/hope/books/example/index.html'), link)
     if (bookFirst) book()
+    for (const route of ['cloud', 'ipo', 'invest'])
+      assert.equal(inline('/pages/launchers/' + route + '/index.html'), link)
     assert.equal(inline('/pages/hope/kannada/index.html'), '<style>' + css + '</style>')
     if (!bookFirst) book()
     plugin.transformIndexHtml.handler(link.replace('shared', 'solo'), {

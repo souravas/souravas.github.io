@@ -54,8 +54,7 @@ export const LOGOS = {
 // The head's metadata: title, description, canonical, link previews and
 // icons. Every design names / as its canonical and as its og:url, so
 // search engines index one copy of the résumé and a link preview files a
-// share under /, whichever design / served it (worker/ picks one at
-// random).
+// share under /, whichever design / served it (Sunday by default).
 export function head({ r = resume, origin } = {}) {
   const { meta } = r
   const image = type => [
@@ -162,8 +161,7 @@ function jsonLd(url, { r = resume, origin } = {}) {
   return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n  </script>`
 }
 
-// The footer's links to the other designs, each at its own /vN/: / is
-// any of them, picked at random (worker/).
+// Direct links remain usable without scripts.
 export function switcher(page, designs) {
   const pills = designs.map(design =>
     design.page === page
@@ -176,14 +174,14 @@ export function switcher(page, designs) {
     ${pills.join('\n')}
     <div class="home-design" hidden>
       <label for="home-design">Homepage</label>
-      <select id="home-design"><option value="">Random</option>${choices.join('')}</select>
+      <select id="home-design"><option value="">Default (Sunday)</option><option value="random">Random daily</option>${choices.join('')}</select>
       <span role="status"></span>
     </div>
   </nav>`
 }
 
 // The contact form, which shared/portfolio/page.js sends to Formspree
-// (or hands to the visitor's mail app when that fails). A design picks
+// (or offers a mail link on failure). A design picks
 // the class of its rows and labels, may number the labels, sets its own
 // button, and may word the button's progress (data-sending, data-sent).
 export function contactForm({
@@ -255,15 +253,15 @@ export const bareUrl = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
 
 // Keep each preload and its portrait on the same candidate at every width.
 const portraitSizes = {
-  v1: '(max-width: 1024px) min(92vw, 360px), 380px',
+  v1: '(max-width: 600px) 128px, (max-width: 1024px) min(92vw, 360px), 380px',
   v2: '(max-width: 720px) min(88vw, 400px), min(36vw, 480px)',
-  v3: '(max-width: 44rem) 4.35rem, 7.35rem',
+  v3: '(max-width: 44rem) 4.35rem, 9rem',
   v4: '(max-width: 44rem) 5rem, min(29vw, 22rem)',
 }
 
 // Every block a design's page can mark, by name: the shared ones, then
 // the design's own (which may replace a shared one). `url` is the
-// design's own address, /vN/, though / may serve it too (worker/).
+// design's own address, /vN/, though / may serve it too by preference.
 export function renderPortfolio(design, { designs, origin, r = resume }) {
   const url = `${origin}/${design.page}/`
   const companies = new Set(r.jobs.map(job => job.org)).size
@@ -274,6 +272,8 @@ export function renderPortfolio(design, { designs, origin, r = resume }) {
       '/assets/profile-160.webp 160w, /assets/profile-256.webp 256w, /assets/profile-400.webp 400w, /assets/profile.webp 640w',
     jsonld: jsonLd(url, { r, origin }),
     theme: `<script>\n${themeHead()}\n</script>`,
+    'design-menu': `<button class="design-trigger" type="button" popovertarget="design-menu" aria-label="Change design" title="Change design"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"/><path d="M2 7h14M7 7v9"/></svg></button>
+      <div id="design-menu" popover aria-label="Choose design" role="group">${designs.map(d => `<a href="/${d.page}/"${d === design ? ' aria-current="page"' : ''}>${escapeHtml(d.name)}</a>`).join('')}</div>`,
     switcher: switcher(design.page, designs),
     // The hero's headline in one run, its last line kept whole...
     headline: r.headline

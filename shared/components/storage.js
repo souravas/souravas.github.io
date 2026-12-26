@@ -1,8 +1,16 @@
 // Browser storage is optional. Callers that keep a temporary copy need to
 // know when saving failed, for example when storage is full or blocked.
+import { storageWarning } from './notice.js'
+
 export function readJSON(key, fallback = {}) {
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback
+    const value = JSON.parse(localStorage.getItem(key))
+    if (
+      value == null ||
+      (fallback !== null && (typeof value !== typeof fallback || Array.isArray(value) !== Array.isArray(fallback)))
+    )
+      return fallback
+    return value
   } catch {
     return fallback
   }
@@ -13,6 +21,7 @@ export function writeJSON(key, value) {
     localStorage.setItem(key, JSON.stringify(value))
     return true
   } catch {
+    storageWarning()
     return false
   }
 }

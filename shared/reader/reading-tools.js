@@ -1,3 +1,5 @@
+import { queueButton } from './collections.js'
+import { notice } from '../components/notice.js'
 import { readJSON, mergeSettings } from '../components/storage.js'
 
 const $ = id => document.getElementById(id)
@@ -79,6 +81,25 @@ $('type-size').onclick = () => {
   $('open-settings').click()
 }
 
+if (location.pathname.startsWith('/books/')) {
+  panel.querySelector('.read-options').prepend(queueButton(location.pathname, document.querySelector('h1').textContent))
+  try {
+    const state = JSON.parse(sessionStorage.getItem('library-visit'))
+    if (state?.path === location.pathname && /^\/books\/(?:[?#]|$)/.test(state.url)) {
+      const crumb = document.querySelector('.trail a[href="/books/"]')
+      crumb.href = state.url
+      crumb.addEventListener('click', () => {
+        try {
+          sessionStorage.setItem('library-return', JSON.stringify(state))
+        } catch {
+          /* optional */
+        }
+      })
+    }
+  } catch {
+    /* Direct visit. */
+  }
+}
 const prefs = readJSON(preference)
 for (const field of panel.querySelectorAll('[name]')) {
   const name = field.name
@@ -175,7 +196,7 @@ function drawMarks() {
   if (CSS.highlights) CSS.highlights.set('saved', new Highlight(...ranges))
 }
 function store() {
-  temporary = !mergeSettings(key, { marks })
+  temporary = !mergeSettings(key, { marks, documentTitle: document.querySelector('h1').textContent })
   drawMarks()
   $('mark-status').textContent = temporary ? 'Storage unavailable. Changes last for this visit.' : 'Saved'
 }
@@ -187,7 +208,26 @@ $('pin-place').onclick = () => {
   marks.unshift({ id: target.dataset.id, title: label(target) })
   store()
 }
-$('save-selection').onclick = () => {
+const quick = document.createElement('button')
+quick.className = 'tool primary quick-highlight'
+quick.textContent = 'Highlight'
+quick.hidden = true
+body.append(quick)
+let selected
+document.addEventListener('selectionchange', () => {
+  selected = capture()
+  quick.hidden = !selected || !!document.querySelector('dialog[open]')
+})
+quick.onpointerdown = e => e.preventDefault()
+quick.onclick = () => {
+  if (!selected) return
+  selection = selected
+  saveSelection()
+  getSelection().removeAllRanges()
+  if (!temporary) notice('Highlight saved')
+}
+$('save-selection').onclick = saveSelection
+function saveSelection() {
   if (!selection) return
   syncMarks()
   marks = marks.filter(m => m.id !== selection.id || m.start !== selection.start || m.end !== selection.end)
@@ -202,7 +242,9 @@ function openTools() {
   selection ??= capture()
   $('save-selection').disabled = !selection
   $('mark-status').textContent = ''
+  quick.hidden = true
   panel.showModal()
+  panel.scrollTop = 0
 }
 $('skip-tools').hidden = false
 $('skip-tools').onclick = openTools

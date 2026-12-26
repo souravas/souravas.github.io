@@ -19,6 +19,7 @@
    until it is really opened, so typing never opens the tabs.
    ============================================================ */
 
+import { readJSON } from '../components/storage.js'
 const [here, ...others] = document.querySelectorAll('.sites a')
 const blocked = document.getElementById('blocked')
 let waiting = others
@@ -83,7 +84,21 @@ for (const link of others) {
   })
 }
 
+function begin() {
+  if (readJSON('launch-v1').confirm !== true) return open()
+  const preview = document.createElement('button')
+  preview.className = 'tool primary'
+  preview.textContent = 'Open ' + (others.length + 1) + (others.length ? ' sites' : ' site')
+  preview.onclick = () => {
+    preview.remove()
+    open()
+  }
+  blocked.before(preview)
+  addEventListener('hashchange', () => {
+    if (location.hash === '#edit') preview.remove()
+  })
+}
 if (here) {
-  if (document.prerendering) document.addEventListener('prerenderingchange', () => open(), { once: true })
-  else open()
+  if (document.prerendering) document.addEventListener('prerenderingchange', begin, { once: true })
+  else begin()
 }

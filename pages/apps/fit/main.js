@@ -1,8 +1,11 @@
 import '../../../shared/appearance/theme-dialog.js'
+import { notice, storageWarning } from '../../../shared/components/notice.js'
+import { registerOffline } from '../../../shared/components/offline.js'
 import { localDate } from '../../../shared/components/dates.js'
 import { week } from '../../../shared/components/week.js'
 import { readJSON, mergeSettings, writeJSON } from '../../../shared/components/storage.js'
 
+registerOffline('/fit')
 const boxes = [...document.querySelectorAll('.checklist input')]
 const clear = document.getElementById('clear')
 const undo = document.getElementById('undo')
@@ -33,7 +36,7 @@ function showSets() {
     expander.setAttribute('aria-expanded', String(open))
     const count = sets[box.name]?.filter(Boolean).length || 0
     const progress = count + '/' + buttons.length
-    expander.textContent = count ? progress : ''
+    expander.textContent = progress
     expander.setAttribute('aria-label', li.querySelector('label span').textContent + ', ' + progress + ' sets')
     li.classList.toggle('active', open && !all)
     li.querySelector('.set-row').hidden = !open
@@ -68,6 +71,7 @@ for (const [index, box] of boxes.entries()) {
     const button = document.createElement('button')
     button.className = 'tool'
     button.textContent = 'Set ' + (i + 1)
+    button.setAttribute('aria-label', li.querySelector('label span').textContent + ', Set ' + (i + 1))
     button.onclick = () => {
       if (day !== localDate()) return restore()
       sets[box.name][i] = !sets[box.name][i]
@@ -142,10 +146,12 @@ function update() {
       if (box.checked) localStorage.setItem(prefix + box.name, new Date().toDateString())
       else localStorage.removeItem(prefix + box.name)
     }
-    if (!writeJSON('fit-sets', { day, sets }) || !writeJSON(historyKey, history)) persistent = false
+    persistent = writeJSON('fit-sets', { day, sets }) && writeJSON(historyKey, history)
   } catch {
+    storageWarning()
     persistent = false
   }
+  document.getElementById('workout-saved').textContent = persistent ? 'Saved here' : 'Unsaved'
 }
 
 function restore() {
@@ -153,6 +159,7 @@ function restore() {
   const changed = day !== localDate(now)
   if (changed) {
     snapshot = null
+    document.getElementById('workout-saved').textContent = ''
     active = undefined
   }
   day = localDate(now)
@@ -166,7 +173,8 @@ function restore() {
         box.checked = false
       }
       const parts = record.day === day && record.sets?.[box.name]
-      if (rows.has(box)) sets[box.name] = rows.get(box).map((_, i) => box.checked || Boolean(parts?.[i]))
+      if (rows.has(box))
+        sets[box.name] = rows.get(box).map((_, i) => box.checked || (Array.isArray(parts) && parts[i] === true))
     }
   }
   paint()
@@ -203,6 +211,7 @@ undo.onclick = () => {
   snapshot = null
   active = undefined
   update()
+  if (persistent) notice('Workout restored')
 }
 restore()
 addEventListener('pageshow', restore)

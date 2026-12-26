@@ -56,9 +56,10 @@ jobs:
       - name: Check asset sizes and shared book styles
         run: npm run check:build
 
-      - name: Test the built site in Chrome with local Cloudflare routing
+      - name: Test the built site in Chrome, Firefox and WebKit with local Cloudflare routing
         run: |
           npm ci --prefix deploy --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright/cli.js install --with-deps firefox webkit
           npm run check:browser
 
       - name: Upload the site
@@ -85,13 +86,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout the Worker's config and script
+      - name: Checkout the static deployment config
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: |
             /wrangler.jsonc
-            /worker/
             /.nvmrc
             /deploy/package.json
             /deploy/package-lock.json

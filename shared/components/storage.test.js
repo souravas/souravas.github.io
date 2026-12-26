@@ -17,6 +17,12 @@ test('merging preserves other writers, replacing drops absent fields and failure
   assert.deepEqual(readJSON('prefs'), { theme: 'paper', alarm: true })
   writeJSON('prefs', { theme: 'dark' })
   assert.deepEqual(readJSON('prefs'), { theme: 'dark' })
+  records.set('bad', '[]')
+  assert.deepEqual(readJSON('bad'), {})
+  records.set('bad', '{"x":true}')
+  assert.deepEqual(readJSON('bad', []), [])
+  records.set('bad', 'true')
+  assert.deepEqual(readJSON('bad'), {})
   records.set('bad', 'not JSON')
   assert.deepEqual(readJSON('bad'), {})
   localStorage.setItem = () => {

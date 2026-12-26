@@ -16,7 +16,8 @@
 import '../../../shared/appearance/theme-dialog.js'
 import { readJSON, writeJSON } from '../../../shared/components/storage.js'
 import { registerOffline } from '../../../shared/components/offline.js'
-import { createSearch, directory, hues } from './browse.js'
+import { notice } from '../../../shared/components/notice.js'
+import { createSearch, directory, hues, quoteId } from './browse.js'
 
 const { sections, quotes, dayOf, pool, ofDay, paint } = self.quotes
 const find = id => document.getElementById(id)
@@ -30,7 +31,7 @@ const status = find('quote-status')
 
 // ---------- Favorites ----------
 function savedFavorites() {
-  const list = readJSON('favorite-quotes')
+  const list = readJSON('favorite-quotes', [])
   return new Set(Array.isArray(list) ? list : [])
 }
 let favorites = savedFavorites()
@@ -41,6 +42,7 @@ function toggleFavorite([words]) {
   if (!temporary) favorites = savedFavorites()
   if (!favorites.delete(words)) favorites.add(words)
   temporary = !writeJSON('favorite-quotes', [...favorites])
+  if (!temporary) notice(favorites.has(words) ? 'Saved to favorites' : 'Removed from favorites')
   if (temporary) status.textContent = 'Favorites are available for this visit only.'
 }
 
@@ -57,9 +59,22 @@ async function copy(button, quote) {
   setTimeout(() => (button.textContent = 'Copy'), 1600)
 }
 
+const address = quote => location.origin + '/quotes/#' + quoteId(quote)
+async function copyLink(quote) {
+  try {
+    await navigator.clipboard.writeText(address(quote))
+    notice('Quote link copied')
+  } catch {
+    window.prompt('Quote link', address(quote))
+  }
+}
+find('copy-link').onclick = () => {
+  find('more-options').hidePopover()
+  copyLink(shown())
+}
 async function share(quote) {
   try {
-    await navigator.share({ text: spoken(quote) })
+    await navigator.share({ text: spoken(quote), url: address(quote) })
   } catch {}
 }
 
@@ -180,6 +195,7 @@ document.addEventListener('fullscreenchange', () => {
 
 // ---------- Keys and taps ----------
 document.addEventListener('keydown', event => {
+  if (document.querySelector('dialog[open]')) return
   if (event.key === 'Escape') collapse()
   if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   const displaying = daily.classList.contains('display-mode')
@@ -244,6 +260,10 @@ const next = find('next')
 const position = find('position')
 const match = createSearch(sections, quotes)
 const pageSize = 10
+const order = find('favorite-sort')
+order.onchange = () => refresh()
+const shared = () =>
+  location.hash.startsWith('#quote-') ? quotes.find(q => quoteId(q) === location.hash.slice(1)) : null
 
 let category = -1
 // A category to open Explore at, from the quote on the stage.
@@ -275,7 +295,7 @@ function result(quote) {
     who.append(
       ' · ',
       button(sections[s], 'text-button', () => {
-        if (favoriteView()) {
+        if (favoriteView() || shared()) {
           asked = s
           location.hash = '#browse'
           return
@@ -289,6 +309,7 @@ function result(quote) {
     )
   row.className = 'quote-actions'
   row.append(button('Copy', '', event => copy(event.currentTarget, quote)))
+  row.append(button('Link', '', () => copyLink(quote)))
   if (navigator.share) row.append(button('Share', '', () => share(quote)))
   const star = button('', 'star', () => {
     toggleFavorite(quote)
@@ -337,8 +358,27 @@ function refresh(keepPage = false) {
   directoryList.hidden = !browsing
   results.hidden = browsing
   matches = browsing ? [] : match(search.value, category)
-  if (favoriteView()) matches = matches.filter(([words]) => favorites.has(words))
-  const total = browsing ? quotes.length : matches.length
+  order.hidden = !favoriteView()
+  if (favoriteView()) {
+    const positions = new Map([...favorites].map((words, i) => [words, i]))
+    matches = matches.filter(([words]) => favorites.has(words))
+    matches.sort((a, b) =>
+      order.value === 'author'
+        ? a[1].localeCompare(b[1])
+        : order.value === 'category'
+          ? sections[a[2]].localeCompare(sections[b[2]])
+          : positions.get(b[0]) - positions.get(a[0]),
+    )
+  }
+  if (shared() && !search.value) {
+    title.textContent = 'Shared quote'
+    matches = [shared()]
+    directoryList.hidden = true
+    results.hidden = false
+    browse.classList.remove('browsing')
+    categories.hidden = false
+  }
+  const total = !directoryList.hidden ? quotes.length : matches.length
   count.textContent = total === 1 ? '1 quote' : `${total} quotes`
   empty.hidden = total > 0
   const noFavorites = favoriteView() && !search.value.trim()
@@ -380,6 +420,10 @@ for (const [group, names] of directory(sections)) {
 }
 
 categories.addEventListener('click', () => {
+  if (shared()) {
+    location.hash = '#browse'
+    return
+  }
   category = -1
   search.value = ''
   refresh()
@@ -413,7 +457,7 @@ find('quote-section').addEventListener('click', event => {
 })
 
 function view() {
-  const target = ['#favorites', '#browse'].includes(location.hash) ? location.hash : '#daily'
+  const target = shared() ? '#browse' : ['#favorites', '#browse'].includes(location.hash) ? location.hash : '#daily'
   for (const link of document.querySelectorAll('.quote-tabs a')) {
     if (link.hash === target) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')

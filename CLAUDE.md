@@ -6,7 +6,7 @@ Vanilla HTML, CSS and JavaScript. Vite builds a separate HTML entry for each pub
 
 ## Development
 
-Use the Node major in [.nvmrc](.nvmrc). CI runs lint, formatting checks, tests and the production build before checking sizes and running Chrome against local Wrangler.
+Use the Node major in [.nvmrc](.nvmrc). CI runs lint, formatting checks, tests and the production build before checking sizes and running Chrome, Firefox and WebKit against local Wrangler.
 
 ```sh
 npm install
@@ -17,7 +17,8 @@ npm test                          # node --test, *.test.js beside the code
 npm run build                     # writes dist/
 npm run check:build               # asset budgets and book stylesheet reuse
 npm ci --prefix deploy --ignore-scripts  # once, for check:browser
-npm run check:browser             # production build, local Wrangler and installed Chrome
+node node_modules/playwright/cli.js install firefox webkit  # once per Playwright update
+npm run check:browser             # production build, local Wrangler and installed Chrome, Firefox and WebKit
 npm run check:format              # Prettier on every .js and .css file, npm run format fixes them
 npm run preview -- --open false   # localhost:4173, serves dist/
 ```
@@ -28,7 +29,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 
 | Route | Source and guide |
 |---|---|
-| `/` | [Worker](worker/CLAUDE.md) honours the preferred homepage or picks a random design for ten minutes. There is no root HTML file. |
+| `/` | [Static Sunday homepage](worker/CLAUDE.md) with optional saved design or daily random choice. |
 | `/v1`, `/v2` | [Editorial](pages/portfolio/v1/CLAUDE.md), [Systems Ledger](pages/portfolio/v2/CLAUDE.md) |
 | `/v3`, `/v4` | [Postmark](pages/portfolio/v3/CLAUDE.md), [Sunday](pages/portfolio/v4/CLAUDE.md) |
 | `/start` | [Keypad bookmarks and search](pages/launchers/start/CLAUDE.md) |
@@ -67,8 +68,8 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 
 ## Build
 
-- [Vite](vite.config.js) orders the plugins. [Documents](build/documents.js) makes the [readers](build/readers.js) and expands templates before HTML processing, and inserts long reader content afterwards. [Metadata](build/metadata.js) fills date and experience tokens. [HTML processing](build/html.js) keeps one cacheable stylesheet for book readers, inlines other CSS and checks IDs, CSP order and links in assembled pages. [Routes](build/routes.js) resolves internal links against generated pages, fragments, redirects and assets. Reader and portfolio fragment errors, unresolved portfolio markers and invalid quotes also warn in dev.
-- Use [shared markers](shared/components/page-html.js) as in [Hope](pages/hope/hub/index.html). Personal pages start with `<!--personal-head-->` (variants for Chess, Fit and openers). Keep title and description local. Follow with `<!--personal-icons-->` for indexing and icons, then list font preloads in `<!--fonts:inter-tight instrument-serif-->`. Keep `<!--analytics-->` before the closing body. The build checks CSP, indexing, icons and analytics.
+- [Vite](vite.config.js) orders the plugins. [Documents](build/documents.js) makes the [readers](build/readers.js) and expands templates before HTML processing, and inserts long reader content afterwards. [Metadata](build/metadata.js) fills date and experience tokens. [HTML processing](build/html.js) keeps cacheable stylesheets for book readers and fixed launchers, inlines other CSS and checks IDs, CSP order and links in assembled pages. [Routes](build/routes.js) resolves internal links against generated pages, fragments, redirects and assets. Reader and portfolio fragment errors, unresolved portfolio markers and invalid quotes also warn in dev.
+- Use [shared markers](shared/components/page-html.js) as in [Hope](pages/hope/hub/index.html). Personal pages start with `<!--personal-head-->` (variants for Chess, Fit and openers). Keep title and description local. Follow with `<!--personal-icons-->` for indexing and icons, then list font preloads in `<!--fonts:inter-tight instrument-serif-->`. Keep `<!--analytics-->` before the closing body. The marker emits a beacon on the portfolio only. The build checks CSP, indexing, icons and analytics.
 - Static files bypass Vite. When changing the 404 stylesheet, update its CSP hash in [404.html](public/404.html). For favicon changes regenerate PNGs, ICO and maskable icon. Bump `ICON_VERSION` in [page-html.js](shared/components/page-html.js) and match [404](public/404.html) and [manifest](public/manifest.webmanifest). Preserve the Pomodoro icons.
 
 ## Deployment

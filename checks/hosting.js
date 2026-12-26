@@ -11,13 +11,12 @@ export async function checkHosting(origin) {
     assert.equal(response.status, status, path + ' returned ' + response.status + ', expected ' + status)
     return response
   }
-  const root = await request('/', 200, { Cookie: 'homeDesign=v3; design=v1' })
-  assert.match(root.headers.get('cache-control'), /\bprivate\b/)
+  const root = await request('/', 200)
   assert.match(root.headers.get('strict-transport-security'), /max-age=\d+/)
   const html = await root.text()
   assert.match(html, /id="contact-form"/)
   assert.match(html, /id="home-design"/)
-  assert.match(html, /"url":"https:\/\/souravas.com\/v3\/"/)
+  assert.match(html, /"url":"https:\/\/souravas.com\/v4\/"/)
   const script = /<script[^>]+src="(\/assets\/[^"]+\.js)"/.exec(html)
   assert.ok(script, 'Missing portfolio script')
   const asset = await request(script[1], 200)

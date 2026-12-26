@@ -1,7 +1,6 @@
 // The portfolio's designs, in the order the footer's switcher lists them,
 // each with the renderer that turns the résumé into its sections. A new
-// design needs this entry, an index.html with portfolio markers and
-// its folder name in worker/design.js. The build derives routes here.
+// design needs this entry, an index.html with portfolio markers and an entry in theme-head.js. The build derives routes here.
 
 import { editorial } from './editorial.js'
 import ledger from '../../pages/portfolio/v2/render.js'

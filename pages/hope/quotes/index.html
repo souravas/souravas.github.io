@@ -45,6 +45,7 @@
         <button class="tool" id="copy" type="button">Copy</button>
         <button class="tool" id="more-actions" type="button" aria-label="More quote actions" popovertarget="more-options">•••</button>
         <div popover id="more-options">
+          <button class="tool" id="copy-link" type="button">Copy link</button>
           <button class="tool" id="share" type="button" hidden>Share</button>
           <button class="tool" id="fullscreen" type="button">Fullscreen</button>
         </div>
@@ -78,6 +79,7 @@
         <div class="title-row">
           <h2 id="browse-title" tabindex="-1">Categories</h2>
           <button class="text-button" id="categories" type="button" hidden>All categories</button>
+          <select class="tool" id="favorite-sort" aria-label="Sort favorites" hidden><option value="recent">Recently saved</option><option value="author">Author</option><option value="category">Category</option></select>
           <span id="count" role="status"></span>
         </div>
       </div>

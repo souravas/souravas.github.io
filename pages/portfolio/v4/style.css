@@ -44,7 +44,7 @@
 .contents {
   border-top: 3px double var(--ink);
   border-bottom: 1px solid var(--ink);
-  padding: 0.55rem 0;
+  padding: 0;
 }
 .cover {
   display: grid;
@@ -147,7 +147,7 @@
     padding-block: 1.8rem;
   }
   .story h1 {
-    font-size: clamp(3rem, 9.6vw, 4.3rem);
+    font-size: clamp(2.4rem, 12vw, 4.3rem);
   }
   .story .intro {
     font-size: 1.2rem;

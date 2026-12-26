@@ -85,3 +85,10 @@ export function createSearch(sections, quotes) {
     })
   }
 }
+
+// A non-positional fragment survives additions and sorting.
+export function quoteId([words]) {
+  let id = 0
+  for (const char of words) id = (Math.imul(31, id) + char.codePointAt(0)) >>> 0
+  return 'quote-' + id.toString(36)
+}

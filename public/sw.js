@@ -1,7 +1,5 @@
 /* Service worker for the pages that should open without a network:
-   /start, the browser homepage, /pomodoro, /hope, /kannada, /code,
-   /systemdesign and /quotes. Each page registers this file with its
-   own scope, and each registration is a worker of its own that keeps
+   the launcher, apps, library, readers and saved books. Each scope keeps
    one page, with the script and fonts it loads, in a cache named after
    it.
 
@@ -152,6 +150,10 @@ self.addEventListener('fetch', event => {
       event.respondWith(INSTANT ? openInstant(event) : openFresh(event))
     return
   }
+  if (SCOPE === '/kannada' && url.pathname.startsWith('/kannada/audio/')) {
+    event.respondWith(recording(request))
+    return
+  }
   // ignoreVary: the page's module script is requested with an Origin
   // header the cached copy was stored without, so a Vary: Origin
   // response would never match.
@@ -170,3 +172,26 @@ self.addEventListener('notificationclick', event => {
     }),
   )
 })
+
+// Media elements request byte ranges even for a local recording.
+async function recording(request) {
+  const cached = await caches.match(request.url, { cacheName: 'kannada-clips-v1' })
+  if (!cached) return fetch(request)
+  const range = request.headers.get('Range')
+  if (!range) return cached
+  const match = /^bytes=(\d+)-(\d*)$/.exec(range)
+  if (!match) return cached
+  const data = await cached.blob()
+  const start = Number(match[1])
+  const end = Math.min(data.size - 1, match[2] ? Number(match[2]) : data.size - 1)
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + data.size } })
+  return new Response(data.slice(start, end + 1, data.type), {
+    status: 206,
+    headers: {
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + data.size,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+      'Content-Type': data.type || 'audio/mpeg',
+    },
+  })
+}

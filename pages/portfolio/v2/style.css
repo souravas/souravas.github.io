@@ -425,11 +425,11 @@ button {
 
 .m-nav {
   display: flex;
-  gap: clamp(0.9rem, 2.4vw, 2rem);
+  gap: clamp(0.8rem, 1.6vw, 1.8rem);
 }
 .m-nav a {
   font-family: var(--mono-f);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -443,8 +443,8 @@ button {
 }
 .m-nav .n-num {
   color: var(--acc);
-  margin-right: 0.45em;
-  font-size: 0.62rem;
+  margin-right: 0.4em;
+  font-size: 0.75rem;
 }
 
 .m-actions {
@@ -459,7 +459,8 @@ button {
   padding: 0.45em 0.8em;
   border: 1px solid var(--rule);
   font-family: var(--mono-f);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
+  min-height: 40px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1414,5 +1415,37 @@ button {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+.contact-form :is(input, textarea) {
+  border-bottom-color: var(--ink-2);
+}
+@media screen and (width <= 1130px) {
+  .m-nav .n-num {
+    display: none;
+  }
+  .m-inner {
+    gap: 0.5rem;
+  }
+}
+@media screen and (width <= 860px) {
+  .m-actions {
+    gap: 4px;
+  }
+  .m-actions .resume-btn {
+    display: inline-flex;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    padding-inline: 0.3rem;
+  }
+  .m-actions .ghost-btn {
+    min-width: 36px;
+    justify-content: center;
+  }
+  .hero-meta,
+  .hs-label,
+  .hero-contact {
+    font-size: 0.8125rem;
   }
 }

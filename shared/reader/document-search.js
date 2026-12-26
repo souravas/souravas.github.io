@@ -1,6 +1,6 @@
 /* ---------- Search ----------
    The page is its own index: everything searchable is already in the DOM,
-   so the first search reads it and nothing else is downloaded. A query is
+   so idle time indexes it and nothing else is downloaded. A query is
    words that must all appear, in a line or in the headings above it, with
    at least one in the line. Underscores and hyphens count as spaces, so
    "two sum" finds two_sum. Results come back headings first, then the names
@@ -14,7 +14,7 @@
    Mermaid source, whose syntax would crowd out the text that explains the
    same names. */
 
-const LIMIT = 60
+const LIMIT = 20
 const MINOR = new Set(['a', 'an', 'and', 'the', 'of', 'on', 'in', 'to', 'for', 'with', 'from', 'across', 'by'])
 const KIND = { heading: 4, name: 3, code: 2, prose: 1, diagram: 1 }
 
@@ -37,15 +37,21 @@ function nameIn(line, text) {
   return null
 }
 
-function buildIndex(root) {
-  const entries = []
+function* buildIndex(root, entries) {
+  let processed = 0
   let doc = ''
   let sec = ''
   let sub = ''
   let topic = ''
   let anchor = ''
+  let trail = [],
+    trailText = ''
+  function updateTrail() {
+    trail = [doc, sec, sub, topic].filter(Boolean)
+    trailText = normalize(trail.join(' '))
+  }
   const add = (el, kind, text, name = null) => {
-    const path = [doc, sec, sub, topic, kind === 'diagram' ? 'Diagram' : ''].filter(Boolean)
+    const path = kind === 'diagram' ? [...trail, 'Diagram'] : trail
     entries.push({
       el,
       kind,
@@ -55,12 +61,13 @@ function buildIndex(root) {
       path,
       norm: normalize(text),
       normName: name && normalize(name),
-      normPath: normalize(path.join(' ')),
+      normPath: kind === 'diagram' ? normalize(path.join(' ')) : trailText,
     })
   }
   for (const el of root.querySelectorAll(
     'h2[id], h3[id], h4[id], h5[id], h6[id], p, li, tbody tr, .l, .plain code, .diagram',
   )) {
+    if (++processed % 64 === 0) yield
     if (el.closest('.contents, .sub-toc, .diagram-source')) continue
     if (el.matches('h2, h3, h4, h5, h6')) {
       const title = el.textContent.trim()
@@ -68,20 +75,25 @@ function buildIndex(root) {
       topic = ''
       if (el.matches('h2')) {
         ;[doc, sec, sub] = ['', '', '']
+        updateTrail()
         add(el, 'heading', title)
         doc = el.closest('.doc').dataset.name
       } else if (el.matches('h3')) {
         ;[sec, sub] = ['', '']
+        updateTrail()
         add(el, 'heading', title)
         sec = title
       } else if (el.matches('h4')) {
         sub = ''
+        updateTrail()
         add(el, 'heading', title)
         sub = title.split(' — ')[0]
       } else {
+        updateTrail()
         add(el, 'heading', title)
         topic = title
       }
+      updateTrail()
       entries.at(-1).initials = initialsOf(title)
     } else if (el.matches('.l')) {
       const text = el.textContent.trim()
@@ -100,7 +112,6 @@ function buildIndex(root) {
       add(el, 'prose', el.textContent.trim().replace(/\s+/g, ' '))
     }
   }
-  return entries
 }
 
 const startsWord = (text, word) => {
@@ -183,7 +194,19 @@ export function initSearch({ onJump }) {
 
   const hint = status.textContent
 
-  let index = null
+  const index = []
+  const chunks = buildIndex(root, index)
+  let complete = false
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 32))
+  function warm() {
+    if (complete) return
+    const start = performance.now()
+    do {
+      complete = chunks.next().done
+    } while (!complete && performance.now() - start < 6)
+    if (!complete) idle(warm)
+  }
+  idle(warm)
   let results = []
   let active = 0
   let limit = LIMIT
@@ -204,7 +227,9 @@ export function initSearch({ onJump }) {
   const paintActive = () => {
     ;[...list.children].forEach((li, i) => {
       const hit = li.firstElementChild
+      hit.setAttribute('aria-selected', String(i === active))
       if (i === active) {
+        input.setAttribute('aria-activedescendant', hit.id)
         hit.setAttribute('aria-current', 'true')
         hit.scrollIntoView({ block: 'nearest' })
       } else {
@@ -214,9 +239,9 @@ export function initSearch({ onJump }) {
   }
 
   const update = () => {
-    index ??= buildIndex(root)
     const query = normalize(input.value).replace(/\s+/g, ' ').trim()
     list.replaceChildren()
+    input.removeAttribute('aria-activedescendant')
     results = []
     active = 0
     more.hidden = true
@@ -224,6 +249,9 @@ export function initSearch({ onJump }) {
       status.textContent = hint
       return
     }
+    // An early query still sees the whole document. Opening with / alone
+    // never forces index construction.
+    while (!complete) complete = chunks.next().done
     const words = query.split(' ')
     const scored = []
     for (const entry of index) {
@@ -244,6 +272,10 @@ export function initSearch({ onJump }) {
     for (const entry of results) {
       const li = document.createElement('li')
       const hit = document.createElement('a')
+      li.setAttribute('role', 'none')
+      hit.setAttribute('role', 'option')
+      hit.tabIndex = -1
+      hit.id = 'reader-match-' + list.childElementCount
       hit.className = `hit hit-${entry.kind}`
       hit.href = `#${entry.anchor}`
       const text = document.createElement('span')
@@ -285,12 +317,8 @@ export function initSearch({ onJump }) {
     update()
   })
 
-  // A click outside the panel, on wider screens, closes it.
-  dialog.addEventListener('click', e => {
-    if (e.target === dialog) dialog.close()
-  })
-
   input.addEventListener('keydown', e => {
+    if (e.isComposing) return
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && results.length) {
       e.preventDefault()
       active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length

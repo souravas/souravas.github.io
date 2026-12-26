@@ -438,3 +438,12 @@ h2 {
 .workout details > summary {
   padding-block: 14px;
 }
+
+#workout-saved {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-inline-start: auto;
+}
+#workout-saved:empty {
+  display: none;
+}

@@ -1,6 +1,8 @@
 import '../appearance/theme-dialog.js'
 import { registerOffline } from '../components/offline.js'
 import { readJSON, mergeSettings } from '../components/storage.js'
+import { listeningControls } from './listening.js'
+import { offlineControl } from './offline.js'
 import './tables.js'
 import './code-tools.js'
 import { trackReading } from './reading-tools.js'
@@ -327,47 +329,6 @@ const now = { section: '', percent: 0 }
   else addEventListener('load', settle, { once: true })
 })()
 
-/* ---------- Cover ----------
-   Reading a template is not knowing it. Cover hides the code and keeps
-   the comments, which say what each line is for, so you can write it from
-   them and then check. Nothing moves. A tap shows a line that has its own
-   comment, and otherwise the whole snippet, the lines up to a blank line
-   before something unindented; another tap hides it. Turning Cover off
-   shows them all. Without JS the button stays hidden. */
-;(() => {
-  const toggle = document.getElementById('cover')
-  if (!toggle || !document.querySelector('.py')) return
-  toggle.hidden = false
-
-  const isBlank = line => !line.textContent.trim()
-  const isTop = line => !line.querySelector('.w')
-
-  const snippet = line => {
-    const lines = [...line.parentElement.children]
-    const at = lines.indexOf(line)
-    let from = at
-    let to = at
-    while (from > 0 && !(isBlank(lines[from - 1]) && isTop(lines[from]))) from--
-    while (to < lines.length - 1 && !(isBlank(lines[to + 1]) && (to + 2 >= lines.length || isTop(lines[to + 2])))) to++
-    return lines.slice(from, to + 1)
-  }
-
-  toggle.addEventListener('click', () => {
-    const on = toggle.getAttribute('aria-pressed') !== 'true'
-    toggle.setAttribute('aria-pressed', String(on))
-    document.body.classList.toggle('is-covering', on)
-    if (!on) for (const line of document.querySelectorAll('.l.is-shown')) line.classList.remove('is-shown')
-  })
-
-  document.addEventListener('click', e => {
-    if (!document.body.classList.contains('is-covering') || e.target.closest('a, button')) return
-    const line = e.target.closest('.py .l')
-    if (!line) return
-    const show = !line.classList.contains('is-shown')
-    for (const each of line.querySelector('.t') ? [line] : snippet(line)) each.classList.toggle('is-shown', show)
-  })
-})()
-
 /* ---------- Search ----------
    A result goes to its line, in the middle of the screen, or a heading or
    a diagram to the top of it, and lights it for a moment. Back returns to
@@ -376,8 +337,9 @@ const FLASH_MS = 1600
 
 function jumpTo(el, anchor, toTop) {
   history.pushState(null, '', `#${anchor}`)
-  const details = el.closest('details')
-  if (details) details.open = true
+  for (let fold = el.closest('details'); fold; fold = fold.parentElement.closest('details')) fold.open = true
+  if (!el.hasAttribute('tabindex')) el.tabIndex = -1
+  el.focus({ preventScroll: true })
   const place = () => el.scrollIntoView({ block: toTop ? 'start' : 'center' })
   place()
   // Laying out the section can move it, so look again once that is done.
@@ -388,6 +350,10 @@ function jumpTo(el, anchor, toTop) {
 
 initSearch({ onJump: jumpTo })
 
-// Every reader but the books opens without a network too.
+// Book downloads are opt-in. Other readers install automatically.
 const address = location.pathname.replace(/(?:\/index\.html|\/)$/, '')
 if (!address.startsWith('/books/')) registerOffline(address)
+
+const tools = document.querySelector('.reader-panel')
+offlineControl(tools, address + '/')
+listeningControls(tools)

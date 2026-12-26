@@ -10,7 +10,7 @@ const bookCount = files.filter(path => reader.test(path)).length
 // The library lists every book, so its limit is a page plus a share for each.
 // Text is measured as sent over gzip. Fonts and images are already compressed.
 const limits = [
-  [/^v\d+\/index\.html$/, 18],
+  [/^(?:v\d+\/)?index\.html$/, 18],
   [/^(?:books\/.+|systemdesign\/.+|code\/python|kannada)\/index\.html$/, 280],
   [/^books\/index\.html$/, 16 + bookCount / 2],
   [/^quotes\/index\.html$/, 72],
@@ -20,6 +20,7 @@ const limits = [
   [/\.woff2$/, 68],
   [/\.(?:png|ico|svg|webp|jpe?g)$/, 90],
 ]
+const launchers = new Set()
 const books = new Set()
 let scripts = 0
 let fonts = 0
@@ -36,12 +37,15 @@ for (const path of files) {
   if (path.endsWith('.js')) scripts += size
   if (path.endsWith('.woff2')) fonts += size
   if (/\.(?:png|ico|svg|webp|jpe?g)$/.test(path)) images += size
-  if (reader.test(path)) {
+  if (reader.test(path) || /^(?:cloud|invest|ipo)\/index\.html$/.test(path)) {
     const link = /<link\b[^>]*rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"/.exec(data.toString())
     assert.ok(link, 'Missing cacheable stylesheet in ' + path)
-    books.add(link[1])
+    const group = reader.test(path) ? books : launchers
+    group.add(link[1])
   }
 }
+assert.equal(launchers.size, 1, 'Launchers must share a single hashed stylesheet')
+assert.ok(readFileSync('dist' + [...launchers][0]).length > 0)
 assert.equal(books.size, 1, 'Book readers must share a single hashed stylesheet')
 assert.ok(readFileSync('dist' + [...books][0]).length > 0)
 budget('All JS (gzip)', scripts, 90)

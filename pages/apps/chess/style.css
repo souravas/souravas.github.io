@@ -462,29 +462,21 @@
   }
 }
 
-/* Keep both columns and the dash placeholders when neither API answers. */
-.unavailable .periods,
-.unavailable #trend,
-.unavailable #inspect,
-.unavailable #goal-meter {
-  visibility: hidden;
+/* Keep other tools within reach while ratings are loading or offline. */
+.goal.unavailable :is(.periods, .trend, #goal-meter, .best, .headline),
+.main-col:has(.unavailable) .others {
+  display: none;
 }
-
-.unavailable .feedback {
-  position: absolute;
-  inset: 0;
-  display: grid;
+.goal.unavailable .feedback {
+  min-height: 8.5rem;
   align-content: center;
-  justify-items: center;
-  padding: 1rem;
-  text-align: center;
-  pointer-events: none;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
 }
-
-.unavailable #retry {
-  pointer-events: auto;
+.goal.unavailable {
+  padding-block: 1rem;
 }
-
 .puzzle:has(#puzzle[hidden]) .when {
   display: flex;
   flex-wrap: wrap;
@@ -492,7 +484,7 @@
   justify-content: center;
   gap: 0.5rem;
   max-width: 24rem;
-  aspect-ratio: 400 / 444;
+  padding: 1rem;
   margin-top: 0;
   background: var(--bg);
   border-radius: var(--radius);

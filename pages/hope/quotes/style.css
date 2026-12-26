@@ -679,3 +679,12 @@ select {
 body:has(.display-mode) {
   overflow: hidden;
 }
+
+@media (max-width: 420px) {
+  #results li .quote-actions {
+    grid-column: 1/-1;
+    grid-row: 3;
+    margin: 0;
+    justify-content: flex-end;
+  }
+}

@@ -55,7 +55,8 @@ const data = saved.user === CHESS_COM ? saved : {}
 
 // Until the first answers are in, whatever has no number yet keeps the
 // dash and the room index.html gives it, so nothing moves when they come.
-let settled = false
+let settled = Boolean(data.stats || data.months || data.lichess)
+if (settled) document.querySelector('.goal').classList.remove('unavailable')
 
 async function getJson(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(10_000) })
@@ -249,8 +250,7 @@ async function refresh() {
   $('puzzle').hidden = !navigator.onLine || (!answered && !perfs)
   $('reload-board').textContent = $('puzzle').hidden ? 'Try board' : 'Reload board'
   writeJSON(STORE, { ...data, user: CHESS_COM })
-  // Without any answers, keep the original placeholders and put Retry
-  // in the space reserved for the chart. Cached data remains usable.
+  // Keep the compact retry panel until fresh or cached ratings are available.
   settled = Boolean(data.stats || data.months || data.lichess)
   document.querySelector('.goal').classList.toggle('unavailable', !settled)
   render()

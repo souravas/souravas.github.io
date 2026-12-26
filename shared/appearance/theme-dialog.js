@@ -13,13 +13,7 @@ if (typeof sheet.showModal === 'function') {
   open.addEventListener('click', () => {
     appearance.showControls()
     sheet.showModal()
+    sheet.scrollTop = 0
   })
   sheet.querySelector('button').addEventListener('click', () => sheet.close())
-  sheet.addEventListener('click', event => {
-    if (event.target !== sheet) return
-    const { top, right, bottom, left } = sheet.getBoundingClientRect()
-    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-      sheet.close()
-    }
-  })
 }

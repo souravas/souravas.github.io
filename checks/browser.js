@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { chromium } from 'playwright'
+import { chromium, firefox, webkit } from 'playwright'
+import { navigation, interactions, visualChecks } from './interactions.js'
 import { READERS } from '../build/readers.js'
 import { PAGES } from '../build/routes.js'
-import { DESIGNS } from '../worker/design.js'
+import { DESIGNS } from '../shared/portfolio/designs.js'
 import { checkHosting } from './hosting.js'
 
 const require = createRequire(import.meta.url)
@@ -15,8 +16,12 @@ const desktop = { width: 1366, height: 768 }
 const errors = []
 
 async function session(browser, baseURL, options = {}) {
+  // WebKit upgrades even loopback HTTP via upgrade-insecure-requests.
+  // Give it an HTTPS origin, serving the unmodified local Wrangler responses.
+  const proxy = browser.browserType() === webkit
+  const origin = proxy ? baseURL.replace('http:', 'https:') : baseURL
   const context = await browser.newContext({
-    baseURL,
+    baseURL: origin,
     viewport: phone,
     reducedMotion: 'reduce',
     serviceWorkers: 'block',
@@ -24,9 +29,12 @@ async function session(browser, baseURL, options = {}) {
   })
   context.setDefaultTimeout(10000)
   // No analytics, personal destinations, live contact requests or external APIs.
-  await context.route('**/*', route => {
-    if (new URL(route.request().url()).origin === baseURL) return route.continue()
-    return route.abort()
+  await context.route('**/*', async route => {
+    const url = new URL(route.request().url())
+    if (url.origin !== origin) return route.abort()
+    if (!proxy) return route.continue()
+    const response = await context.request.get(baseURL + url.pathname + url.search)
+    return route.fulfill({ response })
   })
   context.on('page', page => {
     page.on('pageerror', error => errors.push(page.url() + ' ' + error.message))
@@ -65,7 +73,7 @@ async function checkAccessibility(page) {
 
 async function portfolio(browser, origin) {
   const page = await session(browser, origin)
-  for (const design of DESIGNS) {
+  for (const { page: design } of DESIGNS) {
     await page.setViewportSize(desktop)
     await open(page, '/' + design + '/')
     await checkAccessibility(page)
@@ -117,6 +125,15 @@ async function portfolio(browser, origin) {
     assert.match(await fallback.getAttribute('href'), /^mailto:.*Unconfirmed%20message/)
     assert.equal(await page.inputValue('#message'), 'Unconfirmed message')
     assert.ok(await page.isEnabled('#contact-form button[type=submit]'))
+    await page.evaluate(() => {
+      window.fetch = async () => new Response('', { status: 503 })
+    })
+    await page.click('#contact-form button[type=submit]')
+    await page.waitForFunction(() =>
+      document.querySelector('#contact-form [role=status]').textContent.includes('Could not confirm'),
+    )
+    assert.ok(await fallback.isVisible())
+    assert.equal(await page.inputValue('#message'), 'Unconfirmed message')
     // Hold the response so editing during submission is deterministic.
     await page.evaluate(() => {
       window.fetch = () =>
@@ -134,7 +151,8 @@ async function portfolio(browser, origin) {
     assert.equal(await page.inputValue('#message'), '')
   }
   await page.selectOption('#home-design', 'v2')
-  await open(page, '/')
+  await page.goto('/')
+  await page.waitForURL('**/v2/')
   assert.equal(await page.inputValue('#home-design'), 'v2')
   assert.ok(await page.locator('.m-nav').count())
   await page.selectOption('#home-design', '')
@@ -144,7 +162,7 @@ async function portfolio(browser, origin) {
   )
   await page.context().close()
   const plain = await session(browser, origin, { javaScriptEnabled: false })
-  for (const path of ['/v1/', '/v2/']) {
+  for (const path of ['/', '/v1/', '/v2/']) {
     await plain.goto(path)
     await plain.click('header a[href="#contact"]')
     assert.ok(plain.url().endsWith('#contact'))
@@ -260,6 +278,7 @@ async function launchers(page) {
 async function savedChoices(page) {
   await open(page, '/fit/')
   await page.check('input[name=warmup]')
+  assert.equal(await page.innerText('#workout-saved'), 'Saved here')
   await page.click('#open-settings')
   await page.locator('[data-palette=paper]').click()
   await page.reload()
@@ -608,6 +627,8 @@ async function offline(browser, origin) {
   const page = await session(browser, origin, { serviceWorkers: 'allow' })
   const scopes = [
     'start',
+    'fit',
+    'books',
     'hope',
     'pomodoro',
     'quotes',
@@ -635,10 +656,29 @@ async function offline(browser, origin) {
       throw new Error('Offline installation did not complete for ' + path)
     }, scope)
   }
+  for (const [path, save, remove] of [
+    ['/books/atomic-habits/', 'Save offline', 'Remove offline copy'],
+    ['/kannada/', 'Download audio', 'Remove downloaded audio'],
+  ]) {
+    await open(page, path)
+    await page.click('#reader-options')
+    await page.getByRole('button', { name: save }).click()
+    await page.getByRole('button', { name: remove }).waitFor({ timeout: 30000 })
+  }
+  scopes.push('books/atomic-habits')
   await page.context().setOffline(true)
   for (const scope of scopes) {
     const response = await page.goto('/' + scope + '/')
     assert.ok(response.ok() && response.fromServiceWorker(), scope)
+    if (scope === 'kannada') {
+      const clip = await page.evaluate(async () => {
+        const response = await fetch(document.querySelector('audio').src, { headers: { Range: 'bytes=0-90' } })
+        return [response.status, (await response.arrayBuffer()).byteLength]
+      })
+      assert.deepEqual(clip, [206, 91])
+    }
+    if (scope === 'books/atomic-habits')
+      assert.ok(await page.evaluate(() => document.querySelector('link[rel=stylesheet]').sheet !== null))
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
     assert.ok(
       await page.evaluate(async () => {
@@ -661,12 +701,36 @@ async function profile(page) {
       elements: document.getElementsByTagName('*').length,
       domReadyMs: Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd),
     }))
-    console.log('Mobile viewport, 4x CPU slowdown', path, metrics)
+    await page.click('#search-button')
+    const latency = await page.evaluate(
+      term => {
+        const input = document.querySelector('#find-input')
+        input.value = term
+        const start = performance.now()
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+        if (!document.querySelector('#find-results [aria-selected=true]'))
+          throw new Error('No search result for ' + term)
+        return Math.round(performance.now() - start)
+      },
+      path.includes('python') ? 'binary search' : path.includes('kannada') ? 'milk' : 'cache',
+    )
+    console.log('Mobile viewport, 4x CPU slowdown', path, { ...metrics, firstSearchMs: latency })
+    assert.ok(latency < 400, path + ' first search took ' + latency + ' ms')
+    await page.keyboard.press('Enter')
+    assert.ok(
+      await page.evaluate(() => document.activeElement.classList.contains('is-found')),
+      path + ' focus after search',
+    )
+    await page.keyboard.press('Tab')
+    assert.ok(
+      await page.evaluate(() => !document.activeElement.closest('.trail')),
+      path + ' tab returned to breadcrumb',
+    )
   }
   await client.detach()
 }
 
-const dev = await unstable_dev('worker/index.js', {
+const dev = await unstable_dev(undefined, {
   config: 'wrangler.jsonc',
   ip: '127.0.0.1',
   port: 0,
@@ -682,6 +746,9 @@ try {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] })
   try {
     await portfolio(browser, origin)
+    await visualChecks(await session(browser, origin))
+    await navigation(await session(browser, origin))
+    await interactions(await session(browser, origin, { hasTouch: true }))
     const page = await session(browser, origin)
     await accessibility(browser, origin)
     await wideLayouts(browser, origin)
@@ -696,10 +763,19 @@ try {
     await profile(page)
     await page.context().close()
     await offline(browser, origin)
-    assert.deepEqual(errors, [])
   } finally {
     await browser.close()
   }
+  for (const engine of [firefox, webkit]) {
+    const other = await engine.launch()
+    try {
+      await navigation(await session(other, origin))
+      console.log(engine.name() + ' navigation, settings, library and bookmarks passed')
+    } finally {
+      await other.close()
+    }
+  }
+  assert.deepEqual(errors, [])
 } finally {
   await dev.stop()
 }

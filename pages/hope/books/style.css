@@ -1024,3 +1024,60 @@ main .editions {
     font-size: 1.0625rem;
   }
 }
+
+.library-actions {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 14px;
+}
+.library-actions button,
+.library-actions select {
+  min-height: 44px;
+}
+.library-actions select {
+  margin-left: auto;
+  max-width: 4rem;
+  color: var(--text);
+}
+.library-actions button:hover {
+  text-decoration: underline;
+}
+#compact-list .book {
+  padding-right: 40px;
+}
+.book button.queue-toggle {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 38px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--accent);
+}
+.shelf .book button.queue-toggle {
+  top: 0;
+  translate: none;
+  background: var(--deep);
+  border-radius: 0 0 0 8px;
+  width: 32px;
+  height: 36px;
+}
+.queue-toggle:hover,
+.book button.queue-toggle[aria-pressed='true'] {
+  background: var(--soft);
+  border-radius: 8px;
+}
+.library-actions:has(select:disabled) select {
+  opacity: 0.6;
+}
+@media (scripting: none) {
+  .library-actions {
+    display: none;
+  }
+}

@@ -72,7 +72,7 @@
 
   /* Layout */
   --pad-x: clamp(1.25rem, 4vw, 3rem);
-  --section-pad: clamp(3.2rem, 7vw, 5.5rem);
+  --section-pad: clamp(2.25rem, 4.6vw, 4rem);
   --radius: 12px;
   --radius-sm: 8px;
   --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px rgba(0, 0, 0, 0.35);
@@ -463,8 +463,8 @@ a:hover {
 
 /* ---------- HERO ---------- */
 .hero {
-  padding-top: clamp(3rem, 7vw, 6rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 380px);
   gap: clamp(1.5rem, 4vw, 3.5rem);
@@ -991,23 +991,6 @@ textarea {
   color: var(--muted);
   font-size: 0.8rem;
 }
-.foot-links {
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-}
-.foot-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--text-soft);
-}
-.foot-top:hover {
-  color: var(--accent);
-}
-
 /* ---------- THEME SWITCH WIPE ---------- */
 /* The theme toggle runs inside a view transition (see main.js, which also
    sets --vt-x/y/r from the button's position). The new theme sweeps out as
@@ -1249,8 +1232,7 @@ textarea:focus-visible {
   .back-to-top,
   .hero-cta,
   .contact-form,
-  .ds-row,
-  .foot-links {
+  .ds-row {
     display: none;
   }
   main {
@@ -1268,5 +1250,38 @@ textarea:focus-visible {
   .cert,
   .edu {
     break-inside: avoid;
+  }
+}
+
+.contact-form :is(input, textarea) {
+  border-color: var(--muted);
+}
+@media screen and (width <= 600px) {
+  .hero-card {
+    grid-template-columns: 128px minmax(0, 1fr);
+    align-items: center;
+    gap: 0 1rem;
+  }
+  .hero-card .profile {
+    grid-row: 1/3;
+  }
+  .hero-place {
+    margin: 0;
+  }
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+  }
+  .nav,
+  .nav-actions {
+    gap: 4px;
+  }
+  .pill-btn {
+    padding-inline: 0.45rem;
+    min-height: 42px;
+  }
+  .nav-actions :is(.icon-btn, .design-trigger) {
+    width: 36px;
+    height: 42px;
   }
 }
