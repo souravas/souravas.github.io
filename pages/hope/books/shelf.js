@@ -141,140 +141,183 @@ const jackets = {
   'mans-search-for-meaning': 'stairs',
   'make-it-stick': 'tiles',
 }
-function cover({ slug, title, author }, small = false) {
+function cover({ slug, title }) {
   let seed = 0
   for (const char of slug) seed = (seed * 31 + char.charCodeAt(0)) >>> 0
   const design = Object.hasOwn(jackets, slug) ? jackets[slug] : designs[seed % designs.length]
   const longest = Math.max(...title.split(' ').map(word => word.length))
   const size = title.length > 30 || longest > 12 ? 'compact' : title.length > 14 || longest > 8 ? 'medium' : 'large'
-  const credit = author.length > 48 ? author.replace(/(, | and ).*$/, ' et al.') : author
   return `<span class="cover ${design} ${size}" aria-hidden="true">
-    <strong>${escapeHtml(title)}</strong>${small ? '' : `<span>${escapeHtml(credit)}</span>`}
-    <svg viewBox="0 0 160 110"><use href="#art-${design}"/></svg>
-  </span>`
+      <strong>${escapeHtml(title)}</strong>
+      <svg viewBox="0 0 160 110"><use href="#art-${design}"/></svg>
+    </span>`
 }
 
-function row(book, rank) {
-  const { title, author, year, time, minutes, summary, topics, category, slug } = book
-  return `<li data-rank="${rank}" data-category="${category}" data-minutes="${minutes}" data-topics="${escapeHtml(topics)}">
-    <div class="book">
-      ${cover(book, true)}
-      <div>
-        <h3><a href="/books/${slug}/">${escapeHtml(title)}</a></h3>
-        <p class="byline">${escapeHtml(author)} · ${year}</p>
-        <p class="summary">${escapeHtml(summary)}</p>
+function row(book, rank, hue) {
+  const { title, author, time, minutes, summary, topics, category, slug } = book
+  const credit = author.length > 40 ? author.replace(/(, | and ).*$/, ' et al.') : author
+  return `<li data-rank="${rank}" data-category="${category}" data-minutes="${minutes}" data-topics="${escapeHtml(topics)}" data-author="${escapeHtml(author)}" title="${escapeHtml(byline(book) + '\n' + summary)}">
+      <div class="book">
+        ${cover(book)}
+        <div>
+          <h3><a href="/books/${slug}/">${escapeHtml(title)}</a></h3>
+          <p class="byline">${escapeHtml(credit)}</p>
+          <p class="facts"><span class="category ${hue}">${categoryName(category)}</span> · ${time.replace(/ hours?$/, 'h')}<span class="progress"></span></p>
+        </div>
       </div>
-      <span class="category">${categoryName(category)}</span>
-      <span class="duration">${time}</span>
-      <span class="progress"></span>
-    </div>
-  </li>`
+    </li>`
 }
 
-// Reserve space for the active chips and unfinished books while the module loads.
-// Sorting alone leaves Continue visible. Check the actual filter options so
-// old or unknown links fall back to the unfiltered library.
+const hues = [
+  'cyan',
+  'orange',
+  'green',
+  'red',
+  'yellow',
+  'purple',
+  'green',
+  'blue',
+  'orange',
+  'pink',
+  'cyan',
+  'yellow',
+  'purple',
+]
+
+function subject({ key, name, books, hue }, ranks, total) {
+  return `<section class="subject" data-shelf="${key}" aria-labelledby="heading-${key}">
+      <header>
+        <h2 id="heading-${key}">${name}</h2>
+        <span class="total">${books.length}</span>
+        <div class="shelf-tools" hidden>
+          <button class="expand" aria-expanded="false" aria-controls="list-${key}" aria-describedby="heading-${key}">See all</button>
+          <button class="previous" aria-label="Previous ${name} books" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="next" aria-label="Next ${name} books"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </header>
+      <ul class="editions" id="list-${key}" role="list">${books.map(book => row(book, ranks.get(book.slug) ?? total, hue)).join('')}</ul>
+    </section>`
+}
+
+// The static shelves are ready to read. Only hold back the list when a
+// saved layout or a URL will change which books appear in the first row.
 const RESTORE_SHELF = `<script>
-  (() => {
-    try {
+    (() => {
       const params = new URLSearchParams(location.search);
       const selected = (id, value) => value && [...document.getElementById(id).options].some(option => option.index && option.value === value);
       const category = location.hash.slice(1) || params.get("category");
-      const results = document.getElementById("results");
-      results.classList.toggle("shelf", localStorage.getItem("library-layout") === "shelf");
       const filters = selected("category", category)
         || selected("duration", params.get("time"))
         || [...document.querySelectorAll("[data-status]")].some(button => button.dataset.status && button.dataset.status === params.get("status"));
-      if (filters || selected("sort", params.get("sort"))) document.getElementById("applied").classList.add("pending");
-      // Avoid flashing the wrong books on a filtered return. If the module
-      // fails, DOMContentLoaded still reveals the complete static catalog.
-      if (filters || params.get("q")) {
-        const count = document.getElementById("count");
-        count.textContent = "Filtering…";
+      const sorted = selected("sort", params.get("sort"));
+      const results = document.getElementById("results");
+      const applied = document.getElementById("applied");
+      if (filters || sorted) applied.classList.add("pending");
+      let compact = false;
+      try { compact = localStorage.getItem("library-layout") === "compact"; } catch {}
+      if (compact || filters || sorted || params.get("q")) {
         results.hidden = true;
         addEventListener("DOMContentLoaded", () => {
           if (!results.hidden) return;
           results.hidden = false;
-          count.textContent = "";
-          document.getElementById("applied").classList.remove("pending");
+          applied.classList.remove("pending");
         }, { once: true });
-        return;
       }
-      const places = Object.entries(JSON.parse(localStorage.getItem("learn-reading")) ?? {});
-      document.getElementById("reading").hidden = !places.some(([path, place]) =>
-        Number.isFinite(place?.percent) && place.percent >= 0 && place.percent < 100 &&
-        results.querySelector('a[href="' + CSS.escape(path) + '"]'));
-    } catch {}
-  })()
-  </script>`
+      if (filters || params.get("q")) return;
+      try {
+        const places = Object.entries(JSON.parse(localStorage.getItem("learn-reading")) ?? {});
+        document.getElementById("reading").hidden = !places.some(([path, place]) =>
+          Number.isFinite(place?.percent) && place.percent >= 0 && place.percent < 100 &&
+          results.querySelector('a[href="' + CSS.escape(path) + '"]'));
+      } catch {}
+    })()
+    </script>`
 
 export function renderShelf(books, recent = []) {
   if (!books.length) return '<p>No book summaries yet.</p>'
-  const categories = new Map()
-  for (const { category } of books) categories.set(category, (categories.get(category) ?? 0) + 1)
-  const options = [...categories].map(
-    ([key, count]) => `<option value="${key}">${categoryName(key)} (${count})</option>`,
-  )
   const sorted = [...books].sort((a, b) => a.title.localeCompare(b.title))
   const ranks = new Map(recent.map(({ slug }, i) => [slug, i]))
-  return `<details class="statistics"><summary>Reading statistics</summary><div class="stats">
-    <span><b>${books.length}</b> books</span>
-    <span><b>${categories.size}</b> categories</span>
-    <span hidden><b id="finished"></b> completed</span>
-    <span hidden><b id="estimate"></b> estimated reading time so far</span>
-    <progress id="completion" aria-label="Library completed" max="${books.length}" value="0"></progress>
-  </div></details>
-  <section id="reading" hidden>
-    <h2>Continue reading</h2>
-    <ul class="reading-list" role="list"></ul>
-  </section>
-
-  <section id="catalog" aria-labelledby="all-title">
-    <div class="catalog-tools">
-      <div class="library-top">
-        <button id="filter-button" aria-haspopup="dialog" aria-controls="filter-sheet" hidden>Filters</button>
-      </div>
-      <div class="section-head">
-        <h2 id="all-title">All books</h2>
-        <span id="count" role="status"></span>
-        <div class="views" hidden><button data-view="index">Index</button><button data-view="shelf">Shelf</button></div>
-      </div>
-      <div id="applied"></div>
-    </div>
-    <dialog class="settings-sheet" id="filter-sheet" aria-labelledby="filter-title">
-      <header class="settings-head"><h2 id="filter-title">Sort and filter</h2><button id="filter-done" autofocus>Done</button></header>
-      <div class="filters">
-        <strong>Reading status</strong>
-        <div role="group" aria-label="Reading status">
-          <button data-status="" aria-pressed="true">All</button>
-          <button data-status="unread" aria-pressed="false">Unread</button>
-          <button data-status="reading" aria-pressed="false">Reading</button>
-          <button data-status="completed" aria-pressed="false">Completed</button>
+  const groups = [...Map.groupBy(sorted, book => book.category)]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, books], i) => ({ key, books, name: categoryName(key), hue: hues[i % hues.length] }))
+  const options = groups.map(({ key, name, books }) => `<option value="${key}">${name} (${books.length})</option>`)
+  const categories = groups.map(
+    ({ key, name, books, hue }) =>
+      `<button data-category="${key}" class="${hue}">${name}<span>${books.length}</span></button>`,
+  )
+  return `<details class="statistics"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19v-7m7 7V5m7 14V9"/></svg>Reading statistics</summary><div class="stats">
+      <span><b>${books.length}</b> books</span>
+      <span><b>${groups.length}</b> categories</span>
+      <span hidden><b id="finished"></b> completed</span>
+      <span hidden><b id="estimate"></b> estimated reading time so far</span>
+      <progress id="completion" aria-label="Library completed" max="${books.length}" value="0"></progress>
+    </div></details>
+    <section id="reading" hidden>
+      <h2>Continue reading</h2>
+      <ul class="reading-list" role="list"></ul>
+    </section>
+    <section id="catalog" class="shelf" aria-label="Book catalog">
+      <div class="catalog-tools" hidden>
+        <div class="library-top">
+          <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" aria-label="Search library" placeholder="Search books" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+          <button id="filter-button" aria-haspopup="dialog" aria-controls="filter-sheet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3M8 5v4h5V5zm5 10v4h5v-4z"/></svg>Filters</button>
         </div>
-        <label for="sort">Sort by</label>
-        <select id="sort" aria-label="Sort books">
-          <option value="title">Title A–Z</option>
-          <option value="author">Author</option>
-          <option value="minutes">Shortest</option>
-          ${recent.length ? '<option value="recent">Newest</option>' : ''}
-          <option value="progress">Progress</option>
-        </select>
-        <label for="category">Category</label>
-        <select aria-label="Category" id="category">
-          <option value="">All categories</option>${options.join('')}
-        </select>
-        <label for="duration">Reading time</label>
-        <select aria-label="Reading time" id="duration">
-          <option value="">Any length</option>
-          <option value="short">Up to 2 hours</option>
-          <option value="medium">Over 2 to 3 hours</option>
-          <option value="long">Over 3 hours</option>
-        </select>
-        <button id="clear" hidden>Reset search and filters</button>
+        <div class="section-head">
+          <h2 id="all-title">All books</h2>
+          <label class="choice subjects">
+            <select aria-label="Category" id="category">
+              <option value="">All categories</option>${options.join('')}
+            </select>
+          </label>
+          <span id="count" role="status"></span>
+        </div>
+        <label class="choice order">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></svg>
+          <select id="sort" aria-label="Sort books">
+            <option value="title">Title A–Z</option>
+            <option value="author">Author</option>
+            <option value="minutes">Shortest</option>
+            ${recent.length ? '<option value="recent">Newest</option>' : ''}
+            <option value="progress">Progress</option>
+          </select>
+        </label>
+        <div class="views" role="group" aria-label="Library view"><button data-view="shelf">Shelf</button><button data-view="compact">Compact</button></div>
+        <div id="applied"></div>
       </div>
-    </dialog>
-    <ul id="results" role="list">${sorted.map(book => row(book, ranks.get(book.slug) ?? books.length)).join('')}</ul>
-    ${RESTORE_SHELF}
-    <p id="empty" hidden>No books match these filters.</p>
-  </section>`
+      <dialog class="settings-sheet" id="filter-sheet" aria-labelledby="filter-title">
+        <header class="settings-head"><h2 id="filter-title">Filters</h2><button id="filter-done" autofocus>Done</button></header>
+        <div class="filters">
+          <strong>Reading status</strong>
+          <div role="group" aria-label="Reading status">
+            <button data-status="" aria-pressed="true">All</button>
+            <button data-status="unread" aria-pressed="false">Unread</button>
+            <button data-status="reading" aria-pressed="false">Reading</button>
+            <button data-status="completed" aria-pressed="false">Completed</button>
+          </div>
+          <label for="duration">Reading time</label>
+          <select aria-label="Reading time" id="duration">
+            <option value="">Any length</option>
+            <option value="short">Up to 2 hours</option>
+            <option value="medium">Over 2 to 3 hours</option>
+            <option value="long">Over 3 hours</option>
+          </select>
+          <button id="clear" hidden>Reset search and filters</button>
+        </div>
+      </dialog>
+      <div id="results">
+        <div id="categories" role="group" aria-label="Categories">
+          <h2>Categories</h2>
+          <button data-category=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>All books<span>${books.length}</span></button>
+          ${categories.join('')}
+        </div>
+        <ul id="compact-list" role="list" aria-label="Books"></ul>
+        ${groups.map(group => subject(group, ranks, books.length)).join('')}
+        <p id="empty" hidden>No books match these filters.</p>
+      </div>
+      ${RESTORE_SHELF}
+    </section>`
 }

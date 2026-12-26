@@ -269,6 +269,57 @@ async function savedChoices(page) {
   console.log('Checklist and theme kept after a reload')
 }
 
+async function library(browser, origin) {
+  const page = await session(browser, origin)
+  await open(page, '/books/')
+  const rows = page.locator('#results li:visible')
+  const count = await rows.count()
+  const psychology = page.locator('[data-shelf=psychology]')
+  const shelf = page.locator('[data-view=shelf]')
+  const compact = page.locator('[data-view=compact]')
+  assert.equal(await shelf.getAttribute('aria-pressed'), 'true')
+  const subjectCount = await psychology.locator('li').count()
+  await psychology.locator('.next').click()
+  await page.waitForFunction(() => document.querySelector('#list-psychology').scrollLeft > 0)
+  await psychology.locator('.expand').click()
+  assert.ok(await psychology.locator('ul').evaluate(list => list.scrollWidth <= list.clientWidth + 1))
+  await psychology.locator('.expand').click()
+  assert.ok(await psychology.locator('.next').isEnabled())
+
+  await compact.click()
+  await page.reload()
+  assert.equal(await compact.getAttribute('aria-pressed'), 'true')
+  assert.equal(await rows.count(), count)
+  const titles = await rows.locator('h3').allTextContents()
+  assert.deepEqual(
+    titles,
+    [...titles].sort((a, b) => a.localeCompare(b)),
+  )
+  await page.setViewportSize(desktop)
+  await page.click('#categories [data-category=psychology]')
+  assert.equal(await rows.count(), subjectCount)
+  assert.ok(await rows.evaluateAll(items => items.every(row => row.dataset.category === 'psychology')))
+  assert.equal(new URL(page.url()).searchParams.get('category'), 'psychology')
+  await checkAccessibility(page)
+  await shelf.click()
+  assert.equal(await page.locator('.subject:visible').count(), 1)
+  assert.ok(await psychology.locator('ul').evaluate(list => list.scrollWidth <= list.clientWidth + 1))
+  await page.selectOption('#category', '')
+  await page.fill('#query', 'James Clear')
+  assert.ok(await page.locator('#results a[href="/books/atomic-habits/"]').isVisible())
+  const matches = await rows.locator('h3').allTextContents()
+  await compact.click()
+  assert.deepEqual(
+    await rows.locator('h3').allTextContents(),
+    matches.sort((a, b) => a.localeCompare(b)),
+  )
+  await page.fill('#query', '')
+  await shelf.click()
+  assert.equal(await rows.count(), count)
+  await page.context().close()
+  console.log('Subject shelves, Compact, saved layout and shared filters passed')
+}
+
 // Hold the scripts back until the page has painted. What they add must already
 // have its room, or everything below it jumps.
 async function stability(browser, origin) {
@@ -633,6 +684,7 @@ try {
     await wideLayouts(browser, origin)
     await alarms(browser, origin)
     await stability(browser, origin)
+    await library(browser, origin)
     await launchers(page)
     await savedChoices(page)
     await readerLayouts(page)

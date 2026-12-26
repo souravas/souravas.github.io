@@ -5,6 +5,7 @@ import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } f
 
 const byId = id => document.getElementById(id)
 const sort = byId('sort')
+const catalog = byId('catalog')
 const results = byId('results')
 const query = byId('query')
 const category = byId('category')
@@ -12,25 +13,92 @@ const duration = byId('duration')
 const buttons = [...document.querySelectorAll('[data-status]')]
 const reading = byId('reading')
 const clear = byId('clear')
+const categoryButtons = document.querySelectorAll('#categories button')
 let status = ''
 
-const books = [...document.querySelectorAll('#results li')].map(row => ({
-  row,
-  path: row.querySelector('a').getAttribute('href'),
-  category: row.dataset.category,
-  minutes: Number(row.dataset.minutes),
-  rank: Number(row.dataset.rank),
-  author: normalize(row.querySelector('.byline').textContent),
-  text: normalize(row.textContent + ' ' + row.dataset.topics),
-}))
+// Each book has one link. It moves between its subject and the full, sorted list.
+const books = [...document.querySelectorAll('#results li')]
+  .map(row => ({
+    row,
+    shelf: row.parentElement,
+    title: row.querySelector('h3').textContent,
+    path: row.querySelector('a').getAttribute('href'),
+    category: row.dataset.category,
+    minutes: Number(row.dataset.minutes),
+    rank: Number(row.dataset.rank),
+    author: normalize(row.dataset.author),
+    text: normalize([row.textContent, row.title, row.dataset.topics].join(' ')),
+  }))
+  .sort((a, b) => a.title.localeCompare(b.title))
 
-function filter() {
+function setupShelf(section) {
+  const list = section.querySelector('ul')
+  const tools = section.querySelector('.shelf-tools')
+  const expand = section.querySelector('.expand')
+  const previous = section.querySelector('.previous')
+  const next = section.querySelector('.next')
+  let expanded = false
+
+  function arrows() {
+    previous.disabled = list.scrollLeft < 1
+    next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1
+  }
+  function measure() {
+    if (!list.clientWidth) return
+    tools.hidden = Boolean(category.value) || (!expanded && list.scrollWidth <= list.clientWidth + 1)
+    arrows()
+  }
+  function showAll(value) {
+    expanded = value
+    section.classList.toggle('expanded', expanded || Boolean(category.value))
+    expand.textContent = expanded ? 'Show less' : 'See all'
+    expand.setAttribute('aria-expanded', expanded)
+  }
+  expand.onclick = () => {
+    showAll(!expanded)
+    list.scrollLeft = 0
+    measure()
+  }
+  previous.onclick = () => list.scrollBy(-list.clientWidth, 0)
+  next.onclick = () => list.scrollBy(list.clientWidth, 0)
+  list.addEventListener('scroll', arrows)
+  new ResizeObserver(measure).observe(list)
+  return {
+    section,
+    measure,
+    update(count, reset) {
+      section.hidden = !count
+      section.querySelector('.total').textContent = count
+      if (reset) {
+        showAll(false)
+        list.scrollLeft = 0
+      }
+    },
+  }
+}
+const shelves = [...document.querySelectorAll('.subject')].map(setupShelf)
+
+function filter(reset = true) {
   const terms = searchTerms(query.value, books)
-  const filters = { terms, status, category: category.value, duration: duration.value }
+  const filters = { terms, status, duration: duration.value }
+  // The rail counts matches in each category even when another is selected.
+  const counts = new Map()
   let count = 0
   for (const book of books) {
-    book.row.hidden = !matches(book, filters)
+    const match = matches(book, filters)
+    if (match) counts.set(book.category, (counts.get(book.category) ?? 0) + 1)
+    book.row.hidden = !match || (category.value !== '' && book.category !== category.value)
     if (!book.row.hidden) count++
+  }
+  const total = [...counts.values()].reduce((sum, n) => sum + n, 0)
+  for (const button of categoryButtons) {
+    const key = button.dataset.category
+    button.setAttribute('aria-pressed', key === category.value)
+    button.querySelector('span').textContent = key ? (counts.get(key) ?? 0) : total
+  }
+  for (const shelf of shelves) {
+    const key = shelf.section.dataset.shelf
+    shelf.update(category.value && key !== category.value ? 0 : (counts.get(key) ?? 0), reset)
   }
   for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.status === status)
   const active = Boolean(query.value || status || category.value || duration.value)
@@ -65,18 +133,21 @@ function filter() {
   results.hidden = false
   byId('empty').hidden = count > 0
   byId('count').textContent = active ? `${count} of ${books.length}` : String(count)
+  if (catalog.classList.contains('shelf')) for (const shelf of shelves) shelf.measure()
 }
 
 function reorder() {
   const sorted = sortBooks(books, sort.value)
-  results.append(...sorted.map(book => book.row))
+  if (catalog.classList.contains('shelf')) {
+    for (const book of sorted) book.shelf.append(book.row)
+  } else {
+    byId('compact-list').append(...sorted.map(book => book.row))
+  }
 }
 function change(event) {
   if (event?.target === sort) reorder()
   filter()
-  if (byId('catalog').getBoundingClientRect().top < 0) {
-    byId('catalog').scrollIntoView()
-  }
+  if (catalog.getBoundingClientRect().top < 0) catalog.scrollIntoView()
   // Keep filters when returning from the reader, including a full reload.
   const url = new URL(location.href)
   url.hash = ''
@@ -105,7 +176,7 @@ function restoreFilters() {
   if (!sort.value) sort.value = 'title'
 }
 
-function refresh() {
+function refresh(initial = false) {
   const saved = readJSON(READING_KEY)
   const stats = progress(books, saved)
   for (const book of books) {
@@ -116,7 +187,8 @@ function refresh() {
     cover.dataset.badge = book.percent >= 100 ? '✓ Finished' : book.percent ? book.percent + '%' : ''
   }
   byId('completion').value = stats.completed
-  if (sort.value === 'progress') reorder()
+  if (sort.value === 'progress' || (initial && (sort.value !== 'title' || catalog.classList.contains('compact'))))
+    reorder()
   byId('finished').textContent = stats.completed
   byId('estimate').textContent = durationLabel(stats.minutes)
   for (const stat of document.querySelectorAll('.stats span')) stat.hidden = false
@@ -125,7 +197,7 @@ function refresh() {
     const link = document.createElement('a')
     link.href = book.path
     const title = document.createElement('h3')
-    title.textContent = book.row.querySelector('h3').textContent
+    title.textContent = book.title
     const detail = document.createElement('p')
     detail.textContent = [book.label, place.section].filter(Boolean).join(' · ')
     const bar = document.createElement('progress')
@@ -137,53 +209,61 @@ function refresh() {
     return item
   })
   reading.querySelector('ul').replaceChildren(...cards)
-  filter()
+  filter(initial)
 }
 
 if (books.length) {
   // Filter chips can change the height of the sticky toolbar. When tabbing
   // backwards the browser may consider an obscured row already visible.
   const toolbar = document.querySelector('.catalog-tools')
+  toolbar.hidden = false
+  new ResizeObserver(() => {
+    catalog.style.setProperty('--toolbar', toolbar.offsetHeight + 'px')
+  }).observe(toolbar)
   results.addEventListener('focusin', ({ target }) => {
     if (getComputedStyle(toolbar).position !== 'sticky') return
-    const top = target.closest('li').getBoundingClientRect().top
+    const top = (target.closest('li') || target).getBoundingClientRect().top
     const inset = toolbar.getBoundingClientRect().height + 6
     if (top < inset) window.scrollBy(0, top - inset)
   })
-  const search = document.querySelector('.search')
-  document.querySelector('.library-top').prepend(search)
-  search.hidden = false
-  document.querySelector('.views').hidden = false
   const viewButtons = document.querySelectorAll('[data-view]')
   function layout(view) {
-    results.classList.toggle('shelf', view === 'shelf')
+    catalog.className = view
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === view))
   }
-  function restoreLayout() {
+  function savedLayout() {
     try {
-      layout(localStorage.getItem('library-layout') === 'shelf' ? 'shelf' : 'index')
-    } catch {
-      layout('index')
-    }
+      if (localStorage.getItem('library-layout') === 'compact') return 'compact'
+    } catch {}
+    return 'shelf'
   }
-  restoreLayout()
+  function switchView(view) {
+    if (catalog.classList.contains(view)) return
+    layout(view)
+    reorder()
+    filter(false)
+  }
+  layout(savedLayout())
   for (const button of viewButtons)
     button.onclick = () => {
-      layout(button.dataset.view)
-      if (byId('catalog').getBoundingClientRect().top < 0) byId('catalog').scrollIntoView()
+      switchView(button.dataset.view)
+      if (catalog.getBoundingClientRect().top < 0) catalog.scrollIntoView()
       try {
         localStorage.setItem('library-layout', button.dataset.view)
       } catch {}
     }
+  for (const button of categoryButtons)
+    button.onclick = () => {
+      category.value = button.dataset.category
+      change()
+    }
   sort.addEventListener('change', change)
   const sheet = byId('filter-sheet')
   const open = byId('filter-button')
-  open.hidden = false
   open.onclick = () => sheet.showModal()
   byId('filter-done').onclick = () => sheet.close()
   restoreFilters()
-  if (sort.value !== 'title' && sort.value !== 'progress') reorder()
-  refresh()
+  refresh(true)
   query.addEventListener('input', change)
   category.addEventListener('change', change)
   duration.addEventListener('change', change)
@@ -216,7 +296,7 @@ if (books.length) {
   })
   addEventListener('pageshow', event => {
     if (event.persisted) {
-      restoreLayout()
+      switchView(savedLayout())
       refresh()
     }
   })
@@ -226,7 +306,7 @@ if (books.length) {
     filter()
   })
   addEventListener('storage', event => {
-    if (event.key === 'library-layout' || event.key === null) restoreLayout()
+    if (event.key === 'library-layout' || event.key === null) switchView(savedLayout())
     if (event.key === READING_KEY || event.key === null) refresh()
   })
 }

@@ -62,7 +62,7 @@ export function durationLabel(minutes) {
   )
 }
 
-// The renderer already orders the source by title. Preserve that order
+// main.js starts with books in title order. Preserve that order
 // for ties and for switching back to the default.
 export function sortBooks(books, order) {
   return [...books].sort((a, b) => {

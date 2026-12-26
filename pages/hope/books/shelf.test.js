@@ -97,13 +97,33 @@ test('the library lists every title, with category counts, chapter keywords and 
   assert.match(html, /data-minutes="120" data-topics="What &quot;counts&quot;\?"/)
   assert.match(html, /<h3><a href="\/books\/me-and-you\/">Me &amp; You<\/a><\/h3>/)
   assert.match(html, /<h3><a href="\/books\/talk\/">Talk<\/a><\/h3>/)
-  assert.match(html, /Alison Wood Brooks · 2025/)
-  assert.match(html, /class="duration">3½ hours/)
+  assert.match(html, /Alison Wood Brooks · 2025 · 3½ hours/)
+  assert.match(html, /Social<\/span> · 3½h/)
   assert.match(html, /data-rank="0" data-category="social"/)
   assert.match(html, /option value="recent"/)
   assert.doesNotMatch(renderShelf(books), /option value="recent"/)
   assert.equal(categoryName('social'), 'Social')
   assert.match(renderShelf([]), /No book summaries yet/)
+})
+
+test('the static library has one shelf per subject and only one copy of each title', () => {
+  const book = { ...TALK, time: '2 hours', minutes: 120, topics: 'Asking', category: 'social', slug: 'talk' }
+  const html = renderShelf([
+    book,
+    { ...book, title: 'Atomic Habits', category: 'habits', slug: 'atomic-habits' },
+    { ...book, title: 'Platonic', slug: 'platonic' },
+  ])
+  assert.match(html, /id="catalog" class="shelf"/)
+  assert.match(html, /data-view="shelf">Shelf<\/button><button data-view="compact">Compact/)
+  assert.deepEqual(
+    [...html.matchAll(/data-shelf="(.*?)"/g)].map(match => match[1]),
+    ['habits', 'social'],
+  )
+  assert.match(html, /id="heading-social">Social<\/h2>\s*<span class="total">2<\/span>/)
+  assert.deepEqual(
+    [...html.matchAll(/<h3><a [^>]*>(.*?)<\/a>/g)].map(match => match[1]),
+    ['Atomic Habits', 'Platonic', 'Talk'],
+  )
 })
 
 test('every book on the site has sound front matter and a note that renders', () => {
