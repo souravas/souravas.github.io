@@ -38,7 +38,6 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 | `/courses` | [Online courses](pages/hope/courses/CLAUDE.md) |
 | `/kannada` | [Kannada lessons and review](pages/hope/kannada/CLAUDE.md) |
 | `/quotes` | [Quote collection](pages/hope/quotes/CLAUDE.md) |
-| `/backup` | [Local backup and restore](pages/apps/backup/CLAUDE.md) |
 | `/chess` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md) |
 | `/fit` | [Workout checklist](pages/apps/fit/CLAUDE.md) |
 | `/pomodoro` | [Focus timer](pages/apps/pomodoro/CLAUDE.md) |

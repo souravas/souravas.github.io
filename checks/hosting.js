@@ -33,7 +33,7 @@ export async function checkHosting(origin) {
     assert.equal(new URL(response.headers.get('location'), origin).pathname, target)
     await response.body?.cancel()
   }
-  for (const path of ['/backup/', '/hope/', '/books/']) {
+  for (const path of ['/start/', '/hope/', '/books/']) {
     assert.match(await (await request(path, 200)).text(), /name="robots" content="noindex, nofollow"/)
   }
   const resume = await request('/assets/resume.pdf', 200)

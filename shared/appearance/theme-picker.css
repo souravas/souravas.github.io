@@ -1,12 +1,3 @@
-.backup-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font: 550 14px/1.4 var(--font-sans);
-  text-underline-offset: 3px;
-}
-
 .theme-family {
   margin: 18px 0 8px;
   color: var(--muted);

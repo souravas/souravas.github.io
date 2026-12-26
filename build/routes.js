@@ -18,7 +18,6 @@ export const BOOKS = findBooks(BOOKS_DIR)
 export const PAGES = new Map(
   Object.entries({
     ...Object.fromEntries(DESIGNS.map(({ page }) => [page, `pages/portfolio/${page}`])),
-    backup: 'pages/apps/backup',
     chess: 'pages/apps/chess',
     fit: 'pages/apps/fit',
     pomodoro: 'pages/apps/pomodoro',

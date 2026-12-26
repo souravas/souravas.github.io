@@ -19,7 +19,7 @@ const PAGE = `${SCOPE}/`
 const CACHE = SCOPE.slice(1)
 const INSTANT = SCOPE === '/start'
 // Retire old scopes so a cached copy cannot outlive a move or deletion.
-const RETIRED = ['/system', '/habits', '/learn'].includes(SCOPE)
+const RETIRED = ['/system', '/habits', '/learn', '/backup'].includes(SCOPE)
 
 // How long the others wait for the network before opening from cache.
 const PATIENCE = 3000

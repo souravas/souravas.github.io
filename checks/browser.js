@@ -163,33 +163,16 @@ async function launchers(page) {
   console.log('Start activation, nested tab counts and 404 recovery passed')
 }
 
-async function backup(page) {
+async function savedChoices(page) {
   await open(page, '/fit/')
   await page.check('input[name=warmup]')
   await page.click('#open-settings')
   await page.locator('[data-palette=paper]').click()
-  await page.click('.backup-link')
-  await page.waitForURL('**/backup/')
-  await page.waitForSelector('#save:enabled')
-  const pending = page.waitForEvent('download')
-  await page.click('#save')
-  const download = await pending
-  const path = await download.path()
-  const data = JSON.parse(readFileSync(path, 'utf8')).data
-  assert.ok(data['fit-workout-warmup'])
-  assert.equal(data['personal-look'].theme, 'paper')
-  await page.evaluate(() => localStorage.clear())
   await page.reload()
-  await page.setInputFiles('#file', path)
-  await page.waitForSelector('input[value="Appearance"]')
-  await page.uncheck('input[value="Appearance"]')
-  page.once('dialog', dialog => dialog.accept())
-  await page.click('#save')
-  await page.waitForFunction(() => document.getElementById('status').textContent.includes('Restored'))
-  assert.equal(await page.evaluate(() => localStorage.getItem('personal-look')), null)
-  await open(page, '/fit/')
   assert.ok(await page.isChecked('input[name=warmup]'))
-  console.log('File download, selective restore and persistence passed')
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('personal-look')).theme), 'paper')
+  await page.evaluate(() => localStorage.clear())
+  console.log('Checklist and theme kept after a reload')
 }
 
 // Hold the scripts back until the page has painted. What they add must already
@@ -301,7 +284,6 @@ async function offline(browser, origin) {
   const page = await session(browser, origin, { serviceWorkers: 'allow' })
   const scopes = [
     'start',
-    'backup',
     'hope',
     'pomodoro',
     'quotes',
@@ -385,7 +367,7 @@ try {
     await accessibility(browser, origin)
     await stability(browser, origin)
     await launchers(page)
-    await backup(page)
+    await savedChoices(page)
     await readerLayouts(page)
     await readers(page)
     await highlights(page)
