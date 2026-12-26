@@ -37,4 +37,4 @@ Inline hashes require byte-for-byte HTML. Check browser CSP errors after zone ch
 
 ## Caching
 
-Default to revalidation, including HTML, service worker, manifests, social cover and résumé. Root responses are also private. Content-hashed JS, CSS, fonts and audio under `/assets/` are immutable for a year. Rename replaced `/fonts/` files and `/assets/*.webp` images and update all references including JSON-LD. Keep `og-cover.webp` and `resume.pdf` stable.
+Default to revalidation, including HTML, service worker, manifests, social cover and résumé. Root responses are also private. Content-hashed JS, CSS and fonts under `/assets/` are immutable for a year. Rename replaced `/fonts/` files and `/assets/*.webp` images and update all references including JSON-LD. Keep `og-cover.webp` and `resume.pdf` stable.

@@ -1,8 +1,9 @@
 /* Service worker for the pages that should open without a network:
    /start, the browser homepage, /pomodoro, /hope, /kannada, /code,
-   /systemdesign, /backup and /quotes. Each page registers this file with its own scope, and
-   each registration is a worker of its own that keeps one page, with
-   the script and fonts it loads, in a cache named after it.
+   /systemdesign and /quotes. Each page registers this file with its
+   own scope, and each registration is a worker of its own that keeps
+   one page, with the script and fonts it loads, in a cache named after
+   it.
 
    /start opens from that cache, so it shows instantly and still works
    when the browser starts before the network is up, then refreshes
@@ -25,20 +26,18 @@ const RETIRED = ['/system', '/habits', '/learn', '/backup'].includes(SCOPE)
 const PATIENCE = 3000
 
 // What the page loads: every same-origin /assets/ or /fonts/ path in
-// its HTML (fonts appear in the inlined CSS and the preload links), and
-// a JSON file of its own (/kannada's cards). The path has to open an
-// attribute or a url(), so a bookmark whose address merely contains
-// /assets/ or /fonts/ is left alone; fetching that from this origin
-// would 404 and fail every refresh.
+// its HTML (fonts appear in the inlined CSS and the preload links). The
+// path has to open an attribute or a url(), so a bookmark whose address
+// merely contains /assets/ or /fonts/ is left alone; fetching that from
+// this origin would 404 and fail every refresh.
 // Nested routes can emit nested chunks such as /assets/code/python-<hash>.js.
-const ASSET = new RegExp(`["'(](/(?:assets|fonts)/(?:[\\w-]+/)*[\\w.-]+|${PAGE}[\\w.-]+\\.json)`, 'g')
+const ASSET = /["'(](\/(?:assets|fonts)\/(?:[\w-]+\/)*[\w.-]+)/g
 const ICON = /<link rel="(?:icon|apple-touch-icon)" href="(\/[\w.-]+\?v=\d+)"/g
 const assetsOf = html => new Set([...html.matchAll(ASSET), ...html.matchAll(ICON)].map(m => m[1]))
 
-// Vite names /assets/ files by their content, as the build does the
-// cards, so a cached copy is current forever. /fonts/ are shared with
-// v1 under fixed names, so a new font would never replace the cached
-// one unless we ask.
+// Vite names /assets/ files by their content, so a cached copy is
+// current forever. /fonts/ are shared with v1 under fixed names, so a
+// new font would never replace the cached one unless we ask.
 const hashed = path => !path.startsWith('/fonts/')
 
 // Send the cached response's validator so the browser passes a 304 through.
@@ -76,9 +75,7 @@ async function store(cache, response, keep = new Set()) {
     const { pathname, search } = new URL(request.url)
     return pathname + search
   })
-  // Kannada downloads audio on request. Keep existing and partial downloads
-  // in wanted so refreshes retain them while the lesson still uses them.
-  const missing = [...wanted].filter(path => !held.includes(path) && !(SCOPE === '/kannada' && path.endsWith('.mp3')))
+  const missing = [...wanted].filter(path => !held.includes(path))
   const unhashed = [...wanted].filter(path => held.includes(path) && !hashed(path))
   await Promise.all([cache.addAll(missing), ...unhashed.map(path => revalidate(cache, path))])
   await cache.put(PAGE, response)
@@ -142,29 +139,8 @@ self.addEventListener('install', event => {
 })
 
 self.addEventListener('activate', event => {
-  if (SCOPE === '/kannada') event.waitUntil(self.clients.claim())
   if (RETIRED) event.waitUntil(Promise.all([caches.delete(CACHE), self.registration.unregister()]))
 })
-
-// Media players can request just a few bytes to open or seek in a clip.
-// The cache holds the complete MP3, including when the device is offline.
-async function audioRange(response, range) {
-  const match = /^bytes=(\d*)-(\d*)$/.exec(range)
-  if (!match || (!match[1] && !match[2])) return response
-  const blob = await response.blob()
-  const from = match[1] ? Number(match[1]) : Math.max(0, blob.size - Number(match[2]))
-  const end = match[1] && match[2] ? Math.min(Number(match[2]) + 1, blob.size) : blob.size
-  if (from >= end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${blob.size}` } })
-  return new Response(blob.slice(from, end), {
-    status: 206,
-    headers: {
-      'Accept-Ranges': 'bytes',
-      'Content-Type': 'audio/mpeg',
-      'Content-Range': `bytes ${from}-${end - 1}/${blob.size}`,
-      'Content-Length': String(end - from),
-    },
-  })
-}
 
 self.addEventListener('fetch', event => {
   if (RETIRED) return
@@ -179,15 +155,7 @@ self.addEventListener('fetch', event => {
   // ignoreVary: the page's module script is requested with an Origin
   // header the cached copy was stored without, so a Vary: Origin
   // response would never match.
-  event.respondWith(
-    caches.match(request, { ignoreVary: true }).then(hit => {
-      if (!hit) return fetch(request)
-      if (SCOPE === '/kannada' && url.pathname.endsWith('.mp3') && request.headers.has('Range')) {
-        return audioRange(hit, request.headers.get('Range'))
-      }
-      return hit
-    }),
-  )
+  event.respondWith(caches.match(request, { ignoreVary: true }).then(hit => hit ?? fetch(request)))
 })
 
 // A notification the page asked this worker to show (/pomodoro, on

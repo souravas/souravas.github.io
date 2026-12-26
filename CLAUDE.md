@@ -37,7 +37,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 | `/code`, `/code/python` | [Code hub and Python reference](pages/hope/code/CLAUDE.md) |
 | `/systemdesign`, `/systemdesign/<course>` | [System design hub and courses](pages/hope/systemdesign/CLAUDE.md) |
 | `/courses` | [Online courses](pages/hope/courses/CLAUDE.md) |
-| `/kannada` | [Kannada lessons and review](pages/hope/kannada/CLAUDE.md) |
+| `/kannada` | [Kannada lessons](pages/hope/kannada/CLAUDE.md) |
 | `/quotes` | [Quote collection](pages/hope/quotes/CLAUDE.md) |
 | `/chess` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md) |
 | `/fit` | [Workout checklist](pages/apps/fit/CLAUDE.md) |
@@ -50,8 +50,8 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 ## Shared conventions
 
 - Edit résumé facts, dates and contacts only in [resume.js](shared/portfolio/resume.js). Use build tokens such as `__YEARS__` for experience counts. All designs use `/` as their canonical URL and `og:url`. Only `/` appears in the sitemap.
-- Personal pages use `noindex`. [Response headers](public/_headers) cover System Design downloads and Kannada cards and audio. Keep shared colours, typography, navigation and buttons in [base.css](shared/base/base.css). Use Inter Tight for labels at 13px or larger, Instrument Serif for titles and JetBrains Mono for code, Kannada pronunciation and typed addresses.
-- The breadcrumb and Settings row spans `--frame` (70rem). Use `--frame` for wide content and `--column` (46rem) for narrow content. Kannada uses 840px. Keep the stable scrollbar gutter so pages line up.
+- Personal pages use `noindex`. [Response headers](public/_headers) cover System Design downloads and Kannada recordings. Keep shared colours, typography, navigation and buttons in [base.css](shared/base/base.css). Use Inter Tight for labels at 13px or larger, Instrument Serif for titles and JetBrains Mono for code, Kannada pronunciation and typed addresses.
+- The breadcrumb and Settings row spans `--frame` (70rem). Use `--frame` for wide content and `--column` (46rem) for narrow content. Keep the stable scrollbar gutter so pages line up.
 - Scripts run after the first paint. Give whatever they add its room in the HTML or CSS, or hold it with a small inline script as [the library](pages/hope/books/CLAUDE.md) does. `check:browser` delays the scripts and fails on a layout shift.
 - Phones draw some symbols as emoji. Follow ↗, ▶ and ↔ with U+FE0E (`&#xFE0E;` in HTML), which asks for text. Safari ignores it for ✳ and ☀, so draw those as SVG. [Tests](build/conventions.test.js) find any left bare.
 - Reuse [dates.js](shared/components/dates.js) for local days, `escapeHtml` from [page-html.js](shared/components/page-html.js) in build-time renderers and `.tool.primary` from base.css for a page's main button.
@@ -69,7 +69,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 
 - [Vite](vite.config.js) orders the plugins. [Documents](build/documents.js) expands templates before HTML processing and inserts long reader content afterwards. [Metadata](build/metadata.js) fills date and experience tokens. [HTML processing](build/html.js) keeps one cacheable stylesheet for book readers, inlines other CSS and checks duplicate IDs in assembled pages. Broken content links, unresolved portfolio markers and invalid quotes warn in dev and fail builds.
 - Use [shared markers](shared/components/page-html.js) as in [Hope](pages/hope/hub/index.html). Personal pages start with `<!--personal-head-->` (variants for Chess, Fit and openers). Keep title and description local. Follow with `<!--personal-icons-->` for indexing and icons, then list font preloads in `<!--fonts:inter-tight instrument-serif-->`. Keep `<!--analytics-->` before the closing body. The build checks CSP, indexing, icons and analytics.
-- Static files bypass Vite. For favicon changes regenerate PNGs, ICO and maskable icon. Bump `ICON_VERSION` in [page-html.js](shared/components/page-html.js) and match [404](public/404.html) and [manifest](public/manifest.webmanifest). Preserve Pomodoro and Kannada icons.
+- Static files bypass Vite. For favicon changes regenerate PNGs, ICO and maskable icon. Bump `ICON_VERSION` in [page-html.js](shared/components/page-html.js) and match [404](public/404.html) and [manifest](public/manifest.webmanifest). Preserve the Pomodoro icons.
 
 ## Deployment
 

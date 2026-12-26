@@ -47,7 +47,7 @@ async function checkAccessibility(page) {
   // Lay out the sections a long page skips while they are off screen. axe
   // measures inside them, but their wide tables take focus only once drawn.
   await page.evaluate(async () => {
-    for (const el of document.querySelectorAll('.sec, .lesson')) el.style.contentVisibility = 'visible'
+    for (const el of document.querySelectorAll('.sec')) el.style.contentVisibility = 'visible'
     for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
   })
   await page.evaluate(axe)
@@ -214,7 +214,7 @@ async function stability(browser, origin) {
 // a sheet. An outline without its styles is still visible, so measure both.
 async function readerLayouts(page) {
   const outline = page.locator('#reader-outline')
-  for (const path of ['/books/atomic-habits/', '/code/python/', '/systemdesign/beginners/']) {
+  for (const path of ['/books/atomic-habits/', '/code/python/', '/systemdesign/beginners/', '/kannada/']) {
     await page.setViewportSize(desktop)
     await open(page, path)
     const rail = await outline.boundingBox()

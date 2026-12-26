@@ -15,7 +15,7 @@
       places = {}
     }
     const left = Object.entries(places).filter(
-      ([path, place]) => /^\/[\w-]+\/[\w-]+\/$/.test(path) && Number.isFinite(place?.percent),
+      ([path, place]) => /^(?:\/[\w-]+){1,2}\/$/.test(path) && Number.isFinite(place?.percent),
     )
     const far = ({ percent }) => (percent >= 100 ? 'Finished' : `${Math.max(1, percent)}% read`)
 

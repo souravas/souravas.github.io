@@ -27,7 +27,7 @@ Keep `learn-settings.textSize` independent of palette scope. Timer preferences s
 - Use `--deep` for code, outlines and reader bars, `--face` for cards and `--bg` for the page. In readers `h2` takes `--accent` and `h3` takes `--second`. Elsewhere section headings take `--second`, because the accent marks what can be pressed.
 - Give an icon or a page's mark its colour with a hue class from [base.css](../base/base.css) (`red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink`), the same on its key, card and page. Notes set `--hue` and tint themselves 9% with it. Use `--green` and `--red` for right and wrong. Keep running text in `--body`.
 - The `--code-*` colours colour Python only, by the token classes in [markdown.js](../reader/markdown.js).
-- To add a colour, return it from `themePaint`, allow its name in theme-head.js and add its default to base.css. Print colours for readers and Kannada are in [reader.css](../reader/reader.css).
+- To add a colour, return it from `themePaint`, allow its name in theme-head.js and add its default to base.css. Print colours for readers are in [reader.css](../reader/reader.css).
 
 ## Palette changes
 

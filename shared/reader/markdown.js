@@ -1,11 +1,11 @@
 /* ============================================================
-   SOURAV — Books, Code and System Design, build-time Markdown renderer
-   Turns the reference documents and the system design note into
+   SOURAV — the document readers' build-time Markdown renderer
+   Turns the books, courses, Kannada lessons and Python reference into
    the pages' HTML, including Python highlighting.
    build/documents.js imports this; the browser never loads it.
    It reads the Markdown the documents use — headings, paragraphs,
-   pipe tables, lists, blockquotes, fenced code, inline code, bold,
-   italics and links.
+   pipe tables, lists, blockquotes, callouts, fenced code, inline code,
+   bold, italics, links and links to recordings.
    ============================================================ */
 
 import { escapeHtml } from '../components/page-html.js'
@@ -24,6 +24,8 @@ const TABLE_ROW = /^\s*\|/
 const ORDERED = /^\s*(\d+)[.)]\s+(.*)$/
 const BULLET = /^\s*[-*+]\s+(.*)$/
 const QUOTE = /^> ?(.*)$/
+// Obsidian's callouts, folded when a hyphen follows: "> [!example]- Answer".
+const CALLOUT = /^\[!([a-z]+)\](-?)\s*(.+)$/
 const RULE = /^\s*([-*_])(?:\s*\1){2,}\s*$/
 const FENCE = /^```(\w*)\s*$/
 const startsBlock = line =>
@@ -70,7 +72,12 @@ export function parseBlocks(lines) {
         quote.push(m[1])
         i++
       }
-      blocks.push({ type: 'quote', text: quote.join(' ') })
+      const [, kind, folded, title] = CALLOUT.exec(quote[0]) ?? []
+      blocks.push(
+        kind
+          ? { type: 'callout', kind, folded: Boolean(folded), title, blocks: parseBlocks(quote.slice(1)) }
+          : { type: 'quote', text: quote.join(' ') },
+      )
     } else if (RULE.test(line)) {
       // The files rule off each section, and the page's sections rule
       // themselves off.
@@ -414,13 +421,28 @@ function renderList(block, ctx, className = '') {
   return `<${tag}${cls}${start}>${block.items.map(item => `<li>${inline(item, ctx)}</li>`).join('')}</${tag}>`
 }
 
+// A paragraph that is only a link to a recording plays it.
+const AUDIO = /^\[([^\]]+)\]\((\/\S+\.mp3)\)$/
+
 // The notes a book summary adds to what the book says, by how each opens.
 const NOTES = { 'Fact check': 'fact-check', 'Later research': 'later-research' }
 
 function renderBlock(block, ctx, topic) {
   switch (block.type) {
-    case 'paragraph':
+    case 'paragraph': {
+      const [, name, src] = AUDIO.exec(block.text) ?? []
+      if (src)
+        return `<audio controls preload="none" src="${escapeHtml(src)}" aria-label="${escapeHtml(name)}"></audio>`
       return `<p>${inline(block.text, ctx)}</p>`
+    }
+    case 'callout': {
+      const title = inline(block.title, ctx)
+      const body = block.blocks.map(each => renderBlock(each, ctx, topic)).join('\n')
+      const cls = `class="callout callout-${block.kind}"`
+      return block.folded
+        ? `<details ${cls}><summary>${title}</summary>${body}</details>`
+        : `<blockquote ${cls}><p><strong>${title}</strong></p>${body}</blockquote>`
+    }
     case 'quote': {
       const kind = NOTES[/^\*\*(.+?)\.\*\*/.exec(block.text)?.[1]]
       return `<blockquote${kind ? ` class="${kind}"` : ''}><p>${inline(block.text, ctx)}</p></blockquote>`
@@ -490,7 +512,8 @@ function estimate(blocks, size, toc) {
           (sum, row) => sum + size.row + size.rowLine * linesOf(row.map(stripInline).join(''), size.rowChars),
           0,
         )
-    } else if (block.type === 'code' && block.height) h += block.height + size.figure
+    } else if (block.type === 'callout') h += block.folded ? 64 : 72 + estimate(block.blocks, size, '')
+    else if (block.type === 'code' && block.height) h += block.height + size.figure
     else if (block.type === 'code') {
       h +=
         size.code +
@@ -605,6 +628,7 @@ const WORDS_A_MINUTE = 240
 const textOf = block => {
   if (block.type === 'list') return block.items.join(' ')
   if (block.type === 'table') return [block.header, ...block.rows].flat().join(' ')
+  if (block.type === 'callout') return [block.title, ...block.blocks.map(textOf)].join(' ')
   return block.text ?? ''
 }
 

@@ -287,7 +287,7 @@ body {
 }
 
 /* ---------- Controls ----------
-   /kannada's actions: Start in the mode's colour, Reset and +5 quiet
+   Start in the mode's colour, Reset and +5 quiet
    either side. Start keeps the middle, so it never moves when they
    show. */
 .controls {

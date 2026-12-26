@@ -16,6 +16,12 @@ const pages = {
     search: ' title="Search the note, or just start typing"',
     hint: 'Search headings, code and text in this course.',
   },
+  kannada: {
+    above: ['start', 'hope'],
+    links: '<li><a href="#contents">Contents</a></li>',
+    search: '',
+    hint: 'Search the lessons in English or Kannada.',
+  },
   python: {
     above: ['start', 'hope', 'code'],
     links:
@@ -28,13 +34,13 @@ const pages = {
 }
 
 export function readerTemplate(html) {
-  const marker = html.match(/<!--reader:(book|course|python)-->/)
+  const marker = html.match(/<!--reader:(book|course|kannada|python)-->/)
   if (!marker) return html
   const kind = marker[1]
   const page = pages[kind]
   const python = kind === 'python'
-  const id = kind === 'book' ? 'contents' : 'modules'
-  const label = kind === 'book' ? 'Contents' : 'Modules'
+  const label = kind === 'course' ? 'Modules' : 'Contents'
+  const id = label.toLowerCase()
   const contents = `<nav class="contents" aria-labelledby="${id}">
         <h2 class="label" id="${id}">${label}</h2>
         <!--modules-->

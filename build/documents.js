@@ -1,7 +1,5 @@
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { renderNote } from '../pages/hope/kannada/render.js'
 import { DOCS as CODE_DOCS, renderDocs } from '../pages/hope/code/render.js'
 import { escapeHtml } from '../shared/components/page-html.js'
 import { noteTime, renderNotebook } from '../shared/reader/markdown.js'
@@ -42,63 +40,27 @@ const problems = name => {
   }
 }
 
-// The Kannada page's content lives in its note.md. Its renderer turns
-// it into HTML at index.html's <!--note--> marker, and into the
-// Lessons sheet's grid at <!--lessons-->, in dev as well as the build;
-// dev reloads the page when the note changes. Every in-page link has to
-// land on an id, so a renamed heading warns in dev and fails the build.
-const KANNADA_NOTE = pageSource('kannada', 'note.md')
-
-// The quizzes' cards, built from the note's tables, go in a file of their
-// own (/kannada/cards.<hash>.json, named in the page's <!--cards--> meta)
-// so the page stays light; main.js fetches it once the page is idle. The
-// hash changes with the cards, so a cached page never meets new cards.
-
+// /kannada is a course in a single note.md, with a page of its own.
 export const kannadaNote = () => {
-  let root = process.cwd()
-  let cards = null
-  const found = problems('kannada-note')
-  const { warn } = found
-  const render = () => {
-    const note = renderNote(readFileSync(resolve(root, KANNADA_NOTE), 'utf8'), { warn })
-    const json = JSON.stringify(note.cards)
-    const hash = createHash('sha1').update(json).digest('hex').slice(0, 8)
-    cards = { fileName: `kannada/cards.${hash}.json`, source: json }
-    return note
-  }
+  const name = 'kannada-note'
+  const found = problems(name)
+  const file = pageSource('kannada', 'note.md')
+  let root
   return {
-    name: 'kannada-note',
+    name,
     configResolved(config) {
       root = config.root
       found.configure(config)
     },
     configureServer(server) {
-      const note = resolve(root, KANNADA_NOTE)
-      watchReferences(server, [note])
-      // Dev serves the cards of the note as it is now, whatever the hash.
-      server.middlewares.use((req, res, next) => {
-        const path = req.url.split('?')[0]
-        if (!/^\/kannada\/cards\.[0-9a-f]+\.json$/.test(path)) return next()
-        render()
-        res.setHeader('Content-Type', 'application/json')
-        res.end(cards.source)
-      })
-    },
-    generateBundle() {
-      if (cards) this.emitFile({ type: 'asset', fileName: cards.fileName, source: cards.source })
+      watchReferences(server, [resolve(root, file)])
     },
     transformIndexHtml: {
-      order: 'pre',
-      handler(html) {
-        if (!html.includes('<!--note-->')) return html
-        const note = render()
-        const out = html
-          .replace('<!--note-->', () => note.html)
-          .replace('<!--lessons-->', () => note.jump)
-          .replace('<!--cards-->', () => `<meta name="cards" content="/${cards.fileName}" />`)
-        found.checkLinks(out)
-        found.settle()
-        return out
+      order: 'post',
+      handler(html, ctx) {
+        if (resolve(ctx.filename) !== resolve(root, pageSource('kannada'))) return html
+        const source = readFileSync(resolve(root, file), 'utf8')
+        return fillReference(html, renderNotebook(source, { file, warn: found.warn }), found)
       },
     },
   }

@@ -117,6 +117,16 @@ test('/hope continues the one last left unfinished', () => {
   assert.deepEqual([href, title, text], ['/books/platonic/', 'Platonic', '3 › Initiative · 12% read'])
 })
 
+test('/hope continues Kannada, whose address has one part', () => {
+  const { href, text } = run(
+    JSON.stringify({ '/kannada/': place({ title: 'Kannada', section: 'Beginner › Lesson 4' }) }),
+    {
+      hub: true,
+    },
+  )
+  assert.deepEqual([href, text], ['/kannada/', 'Beginner › Lesson 4 · 39% read'])
+})
+
 test('nothing read, or nothing readable, shows nothing', () => {
   for (const saved of [
     null,

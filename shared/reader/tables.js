@@ -15,7 +15,7 @@
       const wide = sideways || box.scrollHeight > box.clientHeight
       if (!wide && !box.hasAttribute('tabindex')) continue
       if (wide) {
-        const topic = box.closest('.sec, .lesson')?.querySelector('h3, h2')?.textContent.trim()
+        const topic = box.closest('.sec')?.querySelector('h3, h2')?.textContent.trim()
         box.tabIndex = 0
         box.setAttribute('role', 'group')
         box.setAttribute(

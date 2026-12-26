@@ -10,6 +10,7 @@ const styles = ['base/base.css', 'appearance/appearance.css', 'reader/reader.css
 for (const [template, parent, index] of [
   ['books/book.html', '/books/', 'contents'],
   ['systemdesign/reader.html', '/systemdesign/', 'modules'],
+  ['kannada/index.html', '/hope/', 'contents'],
   ['code/python/index.html', '/code/', null],
 ]) {
   test(template + ' keeps navigation, keyboard access and rendering hooks', () => {
