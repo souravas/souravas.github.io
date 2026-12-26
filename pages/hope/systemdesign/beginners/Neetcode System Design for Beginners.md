@@ -57,7 +57,8 @@ Storage capacity is measured in bytes. A **bit** has two possible values, `0` an
 
 | Unit | Bytes | Example scale |
 | --- | ---: | --- |
-| Megabyte (MB) | 10⁶ | A small data transfer |
+| Kilobyte (KB) | 10³ | A short text file |
+| Megabyte (MB) | 10⁶ | A phone photo is often a few MB |
 | Gigabyte (GB) | 10⁹ | A USB drive's capacity is often expressed in GB |
 | Terabyte (TB) | 10¹² | A computer drive may hold hundreds of GB or several TB |
 
@@ -84,7 +85,7 @@ Reading a file line by line also involves two roles. The operating system arrang
 
 ### CPU Cache and the Memory Hierarchy
 
-The CPU looks for data in small, fast memories called **caches**. Finding a copy is a **hit**. On a **miss**, the processor checks the next level. If all three caches miss, the data may still be in RAM. The operating system may need to fetch data from storage if it is absent from RAM.
+The CPU looks for data in small, fast memories called **caches**. Many CPUs have three levels, L1, L2 and L3. Finding a copy is a **hit**. On a **miss**, the processor checks the next level. If every cache misses, the data may still be in RAM. The operating system may need to fetch it from storage if it is absent from RAM.
 
 ```mermaid
 flowchart TB
@@ -111,10 +112,9 @@ flowchart TB
 
 On that scale, moving a read from a hard disk to RAM cuts months to minutes. Moving a request from across an ocean to the same data center cuts years to days. The size of the transfer matters too. Reading a single value from RAM and copying a whole megabyte are different operations.
 
-CPU caches are small, fast memories on the processor. Many CPUs use three levels. **L1** is usually the smallest and fastest, **L2** is typically larger, and **L3** is typically larger and slower again. CPU cache commonly uses **static RAM (SRAM)**. Main memory commonly uses **dynamic RAM (DRAM)**, which stores more bits per unit of chip area and needs periodic refresh. The cache's speed comes from the memory technology as well as its proximity to the CPU. [MIT OpenCourseWare on memory technology and caches](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/#19)
+**L1** is usually the smallest and fastest cache, **L2** is typically larger, and **L3** is typically larger and slower again. CPU cache commonly uses **static RAM (SRAM)**. Main memory commonly uses **dynamic RAM (DRAM)**, which stores more bits per unit of chip area and needs periodic refresh. The cache's speed comes from the memory technology as well as its proximity to the CPU. [MIT OpenCourseWare on memory technology and caches](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/#19)
 
-- **Cache hit.** The requested instruction or data has a valid copy in the cache. The CPU can use it without fetching it again from a slower level.
-- **Cache miss.** The CPU checks the next cache level and eventually RAM if needed. The hardware can bring in a block containing the requested bytes so a later access can hit. When the cache runs out of space, it replaces an existing block.
+- **Filling the cache.** After a miss, the hardware can bring in a block containing the requested bytes so a later access can hit. When the cache runs out of space, it replaces an existing block.
 - **Locality.** The instructions in the array loop are fetched repeatedly, and adjacent array elements tend to be accessed together. A small cache can make a large difference when a program repeatedly accesses a small portion of its instructions and data. CPU hardware manages ordinary cache fills and replacements.
 - **Writes.** A cache can hold updated data before it reaches RAM, depending on the cache's write policy. RAM and the CPU cache are both volatile. An application saves data persistently by writing it to disk through the operating system. [MIT OpenCourseWare on cache operation](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/)
 
@@ -124,7 +124,7 @@ A browser can keep copies of HTML, CSS, JavaScript, and images from web response
 
 ### Moore's Law and Single-Machine Limits
 
-**Moore's Law** is named for Intel co-founder Gordon Moore. His 1975 revision projected that the number of transistors on an integrated circuit would roughly double every two years. If a similarly priced chip holds twice as many transistors, the cost per transistor is roughly halved. The prediction concerns transistor count. Clock speed, single-thread performance, and the price of a whole computer are separate measurements. The lesson uses slower gains in CPU speed to illustrate the limits of relying on a faster processor. [Gordon Moore's account of the prediction](https://www.intel.com/pressroom/archive/speeches/moore20030210.htm)
+**Moore's Law** is named for Intel co-founder Gordon Moore. His 1975 revision projected that the number of transistors on an integrated circuit would roughly double every two years. If a similarly priced chip holds twice as many transistors, the cost per transistor is roughly halved. The prediction concerns transistor count. Clock speed, single-thread performance, and the price of a whole computer are separate measurements. Gains in CPU speed have slowed, so relying on a faster processor has limits. [Gordon Moore's account of the prediction](https://www.intel.com/pressroom/archive/speeches/moore20030210.htm)
 
 A machine can take on more work with a larger drive or more drives, more RAM, or a processor with more cache and compute capacity. This is **vertical scaling**, and each resource has a limit on one machine. A **distributed system** combines multiple machines that cooperate on a workload. For example, a dataset that exceeds the capacity of one machine can be split across several, with each machine processing a portion. Distributed systems existed before processor speed gains slowed. The same motivation applies whenever one machine's storage, memory, or compute capacity is insufficient for the workload.
 
@@ -142,7 +142,7 @@ The application needs **persistent storage** for data that must survive a restar
 
 The user's browser or app is the **client**. It sends requests and uses the responses. For a web page, a server can send HTML for structure, CSS for presentation, and JavaScript for behavior. The browser loads and renders the page. Frontend code can then call a backend **application programming interface (API)** to retrieve or update data. An API response might carry structured data in **JSON**, which the frontend can use to update the page.
 
-A server can also act as a client of another service. In the lesson's example, NeetCode's backend calls Stripe's API for payments. Using an external API lets the application delegate work to another system, which introduces a network dependency for that operation.
+A server can also act as a client of another service. For example, NeetCode's backend calls Stripe's API for payments. Using an external API lets the application delegate work to another system, which introduces a network dependency for that operation.
 
 ### Scaling and Load Balancing
 
@@ -258,6 +258,8 @@ An idle standby still costs money. In the active-active design, both servers do 
 
 A surge can leave a saturated server able to respond to only some users. A **distributed denial-of-service (DDoS)** attack is a malicious flood from multiple sources that can produce that outcome. A standby can help with a single-server failure, but changing which server receives an overwhelming load can also overwhelm the standby. Redundancy is most useful when the copies can fail independently. Two servers drawing power from the same data center can both go down during a site outage. Placing copies in different sites reduces exposure to that shared failure, provided routing and storage can also survive it.
 
+**Work out the combined availability.** Suppose every title request needs both an app server and a database. Each is up 99.9% of the time and they fail independently. Both are up 0.999 × 0.999 = **99.8%** of the time, which is worse than either part alone. Spare copies work the other way. If either of two independent servers can answer and each is up 99% of the time, both are down for only 0.01 × 0.01 = 0.0001 of the time. One of them is up **99.99%** of the time. Real servers share networks, power and bugs, so treat that figure as a best case. [AWS on dependencies and redundant components](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html)
+
 ### Throughput
 
 **Throughput** is the amount of work completed per unit of time. Use a unit that matches the workload.
@@ -294,6 +296,21 @@ If ten requests start together and each takes one second, all ten can finish in 
 
 Latency also exists within a computer. A CPU cache hit can return data on a nanosecond scale and avoid a slower trip to main memory. Reducing that wait can increase CPU throughput when memory access is the bottleneck. In a distributed system, placing a server closer to users can shorten the network trip. Users on different continents can be routed to nearby servers instead of one distant location. A **content delivery network (CDN)** can also serve cached content from locations closer to users.
 
+### Percentiles and the Slowest Requests
+
+Suppose 100 title requests finish. Ninety-four take 50 ms, four take 400 ms and two take 3 seconds. Sort the waits from shortest to longest and read off positions in the line. The 95th wait is the **95th percentile**, or **p95**.
+
+| Measure | Wait | What it tells you |
+| --- | ---: | --- |
+| Average | 123 ms | No request took this long. Two very slow ones pulled the figure up |
+| p50, the median | 50 ms | At least half the requests finished within 50 ms |
+| p95 | 400 ms | 95 of the 100 finished within 400 ms |
+| p99 | 3 s | The slowest requests are 60 times slower than the typical one |
+
+The target at the start of [[#Design Requirements]], 95 of every 100 lookups within 200 ms, is a p95 target. This service misses it even though its average is well under 200 ms.
+
+Slow requests matter more when one page makes many calls. If a page waits for 10 calls and each is fast 99% of the time, all ten are fast only 0.99¹⁰ of the time, about 90%. Roughly one page in ten waits for a slow call. [Google SRE on percentiles](https://sre.google/sre-book/service-level-objectives/)
+
 > **Try it.** Two identical app servers can each handle 100 title requests per second. At peak, 150 arrive every second. One server restarts. Does the title disappear? Can the other server keep up?
 
 Assume the title was saved in a separate database that stays online. The title survives, but the remaining server falls short by 50 requests per second. If every excess request waits, the queue grows by 50 each second. Keeping data safe and keeping the service responsive are separate goals.
@@ -321,12 +338,12 @@ A **protocol** defines shared rules for communication. IP specifies how a networ
 
 To mail a whole book using small envelopes, Alice could split the pages across ten envelopes. The address on each envelope helps it reach Bob. Page numbers let Bob reconstruct the book even if the envelopes arrive out of order. Similarly, a data transfer can span many IP packets. IP provides best-effort forwarding, so packets can be delayed, lost, or delivered out of order. **Transmission Control Protocol (TCP)** adds sequence information and delivers the reassembled byte stream in order to the receiving application.
 
-The lesson's simplified packet layout shows one TCP segment inside an IP packet.
+This simplified layout shows one TCP segment inside an IP packet.
 
 ```text
-IP packet   [ IP header  | IP payload                              ]
-TCP segment             [ TCP header | TCP payload               ]
-Application                          [ bytes of an HTTP message  ]
+IP packet    [ IP header | IP payload                             ]
+TCP segment              [ TCP header | TCP payload               ]
+Application                           [ bytes of an HTTP message  ]
 ```
 
 The TCP header includes transport metadata such as sequence numbers and ports. Its payload carries application bytes. In a plain HTTP exchange over TCP, those bytes can include HTTP headers and an optional body. One HTTP message may span multiple TCP segments. For example, a `POST` can carry submitted data in its request body, and the server's response to a `GET` can carry the requested resource in its response body. Operating systems and networking libraries usually handle the IP and TCP headers so application code can work with HTTP messages.
@@ -342,7 +359,7 @@ The TCP header includes transport metadata such as sequence numbers and ports. I
 
 A **public IP address** is globally routable. An internet service provider (ISP) or hosting network can supply it. For an internet-facing service, a public address can belong to the server or to a front end such as a load balancer. Actual reachability also depends on routes, firewall rules, and a service listening on the requested port.
 
-A **private IPv4 address** is meant for use inside a private network. A home or office **local area network (LAN)** can assign different private addresses to its devices. Separate LANs can reuse those same address ranges. The `192.168.0.0/16` block is an example of private space. The similar-looking `192.158.1.38` in the packet diagram is outside that block. [Private IPv4 address ranges](https://www.rfc-editor.org/rfc/rfc1918.html)
+A **private IPv4 address** is meant for use inside a private network. A home or office **local area network (LAN)** can assign different private addresses to its devices. Separate LANs can reuse those same address ranges. Three blocks are set aside for this, `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. The number after the slash says how many leading bits are fixed, so `192.168.0.0/16` runs from `192.168.0.0` to `192.168.255.255`. The similar-looking `192.158.1.38` in the packet example is outside all three. [Private IPv4 address ranges](https://www.rfc-editor.org/rfc/rfc1918.html)
 
 In a typical home IPv4 setup, a router lets several private devices share a public-facing address using **network address translation (NAT)**. It tracks outbound connections so their replies can go to the right device. A port is the number that helps a computer direct traffic to the right program. In the diagram, a laptop and a phone both pick source port 51000. The router gives each connection its own public port, so the two replies come back distinguishable. The public addresses are from blocks reserved for documentation. [Documentation address blocks](https://www.rfc-editor.org/rfc/rfc5737.html)
 
@@ -373,7 +390,7 @@ A **static IP address** stays fixed through configuration or a reservation, whic
 
 An IP address gets traffic to a network interface. A **port** identifies a transport endpoint, letting the operating system direct traffic to the relevant application. TCP and UDP port fields are 16 bits, so they represent 0 through 65,535. Port 0 is reserved. Servers commonly listen on predictable ports, such as **80 for HTTP**, **443 for HTTPS**, and **22 for SSH**. A URL such as `https://google.com` can omit `:443` because the scheme supplies the default. [IANA service names and port numbers](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml)
 
-When a browser opens a connection to a server's port 443, the client OS usually chooses a temporary **ephemeral source port**, such as 7123 in the lesson. The responses come back to that client endpoint. The two IP addresses and two port numbers distinguish one TCP connection from another, so a server can handle many clients through the same listening port.
+When a browser opens a connection to a server's port 443, the client OS usually chooses a temporary **ephemeral source port**, such as 51000. The responses come back to that client endpoint. The two IP addresses and two port numbers distinguish one TCP connection from another, so a server can handle many clients through the same listening port.
 
 Imagine a development server listening only on the IPv4 loopback address `127.0.0.1`, port 4200. Loopback traffic stays on your machine.
 
@@ -381,7 +398,7 @@ Imagine a development server listening only on the IPv4 loopback address `127.0.
 2. Change only the port to `4201`. If nothing listens there, the connection fails even though the machine is the same.
 3. Try `http://localhost:4200`. The name `localhost` can resolve to `127.0.0.1` or its IPv6 counterpart `::1`. A client that tries only IPv6 would miss this IPv4-only server.
 
-The course demonstrates this with Angular's development server. In an Angular project, `ng serve` normally uses port 4200. [Angular CLI serve reference](https://angular.dev/cli/serve)
+Port 4200 is the default for Angular's development server, which `ng serve` starts. [Angular CLI serve reference](https://angular.dev/cli/serve)
 
 ## TCP and UDP
 
@@ -433,9 +450,11 @@ The handshake adds roughly one network round trip before the client can start a 
 
 UDP sends independent messages called **datagrams**. There is no UDP connection setup or three-way handshake, so a client can send a datagram and the server can immediately reply with one or more datagrams. UDP preserves message boundaries for datagrams that arrive and leaves delivery recovery and ordering to the application or a protocol above it. If the sender sends datagrams 1, 2, 3, and 4, the receiver might see **1, 3, 2**, with **4 missing**. UDP makes no automatic attempt to reorder those received or resend the missing one. [UDP specification](https://www.rfc-editor.org/rfc/rfc768.html)
 
-- **Live video and calls.** A video or audio packet can arrive too late to play. The application may discard late data, conceal a missing piece, and continue with the current feed. In the lesson's example, skipping a missing frame keeps playback near live instead of making it wait for an old frame. The application can buffer briefly or recover losses when its latency budget allows.
+- **Calls and other live conversations.** A video or audio packet can arrive too late to play. The application may discard late data, conceal a missing piece, and continue with the current feed. Skipping a missing frame keeps the call near live instead of making it wait for an old frame. The application can buffer briefly or recover losses when its latency budget allows.
 - **Online games.** Frequent updates such as a player's position can become obsolete quickly. A newer update may be more useful than a retransmission of an older one. Events that must arrive can use a reliable mechanism.
 - **DNS.** Traditional lookups often use UDP for a small request and response. DNS also supports TCP, for example when a server marks a UDP response as truncated and the resolver needs to retry for the full answer. [DNS transport requirements](https://www.rfc-editor.org/rfc/rfc7766.html#section-5)
+
+**Watching a video is usually different.** Sites that stream to a large audience commonly cut the video into short files and send them over HTTP. The transport resends lost bytes, and a few seconds of video saved ahead in the player hide the wait. In an interview, avoid saying that a video site needs UDP because it serves video. Ask how much delay the viewer can accept. [HTTP Live Streaming](https://www.rfc-editor.org/rfc/rfc8216.html)
 
 | Property | TCP | UDP |
 | --- | --- | --- |
@@ -444,7 +463,7 @@ UDP sends independent messages called **datagrams**. There is no UDP connection 
 | Lost data | Transport detects and retransmits missing data | Recovery is up to the application or a higher-level protocol |
 | Typical reason to choose it | All the data matters and byte order matters | A small exchange should start immediately, or newer data is more useful than waiting for missing older data |
 
-UDP reduces transport overhead, especially setup and waiting for retransmissions. Actual speed depends on the network and the work handled above UDP. For an email, every sentence matters, so reliable delivery is useful. For a live feed, recovery is useful only if the recovered data can still be played in time. These different requirements explain why both transport protocols exist.
+UDP reduces transport overhead, especially setup and waiting for retransmissions. Actual speed depends on the network and the work handled above UDP. For an email, every sentence matters, so reliable delivery is useful. For a live call, recovery is useful only if the recovered data can still be played in time. These different requirements explain why both transport protocols exist.
 
 ## DNS
 
@@ -452,7 +471,7 @@ The **Domain Name System (DNS)** is a distributed, hierarchical system for looki
 
 ### Who Registers and Manages Domain Names
 
-The course compares registering a domain to leasing a storefront. The mall's management coordinates the overall system, while the tenant uses a leasing office to request a particular space. On the internet, the registration process also has several roles.
+Registering a domain is like leasing a storefront. The mall's management coordinates the overall system, while the tenant uses a leasing office to request a particular space. On the internet, the registration process also has several roles.
 
 | Role | Responsibility |
 | --- | --- |
@@ -462,13 +481,13 @@ The course compares registering a domain to leasing a storefront. The mall's man
 | **Registrant** | The person or organization holding the registration and deciding how the domain should be used. A name that is already registered, such as `google.com`, is unavailable to another registrant through ordinary registration. |
 | **Authoritative DNS provider** | Hosts the domain's DNS records and answers queries for them. This can be the registrar's DNS service or a separate provider selected by the registrant. |
 
-The lesson mentions GoDaddy, Namecheap, and HostGator as examples of places to obtain domains. It uses Google Domains and the course site's setup as historical examples. Squarespace acquired the Google Domains registrations in 2023. The purchase or renewal goes through the registrar or reseller, while changes such as pointing a hostname at a server are made in the domain's DNS records. [ICANN on registration roles](https://www.vip.icann.org/resources/pages/about-icann-faqs-2019-02-25-en) · [Google Domains migration](https://support.squarespace.com/hc/en-us/articles/17131164996365-About-the-Google-Domains-migration-to-Squarespace)
+GoDaddy, Namecheap, and HostGator are examples of places to obtain domains. Google Domains was another until Squarespace acquired its registrations in 2023. The purchase or renewal goes through the registrar or reseller, while changes such as pointing a hostname at a server are made in the domain's DNS records. [ICANN on registration roles](https://www.icann.org/resources/pages/about-icann-faqs-2019-02-25-en) · [Google Domains migration](https://support.squarespace.com/hc/en-us/articles/17131164996365-About-the-Google-Domains-migration-to-Squarespace)
 
 ### How a DNS Lookup Works
 
 1. The browser and operating system can reuse a cached answer for the hostname. When they need an answer from the network, the client asks its **recursive resolver**, which may be supplied by the ISP or configured separately.
 2. If the resolver needs to work from the top of the hierarchy, it asks a **root name server** and learns which servers handle the top-level domain, such as `.com`. The top-level-domain server then refers it to the domain's **authoritative name servers**.
-3. An authoritative server answers from the domain's DNS records. An **A record** maps a name to an IPv4 address. An **AAAA record** gives an IPv6 address. The resolver returns the answer to the client. A hostname can have multiple addresses.
+3. An authoritative server answers from the domain's DNS records. An **A record** maps a name to an IPv4 address. An **AAAA record** gives an IPv6 address. A **CNAME record** makes one name an alias for another, so the resolver looks up that other name next. Sites often point a name such as `www` or `images` at their CDN this way. The resolver returns the answer to the client. A hostname can have multiple addresses.
 4. The client uses an address from the answer to connect to the application's port. The browser sends the web request to the application server. The DNS response supplies the destination information, and the web server supplies the requested content. [DNS concepts and resolution](https://www.rfc-editor.org/rfc/rfc1034.html) · [IPv6 DNS records](https://www.rfc-editor.org/rfc/rfc3596.html)
 
 ```mermaid
@@ -491,7 +510,7 @@ sequenceDiagram
 
 The resolver can start from the closest useful answer it has cached. If it already knows the domain's authoritative servers, it can ask one directly. If it has a fresh address for the hostname, it can return that address without contacting any of the servers in the diagram.
 
-For example, the course uses `192.158.1.39` as the illustrative A record for `neetcode.io` and `142.251.211.238` as a sample answer for `google.com`. These are examples of returned addresses, which can change over time. The terminal demo runs `nslookup google.com` to show the resolver's answer. The instructor then pastes the returned IP into the browser and reaches Google in that demo. In general, a shared web server may need the original hostname to choose the site, and HTTPS certificates are usually issued for names.
+You can run a lookup yourself. In a terminal, `nslookup google.com` prints the resolver's answer, such as `142.251.211.238`. The address can change over time and from place to place. Pasting it into a browser may reach Google. In general, a shared web server may need the original hostname to choose the site, and HTTPS certificates are usually issued for names.
 
 A DNS answer has a **time to live (TTL)**, the amount of time it can be cached. The browser, operating system, and recursive resolver can each reuse applicable cached answers. This avoids repeating the full lookup for every visit. A cached address can remain in use until the TTL expires even if a record has changed. Static server addresses are convenient, and **Dynamic DNS** can update a record when its server's public address changes. [DNS caching and record TTLs](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.6)
 
@@ -499,7 +518,7 @@ A public application needs an internet-reachable endpoint that accepts traffic o
 
 ### Anatomy of a URL
 
-A **Uniform Resource Locator (URL)** identifies how and where a resource can be accessed. The lesson uses the historical example `https://domains.google.com/get-started`.
+A **Uniform Resource Locator (URL)** identifies how and where a resource can be accessed. Take `https://domains.google.com/get-started`, an address from the former Google Domains site.
 
 | Part | Example | Meaning |
 | --- | --- | --- |
@@ -547,7 +566,9 @@ sequenceDiagram
 | Check the server's identity and agree on keys | TLS | [[#HTTPS, TLS, and the NeverSSL Demo]] |
 | Ask for the page and read the status | HTTP | [[#Requests, Responses, and Endpoints]] |
 
-A second visit can reuse a cached address or an open connection. A fresh browser cache entry can even save the web request. With HTTP/3, QUIC integrates the TLS handshake into its connection setup. [Using TLS to secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html)
+**Count the waits.** With TLS 1.3, the TCP handshake, the TLS handshake and the page request each take one round trip. If a round trip takes 80 ms, the HTML starts arriving after about 240 ms, plus the DNS lookup and the server's own work. A server closer to the viewer shortens all three.
+
+A second visit can reuse a cached address or an open connection. A fresh browser cache entry can even save the web request. With HTTP/3, QUIC integrates the TLS handshake into its connection setup, which saves one of those round trips. [Using TLS to secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html)
 
 > **Try it.** The browser opens `https://api.example.com/videos/42` over a new TCP connection. Which part does DNS look up? Which port does the browser use? Who decides what `42` means?
 
@@ -563,9 +584,9 @@ DNS looks up `api.example.com`. HTTPS supplies the default port `443`. The brows
 
 The **client** is the caller in an exchange. It initiates a request for a resource or a service. The **server** is the callee. It listens for requests, performs the requested work if permitted, and sends a response. A browser on a laptop is one example of a client. A phone app, email program, command-line tool, or backend service can fill the same role. A web server serves pages and API responses, an email server handles mail, and a database server serves requests for stored data.
 
-These roles describe a particular exchange. In the course's example, a browser calls Google and Google could then call a third-party service while building its response. Google serves the browser and acts as the client of that third party. A peer-to-peer application can act as both caller and callee in different exchanges.
+These roles describe a particular exchange. For example, a browser calls Google, and Google could then call a third-party service while building its response. Google serves the browser and acts as the client of that third party. A peer-to-peer application can act as both caller and callee in different exchanges.
 
-A **remote procedure call (RPC)** asks code running elsewhere to execute a procedure. Imagine a browser calls `listVideos("neetcode")` to look up videos or populate a feed. The browser code collects the search term and renders the result. The server code has access to the video index, executes the lookup, and returns the matching records. A client library can expose the request as an ordinary-looking function call. The underlying call still crosses a network and can fail or time out. The course uses RPC broadly as a way to think about requesting remote work. An RPC-style API specifically exposes named operations, while HTTP also supports resource-oriented APIs.
+A **remote procedure call (RPC)** asks code running elsewhere to execute a procedure. Imagine a browser calls `listVideos("neetcode")` to look up videos or populate a feed. The browser code collects the search term and renders the result. The server code has access to the video index, executes the lookup, and returns the matching records. A client library can expose the request as an ordinary-looking function call. The underlying call still crosses a network and can fail or time out. In the broad sense, any request for remote work is an RPC. An RPC-style API specifically exposes named operations, while HTTP also supports resource-oriented APIs.
 
 ### HTTP and the Transport Beneath It
 
@@ -575,14 +596,14 @@ HTTP is **stateless** at the message level. A request has a meaning of its own, 
 
 ### YouTube Search in Chrome DevTools
 
-1. Open `https://youtube.com`, right-click the page, choose **Inspect**, and open **Network**. Reload or perform a search with the panel open to capture the traffic. In the lesson the instructor searches for **neetcode**. One page action can produce a document request and many supporting requests for scripts, stylesheets, images, data, or telemetry.
-2. Read the request table. **Name** identifies the network item, **Status** shows the HTTP result or a browser outcome such as blocked or canceled, **Type** distinguishes a document, script, image, or API request, and **Initiator** shows what triggered it. **Size**, **Time**, and the **Waterfall** show transfer or cache information and the timing of requests. The screenshots include background fetches and resources supplied by a service worker or memory cache.
-3. Right-click the table's column headings and enable **Protocol**. The captured results document shows `h3`, which identifies HTTP/3. The URL scheme is still `https`. Chrome reports the protocol in use for each recorded request.
-4. Open `results?search_query=neetcode` and inspect **Headers**. The **General** summary shows the complete request URL, method `GET`, and response status `200 OK`. In **Request Headers**, the HTTP/3 pseudo-headers `:authority`, `:method`, `:path`, and `:scheme` show the destination and request control data. The path is `/results` and the query parameter is `search_query=neetcode`. The browser's `Accept` header lists supported formats including HTML. The capture also shows accepted encodings and language, cookies, and browser identification through headers such as `User-Agent` or client hints.
-5. In **Response Headers**, inspect `Content-Type: text/html; charset=utf-8`, then check **Response** for the HTML document. `Accept` describes what the client can consume. `Content-Type` describes the representation that the server sent. The screenshot also shows Brotli compression via `Content-Encoding: br`, cache controls, and an `Alt-Svc` advertisement for HTTP/3. A response can use `Set-Cookie` to ask the browser to store or change a cookie and `Cache-Control` to specify caching behavior.
-6. Select a background `POST` such as the YouTube `/api/stats/…` request in the demo. **Payload** lets you inspect submitted data separately from URL query parameters. Telemetry can use that body, and so can an account form, a comment, or an upload. The particular requests and values depend on the visit. [Chrome DevTools Network reference](https://developer.chrome.com/docs/devtools/network/reference/)
+1. Open `https://youtube.com`, right-click the page, choose **Inspect**, and open **Network**. With the panel open, search for **neetcode**. One page action can produce a document request and many supporting requests for scripts, stylesheets, images, data, or telemetry.
+2. Read the request table. **Name** identifies the network item, **Status** shows the HTTP result or a browser outcome such as blocked or canceled, **Type** distinguishes a document, script, image, or API request, and **Initiator** shows what triggered it. **Size**, **Time**, and the **Waterfall** show transfer or cache information and the timing of requests. Expect background fetches too, and resources supplied by a service worker or memory cache.
+3. Right-click the table's column headings and enable **Protocol**. If the results document shows `h3`, it came over HTTP/3. The URL scheme is still `https`. Chrome reports the protocol in use for each recorded request.
+4. Open `results?search_query=neetcode` and inspect **Headers**. The **General** summary shows the complete request URL, method `GET`, and response status `200 OK`. In **Request Headers**, the HTTP/3 pseudo-headers `:authority`, `:method`, `:path`, and `:scheme` show the destination and request control data. The path is `/results` and the query parameter is `search_query=neetcode`. The browser's `Accept` header lists supported formats including HTML. Look for accepted encodings and language, cookies, and browser identification through headers such as `User-Agent` or client hints.
+5. In **Response Headers**, inspect `Content-Type: text/html; charset=utf-8`, then check **Response** for the HTML document. `Accept` describes what the client can consume. `Content-Type` describes the representation that the server sent. You may also see Brotli compression via `Content-Encoding: br`, cache controls, and an `Alt-Svc` advertisement for HTTP/3. A response can use `Set-Cookie` to ask the browser to store or change a cookie and `Cache-Control` to specify caching behavior.
+6. Select a background `POST`, such as a YouTube `/api/stats/…` request. **Payload** lets you inspect submitted data separately from URL query parameters. Telemetry can use that body, and so can an account form, a comment, or an upload. The particular requests and values depend on the visit. [Chrome DevTools Network reference](https://developer.chrome.com/docs/devtools/network/reference/)
 
-In the demo, entering the `http` form of the YouTube URL ends up on the secure site. **HTTP Strict Transport Security (HSTS)** lets a site declare that the browser must use HTTPS. After learning the policy over HTTPS, or getting it from a preload list, the browser can rewrite the URL locally before sending a request. A server-side redirect is a separate mechanism that sends a redirection response after receiving a request. Landing on HTTPS alone leaves both mechanisms possible. [HSTS specification](https://www.rfc-editor.org/rfc/rfc6797.html)
+Enter the `http` form of the YouTube URL and you still land on the secure site. **HTTP Strict Transport Security (HSTS)** lets a site declare that the browser must use HTTPS. After learning the policy over HTTPS, or getting it from a preload list, the browser can rewrite the URL locally before sending a request. A server-side redirect is a separate mechanism that sends a redirection response after receiving a request. Landing on HTTPS alone leaves both mechanisms possible. [HSTS specification](https://www.rfc-editor.org/rfc/rfc6797.html)
 
 ### Requests, Responses, and Endpoints
 
@@ -611,7 +632,7 @@ Cache-Control: no-cache, no-store
 | **Response status and fields** | The status indicates the outcome. Fields describe the response content, caching, cookies, and other metadata. |
 | **Response body** | A returned representation or error details when the response has content. A web page can be HTML, and an API response can be JSON. |
 
-A **route** is a URL path or path pattern that the application handles. An **endpoint** is commonly specified as an HTTP method plus a route. The same path can serve distinct operations. The lesson imagines `GET /` returning the YouTube homepage and a hypothetical `POST /` creating an account. Both target the same path but select different server behavior.
+A **route** is a URL path or path pattern that the application handles. An **endpoint** is commonly specified as an HTTP method plus a route. The same path can serve distinct operations. Imagine `GET /` returning the YouTube homepage and a hypothetical `POST /` creating an account. Both target the same path but select different server behavior.
 
 ### Methods, Idempotence, and Caching
 
@@ -638,16 +659,16 @@ Status codes let clients tell whether they should use the result, follow another
 | **1xx** | An interim message. `100 Continue` tells a client that sent `Expect: 100-continue` that it can proceed with its request body. `101 Switching Protocols` accepts an upgrade, as in a traditional WebSocket handshake. |
 | **2xx** | Success. `200 OK` succeeded and can carry the requested representation. `201 Created` means the request created a resource, for example a new comment or a newly created `PUT` target. `204 No Content` succeeds without response content. |
 | **3xx** | The client takes further action to complete or reuse the result. `300 Multiple Choices` offers alternatives. `301 Moved Permanently` supplies a new permanent URI. The class also covers temporary redirects and cases such as `304 Not Modified` for reusing cached content. |
-| **4xx** | The request cannot be fulfilled as submitted. `400 Bad Request` can report invalid syntax or parameters, such as an input string an endpoint rejects. `401 Unauthorized` means valid authentication credentials are missing. `403 Forbidden` fits a signed-in user trying to delete someone else's video. `404 Not Found` means the resource was unavailable at the target or the server chose to conceal it. |
-| **5xx** | The server or a gateway failed to fulfill the request. `500 Internal Server Error` is a general server failure, `502 Bad Gateway` means a gateway received an invalid upstream response, and `503 Service Unavailable` can indicate temporary overload or maintenance. |
+| **4xx** | The request cannot be fulfilled as submitted. `400 Bad Request` can report invalid syntax or parameters, such as an input string an endpoint rejects. `401 Unauthorized` means valid authentication credentials are missing. `403 Forbidden` fits a signed-in user trying to delete someone else's video. `404 Not Found` means the resource was unavailable at the target or the server chose to conceal it. `429 Too Many Requests` asks a caller over its rate limit to slow down, and a `Retry-After` header can say for how long. |
+| **5xx** | The server or a gateway failed to fulfill the request. `500 Internal Server Error` is a general server failure, `502 Bad Gateway` means a gateway received an invalid upstream response, `503 Service Unavailable` can indicate temporary overload or maintenance, and `504 Gateway Timeout` means the upstream didn't answer in time. |
 
-For a protected endpoint, `401` and `403` answer different questions. Authentication establishes who the caller is. Authorization determines what that caller may do. A `201` describes creation specifically. An update of an existing resource can instead return `200` or `204`. [HTTP status code definitions](https://www.rfc-editor.org/rfc/rfc9110.html#section-15)
+For a protected endpoint, `401` and `403` answer different questions. Authentication establishes who the caller is. Authorization determines what that caller may do. A `201` describes creation specifically. An update of an existing resource can instead return `200` or `204`. After a `504`, the upstream may still have finished the work, so treat a retried write with the same care as one whose response was lost. [HTTP status code definitions](https://www.rfc-editor.org/rfc/rfc9110.html#section-15) · [429 Too Many Requests](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
 
 ### HTTPS, TLS, and the NeverSSL Demo
 
-Plain HTTP resembles mailing valuables in a transparent box. Someone in a position to observe the connection could read its contents, and an intermediary could tamper with them. The lesson illustrates this with a toy password submitted on public Wi-Fi. **HTTPS** protects the HTTP exchange using **Transport Layer Security (TLS)**. In the usual web setup, the browser validates the server's certificate for the hostname, the endpoints agree on session keys, and authenticated encryption protects the data against reading or modification in transit. Encryption is reversible by the endpoints holding the appropriate keys. A hash serves a different purpose and the server does not decrypt a hash to recover the original request. **Secure Sockets Layer (SSL)** is TLS's obsolete predecessor, although the older name still appears in conversation and product labels. [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html) · [Deprecation of SSL 3.0](https://www.rfc-editor.org/rfc/rfc7568.html)
+Plain HTTP resembles mailing valuables in a transparent box. Someone in a position to observe the connection could read its contents, and an intermediary could tamper with them. Picture a password submitted this way on public Wi-Fi. **HTTPS** protects the HTTP exchange using **Transport Layer Security (TLS)**. In the usual web setup, the browser validates the server's certificate for the hostname, the endpoints agree on session keys, and authenticated encryption protects the data against reading or modification in transit. Encryption is reversible by the endpoints holding the appropriate keys. A hash serves a different purpose and the server does not decrypt a hash to recover the original request. **Secure Sockets Layer (SSL)** is TLS's obsolete predecessor, although the older name still appears in conversation and product labels. [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html) · [Deprecation of SSL 3.0](https://www.rfc-editor.org/rfc/rfc7568.html)
 
-The course visits NeverSSL over plain HTTP and shows Chrome's **Not secure** label. It describes the protection of the connection. Content and form input on such a connection can be observed or modified in transit. An HTTPS connection gives applications a reliable way to recognize the server and protect their exchanges while keeping the HTTP request-response interface.
+Visit `http://neverssl.com`, a site kept on plain HTTP, and Chrome shows a **Not secure** label. The label describes the connection. Content and form input on such a connection can be observed or modified in transit. An HTTPS connection gives applications a reliable way to recognize the server and protect their exchanges while keeping the HTTP request-response interface.
 
 ## WebSockets
 
@@ -672,6 +693,19 @@ HTTP works for loading the Twitch page, listing streamers, and fetching initial 
 
 Repeated polling consumes request and response work even on a reused connection. HTTP/1.1 supports persistent connections and HTTP/2 can multiplex requests. A new TCP connection is therefore only a possible cost of polling. The recurring checks, headers, processing, and delay still remain. [HTTP/1.1 persistence](https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3) · [HTTP/2 streams](https://www.rfc-editor.org/rfc/rfc9113.html#section-5)
 
+### Long Polling and Server-Sent Events
+
+Two other options keep using HTTP. With **long polling**, the server holds each request open until it has news, replies, and the client asks again. With **server-sent events (SSE)**, one response stays open and the server writes events to it as they happen. If the connection drops, the browser reconnects by itself and can send the ID of the last event it received, so the server can fill the gap. [HTTP long polling](https://www.rfc-editor.org/rfc/rfc6202.html) · [Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+
+| Approach | How news reaches the client | Good fit |
+| --- | --- | --- |
+| **Polling** | It waits for the client's next timed request. | A feed that changes slowly |
+| **Long polling** | The server answers the waiting request as soon as it has news. | Occasional updates where a long-lived stream isn't an option |
+| **SSE** | The server writes to one open response at any time. The client sends with ordinary requests. | Notifications, live scores, progress of a long job |
+| **WebSocket** | Either side sends at any time on one connection. | Group chat, multiplayer games |
+
+Ask who needs to speak. If only the server has news, SSE is often enough. If both sides send often, use WebSocket.
+
 ### The WebSocket Handshake and Message Flow
 
 1. The client opens the connection and sends an HTTP/1.1 `GET` handshake with headers such as `Upgrade: websocket`, `Connection: Upgrade`, `Sec-WebSocket-Key`, and `Sec-WebSocket-Version`.
@@ -695,15 +729,15 @@ sequenceDiagram
 
 The default ports are **80** for `ws://` and **443** for `wss://`, which uses TLS. Chrome, Firefox, and Edge expose a browser WebSocket API. Common server environments can support the other end, for example a Node.js WebSocket server library, Django Channels, or ASP.NET Core. The network path also matters. An intermediary or firewall can block an upgrade or drop a long-lived connection. The server tracks open connections and subscriptions, and the application needs a recovery strategy if the connection breaks. Reconnecting and asking for events since the last received message ID can fill a gap when the server retains the history. TCP preserves order on one connection. Ordering across users and reconnections depends on how the application labels and distributes events. [WebSocket schemes and abnormal closure](https://www.rfc-editor.org/rfc/rfc6455.html)
 
-HTTP/2 multiplexes concurrent exchanges and allows streaming data on HTTP streams. Some applications can therefore stream updates using HTTP. WebSocket still provides its own message framing and browser API for independent two-way sends. HTTP/2 and HTTP/3 can even carry WebSocket over an extended `CONNECT` stream when both endpoints support the extension. The `GET` and `101` shown in the course are specific to the HTTP/1.1 handshake. Use the communication shape to choose a design. A busy group chat, interactive game, or streaming app's live controls can benefit from full duplex. [HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html) · [WebSocket over HTTP/2](https://www.rfc-editor.org/rfc/rfc8441.html) · [WebSocket over HTTP/3](https://www.rfc-editor.org/rfc/rfc9220.html)
+HTTP/2 multiplexes concurrent exchanges and allows streaming data on HTTP streams. Some applications can therefore stream updates using HTTP. WebSocket still provides its own message framing and browser API for independent two-way sends. HTTP/2 and HTTP/3 can even carry WebSocket over an extended `CONNECT` stream when both endpoints support the extension. The `GET` and `101` shown above are specific to the HTTP/1.1 handshake. Use the communication shape to choose a design. A busy group chat, interactive game, or streaming app's live controls can benefit from full duplex. [HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html) · [WebSocket over HTTP/2](https://www.rfc-editor.org/rfc/rfc8441.html) · [WebSocket over HTTP/3](https://www.rfc-editor.org/rfc/rfc9220.html)
 
 ### Twitch Chat in Chrome DevTools
 
-1. Open a live stream and reload with **Network** recording. In the course the stream is A_Seagull's, and filtering for `ws` reveals `irc-ws.chat.twitch.tv`. Confirm the type and protocol say `websocket`, since a text filter can also match other requests. The open connection can appear as **Pending**.
-2. Select that row and open **Headers**. The capture lists a chat URL on `irc-ws.chat.twitch.tv`, method `GET`, and status `101 Switching Protocols`. This is the initial HTTP exchange that established the WebSocket, before the chat frames started flowing.
-3. Open **Messages**. New rows show message data, length, and arrival time. The IRC-style payload includes metadata such as display name, badges, and color, followed by a `PRIVMSG` identifying the channel and message text. The instructor copies a viewer's question about the number in Zarya's crosshair and finds the same text in the stream chat. This ties the new frame to the chat update without a fresh fetch from the browser.
+1. Open a live stream and reload with **Network** recording. Filter for `ws` to find `irc-ws.chat.twitch.tv`. Confirm the type and protocol say `websocket`, since a text filter can also match other requests. The open connection can appear as **Pending**.
+2. Select that row and open **Headers**. Expect a chat URL on `irc-ws.chat.twitch.tv`, method `GET`, and status `101 Switching Protocols`. This is the initial HTTP exchange that established the WebSocket, before the chat frames started flowing.
+3. Open **Messages**. New rows show message data, length, and arrival time. The IRC-style payload includes metadata such as display name, badges, and color, followed by a `PRIVMSG` identifying the channel and message text. Pick one message and find the same text in the stream chat. The frame delivered it without a fresh fetch from the browser.
 
-The screenshots record how that Twitch session carried chat. Twitch's IRC developer docs list `wss://irc-ws.chat.twitch.tv:443` for secure WebSocket clients and point new chatbot integrations to EventSub and the Twitch API. [Twitch IRC concepts](https://dev.twitch.tv/docs/chat/irc/) · [Twitch chat migration guide](https://dev.twitch.tv/docs/chat/irc-migration/)
+Twitch can change how its site carries chat. Its IRC developer docs list `wss://irc-ws.chat.twitch.tv:443` for secure WebSocket clients and point new chatbot integrations to EventSub and the Twitch API. [Twitch IRC concepts](https://dev.twitch.tv/docs/chat/irc/) · [Twitch chat migration guide](https://dev.twitch.tv/docs/chat/irc-migration/)
 
 ## API Paradigms
 
@@ -713,7 +747,7 @@ An **Application Programming Interface (API)** defines the operations another pr
 
 **Representational State Transfer (REST)** is an architectural style. A service that follows its constraints is **RESTful**. Web APIs commonly implement it over HTTP. Client-server separation gives the client responsibility for its interface and the server responsibility for its resources, so they can evolve independently within the contract. A uniform interface gives operations predictable semantics. Fielding's full style also includes cache constraints, layered components, and optional code on demand. Its uniform interface includes identifying resources, manipulating them through representations, self-descriptive messages, and using hypermedia to guide available transitions. HTTP alone leaves these design choices open. [Fielding's REST dissertation](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
 
-Name **resources** with nouns and use HTTP methods for actions. In the course's illustrative YouTube API, `GET /videos` lists videos, `GET /videos/{videoId}` retrieves one, and `GET /videos/{videoId}/comments` retrieves its comments. The placeholder `{videoId}` is a **path parameter**, replaced with a concrete identifier such as `abc123`. A **query parameter** after `?` supplies options such as filters or paging. Use `&` between query parameters. `POST /videos` can submit a new video to the collection. The method communicates the action without needing route names such as `/getVideos` or `/uploadVideo`.
+Name **resources** with nouns and use HTTP methods for actions. In an illustrative YouTube API, `GET /videos` lists videos, `GET /videos/{videoId}` retrieves one, and `GET /videos/{videoId}/comments` retrieves its comments. The placeholder `{videoId}` is a **path parameter**, replaced with a concrete identifier such as `abc123`. A **query parameter** after `?` supplies options such as filters or paging. Use `&` between query parameters. `POST /videos` can submit a new video to the collection. The method communicates the action without needing route names such as `/getVideos` or `/uploadVideo`.
 
 **Statelessness** means the server can interpret each request using the information in that request and the resources it manages. A server can store videos, comments, user records, and permissions in a database. The design constraint concerns conversational state left by earlier requests. A client can send its current position and credentials with each request. Cookies, browser session storage, and local storage are different mechanisms for keeping client information. A cookie containing only a key into a server-held conversation still leaves the server dependent on that conversation.
 
@@ -732,7 +766,7 @@ The client keeps the current position and can request a different page size with
 
 REST APIs often accept and return **JavaScript Object Notation (JSON)** because it is portable, readable, and easy to inspect. It resembles a JavaScript object literal but has its own grammar, and REST can carry other declared media types. In a JSON object, property names are double-quoted strings. A value can be a double-quoted string, number, boolean, `null`, object, or array. Arrays can contain scalar values or objects. JSON has one number syntax that supports both whole numbers and fractional forms. A decoder chooses how to represent them in its own language. Single quotes and comments are invalid in standard JSON. [JSON specification](https://www.rfc-editor.org/rfc/rfc8259.html)
 
-The course's profile example combines names, a boolean, a number, a nested address, an array of phone-number objects, an array of children's names, and a null spouse field. The sample below uses a login count for the number. Postal codes and phone numbers stay strings because they are identifiers and may contain leading zeroes, spaces, or punctuation.
+This profile combines names, a boolean, a number, a nested address, an array of phone-number objects, an array of children's names, and a null spouse field. Postal codes and phone numbers stay strings because they are identifiers and may contain leading zeroes, spaces, or punctuation.
 
 ```json
 {
@@ -793,11 +827,11 @@ A REST API can offer purpose-built representations, sparse fieldsets, or optiona
 | --- | --- |
 | **Query** | Read fields and related objects. |
 | **Mutation** | Create, change, or delete data and select fields to return from the result. |
-| **Subscription** | Receive a stream of results as events occur. The lesson's walkthrough focuses on queries and mutations. |
+| **Subscription** | Receive a stream of results as events occur. |
 
-A deployment commonly exposes one `/graphql` endpoint. An HTTP `POST` can carry a JSON body with a `query` string and optional `variables` and `operationName`. The query string has GraphQL syntax, while the response is usually JSON. The GraphQL-over-HTTP draft requires support for `POST` and permits `GET` for queries as well, with the operation in URL parameters. Mutations require a method with write semantics. The lesson's POST-based example has fewer opportunities for ordinary URL-keyed HTTP caching. Queries served by `GET` can use HTTP caching when permitted, and GraphQL clients can also cache data by object identity. [GraphQL specification](https://spec.graphql.org/September2025/) · [GraphQL over HTTP](https://http-spec.graphql.org/draft/#sec-Request) · [GraphQL caching](https://graphql.org/learn/caching/)
+A deployment commonly exposes one `/graphql` endpoint. An HTTP `POST` can carry a JSON body with a `query` string and optional `variables` and `operationName`. The query string has GraphQL syntax, while the response is usually JSON. The GraphQL-over-HTTP draft requires support for `POST` and permits `GET` for queries as well, with the operation in URL parameters. Mutations require a method with write semantics. Sending every operation as a `POST` leaves fewer opportunities for ordinary URL-keyed HTTP caching. Queries served by `GET` can use HTTP caching when permitted, and GraphQL clients can also cache data by object identity. [GraphQL specification](https://spec.graphql.org/September2025/) · [GraphQL over HTTP](https://http-spec.graphql.org/draft/#sec-Request) · [GraphQL caching](https://graphql.org/learn/caching/)
 
-The demo opens an Explorer for a community API containing SpaceX launch data. The Explorer lists fields from the service's schema and builds a query as the instructor checks boxes. `launchesPast(limit: 10)` asks for up to ten past launches. The API chooses the default ordering unless the request supplies a supported sort. The initial example selects values such as mission name, local launch date, site name, article and video links, and rocket name. [Community SpaceX GraphQL project](https://github.com/apollographql/spacex)
+Many GraphQL services offer an **Explorer**, a page that lists the fields in the schema and builds a query as you tick boxes. This example uses a community API containing SpaceX launch data. `launchesPast(limit: 10)` asks for up to ten past launches. The API chooses the default ordering unless the request supplies a supported sort. The query below selects values such as mission name, local launch date, site name, article and video links, and rocket name. [Community SpaceX GraphQL project](https://github.com/apollographql/spacex)
 
 ```graphql
 query PastLaunches {
@@ -818,10 +852,10 @@ query PastLaunches {
 }
 ```
 
-The response puts a list at `data.launchesPast` and mirrors the field selections inside each item. The written example shows FalconSat and a nested `"rocket": { "rocket_name": "Falcon 1" }` value. The site and links are nested in the same manner. An abridged response would still need valid JSON syntax if used as a fixture.
+The response puts a list at `data.launchesPast` and mirrors the field selections inside each item. The FalconSat launch, for example, carries a nested `"rocket": { "rocket_name": "Falcon 1" }` value. The site and links are nested in the same manner.
 
 1. Uncheck `rocket` to remove the entire rocket selection. Re-enable it to choose individual fields.
-2. Narrow `rocket` to `first_stage` and drill into its `cores`. An object selection needs subfields, so choosing a bare object produces a validation error. In the demo the instructor keeps `status` and removes items such as reuse count and flight when they are unnecessary.
+2. Narrow `rocket` to `first_stage` and drill into its `cores`. An object selection needs subfields, so choosing a bare object produces a validation error. Keep `status` and leave out items such as reuse count and flight if you don't need them.
 3. Toggle other selections, such as missions, the launch's flight number, or ships. A client can bring related data into the same response and skip sections it does not need.
 4. Look through other schema entries such as launch pads. A Tesla field would fail validation if the schema has no such field. The Explorer's ability to browse choices comes from the schema. Mutations also use typed selections, while their root fields invoke changes on the server.
 
@@ -856,7 +890,7 @@ message SearchRequest {
 }
 ```
 
-The numbers are stable wire identifiers for the fields. They let a decoder recognize each field and must be kept compatible when a schema evolves. Declaration order in the file does not dictate wire order. `proto3` is the syntax shown in the course. Protocol Buffers also has Editions. In Python, compiling `search.proto` gives an importable message type. The written lesson's hand-written class was a sketch of that generated result.
+The numbers are stable wire identifiers for the fields. They let a decoder recognize each field and must be kept compatible when a schema evolves. Declaration order in the file does not dictate wire order. This file uses the `proto3` syntax. Protocol Buffers also has Editions. In Python, compiling `search.proto` gives an importable message type.
 
 ```python
 from search_pb2 import SearchRequest
@@ -883,7 +917,7 @@ message HelloReply {
 }
 ```
 
-Generating the bindings produces client and server code around these definitions. The client supplies a `HelloRequest` to a stub method. The stub serializes it and sends it to the remote service. The server deserializes it, runs the handler implemented in the server's language, then serializes a `HelloReply` or returns an error. The `.proto` contract defines the shape of the exchange. The handler decides what greeting to produce. An RPC method name identifies an action, while a REST route identifies a resource and the HTTP method supplies the action. [Proto field numbers](https://protobuf.dev/programming-guides/proto3/#assigning-field-numbers) · [Protobuf Editions](https://protobuf.dev/editions/overview/) · [gRPC Python walkthrough](https://grpc.io/docs/languages/python/quickstart/)
+Generating the bindings produces client and server code around these definitions. The client supplies a `HelloRequest` to a stub method. The stub serializes it and sends it to the remote service. The server deserializes it, runs the handler implemented in the server's language, then serializes a `HelloReply` or returns an error. The `.proto` contract defines the shape of the exchange. The handler decides what greeting to produce. An RPC method name identifies an action, while a REST route identifies a resource and the HTTP method supplies the action. [Proto field numbers](https://protobuf.dev/programming-guides/proto3/#assigning) · [Protobuf Editions](https://protobuf.dev/editions/overview/) · [gRPC Python walkthrough](https://grpc.io/docs/languages/python/quickstart/)
 
 ```mermaid
 sequenceDiagram
@@ -909,7 +943,7 @@ Only the two outer boxes are code you write. The generated stub and the server r
 
 ## API Design
 
-An **API contract** is the observable behavior clients rely on. It includes operations, required and optional inputs, return types and fields, errors, and rules such as authentication, pagination, and rate limits. Think of a function signature with network behavior attached. Clients can build an integration once they know what to send and what they will receive. The API can change its database or internal implementation as long as it honors that contract. The lesson designs a simplified Twitter API and then compares it with Twitter's public API, now documented by X. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/9)
+An **API contract** is the observable behavior clients rely on. It includes operations, required and optional inputs, return types and fields, errors, and rules such as authentication, pagination, and rate limits. Think of a function signature with network behavior attached. Clients can build an integration once they know what to send and what they will receive. The API can change its database or internal implementation as long as it honors that contract. This topic designs a simplified Twitter API and then compares it with the real public API, now documented by X. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/9)
 
 ### Model Entities and Operations
 
@@ -942,7 +976,7 @@ Versions can appear in a path, as in the illustrative `/v1.0/…` or the actual 
 
 ### Retrieve One Tweet or List a User's Tweets
 
-Keep resource identifiers and operations unambiguous. A single tweet has its own ID, and the user who authored it has a different ID. The course's spoken walkthrough uses a tweet ID to look up one tweet. Its written wording mixes the two identifiers at that point. A single-tweet lookup takes the tweet ID. A user timeline takes the user ID and returns a collection. [X single-post lookup](https://docs.x.com/x-api/posts/get-post-by-id) · [X user posts](https://docs.x.com/x-api/users/get-posts)
+Keep resource identifiers and operations unambiguous. A single tweet has its own ID, and the user who authored it has a different ID. A single-tweet lookup takes the tweet ID. A user timeline takes the user ID and returns a collection. [X single-post lookup](https://docs.x.com/x-api/posts/get-post-by-id) · [X user posts](https://docs.x.com/x-api/users/get-posts)
 
 | Illustrative Method and Path | Contract |
 | --- | --- |
@@ -959,12 +993,12 @@ For **offset pagination**, choose an order such as newest first and use a consis
 
 ### Twitter API V2 Walkthrough
 
-The public docs in the recording put the version `2` before the resource path and show the base host as `api.twitter.com`. The current X docs use `api.x.com` and retain the v2 paths. The two walkthroughs show how the method, inputs, authorization, response schema, and limits come together in a contract.
+X's public API puts the version `2` before the resource path. Its base host is now `api.x.com`, formerly `api.twitter.com`. The steps below show how the method, inputs, authorization, response schema, and limits come together in a contract.
 
-1. **Create.** The recording opens **Manage Tweets** and shows `POST /2/tweets`. It acts on behalf of the authenticated user, whose identity comes from the authorization context. The server supplies the new tweet ID. The deletion route, `DELETE /2/tweets/{id}`, takes the existing tweet's ID in the path. Current X docs also show edit support on the POST endpoint through `edit_options`. The course treats editing as outside the scope of its simplified design. [X Manage Posts quickstart](https://docs.x.com/x-api/posts/manage-tweets/quickstart) · [Create or edit a post](https://docs.x.com/x-api/posts/create-post) · [Delete a post](https://docs.x.com/x-api/posts/delete-post)
-2. **Create payload and result.** The screenshot lists optional JSON fields with types and conditions. Examples include a direct-message deep link, an audience restriction for Super Followers, geolocation with a `place_id`, and a `media` object with uploaded `media_ids`. Location depends on account settings. The screenshot shows constraints such as media conflicting with a quote or a poll, and media IDs being relevant when tagging users. A text-only request supplies `text`. The current quickstart adds `reply.in_reply_to_tweet_id` when the caller wants a reply, the real counterpart to the lesson's optional `parentId`. The successful creation example returns `data.id` and `data.text`. [X Manage Posts quickstart](https://docs.x.com/x-api/posts/manage-tweets/quickstart) · [X request and response reference](https://docs.x.com/x-api/posts/create-post)
-3. **Authorization and rate limits.** The old creation screenshot lists OAuth 2.0 Authorization Code with PKCE and OAuth 1.0a, and shows 200 requests per authenticated user per 15-minute window. Rate limits bound workload and abusive spikes. As of 2026-12-04, X documents 100 per user per 15 minutes and 10,000 per app per 24 hours for `POST /2/tweets`. A caller can receive `429 Too Many Requests` and should use the published limit and reset information. API docs can be generated from descriptions and schemas, and useful docs explain body and path fields, validation, permissions, examples, and limits. [X authentication quickstart](https://docs.x.com/x-api/posts/manage-tweets/quickstart) · [X rate limits](https://docs.x.com/x-api/fundamentals/rate-limits)
-4. **User timeline.** The recording switches to **Timelines** and opens `GET /2/users/{id}/tweets`. The required path parameter is the user's ID, a string. The screenshot shows an optional `max_results` query parameter with a default of ten and a range of five through one hundred. A response may contain fewer than requested. The timeline covers up to the user's 3,200 most recent posts. The historical screenshot also shows a project-level cap and separate per-app and per-user limits. The same section distinguishes user posts from mentions and the authenticated user's reverse-chronological home timeline. [X timeline overview](https://docs.x.com/x-api/posts/timelines/introduction) · [X user posts parameter reference](https://docs.x.com/x-api/users/get-posts)
+1. **Create.** `POST /2/tweets` acts on behalf of the authenticated user, whose identity comes from the authorization context. The server supplies the new tweet ID. The deletion route, `DELETE /2/tweets/{id}`, takes the existing tweet's ID in the path. The same `POST` endpoint can edit a post when `edit_options` is present, which the simplified design above leaves out. [X Manage Posts quickstart](https://docs.x.com/x-api/posts/manage-tweets/quickstart) · [Create or edit a post](https://docs.x.com/x-api/posts/create-post) · [Delete a post](https://docs.x.com/x-api/posts/delete-post)
+2. **Create payload and result.** The docs list optional JSON fields with types and conditions. Examples include a direct-message deep link, an audience restriction for Super Followers, geolocation with a `place_id`, and a `media` object with uploaded `media_ids`. A text-only request supplies `text`. A reply adds `reply.in_reply_to_tweet_id`, the real counterpart to the optional `parentId` above. A successful creation returns `data.id` and `data.text`. [X Manage Posts quickstart](https://docs.x.com/x-api/posts/manage-tweets/quickstart) · [X request and response reference](https://docs.x.com/x-api/posts/create-post)
+3. **Authorization and rate limits.** Creating a post needs a user's authorization, through OAuth 2.0 Authorization Code with PKCE or OAuth 1.0a. Rate limits bound workload and abusive spikes. As of 2026-12-26, X documents 100 per user per 15 minutes and 10,000 per app per 24 hours for `POST /2/tweets`. A caller can receive `429 Too Many Requests` and should use the published limit and reset information. API docs can be generated from descriptions and schemas, and useful docs explain body and path fields, validation, permissions, examples, and limits. [X authentication quickstart](https://docs.x.com/x-api/posts/manage-tweets/quickstart) · [X rate limits](https://docs.x.com/x-api/fundamentals/rate-limits)
+4. **User timeline.** `GET /2/users/{id}/tweets` lists one user's posts. The required path parameter is the user's ID, a string. The optional `max_results` query parameter accepts five through one hundred. A response may contain fewer than requested. The timeline covers up to the user's 3,200 most recent posts. Rate limits apply separately to the app and to each user. Mentions and the authenticated user's reverse-chronological home timeline have endpoints of their own. [X timeline overview](https://docs.x.com/x-api/posts/timelines/introduction) · [X user posts parameter reference](https://docs.x.com/x-api/users/get-posts)
 5. **Follow the next page.** Start without a token. Take `meta.next_token` from the response and pass it back as the `pagination_token` query parameter with the same listing options. Repeat with each new token until the service stops returning one. Treat the token as opaque. It can encode or refer to a position in the server's ordering, and a client should pass it through without interpreting it as a count. The timeline also exposes options to select fields or expand related objects such as authors, mentioned users, referenced posts, media, polls, and places. [X pagination](https://docs.x.com/x-api/fundamentals/pagination) · [X user posts reference](https://docs.x.com/x-api/users/get-posts)
 
 ```text
@@ -977,7 +1011,7 @@ GET /2/users/42/tweets?max_results=10&pagination_token=TOKEN_A
 
 ### Offset and Cursor Pagination
 
-The two schemes in this lesson, `offset` and `limit` in the course's design and `pagination_token` in X's API, behave differently once data changes between requests. A cursor usually encodes the position of the last item returned, such as the `(created_at, id)` of the oldest tweet on the page. The next query asks for items strictly after that position in the sort order.
+The two schemes above, `offset` and `limit` in the simplified design and `pagination_token` in X's API, behave differently once data changes between requests. A cursor usually encodes the position of the last item returned, such as the `(created_at, id)` of the oldest tweet on the page. The next query asks for items strictly after that position in the sort order.
 
 | | Offset pagination | Cursor pagination |
 | --- | --- | --- |
@@ -991,9 +1025,9 @@ Try a newest-first feed of IDs `[5, 4, 3, 2, 1]` with two items per page. You re
 
 ### Stripe's Expandable Customer Field
 
-The instructor opens Stripe's **PaymentIntent** object to show how a REST API can offer control over related data. When a PaymentIntent has an associated customer, `customer` normally gives the customer's ID. A client retrieving the PaymentIntent can request `expand[]=customer`, or the equivalent `expand: ["customer"]` in an SDK, to receive the customer object at the same field. A consumer that only needs the identifier asks for the default representation. Expansion covers relationships the API explicitly declares as expandable. It can reduce another round trip and is one way a REST API can address the over-fetching and under-fetching trade-off. [Stripe PaymentIntent fields](https://docs.stripe.com/api/payment_intents/object) · [Stripe expansion guide](https://docs.stripe.com/expand)
+Stripe's **PaymentIntent** object shows how a REST API can offer control over related data. When a PaymentIntent has an associated customer, `customer` normally gives the customer's ID. A client retrieving the PaymentIntent can request `expand[]=customer`, or the equivalent `expand: ["customer"]` in an SDK, to receive the customer object at the same field. A consumer that only needs the identifier asks for the default representation. Expansion covers relationships the API explicitly declares as expandable. It can reduce another round trip and is one way a REST API can address the over-fetching and under-fetching trade-off. [Stripe PaymentIntent fields](https://docs.stripe.com/api/payment_intents/object) · [Stripe expansion guide](https://docs.stripe.com/expand)
 
-The lesson points to public API references as examples to study. Compare how they describe operations, resource identifiers, input placement, optional fields, response examples, and errors. The design priorities are clear endpoints, backward compatibility, and bounded, documented pagination. [Reddit API](https://www.reddit.com/dev/api/) · [Instagram API](https://developers.facebook.com/docs/instagram-platform/) · [Facebook developer docs](https://developers.facebook.com/docs/) · [Stripe API](https://docs.stripe.com/api)
+Public API references are good examples to study. Compare how they describe operations, resource identifiers, input placement, optional fields, response examples, and errors. The design priorities are clear endpoints, backward compatibility, and bounded, documented pagination. [Reddit API](https://www.reddit.com/dev/api/) · [Instagram API](https://developers.facebook.com/docs/instagram-platform/) · [Facebook developer docs](https://developers.facebook.com/docs/) · [Stripe API](https://docs.stripe.com/api)
 
 > **Try it.** You send `GET /videos/42` to fetch the title and `POST /videos/42/comments` to publish “Great walk!” Both responses time out. Which request could create a duplicate on retry?
 
@@ -1017,10 +1051,10 @@ Two copies of mutable data can diverge when someone updates just one of them. CP
 
 ### NeetCode JavaScript in Chrome DevTools
 
-1. Open NeetCode in Chrome and open **DevTools → Network**. With **Disable cache** cleared, reload and filter for `main`. The recording finds a bundled script named `main.cf2a0447c0ac9f9e.js`. Select it and inspect **Response** to see the JavaScript sent to the browser. The instructor opens and closes the sign-in dialog to show the kind of UI behavior this bundle powers. The same build serves the same bundle to different visitors.
-2. Check **Headers → General** for the request URL and **Status Code**, then check **Size** in the request table. The written screenshot shows `200` from disk cache and a time of about **11 ms**. The recording shows a disk hit at about **8 ms** in another run. DevTools shows a resource row even when Chrome can supply it locally.
-3. Select **Disable cache** and reload with DevTools open. The browser fetches the bundle over the network. The capture shows roughly **265 kB** transferred and **123 ms** for the network fetch. Clear the checkbox and reload to compare. These are observations for that site and connection. A page can load requests concurrently, so the difference across many assets depends on the number of bytes, contention, and which requests block later ones. Inspect the **Waterfall** to see which requests overlap and which ones hold up rendering. [Chrome DevTools Network reference](https://developer.chrome.com/docs/devtools/network/reference/) · [Chrome network dependency tree](https://developer.chrome.com/docs/performance/insights/network-dependency-tree)
-4. In **Response Headers**, the recording shows `Cache-Control: max-age=3600`. That gives the response a freshness lifetime of 3,600 seconds subject to applicable HTTP rules. A response can be evicted sooner or retained for later validation. The recording also points to a response header reporting a hit. An upstream cache can report its own hit even when Chrome makes a network request. Use Chrome's **Size** or **Status Code** annotations to identify a browser disk or memory hit, and response headers such as `Cache-Status`, when present, to identify the cache that reported an upstream result. [HTTP freshness and validation](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2) · [Cache-Status specification](https://www.rfc-editor.org/rfc/rfc9211.html)
+1. Open NeetCode in Chrome and open **DevTools → Network**. With **Disable cache** cleared, reload and filter for `main`. Look for a bundled script with a name like `main.cf2a0447c0ac9f9e.js`. The code in the middle changes when the file's contents change, so a new build gets a new name and an old cached copy can't be mistaken for it. Select the script and inspect **Response** to see the JavaScript sent to the browser. It powers UI behavior such as the sign-in dialog. The same build serves the same bundle to different visitors.
+2. Check **Headers → General** for the request URL and **Status Code**, then check **Size** in the request table. A disk hit shows `200` with a disk-cache note. Two sample runs took about **8 ms** and **11 ms**. DevTools shows a resource row even when Chrome can supply it locally.
+3. Select **Disable cache** and reload with DevTools open. The browser fetches the bundle over the network. In one run this transferred roughly **265 kB** in **123 ms**. Clear the checkbox and reload to compare. These are observations for that site and connection. A page can load requests concurrently, so the difference across many assets depends on the number of bytes, contention, and which requests block later ones. Inspect the **Waterfall** to see which requests overlap and which ones hold up rendering. [Chrome DevTools Network reference](https://developer.chrome.com/docs/devtools/network/reference/) · [Chrome network dependency tree](https://developer.chrome.com/docs/performance/insights/network-dependency-tree)
+4. In **Response Headers**, look for `Cache-Control`. A value of `max-age=3600` gives the response a freshness lifetime of 3,600 seconds subject to applicable HTTP rules. A response can be evicted sooner or retained for later validation. A response header can report a hit too. An upstream cache can report its own hit even when Chrome makes a network request. Use Chrome's **Size** or **Status Code** annotations to identify a browser disk or memory hit, and response headers such as `Cache-Status`, when present, to identify the cache that reported an upstream result. [HTTP freshness and validation](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2) · [Cache-Status specification](https://www.rfc-editor.org/rfc/rfc9211.html)
 
 ### Hits, Misses, and Freshness
 
@@ -1038,7 +1072,7 @@ The **request hit ratio** for a cache is `hits / (hits + misses)`. Multiply by 1
 
 ### Server-Side Reads With a Tweet Cache
 
-In the lesson's simplified Twitter design, the application stores all tweets in a durable database and keeps some in a Redis-style key-value cache. `getTweet(id)` first looks up a key such as `tweet:42`. If the cache has the record, the app can return it immediately. On a miss it queries the database by ID, fills the cache with the result, and returns the tweet. The next read can reuse the copy. This is **cache-aside** because the application manages the lookup and fills. In **read-through** caching, the cache layer performs the backing-store fetch on a miss. [Microsoft Cache-Aside pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+In a simplified Twitter design, the application stores all tweets in a durable database and keeps some in a Redis-style key-value cache. `getTweet(id)` first looks up a key such as `tweet:42`. If the cache has the record, the app can return it immediately. On a miss it queries the database by ID, fills the cache with the result, and returns the tweet. The next read can reuse the copy. This is **cache-aside** because the application manages the lookup and fills. In **read-through** caching, the cache layer performs the backing-store fetch on a miss. [Microsoft Cache-Aside pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
 
 ```mermaid
 flowchart TB
@@ -1050,7 +1084,9 @@ flowchart TB
     F --> T
 ```
 
-One celebrity's viral tweet can attract repeated reads while much of the total corpus is rarely requested. The durable store has to accommodate the full set, but the most-read records can occupy a much smaller cache. The written lesson uses roughly 6,000 new tweets per second to illustrate the write volume. Twitter Engineering reported about 5,700 per second on average in August 2013. Use that as historical scale for the example. The video's illustrative comparison of thousands of database reads with roughly a hundred thousand in-memory reads per second depends on the operation, indexing, hardware, network, and concurrency. Redis keeps its working data in memory in this example and can be configured to persist via snapshots or an append-only log. [Twitter Engineering's 2013 throughput report](https://blog.x.com/en/engineering/new-tweets-per-second-record-and-how) · [Redis benchmarking](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/) · [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+One celebrity's viral tweet can attract repeated reads while much of the total corpus is rarely requested. The durable store has to accommodate the full set, but the most-read records can occupy a much smaller cache. For a sense of the write volume, Twitter Engineering reported about 5,700 new tweets per second on average in August 2013. A rough comparison gives one database server thousands of reads per second and an in-memory cache about a hundred thousand. Real figures depend on the operation, indexing, hardware, network, and concurrency. Redis keeps its working data in memory and can be configured to persist via snapshots or an append-only log. [Twitter Engineering's 2013 throughput report](https://blog.x.com/en/engineering/new-tweets-per-second-record-and-how) · [Redis benchmarking](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/benchmarks/) · [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+
+**What if a popular entry expires?** Suppose `tweet:42` gets 1,000 reads per second and a database lookup takes 50 ms. Before the first miss can refill the cache, about 50 requests have missed and sent the same query. This is a **cache stampede**, also called a **thundering herd**. Let one request fetch the value while the others wait for its result or use the old copy. When many keys are filled together, vary their expiry times a little so they don't all expire at once. [AWS on caching strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
 
 ### Write-Around, Write-Through, and Write-Back
 
@@ -1085,7 +1121,7 @@ The policies differ in who has the newest copy when the write is acknowledged. W
 
 For a write-around **update or delete**, an existing cached copy needs an invalidation or a deliberate expiration policy. A common cache-aside sequence commits the database change and then invalidates the cached key. Removing the key before the database write can let a concurrent miss reload the old value. With write-through, the normal successful path aligns the two copies, but partial failures, out-of-order updates, and writers that bypass the cache still need handling. [Microsoft Cache-Aside pattern and update order](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [AWS write-through caching](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)
 
-In the simplified write-back scenario, a crash can erase a just-posted tweet before the durable store sees it. The instructor uses like or dislike activity as a hypothetical case where a product might accept more lag or some loss. That is a product decision about durability. If acknowledgement promises durability, the system needs a durable write path or durable buffering before it replies. The cache reaching capacity is only one possible flush trigger. An independent write-back process can flush while there is still room. [Redis on write-behind and consistency](https://redis.io/blog/cache-consistency-strategies/) · [Linux bcache write-back controls](https://docs.kernel.org/admin-guide/bcache.html)
+In the simplified write-back scenario, a crash can erase a just-posted tweet before the durable store sees it. Like or dislike activity is a case where a product might accept more lag or some loss. That is a product decision about durability. If acknowledgement promises durability, the system needs a durable write path or durable buffering before it replies. The cache reaching capacity is only one possible flush trigger. An independent write-back process can flush while there is still room. [Redis on write-behind and consistency](https://redis.io/blog/cache-consistency-strategies/) · [Linux bcache write-back controls](https://docs.kernel.org/admin-guide/bcache.html)
 
 ### Eviction Policies
 
@@ -1100,7 +1136,7 @@ When a read miss finds a tweet in the database but the cache is full, insertion 
 
 - **FIFO and LRU walkthrough.** Fill three slots with A, B, and C in that order. Read A and then insert D. FIFO evicts A because it was inserted first. In LRU, the read makes A most recent and B becomes least recent, so B goes. With no intervening reads, the policies would have picked the same victim.
 - **LRU structure.** An LRU cache uses a map for lookup and a doubly linked list for recency. Each key maps to its own list node. With the head at the most-recent end, its example order is `1 → 2 → 9 → 12`. Adding 13 to a full cache removes the tail, 12, and makes 13 the new head. A hit unlinks and moves that entry's node to the head. The map and list support constant-time lookup on average and constant-time relinking once the node is known.
-- **LFU walkthrough.** The recording gives X, Y, and Z counts of 10, 4, and 12. To admit A to the three-slot cache, evict Y and initialize A's count to zero in this example. If A gets no hits, it is the next eviction candidate. Real implementations need a tie rule and can use decay so that past traffic loses influence. Twitter's fast-moving interest is a reason to favor recency in the lesson's design, while an aged LFU policy also adapts. Redis uses approximate LRU and approximate LFU, with decay in the LFU counter. [Redis eviction policies](https://redis.io/docs/latest/develop/reference/eviction/)
+- **LFU walkthrough.** Suppose X, Y, and Z have counts of 10, 4, and 12. To admit A to the three-slot cache, evict Y and initialize A's count to zero in this example. If A gets no hits, it is the next eviction candidate. Real implementations need a tie rule and can use decay so that past traffic loses influence. Twitter's fast-moving interest is a reason to favor recency in this design, while an aged LFU policy also adapts. Redis uses approximate LRU and approximate LFU, with decay in the LFU counter. [Redis eviction policies](https://redis.io/docs/latest/develop/reference/eviction/)
 
 ### Build an LRU Cache
 
@@ -1162,11 +1198,11 @@ Remove the `move_to_end()` call in `get()` and the example evicts A. This matche
 
 ## CDNs
 
-A **content delivery network (CDN)** distributes delivery across edge servers near users. The **origin** is the authoritative source for content, such as the application's web server or an object-storage bucket. When an edge has a usable copy, the user can get it without an origin round trip. A site whose application runs in one region can serve images, JavaScript, CSS, public HTML, and video from many regions. The previous lesson's JavaScript bundle can be cached both at an edge and in the browser, each saving work on a different part of the path. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/11)
+A **content delivery network (CDN)** distributes delivery across edge servers near users. The **origin** is the authoritative source for content, such as the application's web server or an object-storage bucket. When an edge has a usable copy, the user can get it without an origin round trip. A site whose application runs in one region can serve images, JavaScript, CSS, public HTML, and video from many regions. The JavaScript bundle from the previous topic can be cached both at an edge and in the browser, each saving work on a different part of the path. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/11)
 
 ### Origin, Edge Locations, and Availability
 
-The course's map places one origin in Europe and edge locations around the world. A viewer far from the origin could use a nearby edge to fetch the same Eiffel Tower photo as viewers elsewhere. A deployment may have hundreds of locations or more, and an edge **point of presence (PoP)** can contain multiple servers. The course compares this to bananas grown in an exporting country such as Ecuador and stocked in local grocery stores. Many customers can use nearby stock while the original producer stays in one place.
+Picture one origin in Europe and edge locations around the world. A viewer far from the origin could use a nearby edge to fetch the same Eiffel Tower photo as viewers elsewhere. A deployment may have hundreds of locations or more, and an edge **point of presence (PoP)** can contain multiple servers. It works like bananas grown in an exporting country such as Ecuador and stocked in local grocery stores. Many customers can use nearby stock while the original producer stays in one place.
 
 The selected edge is usually close in **network latency**, which depends on routing and connectivity as well as geography. An edge hit reduces travel time, origin bandwidth, and work at the origin. Serving requests from several edge locations also adds throughput. If an edge fails, the network can route around it. The replacement location still needs a usable copy or a working upstream path. Cached public assets can stay available during some upstream failures, while a cold miss or an authenticated operation can still depend on the origin. Some providers put regional caches between edge locations and the origin, so an edge miss can be filled upstream without going all the way to the origin. [CloudFront delivery and regional edge caches](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html) · [CloudFront origin failover](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html)
 
@@ -1221,13 +1257,13 @@ For an updated picture, pointing the profile at a new versioned URL lets both th
 
 ### Twitter and Apple's Sign-In Script in Chrome DevTools
 
-1. In the recorded Twitter homepage, the instructor opens **DevTools → Elements** and looks through the HTML for a script for Sign in with Apple. The script comes from `appleid.cdn-apple.com`. Opening that URL directly shows a bundled JavaScript file. The static client library can be served separately from the sign-in requests and account-specific data. The course's capture illustrates that integration. The HTML and requests on a current X visit can vary. Apple still documents embedding its hosted `appleid.auth.js` framework. [Apple's Sign in with Apple webpage setup](https://developer.apple.com/documentation/signinwithapple/configuring-your-webpage-for-sign-in-with-apple)
-2. In **Network**, filter for `cdn`, select `appleid.auth.js`, and inspect **Headers**. **Request URL** identifies Apple's host. The capture shows a browser disk-cache result for the script and a response `Cache-Control` header with `public` and a freshness lifetime of about a day. The script can be hosted and maintained by Apple, while Twitter's servers handle the application data needed for its own experience.
+1. Sites that offer Sign in with Apple can load a script from `appleid.cdn-apple.com`. Twitter's homepage did this when the course was made, though a current X visit can differ. Look for the script under **DevTools → Elements**. Opening its URL directly shows a bundled JavaScript file. The static client library can be served separately from the sign-in requests and account-specific data. Apple still documents embedding its hosted `appleid.auth.js` framework. [Apple's Sign in with Apple webpage setup](https://developer.apple.com/documentation/signinwithapple/configuring-your-webpage-for-sign-in-with-apple)
+2. In **Network**, filter for `cdn`, select `appleid.auth.js`, and inspect **Headers**. **Request URL** identifies Apple's host. In one visit the script came from the browser's disk cache, with a `Cache-Control` header of `public` and a freshness lifetime of about a day. The script can be hosted and maintained by Apple, while Twitter's servers handle the application data needed for its own experience.
 3. Follow the bytes separately. The browser requests the site and account-specific data from the application's serving path. It can request the Apple script from Apple's CDN or reuse the local copy. The CDN can reuse a shared copy for multiple browsers. On a cold pull, it fetches upstream and applies the response directives and its cache policy to decide whether to store the response for future requests. The host, local-cache annotation, and storage permission each describe a different part of that flow. [Chrome DevTools Network reference](https://developer.chrome.com/docs/devtools/network/reference/) · [HTTP response storage rules](https://www.rfc-editor.org/rfc/rfc9111.html#section-3)
 
 ### What a Shared Cache Can Reuse
 
-An edge serving multiple viewers is a **shared cache**. The browser cache is usually a **private cache**. The course's shorthand that `public` tells the CDN to cache the file is best read as permission. The cache can choose whether to store an eligible response according to its policy, and many responses already qualify for shared caching without an explicit `public` directive. [HTTP storage requirements](https://www.rfc-editor.org/rfc/rfc9111.html#section-3) · [HTTP Cache-Control directives](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2)
+An edge serving multiple viewers is a **shared cache**. The browser cache is usually a **private cache**. Read `public` as permission to cache the file, not as an order. The cache can choose whether to store an eligible response according to its policy, and many responses already qualify for shared caching without an explicit `public` directive. [HTTP storage requirements](https://www.rfc-editor.org/rfc/rfc9111.html#section-3) · [HTTP Cache-Control directives](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2)
 
 | Response Directive | Effect |
 | --- | --- |
@@ -1279,7 +1315,7 @@ flowchart LR
 
 For a **forward proxy**, imagine asking a friend to mail your letter in a new envelope with their return address. They receive the reply and pass it back to you. A company or school proxy can apply rules to outbound requests, such as denying access to YouTube or a particular resource. If the destination is unreachable directly but reachable from the proxy's network, the two hops can give different reachability. A proxy can also answer a repeat request using a reusable cached response, saving the upstream hop. The diagram shows the proxy making a separate call toward the website. Each arrow can cross a network, and a managed network can also intercept traffic without explicit proxy settings on the client. [HTTP intermediaries](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7) · [HTTP cache reuse](https://www.rfc-editor.org/rfc/rfc9111.html#section-4)
 
-The proxy's egress IP describes the connection the website receives. Request data can still identify the user, for example through account cookies or a forwarded address. The recording's VPN comparison is about the visible egress IP. A VPN can route IP packets through a tunnel, while a conventional HTTP forward proxy handles HTTP messages or relays a connection. With HTTPS over HTTP `CONNECT`, the tunnel relays encrypted traffic and cannot reuse the encrypted page as an HTTP cache entry. [Forwarded HTTP header and privacy](https://www.rfc-editor.org/rfc/rfc7239.html#section-8) · [HTTP CONNECT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.6) · [IP tunneling and VPN use cases](https://www.rfc-editor.org/rfc/rfc9484.html#section-1)
+The proxy's egress IP describes the connection the website receives. Request data can still identify the user, for example through account cookies or a forwarded address. A VPN also changes the visible egress IP. It can route IP packets through a tunnel, while a conventional HTTP forward proxy handles HTTP messages or relays a connection. With HTTPS over HTTP `CONNECT`, the tunnel relays encrypted traffic and cannot reuse the encrypted page as an HTTP cache entry. [Forwarded HTTP header and privacy](https://www.rfc-editor.org/rfc/rfc7239.html#section-8) · [HTTP CONNECT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.6) · [IP tunneling and VPN use cases](https://www.rfc-editor.org/rfc/rfc9484.html#section-1)
 
 For a **reverse proxy**, the browser opens the service's public hostname. The proxy can forward the request to an upstream, receive the response, and relay it to the browser. The browser can use that same hostname as the operator changes servers behind it. The backend can learn the original address through a header such as `Forwarded` if the proxy includes it. For identity or access decisions, the backend needs a trusted forwarding path since a caller can supply its own headers. [HTTP reverse proxies](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7) · [Trusting the Forwarded header](https://www.rfc-editor.org/rfc/rfc7239.html#section-8.1)
 
@@ -1312,7 +1348,7 @@ For the examples below, assume C has recovered and all three servers are healthy
 
 Shopping traffic at a peak shows why equal request counts can mean unequal load. A browse, a filtered search, a cart update, a payment, and a subscription all cost different amounts. Suppose A holds three active checkouts, C holds one subscription, and B is idle. Least connections sends arrival 10 to B. If B were ineligible, C would win with one connection against A's three. If A, B, and C serve different endpoints, route the request to its service pool first and compare active connections only among replicas in that pool. NGINX's `least_conn` also accounts for weights and uses weighted round robin to break ties. [NGINX upstream groups and least connections](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#least_conn) · [AWS load-balancing algorithms](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf04-bp04.html)
 
-Region selection and backend selection can happen at different points. A Route 53 latency policy can answer DNS with a regional load balancer's address using latency data. That regional balancer can then choose a healthy backend. The geographic rule in the lesson is a simpler policy, and an IP location is an estimate. [Route 53 routing policies](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/traffic-policies.html) · [Route 53 latency-based routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html)
+Region selection and backend selection can happen at different points. A Route 53 latency policy can answer DNS with a regional load balancer's address using latency data. That regional balancer can then choose a healthy backend. The location-based rule in the table is a simpler policy, and an IP location is an estimate. [Route 53 routing policies](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/traffic-policies.html) · [Route 53 latency-based routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html)
 
 ### Layer 4 and Layer 7
 
@@ -1340,15 +1376,15 @@ Rewriting packet addresses on the way through is one way to build a Layer 4 bala
 
 A single load balancer can fail even when every application server is healthy. With **active-active** replicas, an upstream mechanism distributes traffic among healthy balancers. With an **active-standby** pair, the standby takes over the entry point when the active instance fails. In both cases, clients need a route to a surviving instance, and the pool needs capacity after the failure. A production balancer can sustain high throughput and can still saturate through bandwidth, connection-state, or processing limits. Active connections, bytes processed, and rejected connections help show where capacity is running out. [AWS load balancer nodes and Availability Zones](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html) · [AWS Application Load Balancer metrics](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html)
 
-The lesson points to Google's **Maglev** paper for a distributed software load balancer that uses consistent hashing and connection tracking. **NGINX** is an open-source example with multiple selection policies. Managed services such as **AWS Elastic Load Balancing** and **Google Cloud Load Balancing** provide these entry points as infrastructure services. [Google's Maglev paper](https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/) · [NGINX HTTP load balancing](https://nginx.org/en/docs/http/load_balancing.html) · [AWS Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html) · [Google Cloud Load Balancing](https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview)
+Google's **Maglev** is a distributed software load balancer that uses consistent hashing and connection tracking. **NGINX** is an open-source example with multiple selection policies. Managed services such as **AWS Elastic Load Balancing** and **Google Cloud Load Balancing** provide these entry points as infrastructure services. [Google's Maglev paper](https://research.google/pubs/maglev-a-fast-and-reliable-software-network-load-balancer/) · [NGINX HTTP load balancing](https://nginx.org/en/docs/http/load_balancing.html) · [AWS Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html) · [Google Cloud Load Balancing](https://docs.cloud.google.com/load-balancing/docs/load-balancing-overview)
 
 ## Consistent Hashing
 
-**Consistent hashing** assigns keys to members of a pool while limiting how many assignments change when a member is added or removed. It is useful when requests benefit from returning to the same backend or when the backend owns the requested data. The lesson begins with ordinary modulo routing to show why a deterministic mapping can still cause widespread reassignment. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/13)
+**Consistent hashing** assigns keys to members of a pool while limiting how many assignments change when a member is added or removed. It is useful when requests benefit from returning to the same backend or when the backend owns the requested data. Start with ordinary modulo routing to see why a deterministic mapping can still cause widespread reassignment. [NeetCode lesson and written notes](https://neetcode.io/courses/system-design-for-beginners/13)
 
 ### Modulo Routing and Cache Affinity
 
-Pick a **routing key**, such as a video ID. A hash function turns the key into a number and gives the same result each time for the same input. The modulo operator (`%`) gives the remainder after division by the number of backends. Use the result as an index in a stable, ordered backend list. To keep the arithmetic visible, the lesson treats simplified IP labels as the hash results. With three backends numbered 0, 1, and 2, `6 % 3 = 0`, `7 % 3 = 1`, and `8 % 3 = 2`. Repeated requests with key 6 go to server 0 while the hash function, backend order, and count stay the same. An approximately uniform key hash can distribute distinct keys evenly. Traffic volume also depends on how frequently each key is requested.
+Pick a **routing key**, such as a video ID. A hash function turns the key into a number and gives the same result each time for the same input. The modulo operator (`%`) gives the remainder after division by the number of backends. Use the result as an index in a stable, ordered backend list. To keep the arithmetic visible, treat small numbers as the hash results. With three backends numbered 0, 1, and 2, `6 % 3 = 0`, `7 % 3 = 1`, and `8 % 3 = 2`. Repeated requests with key 6 go to server 0 while the hash function, backend order, and count stay the same. An approximately uniform key hash can distribute distinct keys evenly. Traffic volume also depends on how frequently each key is requested.
 
 Suppose every API replica has its own Redis cache. The first request for key 6 misses, and server 0 fetches or computes the data and caches it. The next request for 6 can reach that warm copy. Round robin may send the next request to another replica, which does the work again and can fill its own cache with duplicate data. If all replicas use one shared cache, they can reuse that entry from any backend. A local cache can be disposable while the API remains stateless for correctness. The benefit here is faster repeat access through **cache affinity**.
 
@@ -1356,7 +1392,7 @@ Choose the key that represents the work you want to keep together. A user ID or 
 
 ### What Changes When the Modulus Changes
 
-The course switches the example to 9, 10, and 11. Server 2 then leaves because it has crashed or the pool is scaling down. Changing the divisor from three to two recomputes the assignment for every key.
+Now take keys 9, 10, and 11. Server 2 leaves because it has crashed or the pool is scaling down. Changing the divisor from three to two recomputes the assignment for every key.
 
 | Key | Three Servers | After Server 2 Leaves | Cache Consequence |
 | --- | --- | --- | --- |
@@ -1364,17 +1400,17 @@ The course switches the example to 9, 10, and 11. Server 2 then leaves because i
 | 10 | `10 % 3 = 1` | `10 % 2 = 0` | Requests leave the warm copy on healthy server 1. |
 | 11 | `11 % 3 = 2` | `11 % 2 = 1` | Its owner departed, so it needs a surviving backend. |
 
-All three keys in this sample move. Servers 0 and 1 effectively exchange the first two example keys, and server 1 also takes 11. Two other keys from the recording, 14 and 17, also start on server 2 since both leave remainder 2 modulo three. Under modulo two, 14 goes to 0 and 17 to 1. A sufficiently varied set of hashes can still spread across the two survivors. A backend can end up with a fair share of requests and still get a surge of cold misses that cause it to fetch or compute the data again. The goal is to preserve the healthy backends' assignments and reassign the departed backend's share.
+All three keys in this sample move. Servers 0 and 1 effectively exchange the first two example keys, and server 1 also takes 11. Two other keys, 14 and 17, also start on server 2 since both leave remainder 2 modulo three. Under modulo two, 14 goes to 0 and 17 to 1. A sufficiently varied set of hashes can still spread across the two survivors. A backend can end up with a fair share of requests and still get a surge of cold misses that cause it to fetch or compute the data again. The goal is to preserve the healthy backends' assignments and reassign the departed backend's share.
 
 ### Walk the Ring Clockwise
 
-Treat the output of a hash function as a **fixed circular space**. In the lesson's toy model, angles are integers from 0 to 359 and wrap back to 0. A request's key has a position in that space. Each backend, called a **node**, has one or more positions called **tokens**. A routing table keeps those tokens in sorted order. [Original consistent hashing paper](https://people.csail.mit.edu/karger/Papers/web.pdf) · [Amazon's Dynamo partitioning design, section 4.2](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5)
+Treat the output of a hash function as a **fixed circular space**. In this toy model, angles are integers from 0 to 359 and wrap back to 0. A request's key has a position in that space. Each backend, called a **node**, has one or more positions called **tokens**. A routing table keeps those tokens in sorted order. [Original consistent hashing paper](https://people.csail.mit.edu/karger/Papers/web.pdf) · [Amazon's Dynamo partitioning design, section 4.2](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5)
 
 1. Hash the request's routing key into the fixed space. Place nodes using stable tokens, for example by hashing each node's name.
-2. Find the first token equal to or greater than the key position. A binary search over the sorted tokens implements the clockwise lookup. If the key is beyond the last token, wrap to the first. In the lesson's convention an exact hit belongs to the node at that token.
+2. Find the first token equal to or greater than the key position. A binary search over the sorted tokens implements the clockwise lookup. If the key is beyond the last token, wrap to the first. By convention here, an exact hit belongs to the node at that token.
 3. Keep the hash function and surviving token positions stable as membership changes. With one token per node, each node owns the interval from just after its predecessor up to and including its own token.
 
-Place node 0 at 0°, node 1 at 120°, and node 2 at 240°. A key hashed to 100° reaches node 1. A key at 200° reaches node 2. A key at 300° wraps around and reaches node 0. In the course's drawing, clients 9, 10, and 11 belong to nodes 0, 1, and 2 respectively. Those labels stand for any hash values in the nodes' respective intervals.
+Place node 0 at 0°, node 1 at 120°, and node 2 at 240°. A key hashed to 100° reaches node 1. A key at 200° reaches node 2. A key at 300° wraps around and reaches node 0. Suppose clients 9, 10, and 11 hash to positions owned by nodes 0, 1, and 2 respectively.
 
 ```mermaid
 flowchart TB
@@ -1391,11 +1427,11 @@ flowchart TB
 | **Remove node 2 at 240°** | The interval `(120°, 240°]` passes to node 0, the next clockwise survivor. | Clients 9 and 10 stay at nodes 0 and 1. Client 11 now goes to node 0. Node 0 owns two-thirds of the circle and node 1 one-third. With evenly spread hashes, those are the expected shares of distinct keys. |
 | **Add node 3 at 180° to the original three-node ring** | Only `(120°, 180°]` transfers from node 2 to node 3. For example, a key at 160° changes owner while a key at 200° stays with node 2. | Node 3 receives a slice of the old owner's range. The original positions of the other nodes stay fixed, so their other keys keep their assignments. |
 
-The ring's size `M` is not the server count. Its coordinate range stays fixed as servers come and go, as in the 360-position example, and that fixed range is what spares the other keys when one server leaves. `hash(key) % M` can map a nonnegative result into a fixed range when one is needed, or the hash's native output can supply the whole range. The modulo step bounds the result. Computing the hash safely depends on its implementation, and the spread depends on hash quality, token placement, and request patterns. Cryptographic SHA is one option mentioned in the video. Consistent routing can also use a non-cryptographic hash, such as the xxHash Envoy uses by default to place host tokens. [Dynamo's fixed circular hash space](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) · [Envoy ring hash configuration](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/load_balancing_policies/ring_hash/v3/ring_hash.proto)
+The ring's size `M` is not the server count. Its coordinate range stays fixed as servers come and go, as in the 360-position example, and that fixed range is what spares the other keys when one server leaves. `hash(key) % M` can map a nonnegative result into a fixed range when one is needed, or the hash's native output can supply the whole range. The modulo step bounds the result. Computing the hash safely depends on its implementation, and the spread depends on hash quality, token placement, and request patterns. A cryptographic hash such as SHA-256 works. Consistent routing can also use a non-cryptographic hash, such as the xxHash Envoy uses by default to place host tokens. [Dynamo's fixed circular hash space](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) · [Envoy ring hash configuration](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/load_balancing_policies/ring_hash/v3/ring_hash.proto)
 
 ### Virtual Nodes and Uneven Load
 
-The two-thirds share after node 2 leaves shows that low reassignment and even load are different properties. A single token can leave long intervals owned by one server, and all of a departed node's interval goes to its successor in the one-token model. The recording suggests giving a new server several positions around the circle to spread its effect. In practice these **virtual nodes** are tokens that point back to the same physical backend. A new backend can take several small slices from different owners. Removing a backend with tokens across the ring can spread its old intervals across several survivors. For unequal backend capacity, a larger backend can receive a larger share of tokens. [Dynamo virtual nodes, section 4.2](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) · [Envoy ring placement and weights](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers.html#ring-hash)
+The two-thirds share after node 2 leaves shows that low reassignment and even load are different properties. A single token can leave long intervals owned by one server, and all of a departed node's interval goes to its successor in the one-token model. The remedy is to give each server several positions around the circle. These **virtual nodes** are tokens that point back to the same physical backend. A new backend can take several small slices from different owners. Removing a backend with tokens across the ring can spread its old intervals across several survivors. For unequal backend capacity, a larger backend can receive a larger share of tokens. [Dynamo virtual nodes, section 4.2](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) · [Envoy ring placement and weights](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers.html#ring-hash)
 
 With a well-balanced ring of equally weighted nodes and uniformly distributed keys, removing one of `N` nodes typically moves about `1/N` of keys. Adding one to a pool of `N` typically moves about `1/(N + 1)` to the newcomer. Those are estimates for balanced ownership. A hot key is still routed to one owner under the basic algorithm, and a cold cache on the new owner can create a temporary burst of misses. Routers must share the same key encoding, hash, and current token map if they are expected to agree on ownership. [Original consistent hashing paper](https://people.csail.mit.edu/karger/Papers/web.pdf) · [Dynamo partitioning and membership](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5)
 
@@ -1450,7 +1486,17 @@ ring.add("cache-c")
 assert all(ring.owner(key) == before[key] for key in keys)  # c gets its keys back.
 ```
 
-With three nodes, cache-c owned 3,218 of the 10,000 keys, and removing it moved exactly those keys. Modulo routing over the same hashes would have moved 6,603, including keys whose servers never changed. Adding cache-c back restores every original assignment, because its tokens land in the same places. Try `vnodes=1` to see the uneven shares from the previous section return.
+With three nodes, cache-c owned 3,218 of the 10,000 keys, and removing it moved exactly those keys. Modulo routing over the same hashes would have moved 6,603, including keys whose servers never changed. Adding cache-c back restores every original assignment, because its tokens land in the same places. 
+
+Virtual nodes keep the shares even. This table counts the keys each node owns when the same code runs with fewer tokens.
+
+| Tokens per node | cache-a | cache-b | cache-c | After cache-c leaves |
+| ---: | ---: | ---: | ---: | --- |
+| 1 | 1,159 | 6,651 | 2,190 | cache-a takes all 2,190 and has 3,349. cache-b still has 6,651 |
+| 10 | 3,306 | 3,108 | 3,586 | cache-a has 5,500 and cache-b has 4,500 |
+| 100 | 3,315 | 3,467 | 3,218 | cache-a has 5,015 and cache-b has 4,985 |
+
+To reproduce a row, change `vnodes` and count `before.values()` with `collections.Counter`. Remove the `assert` for 3,218 first, since it holds only with 100 tokens.
 
 ### Where Consistent Routing Pays Off
 
@@ -1487,13 +1533,13 @@ flowchart TD
     M -->|next leaf| H
 ```
 
-In the lesson's three-way tree, a lookup for 4 takes the middle branch. A range from 3 through 6 reads 3 and 4 there, follows the link, reads 6, and stops before 7. The 2 and 5 in this drawing are routing boundaries. An implementation defines which child receives a search equal to a separator, and an actual data entry for that key would reside in a leaf. Leaf entries can hold rows or point to them, depending on the engine and index. For example, InnoDB keeps row data in the clustered index and uses the primary key to locate rows from secondary indexes. PostgreSQL keeps table rows separately and offers B-tree among several index types. [Comer on separator values](https://khoury.northeastern.edu/home/pandey/courses/cs7270/fall25/papers/trees/p121-comer.pdf#page=11) · [InnoDB clustered and secondary indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [PostgreSQL B-tree implementation](https://www.postgresql.org/docs/current/btree.html#BTREE-IMPLEMENTATION)
+In this three-way tree, a lookup for 4 takes the middle branch. A range from 3 through 6 reads 3 and 4 there, follows the link, reads 6, and stops before 7. The 2 and 5 in this drawing are routing boundaries. An implementation defines which child receives a search equal to a separator, and an actual data entry for that key would reside in a leaf. Leaf entries can hold rows or point to them, depending on the engine and index. For example, InnoDB keeps row data in the clustered index and uses the primary key to locate rows from secondary indexes. PostgreSQL keeps table rows separately and offers B-tree among several index types. [Comer on separator values](https://khoury.northeastern.edu/home/pandey/courses/cs7270/fall25/papers/trees/p121-comer.pdf#page=11) · [InnoDB clustered and secondary indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [PostgreSQL B-tree implementation](https://www.postgresql.org/docs/current/btree.html#BTREE-IMPLEMENTATION)
 
 For a phone book, an index on name supports lookups by name and ordered scans, such as finding names in the B range under the applicable sort order. The phone number can still be a different key used to identify a record in the toy model. An index can cover several columns, for example `(name, phone_number)`, whose sort order starts with `name`. Maintaining additional indexes consumes storage and adds work to inserts, deletes, and updates. Start with the lookups the application will actually perform. [PostgreSQL multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
 
 ### Tables, Keys, and Joins
 
-In the lesson, Alice and Bob are rows in `People`, and addresses are rows in `Homes`. Alice's `123-456-7890` pairs with `134 Vine St` and Bob's `123-456-7891` with `1933 Ingram Road`. A **primary key** uniquely identifies a row and can consist of one or several columns. People may share a name, so the diagram uses the phone number as the key. Use a stable person ID when real phone numbers can change, be shared, or be reassigned. Phone numbers are identifiers, so the example below uses text to preserve punctuation, leading zeros, or an international prefix. A `varchar` column accepts strings up to the declared length.
+Suppose Alice and Bob are rows in `People`, and addresses are rows in `Homes`. Alice's `123-456-7890` pairs with `134 Vine St` and Bob's `123-456-7891` with `1933 Ingram Road`. A **primary key** uniquely identifies a row and can consist of one or several columns. People may share a name, so this example uses the phone number as the key. Use a stable person ID when real phone numbers can change, be shared, or be reassigned. Phone numbers are identifiers, so the code below uses text to preserve punctuation, leading zeros, or an international prefix. A `varchar` column accepts strings up to the declared length.
 
 ```sql
 CREATE TABLE people (
@@ -1571,7 +1617,15 @@ PostgreSQL's default **Read Committed** prevents dirty reads. A **nonrepeatable 
 | Repeatable Read | Prevented | Prevented | Allowed by the standard. PostgreSQL prevents it | Possible |
 | Serializable | Prevented | Prevented | Prevented | Prevented |
 
-PostgreSQL, Oracle, and SQL Server default to Read Committed, and MySQL's InnoDB defaults to Repeatable Read. When the default is too weak for one transaction, raise the level for that transaction or lock the rows it depends on, for example a transfer that checks a balance before writing it. [MySQL transaction isolation levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
+PostgreSQL, Oracle, and SQL Server default to Read Committed, and MySQL's InnoDB defaults to Repeatable Read. [MySQL transaction isolation levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
+
+**Read Committed can still lose an update.** Alice has $1,000. Two deposits, of $200 and $100, each read that committed balance and add to it in the app. One saves $1,200, then the other saves $1,100. Both commit, neither saw a dirty value, and $200 has vanished. The balance should be $1,300. Let the database do the sum instead.
+
+```sql
+UPDATE accounts SET balance = balance + 200 WHERE account_id = 1;
+```
+
+In PostgreSQL, a second deposit on the same row now waits for the first to finish and then adds to the updated balance. Sometimes the app has to read before it decides, such as checking that a balance covers a transfer. `SELECT … FOR UPDATE` locks the row until the transaction ends, so nobody can change it in between. PostgreSQL's Repeatable Read and Serializable levels also stop the overwrite by failing one of the transactions, which the app must then retry. [PostgreSQL row locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)
 
 Durable commits, constraint checks, and stronger isolation can cost I/O, index lookups, coordination, or retries. A foreign-key check can use an index on the referenced key instead of scanning both tables. Redis illustrates a different trade-off. It serves working data from RAM and can run with persistence disabled, with snapshots, or with an append-only file. Its crash-loss window depends on the configuration. Memory residency alone says little about the guarantees of an acknowledged write. [PostgreSQL foreign keys](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK) · [Redis persistence modes](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
 
@@ -1581,12 +1635,12 @@ Durable commits, constraint checks, and stronger isolation can cost I/O, index l
 
 ### Four Data Models
 
-| Model | How to Think About It | Lesson Examples |
+| Model | How to Think About It | Examples |
 | --- | --- | --- |
-| **Key-value** | A unique key retrieves a value, much like looking up an entry in a map. The application can encode different shapes under different keys. Supported key types, value types, persistence, and field-level operations depend on the product. | `user:123` holds a profile, `product:456` holds a product and price, and `order:789` holds a customer ID, product IDs, and total. Fetch the known order key, then retrieve the referenced products with their keys if needed. Redis and Memcached fit fast lookups and caching. The video also names etcd, a durable distributed key-value store. [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [etcd API guarantees](https://etcd.io/docs/v3.5/learning/api_guarantees/) |
-| **Document** | A collection holds identifiable JSON-like documents. A document can embed objects, arrays, and arrays of objects. Documents in a collection can have different fields, and a product may allow indexing or filtering by fields within a document. | The written example nests a person list and a company object under one top-level field and numeric pairs under another. A MongoDB document can use this kind of shape for data commonly read together. MongoDB stores BSON, has a document identifier, and offers optional schema validation and joins through `$lookup`. [MongoDB documents](https://www.mongodb.com/docs/manual/core/document/) · [MongoDB schema validation](https://www.mongodb.com/docs/manual/core/schema-validation/) · [MongoDB lookup](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/) |
-| **Wide-column** | Model around a partition or row key and the slices the application will read. High write throughput and efficient keyed reads can fit event, telemetry, messaging, or search-related workloads. The usefulness of a query depends on the keys and clustering order. | The written example groups temperatures by location and time. In Cassandra, a practical CQL table can use `(location_id, day)` as the partition key and `observed_at` as a clustering column, with `temperature` as a regular column. This supports a day or time-range lookup for one location and limits growth of one location's partition. Google Bigtable organizes data around sorted row keys and column families. [Cassandra query-driven modeling](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) · [Bigtable storage model](https://docs.cloud.google.com/bigtable/docs/overview) |
-| **Graph** | Nodes describe entities. Typed relationships connect them, can have direction, and may carry properties. Traverse one or more hops to answer relationship queries. | The diagram shows Justin's friendship edges to Anna and Marner. Anna likes books, while Marner and Justin like movies. Traverse a friendship edge and then a likes edge to find friends' interests. The video uses a directed social follow graph where A can follow B without B following A. A two-hop traversal can discover friends of friends or mutual connections. [Neo4j nodes and relationships](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) |
+| **Key-value** | A unique key retrieves a value, much like looking up an entry in a map. The application can encode different shapes under different keys. Supported key types, value types, persistence, and field-level operations depend on the product. | `user:123` holds a profile, `product:456` holds a product and price, and `order:789` holds a customer ID, product IDs, and total. Fetch the known order key, then retrieve the referenced products with their keys if needed. Redis and Memcached fit fast lookups and caching. etcd is a durable distributed key-value store, often used for configuration. [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [etcd API guarantees](https://etcd.io/docs/v3.5/learning/api_guarantees/) |
+| **Document** | A collection holds identifiable JSON-like documents. A document can embed objects, arrays, and arrays of objects. Documents in a collection can have different fields, and a product may allow indexing or filtering by fields within a document. | An order document can hold the delivery address and a list of items, so one read returns the whole order. MongoDB stores BSON, has a document identifier, and offers optional schema validation and joins through `$lookup`. [MongoDB documents](https://www.mongodb.com/docs/manual/core/document/) · [MongoDB schema validation](https://www.mongodb.com/docs/manual/core/schema-validation/) · [MongoDB lookup](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/) |
+| **Wide-column** | Model around a partition or row key and the slices the application will read. High write throughput and efficient keyed reads can fit event, telemetry, messaging, or search-related workloads. The usefulness of a query depends on the keys and clustering order. | Suppose you group temperatures by location and time. In Cassandra, a practical CQL table can use `(location_id, day)` as the partition key and `observed_at` as a clustering column, with `temperature` as a regular column. This supports a day or time-range lookup for one location and limits growth of one location's partition. Google Bigtable organizes data around sorted row keys and column families. [Cassandra query-driven modeling](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) · [Bigtable storage model](https://docs.cloud.google.com/bigtable/docs/overview) |
+| **Graph** | Nodes describe entities. Typed relationships connect them, can have direction, and may carry properties. Traverse one or more hops to answer relationship queries. | Suppose Justin is friends with Anna and Marner. Anna likes books, while Marner likes movies. Traverse a friendship edge and then a likes edge to find friends' interests. In a directed follow graph, A can follow B without B following A. A two-hop traversal can discover friends of friends or mutual connections. [Neo4j nodes and relationships](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) |
 
 Older descriptions of Cassandra draw each timestamp in a time series as if it were a new column. Modern CQL can express the same access pattern as sorted rows within the partition, with the timestamp as a clustering value. A wide-column database can serve fast reads when they match its key design. An analytical columnar warehouse such as BigQuery physically organizes columns to scan selected fields across many records. These are different design choices. [Cassandra query-driven modeling](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/data-modeling_rdbms.html) · [BigQuery columnar storage](https://docs.cloud.google.com/bigquery/docs/storage_overview)
 
@@ -1679,6 +1733,45 @@ flowchart TB
 
 Local writes can avoid a cross-region round trip when leaders replicate asynchronously. Readers who travel or switch regions can see an older value until the new region catches up. If two leaders change the same record before exchanging updates, the system needs a conflict policy, such as deterministic last-writer-wins, application merging, or assigning each record to a regional writer. The model distributes where writes are accepted. Each replicated copy can still have to apply incoming writes, so gains depend on the workload and replication mode. Coordination on the write path can strengthen guarantees and increase latency. [DynamoDB multi-active global tables and consistency modes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)
 
+### No Leader and Quorums
+
+Some databases, such as Amazon's Dynamo design and Cassandra, have no leader. The client, or a node acting for it, sends each read or write to several replicas. The operation succeeds once enough of them answer. Three numbers describe the setup.
+
+- **N** is how many replicas hold each record.
+- **W** is how many must confirm a write.
+- **R** is how many must answer a read.
+
+Take N = 3, W = 2 and R = 2. A follower count changes from 10 to 11 while replica 3 is unreachable. Replica 3 then comes back with its old value.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant R1 as Replica 1
+    participant R2 as Replica 2
+    participant R3 as Replica 3
+    C->>R1: Write 11
+    C->>R2: Write 11
+    C-xR3: Write 11, never arrives
+    R1-->>C: OK
+    R2-->>C: OK
+    Note over C,R1: Two confirmed, so the write succeeds
+    C->>R2: Read
+    C->>R3: Read
+    R2-->>C: 11, newer version
+    R3-->>C: 10, older version
+    Note over C,R1: Two answered. Use the newer 11
+```
+
+Any two replicas the reader picks must include replica 1 or 2, so at least one answer has the new value. The rule is **R + W > N**. Here 2 + 2 is greater than 3.
+
+| With N = 3 | What you get |
+| --- | --- |
+| W = 2, R = 2 | A read overlaps the latest successful write. Reads and writes both work with one replica down. |
+| W = 3, R = 1 | Reads need only one replica. One unreachable replica blocks every write. |
+| W = 1, R = 1 | Both are fast and stay available. A read can miss the latest write, since 1 + 1 is less than 3. |
+
+Overlap has limits. Two clients writing at once still need a rule for which value wins, and a write that failed after reaching one replica may still show up in a later read. [Amazon's Dynamo paper, section 4.5](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) · [Cassandra tunable consistency](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html#tunable-consistency)
+
 ### Pick a Shard Key and Route the Query
 
 A **shard key** is the field or combination of fields a router uses to find the owner. Each shard has the table structure and only a subset of the rows. Machines can use their own CPU, I/O, and storage for local work. A query with the shard key often needs one machine. A lookup with no usable routing key can require a scatter to multiple shards, and the slowest shard may determine latency. [Vitess sharding and routing](https://vitess.io/docs/reference/features/sharding/)
@@ -1696,7 +1789,7 @@ flowchart TB
 | Strategy | Walkthrough | Trade-Off |
 | --- | --- | --- |
 | **Range** | Route IDs 1–25, 26–50, 51–75, and 76–100 to four shards. With names as the key, route A–L to one shard and M–Z to another. Bob and Jane land on shard 1, and Marner, Xavier, and Zerka on shard 2. | Queries covering a range can zero in on the relevant shards. A popular range or a growing tail can become hot. Similar row counts can still produce different read and write loads. |
-| **Category** | The video uses a two-category split based on a person attribute as a simple illustration. | A key with very few possible values gives few independent partitions and can produce skew. |
+| **Category** | Route by a field with a few fixed values, such as free and paid accounts. | A key with very few possible values gives few independent partitions and can produce skew. |
 | **Hash** | Hash a stable key such as a user ID. The shard map assigns hash ranges to owners. Consistent hashing with a stable token space can limit the keys that change owner when membership changes. | Hashing can spread distinct keys across shards, while a single popular key can still be hot. Adjacent original keys can land on different shards, making ordered range scans harder. Moving ownership also requires moving data and updating the routing map. [Amazon's Dynamo partitioning, section 4.2](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf#page=5) |
 
 Suppose `accounts` and `orders` are both sharded by `account_id` using the same mapping. A request for one account can join that account to its orders on one shard. Sharding orders by `order_id` can spread related records and turn the same join into cross-node work. Global uniqueness checks, foreign keys, transactions, and aggregates may need a coordinator or a different data model. Built-in single-machine table partitions can help prune scans, while distributed sharding also needs routing, placement, and rebalancing. Vitess supplies a sharding layer for MySQL, and Citus distributes PostgreSQL data with co-located tables. Transactions and replica consistency depend on system features and settings. Sharding and eventual consistency can be chosen independently. [Citus co-location and distributed queries](https://docs.citusdata.com/en/stable/sharding/data_modeling.html) · [Vitess sharding](https://vitess.io/docs/reference/features/sharding/) · [MongoDB transactions across shards](https://www.mongodb.com/docs/manual/core/transactions/)
@@ -1717,7 +1810,7 @@ CAP consistency concerns observable ordering across operations. ACID consistency
 
 ### Walk Through a Network Partition
 
-Both copies start with a follower count of 10. The link breaks and both clients can still reach their own nodes. Client 1 writes 11 to the leader and receives success in the lesson's setup. A later read at the leader can see 11. The follower receives Client 2's read, but it cannot tell whether the leader accepted a write on the other side of the break.
+Both copies start with a follower count of 10. The link breaks and both clients can still reach their own nodes. Client 1 writes 11 to the leader and receives success, because this leader doesn't wait for the follower. A later read at the leader can see 11. The follower receives Client 2's read, but it cannot tell whether the leader accepted a write on the other side of the break.
 
 ```mermaid
 sequenceDiagram
@@ -1764,14 +1857,14 @@ In a general-purpose S3 bucket, `videos/2026/demo.mp4` is the complete key. The 
 
 ### Naming and Replacing Objects
 
-The key identifies an S3 object **within its bucket**. Two buckets can use the same key. The shared global namespace rule in the recording concerns **bucket names**. General-purpose buckets created in that namespace require a name unique across accounts and regions within an AWS partition. AWS also offers an account-regional namespace. Versioning can retain multiple versions at one object key, and different keys can hold identical bytes. [S3 object keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html) · [S3 bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) · [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+The key identifies an S3 object **within its bucket**. Two buckets can use the same key. **Bucket names** follow a stricter rule. A general-purpose bucket created in the shared global namespace needs a name unique across accounts and regions within an AWS partition. AWS also offers an account-regional namespace. Versioning can retain multiple versions at one object key, and different keys can hold identical bytes. [S3 object keys](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-keys.html) · [S3 bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html) · [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
 
 An ordinary S3 `PUT` at an existing key replaces the whole payload or creates a new version in a versioned bucket. That makes write-once media and backups natural fits. If content changes, write a replacement or create a new key and update the catalogue pointer. S3 provides strong read-after-write consistency for object PUTs, overwrites, and deletes. AWS also supports append operations for S3 Express One Zone objects in directory buckets. These are more precise rules than treating every object store as immutable. [S3 PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html) · [S3 data consistency](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel) · [S3 directory-bucket append](https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-objects-append.html)
 
 ### Serve an Image or Video
 
 1. Assign the media an application ID and an object key. Keep searchable information such as the owner, title, tags, content type, and storage key in the catalogue. Store the media bytes in a private bucket.
-2. Use the catalogue to find the media and authorize the request. An application can then fetch the object over HTTPS with service credentials and relay the response, as in the recording. It only has to request the known key.
+2. Use the catalogue to find the media and authorize the request. An application can then fetch the object over HTTPS with service credentials and relay the response. It only has to request the known key.
 3. When the application can delegate delivery, it can issue a short-lived presigned URL after checking access. The client can fetch the bytes directly without receiving the application's credentials or requiring public access to the bucket. Restrict the URL to the intended operation and object. [S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 
 ```mermaid
@@ -1807,7 +1900,7 @@ During a sale, a checkout service may receive payment requests faster than its p
 
 A queue absorbs a temporary difference between the arrival rate and processing rate. If 1,000 messages arrive per second and workers can handle 600, the backlog grows by 400 per second during the surge. It drains once workers can process more than the ongoing arrival rate. Sustained overload calls for more consumer capacity or lower intake. Queue depth and the age of the oldest unprocessed message tell you how much work is waiting and whether it is falling behind. [RabbitMQ queue metrics](https://www.rabbitmq.com/docs/queues) · [Google Cloud Pub/Sub pull troubleshooting](https://docs.cloud.google.com/pubsub/docs/pull-troubleshooting)
 
-The video describes a disk-backed, durable queue and uses first in, first out (**FIFO**) as its starting point. Actual persistence depends on the broker and configuration. For example, RabbitMQ recovers a durable queue and its persistent messages after a node restart. Transient messages in that queue are discarded during recovery. Quorum queues add replication for tolerance of node failure. FIFO dequeue order also has a narrower meaning than processing order. Parallel consumers can finish out of order, and priorities or redelivery can change what consumers observe. If a business rule needs ordering, define its scope, such as events for one order ID. [RabbitMQ queue durability and ordering](https://www.rabbitmq.com/docs/queues) · [RabbitMQ quorum queues](https://www.rabbitmq.com/docs/quorum-queues)
+Picture a queue that saves messages to disk and hands them out first in, first out (**FIFO**). Actual persistence depends on the broker and configuration. For example, RabbitMQ recovers a durable queue and its persistent messages after a node restart. Transient messages in that queue are discarded during recovery. Quorum queues add replication for tolerance of node failure. FIFO dequeue order also has a narrower meaning than processing order. Parallel consumers can finish out of order, and priorities or redelivery can change what consumers observe. If a business rule needs ordering, define its scope, such as events for one order ID. [RabbitMQ queue durability and ordering](https://www.rabbitmq.com/docs/queues) · [RabbitMQ quorum queues](https://www.rabbitmq.com/docs/quorum-queues)
 
 ### Pull and Push Delivery
 
@@ -1861,7 +1954,7 @@ A missing ACK means the broker lacks confirmation. The worker may have crashed b
 
 ### Fan Out With Topics and Subscriptions
 
-In **publish/subscribe**, multiple producers can write to a named **topic** such as `OrderPlaced`, and each interested service has a **subscription** through which it receives that topic's messages. The broker routes the events and tracks delivery for each subscription independently. A service can read more than one subscription. For example, Billing and Inventory each need the `OrderPlaced` event so one can charge the customer and the other can update stock. The video uses a payments topic with one subscription for processing payments and another for writing a copy to a database or warehouse. It routes unrelated analytics events to a separate topic, where one subscription feeds the analytics service and its logs database. Add a new subscription to attach another service without changing where producers publish. [Google Cloud Pub/Sub service overview](https://docs.cloud.google.com/pubsub/docs/pubsub-basics)
+In **publish/subscribe**, multiple producers can write to a named **topic** such as `OrderPlaced`, and each interested service has a **subscription** through which it receives that topic's messages. The broker routes the events and tracks delivery for each subscription independently. A service can read more than one subscription. For example, Billing and Inventory each need the `OrderPlaced` event so one can charge the customer and the other can update stock. A payments topic could have one subscription for processing payments and another for writing a copy to a database or warehouse. Unrelated analytics events can go to a separate topic, where one subscription feeds the analytics service and its logs database. Add a new subscription to attach another service without changing where producers publish. [Google Cloud Pub/Sub service overview](https://docs.cloud.google.com/pubsub/docs/pubsub-basics)
 
 ```mermaid
 flowchart TB
@@ -1876,7 +1969,7 @@ flowchart TB
 
 The two arrows out of the topic show **fan-out**. Both subscriptions get A and B. The two arrows out of Subscription 1 show **load balancing**. In this delivery, its two workers split the messages, while the single worker on Subscription 2 receives both. Which worker gets a particular message can vary, including on redelivery. Give Billing and Inventory separate subscriptions if both must see each order. Give several instances of Billing the same subscription if they are sharing Billing's work. A temporarily offline service can catch up while its backlog is retained. Reading events published before a subscription existed depends on retention and replay support. [Google Cloud fan-out and load balancing](https://docs.cloud.google.com/pubsub/docs/pubsub-basics) · [Google Cloud replay and retention](https://docs.cloud.google.com/pubsub/docs/replay-overview)
 
-| System Named in the Lesson | Delivery and Storage Model |
+| System | Delivery and Storage Model |
 | --- | --- |
 | **RabbitMQ** | A broker with exchange-based routing to queues. Workers receive messages from a queue and can acknowledge them after handling. [RabbitMQ queue documentation](https://www.rabbitmq.com/docs/queues) |
 | **Apache Kafka** | A distributed event log. Topics are partitioned, and consumers can read records again while they are retained. Reading a record advances consumer progress independently of retention. Kafka guarantees record order within a partition. [Apache Kafka introduction](https://kafka.apache.org/intro/) |
@@ -1890,7 +1983,7 @@ The two arrows out of the topic show **fan-out**. Both subscriptions get A and B
 
 Suppose a dataset has a billion rows containing names and Social Security numbers, with some records also carrying addresses, dates of birth, or financial fields. To create an export with names alone, split the input into three portions and have workers independently project each record down to its name. A single machine can do the same transformation if the completion target permits it. Because each output row depends only on its input row, a Hadoop job can use **map-only** execution and write the transformed records directly. A cross-record operation such as deduplicating names would need a way to bring matching keys together. [Hadoop MapReduce tutorial, Reducer NONE](https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html)
 
-| Processing Model | Input and Execution | Lesson Example |
+| Processing Model | Input and Execution | Example |
 | --- | --- | --- |
 | **Batch** | Process a bounded set of data in one run. A job can run once or on a schedule and finish when its input is exhausted. | Count every word across a book or the seven Harry Potter books. A recurring example is a Monday job that generates a report for the previous week's transactions. |
 | **Stream** | Keep processing as new events arrive from an input with no defined end. A queue or retained event log can supply the records and let the producer and processor run independently. | Each card swipe generates a transaction event. Remove the last name or card expiration date before forwarding the result if a downstream operation needs the redacted record promptly. |
@@ -1902,12 +1995,12 @@ Streams can be durably recorded, processed in groups, and aggregated over window
 
 | Stage | What the Program and Runtime Do |
 | --- | --- |
-| **Split and schedule** | Read a bounded input from a distributed file system, object storage, or other storage the workers can access. The runtime divides it into logical input splits and schedules a map task for each split. Where storage and compute are colocated, it can place tasks near their data. In the video, each of three initial tasks receives a portion of the pages. |
+| **Split and schedule** | Read a bounded input from a distributed file system, object storage, or other storage the workers can access. The runtime divides it into logical input splits and schedules a map task for each split. Where storage and compute are colocated, it can place tasks near their data. With three map tasks, each receives a portion of the pages. |
 | **Map** | Run the programmer's map function on input records and emit intermediate key-value pairs. For word count, the word is the key. A basic mapper emits `(word, 1)` for each occurrence. An optional **combiner** can sum a mapper's occurrences locally before the transfer, so a mapper can contribute `(the, 3)` in place of three `(the, 1)` pairs. |
 | **Partition, shuffle, and sort** | Assign each intermediate key to a reducer partition, for example by hashing the key. The shuffle transfers the matching data from the map tasks to the reducers. Sorting and grouping put the values for each key together. Each reducer can receive many different keys, and all values for any one key go to the same reduce task. The partitions need not contain equal amounts of work. |
 | **Reduce and write** | Run the programmer's reduce function for each grouped key. A word-count reducer sums the group's values and emits `(word, total)`. Each reducer writes its result partition, usually as a separate file in the output dataset. Treat the files together as the job's result. The storage destination depends on the implementation and output format. |
 
-The video introduces these names with ordinary functional operations. Adding one maps `[5, 10]` to `[6, 11]`, and summing the results reduces them to `17`. The distributed interface is more general. A mapper can emit zero, one, or multiple pairs per input record. The reducer gets the list or iterator of intermediate values for one key and can emit results for that key. Sum is safe as a word-count combiner because summing partial sums gives the same total. A plain average of partial averages would weight groups incorrectly if they were different sizes. To combine an average, carry each group's sum and count. [Google's MapReduce paper, sections 2 and 4](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean.pdf) · [Hadoop MapReduce tutorial](https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html)
+The names come from functional programming. Adding one maps `[5, 10]` to `[6, 11]`, and summing the results reduces them to `17`. The distributed interface is more general. A mapper can emit zero, one, or multiple pairs per input record. The reducer gets the list or iterator of intermediate values for one key and can emit results for that key. Sum is safe as a word-count combiner because summing partial sums gives the same total. A plain average of partial averages would weight groups incorrectly if they were different sizes. To combine an average, carry each group's sum and count. [Google's MapReduce paper, sections 2 and 4](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean.pdf) · [Hadoop MapReduce tutorial](https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html)
 
 ### Walk Through Word Count
 
@@ -1936,7 +2029,7 @@ Each arrow is part of the shuffle. A mapper splits its output by key and sends e
 | 2 | `Data → [1]` | `(Data, 1)` |
 | 3 | `Design → [1, 1]`, `System → [1]` | `(Design, 2)`, `(System, 1)` |
 
-`Design` from the first two tasks meets at one reducer, and `Algorithms` from the last two tasks meets at another. The video uses larger values to make the same point. If three map tasks see `the` 100, 7, and 3 times, one reducer receives all three partial counts and emits `(the, 110)`. The occurrences of `cat` can go to another reducer. A single reducer can cover both `Design` and `System`, so even a vocabulary with millions of distinct words does not require one reducer or machine per word.
+`Design` from the first two tasks meets at one reducer, and `Algorithms` from the last two tasks meets at another. Larger values work the same way. If three map tasks see `the` 100, 7, and 3 times, one reducer receives all three partial counts and emits `(the, 110)`. The occurrences of `cat` can go to another reducer. A single reducer can cover both `Design` and `System`, so even a vocabulary with millions of distinct words does not require one reducer or machine per word.
 
 The whole pipeline fits in a few lines on one machine, which makes each stage's job concrete. The partition function uses `crc32` because every mapper must send a given word to the same reducer, and Python's built-in `hash()` of a string differs between processes. It groups the words differently from the diagram, which is fine. Any deterministic function works if every mapper uses the same one. [Python zlib.crc32](https://docs.python.org/3/library/zlib.html#zlib.crc32)
 
