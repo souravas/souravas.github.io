@@ -69,7 +69,7 @@ export async function navigation(page) {
   await page.keyboard.press('/')
   assert.match(await page.locator('[role=option]').first().innerText(), /^Recent/)
   await page.fill('#q', 'ai')
-  assert.match(await page.locator('[role=option]').first().innerText(), /3 tabs/)
+  assert.match(await page.locator('[role=option]').first().innerText(), /2 tabs/)
   await page.fill('#q', 'invest')
   assert.match(await page.locator('[role=option]').first().innerText(), /4 tabs/)
   await page.fill('#q', 'cloud')

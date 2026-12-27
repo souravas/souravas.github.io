@@ -95,7 +95,7 @@ import { openTabs, visitCandidate } from './launch.js'
       .map(host => `https://${host}/`)
     // The other words in all of those addresses, which a query has to
     // start, so "gle" doesn't find Mail: each host's labels but the TLD
-    // ("docs" in docs.google.com, "chatgpt" from AI's data-also, "kite"
+    // ("docs" in docs.google.com, "claude" from AI's data-also, "kite"
     // from Invest's data-opens), and for a page on this site the first
     // segment of its path ("kannada"). www, app and web name no site.
     const words = [...hrefs, ...opens].flatMap(href => {
