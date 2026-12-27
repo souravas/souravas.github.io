@@ -462,21 +462,27 @@
   }
 }
 
-/* Keep other tools within reach while ratings are loading or offline. */
-.goal.unavailable :is(.periods, .trend, #goal-meter, .best, .headline),
-.main-col:has(.unavailable) .others {
-  display: none;
+/* When neither API answers, Retry takes the place of the ratings, in the room
+   they were given, so nothing below moves. */
+.unavailable :is(.headline, .best, #goal-meter, .periods, .trend) {
+  visibility: hidden;
 }
-.goal.unavailable .feedback {
-  min-height: 8.5rem;
-  align-content: center;
+
+.unavailable .feedback {
+  position: absolute;
+  inset: 0;
   display: grid;
-  justify-items: start;
-  gap: 0.5rem;
+  align-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+  pointer-events: none;
 }
-.goal.unavailable {
-  padding-block: 1rem;
+
+.unavailable #retry {
+  pointer-events: auto;
 }
+
 .puzzle:has(#puzzle[hidden]) .when {
   display: flex;
   flex-wrap: wrap;
@@ -484,7 +490,7 @@
   justify-content: center;
   gap: 0.5rem;
   max-width: 24rem;
-  padding: 1rem;
+  aspect-ratio: 400 / 444;
   margin-top: 0;
   background: var(--bg);
   border-radius: var(--radius);

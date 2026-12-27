@@ -295,8 +295,7 @@ if (books.length) {
       event.metaKey ||
       event.altKey ||
       event.target === query ||
-      sheet.open ||
-      byId('settings').open
+      document.querySelector('dialog[open]')
     )
       return
     event.preventDefault()

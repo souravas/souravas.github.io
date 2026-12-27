@@ -240,7 +240,7 @@ const now = { section: '', percent: 0 }
     } catch {}
     if (!keeps || !reading) return
     const title = document.querySelector('h1').textContent
-    mergeSettings(KEY, { [path]: { ...reading, ...now, title, at: Date.now() } })
+    mergeSettings(KEY, { [path]: { ...reading, ...now, title, at: Date.now() } }, { quiet: true })
   }
   let timer
   addEventListener(

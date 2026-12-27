@@ -1,4 +1,5 @@
 let timer
+let warned = false
 export function notice(text, persistent = false) {
   if (typeof document === 'undefined') return
   let box = document.getElementById('site-notice')
@@ -6,7 +7,10 @@ export function notice(text, persistent = false) {
     box = document.createElement('div')
     box.id = 'site-notice'
     box.innerHTML = '<span role="status"></span><button type="button" aria-label="Dismiss notice">×</button>'
-    box.lastElementChild.onclick = () => box.remove()
+    box.lastElementChild.onclick = () => {
+      if (box.dataset.important) warned = true
+      box.remove()
+    }
   }
   if (!persistent && box.dataset.important) return
   clearTimeout(timer)
@@ -26,6 +30,7 @@ export function notice(text, persistent = false) {
   else timer = setTimeout(() => box.remove(), 2500)
 }
 
+// Once dismissed, it stays away until the page is loaded again.
 export function storageWarning() {
-  notice('Browser storage unavailable. Changes may be lost when you leave.', true)
+  if (!warned) notice('Browser storage unavailable. Changes may be lost when you leave.', true)
 }

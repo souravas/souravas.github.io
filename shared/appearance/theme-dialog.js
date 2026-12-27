@@ -11,7 +11,7 @@ const appearance = initAppearance(sheet.querySelector('.appearance'))
 if (typeof sheet.showModal === 'function') {
   open.hidden = false
   open.addEventListener('click', () => {
-    appearance.showControls()
+    appearance.open()
     sheet.showModal()
     sheet.scrollTop = 0
   })

@@ -19,6 +19,32 @@ export async function navigation(page) {
   assert.ok(await page.locator('[data-palette=paper]').isVisible())
   await page.keyboard.press('Escape')
   await page.waitForSelector('#settings', { state: 'hidden' })
+  // A search ends with the sheet. Then the arrow keys reach every theme of a
+  // family in turn, so choosing one must not move it.
+  await page.click('#open-settings')
+  assert.equal(await page.inputValue('.theme-filter'), '')
+  const family = page.locator('.theme-list details:not([hidden])').first()
+  await family.locator('summary').click()
+  const themes = await family.locator('input').evaluateAll(inputs => inputs.map(input => input.value))
+  assert.ok(themes.length > 3)
+  await family.locator('input').first().click()
+  // Safari leaves a clicked radio button without focus.
+  await family.locator('input').first().focus()
+  const chosen = () => page.evaluate(() => document.activeElement.value)
+  const visited = [await chosen()]
+  while (visited.length < themes.length) {
+    await page.keyboard.press('ArrowDown')
+    visited.push(await chosen())
+  }
+  assert.deepEqual(visited, themes)
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('#settings', { state: 'hidden' })
+  // The library's own / key leaves the page finder alone.
+  await page.keyboard.press('Control+k')
+  await page.keyboard.press('/')
+  assert.equal(await field.inputValue(), '/')
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('.page-finder', { state: 'hidden' })
   await page.fill('#query', 'atomic habits')
   const book = page.locator('#compact-list .book:has(a[href="/books/atomic-habits/"]):visible').first()
   await book.locator('.queue-toggle').click()
@@ -37,6 +63,8 @@ export async function navigation(page) {
   await page.locator('.collection a[href^="/books/atomic-habits/#"]').first().waitFor()
   await page.keyboard.press('Escape')
   await page.goto('/start/')
+  await page.keyboard.press('/')
+  assert.match(await page.locator('[role=option]').first().innerText(), /^Recent/)
   await page.fill('#q', 'ai')
   assert.match(await page.locator('[role=option]').first().innerText(), /3 tabs/)
   await page.fill('#q', 'invest')
@@ -77,6 +105,28 @@ export async function interactions(page) {
   await page.waitForSelector('.diagram-modal[open] svg')
   await page.keyboard.press('+')
   await page.keyboard.press('Escape')
+  await page.waitForSelector('.diagram-modal svg', { state: 'detached' })
+  // Double-click enlarges every diagram, the small ones too, and then fits it again.
+  const stuck = await page.evaluate(async () => {
+    const modal = document.querySelector('.diagram-modal')
+    const view = modal.querySelector('.diagram-view')
+    const width = () => view.firstElementChild.getBoundingClientRect().width
+    const failed = []
+    for (const button of document.querySelectorAll('.diagram .expand')) {
+      button.click()
+      const widths = [width()]
+      for (let i = 0; i < 2; i++) {
+        view.dispatchEvent(new MouseEvent('dblclick'))
+        widths.push(width())
+      }
+      if (widths[1] < widths[0] * 1.2 || widths[2] >= widths[1]) failed.push([button.closest('.diagram').id, ...widths])
+      const closed = new Promise(resolve => modal.addEventListener('close', resolve, { once: true }))
+      modal.close()
+      await closed
+    }
+    return failed
+  })
+  assert.deepEqual(stuck, [], 'Double-click must zoom every diagram')
   await page.goto('/quotes/')
   const quote = await page.innerText('#quote-text')
   await page.tap('#save')
@@ -110,6 +160,19 @@ export async function interactions(page) {
   await page.setInputFiles('#import', await file.path())
   await page.waitForFunction(() => document.querySelector('#urls').value.includes('b.example.invalid'))
   await file.delete()
+  // An import that says Save keeps the sites must be one that Save accepts.
+  await page.setInputFiles('#import', {
+    name: 'bookmarks.html',
+    mimeType: 'text/html',
+    buffer: Buffer.from(
+      '<DL><DT><H3>Downloads</H3><DL>' +
+        ['a', 'b', 'a'].map(name => `<DT><A HREF="https://${name}.example.invalid/">${name}</A>`).join('') +
+        '</DL></DL>',
+    ),
+  })
+  await page.waitForFunction(() => /^Found 2 sites.*1 duplicate/.test(document.querySelector('#status').textContent))
+  await page.click('#edit button[type=submit]')
+  assert.match(await page.innerText('#status'), /^Saved 2 sites/)
   await page.goto('/pomodoro/')
   await page.click('#open-settings')
   await page.click('label:has(input[value=letters])')
@@ -132,11 +195,20 @@ export async function interactions(page) {
       throw new DOMException('Storage full', 'QuotaExceededError')
     }
   })
-  await page.goto('/fit/')
+  // What a page records by itself fails quietly.
+  for (const path of ['/hope/', '/books/', '/books/atomic-habits/', '/quotes/', '/chess/', '/pomodoro/', '/fit/']) {
+    await page.goto(path)
+    await page.evaluate(() => scrollTo(0, 900))
+    await page.waitForTimeout(700)
+    assert.equal(await page.locator('#site-notice').count(), 0, path + ' must not warn before a change')
+  }
   await page.check('input[name=warmup]')
   await page.waitForSelector('#site-notice[data-important]')
   assert.equal(await page.innerText('#workout-saved'), 'Unsaved')
   assert.ok(await page.isChecked('input[name=warmup]'))
+  await page.click('#site-notice button')
+  await page.uncheck('input[name=warmup]')
+  assert.equal(await page.locator('#site-notice').count(), 0, 'A dismissed warning must stay away')
   await page.context().close()
   console.log('Touch, large text, keyboard, quotes, bookmarks export, floating timer and storage failures passed')
 }

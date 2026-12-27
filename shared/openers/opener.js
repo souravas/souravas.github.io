@@ -56,6 +56,13 @@ for (const link of [here, ...others].filter(Boolean)) {
   link.dataset.state = link === here ? 'This tab' : 'Waiting'
 }
 
+// The button that opens them all, while Settings asks for a preview first.
+let preview
+const label = () => {
+  const count = waiting.length + 1
+  preview.textContent = 'Open ' + count + (count === 1 ? ' site' : ' sites')
+}
+
 const open = only => {
   // window.open only reports a blocked tab (null) without noopener,
   // so drop the opener by hand instead.
@@ -67,6 +74,10 @@ const open = only => {
     a.dataset.state = 'Opened ✓'
     return false
   })
+  // One site opened from the preview leaves the rest to its button.
+  if (preview && only && !waiting.includes(only)) return label()
+  preview?.remove()
+  preview = null
   if (waiting.length) {
     blocked.hidden = false
     progress.value = others.length - waiting.length
@@ -86,16 +97,13 @@ for (const link of others) {
 
 function begin() {
   if (readJSON('launch-v1').confirm !== true) return open()
-  const preview = document.createElement('button')
+  preview = document.createElement('button')
   preview.className = 'tool primary'
-  preview.textContent = 'Open ' + (others.length + 1) + (others.length ? ' sites' : ' site')
-  preview.onclick = () => {
-    preview.remove()
-    open()
-  }
+  label()
+  preview.onclick = () => open()
   blocked.before(preview)
   addEventListener('hashchange', () => {
-    if (location.hash === '#edit') preview.remove()
+    if (location.hash === '#edit') preview?.remove()
   })
 }
 if (here) {

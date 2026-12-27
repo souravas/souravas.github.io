@@ -342,6 +342,55 @@ async function library(browser, origin) {
   console.log('Subject shelves, Compact, saved layout and shared filters passed')
 }
 
+// Every other check blocks the ratings APIs, so /chess would only ever be seen
+// failing. These answers have the shape of the real ones.
+const CHESS = {
+  '/pub/player/sourav_as/stats': {
+    chess_rapid: { last: { rating: 842 }, best: { rating: 903, date: 1764547200 } },
+    chess_blitz: { last: { rating: 611 } },
+    chess_bullet: { last: { rating: 540 } },
+    tactics: { highest: { rating: 1388 } },
+  },
+  '/pub/player/sourav_as/games/archives': {
+    archives: ['https://api.chess.com/pub/player/sourav_as/games/2026/11'],
+  },
+  '/pub/player/sourav_as/games/2026/11': {
+    games: Array.from({ length: 40 }, (_, i) => ({
+      end_time: 1762000000 + i * 40000,
+      rated: true,
+      rules: 'chess',
+      time_class: 'rapid',
+      white: { username: 'sourav_as', rating: 800 + ((i * 7) % 60), result: i % 3 ? 'win' : 'resigned' },
+      black: { username: 'someone', rating: 820, result: i % 3 ? 'resigned' : 'win' },
+    })),
+  },
+  '/api/user/souravas': { perfs: { rapid: { games: 12, rating: 1204, prov: true } } },
+}
+
+async function ratings(page) {
+  await page.route(/^https:\/\/(api\.chess\.com|lichess\.org\/api)\//, async route => {
+    await new Promise(resolve => setTimeout(resolve, 150))
+    const json = CHESS[new URL(route.request().url()).pathname]
+    await route.fulfill({ status: json ? 200 : 404, json: json ?? {}, headers: { 'Access-Control-Allow-Origin': '*' } })
+  })
+  for (const viewport of [phone, desktop]) {
+    await page.setViewportSize(viewport)
+    // The first visit, then one that starts from the saved numbers.
+    for (const visit of ['first', 'second']) {
+      await page.goto('/hope/')
+      if (visit === 'first') await page.evaluate(() => localStorage.removeItem('chess'))
+      await open(page, '/chess/')
+      await page.waitForFunction(() => document.querySelector('#rapid').textContent === '842')
+      await page.waitForFunction(() => !document.querySelector('#loading').textContent)
+      await page.waitForTimeout(200)
+      assert.ok(await page.locator('#trend .rating-path').isVisible())
+      const shift = await page.evaluate(() => window.shift)
+      assert.ok(shift < 0.02, `/chess/ shifts by ${shift.toFixed(3)} on the ${visit} visit at ${viewport.width}px`)
+    }
+  }
+  await page.setViewportSize(phone)
+}
+
 // Hold the scripts back until the page has painted. What they add must already
 // have its room, or everything below it jumps.
 async function stability(browser, origin) {
@@ -365,6 +414,7 @@ async function stability(browser, origin) {
     }
     localStorage.setItem('fit-options', JSON.stringify({ sets: true, all: true }))
     localStorage.setItem('keypad', JSON.stringify({ dense: true }))
+    localStorage.setItem('hope-pins-v1', JSON.stringify(['Quotes', 'Kannada']))
     if (location.hash) localStorage.setItem('library-layout', 'shelf')
     localStorage.setItem('learn-reading', JSON.stringify({ '/books/atomic-habits/': place }))
     window.shift = 0
@@ -396,6 +446,7 @@ async function stability(browser, origin) {
     }
     assert.ok(shift < 0.02, path + ' shifts by ' + shift.toFixed(3) + ' once its scripts run')
   }
+  await ratings(page)
   await page.setViewportSize(desktop)
   await open(page, '/start/')
   await page.waitForSelector('body.dense #open-settings:not([hidden])')
@@ -425,6 +476,11 @@ async function stability(browser, origin) {
   await page.route('**/*.js', route => route.abort())
   await open(page, '/books/?q=sleep')
   assert.ok(await page.locator('#results .book').first().isVisible())
+  // Pinned cards lead before any script loads. Moving them later is no layout
+  // shift to the browser, though a reader sees it.
+  await open(page, '/hope/')
+  const cards = await page.locator('.resources h2').allTextContents()
+  assert.deepEqual(cards.slice(0, 3), ['Kannada', 'Quotes', 'Books'])
   await page.context().close()
   console.log('Layout stability with slow scripts and filter labels passed')
 }
@@ -665,6 +721,13 @@ async function offline(browser, origin) {
     await page.getByRole('button', { name: save }).click()
     await page.getByRole('button', { name: remove }).waitFor({ timeout: 30000 })
   }
+  // Chrome keeps a removed worker while its page is open. A copy removed and
+  // saved again from that page has to be whole.
+  await open(page, '/books/atomic-habits/')
+  await page.click('#reader-options')
+  await page.getByRole('button', { name: 'Remove offline copy' }).click()
+  await page.getByRole('button', { name: 'Save offline' }).click()
+  await page.getByRole('button', { name: 'Remove offline copy' }).waitFor()
   scopes.push('books/atomic-habits')
   await page.context().setOffline(true)
   for (const scope of scopes) {

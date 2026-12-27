@@ -37,9 +37,8 @@ function zoom(value) {
   canvas.scrollTop = y * canvas.scrollHeight - canvas.clientHeight / 2
   reset.textContent = 'Fit · ' + Math.round(scale * 100) + '%'
 }
-function fit() {
-  zoom(Math.min((canvas.clientWidth - 8) / width, (canvas.clientHeight - 8) / height, 1.6))
-}
+const fitted = () => Math.min((canvas.clientWidth - 8) / width, (canvas.clientHeight - 8) / height, 1.6)
+const fit = () => zoom(fitted())
 const [minus, reset, plus, close] = modal.querySelectorAll('button')
 modal.addEventListener('keydown', event => {
   if (event.ctrlKey || event.metaKey || event.altKey) return
@@ -103,8 +102,11 @@ for (const button of document.querySelectorAll('.expand')) {
   }
 }
 
+// Double-click goes between the whole diagram and a closer look, which is
+// natural size unless the whole of it already shows at about that.
 canvas.addEventListener('dblclick', () => {
-  if (scale < 1) zoom(1)
+  const near = Math.max(1, fitted() * 2)
+  if (scale < near) zoom(near)
   else fit()
 })
 // Preserve the center of the viewport while the diagram changes scale.

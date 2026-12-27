@@ -8,4 +8,4 @@
 - For a new fixed list, copy [Cloud's HTML](../../pages/launchers/cloud/index.html), which loads the shared [styles](opener.css) and scripts itself. Keep `<!--personal-head:opener-->`, `<!--blocked-->` (the pop-up message, in [page-html.js](../components/page-html.js)) and `<!--settings-->`. Openers have no offline worker.
 - Register the route and guide as described in [Adding a page](../../CLAUDE.md#adding-a-page). For a linked [Start key](../../pages/launchers/start/CLAUDE.md), [opener-sites](../../build/routes.js) generates `data-opens` from the HTML hosts so the prompt can match them.
 
-- Respect the local launch-v1 confirmation preference before opening any destinations. Keep the preview and blocked-tab retry inside the user gesture. Fixed launchers use one cacheable stylesheet.
+- Respect the local launch-v1 confirmation preference before opening any destinations. Keep the preview and blocked-tab retry inside the user gesture. One site opened from the preview leaves the rest to its button. Fixed launchers use one cacheable stylesheet.

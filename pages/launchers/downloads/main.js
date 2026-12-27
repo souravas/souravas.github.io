@@ -197,14 +197,17 @@ file.addEventListener('change', async () => {
     status.textContent = 'That file has no folder named Downloads.'
     return
   }
-  const sites = clean([...links.querySelectorAll('a[href]')].map(a => a.getAttribute('href')))
+  const found = clean([...links.querySelectorAll('a[href]')].map(a => a.getAttribute('href')))
+  const sites = [...new Set(found)]
   if (!sites.length) {
     status.textContent = 'No web addresses found in Downloads. Your list is unchanged.'
     return
   }
   box.value = sites.join('\n')
   validate()
-  status.textContent = `Found ${plural(sites.length)} in Downloads. Save keeps them.`
+  const repeats = found.length - sites.length
+  const left = repeats ? `, leaving out ${repeats} ${repeats === 1 ? 'duplicate' : 'duplicates'}` : ''
+  status.textContent = `Found ${plural(sites.length)} in Downloads${left}. Save keeps them.`
 })
 
 addEventListener('hashchange', () => {

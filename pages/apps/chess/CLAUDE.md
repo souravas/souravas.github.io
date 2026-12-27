@@ -11,6 +11,6 @@ Set accounts and goal on `.goal` in [index.html](index.html). Keep the Chess.com
 
 ## Display
 
-Keep dash placeholders for every number and the corner loading indicator until requests settle. Hide periods without archives. Use the active 7-day, 30-day or 100-game tally for the scorecard and outcome strip. Check slider and pointer inspection.
+Keep dash placeholders for every number, at full size, and the corner loading indicator until requests settle. When both APIs fail, Retry takes the same room. Hide periods without archives. Use the active 7-day, 30-day or 100-game tally for the scorecard and outcome strip. Check slider and pointer inspection.
 
 From 62rem, checks and puzzle sit beside ratings. Tiles wrap to fill rows. Keep Lichess's brown board, follow scheme changes and retain reload and direct links. Solving happens on Lichess.
