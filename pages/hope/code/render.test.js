@@ -69,6 +69,18 @@ test("headings take GitHub's anchors as ids, so a file link works on both", () =
   assert.deepEqual(warnings, [])
 })
 
+test('a title in italics can open, close or fill bold text', () => {
+  const words = text => render({ ...SOURCES, 'README.md': `# Code\n\n${text}\n` }).html
+  const title = '<strong>Epictetus, <em>Handbook</em></strong>'
+  assert.ok(words('- **Epictetus, *Handbook***').includes(`<li>${title}</li>`))
+  assert.ok(words('**Epictetus, *Handbook*** and **more**').includes(`<p>${title} and <strong>more</strong></p>`))
+  assert.ok(
+    words('***Meditations*, a notebook** (***eros***)').includes(
+      '<p><strong><em>Meditations</em>, a notebook</strong> (<strong><em>eros</em></strong>)</p>',
+    ),
+  )
+})
+
 test('a table with an empty corner heads its rows, so every cell has a heading both ways', () => {
   const table = rows => render({ ...SOURCES, 'README.md': `# Code\n\n${rows}\n` }).html
   const twoWays = table('| | Local | Chain |\n| --- | --- | --- |\n| Scale | 1 site | 50 sites |')

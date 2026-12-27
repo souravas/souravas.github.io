@@ -370,6 +370,9 @@ if (books.length) {
     jump.value = ''
     if (first) first.row.querySelector('a').focus()
   }
+  // Where a reader's Books link comes back to. The offline worker also
+  // answers /books without its slash, so the path is written out.
+  const place = () => '/books/' + location.search + location.hash
   document.addEventListener('click', event => {
     const a = event.target.closest('a')
     if (!a || !paths.has(a.pathname) || event.ctrlKey || event.metaKey || event.shiftKey) return
@@ -379,7 +382,7 @@ if (books.length) {
         'library-visit',
         JSON.stringify({
           path: a.pathname,
-          url: location.pathname + location.search + location.hash,
+          url: place(),
           y: scrollY,
           left: shelf?.scrollLeft,
           expanded: !!shelf?.closest('.expanded'),
@@ -400,7 +403,7 @@ if (books.length) {
   try {
     const state = JSON.parse(sessionStorage.getItem('library-return'))
     sessionStorage.removeItem('library-return')
-    if (state?.url === location.pathname + location.search + location.hash && paths.has(state.path)) {
+    if (state?.url === place() && paths.has(state.path)) {
       const book = paths.get(state.path)
       if (state.expanded && !category.value) book.shelf.closest('.subject').querySelector('.expand').click()
       if (state.left) book.shelf.scrollLeft = state.left

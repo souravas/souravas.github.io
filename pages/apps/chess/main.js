@@ -90,7 +90,8 @@ function renderRatings() {
   if (bullet) others.push(['Bullet', bullet])
   if (puzzles) others.push(['Puzzles, best', puzzles])
   for (const perf of data.lichess ?? []) {
-    const title = perf.provisional ? `Provisional, after ${perf.games} games` : `${perf.games} games`
+    const played = `${perf.games} ${perf.games === 1 ? 'game' : 'games'}`
+    const title = perf.provisional ? `Provisional, after ${played}` : played
     others.push([`Lichess ${perf.name.toLowerCase()}`, `${perf.rating}${perf.provisional ? '?' : ''}`, title])
   }
   if (!data.lichess && !settled) others.push(['Lichess rapid', '—'])

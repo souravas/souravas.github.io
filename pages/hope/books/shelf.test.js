@@ -141,5 +141,8 @@ test('every book on the site has sound front matter and a note that renders', ()
     const page = renderNotebook(source, { file, warn: message => warnings.push(message) })
     assert.ok(page.html.length > 0, file)
     assert.deepEqual(warnings, [], file)
+    // An asterisk inside a word is a name, such as E*Trade.
+    const stray = /<(strong|em|a)\b[^>]*>[^<]*(?:(?<!\w)\*|\*(?!\w))[^<]*<\/\1>/
+    assert.doesNotMatch(page.html, stray, file + ' shows an asterisk meant as emphasis')
   }
 })

@@ -30,7 +30,8 @@ for (const group of document.querySelectorAll('.group')) {
   const list = group.querySelector('ul')
   const items = [...list.children]
   const name = item => item.querySelector('.name').textContent.trim()
-  const original = items.slice()
+  // index.html has already put the keys in the saved order.
+  const original = [...items].sort((a, b) => a.dataset.place - b.dataset.place)
   function restore(next) {
     const order = Array.isArray(next[title]) ? [...next[title]] : []
     for (const item of original) if (!order.includes(name(item))) order.push(name(item))

@@ -143,10 +143,12 @@ function assignIds(docs, rename) {
   }
 }
 
-/* ---------- Inline ---------- */
+/* ---------- Inline ----------
+   Bold ends at the last of the asterisks there, so a title in italics can
+   close it: "**Epictetus, *Handbook***". */
 
 const INLINE =
-  /`([^`]+)`|\[\[(#?)([^\]|]+)(?:\|([^\]]+))?\]\]|\[([^\]]*)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|\*([^*\s][^*]*?)\*/g
+  /`([^`]+)`|\[\[(#?)([^\]|]+)(?:\|([^\]]+))?\]\]|\[([^\]]*)\]\(([^)\s]+)\)|\*\*(.+?)\*\*(?!\*)|\*([^*\s][^*]*?)\*/g
 
 const stripInline = s =>
   s
@@ -180,7 +182,8 @@ function inline(text, ctx) {
         ? (ctx.doc.headings.get(title) ?? ctx.docs.find(doc => doc.headings.has(title))?.headings.get(title))
         : ctx.docs.find(doc => doc.file.split('/').at(-1) === `${wiki.trim()}.md`)?.id
       if (!id) ctx.warn(`${ctx.doc.file}: ${m[0]} links to nothing`)
-      html += id ? `<a href="#${id}">${prose(alias ?? wiki, ctx)}</a>` : prose(alias ?? wiki, ctx)
+      const shown = alias ? inline(alias, ctx) : prose(wiki, ctx)
+      html += id ? `<a href="#${id}">${shown}</a>` : shown
     } else if (url !== undefined) {
       const href = resolve(url, ctx)
       if (!href) ctx.warn(`${ctx.doc.file}: ${url} links to nothing`)

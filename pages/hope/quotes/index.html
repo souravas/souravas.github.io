@@ -28,16 +28,16 @@
       <!-- today.js, inlined below by the quotes-note plugin, fills the
            stage and the days before it, and sets the picker, before first
            paint; main.js takes over from there. -->
-      <figure class="stage" id="stage">
+      <div class="stage" id="stage">
         <div class="date">
           <time id="date" aria-live="polite"><b id="day-number"></b> <span><span id="day-name"></span> <span id="day-month"></span></span></time>
           <button class="tool" id="today" type="button" hidden>Back to today</button>
         </div>
-        <div class="said" aria-live="polite">
+        <figure class="said" aria-live="polite">
           <blockquote><p id="quote-text"></p></blockquote>
           <figcaption><span id="quote-who"></span> · <a id="quote-section" href="#browse"></a></figcaption>
-        </div>
-      </figure>
+        </figure>
+      </div>
 
       <div class="actions">
         <button class="tool primary" id="another" type="button" title="Space or →, and ← to go back">Another day →</button>

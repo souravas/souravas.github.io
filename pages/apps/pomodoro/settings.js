@@ -10,7 +10,7 @@ export function historyView(hours) {
     .sort()
     .reverse()
   const minutes = Object.fromEntries(days.map(day => [day, records[day]?.minutes || 0]))
-  week(sheet.querySelector('.week'), minutes, { describe: n => n + ' focus minutes' })
+  week(sheet.querySelector('.week'), minutes, { describe: n => n + (n === 1 ? ' focus minute' : ' focus minutes') })
   const log = $('history')
   log.replaceChildren(
     ...days.map(day => {

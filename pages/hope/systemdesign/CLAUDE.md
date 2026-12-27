@@ -4,7 +4,7 @@
 
 - [render.js](render.js) defines `HIGH_LEVEL` and `LOW_LEVEL` for the two columns. Continue numbering across columns. Keep Mastery and the three site homepages in collapsed `OTHERS`. `COURSES` lists the courses read here, including Mastery, each in the `note.md` of its folder. Forward old hub fragments to `/systemdesign/mastery/`.
 - Use `HELLO_INTERVIEW` for local network links. Keep direct links to the system design course and low-level section. Use `description` only for reader metadata.
-- Only local courses show time, progress and Start, Continue or Read again. Narrow cards use arrows. Keep Reset progress outside the link. Follow [reader reset semantics](../../../shared/reader/CLAUDE.md).
+- Only local courses show their reading time and progress. Keep Reset progress outside the link. Follow [reader reset semantics](../../../shared/reader/CLAUDE.md).
 - [Readers](../../../build/readers.js) sets what a course's page shows and offers the complete original Markdown download, including YAML. The hub and each course have separate offline scopes.
 
 ## Writing a course

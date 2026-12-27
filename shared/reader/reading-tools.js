@@ -150,10 +150,18 @@ function rangeAt(root, mark) {
 function capture() {
   const selected = getSelection()
   if (!selected.rangeCount || selected.isCollapsed) return null
-  const range = selected.getRangeAt(0)
+  const range = selected.getRangeAt(0).cloneRange()
   const startNode = range.startContainer
   const root = (startNode.nodeType === Node.TEXT_NODE ? startNode.parentElement : startNode).closest('.sec,.doc')
-  if (!root || !root.contains(range.endContainer) || range.toString().length > 2000) return null
+  if (!root) return null
+  // Three clicks on a section's last paragraph end the selection at the
+  // start of the next section, with none of its words.
+  if (!root.contains(range.endContainer)) {
+    const words = range.toString().trim()
+    range.setEnd(root, root.childNodes.length)
+    if (range.toString().trim() !== words) return null
+  }
+  if (range.toString().length > 2000) return null
   const before = new Range()
   before.selectNodeContents(root)
   before.setEnd(range.startContainer, range.startOffset)

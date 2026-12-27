@@ -304,6 +304,21 @@ async function savedChoices(page) {
   console.log('Checklist and theme kept after a reload, and old colours refreshed')
 }
 
+// A computer asleep over midnight wakes with yesterday on screen and its timers
+// late. Clearing the list then starts today and leaves yesterday be.
+async function overnight(page) {
+  await page.clock.install({ time: new Date(2026, 11, 26, 22) })
+  await open(page, '/fit/')
+  await page.check('input[name=warmup]')
+  await page.clock.pauseAt(new Date(2026, 11, 26, 23))
+  await page.clock.setSystemTime(new Date(2026, 11, 27, 7))
+  await page.click('#clear')
+  assert.equal(await page.isChecked('input[name=warmup]'), false)
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('fit-history'))['2026-12-26']), 1)
+  await page.context().close()
+  console.log('Workout history kept over a night asleep')
+}
+
 async function library(browser, origin) {
   const page = await session(browser, origin)
   await open(page, '/books/')
@@ -441,7 +456,7 @@ async function stability(browser, origin) {
       at: Date.now(),
     }
     localStorage.setItem('fit-options', JSON.stringify({ sets: true, all: true }))
-    localStorage.setItem('keypad', JSON.stringify({ dense: true }))
+    localStorage.setItem('keypad', JSON.stringify({ dense: true, brand: true, Daily: ['Hope', 'Fit'] }))
     localStorage.setItem('hope-pins-v1', JSON.stringify(['Quotes', 'Kannada']))
     if (location.hash) localStorage.setItem('library-layout', 'shelf')
     localStorage.setItem('learn-reading', JSON.stringify({ '/books/atomic-habits/': place }))
@@ -505,11 +520,15 @@ async function stability(browser, origin) {
   await page.route('**/*.js', route => route.abort())
   await open(page, '/books/?q=sleep')
   assert.ok(await page.locator('#results .book').first().isVisible())
-  // Pinned cards lead before any script loads. Moving them later is no layout
-  // shift to the browser, though a reader sees it.
+  // Pinned cards and moved keys are in place before any script loads. Moving
+  // them later is no layout shift to the browser, though a reader sees it.
   await open(page, '/hope/')
   const cards = await page.locator('.resources h2').allTextContents()
   assert.deepEqual(cards.slice(0, 3), ['Kannada', 'Quotes', 'Books'])
+  await open(page, '/start/')
+  const keys = await page.locator('.group-daily .name').allTextContents()
+  assert.deepEqual(keys, ['Hope', 'Fit', 'Tasks', 'AI', 'Mail', 'Pomodoro'])
+  assert.equal(await page.getAttribute('body', 'class'), 'brand dense')
   await page.context().close()
   console.log('Layout stability with slow scripts and filter labels passed')
 }
@@ -610,6 +629,18 @@ async function highlights(page) {
       assert.deepEqual(await drawn(), [quote], 'Recover a highlight made while an older Copy button said Copied')
     }
   }
+  // Three clicks on a section's last paragraph end the selection in the next section.
+  await open(page, '/books/atomic-habits/')
+  const last = await page.evaluateHandle(() => {
+    const text = document.querySelector('.sec > p:last-child')
+    text.scrollIntoView({ block: 'center' })
+    return text
+  })
+  await last.click({ clickCount: 3, position: { x: 20, y: 10 } })
+  await page.click('.quick-highlight')
+  assert.deepEqual(await page.evaluate(() => [...CSS.highlights.get('saved')].map(range => String(range).trim())), [
+    await last.innerText(),
+  ])
   await open(page, '/kannada/')
   await page.evaluate(() => {
     const text = document.querySelector('.sec details p')
@@ -759,6 +790,11 @@ async function offline(browser, origin) {
   await page.getByRole('button', { name: 'Remove offline copy' }).waitFor()
   scopes.push('books/atomic-habits')
   await page.context().setOffline(true)
+  // The worker answers /books without its slash, and a book still leads back
+  // to the search it was opened from.
+  await page.goto('/books?q=atomic')
+  await page.click('#compact-list a[href="/books/atomic-habits/"]')
+  await page.waitForSelector('.trail a[href="/books/?q=atomic"]')
   for (const scope of scopes) {
     const response = await page.goto('/' + scope + '/')
     assert.ok(response.ok() && response.fromServiceWorker(), scope)
@@ -859,6 +895,7 @@ try {
     await library(browser, origin)
     await launchers(page)
     await savedChoices(page)
+    await overnight(await session(browser, origin))
     await readerLayouts(page)
     await readers(page)
     await highlights(page)

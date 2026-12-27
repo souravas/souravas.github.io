@@ -478,6 +478,17 @@ const render = () => {
 
 // ---------- Settings ----------
 
+// The keys chosen for start or pause and +5 min, wherever the page names them.
+const KEYS = { standard: ['Space', '+'], letters: ['S', 'E'] }
+const showKeys = () => {
+  const keys = KEYS[settings.shortcuts]
+  go.title = 'Start or pause' + (keys ? ` (${keys[0]})` : '')
+  more.title = 'Add five minutes' + (keys ? ` (${keys[1]})` : '')
+  const line = sheet.querySelector('.keys')
+  line.hidden = !keys
+  if (keys) line.querySelectorAll('kbd').forEach((kbd, i) => (kbd.textContent = keys[i]))
+}
+
 // Ticks what is chosen in the sheet.
 const showSettings = () => {
   for (const input of sheet.querySelectorAll('input[name]')) {
@@ -488,6 +499,7 @@ const showSettings = () => {
     else if (input.type === 'range') input.value = String(v)
   }
   $('wake-row').hidden = !('wakeLock' in navigator)
+  showKeys()
 }
 
 const change = (name, value) => {

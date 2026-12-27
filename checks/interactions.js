@@ -179,6 +179,8 @@ export async function interactions(page) {
   await page.goto('/pomodoro/')
   await page.click('#open-settings')
   await page.click('label:has(input[value=letters])')
+  assert.match(await page.innerText('.sheet .keys'), /^S starts and pauses\. E adds/)
+  assert.match(await page.getAttribute('#go', 'title'), /\(S\)$/)
   await page.keyboard.press('Escape')
   await page.keyboard.press('s')
   await page.waitForSelector('html[data-phase=running]')

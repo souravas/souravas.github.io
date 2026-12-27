@@ -10,8 +10,8 @@
 //   summary: One sentence for /books and the page's description.
 //   ---
 //
-// findBooks reads them all; build/routes.js gives each a route at
-// /books/<book>/ and renders the library with renderShelf.
+// findBooks reads them all; build/readers.js gives each a route at
+// /books/<book>/, and build/documents.js renders the library with renderShelf.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'

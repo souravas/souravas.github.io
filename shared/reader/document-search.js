@@ -14,14 +14,14 @@
    Mermaid source, whose syntax would crowd out the text that explains the
    same names. */
 
+import { fold } from '../components/search-text.js'
+
 const LIMIT = 20
 const MINOR = new Set(['a', 'an', 'and', 'the', 'of', 'on', 'in', 'to', 'for', 'with', 'from', 'across', 'by'])
 const KIND = { heading: 4, name: 3, code: 2, prose: 1, diagram: 1 }
 
-const normalize = s => s.toLowerCase().replace(/[_-]/g, ' ')
-
 const initialsOf = title =>
-  normalize(title.split(' — ')[0])
+  fold(title.split(' — ')[0])
     .split(/[^\p{L}\p{N}]+/u)
     .filter(word => word && !MINOR.has(word))
     .map(word => word[0])
@@ -48,7 +48,7 @@ function* buildIndex(root, entries) {
     trailText = ''
   function updateTrail() {
     trail = [doc, sec, sub, topic].filter(Boolean)
-    trailText = normalize(trail.join(' '))
+    trailText = fold(trail.join(' '))
   }
   const add = (el, kind, text, name = null) => {
     const path = kind === 'diagram' ? [...trail, 'Diagram'] : trail
@@ -59,9 +59,9 @@ function* buildIndex(root, entries) {
       name,
       anchor,
       path,
-      norm: normalize(text),
-      normName: name && normalize(name),
-      normPath: kind === 'diagram' ? normalize(path.join(' ')) : trailText,
+      norm: fold(text),
+      normName: name && fold(name),
+      normPath: kind === 'diagram' ? fold(path.join(' ')) : trailText,
     })
   }
   for (const el of root.querySelectorAll(
@@ -146,7 +146,7 @@ const AROUND = 56
 function excerpt(text, words) {
   const shown = text.replace(/\s{2,}/g, '  ')
   if (shown.length <= AROUND * 2 + 20) return shown
-  const norm = normalize(shown)
+  const norm = fold(shown)
   const at = Math.min(...words.map(word => norm.indexOf(word)).filter(i => i !== -1), shown.length)
   const from = at <= AROUND ? 0 : shown.lastIndexOf(' ', at - AROUND) + 1
   const to = shown.indexOf(' ', at + AROUND)
@@ -155,7 +155,7 @@ function excerpt(text, words) {
 
 // Text with its matches marked, as DOM nodes.
 function marked(text, words) {
-  const norm = normalize(text)
+  const norm = fold(text)
   const hits = []
   for (const word of words) {
     let at = norm.indexOf(word)
@@ -239,7 +239,7 @@ export function initSearch({ onJump }) {
   }
 
   const update = () => {
-    const query = normalize(input.value).replace(/\s+/g, ' ').trim()
+    const query = fold(input.value).replace(/\s+/g, ' ').trim()
     list.replaceChildren()
     input.removeAttribute('aria-activedescendant')
     results = []

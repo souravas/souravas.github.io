@@ -124,9 +124,10 @@ function paint() {
   history[day] = done
   const max = boxes.length
   const list = document.querySelector('.week')
-  const values = week(list, history, { max, describe: n => n + ' exercises completed' })
+  const values = week(list, history, { max, describe: n => n + (n === 1 ? ' exercise' : ' exercises') + ' completed' })
   const total = values.filter(n => n === max).length
-  document.getElementById('weekly-summary').textContent = total + ' complete workouts · ' + max + ' exercises per day'
+  document.getElementById('weekly-summary').textContent =
+    total + (total === 1 ? ' complete workout · ' : ' complete workouts · ') + max + ' exercises per day'
   const log = document.getElementById('workout-history')
   const dates = Object.keys(history)
     .filter(d => history[d] > 0)
@@ -191,6 +192,9 @@ toggle.onchange = () => {
   mergeSettings('fit-options', { sets: toggle.checked })
 }
 clear.onclick = () => {
+  // A computer that slept past midnight still shows yesterday, whose count
+  // must not go to zero.
+  if (day !== localDate()) return restore()
   active = undefined
   snapshot = { checks: boxes.map(b => b.checked), sets }
   sets = {}

@@ -15,4 +15,4 @@ Fit without scrolling even with the daily tally. [style.css](style.css) subtract
 
 Keep the [standalone manifest](../../../public/pomodoro.webmanifest), offline scope `/pomodoro` and countdown in the window title. Use the 192px dial icon for notifications and keep the maskable mark inside the central 80%.
 
-- [Settings](settings.js) owns history and panels. Shortcuts can use Space and +, S and E, or be disabled. The [floating timer](mini-timer.js) only reflects the main clock and routes commands to it. Keep the popup fallback for browsers without document picture-in-picture.
+- [Settings](settings.js) owns history and panels. Shortcuts can use Space and +, S and E, or be disabled, and `showKeys` in main.js names the chosen ones. The [floating timer](mini-timer.js) only reflects the main clock and routes commands to it. Keep the popup fallback for browsers without document picture-in-picture.

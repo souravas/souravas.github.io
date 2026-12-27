@@ -17,7 +17,8 @@
 <body>
   <script>
     try {
-      if (JSON.parse(localStorage.getItem('keypad'))?.dense === true) document.body.classList.add('dense')
+      const saved = JSON.parse(localStorage.getItem('keypad'))
+      for (const option of ['brand', 'dense']) document.body.classList.toggle(option, saved?.[option] === true)
     } catch {}
   </script>
   <!-- The browser homepage: the bookmarks as keys, each group a block
@@ -112,6 +113,24 @@
         <li><a href="/downloads/" data-alias="d"><span class="icon blue"><svg aria-hidden="true"><use href="#mdi-download" /></svg></span><span class="name">Downloads</span></a></li>
       </ul>
     </section>
+
+    <script>
+      // The saved key order goes in before anything is painted. layout.js
+      // finds the page's own order in data-place.
+      for (const list of document.querySelectorAll('.group .links')) {
+        const keys = [...list.children]
+        for (const [i, key] of keys.entries()) key.dataset.place = i
+        try {
+          const title = list.parentElement.querySelector('h2').textContent
+          const order = JSON.parse(localStorage.getItem('keypad'))[title]
+          const place = key => {
+            const i = order.indexOf(key.querySelector('.name').textContent)
+            return i < 0 ? keys.length : i
+          }
+          list.append(...keys.sort((a, b) => place(a) - place(b)))
+        } catch {}
+      }
+    </script>
 
     <!-- The prompt also finds these pages by name or alias. -->
     <ul class="links" hidden>
