@@ -35,6 +35,7 @@ if (valid(path) && path !== 'start' && !['cloud', 'downloads', 'invest', 'ipo'].
         { path, name: pages[path] || document.querySelector('h1').textContent },
         ...recent().filter(p => p.path !== path),
       ].slice(0, 6),
+      { quiet: true },
     )
   if (document.prerendering) document.addEventListener('prerenderingchange', remember, { once: true })
   else remember()

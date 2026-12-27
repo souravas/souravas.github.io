@@ -173,7 +173,7 @@ function once(key, end, action) {
   const claim = () => {
     const delay = Date.now() - end
     if (!Number.isFinite(end) || delay < 0 || delay > 60_000 || readJSON(key, 0) >= end) return
-    writeJSON(key, end)
+    writeJSON(key, end, { quiet: true })
     action()
   }
   if (navigator.locks) navigator.locks.request(key, claim).catch(claim)
@@ -284,7 +284,8 @@ const schedule = () => {
 function rememberDay() {
   if (!state.done) return
   // Store the day's cumulative total. Two tabs finishing together must not add it twice.
-  mergeSettings('pomodoro-history', { [state.day]: { minutes: state.minutes, sessions: state.done } })
+  const total = { minutes: state.minutes, sessions: state.done }
+  mergeSettings('pomodoro-history', { [state.day]: total }, { quiet: true })
 }
 
 const settle = () => {
@@ -540,7 +541,7 @@ $('open-settings').onclick = () => {
     'Notification' in window
       ? 'Browser permission · ' + Notification.permission
       : 'Notifications unavailable in this browser.'
-  appearance.showControls()
+  appearance.open()
   showSettings()
   sheet.showModal()
 }
@@ -739,7 +740,7 @@ document.addEventListener('keydown', e => {
 })
 showSettings()
 rememberDay()
-mergeSettings(SETTINGS_KEY, settings)
+mergeSettings(SETTINGS_KEY, settings, { quiet: true })
 settle()
 
 // ---------- Offline ----------

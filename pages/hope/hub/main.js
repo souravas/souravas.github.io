@@ -31,7 +31,8 @@ document.querySelector('#recent-reading').onclick = () => {
 
 const pins = 'hope-pins-v1'
 const grid = document.querySelector('.resources')
-const cards = [...grid.children]
+// index.html has already put the pinned ones first.
+const cards = [...grid.children].sort((a, b) => a.dataset.place - b.dataset.place)
 function arrange() {
   const saved = readJSON(pins, [])
   const pinned = card => saved.includes(card.querySelector('h2').textContent)

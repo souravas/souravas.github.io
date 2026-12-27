@@ -93,6 +93,26 @@ test('prerendering opens nothing until activation, then launches once', () => {
   assert.deepEqual(destinations, [links[0].href])
 })
 
+test('one site opened from the preview is no blocked launch, and leaves the rest to its button', () => {
+  const { blocked, allow, attempts, destinations, links } = launcher(false, true)
+  allow()
+  links[2].dispatchEvent(new Event('click', { cancelable: true }))
+  assert.deepEqual(attempts, [links[2].href])
+  assert.equal(blocked.hidden, true)
+  assert.equal(blocked.preview.textContent, 'Open 3 sites')
+  assert.deepEqual(destinations, [])
+  blocked.preview.onclick()
+  assert.deepEqual(attempts.slice(1), [links[1].href, links[3].href])
+  assert.deepEqual(destinations, [links[0].href])
+})
+
+test('a site blocked from the preview says so', () => {
+  const { blocked, links } = launcher(false, true)
+  links[1].dispatchEvent(new Event('click', { cancelable: true }))
+  assert.equal(blocked.hidden, false)
+  assert.equal(blocked.progress.value, 0)
+})
+
 test('confirmation waits for an explicit click before launching tabs', () => {
   const { blocked, allow, attempts, destinations, links } = launcher(false, true)
   assert.equal(attempts.length, 0)

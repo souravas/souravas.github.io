@@ -140,6 +140,15 @@ self.addEventListener('activate', event => {
   if (RETIRED) event.waitUntil(Promise.all([caches.delete(CACHE), self.registration.unregister()]))
 })
 
+// A reader saving a book again (shared/reader/offline.js), when this worker
+// was already installed. The answer only says it is done: the reader looks in
+// the cache itself.
+self.addEventListener('message', event => {
+  if (event.data !== 'save' || RETIRED) return
+  const done = () => event.ports[0].postMessage('done')
+  event.waitUntil(caches.open(CACHE).then(refresh).then(done, done))
+})
+
 self.addEventListener('fetch', event => {
   if (RETIRED) return
   const { request } = event

@@ -8,7 +8,7 @@ Follow [Fit](../../pages/apps/fit/index.html). Set `data-appearance` on `<html>`
 - Import [appearance.css](appearance.css) after the base styles if the shared stylesheet doesn't already include it. The app frame, hubs, readers and openers include it.
 - On Learn pages, apply `zoom: var(--text-size)` to reading content. Keep bars, rails and breakpoints independent of zoom. See `.page` in [reader.css](../reader/reader.css).
 
-- [Navigation](../components/navigation.js) supplies the shared page search and shortcut sheet. Only known local paths can appear in the recent list. Show text size first on Learn pages, then active and favorite themes, with extra families collapsed and searchable.
+- [Navigation](../components/navigation.js) supplies the shared page search and shortcut sheet. Only known local paths can appear in the recent list. Show text size first on Learn pages, then active and favorite themes, with extra families collapsed and searchable. Work out that first group when Settings opens, and clear the last search then. Moving a theme when it is chosen traps the arrow keys between two.
 
 ## Saved choices
 

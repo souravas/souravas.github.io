@@ -12,6 +12,7 @@ async function removeBook(path) {
   await caches.delete(nameOf(path))
 }
 async function saveBook(path) {
+  const held = () => caches.match(path, { cacheName: nameOf(path) })
   // A trailing slash avoids matching another title with the same prefix.
   const worker = await navigator.serviceWorker.register('/sw.js', { scope: path })
   const installing = worker.installing || worker.waiting
@@ -22,7 +23,16 @@ async function saveBook(path) {
         if (installing.state === 'redundant') reject(new Error('Offline installation failed'))
       }
     })
-  if (!(await caches.match(path, { cacheName: nameOf(path) }))) {
+  // Chrome keeps a removed worker until its page closes. Saving again brings
+  // that one back without installing it, so ask it for the copy.
+  if (worker.active && !(await held()))
+    await new Promise(resolve => {
+      const { port1, port2 } = new MessageChannel()
+      port1.onmessage = resolve
+      setTimeout(resolve, 20_000)
+      worker.active.postMessage('save', [port2])
+    })
+  if (!(await held())) {
     await removeBook(path)
     throw new Error('Incomplete download')
   }

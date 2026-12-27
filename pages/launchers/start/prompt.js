@@ -381,7 +381,9 @@ import { openTabs, visitCandidate } from './launch.js'
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || e.key === ' ') return
     e.preventDefault()
     input.focus()
-    if (e.key !== '/') input.value += e.key
+    // Focus alone shows the recent pages.
+    if (e.key === '/') return
+    input.value += e.key
     update()
   })
 

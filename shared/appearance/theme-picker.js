@@ -65,8 +65,20 @@ export function initAppearance(fields) {
   const siteKey = 'personal-look'
   const favoritesKey = 'favorite-themes'
   const media = matchMedia('(prefers-color-scheme: light)')
-  let system, favorites, theme, textSize
+  let system, favorites, theme, textSize, lead
   let built = false
+
+  // Settings opens on the whole list, under the themes most likely wanted:
+  // the default, the light theme System uses, the one in use and the favorites.
+  function open() {
+    lead = [DEFAULT_THEME, DAY, theme, ...favorites]
+    const filter = fields.querySelector('.theme-filter')
+    if (filter?.value) {
+      filter.value = ''
+      for (const group of fields.querySelectorAll('.theme-list details')) group.open = false
+    }
+    showControls()
+  }
 
   function showControls() {
     if (!built) {
@@ -102,9 +114,6 @@ export function initAppearance(fields) {
     star.textContent = favorites.includes(theme) ? '★ Remove favorite' : '☆ Add favorite'
   }
 
-  // System, the default, the light theme System uses and the favorites come
-  // first, then the rest by family. A tile moves only when its place changes,
-  // so focus stays put.
   function filterThemes() {
     const query = fields.querySelector('.theme-filter').value.trim().toLowerCase()
     let total = 0
@@ -126,8 +135,13 @@ export function initAppearance(fields) {
     status.hidden = !query
     status.textContent = total ? total + (total === 1 ? ' theme' : ' themes') : 'No matching themes'
   }
+
+  // System, the themes Settings opened with and any new favorites come first,
+  // then the rest by family. Choosing a theme never moves it: that would take
+  // it from under the pointer, and leave the arrow keys going between the same
+  // two for ever.
   function arrange() {
-    const first = ['system', ...new Set([DEFAULT_THEME, DAY, theme, ...favorites])]
+    const first = ['system', ...new Set([...lead, ...favorites])]
     const groups = { first }
     for (const [name, keys] of Object.entries(FAMILIES)) groups[name] = keys.filter(key => !first.includes(key))
     for (const [name, keys] of Object.entries(groups)) {
@@ -185,7 +199,7 @@ export function initAppearance(fields) {
     if (!active.theme) return
     const now = record()
     if (JSON.stringify(now.paint) === JSON.stringify(active.paint)) return
-    mergeSettings(readJSON(siteKey).theme ? siteKey : key, now)
+    mergeSettings(readJSON(siteKey).theme ? siteKey : key, now, { quiet: true })
   }
 
   fields.addEventListener('click', ({ target }) => {
@@ -217,5 +231,5 @@ export function initAppearance(fields) {
   addEventListener('pageshow', e => {
     if (e.persisted) restore()
   })
-  return { showControls }
+  return { open }
 }

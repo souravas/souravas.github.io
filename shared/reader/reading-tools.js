@@ -309,7 +309,7 @@ if (code) {
         const id = current.dataset.id
         Object.assign(visited, readJSON(key).visited)
         visited[id] = (Number(visited[id]) || 0) + 1
-        mergeSettings(key, { visited })
+        mergeSettings(key, { visited }, { quiet: true })
         showFrequent()
       }, 4000)
     },

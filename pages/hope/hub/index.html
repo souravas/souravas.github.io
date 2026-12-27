@@ -111,6 +111,19 @@
           </a>
         </li>
       </ul>
+      <script>
+        // Pinned cards come first before anything is painted. main.js adds the
+        // stars, and puts a card back in its place when it is unpinned.
+        ;(() => {
+          const grid = document.querySelector('.resources')
+          const cards = [...grid.children]
+          for (const [i, card] of cards.entries()) card.dataset.place = i
+          try {
+            const pins = JSON.parse(localStorage.getItem('hope-pins-v1'))
+            grid.prepend(...cards.filter(card => pins.includes(card.querySelector('h2').textContent)))
+          } catch {}
+        })()
+      </script>
       <!--resume-->
     </nav>
   </main>

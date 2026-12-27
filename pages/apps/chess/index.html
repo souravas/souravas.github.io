@@ -21,7 +21,7 @@
       <div class="main-col">
         <!-- The accounts and the goal: main.js reads all three here. The
              dashes hold the numbers' places until it has them. -->
-        <section class="goal unavailable" aria-labelledby="goal-title" data-chesscom="sourav_as" data-lichess="souravas" data-goal="1000">
+        <section class="goal" aria-labelledby="goal-title" data-chesscom="sourav_as" data-lichess="souravas" data-goal="1000">
           <h2 class="label" id="goal-title">Rapid on <a href="https://www.chess.com/member/sourav_as">Chess.com</a></h2>
           <p class="headline">
             <span class="rating" id="rapid">—</span>
@@ -88,7 +88,7 @@
         <section class="puzzle" aria-labelledby="puzzle-title">
           <h2 class="label" id="puzzle-title">Puzzle of the day</h2>
           <!-- main.js sets the address, with a background to match the theme. -->
-          <iframe hidden id="puzzle" title="Lichess puzzle of the day" loading="lazy"></iframe>
+          <iframe id="puzzle" title="Lichess puzzle of the day" loading="lazy"></iframe>
           <p class="when"><a href="https://lichess.org/training/daily">Solve on Lichess ↗&#xFE0E;</a> · <button class="tool" id="reload-board">Reload board</button></p>
         </section>
       </div>
