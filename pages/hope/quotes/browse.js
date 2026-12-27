@@ -1,3 +1,5 @@
+import { normalize } from '../../../shared/components/search-text.js'
+
 // Group the note's headings for browsing without changing their order in
 // the daily rotation. New headings stay reachable until grouped here.
 const groups = {
@@ -62,16 +64,8 @@ export function directory(sections) {
   return entries.filter(([, names]) => names.length)
 }
 
-// Let "don't" match “don’t” or "dont", and "Seneca time" find either
-// order across the words, attribution and section heading.
-const normalize = text =>
-  text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\p{M}'’]/gu, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
-
+// "Seneca time" finds either order across the words, attribution and
+// section heading.
 export function createSearch(sections, quotes) {
   const names = sections.map(normalize)
   const index = quotes.map(([words, who]) => normalize(`${words} ${who}`))

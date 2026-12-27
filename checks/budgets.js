@@ -7,12 +7,14 @@ const reader = /^books\/.+\/index\.html$/
 const bookCount = files.filter(path => reader.test(path)).length
 
 // Per-file limits allow new books and courses without raising a site-wide cap.
-// The library lists every book, so its limit is a page plus a share for each.
+// The library lists every book, so its limit is a page plus a share for each,
+// and so is that of the chapter names its search fetches.
 // Text is measured as sent over gzip. Fonts and images are already compressed.
 const limits = [
   [/^(?:v\d+\/)?index\.html$/, 18],
   [/^(?:books\/.+|systemdesign\/.+|code\/python|kannada)\/index\.html$/, 280],
-  [/^books\/index\.html$/, 16 + bookCount / 2],
+  [/^books\/index\.html$/, 16 + bookCount * 0.16],
+  [/^assets\/chapters-.+\.json$/, bookCount * 0.35],
   [/^quotes\/index\.html$/, 72],
   [/\.html$/, 16],
   [/\.js$/, 17],
@@ -32,7 +34,7 @@ for (const path of files) {
   const limit = limits.find(([pattern]) => pattern.test(path))
   if (!limit) continue
   const data = readFileSync('dist/' + path)
-  const size = /\.(?:html|js|css)$/.test(path) ? gzipSync(data).length : data.length
+  const size = /\.(?:html|js|css|json)$/.test(path) ? gzipSync(data).length : data.length
   budget(path, size, limit[1])
   if (path.endsWith('.js')) scripts += size
   if (path.endsWith('.woff2')) fonts += size

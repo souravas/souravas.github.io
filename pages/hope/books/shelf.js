@@ -13,6 +13,7 @@
 // findBooks reads them all; build/routes.js gives each a route at
 // /books/<book>/ and renders the library with renderShelf.
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { escapeHtml } from '../../../shared/components/page-html.js'
@@ -109,6 +110,16 @@ export function recentlyAdded(books, root) {
   return [...books].sort((a, b) => order(a) - order(b))
 }
 
+// The chapter names of every book, by its address, which the library's search
+// looks through too. They outweigh the rest of the page, so they are a file of
+// their own that main.js fetches for a search. It is named by its content, as
+// Vite's assets are, so browsers keep it until a book changes it.
+export function chapterNames(books) {
+  const source = JSON.stringify(Object.fromEntries(books.map(({ slug, topics }) => [`/books/${slug}/`, topics])))
+  const hash = createHash('sha256').update(source).digest('hex').slice(0, 8)
+  return { fileName: `assets/chapters-${hash}.json`, source }
+}
+
 // A series of illustrated jackets. The slug keeps each design stable
 // across reordering and new additions. Symbols are shared by all sizes.
 const designs = [
@@ -154,9 +165,9 @@ function cover({ slug, title }) {
 }
 
 function row(book, rank, hue) {
-  const { title, author, time, minutes, summary, topics, category, slug } = book
+  const { title, author, time, minutes, summary, category, slug } = book
   const credit = author.length > 40 ? author.replace(/(, | and ).*$/, ' et al.') : author
-  return `<li data-rank="${rank}" data-category="${category}" data-minutes="${minutes}" data-topics="${escapeHtml(topics)}" data-author="${escapeHtml(author)}" title="${escapeHtml(byline(book) + '\n' + summary)}">
+  return `<li data-rank="${rank}" data-category="${category}" data-minutes="${minutes}" data-author="${escapeHtml(author)}" title="${escapeHtml(byline(book) + '\n' + summary)}">
       <div class="book">
         ${cover(book)}
         <div>
@@ -218,7 +229,7 @@ const RESTORE_SHELF = `<script>
       if (!shelf || filters || sorted || params.get("q")) {
         results.hidden = true;
         addEventListener("DOMContentLoaded", () => {
-          if (!results.hidden) return;
+          if (!results.hidden || results.dataset.searching) return;
           results.hidden = false;
           applied.classList.remove("pending");
         }, { once: true });
@@ -233,7 +244,7 @@ const RESTORE_SHELF = `<script>
     })()
     </script>`
 
-export function renderShelf(books, recent = []) {
+export function renderShelf(books, { recent = [], chapters = '' } = {}) {
   if (!books.length) return '<p>No book summaries yet.</p>'
   const sorted = [...books].sort((a, b) => a.title.localeCompare(b.title))
   const ranks = new Map(recent.map(({ slug }, i) => [slug, i]))
@@ -262,7 +273,7 @@ export function renderShelf(books, recent = []) {
       <h2>Continue reading</h2>
       <ul class="reading-list" role="list"></ul>
     </section>
-    <section id="catalog" class="shelf" aria-label="Book catalog">
+    <section id="catalog" class="shelf" aria-label="Book catalog" data-chapters="${chapters}">
       <div class="catalog-tools" hidden>
         <div class="library-top">
           <label class="search">

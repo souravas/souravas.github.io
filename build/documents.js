@@ -4,7 +4,7 @@ import { DOCS as CODE_DOCS } from '../pages/hope/code/render.js'
 import { noteTime } from '../shared/reader/markdown.js'
 import { readerPage } from '../shared/reader/template.js'
 import { renderCourseList } from '../pages/hope/systemdesign/render.js'
-import { readMetadata, recentlyAdded, renderShelf } from '../pages/hope/books/shelf.js'
+import { chapterNames, readMetadata, recentlyAdded, renderShelf } from '../pages/hope/books/shelf.js'
 import { renderQuotes } from '../pages/hope/quotes/render.js'
 import { DESIGNS } from '../shared/portfolio/designs.js'
 import { fillPage, renderPortfolio } from '../shared/portfolio/render.js'
@@ -68,7 +68,8 @@ export const readers = () => {
   const entryOf = reader => `${reader.dir}/index.html`
 
   const hubs = {
-    '<!--shelf-->': () => renderShelf(BOOKS, recentlyAdded(BOOKS, root)),
+    '<!--shelf-->': () =>
+      renderShelf(BOOKS, { recent: recentlyAdded(BOOKS, root), chapters: '/' + chapterNames(BOOKS).fileName }),
     '<!--courses-->': () => renderCourseList(course => noteTime(read(`pages/hope/${course.path}/note.md`))),
     '<!--reference-time-->': () => noteTime(CODE_DOCS.map(doc => read(pageSource('code', doc.file))).join('\n\n')),
   }
@@ -94,6 +95,11 @@ export const readers = () => {
       server.middlewares.use(async (req, res, next) => {
         const path = req.url.split('?', 1)[0]
         if (!['GET', 'HEAD'].includes(req.method)) return next()
+        if (path.startsWith('/assets/chapters-')) {
+          res.setHeader('Content-Type', 'application/json')
+          res.end(chapterNames(BOOKS).source)
+          return
+        }
         if (downloads.has(path)) {
           res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
           res.end(read(downloads.get(path)))
@@ -135,6 +141,7 @@ export const readers = () => {
       },
     },
     generateBundle() {
+      this.emitFile({ type: 'asset', ...chapterNames(BOOKS) })
       for (const { download, files } of READERS) {
         if (download) this.emitFile({ type: 'asset', fileName: download, source: read(files[0]) })
       }

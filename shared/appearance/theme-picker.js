@@ -198,7 +198,8 @@ export function initAppearance(fields) {
   function refresh(active) {
     if (!active.theme) return
     const now = record()
-    if (JSON.stringify(now.paint) === JSON.stringify(active.paint)) return
+    // System saves two sets of colours, and either can be the one that changed.
+    if (['paint', 'day'].every(key => JSON.stringify(now[key]) === JSON.stringify(active[key] ?? null))) return
     mergeSettings(readJSON(siteKey).theme ? siteKey : key, now, { quiet: true })
   }
 

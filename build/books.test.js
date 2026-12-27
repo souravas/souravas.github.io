@@ -37,6 +37,13 @@ test('dev serves every kind of reader from memory with the normal HTML transform
     assert.doesNotMatch(html, /<!--(?:reader|docs|sections|modules|settings|personal-head)-->/, route)
     if (download) assert.equal(await (await get(download)).text(), readFileSync(files[0], 'utf8'), download)
   }
+  // The library's search fetches the chapter names from the address in its page.
+  const [, chapters] = /data-chapters="\/([^"]+)"/.exec(await (await get('books/')).text())
+  const names = await (await get(chapters)).json()
+  assert.deepEqual(
+    Object.keys(names),
+    BOOKS.map(book => `/${book.route}/`),
+  )
   const missing = await get('books/nonexistent-test-book/')
   assert.equal(missing.status, 404)
   await missing.body?.cancel()

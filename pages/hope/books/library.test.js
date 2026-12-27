@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } from './library.js'
+import { normalize } from '../../../shared/components/search-text.js'
+import { durationLabel, matches, progress, searchTerms, sortBooks } from './library.js'
 
 test('a full author name stays together, other keywords can match across fields', () => {
   const books = [{ author: 'james clear' }, { author: 'david allen' }]

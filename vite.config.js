@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import { PAGES, pageSource, htmlRoutes, openerSites } from './build/routes.js'
+import { PAGES, pageSource, htmlRoutes, openerSites, openerTabs } from './build/routes.js'
 import { portfolio, quotesNote, readers } from './build/documents.js'
 import { inlineCss, cspInlineHashes, inlineScript, jsonLdMinify, htmlMinify } from './build/html.js'
 import { buildStamps, securityTxt, sitemap } from './build/metadata.js'
@@ -11,6 +11,7 @@ export default defineConfig({
   // Separate pages, one for each name in PAGES, with no SPA fallback; /
   // is built from Sunday.
   appType: 'mpa',
+  define: openerTabs(),
   build: {
     outDir: 'dist',
     sourcemap: false,

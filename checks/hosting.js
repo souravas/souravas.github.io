@@ -35,6 +35,11 @@ export async function checkHosting(origin) {
   for (const path of ['/start/', '/hope/', '/books/']) {
     assert.match(await (await request(path, 200)).text(), /name="robots" content="noindex, nofollow"/)
   }
+  const [, chapters] = /data-chapters="([^"]+)"/.exec(await (await request('/books/', 200)).text())
+  const names = await request(chapters, 200)
+  assert.match(names.headers.get('cache-control'), /immutable/)
+  assert.match(names.headers.get('x-robots-tag'), /noindex/)
+  await names.body?.cancel()
   const resume = await request('/assets/resume.pdf', 200)
   assert.match(resume.headers.get('content-type'), /application\/pdf/)
   assert.doesNotMatch(resume.headers.get('cache-control') ?? '', /immutable/)

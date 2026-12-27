@@ -1,11 +1,12 @@
 import '../../../shared/appearance/theme-dialog.js'
 import { queue, queueButton, collection, openMarks } from '../../../shared/reader/collections.js'
 import { registerOffline } from '../../../shared/components/offline.js'
+import { normalize } from '../../../shared/components/search-text.js'
 import { manageBooks } from '../../../shared/reader/offline.js'
 import { storageWarning } from '../../../shared/components/notice.js'
 import { readJSON } from '../../../shared/components/storage.js'
 import { READING_KEY } from '../../../shared/reader/reading-progress.js'
-import { durationLabel, matches, normalize, progress, searchTerms, sortBooks } from './library.js'
+import { durationLabel, matches, progress, searchTerms, sortBooks } from './library.js'
 
 registerOffline('/books')
 const byId = id => document.getElementById(id)
@@ -32,9 +33,26 @@ const books = [...document.querySelectorAll('#results li')]
     minutes: Number(row.dataset.minutes),
     rank: Number(row.dataset.rank),
     author: normalize(row.dataset.author),
-    text: normalize([row.textContent, row.title, row.dataset.topics].join(' ')),
+    text: normalize(row.textContent + ' ' + row.title),
   }))
   .sort((a, b) => a.title.localeCompare(b.title))
+
+// Chapter names are most of what a search looks through, and only a search
+// needs them (chapterNames in shelf.js). Until they come, or without them, it
+// still covers titles, authors and descriptions, and the next search asks again.
+let chapters
+function loadChapters() {
+  chapters ??= fetch(catalog.dataset.chapters, { signal: AbortSignal.timeout(20_000) })
+    .then(response => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+    .then(names => {
+      for (const book of books) book.text += ' ' + normalize(names[book.path] ?? '')
+      if (query.value) filter(false)
+    })
+    .catch(() => {
+      chapters = null
+    })
+  return chapters
+}
 
 function setupShelf(section) {
   const list = section.querySelector('ul')
@@ -271,7 +289,7 @@ if (books.length) {
   open.onclick = () => sheet.showModal()
   byId('filter-done').onclick = () => sheet.close()
   restoreFilters()
-  refresh(true)
+  query.addEventListener('focus', loadChapters)
   query.addEventListener('input', change)
   category.addEventListener('change', change)
   duration.addEventListener('change', change)
@@ -371,6 +389,14 @@ if (books.length) {
       /* Browser Back remains available. */
     }
   })
+  // A search in the address waits a moment for the chapter names, so its results
+  // come once and in full, and a return from a book finds its place among them.
+  if (query.value) {
+    results.dataset.searching = 'true'
+    await Promise.race([loadChapters(), new Promise(resolve => setTimeout(resolve, 1500))])
+    delete results.dataset.searching
+  }
+  refresh(true)
   try {
     const state = JSON.parse(sessionStorage.getItem('library-return'))
     sessionStorage.removeItem('library-return')

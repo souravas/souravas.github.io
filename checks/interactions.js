@@ -9,6 +9,9 @@ export async function navigation(page) {
   await page.goto('/hope/')
   await page.keyboard.press('Control+k')
   const field = page.locator('.page-finder input')
+  // The build counts the tabs in each launcher's own list.
+  await field.fill('cloud')
+  assert.match(await page.locator('.page-finder [role=option]').innerText(), /^Cloud · [1-9]\d* tabs$/)
   await field.fill('Books')
   await field.press('Enter')
   await page.waitForURL('**/books/')

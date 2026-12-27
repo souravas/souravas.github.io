@@ -284,8 +284,24 @@ async function savedChoices(page) {
   await page.reload()
   assert.ok(await page.isChecked('input[name=warmup]'))
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('personal-look')).theme), 'paper')
+  // System saves colours for light and dark. An older version's of either go
+  // on the first load, so later pages open in the new ones.
+  await page.click('#open-settings')
+  await page.locator('[data-palette=system]').click()
+  const look = () => page.evaluate(() => JSON.parse(localStorage.getItem('personal-look')))
+  const current = await look()
+  for (const half of ['paint', 'day']) {
+    await page.evaluate(half => {
+      const saved = JSON.parse(localStorage.getItem('personal-look'))
+      const paint = half === 'day' ? saved.day.paint : saved.paint
+      paint['--bg'] = '#ff0000'
+      localStorage.setItem('personal-look', JSON.stringify(saved))
+    }, half)
+    await page.reload()
+    assert.deepEqual(await look(), current, 'Refresh the saved ' + half + ' colours')
+  }
   await page.evaluate(() => localStorage.clear())
-  console.log('Checklist and theme kept after a reload')
+  console.log('Checklist and theme kept after a reload, and old colours refreshed')
 }
 
 async function library(browser, origin) {
@@ -335,11 +351,23 @@ async function library(browser, origin) {
     await rows.locator('h3').allTextContents(),
     matches.sort((a, b) => a.localeCompare(b)),
   )
+  // Chapter names come in a file of their own, for a search typed or linked to.
+  // Without it a search still covers the titles.
+  const chapter = 'surprising power atomic'
+  const found = page.locator('#results a[href="/books/atomic-habits/"]')
+  await page.fill('#query', chapter)
+  await found.waitFor()
+  await open(page, '/books/?q=' + chapter)
+  await found.waitFor()
+  assert.ok((await rows.count()) < 5)
+  await page.route('**/chapters-*.json', route => route.abort())
+  await open(page, '/books/?q=atomic')
+  await found.waitFor()
   await page.fill('#query', '')
   await shelf.click()
   assert.equal(await rows.count(), count)
   await page.context().close()
-  console.log('Subject shelves, Compact, saved layout and shared filters passed')
+  console.log('Subject shelves, Compact, saved layout, chapter search and shared filters passed')
 }
 
 // Every other check blocks the ratings APIs, so /chess would only ever be seen
@@ -395,7 +423,7 @@ async function ratings(page) {
 // have its room, or everything below it jumps.
 async function stability(browser, origin) {
   const page = await session(browser, origin)
-  await page.route('**/*.js', async route => {
+  await page.route(/\.js(?:on)?$/, async route => {
     await new Promise(resolve => setTimeout(resolve, 400))
     // On to the session's own rule, which blocks other origins.
     await route.fallback()
@@ -438,6 +466,7 @@ async function stability(browser, origin) {
   ]) {
     await open(page, path)
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
+    if (path.includes('?q=')) await page.locator('#results .book:visible').first().waitFor()
     await page.waitForTimeout(200)
     const shift = await page.evaluate(() => window.shift)
     if (path.startsWith('/books/?') || path.startsWith('/books/#')) {
@@ -740,6 +769,8 @@ async function offline(browser, origin) {
       })
       assert.deepEqual(clip, [206, 91])
     }
+    if (scope === 'books')
+      assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('catalog').dataset.chapters)).ok))
     if (scope === 'books/atomic-habits')
       assert.ok(await page.evaluate(() => document.querySelector('link[rel=stylesheet]').sheet !== null))
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -755,30 +786,38 @@ async function offline(browser, origin) {
   console.log(scopes.length + ' offline scopes and icons passed')
 }
 
+const SEARCH_BUDGET = 400
+
+async function firstSearch(page, path) {
+  await open(page, path)
+  const metrics = await page.evaluate(() => ({
+    elements: document.getElementsByTagName('*').length,
+    domReadyMs: Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd),
+  }))
+  await page.click('#search-button')
+  const latency = await page.evaluate(
+    term => {
+      const input = document.querySelector('#find-input')
+      input.value = term
+      const start = performance.now()
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+      if (!document.querySelector('#find-results [aria-selected=true]')) throw new Error('No search result for ' + term)
+      return Math.round(performance.now() - start)
+    },
+    path.includes('python') ? 'binary search' : path.includes('kannada') ? 'milk' : 'cache',
+  )
+  console.log('Mobile viewport, 4x CPU slowdown', path, { ...metrics, firstSearchMs: latency })
+  return latency
+}
+
 async function profile(page) {
   const client = await page.context().newCDPSession(page)
   await client.send('Emulation.setCPUThrottlingRate', { rate: 4 })
   for (const path of ['/code/python/', '/kannada/', '/systemdesign/mastery/']) {
-    await open(page, path)
-    const metrics = await page.evaluate(() => ({
-      elements: document.getElementsByTagName('*').length,
-      domReadyMs: Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd),
-    }))
-    await page.click('#search-button')
-    const latency = await page.evaluate(
-      term => {
-        const input = document.querySelector('#find-input')
-        input.value = term
-        const start = performance.now()
-        input.dispatchEvent(new Event('input', { bubbles: true }))
-        if (!document.querySelector('#find-results [aria-selected=true]'))
-          throw new Error('No search result for ' + term)
-        return Math.round(performance.now() - start)
-      },
-      path.includes('python') ? 'binary search' : path.includes('kannada') ? 'milk' : 'cache',
-    )
-    console.log('Mobile viewport, 4x CPU slowdown', path, { ...metrics, firstSearchMs: latency })
-    assert.ok(latency < 400, path + ' first search took ' + latency + ' ms')
+    // A busy machine can spoil one measurement. Slow code is slow twice.
+    let latency = await firstSearch(page, path)
+    if (latency >= SEARCH_BUDGET) latency = await firstSearch(page, path)
+    assert.ok(latency < SEARCH_BUDGET, path + ' first search took ' + latency + ' ms, twice over its budget')
     await page.keyboard.press('Enter')
     assert.ok(
       await page.evaluate(() => document.activeElement.classList.contains('is-found')),

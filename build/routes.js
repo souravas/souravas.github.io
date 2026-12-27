@@ -125,23 +125,36 @@ export const htmlRoutes = () => {
   }
 }
 
+// The hosts in a page's ol.sites, one for each tab it opens, or undefined
+// for a page without the list. /downloads keeps its sites in the browser, so
+// its list is empty here.
+function openerHosts(page, root) {
+  const file = resolve(root, pageSource(page))
+  const list = /<ol class="sites"[^>]*>([\s\S]*?)<\/ol>/.exec(readFileSync(file, 'utf8'))?.[1]
+  if (list === undefined) return
+  return [...list.matchAll(/\shref="([^"]+)"/g)].map(([, href]) => {
+    try {
+      return new URL(href.replaceAll('&amp;', '&')).host
+    } catch {
+      throw new Error(`[opener-sites] ${page}/index.html lists "${href}", which is not an address`)
+    }
+  })
+}
+
+// How many tabs each fixed launcher opens, as constants for the page finder
+// (shared/components/navigation.js). Read when the config loads.
+export const openerTabs = (root = resolve(import.meta.dirname, '..')) =>
+  Object.fromEntries(['cloud', 'invest', 'ipo'].map(page => [`__TABS__.${page}`, openerHosts(page, root).length]))
+
 // Copy the hosts from a linked page's ol.sites onto its /start link as
 // data-opens in dev and production. This lets the prompt find Invest
-// by "kite". /downloads keeps its sites in the browser.
+// by "kite".
 export const openerSites = () => {
   let root = process.cwd()
   // An empty list is still an opener. Only Downloads knows its destinations.
   const openerAttributes = page => {
-    const file = resolve(root, pageSource(page))
-    const list = /<ol class="sites"[^>]*>([\s\S]*?)<\/ol>/.exec(readFileSync(file, 'utf8'))?.[1]
-    if (list === undefined) return ''
-    const hosts = [...list.matchAll(/\shref="([^"]+)"/g)].map(([, href]) => {
-      try {
-        return new URL(href.replaceAll('&amp;', '&')).host
-      } catch {
-        throw new Error(`[opener-sites] ${page}/index.html lists "${href}", which is not an address`)
-      }
-    })
+    const hosts = openerHosts(page, root)
+    if (!hosts) return ''
     const tabs = hosts.length > 1 ? ` data-tabs="${hosts.length}"` : ''
     return ` data-opens="${[...new Set(hosts)].join(' ')}"${tabs}`
   }

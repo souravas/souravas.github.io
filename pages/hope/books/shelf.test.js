@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { renderNotebook } from '../../../shared/reader/markdown.js'
-import { categoryName, findBooks, frontMatter, renderShelf } from './shelf.js'
+import { categoryName, chapterNames, findBooks, frontMatter, renderShelf } from './shelf.js'
 
 const note = (fields, body = '# The book in brief\n\nText.\n') =>
   `---\n${Object.entries(fields)
@@ -79,7 +79,7 @@ test('a book needs a folder name fit for a URL and a route of its own', () => {
   }
 })
 
-test('the library lists every title, with category counts, chapter keywords and a recent addition rank', () => {
+test('the library lists every title, with category counts, a recent addition rank and its chapter names apart', () => {
   const books = [
     {
       ...TALK,
@@ -92,9 +92,15 @@ test('the library lists every title, with category counts, chapter keywords and 
     },
     { ...TALK, time: '3½ hours', minutes: 210, topics: 'Asking', category: 'social', slug: 'talk' },
   ]
-  const html = renderShelf(books, [books[1]])
+  const { fileName, source } = chapterNames(books)
+  const html = renderShelf(books, { recent: [books[1]], chapters: '/' + fileName })
   assert.match(html, /<option value="personal-finance">Personal Finance \(1\)<\/option>/)
-  assert.match(html, /data-minutes="120" data-topics="What &quot;counts&quot;\?"/)
+  assert.match(html, /data-minutes="120"/)
+  assert.match(fileName, /^assets\/chapters-[\da-f]{8}\.json$/)
+  assert.ok(html.includes('data-chapters="/' + fileName + '"'))
+  assert.doesNotMatch(html, /counts/)
+  assert.deepEqual(JSON.parse(source), { '/books/me-and-you/': 'What "counts"?', '/books/talk/': 'Asking' })
+  assert.notEqual(chapterNames(books.slice(1)).fileName, fileName)
   assert.match(html, /<h3><a href="\/books\/me-and-you\/">Me &amp; You<\/a><\/h3>/)
   assert.match(html, /<h3><a href="\/books\/talk\/">Talk<\/a><\/h3>/)
   assert.match(html, /Alison Wood Brooks · 2025 · 3½ hours/)

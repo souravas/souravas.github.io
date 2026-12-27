@@ -1,6 +1,8 @@
+import { normalize } from './search-text.js'
 import { readJSON, writeJSON } from './storage.js'
 
 // Keep only local paths and labels, never query strings or launcher destinations.
+// The build counts each launcher's tabs (openerTabs in build/routes.js).
 const pages = {
   start: 'Start',
   hope: 'Hope',
@@ -14,9 +16,9 @@ const pages = {
   chess: 'Chess',
   fit: 'Fit',
   pomodoro: 'Pomodoro',
-  cloud: 'Cloud · 5 tabs',
-  invest: 'Invest · 4 tabs',
-  ipo: 'IPO · 3 tabs',
+  cloud: `Cloud · ${__TABS__.cloud} tabs`,
+  invest: `Invest · ${__TABS__.invest} tabs`,
+  ipo: `IPO · ${__TABS__.ipo} tabs`,
   downloads: 'Downloads · local list',
 }
 const path = location.pathname.replace(/^\/|\/$/g, '')
@@ -104,8 +106,9 @@ export function openPages(help = false) {
   }
   field.oninput = () => {
     list.replaceChildren()
+    const query = normalize(field.value)
     for (const [route, name] of items) {
-      if (!(route + ' ' + name).toLowerCase().includes(field.value.trim().toLowerCase())) continue
+      if (!normalize(route + ' ' + name).includes(query)) continue
       const link = document.createElement('a')
       link.id = 'page-option-' + list.childElementCount
       link.setAttribute('role', 'option')

@@ -1443,9 +1443,7 @@ button {
     min-width: 36px;
     justify-content: center;
   }
-  .hero-meta,
-  .hs-label,
-  .hero-contact {
+  .hero-meta {
     font-size: 0.8125rem;
   }
 }

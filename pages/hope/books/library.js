@@ -1,13 +1,4 @@
-// Search plain words across the catalog, including chapter titles.
-export function normalize(value) {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/['’]/g, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
-}
+import { normalize } from '../../../shared/components/search-text.js'
 
 // A name like "James Clear" should not also match "James" in a foreword
 // and "clear" in a different chapter.

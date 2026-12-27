@@ -1478,8 +1478,7 @@ mark {
 
 @media print {
   .code-tools,
-  .reader-dock,
-  .contents button {
+  .reader-dock {
     display: none;
   }
 }
@@ -1514,8 +1513,7 @@ mark {
   box-shadow: 0 2px 12px #0003;
 }
 @media print {
-  .quick-highlight,
-  .study-controls {
+  .quick-highlight {
     display: none;
   }
 }
