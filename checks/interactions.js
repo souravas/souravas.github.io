@@ -208,6 +208,7 @@ export async function interactions(page) {
     '/quotes/',
     '/chess/',
     '/chess/openings/',
+    '/chess/endgames/',
     '/pomodoro/',
     '/fit/',
   ]) {

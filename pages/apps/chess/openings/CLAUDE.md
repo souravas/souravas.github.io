@@ -17,9 +17,6 @@ node pages/apps/chess/openings/tools/build.js path/to/stockfish.exe    # after a
 
 ## Page
 
-- [main.js](main.js) draws the list, one opening or the trainer from the address after `#`. [board.js](board.js) has the board, and [progress.js](progress.js) the scores and what comes next.
+- [main.js](main.js) draws the list, one opening or the trainer from the address after `#`. [progress.js](progress.js) has the scores and what comes next. The board, the layout and the rules of chess are [shared](../practice/CLAUDE.md) with the other practice pages.
 - Scores, missed moves and the chosen openings stay in `chess-openings` in the browser. Lines are stored by their IDs and missed moves by the moves before them, so renaming an ID loses its score.
 - The answers are most of the download. The prefetch link in [index.html](index.html) names their file, so the offline worker keeps it and main.js knows its address. Moves never wait for it. A wrong move does, and says so if it can't load.
-- Keep the board green and cream with flat grey and white pieces on every theme, like the Chess.com board the games are played on. Everything around it follows the theme.
-- Thumbnails use the `-s` pieces in [pieces.js](pieces.js), which draw much faster. The board must fit the window beside the coach from 58rem and above it below that.
-- [chess.js](chess.js) is the published library without its PGN code. Keep its licence comment, which the build leaves in the page's script.

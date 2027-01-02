@@ -40,7 +40,8 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 | `/courses` | [Online courses](pages/hope/courses/CLAUDE.md) |
 | `/kannada` | [Kannada lessons](pages/hope/kannada/CLAUDE.md) |
 | `/quotes` | [Quote collection](pages/hope/quotes/CLAUDE.md) |
-| `/chess`, `/chess/openings` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md), [opening practice](pages/apps/chess/openings/CLAUDE.md) |
+| `/chess` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md) |
+| `/chess/openings`, `/chess/endgames` | [Opening](pages/apps/chess/openings/CLAUDE.md) and [endgame](pages/apps/chess/endgames/CLAUDE.md) practice, with [shared parts](pages/apps/chess/practice/CLAUDE.md) |
 | `/fit` | [Workout checklist](pages/apps/fit/CLAUDE.md) |
 | `/pomodoro` | [Focus timer](pages/apps/pomodoro/CLAUDE.md) |
 | `/cloud`, `/invest`, `/ipo` | [Cloud drives](pages/launchers/cloud/CLAUDE.md), [Investments](pages/launchers/invest/CLAUDE.md), [IPO trackers](pages/launchers/ipo/CLAUDE.md) |

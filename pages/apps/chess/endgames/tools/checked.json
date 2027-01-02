@@ -1,0 +1,88 @@
+{
+  "date": "2027-01-02",
+  "tables": {
+    "q": {
+      "table": "20e289df9219a457",
+      "agree": 92113
+    },
+    "r": {
+      "table": "adf18d4b6d489154",
+      "agree": 99778
+    },
+    "qq": {
+      "table": "f3b230f999ed3fab",
+      "agree": 4399130,
+      "can take a piece": 430296
+    },
+    "rr": {
+      "table": "73f926a97b121cee",
+      "agree": 4979540,
+      "can take a piece": 516902
+    },
+    "qr": {
+      "table": "e4387e8743a3714a",
+      "agree": 4666030,
+      "can take a piece": 476940
+    },
+    "qvq": {
+      "table": "05161fd24de666f9",
+      "agree": 4476304
+    },
+    "p": {
+      "table": "ed06d888cd9b7694",
+      "agree": 331346,
+      "needs a rook": 6
+    },
+    "qp0": {
+      "table": "1201c2a0786f816a",
+      "agree": 347816
+    },
+    "qp0far": {
+      "table": "5f5150dc87c8973f",
+      "agree": 348441
+    },
+    "qp1": {
+      "table": "ce5fbcc615a61bff",
+      "agree": 346350
+    },
+    "qp1far": {
+      "table": "4e27bd0a59c65b84",
+      "agree": 347059
+    },
+    "qp2": {
+      "table": "ecd7e4ebbcee7021",
+      "agree": 346876
+    },
+    "qp2far": {
+      "table": "861c3969e24e8339",
+      "agree": 348588
+    },
+    "qp3": {
+      "table": "4b7edbb53d2d3082",
+      "agree": 347088
+    },
+    "qp3far": {
+      "table": "f7d8e22a38a9eb5c",
+      "agree": 348782
+    },
+    "decoy4": {
+      "table": "e6e7e82a3c2e8bfb",
+      "races misjudged": 20,
+      "agree": 465646
+    },
+    "decoy5": {
+      "table": "442bde16828f7d06",
+      "races misjudged": 21,
+      "agree": 465645
+    },
+    "decoy6": {
+      "table": "b12327bafb89b828",
+      "races misjudged": 22,
+      "agree": 465448
+    },
+    "decoy games": {
+      "table": null,
+      "agree": 250502
+    }
+  }
+}

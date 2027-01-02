@@ -319,36 +319,55 @@ async function overnight(page) {
   console.log('Workout history kept over a night asleep')
 }
 
+// Play a move on the chess board, seen from White's side.
+async function move(page, from, to) {
+  const board = await page.locator('.board').boundingBox()
+  for (const square of [from, to])
+    await page.mouse.click(
+      board.x + ((square.charCodeAt(0) - 96.5) * board.width) / 8,
+      board.y + ((8.5 - square[1]) * board.height) / 8,
+    )
+}
+// The move the arrow on the board shows, as two squares.
+const arrow = page =>
+  page.evaluate(() => {
+    const path = document.querySelector('.arrows path')
+    if (!path) return null
+    const points = path
+      .getAttribute('d')
+      .slice(1, -1)
+      .split('L')
+      .map(point => point.split(' ').map(Number))
+    const from = [0, 1].map(i => (points[0][i] + points[6][i]) / 2)
+    const to = [0, 1].map(i => points[3][i] - Math.sign(points[3][i] - from[i]) * 0.1)
+    return [from, to].map(([x, y]) => 'abcdefgh'[Math.floor(x)] + (8 - Math.floor(y)))
+  })
+const boardFits = async page => {
+  const panel = await page.locator('.panel').boundingBox()
+  const board = await page.locator('.board').boundingBox()
+  return board.x + board.width < panel.x && board.y + board.height <= desktop.height
+}
+
 // A wrong move is explained, taken back and remembered. Without the answers
 // file the game goes on, and the next wrong move asks for it again.
 async function openings(page) {
   await page.setViewportSize(desktop)
-  const move = async (from, to) => {
-    const board = await page.locator('.board').boundingBox()
-    for (const square of [from, to])
-      await page.mouse.click(
-        board.x + ((square.charCodeAt(0) - 96.5) * board.width) / 8,
-        board.y + ((8.5 - square[1]) * board.height) / 8,
-      )
-  }
   await page.route('**/answers-*.json', route => route.abort())
   await open(page, '/chess/')
   await page.click('.play a[href="/chess/openings/"]')
   await page.click('.opening-row[href="#/o/london"]')
   await checkAccessibility(page)
   await page.locator('.lines a[href$="/test"]').first().click()
-  await move('h2', 'h4')
+  await move(page, 'h2', 'h4')
   await page.locator('.note', { hasText: "didn't load" }).waitFor()
   await page.unroute('**/answers-*.json')
   await page.locator('.note', { hasText: 'Try another move' }).waitFor()
-  await move('h2', 'h4')
+  await move(page, 'h2', 'h4')
   await page.locator('.note', { hasText: 'h4 is a small slip' }).waitFor()
   await checkAccessibility(page)
-  const panel = await page.locator('.panel').boundingBox()
-  const board = await page.locator('.board').boundingBox()
-  assert.ok(board.x + board.width < panel.x && board.y + board.height <= desktop.height, 'The board must fit on screen')
+  assert.ok(await boardFits(page), 'The board must fit on screen')
   await page.getByRole('button', { name: 'Take it back' }).click()
-  await move('d2', 'd4')
+  await move(page, 'd2', 'd4')
   await page.locator('.coach', { hasText: '1.d4 is right' }).waitFor()
   await page.locator('.coach', { hasText: 'Black played 1...d5' }).waitFor()
   await page.click('.back-link')
@@ -359,6 +378,63 @@ async function openings(page) {
   await checkAccessibility(page)
   await page.context().close()
   console.log('Opening practice, explanations and missed moves passed')
+}
+
+// The browser solves the ending, the coach's arrows lead to mate, and a stalemate
+// is explained and comes back among the missed positions. The Philidor file may
+// fail to load, and a quiz needs no moves.
+async function endgames(page) {
+  await page.setViewportSize(desktop)
+  await open(page, '/chess/')
+  await page.click('.play a[href="/chess/endgames/"]')
+  await page.click('.opening-row[href="#/o/queen"]')
+  await checkAccessibility(page)
+  await page.locator('.lines a[href$="/learn"]').first().click()
+  const over = page.locator('.coach .result', { hasText: 'Checkmate' })
+  for (let moves = 0; !(await over.count()); moves++) {
+    assert.ok(moves < 15, 'The coach must reach mate')
+    const shown = await arrow(page)
+    if (shown) await move(page, ...shown)
+    await page.locator('.arrows path, .coach .result').first().waitFor({ state: 'attached' })
+  }
+  await checkAccessibility(page)
+  assert.ok(await boardFits(page), 'The board must fit on screen')
+  await page.evaluate(() => {
+    const miss = { op: 'queen', line: 'corner', fen: '7k/8/8/6Q1/8/8/3K4/8 w - - 0 1', n: 1, ok: 0 }
+    localStorage.setItem('chess-endgames', JSON.stringify({ lines: {}, misses: { a: miss } }))
+  })
+  await page.reload()
+  await open(page, '/chess/endgames/')
+  await page.click('a[href="#/misses"]')
+  await page.locator('.coach', { hasText: 'Win this' }).waitFor()
+  await move(page, 'g5', 'g6')
+  await page.locator('.note', { hasText: 'Stalemate' }).waitFor()
+  await checkAccessibility(page)
+  await page.getByRole('button', { name: 'Take it back' }).click()
+  await move(page, 'd2', 'e3')
+  await page.getByRole('button', { name: 'Done' }).click()
+
+  await page.route('**/philidor-*.json', route => route.abort())
+  await open(page, '/chess/endgames/#/t/philidor/row/learn')
+  await page.reload()
+  await page.locator('.note', { hasText: "didn't load" }).waitFor()
+  await page.unroute('**/philidor-*.json')
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await page.locator('.coach', { hasText: 'third row' }).waitFor()
+
+  await page.setViewportSize(phone)
+  await page.click('.back-link')
+  await page.click('.back-link')
+  await page.click('.opening-row[href="#/o/square"]')
+  await page.click('.lines a[href$="/judge/test"]')
+  for (let i = 0; i < 8; i++) {
+    await page.locator('[data-answer]').first().click()
+    if (!i) await checkAccessibility(page)
+    await page.locator('[data-do=next]').click()
+  }
+  await page.locator('.result').waitFor()
+  await page.context().close()
+  console.log('Endgame practice, stalemate, missed positions, the Philidor file and a quiz passed')
 }
 
 async function library(browser, origin) {
@@ -521,8 +597,10 @@ async function stability(browser, origin) {
     '/fit/',
     // Not next to each other, because a new fragment alone loads nothing.
     '/chess/openings/#/t/london/main/learn',
+    '/chess/endgames/#/t/square/judge/test',
     '/chess/',
     '/chess/openings/',
+    '/chess/endgames/',
   ]) {
     await open(page, path)
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -790,6 +868,7 @@ async function offline(browser, origin) {
     'start',
     'fit',
     'chess/openings',
+    'chess/endgames',
     'books',
     'hope',
     'pomodoro',
@@ -855,6 +934,8 @@ async function offline(browser, origin) {
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('catalog').dataset.chapters)).ok))
     if (scope === 'chess/openings')
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('answers').href)).ok))
+    if (scope === 'chess/endgames')
+      assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('philidor').href)).ok))
     if (scope === 'books/atomic-habits')
       assert.ok(await page.evaluate(() => document.querySelector('link[rel=stylesheet]').sheet !== null))
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -941,6 +1022,7 @@ try {
     await alarms(browser, origin)
     await stability(browser, origin)
     await openings(await session(browser, origin))
+    await endgames(await session(browser, origin))
     await library(browser, origin)
     await launchers(page)
     await savedChoices(page)

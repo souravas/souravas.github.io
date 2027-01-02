@@ -27,7 +27,7 @@
 /assets/*.woff2
   Cache-Control: public, max-age=31536000, immutable
 # The library's chapter names (chapterNames in pages/hope/books/shelf.js)
-# and the answers of /chess/openings.
+# and the data of the chess practice pages.
 /assets/*.json
   Cache-Control: public, max-age=31536000, immutable
   X-Robots-Tag: noindex

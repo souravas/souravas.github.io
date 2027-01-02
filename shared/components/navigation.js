@@ -15,6 +15,7 @@ const pages = {
   quotes: 'Quotes',
   chess: 'Chess',
   'chess/openings': 'Chess openings',
+  'chess/endgames': 'Chess endgames',
   fit: 'Fit',
   pomodoro: 'Pomodoro',
   cloud: `Cloud · ${__TABS__.cloud} tabs`,

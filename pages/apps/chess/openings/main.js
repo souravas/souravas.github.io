@@ -1,28 +1,20 @@
 import '../../../../shared/appearance/theme-dialog.js'
 import { registerOffline } from '../../../../shared/components/offline.js'
-import { Board, FILES, PIECE, color, mini, thumb } from './board.js'
-import { Chess } from './chess.js'
+import { PIECE, color, mini, thumb } from '../practice/board.js'
+import { Chess } from '../practice/chess.js'
+import * as ui from '../practice/ui.js'
+import { BLUE, RED, acts, button, esc, plural, show, tool, view } from '../practice/ui.js'
 import * as progress from './progress.js'
 import { byId, record, scoreOf } from './progress.js'
 import { OPENINGS } from './repertoire.js'
 
 registerOffline('/chess/openings')
-const view = document.getElementById('view')
 const intro = document.getElementById('intro')
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 const isMine = (op, ply) => (ply % 2 === 0) === (op.side === 'w')
 const num = (ply, san) => `${Math.floor(ply / 2) + 1}${ply % 2 ? '...' : '.'}${san}`
 const mv = (ply, san) => `<span class="move">${esc(num(ply, san))}</span>`
 const noteAt = (op, line, ply) => op.notes[line.san.slice(0, ply + 1).join(' ')] || ''
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
-const scoreText = s => (s === 1 ? '1' : s === 0.5 ? '½' : s === 0 ? '0' : '')
-const totalText = n => (n % 1 ? (n > 1 ? Math.floor(n) : '') + '½' : String(n))
-
-function show(title, html) {
-  document.title = title
-  view.innerHTML = html
-}
 
 /* ---------- Explanations of wrong moves ----------
    Most of what the page downloads, so it comes after the rest, and the
@@ -64,22 +56,11 @@ function explain(op, line, ply, m) {
 const fromUci = uci => ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
 
 /* ---------- All openings ---------- */
-function cell(op, line) {
-  const s = scoreOf(op, line)
-  const seen = record(op, line)?.seen
-  const say = s === null ? (seen ? 'walked through' : 'not started') : scoreText(s)
-  const state = s === 0 ? ' zero' : s === null && seen ? ' seen' : ''
-  return `<span class="cell${state}" title="${esc(line.name)}: ${say}">${scoreText(s)}</span>`
-}
-
-function openingRow(op) {
-  const total = op.lines.reduce((n, line) => n + (scoreOf(op, line) || 0), 0)
-  const started = op.lines.some(line => record(op, line))
-  return `<a class="opening-row" href="#/o/${op.id}">${thumb(op)}
-    <div><h3>${esc(op.name)}</h3><p class="versus">${esc(op.vs)}${progress.inDrill(op) ? ' &nbsp;<span class="in-drill">✓ in your drill</span>' : ''}</p>
-    <p class="tag">${esc(op.tag)}</p><div class="cells" aria-hidden="true">${op.lines.map(line => cell(op, line)).join('')}</div></div>
-    <div class="total">${started ? `${totalText(total)} <small>of ${op.lines.length}</small>` : `<small>${plural(op.lines.length, 'line')}</small>`}</div></a>`
-}
+const openingRow = op =>
+  ui.groupRow(progress, op, {
+    art: thumb(op),
+    note: `${esc(op.vs)}${progress.inDrill(op) ? ' &nbsp;<span class="in-drill">✓ in your drill</span>' : ''}`,
+  })
 
 function picker(key, label, options) {
   const list = options.map(
@@ -100,9 +81,14 @@ function home() {
     'Chess openings',
     `${
       next
-        ? `<section class="up-next sheet" aria-labelledby="next-line">${thumb(next.op)}
-        <div><p>${esc(next.op.name)}, you play ${color(next.op.side)}</p><h2 id="next-line">${esc(next.line.name)}</h2><p>${next.why || esc(next.line.when) + '.'}</p></div>
-        <a class="tool primary" href="#/t/${next.op.id}/${next.line.id}/${next.mode}">${started ? 'Continue' : 'Start here'}</a></section>`
+        ? ui.upNext({
+            art: thumb(next.op),
+            small: `${next.op.name}, you play ${color(next.op.side)}`,
+            name: next.line.name,
+            why: next.why || next.line.when + '.',
+            href: `#/t/${next.op.id}/${next.line.id}/${next.mode}`,
+            action: started ? 'Continue' : 'Start here',
+          })
         : ''
     }
     <nav class="drills" aria-label="Drills">
@@ -124,9 +110,7 @@ function home() {
         ])}</div></div>
         ${whites.map(openingRow).join('')}</section>
     </div>
-    <div class="legend"><span><span class="cell">1</span>clean from memory twice in a row</span><span><span class="cell">½</span>clean once</span>
-      <span><span class="cell zero">0</span>mistakes last time</span><span><span class="cell seen"></span>walked through</span>
-      ${started ? '<button class="tool" type="button" id="reset">Reset my progress</button>' : ''}</div>`,
+    ${ui.legend(started)}`,
   )
   for (const select of view.querySelectorAll('[data-pick]'))
     select.onchange = () => {
@@ -135,43 +119,22 @@ function home() {
       home()
       view.querySelector(`[data-pick=${select.dataset.pick}]`).focus()
     }
-  const reset = document.getElementById('reset')
-  if (reset)
-    reset.onclick = () => {
-      if (!confirm('Erase all scores and missed moves?')) return
-      progress.reset()
-      home()
-    }
+  ui.onReset(progress, home)
 }
 
 /* ---------- One opening ---------- */
 function opening(op) {
-  const core = op.lines.filter(line => line.core)
-  const rest = op.lines.filter(line => !line.core)
-  // Only the next line to work on gets a filled button.
-  const now = [...core, ...rest].find(line => scoreOf(op, line) !== 1)
-  const row = line => {
-    const seen = record(op, line)?.seen
-    const url = `#/t/${op.id}/${line.id}`
-    return `<li>${cell(op, line)}<div><h3>${esc(line.name)}</h3><p>${esc(line.when)}</p></div>
-      <div class="do"><a class="tool${line === now && !seen ? ' primary' : ''}" href="${url}/learn" aria-label="Walk through ${esc(line.name)}">Walk through</a>
-      <a class="tool${line === now && seen ? ' primary' : ''}" href="${url}/test" aria-label="Play ${esc(line.name)} from memory">From memory</a></div></li>`
-  }
   show(
     op.name,
     `<a class="back-link" href="#/">← All openings</a>
     <h1>${esc(op.name)}</h1><p class="about-opening">You play ${color(op.side)}, ${esc(op.vs)}. ${esc(op.tag)}</p>
     <div class="opening-columns"><section class="about sheet" aria-labelledby="plan">${mini(op.target, op.side, op.marks)}<p class="caption">${esc(op.target_note)}</p>
       <h2 class="heading" id="plan">The plan</h2><ol class="plan">${op.plan.map(step => `<li>${esc(step)}</li>`).join('')}</ol></section>
-    <section class="sheet" aria-labelledby="lines"><div class="lines-head"><h2 class="heading" id="lines">Lines</h2><span>${op.lines.length} in total</span></div>
-      <ul class="lines"><li class="group">Learn these first</li>${core.map(row).join('')}
-      ${rest.length ? `<li class="group">When they play something else</li>${rest.map(row).join('')}` : ''}</ul></section></div>`,
+    ${ui.lineList(progress, op, { title: 'Lines', heads: ['Learn these first', 'When they play something else'], test: 'From memory' })}</div>`,
   )
 }
 
 /* ---------- Playing a line ---------- */
-const BLUE = '#1f6fd0'
-const RED = '#d92f26'
 let T = null // the line being played
 function stopTrainer() {
   clearTimeout(T?.timer)
@@ -183,17 +146,11 @@ function trainer(kind, title, options) {
   loadAnswers() // tried again at the first wrong move
   T = { kind, timer: 0, ...options }
   const [back, where] = kind === 'line' ? [`#/o/${T.op.id}`, T.op.name] : ['#/', 'All openings']
-  show(
-    title,
-    `<div class="trainer"><div class="bar"><a class="back-link" href="${back}">← ${esc(where)}</a><span data-tally></span></div>
-    <div class="board-box"><div class="ranks" data-ranks aria-hidden="true"></div><div data-board></div><div class="files" data-files aria-hidden="true"></div></div>
-    <section class="panel sheet" aria-label="Coach"><header data-head></header><div class="coach" tabindex="0" role="group" aria-label="Explanation" aria-live="polite" data-coach></div>
-      <div class="tools" data-tools></div>
-      <div class="moves" tabindex="0" role="group" aria-label="Moves so far"><table><colgroup><col><col><col></colgroup><thead><tr><th><span class="hidden-text">Move</span></th><th>White</th><th>Black</th></tr></thead><tbody data-moves></tbody></table></div></section></div>`,
-  )
-  T.ui = {}
-  for (const name of ['ranks', 'files', 'board', 'head', 'coach', 'tools', 'moves', 'tally'])
-    T.ui[name] = view.querySelector(`[data-${name}]`)
+  T.ui = ui.trainer(title, {
+    back,
+    where,
+    lower: `<div class="moves" tabindex="0" role="group" aria-label="Moves so far"><table><colgroup><col><col><col></colgroup><thead><tr><th><span class="hidden-text">Move</span></th><th>White</th><th>Black</th></tr></thead><tbody data-moves></tbody></table></div>`,
+  })
   if (kind === 'misses') loadMiss()
   else start()
 }
@@ -218,13 +175,8 @@ function start(from = 0) {
   })
   while (T.ply < from) playNext()
   if (!T.board || T.side !== T.op.side) {
-    const flip = T.op.side === 'b'
-    const spans = names => (flip ? names.toReversed() : names).map(name => `<span>${name}</span>`).join('')
-    T.ui.board.innerHTML = ''
-    T.board = new Board(T.ui.board, flip, onMove)
+    T.board = ui.mountBoard(T.ui, T.op.side, onMove)
     T.side = T.op.side
-    T.ui.ranks.innerHTML = spans([8, 7, 6, 5, 4, 3, 2, 1])
-    T.ui.files.innerHTML = spans([...FILES])
   }
   advance(from ? 500 : 650)
 }
@@ -352,7 +304,7 @@ function finish() {
 
 /* ---------- Drawing it ---------- */
 function render() {
-  const { op, line, ui } = T
+  const { op, line, ui: parts } = T
   renderBoard()
   const hidden = T.kind === 'drill' && T.state !== 'done'
   const [small, big] =
@@ -361,22 +313,13 @@ function render() {
       : hidden
         ? [`Mixed drill, you play ${color(op.side)}`, 'Which opening is this?']
         : [`${op.name}, you play ${color(op.side)}`, line.name]
-  const mode = (name, label) =>
-    `<button class="tool" type="button" data-mode="${name}" aria-pressed="${T.mode === name}">${label}</button>`
-  ui.head.innerHTML = `<p>${esc(small)}</p><h1>${esc(big)}</h1>${
-    T.kind === 'line'
-      ? `<div class="switch" role="group" aria-label="Practice mode">${mode('learn', 'Walk through')}${mode('test', 'From memory')}</div>`
-      : ''
-  }`
-  ui.tally.textContent = T.kind === 'drill' && T.done ? `${T.clean} of ${T.done} clean` : ''
-  ui.coach.innerHTML = coach()
-  ui.coach.scrollTop = 0
+  parts.head.innerHTML = ui.head(small, big, T.kind === 'line' ? ui.modeSwitch(T.mode, 'From memory') : '')
+  parts.tally.textContent = T.kind === 'drill' && T.done ? `${T.clean} of ${T.done} clean` : ''
+  parts.coach.innerHTML = coach()
+  parts.coach.scrollTop = 0
   renderTools()
   renderMoves()
-  for (const button of view.querySelectorAll('[data-do]')) button.onclick = () => ACTIONS[button.dataset.do]()
-  for (const button of ui.head.querySelectorAll('[data-mode]')) button.onclick = () => setMode(button.dataset.mode)
-  const auto = ui.coach.querySelector('[data-auto]')
-  if (auto && !T.wrong?.running) auto.focus({ preventScroll: true })
+  ui.connect(parts, ACTIONS, { onMode: setMode, focus: !T.wrong?.running })
 }
 
 function setMode(mode) {
@@ -408,8 +351,6 @@ function renderBoard() {
 const revealed = () => T.mode === 'learn' || T.hint >= 2 || T.tries >= 2
 
 const LEVEL = { 1: 'is a small slip', 2: 'is a mistake', 3: 'is a blunder' }
-const button = (act, label, main = false) =>
-  `<button class="tool${main ? ' primary' : ''}" type="button" data-do="${act}"${main ? ' data-auto' : ''}>${label}</button>`
 
 function why(ply) {
   const extra = ply >= T.line.book ? ' <span class="extra">(Not in the book, added and engine-checked.)</span>' : ''
@@ -424,13 +365,13 @@ function coach() {
       ply < 0
         ? '<p class="ask">The starting position.</p>'
         : `<div class="ask">${mv(ply, line.san[ply])}<p>${isMine(op, ply) ? why(ply) : esc(noteAt(op, line, ply))}</p></div>`
-    return `${text}<div class="acts"><button class="tool primary" type="button" data-do="live">Back to the current move</button></div>`
+    return text + acts('<button class="tool primary" type="button" data-do="live">Back to the current move</button>')
   }
   if (state === 'done') return done()
   const out = []
   if (state === 'wrong') {
     const { san, level, text, pv, shown } = T.wrong
-    out.push(`<div class="note red"><h2>${esc(san)} ${LEVEL[level]}</h2><p>${esc(text)}</p></div>`)
+    out.push(ui.note('red', `${san} ${LEVEL[level]}`, text))
     if (shown) {
       const played = wrongPosition().sans.map((s, i) => {
         const ply = T.ply + 1 + i
@@ -439,7 +380,7 @@ function coach() {
       out.push(`<p class="said">${played.join(' ')}</p>`)
     }
     const more = pv.length > 1 || shown ? button('out', shown ? 'Show it again' : 'Show me on the board') : ''
-    out.push(`<div class="acts">${button('back', 'Take it back', true)}${more}</div>`)
+    out.push(acts(button('back', 'Take it back', true), more))
     return out.join('')
   }
   if (T.mode === 'test' && T.good !== null && T.good === T.ply - (state === 'opp' ? 1 : 2) && !T.tries && !T.soft)
@@ -450,10 +391,7 @@ function coach() {
     out.push(
       `<p class="said"><b>${color(op.side === 'w' ? 'b' : 'w')} played ${mv(prev, line.san[prev])}.</b> ${esc(noteAt(op, line, prev))}</p>`,
     )
-  if (T.soft)
-    out.push(
-      `<div class="note blue"><h2>${esc(T.soft.head)}</h2><p>${esc(T.soft.msg)} ${state === 'you' ? 'Try another move.' : ''}</p></div>`,
-    )
+  if (T.soft) out.push(ui.note('blue', T.soft.head, `${T.soft.msg} ${state === 'you' ? 'Try another move.' : ''}`))
   else if (T.wrong && !revealed()) out.push(`<p class="ask">Not ${esc(T.wrong.san)}. Have another go.</p>`)
   if (revealed())
     out.push(`<div class="ask"><b class="play">Play ${esc(num(T.ply, line.san[T.ply]))}</b>${why(T.ply)}</div>`)
@@ -473,7 +411,6 @@ function fixes() {
 
 function done() {
   const { op, line, kind } = T
-  const acts = (...buttons) => `<div class="acts">${buttons.join('')}</div>`
   if (kind === 'misses') {
     const last = T.i === T.queue.length - 1
     const ply = T.ply - 1
@@ -484,12 +421,7 @@ function done() {
   if (T.mode === 'learn')
     return `<div class="result"><h2>That's the whole line.</h2></div>${next}${acts(button('test', 'Play it from memory', true), button('again', 'Walk through again'))}`
   const s = scoreOf(op, line)
-  const [head, text] = T.cleanRun
-    ? s === 1
-      ? ['Clean again. Full point.', 'You know this line.']
-      : ['Clean run.', 'Do it once more for the full point.']
-    : [T.errors.length ? 'Finished, with corrections.' : 'Finished, with help.', 'Play it again without help to score.']
-  const result = `<div class="result"><span class="mark${s ? '' : ' zero'}">${scoreText(s)}</span><div><h2>${head}</h2><p class="said">${text}</p></div></div>`
+  const result = ui.result(s, ...ui.verdict(T.cleanRun, s, T.errors.length))
   const buttons =
     kind === 'drill'
       ? [button('nextdrill', 'Next game', true), button('again', 'Same one again')]
@@ -502,11 +434,9 @@ function done() {
 function renderTools() {
   const at = T.view ?? T.ply
   const off = T.state === 'wrong' || T.state === 'wait'
-  const tool = (act, label, disabled, name) =>
-    `<button class="tool" type="button" data-do="${act}"${name ? ` aria-label="${name}"` : ''}${disabled ? ' disabled' : ''}>${label}</button>`
   T.ui.tools.innerHTML = `${T.state === 'done' ? '' : tool('hint', T.hint ? 'Show the move' : 'Hint', T.state !== 'you' || revealed())}
     ${T.kind === 'line' && T.state !== 'done' ? tool('again', 'Start over') : ''}
-    <div class="step">${tool('prev', '‹', off || at <= 0, 'Look at the previous move')}${tool('next', '›', off || T.view === null, 'Look at the next move')}</div>`
+    ${ui.steps(!off && at > 0, !off && T.view !== null)}`
 }
 
 function renderMoves() {
@@ -541,7 +471,7 @@ const ACTIONS = {
   out: playOut,
   live: () => look(T.ply),
   prev: () => look((T.view ?? T.ply) - 1),
-  next: () => look((T.view ?? T.ply) + 1),
+  next: () => T.view !== null && look(T.view + 1),
   again: () => start(),
   test: () => setMode('test'),
   home: () => {
@@ -591,11 +521,5 @@ function route() {
   }
 }
 addEventListener('hashchange', route)
-addEventListener('keydown', e => {
-  if (!T || e.target.closest?.('.board, dialog, input, select')) return
-  if (e.key === 'ArrowLeft') ACTIONS.prev()
-  else if (e.key === 'ArrowRight' && T.view !== null) ACTIONS.next()
-  else return
-  e.preventDefault()
-})
+ui.arrowKeys(ACTIONS, () => T)
 route()

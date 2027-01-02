@@ -146,7 +146,7 @@ export class Board {
       classList.toggle('cursor', square === this.at)
       classList.toggle('to', !!move)
       classList.toggle('capture', !!move?.captured)
-      for (const name of ['bad', 'hint']) classList.toggle(name, !!this.classes[name]?.includes(square))
+      for (const name of ['bad', 'hint', 'zone']) classList.toggle(name, !!this.classes[name]?.includes(square))
     }
   }
 

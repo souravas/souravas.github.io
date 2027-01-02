@@ -15,9 +15,10 @@ const limits = [
   [/^(?:books\/.+|systemdesign\/.+|code\/python|kannada)\/index\.html$/, 280],
   [/^books\/index\.html$/, 16 + bookCount * 0.16],
   [/^assets\/chapters-.+\.json$/, bookCount * 0.35],
-  // Its lines with their notes, and a library for the rules of chess.
-  [/^assets\/chess\/openings-.+\.js$/, 40],
+  // The chess practice pages bring their lessons, and share the board and the rules of chess.
+  [/^assets\/chess\/.+\.js$/, 26],
   [/^assets\/answers-.+\.json$/, 56],
+  [/^assets\/philidor-.+\.json$/, 20],
   [/^quotes\/index\.html$/, 72],
   [/\.html$/, 16],
   [/\.js$/, 17],
@@ -53,7 +54,7 @@ assert.equal(launchers.size, 1, 'Launchers must share a single hashed stylesheet
 assert.ok(readFileSync('dist' + [...launchers][0]).length > 0)
 assert.equal(books.size, 1, 'Book readers must share a single hashed stylesheet')
 assert.ok(readFileSync('dist' + [...books][0]).length > 0)
-budget('All JS (gzip)', scripts, 126)
+budget('All JS (gzip)', scripts, 136)
 budget('All fonts', fonts, 340)
 budget('All images', images, 380)
 console.log('Build budgets passed (bytes)', { scripts, fonts, images })

@@ -11,7 +11,7 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { createInterface } from 'node:readline'
 import { resolve } from 'node:path'
-import { Chess } from '../chess.js'
+import { Chess } from '../../practice/chess.js'
 import { OPENINGS } from '../repertoire.js'
 import MISTAKES from './mistakes.js'
 
