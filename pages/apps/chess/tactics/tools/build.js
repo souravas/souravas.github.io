@@ -10,6 +10,7 @@ import { resolve } from 'node:path'
 import { Chess } from '../../practice/chess.js'
 import { buildAnswers } from '../../practice/tools/answers.js'
 import { analyse, epd, play, readCache as read } from '../../practice/tools/engine.js'
+import { aroundKing } from '../king.js'
 import { THEMES } from '../puzzles.js'
 
 const CACHE = resolve(import.meta.dirname, 'analysis.json')
@@ -24,7 +25,7 @@ export function check() {
   const ids = new Set()
   for (const { id: theme, look, lines: puzzles } of THEMES) {
     if (!look) problems.push(`${theme}: nothing to look for`)
-    for (const { id, rating, fen, moves, why, kind } of puzzles) {
+    for (const { id, rating, fen, moves, why, kind, threat } of puzzles) {
       const say = text => problems.push(`${theme} ${id}: ${text}`)
       if (ids.has(id)) say('used twice')
       ids.add(id)
@@ -33,7 +34,20 @@ export function check() {
       if (theme === 'mixed' && !THEMES.some(other => other.id === kind)) say(`no theme called ${kind}`)
       if (moves.length % 2) say('should end on your own move')
       const b = new Chess(fen)
+      const about = kind ?? theme
+      if ((about === 'defensiveMove') !== !!threat) say('only a defensive move has a threat')
       try {
+        const first = new Chess(play(new Chess(fen), moves[0]).after)
+        if (about === 'kingsideAttack') {
+          const { attackers, defenders } = aroundKing(first.fen(), first.turn() === 'w' ? 'b' : 'w')
+          if (attackers.length < defenders.length + 2) say(`${attackers.length} against ${defenders.length}`)
+        }
+        // What they threatened has to be possible if you did nothing.
+        if (threat)
+          play(
+            new Chess(first.fen().replace(/ ([wb]) .*/, (_, turn) => ` ${turn === 'w' ? 'b' : 'w'} - - 0 1`)),
+            threat,
+          )
         for (const [i, uci] of moves.entries()) {
           if (i % 2) positions.set(epd(b), b.fen())
           const m = play(b, uci)

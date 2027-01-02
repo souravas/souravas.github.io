@@ -417,10 +417,14 @@ export class SolvePage extends PuzzlePage {
         fen,
         last,
         legal: this.legal(),
-        classes,
+        classes: { ...this.marks(), ...classes },
         arrows: this.revealed ? [{ from, to, color: BLUE }] : [],
       })
     } else board.set({ fen, last })
+  }
+  // Squares to color while you think, by the names the board knows
+  marks() {
+    return {}
   }
   coach() {
     const { T } = this
@@ -442,7 +446,12 @@ export class SolvePage extends PuzzlePage {
     if (this.revealed) out.push(`<div class="ask"><b class="play">${capital(PIECE[piece])} to ${to}</b></div>`)
     else if (T.hint === 1) out.push(`<p class="ask">Move the marked ${PIECE[piece]}.</p>`)
     else out.push(`<p class="ask">${T.tries ? 'Have another go.' : this.prompt()}</p>`)
+    out.push(this.aside())
     return out.join('')
+  }
+  // Anything a page adds under the question
+  aside() {
+    return ''
   }
   waiting() {
     return `Watch ${color(this.T.side === 'w' ? 'b' : 'w')}'s move.`

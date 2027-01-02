@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { Chess } from '../practice/chess.js'
+import { aroundKing } from './king.js'
 import { progress } from './progress.js'
 import { THEMES } from './puzzles.js'
 import { build, check, readCache } from './tools/build.js'
@@ -36,6 +37,18 @@ test('twenty puzzles for each theme, easiest first, and every theme in the mixed
       .filter(id => id !== 'mixed')
       .sort(),
   )
+})
+
+test('who counts as an attacker and as a defender', () => {
+  const around = (fen, side) => {
+    const { attackers, defenders } = aroundKing(fen, side)
+    return [attackers.sort().join(' '), defenders.sort().join(' ')]
+  }
+  // Pawns and kings don't count, nor does a bishop that looks at nothing near.
+  assert.deepEqual(around('5rk1/5ppp/8/6N1/8/3B4/2Q2PPP/2B3K1 w - - 0 1', 'b'), ['d3 g5', 'f8'])
+  // The queen behind the bishop counts once the bishop has moved away.
+  assert.deepEqual(around('5rk1/5ppp/8/4B1N1/8/8/2Q2PPP/6K1 w - - 0 1', 'b'), ['c2 e5 g5', 'f8'])
+  assert.deepEqual(around('k7/8/8/8/8/8/5PPP/r4RK1 w - - 0 1', 'w'), ['a1', 'f1'])
 })
 
 test('puzzles come in order, then the missed ones again, until all have a full point', () => {

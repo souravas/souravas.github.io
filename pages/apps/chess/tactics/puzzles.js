@@ -1,7 +1,8 @@
 /* The puzzles of /chess/tactics, for chapters 5, 7 and 14 of "How to Win at
-Chess" (Levy Rozman). The positions are not from the book. They come from the
-Lichess puzzle database (https://database.lichess.org/#puzzles), free to reuse
-under CC0. The page reads this file as it is.
+Chess" and chapters 5 and 6 of its sequel, "Next Level" (Levy Rozman). The
+positions are not from the books. They come from the Lichess puzzle database
+(https://database.lichess.org/#puzzles), free to reuse under CC0. The page reads
+this file as it is.
 
 Each theme has a picture (`target`, with `marks` and `arrows` on it), a line for
 the list (`tag`) and what to look for (`look`). A puzzle under it has its Lichess
@@ -9,12 +10,20 @@ ID, its rating, a position, the moves and a sentence on why the solution works.
 The first move is the opponent's. Yours comes after it. Changed words need
 nothing else. After adding or changing puzzles, run tools/build.js (see CLAUDE.md).
 
-In the mixed set the last entry names the theme, shown once the puzzle is solved. */
+A defensive move is made with `defend`, which also has the move that the other side
+threatened, shown once the puzzle is solved. In the mixed set the last entry names
+the theme, shown then too. */
 export const THEMES = []
 const theme = o => THEMES.push({ marks: [], arrows: [], ...o, lines: [] })
 const puzzle = (id, rating, fen, moves, why, kind) => {
   const { lines } = THEMES.at(-1)
   lines.push({ id, name: `Puzzle ${lines.length + 1}`, rating, fen, moves: moves.split(' '), why, kind })
+}
+
+// The same for a defensive move, with what the other side threatened as its own move
+const defend = (id, rating, fen, moves, threat, why, kind) => {
+  puzzle(id, rating, fen, moves, why, kind)
+  THEMES.at(-1).lines.at(-1).threat = threat
 }
 
 // ───────────────────────── Checkmates ─────────────────────────
@@ -2312,6 +2321,632 @@ puzzle(
   'You give up the rook for a moment. Two moves later your queen takes the queen, and you are ahead.',
 )
 
+// ───────────────────────── Attack and defense ─────────────────────────
+
+theme({
+  id: 'kingsideAttack',
+  group: 'attack',
+  name: 'Attack on the king',
+  tag: 'More of your pieces near the king than it has defenders.',
+  look: 'Count the pieces that reach a square next to the king, first yours and then theirs. With at least two more, an attack usually works. Then start with the checks.',
+  target: '5rk1/5ppp/8/6N1/8/3B4/2Q2PPP/6K1 w - - 0 1',
+  marks: ['g8', 'h7'],
+  arrows: [['c2', 'h7']],
+})
+puzzle(
+  'wVO93',
+  765,
+  '6k1/4rpNp/3N2pB/p7/1p4q1/1P1P3b/P1P2Q1P/4n2K b - - 4 37',
+  'e7e2 f2f7 g8h8 f7f8',
+  "First the queen takes the pawn with check. The king has only one square. Then the queen gives check, and the king's own pieces stand in its way.",
+)
+puzzle(
+  '00gNl',
+  820,
+  '6k1/5R2/pp4p1/2p4p/7P/1P1r4/P3r1PK/5R2 b - - 0 38',
+  'd3d2 f7f8 g8h7 f1f7 h7h6 f8h8',
+  "First the rook gives check. The king runs. One more check, and then the rook gives check, and your pawn and your rook cover the king's way out.",
+)
+puzzle(
+  'UrcqI',
+  853,
+  '2r3k1/5ppp/b3p3/p3N3/P2PBP1q/B3P3/2Q3PP/1R2b1K1 w - - 1 28',
+  'c2d1 h4f2 g1h1 f2f1',
+  "First the queen gives check. The king has only one square. Then the queen gives check, and the king's own pieces stand in its way.",
+)
+puzzle(
+  'Iab9D',
+  898,
+  'r4rk1/pp2p1bp/1qp3p1/3bp3/4N3/3P4/PPP2PPP/R1BQR1K1 w - - 3 15',
+  'e4c3 b6f2 g1h1 f2g2',
+  'First the queen takes the pawn with check. The king has only one square. Then the queen lands right next to the king, and your bishop protects it.',
+)
+puzzle(
+  'jeuFS',
+  926,
+  'rn2r2k/p4ppB/2pbq3/6N1/3P2b1/3Qn3/PPP3PP/R2N1RK1 b - - 1 16',
+  'e6d5 g5f7 d5f7 f1f7',
+  'First the knight takes the pawn with check. The queen has to take it. After that your rook takes the queen.',
+)
+puzzle(
+  'fXai3',
+  945,
+  '5rk1/1QRn2p1/p2pp1Bp/P2p4/3P2nq/4P3/1P3PPP/R5K1 w - - 3 24',
+  'h2h3 h4f2 g1h1 f2f1 a1f1 f8f1',
+  "First the queen takes the pawn with check. The king has only one square. One more check, and then the rook gives check, and your knight covers the king's way out.",
+)
+puzzle(
+  'z6Ibe',
+  965,
+  '6k1/5p1p/p2p2p1/1p1P4/3QnP2/2N1n2P/PPr3P1/R3q1K1 w - - 2 32',
+  'a1e1 c2g2 g1h1 e4f2',
+  "First the rook takes the pawn with check. The king has only one square. Then the knight gives check, and your knight and your rook cover the king's way out.",
+)
+puzzle(
+  'vwXs4',
+  978,
+  '8/4Rk2/p5r1/1p5p/7B/1Pn3PP/P1q2PK1/4R3 b - - 3 41',
+  'f7f8 e7e8 f8g7 e1e7 g7h6 e8h8',
+  "First the rook gives check. The king runs. One more check, and then the rook gives check, and your bishop and your rook cover the king's way out.",
+)
+puzzle(
+  '9sRY3',
+  1050,
+  '8/4Rpk1/Bp6/8/5np1/2N5/PP3b1K/8 w - - 0 34',
+  'a6c4 g4g3 h2h1 g3g2 h1h2 g2g1q',
+  'First the pawn gives check. The king has only one square. One more check, and then the new queen lands right next to the king, and your bishop protects it, while your knight covers the way out.',
+)
+puzzle(
+  'n5rrU',
+  1096,
+  '8/8/4k3/p6p/2P3rK/3p4/P2Qb3/8 w - - 14 52',
+  'h4h3 e2f1 h3h2 g4g2 d2g2 f1g2',
+  'First the bishop gives check. The king runs. After that your bishop takes the queen.',
+)
+puzzle(
+  'FDvoq',
+  1124,
+  'r3B3/1b2p1k1/p2p2p1/2p3Np/5PnP/2Q5/PPP1K3/q7 b - - 1 31',
+  'g7g8 e8f7 g8f8 c3h8',
+  "First the bishop gives check. The king has only one square. Then the queen gives check, and your knight covers the king's way out.",
+)
+puzzle(
+  'mTclJ',
+  1156,
+  '8/3k1Qp1/4p3/pN1p4/r7/4q2P/6PK/8 b - - 0 36',
+  'd7d8 f7c7 d8e8 b5d6 e8f8 c7f7',
+  'First the queen gives check. The king has only one square. One more check, and then the queen lands right next to the king, and your knight protects it.',
+)
+puzzle(
+  'kTW1z',
+  1177,
+  '8/8/5kp1/7p/3n1B1P/3Q1bP1/P3rK2/8 w - - 2 43',
+  'f2f1 f3g2 f1g1 d4f3 d3f3 g2f3',
+  'First the bishop gives check. The king has only one square. After that your bishop takes the queen.',
+)
+puzzle(
+  'dlR74',
+  1224,
+  '2q1r1k1/ppp2pp1/2n3Q1/7p/3Pr3/1BP4P/PP4P1/4RRK1 b - - 0 27',
+  'e4e1 g6f7 g8h8 f7h5',
+  "First the queen takes the pawn with check. The king runs. Then the queen gives check, and your bishop covers the king's way out.",
+)
+puzzle(
+  '8vnx6',
+  1246,
+  '3r1r1k/bB4p1/7p/p3n3/4Q3/P7/1P4PP/R1B2K2 w - - 2 23',
+  'f1e2 f8f2 e2e1 e5d3 e4d3 d8d3',
+  'First the rook gives check. The king has only one square. After that your rook takes the queen.',
+)
+puzzle(
+  'Bs9vX',
+  1271,
+  'r5nr/ppNk1ppp/3p4/2b1p3/2B1P2q/P1PP1P1b/1P3P1P/R1BQR1K1 w - - 1 13',
+  'c7a8 h4f2 g1h1 h3g2',
+  'First the queen takes the pawn with check. The king has only one square. Then the bishop lands right next to the king, and your queen protects it.',
+)
+puzzle(
+  'BRzls',
+  1328,
+  '5r2/ppp1k3/2n5/2b1p1P1/4P1n1/2PP4/PP3PP1/R1B2RK1 w - - 1 23',
+  'b2b4 c5f2 f1f2 f8f2',
+  'First the bishop takes the pawn with check. The rook takes it. After that your rook takes the rook.',
+)
+puzzle(
+  '9PWGI',
+  1356,
+  '8/6R1/1r3p1k/4p3/3p4/2rP2RP/6PK/1q6 b - - 5 48',
+  'c3d3 g3g6 h6h5 g2g4 h5h4 g6h6',
+  "First the rook gives check. The king has only one square. One more check, and then the rook gives check, and your king, your pawn and your rook cover the king's way out.",
+)
+puzzle(
+  '5tmpT',
+  1373,
+  '3k4/4RK2/8/2B2P2/8/8/8/4q3 b - - 14 71',
+  'e1c3 c5b6 d8c8 e7c7 c3c7 b6c7',
+  'First the bishop gives check. The king runs. After that your bishop takes the queen.',
+)
+puzzle(
+  '0uXIy',
+  1412,
+  '1k1r4/8/pB2p3/4Pp2/2p2b1q/1P3Q2/P6r/1K4R1 b - - 0 40',
+  'd8d3 g1g8 h4d8 g8d8 d3d8 b6d8',
+  'First the rook gives check. The queen steps in between. After that your bishop takes the rook.',
+)
+
+theme({
+  id: 'defensiveMove',
+  group: 'attack',
+  name: 'Defensive move',
+  tag: 'Find out what they threaten, then the move that stops it.',
+  look: 'What would they play if it were their turn again? Look at their checks and captures. Then find the move that stops it, best of all one that attacks something too.',
+  target: '6k1/5ppp/2b5/8/6q1/8/5PPP/3Q2K1 w - - 0 1',
+  marks: ['g2'],
+  arrows: [['g4', 'g2']],
+})
+defend(
+  'wOrWt',
+  1059,
+  '8/2B2k2/6pp/1P2K3/r5P1/7P/8/8 b - - 1 48',
+  'a4a7 b5b6 a7a5 e5d6 a5b5 d6c6',
+  'a7c7',
+  "Black's rook threatened to take your bishop. Your pawn guards it.",
+)
+defend(
+  'Lpvas',
+  1074,
+  '2r3k1/3q1pp1/1B5p/R3P3/1p6/3b1NP1/PP1Q1K1P/8 w - - 4 37',
+  'b6d4 c8c2 d2c2 d3c2 a5a8 g8h7',
+  'd2d3',
+  "White's queen threatened to take your bishop. Your rook attacks the queen first, and the bishop guards the rook.",
+)
+defend(
+  'NMuHp',
+  1088,
+  '5rk1/3B2p1/3p3p/2pPqp2/P1P5/7P/3Q1PP1/6K1 b - - 1 35',
+  'f8f7 d7e6 e5a1 g1h2',
+  'f7d7',
+  "Black's rook threatened to take your bishop. Your bishop steps to the one square where a pawn guards it.",
+)
+defend(
+  'HB5cD',
+  1123,
+  '8/6pk/3Qp2q/2p4P/p3PR2/6P1/6K1/2r5 b - - 0 34',
+  'h6h5 f4h4 c1c2 g2h3',
+  'h5h1',
+  'Black threatened mate, starting with a queen check in the corner. Your rook steps in between and attacks her.',
+)
+defend(
+  'p9w3F',
+  1160,
+  '2k4r/pp2bppp/4n2n/4P3/8/2N1BP1B/PP3P1P/R2K4 w - - 5 17',
+  'c3d5 h8d8 a1c1 c8b8 d1e2 d8d5',
+  'd5e7',
+  "White's knight threatened to take your bishop. Your rook attacks the knight, and it has no time to take.",
+)
+defend(
+  'iGrpi',
+  1164,
+  '8/8/8/8/R4pk1/7p/5n1K/8 w - - 0 68',
+  'h2g1 g4g3 a4a3 f4f3',
+  'g1f2',
+  "White's king threatened to take your knight. Your king comes to guard it.",
+)
+defend(
+  'TBVTg',
+  1176,
+  '8/8/8/5p2/4kPp1/R5P1/4r3/6K1 w - - 6 51',
+  'g1f1 e2e3 a3a4 e4f3',
+  'f1e2',
+  "White's king threatened to take your rook. Your rook steps next to your king, which guards it there.",
+)
+defend(
+  'oyJS0',
+  1196,
+  'r1bqkbnr/ppp3pp/3p4/4pn2/6B1/2NP4/PPP2PPP/R1BQK1NR w KQkq - 0 7',
+  'd1f3 f5d4 g4h5 g7g6',
+  'g4f5',
+  "White's bishop threatened to take your knight. Your knight moves away and attacks the queen, so you lose no time.",
+)
+defend(
+  '4rUcG',
+  1199,
+  '3n1rk1/p1BP1ppp/1p6/2bR4/8/P1P2P1P/2r3P1/4R2K b - - 0 32',
+  'c5f2 e1e8 c2c1 h1h2',
+  'f2e1',
+  "Black's bishop threatened to take your rook. Your rook moves away and pins theirs to its king.",
+)
+defend(
+  '175Jv',
+  1241,
+  '8/pp2Q1nk/2p4p/3q1pp1/3P4/6P1/PP1B1P1P/6K1 b - - 3 28',
+  'd5d4 d2c3 d4d1 g1g2',
+  'd4d2',
+  "Black's queen threatened to take your bishop. Your bishop moves away and attacks the knight beside their king, together with your queen.",
+)
+defend(
+  's5TlT',
+  1243,
+  '2r5/3RP3/5kp1/5p1p/5P2/2p5/6PP/3K4 b - - 0 37',
+  'f6e6 d7d8 c3c2 d1c1 e6e7 d8c8',
+  'e6d7',
+  "Black's king threatened to take your rook. Your rook moves away and attacks theirs.",
+)
+defend(
+  'CBHPv',
+  1256,
+  '3r1rk1/1pq3bp/2np2p1/p1p1pn2/P1N2P2/2PP2PP/1P2Q1B1/R1B2RK1 w - - 0 16',
+  'g3g4 f5g3 g2d5 g8h8 e2g2 g3f1',
+  'g4f5',
+  "White's pawn threatened to take your knight. Your knight moves away and attacks a rook.",
+)
+defend(
+  'ay5Ir',
+  1297,
+  'r3r1k1/pppq1pbp/3p1pp1/2nP4/P3P3/2NB1Q1P/1PP2PP1/2KR3R b - - 0 13',
+  'c5a4 d3b5 a4c3 b5d7 g7h6 d1d2',
+  'a4c3',
+  "Black's knight threatened to take your knight. Your bishop attacks the queen, and she is worth more than your knight.",
+)
+defend(
+  'IU1Ub',
+  1303,
+  '3r2k1/5pp1/7p/1Q6/PR6/4P2P/r1q2PP1/5RK1 w - - 5 29',
+  'b5b6 d8d1 b6b8 g8h7 g1h2 d1f1',
+  'b6d8',
+  "White's queen threatened to take your rook. Your rook moves away and attacks theirs.",
+)
+defend(
+  'qxUFA',
+  1312,
+  'r1b1kb1r/p1pp1p2/2p4p/6p1/4q3/6B1/PPP1BPPP/R2QK2R b KQkq - 1 11',
+  'e4g2 e2f3 f8b4 c2c3',
+  'g2h1',
+  "Black's queen threatened to take your rook. Your bishop guards the rook and attacks the queen at the same time.",
+)
+defend(
+  '6h0a7',
+  1347,
+  '2kr3r/ppp2pp1/3b4/4p1Pp/3pP3/3PN2q/PPQ1KP2/2R2B2 b - - 2 20',
+  'h3h4 e3f5 h4g4 f2f3 g4f5 e4f5',
+  'd4e3',
+  "Black's pawn threatened to take your knight. Your knight moves away and attacks the queen.",
+)
+defend(
+  'H66Au',
+  1364,
+  'r1bqk1nr/pp2bppp/3p4/2p1Q3/4P3/4B3/PPP2PPP/RN2KB1R w KQkq - 0 8',
+  'e5g7 e7f6 f1b5 c8d7',
+  'g7h8',
+  "White's queen threatened to take your rook. Your bishop attacks the queen and guards the rook behind her.",
+)
+defend(
+  'ZEOJ2',
+  1391,
+  '8/5RPk/8/6K1/8/6p1/8/7r b - - 0 54',
+  'h7g8 g5g6 h1h6 g6h6 g8f7 h6h7',
+  'g8f7',
+  "Black's king threatened to take your rook. Your king comes to guard it.",
+)
+defend(
+  '3cXhq',
+  1392,
+  'r1bqk2r/pp2ppbp/3p1np1/2pP4/4PB2/2N1Q3/PPP2PPP/R3KB1R w KQkq - 4 9',
+  'f4h6 f6g4 f1b5 c8d7 b5d7 d8d7',
+  'h6g7',
+  "White's bishop threatened to take your bishop. Your knight attacks that bishop, so taking yours only trades them.",
+)
+defend(
+  'bpAph',
+  1413,
+  '4r1k1/pbp2p1p/1p1p1Pp1/3P4/2P1r1qN/1P6/P2Q2NP/5RK1 b - - 3 25',
+  'e4e2 d2h6 g4d4 g1h1 d4f6 f1f6',
+  'e2d2',
+  "Black's rook threatened to take your queen. Your queen moves away to the square next to the king, and now you threaten mate yourself.",
+)
+
+theme({
+  id: 'quietMove',
+  group: 'attack',
+  name: 'Quiet move',
+  tag: 'No check and no capture, and still the strongest move.',
+  look: "No check or capture works? Look for a move that prepares one. Can another piece join in, line up with the target, or take away the king's last square?",
+  target: '5rk1/5p1p/5Pp1/8/8/8/3Q1PPP/6K1 w - - 0 1',
+  marks: ['g7'],
+  arrows: [['d2', 'h6']],
+})
+puzzle(
+  'zLVSH',
+  969,
+  'r3k2r/ppp1nppp/8/3pR3/3P1P2/2P5/PP3PPP/R5K1 b kq - 3 15',
+  'c7c6 a1e1 e8c8 e5e7',
+  "No check and no capture, but your second rook lines up behind the first, and Black can't save the knight.",
+)
+puzzle(
+  'e1PUp',
+  989,
+  '5rk1/ppp2ppp/2n5/4p3/PP6/2P4P/Q2P2PK/RNq5 b - - 1 17',
+  'c6e7 b1a3 c1a1 a2a1',
+  'No check and no capture, but your knight opens the line from your rook to the queen, and she has no way out.',
+)
+puzzle(
+  '5r0T9',
+  1070,
+  '4r1k1/p7/b3P2p/3P1Rp1/1P2p3/4P3/2p3PP/2B3K1 w - - 1 37',
+  'f5e5 e8f8 h2h3 f8f1 g1h2 f1c1',
+  'No check and no capture, but your rook threatens mate. White has to stop it, and that costs the bishop.',
+)
+puzzle(
+  '3Urs5',
+  1093,
+  '1k1r3r/Rpp2ppp/5n2/4p3/2P5/1PP1BP2/5P1P/5RK1 b - - 2 18',
+  'd8d3 f1a1 b8c8 a7a8 c8d7 a8h8',
+  'No check and no capture, but your rook threatens mate. Black has to stop it, and that costs the rook.',
+)
+puzzle(
+  'bY2FQ',
+  1115,
+  '1k4r1/1pp3pp/8/5R2/1r6/R7/6PP/6K1 b - - 2 26',
+  'b4d4 f5a5 c7c6 a5a8 b8c7 a8g8',
+  'No check and no capture, but your rook threatens mate. Black has to stop it, and that costs the rook.',
+)
+puzzle(
+  '9NS1h',
+  1122,
+  '1R6/5ppk/2p1b2p/8/3Pq3/2P1P1P1/P4P1P/2R2BK1 w - - 7 26',
+  'a2a4 e6d5 f1d3 e4d3',
+  'No check and no capture, but your bishop threatens mate. White has to stop it, and that costs the bishop.',
+)
+puzzle(
+  'ZjDHp',
+  1130,
+  '2r2rk1/5p2/1q2p1bQ/3p4/3P1B2/2p1P2P/5PP1/R5K1 b - - 0 31',
+  'b6d8 f4e5 f7f6 h6g6',
+  'No check and no capture, but your bishop threatens mate. Black has to stop it, and that costs the bishop.',
+)
+puzzle(
+  'okEkk',
+  1137,
+  '7r/8/3Q2qk/3p4/2pPp3/4P3/PP4P1/1R4K1 w - - 4 45',
+  'd6d5 h8g8 d5g8 g6g8',
+  'No check and no capture, but your rook threatens mate. White has to stop it, and that costs the queen.',
+)
+puzzle(
+  'iX4Ud',
+  1187,
+  'r4r2/1np2kp1/3p1pR1/3P4/Pp2P2q/1N3p2/1P3P2/R2B1QK1 w - - 2 31',
+  'g6g3 f8h8 f1h3 h4h3 g3h3 h8h3',
+  'No check and no capture, but your rook threatens mate. White has to stop it, and that costs the rook.',
+)
+puzzle(
+  'Ynk0Y',
+  1200,
+  'r1b2rk1/pp3p2/1n3PpB/4n3/3p3R/3B4/PPP3PP/R6K b - - 4 23',
+  'f8e8 h6g7 g6g5 h4h8',
+  "No check and no capture, but your bishop prepares a mate that Black can't stop. The rook lands right next to the king, and your bishop protects it, while your pawn covers the way out.",
+)
+puzzle(
+  'OOU8p',
+  1224,
+  '8/2R5/4p3/1P2Pn2/8/1kP4P/p7/1K6 w - - 0 42',
+  'b1a1 f5e3 c3c4 e3c2',
+  "No check and no capture, but your knight prepares a mate that White can't stop. The knight gives check, and your king and your pawn cover the king's way out.",
+)
+puzzle(
+  'zZBLy',
+  1229,
+  '8/5p1k/7p/3b1p1K/5P1P/5PR1/8/8 w - - 9 57',
+  'g3h3 f7f6 h3g3 d5f7 g3g6 f7g6',
+  "No check and no capture, but your pawn takes away the king's last free squares. Then the bishop mates.",
+)
+puzzle(
+  'YpmmA',
+  1263,
+  'r7/p2k1pp1/2p1p1p1/3p4/PPBPn2q/2P1P3/2Q2PPK/R4R2 w - - 1 23',
+  'h2g1 a8h8 f2f3 h4h2',
+  "No check and no capture, but your rook prepares a mate that White can't stop. The queen lands right next to the king, and your rook protects it, while your knight covers the way out.",
+)
+puzzle(
+  'IyZ3v',
+  1293,
+  'r1b5/1pp2Rk1/p2p2p1/3P2N1/2P3p1/7P/PP6/2K5 b - - 3 28',
+  'g7h6 h3h4 g4g3 f7h7',
+  "No check and no capture, but your pawn prepares a mate that Black can't stop. The rook lands right next to the king, and your knight protects it, while your pawn covers the way out.",
+)
+puzzle(
+  '6kCrB',
+  1307,
+  'r1bq1rk1/1ppn1pp1/p2bpn2/4N3/3P1P1Q/2P2R2/PP4PP/RNB3K1 b - - 5 13',
+  'd6e7 f3h3 f6h5 h4h5',
+  'No check and no capture, but your rook threatens mate. Black has to stop it, and that costs the knight.',
+)
+puzzle(
+  'Ujn7h',
+  1341,
+  '6k1/p5P1/1p1p2K1/2p1p3/4p1R1/3r4/P7/8 b - - 1 38',
+  'e4e3 g4h4 e3e2 h4h8',
+  "No check and no capture, but your rook prepares a mate that Black can't stop. The rook lands right next to the king, and your pawn protects it, while your king covers the way out.",
+)
+puzzle(
+  'MVDnF',
+  1344,
+  '5k2/5P2/5K2/5P2/2N5/8/8/1r6 b - - 2 85',
+  'b1g1 c4e5 g1a1 e5d7',
+  "No check and no capture, but your knight prepares a mate that Black can't stop. The knight gives check, and your king and your pawn cover the king's way out.",
+)
+puzzle(
+  'TpxQU',
+  1381,
+  'r7/2p3p1/p5Np/2P2R2/1P2p3/P5kP/6P1/7K w - - 9 40',
+  'f5e5 a8d8 e5e4 d8d1 e4e1 d1e1',
+  'No check and no capture, but your rook prepares the attack, and only then come the checks that mate.',
+)
+puzzle(
+  'nrN1h',
+  1391,
+  'r2qk2r/pb1np1b1/1pp2nQ1/3p3p/2PP1B1P/4PN2/PP1N1PP1/R3K2R b KQkq - 0 11',
+  'e8f8 f3g5 d8e8 g5e6 f8g8 g6g7',
+  'No check and no capture, but your knight prepares the attack, and only then come the checks that mate.',
+)
+puzzle(
+  'FAIQk',
+  1414,
+  '8/8/5N1P/8/n7/k7/p7/K7 w - - 1 52',
+  'h6h7 a4c5 h7h8q c5b3',
+  "No check and no capture, but your knight prepares a mate that White can't stop. The knight gives check, and your king and your pawn cover the king's way out.",
+)
+
+theme({
+  id: 'trappedPiece',
+  group: 'attack',
+  name: 'Trapped piece',
+  tag: 'It is under attack and has no safe square left.',
+  look: 'Which of their pieces has the fewest squares to go to? Attack it with something cheaper, or take away its last way out.',
+  target: '6k1/5ppp/p7/1pp5/3p4/1B6/PPP2PPP/6K1 b - - 0 1',
+  marks: ['b3'],
+  arrows: [['c5', 'c4']],
+})
+puzzle(
+  'OOqxd',
+  917,
+  '2kR2nr/p4ppp/1bp5/4B3/1P6/5P2/P4P1P/RN4K1 b - - 0 18',
+  'c8d8 e5g7 g8e7 g7h8',
+  'Your bishop attacks the rook, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'LMFwt',
+  970,
+  'r1b1k1nr/pppp1ppp/8/4nP2/1b3B2/2N3P1/PPP1N2P/R3KB1R b KQkq - 4 11',
+  'e5f3 e1f2 b4c5 f2f3',
+  'Your king attacks the knight, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'y5IJO',
+  978,
+  '8/7k/6pp/8/3b4/4N1PP/7K/8 w - - 2 52',
+  'e3g4 h6h5 g4f6 d4f6',
+  'Your pawn attacks the knight, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  '2QUwp',
+  992,
+  '8/4kp2/4pRp1/1p2P3/p1pP4/P1P3n1/1P2K3/8 w - - 8 49',
+  'e2f3 g3h5 f3g4 h5f6',
+  'Your knight attacks the rook, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'pVH5O',
+  1035,
+  'rnbqkb1r/ppp1p1pp/8/3p1p2/3Pn3/6P1/PPPNPPBP/R1BQK1NR w KQkq - 0 5',
+  'b2b3 e4c3 c1b2 c3d1',
+  'Your knight attacks the queen, and she has no safe square to go to. You take her next.',
+)
+puzzle(
+  'JY6eq',
+  1052,
+  'r6k/pp2b2p/3p2qr/3Qp3/P3Pp2/1P3PpP/6P1/2R2RNK b - - 3 31',
+  'e7d8 d5b7 g6e8 b7a8',
+  'Your queen attacks the rook, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'LH6m5',
+  1097,
+  'rn2kb1r/ppq1pppp/5n2/3p1b2/3P4/5NP1/PP1NPP1P/R1BQKB1R w KQkq - 1 7',
+  'f1g2 f5c2 e1g1 c2d1',
+  'Your bishop attacks the queen, and she has no safe square to go to. You take her next.',
+)
+puzzle(
+  'M98Td',
+  1099,
+  '3r4/p2P1k2/1p5q/5p2/P1PR4/3RP1PP/1P3P2/6K1 b - - 0 35',
+  'h6h3 d4h4 h3g4 h4g4',
+  'Your rook attacks the queen, and she has no safe square to go to. You take her next.',
+)
+puzzle(
+  'twe90',
+  1126,
+  '8/8/8/2k5/2P5/P7/BPK4r/8 w - - 3 48',
+  'c2d3 h2b2 a2b1 b2b1',
+  'Your rook attacks the bishop, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'xzUUR',
+  1178,
+  '2k1r3/pNp3P1/2P3K1/8/PP6/8/7b/8 b - - 1 49',
+  'h2e5 g6f7 e8e7 f7e7',
+  'Your king attacks the rook, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  '4h0GS',
+  1180,
+  'r1b3kq/1p6/p5p1/3pppN1/3n1Q2/2NB1P2/PP3KP1/R7 w - - 0 24',
+  'f4g3 f5f4 g3h3 c8h3',
+  'Your pawn attacks the queen, and she has no safe square to go to. You take her next.',
+)
+puzzle(
+  'YZ6bR',
+  1205,
+  '8/6k1/7p/8/5K2/8/5p1r/5R2 b - - 1 49',
+  'h6h5 f4g3 h5h4 g3h2',
+  'Your king attacks the rook, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'qVzJ3',
+  1218,
+  '2r1k2r/1b4pp/p2pN1q1/R1pPpp2/1Q6/1P1P3P/1P3PP1/5RK1 w k c6 0 21',
+  'd5c6 b7c6 e6f4 e5f4',
+  'Your bishop takes away the last way out. The knight is attacked and has nowhere to go.',
+)
+puzzle(
+  'qzkvO',
+  1273,
+  'rnb1k1nr/1ppp1ppp/p3p3/8/2B1q3/P1P5/1P1P1QPP/RNB1K1NR w KQkq - 0 7',
+  'c4e2 e4c2 d2d4 c2c1',
+  'Your queen attacks the bishop, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'vaNky',
+  1276,
+  '1b6/pR4p1/4K1k1/P4p1p/1P3P1P/3r2P1/8/8 b - - 3 48',
+  'd3d6 e6e7 d6d3 b7b8',
+  'Your king takes away the last way out. The bishop is attacked and has nowhere to go.',
+)
+puzzle(
+  'j7KLS',
+  1328,
+  '8/5k2/p2p3p/1p3pb1/1P1Pp3/P3P1P1/3KN2P/8 b - - 1 40',
+  'f7f6 h2h4 f6g6 h4g5',
+  'Your pawn attacks the bishop, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'Khe7l',
+  1351,
+  'r3kb1r/4pppp/5n2/3p4/1n1P1B2/Ppp1P3/1P1NRPPP/RB4K1 w kq - 0 17',
+  'b2c3 b3b2 a1a2 b4a2',
+  'Your pawn attacks the rook, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  '9EUc8',
+  1358,
+  '8/7B/3p1kp1/1p1P4/2bK1P1P/1p6/1P6/8 w - - 1 43',
+  'd4e4 f6g7 h7g8 g7g8',
+  'Your king attacks the bishop, and it has no safe square to go to. You take it next.',
+)
+puzzle(
+  'XX36I',
+  1395,
+  '2kr2nr/pp3pp1/2pp1qbp/4p3/2BbP1PP/2NP1P1R/PPPB4/R2QK3 b Q - 0 14',
+  'h6h5 d2g5 h5g4 g5f6',
+  'Your bishop attacks the queen, and she has no safe square to go to. You take her next.',
+)
+puzzle(
+  'VktQa',
+  1401,
+  '8/5p2/4P1p1/3k1PPn/6K1/1p6/8/B7 b - - 0 44',
+  'f7e6 f5g6 h5g7 a1g7',
+  'Your pawn takes away the last way out. The knight is attacked and has nowhere to go.',
+)
+
 // ───────────────────────── Mixed ─────────────────────────
 
 theme({
@@ -2429,12 +3064,28 @@ puzzle(
   'capturingDefender',
 )
 puzzle(
+  'KMdOv',
+  860,
+  '2kr1b1r/8/1pp1P1R1/3p2N1/4P1p1/2Nb4/PP4P1/R1B3K1 w - - 0 20',
+  'g5f7 f8c5 c1e3 c5e3',
+  "First the bishop gives check. The bishop steps in between. Then the bishop gives check, and your bishop and your rook cover the king's way out.",
+  'kingsideAttack',
+)
+puzzle(
   'gXZHx',
   895,
   'r2qk2r/pp3ppp/4pn2/2b2b2/3P4/1PPn1PP1/4N1BP/RNBQ1R1K w kq - 1 14',
   'd4c5 d3f2 f1f2 d8d1',
   'The rook was guarding the queen. Your knight gives itself up to pull it away, and then you take the queen.',
   'deflection',
+)
+puzzle(
+  'NrJ43',
+  935,
+  '7k/q6n/5pp1/2p1p2p/1p2P2P/1P2PR2/rNP3P1/1Q4K1 w - - 5 40',
+  'g1h2 a2a1 b1d1 a1d1',
+  'Your rook attacks the queen, and she has no safe square to go to. You take her next.',
+  'trappedPiece',
 )
 puzzle(
   '4NZQt',
@@ -2491,6 +3142,15 @@ puzzle(
   'e5f6 a5a1 c3b1 b4a2',
   'First the queen gives check. The knight steps in between. Then the knight jumps in with check, and the king is boxed in by its own pieces.',
   'smotheredMate',
+)
+defend(
+  'fbIdb',
+  1073,
+  '6k1/p2pn3/1pnNp1q1/4R3/1P1P4/P4r2/3Q2PP/6K1 b - - 1 26',
+  'f3a3 e5g5 g8h7 g5g6 a3a1 g1f2',
+  'c6e5',
+  "Black's knight threatened to take your rook. Your rook moves away and pins the queen to her king.",
+  'defensiveMove',
 )
 puzzle(
   'bC8bn',
@@ -2549,6 +3209,30 @@ puzzle(
   'capturingDefender',
 )
 puzzle(
+  'BitCk',
+  1130,
+  '4kb1r/p2b1ppp/4p3/8/2p1q3/6P1/PP2PP1P/R1BQ1RK1 w k - 0 13',
+  'c1e3 d7c6 f2f3 e4e3',
+  'No check and no capture, but your bishop threatens mate. White has to stop it, and that costs the bishop.',
+  'quietMove',
+)
+puzzle(
+  'vd86c',
+  1144,
+  'r3k1nr/1p3pp1/pq2p2p/3pP3/6Q1/1N5P/PP3PP1/R4RK1 b kq - 2 17',
+  'b6d8 g4g7 d8g5 g7h8',
+  'Your queen attacks the rook, and it has no safe square to go to. You take it next.',
+  'trappedPiece',
+)
+puzzle(
+  'iLPHc',
+  1154,
+  '8/p3pRk1/6p1/6b1/8/2P5/PP2q3/1K3R2 b - - 1 29',
+  'g7g8 f7f8 g8h7 f1f7 h7h6 f8h8',
+  "First the rook gives check. The king runs. One more check, and then the rook gives check, and your rook covers the king's way out.",
+  'kingsideAttack',
+)
+puzzle(
   'eBUiM',
   1167,
   '3r2k1/5p2/p2P1qpb/7p/1P6/P2Q3P/5PP1/4R1K1 b - - 0 40',
@@ -2563,6 +3247,23 @@ puzzle(
   'a6f6 g3h2 g1h2 g2g1q',
   'Your bishop gives itself up to pull the king into the open. The new queen lands right next to the king, and your rook protects it.',
   'attraction',
+)
+defend(
+  'TirkI',
+  1259,
+  '1r6/6k1/5p2/1P3p1p/1KP3pP/8/7R/8 b - - 1 45',
+  'g4g3 h2g2 f5f4 c4c5',
+  'g3h2',
+  "Black's pawn threatened to take your rook. Your rook steps in front of the pawn and stops it.",
+  'defensiveMove',
+)
+puzzle(
+  'rFfkr',
+  1264,
+  'r6r/2R1kp1p/p3ppb1/3p4/3P2P1/4P2P/P7/5RK1 b - - 2 23',
+  'e7d6 f1c1 g6c2 c1c2 a6a5 c2c6',
+  'No check and no capture, but your second rook shuts the king in. Then the rooks mate together.',
+  'quietMove',
 )
 puzzle(
   '61rmg',
@@ -2597,6 +3298,14 @@ puzzle(
   'capturingDefender',
 )
 puzzle(
+  'HNauN',
+  1378,
+  '8/1p1k1p1r/1P3Rp1/5p2/1KP2P2/1P6/7P/8 w - - 1 43',
+  'b4b5 d7e7 f6c6 b7c6',
+  'Your king attacks the rook, and it has no safe square to go to. You take it next.',
+  'trappedPiece',
+)
+puzzle(
   'sraBO',
   1381,
   '2r1k2r/1R3pp1/B3p1p1/2bp2B1/3n2P1/5P2/P1P4P/5RK1 w k - 1 27',
@@ -2620,6 +3329,15 @@ puzzle(
   "You don't take back at once. First your knight takes the knight with check, which Black has to answer. The bishop is still there, and you take it next.",
   'intermezzo',
 )
+defend(
+  '4JjrF',
+  1396,
+  '3r2k1/p1Qbqpp1/1p1N3p/1P2p3/P7/1n1P2P1/4PP1P/R1R3K1 w - - 7 24',
+  'd6b7 d8c8 c7c8 d7c8 c1c8 g8h7',
+  'c7d8',
+  "White's queen threatened to take your rook. Your rook moves over and attacks her, and your bishop guards it.",
+  'defensiveMove',
+)
 puzzle(
   '4Cn5H',
   1397,
@@ -2627,6 +3345,14 @@ puzzle(
   'f1e2 f6f2 e2d1 f2c2',
   'Your rook checks the king, and the queen stands right behind it. The king has to step aside, and you take the queen.',
   'skewer',
+)
+puzzle(
+  'TozmB',
+  1397,
+  '7k/1pp4P/6K1/p7/4N3/8/1n6/4b3 b - - 1 47',
+  'e1b4 e4g5 a5a4 g5f7',
+  "No check and no capture, but your knight prepares a mate that Black can't stop. The knight gives check, and your king and your pawn cover the king's way out.",
+  'quietMove',
 )
 puzzle(
   'SOBdU',
@@ -2643,6 +3369,14 @@ puzzle(
   'g7g8 d7d8 f8d8 d4d8',
   'Your rook pins the queen to its king. It can only take your rook, and you take back.',
   'pin',
+)
+puzzle(
+  'kY4Jp',
+  1407,
+  'r1bq2k1/ppp2Rp1/1b4Qp/3pr3/3P4/2P5/PP1N2PP/R5K1 b - - 1 18',
+  'd8g5 f7g7 g8h8 g6h7',
+  'First the rook takes the pawn with check. The king runs. Then the queen lands right next to the king, and your rook protects it.',
+  'kingsideAttack',
 )
 puzzle(
   'i1kYK',

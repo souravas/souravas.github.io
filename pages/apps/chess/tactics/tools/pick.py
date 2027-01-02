@@ -1,7 +1,7 @@
 """Picks puzzles for ../puzzles.js from the Lichess puzzle database.
 
     uv run --no-project --with chess --with zstandard python pages/apps/chess/tactics/tools/pick.py \\
-        <lichess_db_puzzle.csv.zst> <output.js>
+        <lichess_db_puzzle.csv.zst> <stockfish.exe> <output.js> <theme> [<theme> ...]
 
 The database is at https://database.lichess.org/#puzzles, free to reuse under
 CC0. Keep it out of the repository.
@@ -10,18 +10,22 @@ Lichess tags a puzzle with every theme that appears in it. This keeps one only
 when the theme is its point: each test below looks for the pattern on the board,
 in the moves of the solution, and returns the sentence that says why it works,
 or None. From what passes it chooses 20 for each theme, from easy to about 1400,
-and three more for the mixed set. It writes them as lines for puzzles.js, to
-read through and edit by hand. Then build.js checks them with Stockfish.
+and three more for the mixed set, leaving out the puzzles that puzzles.js has
+already. It writes them as lines for puzzles.js, to read through and edit by
+hand. Then build.js checks them with Stockfish. The defensive moves need
+Stockfish here too, to see what the other side threatens.
 """
 import collections
 import json
+import random
+import re
 import sys
 from pathlib import Path
 
 import chess
 
 sys.path.append(str(Path(__file__).parents[2] / "practice" / "tools"))
-from lichess import LINES, WORTH, Puzzle, arrived, climb, guards, liking, line, listing, opened_line, pinned_by, rows, targets, times  # noqa: E402
+from lichess import LINES, MATE, WORTH, Puzzle, arrived, climb, guards, liking, line, listing, look, opened_line, pinned_by, rows, spread, targets, times  # noqa: E402
 
 # ───────────────────────────── Checkmates ─────────────────────────────
 
@@ -433,6 +437,162 @@ def sacrifice(p):
     return f"You give up the {piece} for a moment. Two moves later {how}, and you are ahead." if how and len(p.moves) == 5 else None
 
 
+# ───────────────────────────── Attack and defense ─────────────────────────────
+
+
+def around(board, color):
+    """-> (attackers, defenders): the pieces of either side, without kings and pawns, that reach the king of `color` or a square next to it"""
+    king = board.king(color)
+    zone = chess.SquareSet(chess.BB_KING_ATTACKS[king]) | chess.SquareSet([king])
+    near = lambda side: {s for t in zone for s in board.attackers(side, t) if board.piece_type_at(s) not in (chess.PAWN, chess.KING)}  # noqa: E731
+    return near(not color), near(color)
+
+
+def king_attack(p):
+    """At least two more attackers than defenders, and every move of yours lands near the king"""
+    attackers, defenders = around(p.start, p.them)
+    if len(attackers) - len(defenders) < 2 or p.start.is_check() or len(p.moves) not in (3, 5):
+        return None
+    for i in range(0, len(p.moves), 2):
+        if chess.square_distance(p.moves[i].to_square, p.boards[i].king(p.them)) > 2 and not p.boards[i + 1].is_check():
+            return None
+    if p.mate:
+        why = mated(p)
+        why = why if why.startswith("It") else why[0].lower() + why[1:]
+        if len(p.moves) == 3:
+            return f"{first_step(p)} " + (why if why.startswith("It") else f"Then {why}")
+        more = "One more check, and then " if p.boards[3].is_check() else "One more move, and then "
+        return f"{first_step(p)} {more}{why[0].lower()}{why[1:]}"
+    how = ending(p)
+    return f"{first_step(p)} After that {how}." if p.gain >= 3 and how and p.boards[1].is_check() else None
+
+
+def threat_of(p):
+    """What they would play if you did nothing: (the move, its text), or None"""
+    b = p.start.copy(stack=False)
+    if b.is_check():
+        return None
+    b.push(chess.Move.null())
+    b = b.copy(stack=False)  # the engine doesn't take a move of nothing
+    score, pv = look(b, 12)[0]
+    if not pv:
+        return None
+    first, piece = pv[0], chess.piece_name(b.piece_type_at(pv[0].from_square))
+    after = b.copy(stack=False)
+    after.push(first)
+    if score > MATE - 10:
+        moves = MATE - score
+        text = f"{p.foe}'s {piece} threatened mate right away." if moves == 1 else f"{p.foe} threatened mate in {moves // 2 + moves % 2}, starting with the {piece}."
+        return first, text, moves
+    target = b.piece_at(first.to_square)
+    if target and WORTH[target.piece_type] >= 3 and score > -look(p.start, 12)[0][0] + 250:
+        return first, f"{p.foe}'s {piece} threatened to take your {chess.piece_name(target.piece_type)}.", None
+    return None
+
+
+def defensive(p):
+    if p.start.is_check() or p.start.is_capture(p.moves[0]) or p.boards[1].is_check() or p.mate:
+        return None
+    threat = threat_of(p)
+    if not threat:
+        return None
+    first, text, mate = threat
+    move, b, after = p.moves[0], p.start, p.boards[1]
+    piece = p.name(b, move.from_square)
+    square = first.to_square
+    if move.from_square == b.king(p.me):
+        how = "Your king steps out of it in time." if mate else "Your king comes to guard it." if square in after.attacks(move.to_square) else None
+    elif move.to_square in chess.SquareSet.between(first.from_square, square):
+        how = f"Your {piece} steps in between."
+    elif move.from_square == square:
+        how = f"Your {piece} moves out of it, to the right square."
+    elif square in after.attacks(move.to_square) and square not in b.attacks(move.from_square):
+        how = f"Your {piece} guards that square." if mate else f"Your {piece} guards it."
+    elif first.from_square in after.attacks(move.to_square) and first.from_square not in b.attacks(move.from_square):
+        how = f"Your {piece} attacks the {p.name(b, first.from_square)}, which has to leave."
+    elif mate and piece == "pawn" and chess.square_distance(move.from_square, b.king(p.me)) == 1:
+        how = "Your pawn makes room, and the king can get out."
+    elif mate and chess.square_distance(move.from_square, b.king(p.me)) == 1:
+        how = f"Your {piece} leaves its square to the king, which can now get out."
+    else:
+        how = None
+    if how is None:
+        return None
+    return f"{text} {how}", first.uci()
+
+
+def quiet(p):
+    move, b, after = p.moves[0], p.start, p.boards[1]
+    if b.is_check() or b.is_capture(move) or after.is_check() or move.promotion or len(p.moves) not in (3, 5):
+        return None
+    if targets(p, after, move.to_square):
+        return None  # an attack on a piece isn't quiet
+    piece = p.name(b, move.from_square)
+    start = f"No check and no capture, but your {piece}"
+    if p.mate and len(p.moves) == 3:
+        return f"{start} prepares a mate that {p.foe} can't stop. {mated(p)}"
+    if p.mate:
+        return f"{start} prepares the attack, and only then come the checks that mate."
+    prize = p.boards[-2].piece_at(p.moves[-1].to_square)
+    if p.gain < 3 or not prize:
+        return None
+    # What you would do next if they did nothing
+    idle = after.copy(stack=False)
+    idle.push(chess.Move.null())
+    idle = idle.copy(stack=False)
+    score, pv = look(idle, 12)[0]
+    won = chess.piece_name(prize.piece_type)
+    if score > MATE - 12:
+        return f"{start} threatens mate. {p.foe} has to stop it, and that costs the {won}."
+    target = idle.piece_at(pv[0].to_square) if pv else None
+    if target and WORTH[target.piece_type] >= 3:
+        aim = chess.piece_name(target.piece_type)
+        return f"{start} prepares to take the {aim}, and " + (f"{p.foe} can't save it." if aim == won else f"saving it costs the {won}.")
+    return None
+
+
+def escapes(board, square):
+    """Where a piece could go without being lost for something cheaper, or at all"""
+    piece, free = board.piece_at(square), []
+    for move in board.legal_moves:
+        if move.from_square != square:
+            continue
+        taken = board.piece_at(move.to_square)
+        after = board.copy(stack=False)
+        after.push(move)
+        takers = guards(after, move.to_square, not piece.color)
+        won = WORTH[taken.piece_type] if taken else 0
+        loss = 0
+        if takers:
+            guarded = guards(after, move.to_square, piece.color)
+            loss = WORTH[piece.piece_type] - (min(WORTH[after.piece_type_at(s)] for s in takers) if guarded else 0)
+        if won - max(loss, 0) > -2:
+            free.append(move)
+    return free
+
+
+def trapped(p):
+    if p.mate or p.gain < 2 or len(p.moves) != 3:
+        return None
+    move, reply, last = p.moves
+    after = p.boards[1]
+    if after.is_check() or p.start.is_capture(move) and WORTH[p.start.piece_type_at(move.to_square) or chess.PAWN] >= 3:
+        return None
+    caught = last.to_square if reply.from_square != last.to_square and p.boards[2].piece_at(last.to_square) else None
+    square = caught if caught is not None and after.piece_at(caught) else reply.from_square if last.to_square == reply.to_square else None
+    if square is None or after.color_at(square) != p.them or after.piece_type_at(square) in (chess.PAWN, chess.KING):
+        return None
+    if square not in after.attacks(move.to_square) and not after.attackers(p.me, square):
+        return None
+    if escapes(after, square):
+        return None
+    piece, prize = p.name(p.start, move.from_square), p.name(after, square)
+    if square in after.attacks(move.to_square):
+        it, her = ("she", "her") if prize == "queen" else ("it", "it")
+        return f"Your {piece} attacks the {prize}, and {it} has no safe square to go to. You take {her} next."
+    return f"Your {piece} takes away the last way out. The {prize} is attacked and has nowhere to go."
+
+
 THEMES = {
     "backRankMate": back_rank,
     "smotheredMate": smothered,
@@ -449,6 +609,10 @@ THEMES = {
     "attraction": attraction,
     "intermezzo": in_between,
     "sacrifice": sacrifice,
+    "kingsideAttack": king_attack,  # exposedKing counts as well
+    "defensiveMove": defensive,
+    "quietMove": quiet,
+    "trappedPiece": trapped,
 }
 
 
@@ -464,12 +628,37 @@ def choose(found, count, used):
     return climb(found, count, used, like)
 
 
+ENGINE = ("defensiveMove", "quietMove")  # the tests that ask Stockfish
+TRIED = 20000  # puzzles to ask it about
+
+
+def fits(row, theme, puzzle=None):
+    """The puzzle with its sentence, or None when the theme isn't its point"""
+    puzzle = puzzle or Puzzle(row["fen"], row["moves"].split())
+    puzzle.tags = row["tags"]
+    why = THEMES[theme](puzzle)
+    if not why:
+        return None
+    # A plain mate shouldn't be one of the named ones, and a tactic shouldn't be three at once.
+    expected = ("mateIn1", "mateIn2", "sacrifice") if theme in MATES + FORCING + ("kingsideAttack", "quietMove") else ()
+    others = [t for t in row["tags"] if t in THEMES and t != theme and t not in expected]
+    why, threat = why if isinstance(why, tuple) else (why, None)
+    return {**row, "others": len(others), "mate": puzzle.mate, "pieces": len(puzzle.start.piece_map()), "turn": puzzle.me, "why": why, "threat": threat, "theme": theme}
+
+
+def ask(job):
+    return fits(*job)
+
+
 def main():
-    source, target = sys.argv[1:3]
-    found, seen = collections.defaultdict(list), collections.Counter()
+    source, exe, target, *wanted = sys.argv[1:]
+    found, seen, later = collections.defaultdict(list), collections.Counter(), []
+    used = set(re.findall(r"^  '(\w{5})',$", (Path(__file__).parent.parent / "puzzles.js").read_text(encoding="utf8"), re.M))
     for row in rows(source):
-        themes = [t for t in THEMES if t in row["tags"]]
-        if not themes:
+        if "exposedKing" in row["tags"]:
+            row["tags"].append("kingsideAttack")
+        themes = [t for t in wanted if t in row["tags"]]
+        if not themes or row["id"] in used:
             continue
         puzzle = Puzzle(row["fen"], row["moves"].split())
         # A new piece is always a queen on the page, and only the mates explain one.
@@ -478,26 +667,27 @@ def main():
             continue
         for theme in themes:
             seen[theme] += 1
-            why = THEMES[theme](puzzle)
-            if not why:
-                continue
-            # A plain mate shouldn't be one of the named ones, and a tactic shouldn't be three at once.
-            expected = ("mateIn1", "mateIn2", "sacrifice") if theme in MATES + FORCING else ()
-            others = [t for t in themes if t != theme and t not in expected]
-            found[theme].append({**row, "others": len(others), "mate": puzzle.mate, "pieces": len(puzzle.start.piece_map()), "turn": puzzle.me, "why": why, "theme": theme})
-    used, chosen = set(), {}
+            if theme in ENGINE:
+                later.append((row, theme))
+            elif x := fits(row, theme, puzzle):
+                found[theme].append(x)
+    random.seed(3)
+    for x in spread(exe, ask, random.sample(later, min(len(later), TRIED))):
+        if x:
+            found[x["theme"]].append(x)
+    chosen = {}
     # The rarest first, so they get the pick of what several themes share
-    for theme in sorted(THEMES, key=lambda t: len(found[t])):
+    for theme in sorted(wanted, key=lambda t: len(found[t])):
         print(f"{theme}: {len(found[theme])} of {seen[theme]} fit")
         chosen[theme] = choose(found[theme], 20, used)
-    mixed = [x for theme in THEMES for x in choose([x for x in found[theme] if x["rating"] >= 700], 3, used)]
+    mixed = [x for theme in wanted for x in choose([x for x in found[theme] if x["rating"] >= 700], 3, used)]
     chosen["mixed"] = sorted(mixed, key=lambda x: x["rating"])
     with open(target, "w", encoding="utf8", newline="\n") as file:
         for theme, puzzles in chosen.items():
             file.write(f"\n// {theme}\n")
             for x in puzzles:
-                words = [x["id"], x["rating"], x["fen"], x["moves"], x["why"]] + ([x["theme"]] if theme == "mixed" else [])
-                file.write(f"puzzle({', '.join(json.dumps(word) for word in words)})\n")
+                words = [x["id"], x["rating"], x["fen"], x["moves"]] + ([x["threat"]] if x["threat"] else []) + [x["why"]] + ([x["theme"]] if theme == "mixed" else [])
+                file.write(f"{'defend' if x['threat'] else 'puzzle'}({', '.join(json.dumps(word) for word in words)})\n")
 
 
 if __name__ == "__main__":
