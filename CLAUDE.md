@@ -40,7 +40,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 | `/courses` | [Online courses](pages/hope/courses/CLAUDE.md) |
 | `/kannada` | [Kannada lessons](pages/hope/kannada/CLAUDE.md) |
 | `/quotes` | [Quote collection](pages/hope/quotes/CLAUDE.md) |
-| `/chess` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md) |
+| `/chess`, `/chess/openings` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md), [opening practice](pages/apps/chess/openings/CLAUDE.md) |
 | `/fit` | [Workout checklist](pages/apps/fit/CLAUDE.md) |
 | `/pomodoro` | [Focus timer](pages/apps/pomodoro/CLAUDE.md) |
 | `/cloud`, `/invest`, `/ipo` | [Cloud drives](pages/launchers/cloud/CLAUDE.md), [Investments](pages/launchers/invest/CLAUDE.md), [IPO trackers](pages/launchers/ipo/CLAUDE.md) |
@@ -63,7 +63,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 
 1. Follow a sibling under `pages/<group>/<name>/`. For personal pages follow [appearance setup](shared/appearance/CLAUDE.md) and the [shared HTML conventions](#build). Use [Cloud](shared/openers/CLAUDE.md) for multi-site launchers. [New books](pages/hope/books/CLAUDE.md) need only a note, and [other notes](shared/reader/CLAUDE.md#adding-a-reader) an entry in a list.
 2. For personal pages, start `style.css` with [app-frame.css](shared/components/app-frame.css), [hub.css](pages/hope/hub.css) or [base.css](shared/base/base.css) as appropriate. Add a `main` with an `h1` and the matching `.app-mark` icon. Books and course readers omit the icon.
-3. Personal pages except Start get one [breadcrumb](shared/components/page-nav.js). Begin the body with `<!--page-nav:start-->` or `<!--page-nav:start hope-->` for a child of Hope. The readers' template supplies its own. Register offline support in `main.js` if needed.
+3. Personal pages except Start get one [breadcrumb](shared/components/page-nav.js). Begin the body with `<!--page-nav:start-->`, or for a child of Hope or Chess with `<!--page-nav:start hope-->` or `<!--page-nav:start chess-->`. The readers' template supplies its own. Register offline support in `main.js` if needed.
 4. Register the route in [PAGES](build/routes.js) (designs and [readers](build/readers.js) come from their lists), add a local `CLAUDE.md` and link it in the table above. Keep guidance where it applies. Record decisions and pitfalls once, and link to code for lists that change. Keep [README.md](README.md) at two lines.
 5. Before adding a Start key, check [Keypad's group sizes](pages/launchers/start/CLAUDE.md).
 

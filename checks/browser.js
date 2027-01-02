@@ -319,6 +319,48 @@ async function overnight(page) {
   console.log('Workout history kept over a night asleep')
 }
 
+// A wrong move is explained, taken back and remembered. Without the answers
+// file the game goes on, and the next wrong move asks for it again.
+async function openings(page) {
+  await page.setViewportSize(desktop)
+  const move = async (from, to) => {
+    const board = await page.locator('.board').boundingBox()
+    for (const square of [from, to])
+      await page.mouse.click(
+        board.x + ((square.charCodeAt(0) - 96.5) * board.width) / 8,
+        board.y + ((8.5 - square[1]) * board.height) / 8,
+      )
+  }
+  await page.route('**/answers-*.json', route => route.abort())
+  await open(page, '/chess/')
+  await page.click('.play a[href="/chess/openings/"]')
+  await page.click('.opening-row[href="#/o/london"]')
+  await checkAccessibility(page)
+  await page.locator('.lines a[href$="/test"]').first().click()
+  await move('h2', 'h4')
+  await page.locator('.note', { hasText: "didn't load" }).waitFor()
+  await page.unroute('**/answers-*.json')
+  await page.locator('.note', { hasText: 'Try another move' }).waitFor()
+  await move('h2', 'h4')
+  await page.locator('.note', { hasText: 'h4 is a small slip' }).waitFor()
+  await checkAccessibility(page)
+  const panel = await page.locator('.panel').boundingBox()
+  const board = await page.locator('.board').boundingBox()
+  assert.ok(board.x + board.width < panel.x && board.y + board.height <= desktop.height, 'The board must fit on screen')
+  await page.getByRole('button', { name: 'Take it back' }).click()
+  await move('d2', 'd4')
+  await page.locator('.coach', { hasText: '1.d4 is right' }).waitFor()
+  await page.locator('.coach', { hasText: 'Black played 1...d5' }).waitFor()
+  await page.click('.back-link')
+  await page.click('.back-link')
+  await page.click('a[href="#/misses"]')
+  await page.locator('.panel h1', { hasText: 'London System' }).waitFor()
+  await page.setViewportSize(phone)
+  await checkAccessibility(page)
+  await page.context().close()
+  console.log('Opening practice, explanations and missed moves passed')
+}
+
 async function library(browser, origin) {
   const page = await session(browser, origin)
   await open(page, '/books/')
@@ -477,7 +519,10 @@ async function stability(browser, origin) {
     '/cloud/',
     '/hope/',
     '/fit/',
+    // Not next to each other, because a new fragment alone loads nothing.
+    '/chess/openings/#/t/london/main/learn',
     '/chess/',
+    '/chess/openings/',
   ]) {
     await open(page, path)
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -744,6 +789,7 @@ async function offline(browser, origin) {
   const scopes = [
     'start',
     'fit',
+    'chess/openings',
     'books',
     'hope',
     'pomodoro',
@@ -807,6 +853,8 @@ async function offline(browser, origin) {
     }
     if (scope === 'books')
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('catalog').dataset.chapters)).ok))
+    if (scope === 'chess/openings')
+      assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('answers').href)).ok))
     if (scope === 'books/atomic-habits')
       assert.ok(await page.evaluate(() => document.querySelector('link[rel=stylesheet]').sheet !== null))
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -892,6 +940,7 @@ try {
     await wideLayouts(browser, origin)
     await alarms(browser, origin)
     await stability(browser, origin)
+    await openings(await session(browser, origin))
     await library(browser, origin)
     await launchers(page)
     await savedChoices(page)

@@ -201,7 +201,16 @@ export async function interactions(page) {
     }
   })
   // What a page records by itself fails quietly.
-  for (const path of ['/hope/', '/books/', '/books/atomic-habits/', '/quotes/', '/chess/', '/pomodoro/', '/fit/']) {
+  for (const path of [
+    '/hope/',
+    '/books/',
+    '/books/atomic-habits/',
+    '/quotes/',
+    '/chess/',
+    '/chess/openings/',
+    '/pomodoro/',
+    '/fit/',
+  ]) {
     await page.goto(path)
     await page.evaluate(() => scrollTo(0, 900))
     await page.waitForTimeout(700)

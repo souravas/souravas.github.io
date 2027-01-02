@@ -11,6 +11,7 @@ export const PAGES = new Map(
   Object.entries({
     ...Object.fromEntries(DESIGNS.map(({ page }) => [page, `pages/portfolio/${page}`])),
     chess: 'pages/apps/chess',
+    'chess/openings': 'pages/apps/chess/openings',
     fit: 'pages/apps/fit',
     pomodoro: 'pages/apps/pomodoro',
     hope: 'pages/hope/hub',

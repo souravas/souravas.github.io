@@ -28,6 +28,8 @@ export default defineConfig({
         assetFileNames: 'assets/[name]-[hash][extname]',
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',
+        // Keep the licence notices of borrowed code, which its authors ask for.
+        comments: { legal: true, annotation: false, jsdoc: false },
       },
     },
   },

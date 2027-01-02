@@ -4,6 +4,7 @@
 // <!--page-nav:start hope-->. shared/base/base.css has its styles.
 const ABOVE = {
   start: ['/start/', 'Start'],
+  chess: ['/chess/', 'Chess'],
   hope: ['/hope/', 'Hope'],
   books: ['/books/', 'Books'],
   code: ['/code/', 'Code'],

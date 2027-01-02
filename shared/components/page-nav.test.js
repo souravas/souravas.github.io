@@ -17,7 +17,7 @@ test('the trail starts at Start and keeps its order', () => {
   assert.throws(() => pageNav(['nowhere']), /nowhere/)
 })
 
-test('every personal page but Start has one trail, and the pages in Hope go back through it', () => {
+test('every personal page but Start has one trail, through Hope or Chess for the pages in them', () => {
   const files = readdirSync(pages, { recursive: true })
     .map(file => file.replaceAll('\\', '/'))
     .filter(
@@ -30,7 +30,8 @@ test('every personal page but Start has one trail, and the pages in Hope go back
     const trails = [...source.matchAll(/<!--page-nav:([\w ]+)-->/g)].map(m => m[1])
     assert.equal(trails.length, 1, file)
     const inHope = file.startsWith('hope/') && file !== 'hope/hub/index.html'
-    assert.equal(trails[0], inHope ? 'start hope' : 'start', file)
+    const inChess = file.startsWith('apps/chess/') && file !== 'apps/chess/index.html'
+    assert.equal(trails[0], inHope ? 'start hope' : inChess ? 'start chess' : 'start', file)
     assert.ok(!fillPageNav(source).includes('<!--page-nav'), file)
   }
   // The readers have no file. Each goes back through the hub that lists it.

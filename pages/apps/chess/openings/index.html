@@ -1,0 +1,32 @@
+<!doctype html>
+<html data-appearance="chess" lang="en" dir="ltr">
+<head>
+  <!--personal-head-->
+
+  <title>Chess openings</title>
+  <meta name="description" content="Chess openings to walk through and then play from memory, with every wrong move explained." />
+  <!--personal-icons-->
+
+  <!--fonts:inter-tight instrument-serif-->
+  <!-- What main.js says about wrong moves. Named here so the offline worker keeps it. -->
+  <link rel="prefetch" as="fetch" id="answers" href="/pages/apps/chess/openings/answers.json" crossorigin />
+
+  <!--theme-head-->
+  <link rel="stylesheet" href="/pages/apps/chess/openings/style.css" />
+</head>
+<body>
+  <!--page-nav:start chess-->
+  <main class="page">
+    <div id="intro">
+      <h1><svg class="app-mark green" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.8 9.5a3.7 3.7 0 1 1 4.4 0M8.5 9.5h7M10.3 9.5c0 3.6-1.3 5-3.3 7.5h10c-2-2.5-3.3-3.9-3.3-7.5M5.5 21h13"/></svg>Openings</h1>
+      <p>The openings from the intermediate chapters of <i>How to Win at Chess</i>. Walk through a line once, then play it from memory. Every wrong move gets explained.</p>
+    </div>
+    <!-- A link to one opening or line gets that page's own title from main.js. -->
+    <script>document.getElementById('intro').hidden = location.hash.length > 2</script>
+    <div id="view"></div>
+  </main>
+  <script type="module" src="/pages/apps/chess/openings/main.js"></script>
+  <!--settings-->
+  <!--analytics-->
+</body>
+</html>
