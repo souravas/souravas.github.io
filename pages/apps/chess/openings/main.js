@@ -19,23 +19,11 @@ const noteAt = (op, line, ply) => op.notes[line.san.slice(0, ply + 1).join(' ')]
 /* ---------- Explanations of wrong moves ----------
    Most of what the page downloads, so it comes after the rest, and the
    moves themselves don't wait for it. */
-let answers
-let loading
-function loadAnswers() {
-  loading ??= fetch(document.getElementById('answers').href, { signal: AbortSignal.timeout(20_000) })
-    .then(response => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
-    .then(data => {
-      answers = data
-    })
-    .catch(() => {
-      loading = null
-    })
-  return loading
-}
+const answers = ui.lateFile('answers')
 
 // -> [level, text, moves to show], or null without an explanation. tools/build.js describes the format.
 function explain(op, line, ply, m) {
-  const { at, pos } = answers?.[op.id] ?? {}
+  const { at, pos } = answers.data?.[op.id] ?? {}
   const rows = pos?.[at[line.id]?.[ply >> 1]]
   if (!rows) return null
   const row = rows.find(r => r[3].split(' ').includes(m.lan))
@@ -51,7 +39,7 @@ function explain(op, line, ply, m) {
   }
   const pv = shown ? shown.split(' ') : []
   const reply = () => new Chess(m.after).move(fromUci(pv[0])).san
-  return [level, answers.texts[text].replaceAll('@', reply), pv]
+  return [level, answers.data.texts[text].replaceAll('@', reply), pv]
 }
 const fromUci = uci => ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
 
@@ -143,7 +131,7 @@ function stopTrainer() {
 
 // kind: 'line' | 'drill' | 'misses'
 function trainer(kind, title, options) {
-  loadAnswers() // tried again at the first wrong move
+  answers.load() // tried again at the first wrong move
   T = { kind, timer: 0, ...options }
   const [back, where] = kind === 'line' ? [`#/o/${T.op.id}`, T.op.name] : ['#/', 'All openings']
   T.ui = ui.trainer(title, {
@@ -221,9 +209,9 @@ async function onMove(m) {
     return
   }
   Object.assign(T, { soft: null, state: 'wait', show: { fen: m.after, last: [m.from, m.to] } })
-  if (!answers) {
+  if (!answers.data) {
     render()
-    await loadAnswers()
+    await answers.load()
     if (T?.game !== game) return // left or restarted meanwhile
   }
   const found = explain(op, line, ply, m)

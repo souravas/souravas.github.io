@@ -111,6 +111,12 @@ a.tool.primary:hover {
   gap: 1.5rem;
 }
 
+.sides > div {
+  display: grid;
+  min-width: 0;
+  gap: 1.5rem;
+}
+
 .side-head {
   padding: 1.125rem 1.25rem;
 }
@@ -211,6 +217,13 @@ a.tool.primary:hover {
   color: var(--red);
 }
 
+/* A long row of them, for a theme's puzzles */
+.cells:has(> :nth-child(13)) .cell {
+  width: 16px;
+  height: 22px;
+  font-size: 12px;
+}
+
 .cell.seen::after {
   width: 6px;
   height: 6px;
@@ -257,6 +270,10 @@ a.tool.primary:hover {
 
 .about .mini {
   max-width: 24rem;
+}
+
+.about .mini + h2 {
+  margin-top: 1.25rem;
 }
 
 .about .caption {
@@ -621,6 +638,83 @@ a.tool.primary:hover {
 .method .plan .now {
   background: var(--soft);
   color: var(--text);
+}
+
+.method .look {
+  padding: 0.75rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.look b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* A theme's puzzles as numbered boxes: filled for a full point, outlined for half, red when missed */
+.puzzles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.method .puzzles {
+  padding: 0.25rem 1.25rem 1rem;
+}
+
+.method .puzzles:first-child {
+  padding-top: 1rem;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--body);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.puzzle-list .box {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1rem;
+}
+
+.box.half,
+.box.full {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.box.full {
+  background: color-mix(in srgb, var(--green) 20%, var(--face));
+}
+
+.box.zero {
+  border-color: var(--red);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.box[aria-current] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.puzzle-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0.25rem 1.25rem 1.25rem;
+}
+
+.puzzle-list p {
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 /* ---------- Board ----------

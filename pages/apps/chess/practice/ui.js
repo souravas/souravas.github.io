@@ -19,6 +19,24 @@ export function show(title, html) {
   view.innerHTML = html
 }
 
+// A page's data file, named in its HTML by `id`. It comes after the rest, and `data` stays empty when it can't load.
+export function lateFile(id) {
+  let loading
+  const file = {
+    data: null,
+    load: () =>
+      (loading ??= fetch(document.getElementById(id).href, { signal: AbortSignal.timeout(20_000) })
+        .then(response => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+        .then(data => {
+          file.data = data
+        })
+        .catch(() => {
+          loading = null // asked for again the next time it is needed
+        })),
+  }
+  return file
+}
+
 /* ---------- Lists and scores ---------- */
 export function cell(scores, group, line) {
   const s = scores.scoreOf(group, line)
@@ -40,7 +58,7 @@ export function groupRow(scores, group, { art, note, words = ['line', 'lines'] }
   const total = lines.reduce((n, line) => n + (scores.scoreOf(group, line) || 0), 0)
   const started = lines.some(line => scores.record(group, line))
   return `<a class="opening-row" href="#/o/${group.id}">${art}
-    <div><h3>${esc(group.name)}</h3><p class="versus">${note}</p>
+    <div><h3>${esc(group.name)}</h3>${note ? `<p class="versus">${note}</p>` : ''}
     <p class="tag">${esc(group.tag)}</p><div class="cells" aria-hidden="true">${lines.map(line => cell(scores, group, line)).join('')}</div></div>
     <div class="total">${started ? `${totalText(total)} <small>of ${lines.length}</small>` : `<small>${lines.length} ${words[lines.length === 1 ? 0 : 1]}</small>`}</div></a>`
 }

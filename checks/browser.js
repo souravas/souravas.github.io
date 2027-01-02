@@ -437,6 +437,49 @@ async function endgames(page) {
   console.log('Endgame practice, stalemate, missed positions, the Philidor file and a quiz passed')
 }
 
+// A puzzle plays the other side's move first. A wrong move is explained, hints show
+// the answer, and only the mixed set keeps its theme to itself until the end.
+async function tactics(page) {
+  await page.setViewportSize(desktop)
+  await open(page, '/chess/')
+  await page.click('.play a[href="/chess/tactics/"]')
+  await page.click('.opening-row[href="#/o/fork"]')
+  await checkAccessibility(page)
+  const coach = text => page.locator('.coach', { hasText: text }).waitFor()
+  // Follow the arrow from the hints to the end. It is read and played as if from White's side, flipped or not.
+  const solve = async () => {
+    for (let moves = 0; moves < 4; moves++) {
+      await page.locator('.coach .result, [data-do=hint]:enabled').first().waitFor()
+      if (await page.locator('.coach .result').count()) return
+      await page.click('[data-do=hint]')
+      await page.click('[data-do=hint]')
+      await move(page, ...(await arrow(page)))
+    }
+    assert.fail('A puzzle must end')
+  }
+  await page.click('.puzzle-list .primary')
+  await solve()
+  await coach('at once')
+  await checkAccessibility(page)
+  assert.ok(await boardFits(page), 'The board must fit on screen')
+  await page.getByRole('button', { name: 'Next puzzle' }).click()
+  await page.locator('[aria-current]', { hasText: '2' }).waitFor()
+  await open(page, '/chess/tactics/#/o/mixed')
+  await page.click('.puzzle-list .primary')
+  await coach('Your move')
+  assert.equal(await page.locator('.look').count(), 0)
+  await solve()
+  await coach('This one is called')
+  await page.click('.back-link')
+  await page.click('.back-link')
+  await page.click('a[href="#/misses"]')
+  await page.locator('.panel header', { hasText: 'Missed puzzles, 1 of 2' }).waitFor()
+  await page.setViewportSize(phone)
+  await checkAccessibility(page)
+  await page.context().close()
+  console.log('Tactics, hints, the mixed set and missed puzzles passed')
+}
+
 async function library(browser, origin) {
   const page = await session(browser, origin)
   await open(page, '/books/')
@@ -598,9 +641,11 @@ async function stability(browser, origin) {
     // Not next to each other, because a new fragment alone loads nothing.
     '/chess/openings/#/t/london/main/learn',
     '/chess/endgames/#/t/square/judge/test',
+    '/chess/tactics/#/o/fork',
     '/chess/',
     '/chess/openings/',
     '/chess/endgames/',
+    '/chess/tactics/',
   ]) {
     await open(page, path)
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -869,6 +914,7 @@ async function offline(browser, origin) {
     'fit',
     'chess/openings',
     'chess/endgames',
+    'chess/tactics',
     'books',
     'hope',
     'pomodoro',
@@ -932,7 +978,7 @@ async function offline(browser, origin) {
     }
     if (scope === 'books')
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('catalog').dataset.chapters)).ok))
-    if (scope === 'chess/openings')
+    if (scope === 'chess/openings' || scope === 'chess/tactics')
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('answers').href)).ok))
     if (scope === 'chess/endgames')
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('philidor').href)).ok))
@@ -1023,6 +1069,7 @@ try {
     await stability(browser, origin)
     await openings(await session(browser, origin))
     await endgames(await session(browser, origin))
+    await tactics(await session(browser, origin))
     await library(browser, origin)
     await launchers(page)
     await savedChoices(page)

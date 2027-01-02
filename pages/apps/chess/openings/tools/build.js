@@ -6,24 +6,17 @@
 Checks every line, asks Stockfish to rate every legal move in every position where it is your turn,
 and turns the refutations into short explanations. Engine results are kept in analysis.json, so only
 new positions are analysed. */
-import { spawn } from 'node:child_process'
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { availableParallelism } from 'node:os'
-import { createInterface } from 'node:readline'
+import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { Chess } from '../../practice/chess.js'
+import { MATE, Track, VALUE, analyse, epd, lines, play, readCache as read, win } from '../../practice/tools/engine.js'
 import { OPENINGS } from '../repertoire.js'
 import MISTAKES from './mistakes.js'
 
 const CACHE = resolve(import.meta.dirname, 'analysis.json')
+export const readCache = () => read(CACHE)
 const OUT = resolve(import.meta.dirname, '../answers.json')
-const DEPTH = 16,
-  MATE = 10000
-const VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
 const NAME = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' }
-
-const play = (b, uci) => b.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
-const epd = b => b.fen().split(' ').slice(0, 4).join(' ')
 
 /* ── checking the repertoire ─────────────────────────────── */
 
@@ -95,89 +88,8 @@ function ownMistake(before, san, entry) {
   }
 }
 
-/* ── engine ──────────────────────────────────────────────── */
-
-function startEngine(exe) {
-  const child = spawn(exe),
-    lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]()
-  child.on('error', e => {
-    console.error(`Can't run ${exe}: ${e.message}`)
-    process.exit(1)
-  })
-  const send = s => child.stdin.write(s + '\n')
-  const until = async (word, each) => {
-    for (;;) {
-      const { value, done } = await lines.next()
-      if (done) throw new Error('Stockfish stopped unexpectedly')
-      each?.(value)
-      if (value.startsWith(word)) return
-    }
-  }
-  return {
-    async open() {
-      send('uci')
-      await until('uciok')
-      send('setoption name Threads value 1')
-      send('setoption name Hash value 128')
-    },
-    // -> { move: [score for the side to move, [the 10 moves expected next]] }
-    async rate(fen) {
-      const out = {}
-      send(`setoption name MultiPV value ${new Chess(fen).moves().length}`)
-      send('ucinewgame')
-      send(`position fen ${fen}`)
-      send(`go depth ${DEPTH}`)
-      await until('bestmove', s => {
-        const m = /^info depth \d+ .*?score (cp|mate) (-?\d+) (?!lowerbound|upperbound).*? pv (.+)/.exec(s)
-        if (!m) return
-        const n = +m[2],
-          [first, ...rest] = m[3].trim().split(' ')
-        out[first] = [m[1] === 'cp' ? n : n > 0 ? MATE - n : -MATE - n, rest.slice(0, 10)]
-      })
-      return out
-    },
-    close: () => send('quit'),
-  }
-}
-
-export const readCache = () => (existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {})
-// One line an entry, so new moves make a small diff.
-const lines = o =>
-  `{\n${Object.entries(o)
-    .map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`)
-    .join(',\n')}\n}\n`
-
-async function analyse(positions, exe) {
-  const cache = readCache()
-  const todo = [...positions].filter(([key]) => !cache[key])
-  console.log(`${positions.size} positions, ${todo.length} to analyse`)
-  if (!todo.length) return cache
-  if (!exe) {
-    console.error('New positions need Stockfish. Add the path to stockfish.exe to the command.')
-    process.exit(1)
-  }
-  const total = todo.length
-  let n = 0
-  await Promise.all(
-    Array.from({ length: Math.min(total, Math.max(1, availableParallelism() - 2)) }, async () => {
-      const engine = startEngine(exe)
-      await engine.open()
-      for (let next; (next = todo.shift());) {
-        cache[next[0]] = await engine.rate(next[1])
-        // saved each time, so an interrupted run can pick up where it stopped
-        writeFileSync(CACHE + '.tmp', lines(cache))
-        renameSync(CACHE + '.tmp', CACHE)
-        console.log(`  ${++n}/${total}`)
-      }
-      engine.close()
-    }),
-  )
-  return cache
-}
-
 /* ── explanations ────────────────────────────────────────── */
 
-const win = cp => 100 / (1 + 10 ** (-Math.max(-MATE, Math.min(MATE, cp)) / 400))
 const lostText = n =>
   ({
     1: 'a pawn',
@@ -188,63 +100,6 @@ const lostText = n =>
     6: 'a rook and a pawn',
   })[n] ?? (n >= 7 && n <= 10 ? 'a whole queen' : 'a decisive amount of material')
 const victimText = type => ({ p: 'a pawn', r: 'a rook', q: 'your queen' })[type] ?? 'a piece'
-
-// Follows moves that are known to be legal and counts the material `me` has won or lost since the start.
-// chess.js lists every legal move at each step, which is far slower.
-class Track {
-  constructor(b, me) {
-    Object.assign(this, {
-      me,
-      turn: b.turn(),
-      net: 0,
-      on: new Map(
-        b
-          .board()
-          .flat()
-          .filter(Boolean)
-          .map(p => [p.square, p]),
-      ),
-    })
-  }
-  copy() {
-    return Object.assign(Object.create(Track.prototype), this, { on: new Map(this.on) })
-  }
-  // -> the type of the captured piece, if any
-  play(uci) {
-    const { on } = this,
-      from = uci.slice(0, 2),
-      to = uci.slice(2, 4),
-      piece = on.get(from)
-    let at = to
-    if (piece.type === 'p' && from[0] !== to[0] && !on.has(to)) at = to[0] + from[1] // en passant
-    const taken = on.get(at)
-    on.delete(at)
-    on.delete(from)
-    on.set(to, uci[4] ? { type: uci[4], color: piece.color } : piece)
-    if (piece.type === 'k' && from[0] === 'e' && 'cg'.includes(to[0])) {
-      // castling
-      const [rook, next] = (to[0] === 'g' ? 'hf' : 'ad').split('').map(f => f + to[1])
-      on.set(next, on.get(rook))
-      on.delete(rook)
-    }
-    if (taken) this.net += VALUE[taken.type] * (taken.color === this.me ? -1 : 1)
-    if (uci[4]) this.net += (VALUE[uci[4]] - 1) * (piece.color === this.me ? 1 : -1)
-    this.turn = this.turn === 'w' ? 'b' : 'w'
-    return taken?.type
-  }
-  inCheck() {
-    const row = r =>
-      [...'abcdefgh']
-        .map(f => {
-          const p = this.on.get(f + r)
-          return p ? (p.color === 'w' ? p.type.toUpperCase() : p.type) : 1
-        })
-        .join('')
-    return new Chess(`${[8, 7, 6, 5, 4, 3, 2, 1].map(row).join('/')} ${this.turn} - - 0 1`, {
-      skipValidation: true,
-    }).isCheck()
-  }
-}
 
 // The pieces of `me` that the piece landing with `reply` attacks and that are worth more than it or undefended.
 function attackedBy(c, reply, me) {
@@ -502,7 +357,7 @@ if (import.meta.main) {
   const { problems, positions } = check()
   for (const p of problems) console.error('PROBLEM', p)
   if (problems.length) process.exit(1)
-  const { answers, weak } = build(await analyse(positions, process.argv[2]))
+  const { answers, weak } = build(await analyse(positions, CACHE, process.argv[2]))
   // The line's own moves that the engine rates well below its favourite.
   for (const [n, text] of weak) console.log('WEAK', n.toFixed(1), text)
   writeFileSync(OUT, answers)

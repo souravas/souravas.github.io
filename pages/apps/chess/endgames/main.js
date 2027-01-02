@@ -22,7 +22,7 @@ const fromUci = uci => ({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion:
    The browser solves what it needs the first time, in slices. The Philidor
    positions are a file. */
 const loading = {}
-let philidor
+const philidor = ui.lateFile('philidor')
 const pause = () => globalThis.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve))
 async function solve(name) {
   const work = prepare(name)
@@ -34,11 +34,10 @@ async function solve(name) {
   }
 }
 async function fetchPhilidor() {
-  const response = await fetch(document.getElementById('philidor').href, { signal: AbortSignal.timeout(20_000) })
-  if (!response.ok) throw new Error(response.status)
-  philidor = await response.json()
+  await philidor.load()
+  if (!philidor.data) throw new Error('No Philidor positions')
 }
-const isReady = name => (name === 'philidor' ? !!philidor : !!table(name))
+const isReady = name => (name === 'philidor' ? !!philidor.data : !!table(name))
 // One at a time, so two lessons never do the same work
 let queue = Promise.resolve()
 function load(name) {
@@ -187,7 +186,7 @@ async function setUp() {
   } else {
     T.game =
       line.ending === 'philidor'
-        ? new PhilidorGame(line, philidor)
+        ? new PhilidorGame(line, philidor.data)
         : new SolvedGame(line, given ?? deal(line, wanted).fen)
     T.state = T.game.mine ? 'you' : 'opp'
   }

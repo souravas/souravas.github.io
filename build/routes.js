@@ -13,6 +13,7 @@ export const PAGES = new Map(
     chess: 'pages/apps/chess',
     'chess/openings': 'pages/apps/chess/openings',
     'chess/endgames': 'pages/apps/chess/endgames',
+    'chess/tactics': 'pages/apps/chess/tactics',
     fit: 'pages/apps/fit',
     pomodoro: 'pages/apps/pomodoro',
     hope: 'pages/hope/hub',

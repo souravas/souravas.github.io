@@ -1,6 +1,6 @@
 # /chess
 
-Set accounts and goal on `.goal` in [index.html](index.html). Keep the Chess.com profile link in sync. The goal is Chess.com rapid. Keep the pre-move checklist aligned with the vault's *Want to Be 1000 in Chess* note. Start opens this page, with practice sites, [Openings](openings/CLAUDE.md) and [Endgames](endgames/CLAUDE.md) under Play.
+Set accounts and goal on `.goal` in [index.html](index.html). Keep the Chess.com profile link in sync. The goal is Chess.com rapid. Keep the pre-move checklist aligned with the vault's *Want to Be 1000 in Chess* note. Start opens this page, with practice sites, [Openings](openings/CLAUDE.md), [Endgames](endgames/CLAUDE.md) and [Tactics](tactics/CLAUDE.md) under Play.
 
 ## Data
 

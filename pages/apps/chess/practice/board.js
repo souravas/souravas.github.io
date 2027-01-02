@@ -31,7 +31,27 @@ function xy(square, flip) {
 }
 const squareAt = (x, y, flip) => (flip ? FILES[7 - x] + (y + 1) : FILES[x] + (8 - y))
 
-export function mini(fen, side, marks = [], size = '') {
+// An arrow from one square to another, in an 8 by 8 drawing
+function arrow({ from, to, color }, flip) {
+  const [x1, y1] = xy(from, flip).map(v => v + 0.5)
+  const [x2, y2] = xy(to, flip).map(v => v + 0.5)
+  const length = Math.hypot(x2 - x1, y2 - y1)
+  const ux = (x2 - x1) / length
+  const uy = (y2 - y1) / length
+  const neck = length - 0.42
+  const points = [
+    [0.28, 0.085],
+    [neck, 0.085],
+    [neck, 0.24],
+    [length - 0.02, 0],
+    [neck, -0.24],
+    [neck, -0.085],
+    [0.28, -0.085],
+  ].map(([a, b]) => `${(x1 + ux * a - uy * b).toFixed(3)} ${(y1 + uy * a + ux * b).toFixed(3)}`)
+  return `<path fill="${color}" fill-opacity=".86" d="M${points.join('L')}z"/>`
+}
+
+export function mini(fen, side, marks = [], size = '', arrows = []) {
   const flip = side === 'b'
   let dark = ''
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2) dark += `M${x} ${y}h1v1h-1z`
@@ -43,7 +63,7 @@ export function mini(fen, side, marks = [], size = '') {
     const [x, y] = xy(square, flip)
     return `<use href="#${piece}${size}" x="${x}" y="${y}" width="1" height="1"/>`
   })
-  return `<svg class="mini" viewBox="0 0 8 8" aria-hidden="true"><path fill="#ebecd0" d="M0 0h8v8H0z"/><path fill="#739552" d="${dark}"/>${marked.join('')}${pieces.join('')}</svg>`
+  return `<svg class="mini" viewBox="0 0 8 8" aria-hidden="true"><path fill="#ebecd0" d="M0 0h8v8H0z"/><path fill="#739552" d="${dark}"/>${marked.join('')}${pieces.join('')}${arrows.map(a => arrow(a, flip)).join('')}</svg>`
 }
 export const thumb = op => mini(op.target, op.side, [], '-s')
 
@@ -105,7 +125,7 @@ export class Board {
     for (const piece of spare) piece.el.remove()
     Object.assign(this, { pieces: now, legal, last, classes, selected: null })
     this.root.classList.toggle('live', legal.length > 0)
-    this.svg.innerHTML = arrows.map(arrow => this.arrow(arrow)).join('')
+    this.svg.innerHTML = arrows.map(a => arrow(a, this.flip)).join('')
     this.paint()
   }
   add(code) {
@@ -118,24 +138,6 @@ export class Board {
   place(el, square) {
     const [x, y] = xy(square, this.flip)
     el.style.transform = `translate(${x * 100}%, ${y * 100}%)`
-  }
-  arrow({ from, to, color }) {
-    const [x1, y1] = xy(from, this.flip).map(v => v + 0.5)
-    const [x2, y2] = xy(to, this.flip).map(v => v + 0.5)
-    const length = Math.hypot(x2 - x1, y2 - y1)
-    const ux = (x2 - x1) / length
-    const uy = (y2 - y1) / length
-    const neck = length - 0.42
-    const points = [
-      [0.28, 0.085],
-      [neck, 0.085],
-      [neck, 0.24],
-      [length - 0.02, 0],
-      [neck, -0.24],
-      [neck, -0.085],
-      [0.28, -0.085],
-    ].map(([a, b]) => `${(x1 + ux * a - uy * b).toFixed(3)} ${(y1 + uy * a + ux * b).toFixed(3)}`)
-    return `<path fill="${color}" fill-opacity=".86" d="M${points.join('L')}z"/>`
   }
   paint() {
     const targets = this.selected ? this.legal.filter(m => m.from === this.selected) : []
