@@ -2,14 +2,15 @@ name: Monthly rebuild
 
 # Redeploys the site on the 1st of each month, so the values filled in at
 # build time (years of experience, the security.txt expiry, sitemap dates)
-# roll over without a push. It only starts the deploy workflow: GitHub
-# switches a scheduled workflow off after 60 days without repository
-# activity, and keeping the schedule out of deploy.yml means that can never
-# stop deploys on push.
+# roll over without a push. The 2nd repeats it in case the first deploy
+# failed, which this workflow would not show. It only starts the deploy
+# workflow: GitHub switches a scheduled workflow off after 60 days without
+# repository activity, and keeping the schedule out of deploy.yml means that
+# can never stop deploys on push.
 
 on:
   schedule:
-    - cron: '23 4 1 * *'
+    - cron: '23 4 1,2 * *'
   workflow_dispatch:
 
 permissions:
