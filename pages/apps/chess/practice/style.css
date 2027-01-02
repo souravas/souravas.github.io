@@ -519,6 +519,11 @@ a.tool.primary:hover {
   gap: 0.5rem;
 }
 
+/* Numbers to answer with */
+.tool.count {
+  min-width: 3.25rem;
+}
+
 .tools {
   padding: 0.625rem 1.25rem;
   border-top: 1px solid var(--line);

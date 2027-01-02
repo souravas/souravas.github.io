@@ -54,7 +54,7 @@ assert.equal(launchers.size, 1, 'Launchers must share a single hashed stylesheet
 assert.ok(readFileSync('dist' + [...launchers][0]).length > 0)
 assert.equal(books.size, 1, 'Book readers must share a single hashed stylesheet')
 assert.ok(readFileSync('dist' + [...books][0]).length > 0)
-budget('All JS (gzip)', scripts, 176)
+budget('All JS (gzip)', scripts, 186)
 budget('All fonts', fonts, 340)
 budget('All images', images, 380)
 console.log('Build budgets passed (bytes)', { scripts, fonts, images })

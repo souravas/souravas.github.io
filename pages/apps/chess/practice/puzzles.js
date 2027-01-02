@@ -134,7 +134,12 @@ export class PuzzlePage {
     clearTimeout(T.timer)
     const side = this.sideOf(T.line)
     if (T.side !== side) {
-      T.board = ui.mountBoard(T.ui, side, move => this.onMove(move))
+      T.board = ui.mountBoard(
+        T.ui,
+        side,
+        move => this.onMove(move),
+        square => this.onTap(square),
+      )
       T.side = side
     }
     document.title = `${T.op.name}: ${T.line.name}`
@@ -193,6 +198,7 @@ export class PuzzlePage {
     parts.coach.innerHTML = this.coach()
     parts.coach.scrollTop = 0
     parts.tools.innerHTML = this.tools()
+    parts.tools.hidden = !parts.tools.childElementCount
     parts.lower.innerHTML = `${this.secret ? '' : `<p class="look"><b>What to look for</b> ${esc(op.look)}</p>`}${T.kind === 'misses' ? '' : this.boxes(op, line)}`
     ui.connect(parts, this.actions, { focus: this.focus })
   }

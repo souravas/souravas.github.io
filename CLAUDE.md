@@ -41,7 +41,7 @@ Omit `-- --open false` to open a browser. The [launch configurations](.claude/la
 | `/kannada` | [Kannada lessons](pages/hope/kannada/CLAUDE.md) |
 | `/quotes` | [Quote collection](pages/hope/quotes/CLAUDE.md) |
 | `/chess` | [Chess ratings and puzzle](pages/apps/chess/CLAUDE.md) |
-| `/chess/openings`, `/chess/endgames`, `/chess/tactics`, `/chess/blunders` | [Opening](pages/apps/chess/openings/CLAUDE.md), [endgame](pages/apps/chess/endgames/CLAUDE.md), [tactics](pages/apps/chess/tactics/CLAUDE.md) and [blunder](pages/apps/chess/blunders/CLAUDE.md) practice, with [shared parts](pages/apps/chess/practice/CLAUDE.md) |
+| `/chess/openings`, `/chess/endgames`, `/chess/tactics`, `/chess/blunders`, `/chess/pawns` | [Opening](pages/apps/chess/openings/CLAUDE.md), [endgame](pages/apps/chess/endgames/CLAUDE.md), [tactics](pages/apps/chess/tactics/CLAUDE.md), [blunder](pages/apps/chess/blunders/CLAUDE.md) and [pawn](pages/apps/chess/pawns/CLAUDE.md) practice, with [shared parts](pages/apps/chess/practice/CLAUDE.md) |
 | `/fit` | [Workout checklist](pages/apps/fit/CLAUDE.md) |
 | `/pomodoro` | [Focus timer](pages/apps/pomodoro/CLAUDE.md) |
 | `/cloud`, `/invest`, `/ipo` | [Cloud drives](pages/launchers/cloud/CLAUDE.md), [Investments](pages/launchers/invest/CLAUDE.md), [IPO trackers](pages/launchers/ipo/CLAUDE.md) |

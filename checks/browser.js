@@ -548,6 +548,52 @@ async function blunders(page) {
   console.log('Safe moves, mistakes and how to punish them passed')
 }
 
+// A tap answers, a slip on another pawn doesn't count, a number counts islands and a push makes a break.
+async function pawns(page) {
+  await page.setViewportSize(desktop)
+  await open(page, '/chess/')
+  await page.click('.play a[href="/chess/pawns/"]')
+  await page.click('.opening-row[href="#/o/isolated"]')
+  await checkAccessibility(page)
+  const coach = text => page.locator('.coach', { hasText: text }).waitFor()
+  await page.click('.puzzle-list .primary')
+  await coach('Tap it on the board')
+  await move(page, 'a1', 'a1')
+  await coach('Tap one of')
+  await page.getByRole('button', { name: 'Show me' }).click()
+  await coach('marked')
+  await checkAccessibility(page)
+  assert.ok(await boardFits(page), 'The board must fit on screen')
+  const zone = await page.evaluate(() => {
+    const board = document.querySelector('.board').getBoundingClientRect()
+    const square = document.querySelector('.square.zone').getBoundingClientRect()
+    return (
+      'abcdefgh'[Math.round(((square.x - board.x) / board.width) * 8)] +
+      (8 - Math.round(((square.y - board.y) / board.height) * 8))
+    )
+  })
+  await move(page, zone, zone)
+  await coach('with help')
+  await open(page, '/chess/pawns/#/o/islands')
+  await page.click('.puzzle-list .primary')
+  await page.getByRole('button', { name: '5', exact: true }).click()
+  await page.locator('.note', { hasText: 'Not that one' }).waitFor()
+  await checkAccessibility(page)
+  await open(page, '/chess/pawns/#/o/break')
+  await page.click('.puzzle-list .primary')
+  await page.getByRole('button', { name: 'Show me' }).click()
+  await move(page, ...(await arrow(page)))
+  await coach('attack each other')
+  await page.click('.back-link')
+  await page.click('.back-link')
+  await page.click('a[href="#/misses"]')
+  await page.locator('.panel header', { hasText: 'Missed positions, 1 of 2' }).waitFor()
+  await page.setViewportSize(phone)
+  await checkAccessibility(page)
+  await page.context().close()
+  console.log('Weak pawns, islands, pawn breaks and missed positions passed')
+}
+
 async function library(browser, origin) {
   const page = await session(browser, origin)
   await open(page, '/books/')
@@ -711,11 +757,13 @@ async function stability(browser, origin) {
     '/chess/endgames/#/t/square/judge/test',
     '/chess/tactics/#/o/fork',
     '/chess/blunders/#/o/guard',
+    '/chess/pawns/#/o/isolated',
     '/chess/',
     '/chess/openings/',
     '/chess/endgames/',
     '/chess/tactics/',
     '/chess/blunders/',
+    '/chess/pawns/',
   ]) {
     await open(page, path)
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -986,6 +1034,7 @@ async function offline(browser, origin) {
     'chess/endgames',
     'chess/tactics',
     'chess/blunders',
+    'chess/pawns',
     'books',
     'hope',
     'pomodoro',
@@ -1142,6 +1191,7 @@ try {
     await endgames(await session(browser, origin))
     await tactics(await session(browser, origin))
     await blunders(await session(browser, origin))
+    await pawns(await session(browser, origin))
     await library(browser, origin)
     await launchers(page)
     await savedChoices(page)

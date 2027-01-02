@@ -76,8 +76,9 @@ export class Board {
   at = null // the keyboard's square
   squares = {}
 
-  constructor(root, flip, onMove) {
-    Object.assign(this, { root, flip, onMove })
+  // onMove gets a move from `legal`, and onTap a square, while `taps` is on
+  constructor(root, flip, onMove, onTap) {
+    Object.assign(this, { root, flip, onMove, onTap })
     root.className = 'board'
     root.tabIndex = 0
     root.setAttribute('role', 'application')
@@ -105,8 +106,8 @@ export class Board {
     root.addEventListener('blur', () => this.cursor(null))
   }
 
-  // legal: the moves that may be played now, as chess.js lists them
-  set({ fen, last = [], legal = [], classes = {}, arrows = [] }) {
+  // legal: the moves that may be played now, as chess.js lists them. taps: whether any other square may be tapped
+  set({ fen, last = [], legal = [], classes = {}, arrows = [], taps = false }) {
     const want = readFen(fen)
     const now = {}
     const spare = []
@@ -123,8 +124,8 @@ export class Board {
       now[square] = piece
     }
     for (const piece of spare) piece.el.remove()
-    Object.assign(this, { pieces: now, legal, last, classes, selected: null })
-    this.root.classList.toggle('live', legal.length > 0)
+    Object.assign(this, { pieces: now, legal, last, classes, taps, selected: null })
+    this.root.classList.toggle('live', legal.length > 0 || taps)
     this.svg.innerHTML = arrows.map(a => arrow(a, this.flip)).join('')
     this.paint()
   }
@@ -172,7 +173,7 @@ export class Board {
     return x < 0 || y < 0 || x > 7 || y > 7 ? null : squareAt(x, y, this.flip)
   }
   down(e) {
-    if (e.button || !this.legal.length) return
+    if (e.button || !(this.legal.length || this.taps)) return
     const from = this.under(e)
     if (this.selected && this.legal.some(m => m.from === this.selected && m.to === from)) {
       e.preventDefault()
@@ -181,6 +182,10 @@ export class Board {
     }
     if (!this.can(from)) {
       this.select(null)
+      if (this.taps) {
+        e.preventDefault()
+        this.onTap(from)
+      }
       return
     }
     const again = this.selected === from
@@ -236,6 +241,10 @@ export class Board {
     } else if ((e.key === 'Enter' || e.key === ' ') && this.at) {
       e.preventDefault()
       if (this.selected && this.selected !== this.at && this.try(this.at)) return
+      if (this.taps && !this.can(this.at)) {
+        this.onTap(this.at)
+        return
+      }
       this.select(this.can(this.at) && this.selected !== this.at ? this.at : null)
     } else if (e.key === 'Escape') this.select(null)
   }

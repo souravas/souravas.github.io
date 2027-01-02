@@ -1,0 +1,30 @@
+<!doctype html>
+<html data-appearance="chess" lang="en" dir="ltr">
+<head>
+  <!--personal-head-->
+
+  <title>Chess pawns</title>
+  <meta name="description" content="Short chess board quizzes on weak pawns, passed pawns, pawn islands, outposts and pawn breaks, in positions from real games." />
+  <!--personal-icons-->
+
+  <!--fonts:inter-tight instrument-serif-->
+
+  <!--theme-head-->
+  <link rel="stylesheet" href="/pages/apps/chess/practice/style.css" />
+</head>
+<body>
+  <!--page-nav:start chess-->
+  <main class="page">
+    <div id="intro">
+      <h1><svg class="app-mark green" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 1.800 5.400H15v2h-1.500c.2 3 1.300 5 3.500 6.600V21H7v-4c2.200-1.600 3.300-3.600 3.500-6.600H9v-2h1.200A3 3 0 0 1 12 3Z"/></svg>Pawns</h1>
+      <p>Tap the weak pawn, the passed pawn, the outpost or the pawn break in positions from real games. Then see in one sentence what to do about it.</p>
+    </div>
+    <!-- A link to one set or position gets that page's own title from main.js. -->
+    <script>document.getElementById('intro').hidden = location.hash.length > 2</script>
+    <div id="view"></div>
+  </main>
+  <script type="module" src="/pages/apps/chess/pawns/main.js"></script>
+  <!--settings-->
+  <!--analytics-->
+</body>
+</html>

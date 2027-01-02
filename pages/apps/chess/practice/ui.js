@@ -114,13 +114,13 @@ export function trainer(title, { back, where, lower }) {
 }
 
 // Set up the board, seen from `side`.
-export function mountBoard(ui, side, onMove) {
+export function mountBoard(ui, side, onMove, onTap) {
   const flip = side === 'b'
   const spans = names => (flip ? names.toReversed() : names).map(name => `<span>${name}</span>`).join('')
   ui.board.innerHTML = ''
   ui.ranks.innerHTML = spans([8, 7, 6, 5, 4, 3, 2, 1])
   ui.files.innerHTML = spans([...FILES])
-  return new Board(ui.board, flip, onMove)
+  return new Board(ui.board, flip, onMove, onTap)
 }
 
 export const head = (small, big, lower = '') => `<p>${esc(small)}</p><h1>${esc(big)}</h1>${lower}`
