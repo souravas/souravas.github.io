@@ -433,8 +433,16 @@ async function endgames(page) {
     await page.locator('[data-do=next]').click()
   }
   await page.locator('.result').waitFor()
+
+  // A rook trade has three answers, and then plays itself out.
+  await open(page, '/chess/endgames/#/t/trade/judge/test')
+  await page.reload()
+  await page.getByRole('button', { name: 'A draw' }).click()
+  await page.getByRole('button', { name: 'Show me on the board' }).click()
+  await page.getByRole('button', { name: 'Show it again' }).waitFor()
+  await checkAccessibility(page)
   await page.context().close()
-  console.log('Endgame practice, stalemate, missed positions, the Philidor file and a quiz passed')
+  console.log('Endgame practice, stalemate, missed positions, the Philidor file and two quizzes passed')
 }
 
 // A puzzle plays the other side's move first. A wrong move is explained, hints show

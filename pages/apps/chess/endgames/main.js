@@ -37,7 +37,8 @@ async function fetchPhilidor() {
   await philidor.load()
   if (!philidor.data) throw new Error('No Philidor positions')
 }
-const isReady = name => (name === 'philidor' ? !!philidor.data : !!table(name))
+// The rook trades are in a file of their own and need nothing worked out.
+const isReady = name => name === 'trade' || (name === 'philidor' ? !!philidor.data : !!table(name))
 // One at a time, so two lessons never do the same work
 let queue = Promise.resolve()
 function load(name) {
@@ -52,12 +53,13 @@ function load(name) {
 }
 // Ahead of time, for an exercise that is likely to come next
 const warmUp = ({ ending, files = [0] }) => {
-  for (const f of files) load(tableFor(ending, f)).catch(() => {})
+  for (const f of files) if (!isReady(tableFor(ending, f))) load(tableFor(ending, f)).catch(() => {})
 }
 
 /* ---------- All endgames ---------- */
 const sides = ({ lines }) => {
   const played = new Set(lines.filter(line => !line.quiz).map(line => line.side))
+  if (!played.size) return 'you judge it'
   return played.size > 1 ? 'you play both sides' : played.has('w') ? 'you win it' : 'you hold the draw'
 }
 const lessonRow = op =>
@@ -180,7 +182,7 @@ async function setUp() {
     if (T !== mine || T.line !== line) return // left meanwhile
   }
   if (line.quiz) {
-    T.quiz = given ? { fen: given, ...askAgain(line, given) } : deal(line, wanted)
+    T.quiz = { at: 0, ...(given ? { fen: given, ...askAgain(line, given) } : deal(line, wanted)) }
     T.game = { game: new Chess(T.quiz.fen), box: () => [] }
     T.state = 'ask'
   } else {
@@ -196,6 +198,7 @@ async function setUp() {
   if (T.state === 'opp') T.timer = setTimeout(theirs, 700)
 }
 function askAgain(line, fen) {
+  if (line.cards) return line.cards.find(card => card.fen === fen)
   const pos = read(fen)
   return line.ask(pos, value(pos), line.ask.length > 2 ? new SolvedGame(line, fen).options() : null)
 }
@@ -290,6 +293,7 @@ function answer(i) {
 }
 
 function finish(end) {
+  clearTimeout(T.timer)
   const { op, line } = T
   T.end = end
   if (T.round + 1 < T.rounds) T.state = 'next'
@@ -318,23 +322,23 @@ function takeBack() {
   T.ui.board.focus({ preventScroll: true })
 }
 
-// Show on the board what a wrong move leads to.
+// Show on the board what a wrong move leads to, or how a quiz position goes on.
 function playOut() {
   clearTimeout(T.timer)
-  const { wrong } = T
-  Object.assign(wrong, { at: 0, running: true })
+  const show = T.quiz ?? T.wrong
+  Object.assign(show, { at: 0, running: true })
   render()
   const step = () => {
-    wrong.at++
-    wrong.running = wrong.at < wrong.shown.length
+    show.at++
+    show.running = show.at < show.shown.length
     render()
-    if (wrong.running) T.timer = setTimeout(step, 900)
+    if (show.running) T.timer = setTimeout(step, 900)
   }
   T.timer = setTimeout(step, 450)
 }
-function wrongPosition() {
-  const { fen: after, last, shown, at } = T.wrong
-  const game = new Chess(after)
+// The position after the first `at` of some moves
+function position({ fen: from, last = [], shown, at }) {
+  const game = new Chess(from)
   const moves = shown.slice(0, at).map(uci => game.move(fromUci(uci)))
   const m = moves.at(-1)
   return { fen: game.fen(), last: m ? [m.from, m.to] : last }
@@ -376,7 +380,7 @@ function render() {
   renderTools()
   renderMethod()
   for (const el of parts.coach.querySelectorAll('[data-answer]')) el.onclick = () => answer(+el.dataset.answer)
-  ui.connect(parts, ACTIONS, { onMode: setMode, focus: !T.wrong?.running })
+  ui.connect(parts, ACTIONS, { onMode: setMode, focus: !T.wrong?.running && !T.quiz?.running })
 }
 
 function setMode(mode) {
@@ -393,10 +397,14 @@ function renderBoard() {
   if (!T.game) board.set({ fen: '8/8/8/8/8/8/8/8 w - - 0 1' })
   else if (T.view !== null) board.set(T.history[T.view])
   else if (state === 'wait') board.set(T.show)
-  else if (quiz) board.set({ fen: quiz.fen, classes: state === 'told' ? { zone: names(quiz.zone) } : {} })
-  else if (state === 'wrong') {
+  else if (quiz) {
+    const { fen, last } = quiz.at ? position(quiz) : quiz
+    const arrows =
+      quiz.at || !(T.line.cards || state === 'told') || !quiz.shown ? [] : [{ ...fromUci(quiz.shown[0]), color: BLUE }]
+    board.set({ fen, last, arrows, classes: state === 'told' && !quiz.at ? { zone: names(quiz.zone) } : {} })
+  } else if (state === 'wrong') {
     const { running, shown, last: bad, at } = T.wrong
-    const now = wrongPosition()
+    const now = position(T.wrong)
     const arrows = !running && !at && shown.length ? [{ ...fromUci(shown[0]), color: RED }] : []
     board.set({ fen: now.fen, last: at ? now.last : [], classes: at ? {} : { bad }, arrows })
   } else if (state === 'you') {
@@ -428,7 +436,8 @@ function coach() {
   if (state === 'told') {
     const right = quiz.given === quiz.answer
     const verdict = ui.note(right ? 'green' : 'red', `${right ? 'Right.' : 'No.'} ${line.told[quiz.answer]}`, quiz.text)
-    return verdict + acts(button('next', T.round + 1 < T.rounds ? 'Next position' : 'Finish', true))
+    const more = quiz.shown?.length > 1 ? button('out', quiz.at ? 'Show it again' : 'Show me on the board') : ''
+    return verdict + acts(button('next', T.round + 1 < T.rounds ? 'Next position' : 'Finish', true), more)
   }
   if (state === 'done') return done()
   if (state === 'next')

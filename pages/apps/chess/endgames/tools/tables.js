@@ -6,9 +6,10 @@
                 square of Black's king, White's king, the first piece and the
                 third piece, the half-moves left
 <name>.jsonl    a pawn ending: the same for the two kings, one line for each
-                arrangement of the pawns
+                arrangement of the pawns and the bishop, if there is one
 decoy.jsonl     every position the decoy exercises can lead to, with what the
-                page says about it */
+                page says about it
+trades.json     the rook endings of trades.js, with their answers and moves */
 import { createHash } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -17,6 +18,7 @@ import { NONE, TABLES, inCheck, prepare, read, table, value, write } from '../en
 import { optionsOf } from '../game.js'
 import { LESSONS } from '../lessons.js'
 import { near } from '../solver.js'
+import { TRADES } from '../trades.js'
 
 const squares = Array.from({ length: 64 }, (_, i) => i)
 
@@ -26,6 +28,12 @@ export function fingerprint(name) {
   for (const side of table(name).sets) for (const set of side) hash.update(set)
   return hash.digest('hex').slice(0, 16)
 }
+// The same for trades.js
+export const tradesPrint = () =>
+  createHash('sha256')
+    .update(JSON.stringify(TRADES.map(({ fen, answer, shown }) => [fen, answer, shown])))
+    .digest('hex')
+    .slice(0, 16)
 export function solveAll() {
   for (const name of TABLES) for (const _ of prepare(name));
   return TABLES
@@ -77,13 +85,13 @@ if (import.meta.main) {
   for (const name of names) {
     const probe = table(name)
     if (probe.pawns) {
-      const lines = probe.pawns.map(([white, black]) => {
+      const lines = probe.pawns.map(([white, black, bishop]) => {
         const all = Buffer.alloc(2 * 4096)
         let i = 0
         for (const turn of 'wb')
           for (const bk of squares)
-            for (const wk of squares) all[i++] = near(bk, wk) ? NONE : probe(turn, bk, wk, white, black)
-        return JSON.stringify({ white, black, n: all.toString('base64') })
+            for (const wk of squares) all[i++] = near(bk, wk) ? NONE : probe(turn, bk, wk, white, black, bishop)
+        return JSON.stringify({ white, black, bishop, n: all.toString('base64') })
       })
       writeFileSync(resolve(folder, `${name}.jsonl`), lines.join('\n') + '\n')
       continue
@@ -107,4 +115,5 @@ if (import.meta.main) {
     resolve(folder, 'tables.json'),
     JSON.stringify({ starts: count, fingerprints: Object.fromEntries(names.map(n => [n, fingerprint(n)])) }),
   )
+  writeFileSync(resolve(folder, 'trades.json'), JSON.stringify({ print: tradesPrint(), trades: TRADES }))
 }

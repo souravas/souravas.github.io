@@ -16,12 +16,15 @@ says which ending it is (see endings.js) and how to find a starting position:
   runs     White only pushes the pawn
 A `quiz` asks a question instead. `choices` are the buttons, and `told` says each
 answer once it is out. `ask` turns a position into the answer's number with the
-explanation and the squares to color, or null to try another one.
+explanation and the squares to color, or null to try another one. It may add
+`shown`, moves that the page can play on the board afterwards. With `cards` the
+quiz takes its positions from a list instead of making them.
 
 After changing make or fits, run npm test. It plays every exercise. */
 import { NONE, box, file, rank, value } from './endings.js'
-import { faceToFace, inSquare } from './coach.js'
-import { distance, near } from './solver.js'
+import { faceToFace, inSquare, shoulders } from './coach.js'
+import { distance, near, neighbors } from './solver.js'
+import { TRADES } from './trades.js'
 
 export const LESSONS = []
 const lesson = o => LESSONS.push({ marks: [], side: 'w', ...o, lines: [] })
@@ -421,6 +424,173 @@ exercise('judge', 'Win or draw?', 'Who gets to the corner first?', {
 })
 
 lesson({
+  id: 'bishop',
+  group: 'theory',
+  name: 'Edge pawn with the wrong bishop',
+  tag: 'The bishop can never guard the corner. Everything depends on who gets there first.',
+  target: '5k2/8/4B1K1/7P/8/8/8/8 b - - 0 1',
+  marks: ['h8', 'g8', 'g7', 'h7'],
+  target_note:
+    'The bishop walks on light squares and the corner is dark. White still wins here, because king and bishop keep the black king away from the marked squares.',
+  plan: [
+    'Can your bishop ever attack the corner where the pawn queens? If it can, you win. If not, the corner is all that counts.',
+    "Don't push yet. First look at the way the black king takes to the corner.",
+    'Shut that way, with your king or with the bishop.',
+    'Keep it shut and bring your own king next to the corner.',
+    'Only then push the pawn all the way.',
+  ],
+  hold: [
+    'Run for the corner at once, in front of the pawn. Leave everything else.',
+    'In the corner or next to it, it is always a draw.',
+    "Step in and out of it. The bishop can't attack the corner, so nobody can drive you away.",
+    'Take the pawn if it comes loose.',
+  ],
+})
+// A bishop on the color of the corner where the pawn queens, or the other one
+const colorOf = s => (file(s) + rank(s)) % 2
+const guardsCorner = pos => colorOf(pos.white[1][1]) === colorOf(corner(pos))
+const bishopEnding = (r, turn, ranks, right = 0) => {
+  const edge = r(0, 1) * 7
+  const s = r(0, 63)
+  const bishop = (colorOf(s) === colorOf(at(edge, 7))) === !!right ? s : s ^ 1
+  const pawn = at(edge, r(...ranks))
+  return {
+    turn,
+    wk: r(0, 63),
+    bk: at(Math.abs(edge - r(0, 4)), r(3, 7)),
+    white: [
+      ['p', pawn],
+      ['b', bishop],
+    ],
+    black: [],
+  }
+}
+const toCorner = pos => distance(pos.bk, corner(pos))
+exercise('hold', 'Run for the corner', "You're the lone king. Get there before they shut you out", {
+  ending: 'bishop',
+  core: true,
+  side: 'b',
+  rounds: 3,
+  make: r => bishopEnding(r, 'b', [2, 5]),
+  fits: (pos, n, moves) =>
+    toCorner(pos) >= 2 &&
+    tricky(pos, n, moves) &&
+    !moves.some(o => o.m.captured) &&
+    moves.filter(o => !wins(o.n)).length <= moves.length / 2,
+})
+exercise('win', 'Shut the king out', 'Block the way to the corner before you push', {
+  ending: 'bishop',
+  core: true,
+  rounds: 3,
+  make: r => bishopEnding(r, 'w', [1, 4]),
+  fits: (pos, n, moves) =>
+    wins(n) &&
+    n >= 7 &&
+    n <= 17 &&
+    !moves.some(o => o.type === 'p' && wins(o.n)) &&
+    moves.filter(o => wins(o.n)).length <= 4,
+})
+exercise('judge', 'Win or draw?', 'Look at the bishop first, then at the black king', {
+  ending: 'bishop',
+  quiz: true,
+  rounds: 8,
+  question: pos => `${pos.turn === 'w' ? 'White' : 'Black'} to move. Does White win?`,
+  choices: ['White wins', 'Draw'],
+  told: ['White wins.', "It's a draw."],
+  make: r => bishopEnding(r, 'wb'[r(0, 1)], [2, 5], !r(0, 2)),
+  ask(pos, n) {
+    const q = corner(pos)
+    const far = toCorner(pos)
+    // Nothing may be lost on the next move, or it would be about that.
+    if (pos.white.some(([, s]) => near(pos.bk, s))) return null
+    const say = (answer, text) => ((answer === 0) === wins(n) ? { answer, text, zone: [q] } : null)
+    if (guardsCorner(pos))
+      return far <= 2
+        ? say(0, 'This bishop can attack the corner, so the black king gets driven out of it. The pawn queens.')
+        : null
+    if (far <= 1)
+      return say(
+        1,
+        'The bishop can never attack this corner, and the black king is there already. Nobody can drive it out.',
+      )
+    return wins(n)
+      ? say(0, "The bishop can't guard this corner, but the black king gets shut out before it arrives.")
+      : say(1, "The bishop can't guard this corner, and the black king gets there in time.")
+  },
+})
+
+lesson({
+  id: 'shoulder',
+  group: 'theory',
+  name: 'Shouldering',
+  tag: "Stand in the other king's way, so that your pawn gets through.",
+  target: '4k3/6K1/8/8/7P/8/8/8 b - - 0 1',
+  marks: ['f8', 'f7', 'f6'],
+  target_note:
+    "Kings can't stand next to each other, so the marked squares are closed. The black king can't get to the pawn any more.",
+  plan: [
+    'Can the black king catch the pawn? Look at the square. If it is outside, just run.',
+    'If it is inside, find the way it has to take to the pawn.',
+    "Step into that way with your own king. Kings can't stand next to each other, so yours is a wall.",
+    'Stay beside the black king, between it and the pawn.',
+    'Run once it has no way around in time.',
+  ],
+})
+// Exactly one move wins: a step of the king into the other king's way
+const onlyStep = (pos, n, moves) => {
+  if (!wins(n) || !inSquare(pos, pawnAt(pos)) || rank(pos.wk) < rank(pawnAt(pos))) return null
+  if (Math.abs(file(pos.bk) - file(pawnAt(pos))) < 2) return null
+  const good = moves().filter(o => wins(o.n))
+  return good.length === 1 && good[0].type === 'k' && shoulders(pos, good[0].to) ? good[0] : null
+}
+const shoulderAt = (r, ranks) => {
+  const bk = r(0, 63)
+  return white({ turn: 'w', wk: bk + r(-3, 3) + 8 * r(-3, 3), bk, white: [['p', at(r(0, 7), r(...ranks))]] })
+}
+exercise('step', 'The only step', 'One king step wins, and every other move draws', {
+  ending: 'shoulder',
+  core: true,
+  rounds: 3,
+  make: r => shoulderAt(r, [1, 4]),
+  fits: (pos, n, moves) => n <= 11 && !!onlyStep(pos, n, () => moves),
+})
+exercise('far', 'A longer way', 'The same wall, and then a few more careful steps', {
+  ending: 'shoulder',
+  rounds: 2,
+  make: r => shoulderAt(r, [1, 2]),
+  fits: (pos, n, moves) => n >= 13 && !!onlyStep(pos, n, () => moves),
+})
+exercise('judge', 'Run, or block first?', 'Look at the square before you touch the pawn', {
+  ending: 'shoulder',
+  quiz: true,
+  rounds: 8,
+  question: () => 'White to move. What wins?',
+  choices: ['Push the pawn', 'Block with the king'],
+  told: ['The pawn just runs.', 'The king has to block first.'],
+  make: r => shoulderAt(r, [1, 4]),
+  ask(pos, n, moves) {
+    const pawn = pawnAt(pos)
+    if (!wins(n) || near(pos.bk, pawn) || rank(pos.bk) <= rank(pawn)) return null
+    const step = onlyStep(pos, n, () => moves)
+    if (step)
+      return {
+        answer: 1,
+        zone: neighbors(step.to).filter(s => s !== pos.wk),
+        shown: [step.m.lan],
+        text: "The black king is inside the pawn's square and would catch it. This step closes the marked squares, and it has to go around.",
+      }
+    const runs = moves.filter(o => wins(o.n))
+    const close = distance(pos.bk, at(file(pawn), 7)) - (7 - rank(pawn))
+    if (inSquare(pos, pawn) || close > 3 || runs.some(o => o.type === 'k')) return null
+    return {
+      answer: 0,
+      zone: square(pos, pawn),
+      text: "The black king is outside the pawn's square. The pawn has to run now, before it gets in.",
+    }
+  },
+})
+
+lesson({
   id: 'decoy',
   group: 'theory',
   name: 'Outside pawn as a decoy',
@@ -496,6 +666,35 @@ exercise('behind', 'The pawn steps forward', 'Time to change the plan and check 
   side: 'b',
 })
 exercise('full', 'The whole defense', 'Both parts, one after the other', { ending: 'philidor', side: 'b' })
+
+lesson({
+  id: 'trade',
+  group: 'theory',
+  name: 'Trade the rooks or not?',
+  tag: 'Work out the pawn ending before you take.',
+  target: '8/8/8/6P1/6k1/8/1p6/1R2r1K1 w - - 0 1',
+  marks: ['g5', 'b2'],
+  target_note:
+    'Taking the rook is check, but the black pawn takes back and queens. Before you trade, picture the board without the rooks.',
+  plan: [
+    'Picture the board after the trade, with the king or the pawn that takes back on its new square.',
+    'Whose pawn needs fewer steps to queen? After an even trade it is your move.',
+    "Can a king still catch the other side's pawn? Think of its square.",
+    'If nobody can just run, see whose king reaches the pawns first.',
+    'Won? Trade at once. Lost? Keep the rooks on, because a rook can still fight.',
+  ],
+})
+// These positions come from trades.js, so they have no `make`.
+exercise('judge', 'What is left?', 'Win, draw or loss once the rooks are gone', {
+  ending: 'trade',
+  core: true,
+  quiz: true,
+  rounds: 6,
+  cards: TRADES,
+  question: () => 'You could trade the rooks now. What is the pawn ending after that?',
+  choices: ['I win it', 'A draw', 'I lose it'],
+  told: ['It is won, so trade.', "It's a draw.", 'It is lost, so keep the rooks on.'],
+})
 
 lesson({
   id: 'queenpawn',

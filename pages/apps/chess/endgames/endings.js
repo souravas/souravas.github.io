@@ -41,8 +41,8 @@ export function write({ turn, wk, bk, white, black }) {
 /* ---------- Solved endings ----------
    Each is solved the first time a lesson needs it, and kept. The names are White's
    pieces, then Black's: qp0 is a queen against a pawn on the a-file one step
-   from promoting, qp0far with two steps to go, and decoy4 the outside pawn with
-   the blocked pawns on the e-file. */
+   from promoting, qp0far with two steps to go, decoy4 the outside pawn with
+   the blocked pawns on the e-file, and bp a bishop with an a-pawn. */
 const solved = {}
 const mirrored = s => s ^ 7
 const PAWNS = Array.from({ length: 48 }, (_, i) => [[i + 8], []])
@@ -59,8 +59,19 @@ function decoyPawns(f) {
   for (let r = PAIR + 1; r > 0; r--) pairs.push([[], [at(r)]])
   return [[], ...[1, 2, 3, 4, 5, 6].map(r => [r * 8])].flatMap(a => pairs.map(([w, b]) => [[...a, ...w], b]))
 }
-// Does a new queen win against what Black has left?
-function queenWins(bk, wk, q, [mine, theirs]) {
+// An a-pawn with the bishop anywhere, or after the bishop is lost
+const BISHOP = [1, 2, 3, 4, 5, 6].flatMap(r => {
+  const squares = Array.from({ length: 64 }, (_, s) => s).filter(s => s !== r * 8)
+  return [[[r * 8], []], ...squares.map(s => [[r * 8], [], s])]
+})
+// Can Black's king neither stay nor move, without being in check, against a bishop and a piece on q?
+function stalemated(type, bk, wk, q, bishop) {
+  const hit = t => sees(type, q, t, wk, bishop) || sees('b', bishop, t, wk, q)
+  return !hit(bk) && neighbors(bk).every(t => near(t, wk) || hit(t))
+}
+// Does a new queen win against what Black has left? With a bishop, a rook will do where the queen is stalemate.
+function queenWins(bk, wk, q, [mine, theirs, bishop = -1]) {
+  if (bishop >= 0) return ['q', 'r'].some(type => !stalemated(type, bk, wk, q, bishop))
   if (!mine.length && !theirs.length) return solved.q('b', bk, wk, q) !== NONE
   if (mine.length || rank(theirs[0]) > 2) return true
   return value({ turn: 'b', bk, wk, white: [['q', q]], black: [['p', theirs[0]]] }) !== NONE
@@ -74,10 +85,13 @@ function rivalLoses(bk, wk, t, mine) {
   return value({ turn: 'b', bk, wk, white: [['q', q]], black: [['q', t]] }) !== NONE
 }
 
-// Whether White wins after making a queen
+// Whether White wins after making a queen, or a rook beside a bishop
 export function newQueen({ bk, wk, white, black }) {
   const pawns = side => side.filter(([t]) => t === 'p')
-  const q = white.find(([t]) => t === 'q')[1]
+  const [type, q] = white.find(([t]) => t === 'q' || t === 'r')
+  const bishop = white.find(([t]) => t === 'b')?.[1]
+  if (bishop !== undefined)
+    return (!near(bk, q) || near(wk, q) || sees('b', bishop, q, wk)) && !stalemated(type, bk, wk, q, bishop)
   if (near(bk, q) && !near(wk, q)) return value({ turn: 'w', bk: q, wk, white: pawns(white), black }) !== NONE
   if (black.some(([t]) => t === 'q')) return value({ turn: 'b', bk, wk, white: [['q', q]], black }) !== NONE
   return queenWins(
@@ -96,6 +110,7 @@ const SOLVERS = {
   qr: () => solveHeavy('q', { mine: 'r' }),
   qvq: () => solveHeavy('q', { foe: 'q', lone: solved.q }),
   p: () => solvePawns(PAWNS, queenWins),
+  bp: () => solvePawns(BISHOP, queenWins),
 }
 for (const f of [0, 1, 2, 3]) {
   SOLVERS[`qp${f}`] = () => solveHeavy('q', { foe: 'p', pawn: 8 + f, next: solved.qvq, lone: solved.q })
@@ -104,7 +119,7 @@ for (const f of [0, 1, 2, 3]) {
 for (const f of [4, 5, 6]) SOLVERS[`decoy${f}`] = () => solvePawns(decoyPawns(f), queenWins, rivalLoses)
 
 // What each table is worked out from
-const FROM = { qvq: ['q'], p: ['q'] }
+const FROM = { qvq: ['q'], p: ['q'], bp: ['p'] }
 for (const f of [0, 1, 2, 3]) Object.assign(FROM, { [`qp${f}`]: ['qvq'], [`qp${f}far`]: [`qp${f}`] })
 for (const f of [4, 5, 6]) FROM[`decoy${f}`] = ['p', `qp${7 - f}far`]
 export const TABLES = Object.keys(SOLVERS)
@@ -112,7 +127,9 @@ export const table = name => solved[name]
 
 // The table an ending needs. With a pawn on its last step or a decoy, that depends on the pawn's file.
 export const tableFor = (ending, f) =>
-  ({ queen: 'q', rook: 'r', pawn: 'p', queenpawn: `qp${f}`, decoy: `decoy${f}` })[ending] ?? ending
+  ({ queen: 'q', rook: 'r', pawn: 'p', shoulder: 'p', bishop: 'bp', queenpawn: `qp${f}`, decoy: `decoy${f}` })[
+    ending
+  ] ?? ending
 export function fileFor(ending, { black }) {
   const f = black.length ? file(black[0][1]) : 0
   return ending === 'decoy' ? Math.max(f, 7 - f) : Math.min(f, 7 - f)
@@ -140,6 +157,11 @@ export function value({ turn, wk, bk, white, black }) {
     const m = file(at[1]) > 3 ? mirrored : s => s
     const name = `qp${file(m(at[1]))}${rank(at[1]) === 2 ? 'far' : ''}`
     return solved[name](turn, m(bk), m(wk), m(at[0]), m(at[1]))
+  }
+  if (key === 'bp' || key === 'pb') {
+    const [bishop, pawn] = key === 'bp' ? at : [at[1], at[0]]
+    const m = file(pawn) ? mirrored : s => s
+    return solved.bp(turn, m(bk), m(wk), [m(pawn)], [], m(bishop))
   }
   if (key === 'pvq' && turn === 'w') return rivalLoses(bk, wk, at[1], [at[0]]) ? 1 : NONE
   if (/^p*(vp)?$/.test(key)) {

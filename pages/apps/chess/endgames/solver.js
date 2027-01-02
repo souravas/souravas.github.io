@@ -41,10 +41,10 @@ export const distance = (a, b) => DIST[a * 64 + b]
 export const near = (a, b) => DIST[a * 64 + b] <= 1
 export const neighbors = a => NEAR[a]
 
-// Does a queen ('q') or rook ('r') on `from` attack `to`, with other pieces on a and b (-1 for none)?
+// Does a queen ('q'), rook ('r') or bishop ('b') on `from` attack `to`, with other pieces on a and b (-1 for none)?
 export function sees(type, from, to, a = -1, b = -1) {
   const d = DIR[from * 64 + to]
-  if (!d || (type === 'r' && d % 2)) return false
+  if (!d || (type === 'r' && d % 2) || (type === 'b' && d % 2 === 0)) return false
   const far = DIST[from * 64 + to]
   if (a >= 0 && DIR[from * 64 + a] === d && DIST[from * 64 + a] < far) return false
   return !(b >= 0 && DIR[from * 64 + b] === d && DIST[from * 64 + b] < far)
@@ -284,15 +284,18 @@ export function* solveHeavy(type, { mine, foe, pawn, next, lone } = {}) {
   return probe
 }
 
-/* ---------- Kings and pawns ----------
+/* ---------- Kings and pawns, and a bishop ----------
    The goal is a new queen that can't be taken. Here the bits are the squares
    of White's king, and an entry is the pawns with Black's king.
      pawns:  every arrangement to solve, as [White's, Black's]. One that can be
-             reached but isn't in the list counts as not winning.
+             reached but isn't in the list counts as not winning. White may
+             have a bishop too, whose square comes third. Then Black has no
+             pawns, because the bishop never takes one here.
      queens: whether White's new queen wins, from Black's king, White's king,
-             the queen's square and the other pawns
+             the queen's square and the rest of the arrangement
      rivals: the same after Black made a queen first, with White to move */
-const keyOf = pawns => pawns.map(side => side.toSorted((a, b) => a - b).join()).join('/')
+const keyOf = ([mine, theirs, bishop = '']) =>
+  [mine, theirs].map(side => side.toSorted((a, b) => a - b).join()).join('/') + `/${bishop}`
 const without = (list, s) => list.filter(t => t !== s)
 
 export function* solvePawns(pawns, queens, rivals) {
@@ -306,34 +309,36 @@ export function* solvePawns(pawns, queens, rivals) {
   const white = []
   const black = []
   const places = [] // [entry, White's moves, Black's moves]
-  for (const [n, [mine, theirs]] of pawns.entries()) {
+  for (const [n, [mine, theirs, bishop = -1]] of pawns.entries()) {
     const taken = new Set([...mine, ...theirs])
+    // Where White's king leaves the bishop's line to a square open. Black's king doesn't block it: it moves along it.
+    const clear = (half, t) =>
+      bishop >= 0 && sees('b', bishop, t) && !mine.some(s => s !== t && !sees('b', bishop, t, s))
+        ? ~between(half, bishop, t)
+        : 0
     const guarded = new Set(mine.flatMap(s => [s + 7, s + 9].filter(t => near(t, s))))
     const hit = theirs.flatMap(s => [s - 9, s - 7].filter(t => near(t, s)))
-    const number = (a, b) => numbers.get(keyOf([a, b])) ?? -1
+    const number = (a, b, c = bishop < 0 ? undefined : bishop) => numbers.get(keyOf([a, b, c])) ?? -1
+    if (bishop >= 0) taken.add(bishop)
     for (let bk = 0; bk < 64; bk++) {
       if (taken.has(bk)) continue
       const e = n * 64 + bk
       const empty = s => !taken.has(s) && s !== bk
       const ours = [] // pushes, captures and queens that get taken: the entry after it, and what it depends on
       const replies = [] // the entry after it or -1, and the squares where White's king prevents it
-      const check = guarded.has(bk)
+      const check = half => (guarded.has(bk) ? -1 : clear(half, bk))
       for (const s of mine) {
         if (!empty(s + 8)) continue
         if (s >= 48) {
-          const rest = [without(mine, s), theirs]
+          const rest = [without(mine, s), theirs, bishop]
           const exposed = near(bk, s + 8)
+          const safe = wk => near(wk, s + 8) || (clear(high(wk), s + 8) >>> (wk & 31)) & 1
           for (let wk = 0; wk < 64; wk++)
-            if (
-              empty(wk) &&
-              wk !== s + 8 &&
-              !near(wk, bk) &&
-              (!exposed || near(wk, s + 8)) &&
-              queens(bk, wk, s + 8, rest)
-            )
+            if (empty(wk) && wk !== s + 8 && !near(wk, bk) && (!exposed || safe(wk)) && queens(bk, wk, s + 8, rest))
               prize[e * 2 + high(wk)] |= 1 << wk
           // Giving the queen away can win too, when the king comes too late for the other pawn.
-          if (exposed && number(...rest) >= 0) ours.push({ e: number(...rest) * 64 + s + 8, lures: s + 8 })
+          const left = number(without(mine, s), theirs)
+          if (exposed && left >= 0) ours.push({ e: left * 64 + s + 8, lures: s + 8 })
           continue
         }
         for (const t of s < 16 && empty(s + 16) ? [s + 8, s + 16] : [s + 8]) {
@@ -346,13 +351,20 @@ export function* solvePawns(pawns, queens, rivals) {
         const after = number(mine, without(theirs, s))
         if (after >= 0) ours.push({ e: after * 64 + bk, takes: s })
       }
+      for (const { straight, squares } of bishop < 0 ? [] : RAYS[bishop]) {
+        for (const t of straight ? [] : squares) {
+          if (!empty(t)) break
+          const path = half => between(half, bishop, t) | bitIn(half, t)
+          ours.push({ e: number(mine, theirs, t) * 64 + bk, path: [path(0), path(1)] })
+        }
+      }
       for (const t of NEAR[bk]) {
         if (guarded.has(t) || theirs.includes(t)) continue
-        const after = mine.includes(t) ? number(without(mine, t), theirs) : n
-        const stop = half => AROUND[t * 2 + half] | bitIn(half, t)
+        const after = mine.includes(t) ? number(without(mine, t), theirs) : t === bishop ? number(mine, theirs, '') : n
+        const stop = half => AROUND[t * 2 + half] | bitIn(half, t) | (t === bishop ? 0 : clear(half, t))
         replies.push({ e: after < 0 ? -1 : after * 64 + t, stop: [stop(0), stop(1)] })
       }
-      for (const s of check ? [] : theirs) {
+      for (const s of guarded.has(bk) ? [] : theirs) {
         if (!empty(s - 8)) continue
         for (const t of s >= 48 && empty(s - 16) ? [s - 8, s - 16] : [s - 8]) {
           const after = t < 8 ? -1 : number(mine, [...without(theirs, s), t])
@@ -366,10 +378,10 @@ export function* solvePawns(pawns, queens, rivals) {
       for (let half = 0; half < 2; half++) {
         let free = ~AROUND[bk * 2 + half] & ~bitIn(half, bk)
         for (const s of taken) free &= ~bitIn(half, s)
-        legal[e * 2 + half] = check ? 0 : free
+        legal[e * 2 + half] = free & ~check(half)
         for (const s of hit) free &= ~bitIn(half, s)
         open[e * 2 + half] = free
-        checked[e * 2 + half] = check ? -1 : 0
+        checked[e * 2 + half] = check(half)
       }
       places.push({ e, ours, replies })
     }
@@ -428,8 +440,8 @@ export function* solvePawns(pawns, queens, rivals) {
   }
 
   const find = lookup(white, black)
-  const probe = (turn, bk, wk, mine, theirs = []) => {
-    const n = numbers.get(keyOf([mine, theirs]))
+  const probe = (turn, bk, wk, mine, theirs = [], bishop = undefined) => {
+    const n = numbers.get(keyOf([mine, theirs, bishop]))
     return n === undefined ? NONE : find(turn, n * 64 + bk, wk)
   }
   Object.assign(probe, { pawns, sets: [white, black] })

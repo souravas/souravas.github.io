@@ -4,11 +4,12 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { Chess } from '../practice/chess.js'
 import { NONE, fileFor, read, squareOf, value } from './endings.js'
-import { SolvedGame, choose, deal } from './game.js'
+import { SolvedGame, choose, deal, optionsOf } from './game.js'
 import { LESSONS } from './lessons.js'
 import { PhilidorGame } from './philidor.js'
 import { missed, missList, reset, solved, update, upNext } from './progress.js'
-import { fingerprint, solveAll } from './tools/tables.js'
+import { distance } from './solver.js'
+import { fingerprint, solveAll, tradesPrint } from './tools/tables.js'
 
 const json = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
 const philidor = json('philidor.json')
@@ -22,6 +23,7 @@ test('the solver still finds what was compared with Syzygy', () => {
   const { tables } = json('tools/checked.json')
   for (const name of names)
     assert.equal(fingerprint(name), tables[name]?.table, `Run tools/verify.py again, ${name} has changed`)
+  assert.equal(tradesPrint(), tables.trades?.table, 'Run tools/verify.py again, trades.js has changed')
 })
 
 test('the results the book leaves out', () => {
@@ -104,17 +106,63 @@ test('the same position a third time is a draw, not a slower win', () => {
   assert.equal(play('a1', 'b1').title, 'A draw by repetition')
 })
 
-test('a quiz asks for both answers, and the solver agrees with each', () => {
-  for (const { line, id } of exercises.filter(x => x.line.quiz))
-    for (const want of [0, 1])
+// What the solver says the answer is. verify.py checks the trades, which need bigger tables.
+const ANSWERS = {
+  'square/judge': wins => (wins ? 1 : 0),
+  // Does a pawn move win?
+  'shoulder/judge': (wins, fen) => (optionsOf(new Chess(fen)).some(o => o.type === 'p' && o.n !== NONE) ? 0 : 1),
+}
+test('a quiz asks for every answer, and the solver agrees with each', () => {
+  for (const { line, id } of exercises.filter(x => x.line.quiz)) {
+    assert.equal(line.told.length, line.choices.length)
+    for (const want of line.choices.keys())
       for (let i = 0; i < 40; i++) {
-        const { fen, answer, text, zone } = start(line, want)
-        const wins = value(read(fen)) !== NONE
-        if (line.files) assert.ok(line.files.includes(fileFor(line.ending, read(fen))))
+        const { fen, answer, text, zone, shown = [] } = start(line, want)
+        assert.ok(text && Array.isArray(zone) && line.question(read(fen)))
         assert.equal(answer, want)
-        assert.equal(wins, id === 'square/judge' ? answer === 1 : answer === 0, `${id} ${fen}`)
-        assert.ok(text && Array.isArray(zone) && line.question(read(fen)) && line.told.length === 2)
+        const game = new Chess(fen)
+        for (const uci of shown) game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
+        if (line.cards) continue
+        if (line.files) assert.ok(line.files.includes(fileFor(line.ending, read(fen))))
+        const wins = value(read(fen)) !== NONE
+        assert.equal(answer, ANSWERS[id]?.(wins, fen) ?? (wins ? 0 : 1), `${id} ${fen}`)
       }
+  }
+})
+
+test('the wrong bishop never wins against a king in the corner or next to it', () => {
+  const squares = Array.from({ length: 64 }, (_, s) => s)
+  const dark = squares.filter(s => (s + (s >> 3)) % 2 === 0) // and the corner, a8, is light
+  for (const pawn of squares.filter(s => s % 8 === 0 && s > 7 && s < 56))
+    for (const bishop of dark)
+      for (const bk of [56, 57, 48, 49])
+        for (const wk of squares) {
+          if (new Set([pawn, bishop, bk, wk]).size < 4 || distance(bk, wk) < 2) continue
+          const white = [
+            ['b', bishop],
+            ['p', pawn],
+          ]
+          for (const turn of 'wb') assert.equal(value({ turn, wk, bk, white, black: [] }), NONE)
+        }
+  const wins = fen => value(read(fen)) !== NONE
+  for (const turn of 'wb') assert.ok(wins(`5k2/8/4B1K1/7P/8/8/8/8 ${turn} - - 0 1`), 'shut out from close by')
+})
+
+test('beside a bishop White makes a rook where a queen would be stalemate', () => {
+  const options = optionsOf(new Chess('8/P7/1k6/8/2K5/8/7B/8 w - - 0 1'))
+  assert.deepEqual(
+    options.filter(o => o.m.promotion).map(o => [o.m.promotion, o.n]),
+    [['r', 0]],
+  )
+})
+
+test('shouldering: in the known example only the step to g7 wins', () => {
+  // The same position as White king e1, black king g3, black pawn h5, turned round
+  const good = optionsOf(new Chess('4k3/8/6K1/8/7P/8/8/8 w - - 0 1')).filter(o => o.n !== NONE)
+  assert.deepEqual(
+    good.map(o => o.m.san),
+    ['Kg7'],
+  )
 })
 
 test('every legal move in the Philidor file has an answer', () => {

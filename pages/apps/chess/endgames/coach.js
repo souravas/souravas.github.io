@@ -5,7 +5,7 @@
    An option is a legal move: { m, from, to, type, pos, n }, with the position
    after it and what that is worth (see endings.js). */
 import { NONE, box, file, inCheck, rank } from './endings.js'
-import { distance, near, sees } from './solver.js'
+import { distance, near, neighbors, sees } from './solver.js'
 
 const NAME = { q: 'queen', r: 'rook', p: 'pawn', k: 'king' }
 const jump = (a, b) => Math.abs((file(a) - file(b)) * (rank(a) - rank(b))) === 2
@@ -321,6 +321,122 @@ function hold(pos, options) {
   }
 }
 
+/* ---------- Kings in the way ---------- */
+// How many steps Black's king needs to a square `done` accepts, around everything White's pieces guard
+export function steps({ bk, wk, white }, done) {
+  const pawn = pawnOf({ white })
+  const shut = t =>
+    near(t, wk) ||
+    white.some(([type, s]) =>
+      type === 'p'
+        ? near(s, t) && rank(t) === rank(s) + 1 && file(t) !== file(s)
+        : s !== t && sees(type, s, t, wk, pawn),
+    )
+  const far = new Map([[bk, 0]])
+  for (const [s, n] of far) {
+    if (done(s)) return n
+    for (const t of neighbors(s)) if (!far.has(t) && !shut(t)) far.set(t, n + 1)
+  }
+  return Infinity
+}
+// The way to the square where the pawn queens
+const toQueening = pos => steps(pos, s => s === 56 + file(pawnOf(pos)))
+// Does a step of White's king make that way longer?
+export const shoulders = (pos, to) => toQueening({ ...pos, wk: to }) > toQueening(pos)
+
+function shoulder(pos, options) {
+  const quick = fastest(winning(options))
+  const blocks = quick.filter(o => o.type === 'k' && shoulders(pos, o.to))
+  if (blocks.length)
+    return {
+      o: blocks[0],
+      step: 3,
+      text: "Step into its way. Kings can't stand next to each other, so the black king has to go around yours.",
+    }
+  const runs = quick.find(o => o.type === 'p' && rank(o.to) < 7)
+  if (runs)
+    return {
+      o: runs,
+      step: 5,
+      text: inSquare(runs.pos, runs.to)
+        ? 'Now run. The black king would be near enough, but your king stands in its way.'
+        : 'Run. The black king is too far away to catch the pawn now.',
+    }
+  const walks = quick.find(o => o.type === 'k')
+  return walks
+    ? { o: walks, step: 4, text: 'Stay beside the black king, between it and the pawn.' }
+    : push(pos, options)
+}
+
+/* ---------- Edge pawn with a bishop that can't guard the corner ---------- */
+const cornerOf = pos => 56 + file(pawnOf(pos))
+// Black's king holds the draw in the corner and on the squares next to it.
+const toCorner = pos => steps(pos, s => near(s, cornerOf(pos)))
+
+// With the bishop and the pawn: shut the king out, and only then push
+function bishop(pos, options) {
+  if (!pos.white.some(([t]) => t === 'b')) return push(pos, options)
+  const quick = fastest(winning(options))
+  const q = cornerOf(pos)
+  const now = toCorner(pos)
+  const kinds = [
+    [o => o.m.promotion === 'r', 5, 'A queen would be stalemate here, so make a rook. That is enough to win.'],
+    [promotes, 5, 'Make a queen. The rest is easy.'],
+    [
+      o => o.type === 'k' && near(o.to, q) && !near(pos.wk, q),
+      4,
+      "Your king is next to the corner. Now Black's can't get in.",
+    ],
+    [o => o.type === 'p' && near(pos.wk, q), 5, 'Your king guards the corner, so the pawn can walk home.'],
+    [o => o.type === 'b' && toCorner(o.pos) > now, 3, 'The bishop takes away squares on the way to the corner.'],
+    [
+      o => o.type === 'k' && toCorner(o.pos) > now,
+      3,
+      "Put your king in the way. Black's can't walk past it to the corner.",
+    ],
+    [o => o.type === 'p', 5, 'Run. The black king comes too late for the corner.'],
+    [
+      o => o.type === 'k' && toCorner(o.pos) === Infinity,
+      4,
+      'Walk to the corner yourself. The way stays shut behind you.',
+    ],
+    [o => o.type === 'k', 4, 'Head for the corner with your king, ahead of the black one.'],
+    [() => true, 3, 'The bishop keeps the way to the corner shut.'],
+  ]
+  for (const [fits, step, text] of kinds) {
+    const list = quick.filter(fits)
+    if (list.length) return { o: least(list, x => distance(x.pos.wk, q)), step, text }
+  }
+}
+
+// Alone against them: into the corner
+function hide(pos, options) {
+  if (!pos.white.some(([t]) => t === 'b')) return hold(pos, options)
+  const good = options.filter(o => o.n === NONE)
+  const q = cornerOf(pos)
+  const takes = good.find(o => o.m.captured === 'p')
+  if (takes) return { o: takes, step: 4, text: "Take the pawn. A king and a bishop can't give mate." }
+  const o = least(good, x => toCorner(x.pos) * 100 + distance(x.to, q) * 10 + (x.m.captured ? 0 : 1))
+  if (near(pos.bk, q))
+    return {
+      o,
+      step: 3,
+      text:
+        o.to === q
+          ? "Into the corner. The bishop can't attack this square, so nobody can drive you out."
+          : 'Step out and back in again. In the corner or next to it, it is always a draw.',
+    }
+  return {
+    o,
+    step: near(o.to, q) ? 2 : 1,
+    text: near(o.to, q)
+      ? 'Next to the corner. From here on it is a draw.'
+      : distance(o.to, q) < distance(pos.bk, q)
+        ? 'Run for the corner in front of the pawn.'
+        : 'The short way is shut, so walk around.',
+  }
+}
+
 /* ---------- Queen against a pawn about to promote ---------- */
 function stopPawn(pos, options) {
   const quick = fastest(winning(options))
@@ -378,11 +494,23 @@ function decoy(pos, options) {
   }
 }
 
-const COACHES = { queen, rook, rr: ladder, qq: ladder, qr: ladder, pawn: push, queenpawn: stopPawn, decoy }
+const COACHES = {
+  queen,
+  rook,
+  rr: ladder,
+  qq: ladder,
+  qr: ladder,
+  pawn: push,
+  queenpawn: stopPawn,
+  decoy,
+  shoulder,
+  bishop,
+}
 
 /* The move to teach: { o, step, text }. `memory` lasts a whole game. In it are
    the last step of the other king, and whether a position came up twice. Then
    the coach drops its own ideas for the fastest win, so it can't go in circles. */
 export function advise(ending, side, pos, options, memory) {
-  return side === 'b' ? hold(pos, options) : COACHES[ending](pos, options, memory)
+  if (side === 'b') return ending === 'bishop' ? hide(pos, options) : hold(pos, options)
+  return COACHES[ending](pos, options, memory)
 }

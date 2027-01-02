@@ -1,6 +1,10 @@
 {
   "date": "2027-01-02",
   "tables": {
+    "trades": {
+      "table": "988569224b5f1167",
+      "agree": 30
+    },
     "q": {
       "table": "20e289df9219a457",
       "agree": 92113
@@ -32,6 +36,11 @@
       "table": "ed06d888cd9b7694",
       "agree": 331346,
       "needs a rook": 6
+    },
+    "bp": {
+      "table": "a8295e025ffb2bf6",
+      "agree": 2406581,
+      "needs a knight": 3
     },
     "qp0": {
       "table": "1201c2a0786f816a",
