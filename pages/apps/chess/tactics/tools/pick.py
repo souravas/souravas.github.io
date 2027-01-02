@@ -14,71 +14,14 @@ and three more for the mixed set. It writes them as lines for puzzles.js, to
 read through and edit by hand. Then build.js checks them with Stockfish.
 """
 import collections
-import csv
-import io
 import json
-import math
 import sys
+from pathlib import Path
 
 import chess
-import zstandard
 
-WORTH = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 100}
-LINES = (chess.BISHOP, chess.ROOK, chess.QUEEN)
-
-
-class Puzzle:
-    """The position with you to move, and the solution from there on."""
-
-    def __init__(self, fen, moves):
-        board = chess.Board(fen)
-        self.last = chess.Move.from_uci(moves[0])
-        self.took = board.is_capture(self.last)
-        board.push(self.last)
-        self.me, self.them = board.turn, not board.turn
-        self.moves = [chess.Move.from_uci(m) for m in moves[1:]]
-        self.boards = [board.copy(stack=False)]
-        for move in self.moves:
-            board.push(move)
-            self.boards.append(board.copy(stack=False))
-        self.start, self.end = self.boards[0], self.boards[-1]
-        self.mate = self.end.is_checkmate()
-        self.foe = "White" if self.them else "Black"
-
-    def balance(self, board):
-        return sum(WORTH[p.piece_type] * (1 if p.color == self.me else -1) for p in board.piece_map().values() if p.piece_type != chess.KING)
-
-    @property
-    def gain(self):
-        return self.balance(self.end) - self.balance(self.start)
-
-    def name(self, board, square):
-        return chess.piece_name(board.piece_type_at(square))
-
-
-def arrived(board, move):
-    """The piece that just moved, and whether it was a pawn until now"""
-    return "new queen" if move.promotion else chess.piece_name(board.piece_type_at(move.to_square))
-
-
-def line(a, b):
-    return chess.SquareSet.ray(a, b)
-
-
-def guards(board, square, color):
-    """The pieces of a color that attack a square and may really capture there"""
-    found = []
-    for s in board.attackers(color, square):
-        pin = board.pin(color, s)
-        if square in pin:
-            found.append(s)
-    return found
-
-
-def listing(words):
-    words = list(dict.fromkeys(words))
-    return " and ".join([", ".join(words[:-1]), words[-1]] if len(words) > 2 else words)
-
+sys.path.append(str(Path(__file__).parents[2] / "practice" / "tools"))
+from lichess import LINES, WORTH, Puzzle, arrived, climb, guards, liking, line, listing, opened_line, pinned_by, rows, targets, times  # noqa: E402
 
 # ───────────────────────────── Checkmates ─────────────────────────────
 
@@ -207,19 +150,6 @@ def mate_in_2(p):
 # ───────────────────────────── Basic tactics ─────────────────────────────
 
 
-def targets(p, board, square):
-    """What the piece on a square really threatens: the king, something worth more, or something loose"""
-    mine = board.piece_type_at(square)
-    found = []
-    for s in board.attacks(square):
-        piece = board.piece_at(s)
-        if not piece or piece.color != p.them:
-            continue
-        if piece.piece_type == chess.KING or WORTH[piece.piece_type] > WORTH[mine] or (WORTH[piece.piece_type] >= 3 and not guards(board, s, p.them)):
-            found.append(s)
-    return sorted(found, key=lambda s: -WORTH[board.piece_type_at(s)])
-
-
 def fork(p):
     if p.mate or len(p.moves) != 3 or p.gain < 3:
         return None
@@ -242,28 +172,6 @@ def fork(p):
     moves = p.moves[1].from_square == after.king(p.them)
     saved = f"{p.foe} can only save one" if "king" not in names else "The king has to move" if moves else f"{p.foe} has to answer the check"
     return f"Your {piece} attacks {both} at once. {saved}, and you take the {prize}."
-
-
-def pinned_by(board, color, square):
-    """-> (the piece pinned, what stands behind it) for a line piece of `color` on `square`"""
-    found = []
-    for s in board.attacks(square):
-        piece = board.piece_at(s)
-        if not piece or piece.color == color or piece.piece_type == chess.KING:
-            continue
-        for t in sorted(line(square, s), key=lambda t: chess.square_distance(s, t)):
-            if t == square or chess.square_distance(square, t) <= chess.square_distance(square, s) or t not in line(square, s):
-                continue
-            if chess.SquareSet.between(square, t) & chess.SquareSet.between(square, s) != chess.SquareSet.between(square, s) and s not in chess.SquareSet.between(square, t):
-                continue
-            if s not in chess.SquareSet.between(square, t):
-                continue
-            behind = board.piece_at(t)
-            if behind:
-                if behind.color != color:
-                    found.append((s, t))
-                break
-    return found
 
 
 def pin(p):
@@ -322,20 +230,6 @@ def skewer(p):
             return f"Your {piece} checks the king, and the {p.name(after, t)} stands right behind it. The king has to step aside, and you take the {p.name(after, t)}."
         return f"Your {piece} attacks the {p.name(after, s)}, and the {p.name(after, t)} stands right behind it. The {p.name(after, s)} moves away, and you take the {p.name(after, t)}."
     return None
-
-
-def opened_line(p, board, move):
-    """-> (your line piece, what it now attacks) for every line the move opens"""
-    after = board.copy(stack=False)
-    after.push(move)
-    found = []
-    for s in after.pieces(chess.BISHOP, p.me) | after.pieces(chess.ROOK, p.me) | after.pieces(chess.QUEEN, p.me):
-        if s == move.to_square:
-            continue
-        for t in after.attacks(s):
-            if after.color_at(t) == p.them and t not in board.attacks(s) and move.from_square in chess.SquareSet.between(s, t):
-                found.append((s, t))
-    return after, found
 
 
 def discovered_attack(p):
@@ -564,55 +458,33 @@ FORCING = ("capturingDefender", "deflection", "attraction")
 
 def choose(found, count, used):
     """An even climb from the easiest to about 1400, liking the clearest and best loved ones and some variety"""
-    found = sorted((x for x in found if x["id"] not in used and x["rating"] <= 1420), key=lambda x: x["rating"])
-    low = found[min(2, len(found) - 1)]["rating"]
-    picked = []
-    kinds, sides, crowds, ends = (collections.Counter() for _ in range(4))
-    for i in range(count):
-        want = low + (1400 - low) * i / (count - 1)
-        near = [x for x in found if abs(x["rating"] - want) <= 30 and x["id"] not in used]
-        near = near or sorted((x for x in found if x["id"] not in used), key=lambda x: abs(x["rating"] - want))[:5]
-        best = max(near, key=lambda x: x["liked"] / 2 + math.log10(x["plays"]) * 2 - 3 * x["others"] - 2 * kinds[x["why"]] - sides[x["turn"]] / 2 - crowds[x["pieces"] // 7] - ends[x["mate"]] / 2)
-        used.add(best["id"])
-        kinds[best["why"]] += 1
-        sides[best["turn"]] += 1
-        crowds[best["pieces"] // 7] += 1
-        ends[best["mate"]] += 1
-        picked.append(best)
-    return sorted(picked, key=lambda x: x["rating"])
+    def like(x, picked):
+        crowd = sum(y["pieces"] // 7 == x["pieces"] // 7 for y in picked)
+        return liking(x) - 3 * x["others"] - 2 * times(picked, "why", x["why"]) - times(picked, "turn", x["turn"]) / 2 - crowd - times(picked, "mate", x["mate"]) / 2
+    return climb(found, count, used, like)
 
 
 def main():
     source, target = sys.argv[1:3]
     found, seen = collections.defaultdict(list), collections.Counter()
-    with open(source, "rb") as file:
-        stream = file if source.endswith(".csv") else zstandard.ZstdDecompressor().stream_reader(file)
-        for row in csv.DictReader(io.TextIOWrapper(stream, encoding="utf8")):
-            rating, deviation, liked, plays = (int(row[k]) for k in ("Rating", "RatingDeviation", "Popularity", "NbPlays"))
-            # Well liked and played so often that the rating is settled
-            if not 580 <= rating <= 1450 or deviation > 85 or liked < 92 or plays < 1500:
+    for row in rows(source):
+        themes = [t for t in THEMES if t in row["tags"]]
+        if not themes:
+            continue
+        puzzle = Puzzle(row["fen"], row["moves"].split())
+        # A new piece is always a queen on the page, and only the mates explain one.
+        new = [m.promotion for m in puzzle.moves[::2] if m.promotion]
+        if any(piece != chess.QUEEN for piece in new) or new and not puzzle.mate:
+            continue
+        for theme in themes:
+            seen[theme] += 1
+            why = THEMES[theme](puzzle)
+            if not why:
                 continue
-            tags = row["Themes"].split()
-            themes = [t for t in THEMES if t in tags]
-            if not themes:
-                continue
-            puzzle = Puzzle(row["FEN"], row["Moves"].split())
-            # A new piece is always a queen on the page, and only the mates explain one.
-            new = [m.promotion for m in puzzle.moves[::2] if m.promotion]
-            if any(piece != chess.QUEEN for piece in new) or new and not puzzle.mate:
-                continue
-            for theme in themes:
-                seen[theme] += 1
-                why = THEMES[theme](puzzle)
-                if not why:
-                    continue
-                # A plain mate shouldn't be one of the named ones, and a tactic shouldn't be three at once.
-                expected = ("mateIn1", "mateIn2", "sacrifice") if theme in MATES + FORCING else ()
-                others = [t for t in themes if t != theme and t not in expected]
-                found[theme].append({
-                    "id": row["PuzzleId"], "rating": rating, "liked": liked, "plays": plays, "fen": row["FEN"], "moves": row["Moves"],
-                    "others": len(others), "mate": puzzle.mate, "pieces": len(puzzle.start.piece_map()), "turn": puzzle.me, "why": why, "theme": theme,
-                })
+            # A plain mate shouldn't be one of the named ones, and a tactic shouldn't be three at once.
+            expected = ("mateIn1", "mateIn2", "sacrifice") if theme in MATES + FORCING else ()
+            others = [t for t in themes if t != theme and t not in expected]
+            found[theme].append({**row, "others": len(others), "mate": puzzle.mate, "pieces": len(puzzle.start.piece_map()), "turn": puzzle.me, "why": why, "theme": theme})
     used, chosen = set(), {}
     # The rarest first, so they get the pick of what several themes share
     for theme in sorted(THEMES, key=lambda t: len(found[t])):

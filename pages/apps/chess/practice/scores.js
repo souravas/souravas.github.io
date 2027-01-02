@@ -74,3 +74,34 @@ export function keepScores(key, groups, extra = {}) {
 
   return { byId, store, save, reset, record, update, scoreOf, missed, solved, misses, suggest, after, draw }
 }
+
+// The same for a page with sets of numbered puzzles, which are solved one by one and have no lesson first
+export function keepPuzzles(key, sets) {
+  const scores = keepScores(key, sets)
+  const { byId, scoreOf } = scores
+  const missKey = (op, line) => `${op.id}/${line.id}`
+  return {
+    ...scores,
+    missed: (op, line) => scores.missed(missKey(op, line), { op: op.id, line: line.id }),
+    solved: (op, line) => scores.solved(missKey(op, line)),
+    missList: () =>
+      scores
+        .misses()
+        .map(miss => ({ op: byId[miss.op], line: byId[miss.op]?.lines.find(line => line.id === miss.line) }))
+        .filter(miss => miss.line),
+    // In one set: the first puzzle after this one that hasn't been tried, then any that isn't a full point yet
+    nextIn(op, line) {
+      const from = op.lines.indexOf(line) + 1
+      const order = [...op.lines.slice(from), ...op.lines.slice(0, from)].filter(other => other !== line)
+      return order.find(other => scoreOf(op, other) === null) ?? order.find(other => scoreOf(op, other) !== 1)
+    },
+    // On the front page: the first set with puzzles left to try, then the first without all its points
+    upNext() {
+      for (const left of [score => score === null, score => score !== 1])
+        for (const op of sets) {
+          const line = op.lines.find(other => left(scoreOf(op, other)))
+          if (line) return { op, line }
+        }
+    },
+  }
+}

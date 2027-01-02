@@ -10,7 +10,7 @@ Puzzles for the themes of chapters 5, 7 and 14 of *How to Win at Chess* by Levy 
 
 ```sh
 uv run --no-project --with chess --with zstandard python pages/apps/chess/tactics/tools/pick.py <lichess_db_puzzle.csv.zst> <output.js>
-node pages/apps/chess/tactics/tools/build.js                          # after changing the texts in build.js
+node pages/apps/chess/tactics/tools/build.js                          # after changing practice/tools/answers.js
 node pages/apps/chess/tactics/tools/build.js path/to/stockfish.exe    # after adding or changing puzzles
 ```
 
@@ -22,4 +22,4 @@ node pages/apps/chess/tactics/tools/build.js path/to/stockfish.exe    # after ad
 - The mixed set and the missed puzzles don't name the theme until the puzzle is solved.
 - Scores and missed puzzles stay in `chess-tactics` in the browser, by theme and Lichess ID.
 - The prefetch link in [index.html](index.html) names the answers, so the offline worker keeps them. A wrong move says so if they can't load.
-- The board, scores and layout are [shared](../practice/CLAUDE.md).
+- The list, the trainer, the board and the scores are [shared](../practice/CLAUDE.md).

@@ -1,0 +1,32 @@
+<!doctype html>
+<html data-appearance="chess" lang="en" dir="ltr">
+<head>
+  <!--personal-head-->
+
+  <title>Is this move safe?</title>
+  <meta name="description" content="Chess positions with a natural move for you. Say whether it is safe or a mistake, and find the reply that punishes the mistakes." />
+  <!--personal-icons-->
+
+  <!--fonts:inter-tight instrument-serif-->
+  <!-- What main.js says about wrong replies. Named here so the offline worker keeps it. -->
+  <link rel="prefetch" as="fetch" id="answers" href="/pages/apps/chess/blunders/answers.json" crossorigin />
+
+  <!--theme-head-->
+  <link rel="stylesheet" href="/pages/apps/chess/practice/style.css" />
+</head>
+<body>
+  <!--page-nav:start chess-->
+  <main class="page">
+    <div id="intro">
+      <h1><svg class="app-mark green" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 7.500 2.800v5.400c0 4.300-3 7.700-7.500 9.800-4.500-2.100-7.500-5.500-7.500-9.800V5.800ZM8.800 11.800l2.300 2.300 4.200-4.400"/></svg>Is this move safe?</h1>
+      <p>You see a natural move for your side. Say whether it is safe or a mistake. If it is a mistake, find the reply that punishes it. The positions are from real games on Lichess.</p>
+    </div>
+    <!-- A link to one set or position gets that page's own title from main.js. -->
+    <script>document.getElementById('intro').hidden = location.hash.length > 2</script>
+    <div id="view"></div>
+  </main>
+  <script type="module" src="/pages/apps/chess/blunders/main.js"></script>
+  <!--settings-->
+  <!--analytics-->
+</body>
+</html>

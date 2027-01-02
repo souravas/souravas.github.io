@@ -480,6 +480,52 @@ async function tactics(page) {
   console.log('Tactics, hints, the mixed set and missed puzzles passed')
 }
 
+// A mistake is named first and then punished, moving for the other side. The mixed set
+// says what a position was about only after the answer.
+async function blunders(page) {
+  await page.setViewportSize(desktop)
+  await open(page, '/chess/')
+  await page.click('.play a[href="/chess/blunders/"]')
+  await page.click('.opening-row[href="#/o/guard"]')
+  await checkAccessibility(page)
+  const coach = text => page.locator('.coach', { hasText: text }).waitFor()
+  await page.click('.puzzle-list .primary')
+  await coach('Your idea')
+  await checkAccessibility(page)
+  await page.getByRole('button', { name: 'Safe' }).click()
+  await coach("Right, it's safe.")
+  await page.getByRole('button', { name: 'Show me on the board' }).click()
+  await page.getByRole('button', { name: 'Next position' }).click()
+  await page.getByRole('button', { name: 'Mistake' }).click()
+  await coach("No, it's safe.")
+  await page.getByRole('button', { name: 'Next position' }).click()
+  await page.getByRole('button', { name: 'Mistake' }).click()
+  await coach("Right, it's a mistake.")
+  await move(page, 'a7', 'b6')
+  await page.locator('.note', { hasText: 'Not that one' }).waitFor()
+  await checkAccessibility(page)
+  assert.ok(await boardFits(page), 'The board must fit on screen')
+  await page.getByRole('button', { name: 'Take it back' }).click()
+  await page.click('[data-do=hint]')
+  await page.click('[data-do=hint]')
+  await move(page, ...(await arrow(page)))
+  await coach('needed help with the reply')
+  await page.getByRole('button', { name: 'Show a better move' }).click()
+  await coach('Better:')
+  await open(page, '/chess/blunders/#/o/mixed')
+  await page.click('.puzzle-list .primary')
+  await coach('Your idea')
+  assert.equal(await page.locator('.look').count(), 0)
+  await page.click('.back-link')
+  await page.click('.back-link')
+  await page.click('a[href="#/misses"]')
+  await page.locator('.panel header', { hasText: 'Missed positions, 1 of 2' }).waitFor()
+  await page.setViewportSize(phone)
+  await checkAccessibility(page)
+  await page.context().close()
+  console.log('Safe moves, mistakes and how to punish them passed')
+}
+
 async function library(browser, origin) {
   const page = await session(browser, origin)
   await open(page, '/books/')
@@ -642,10 +688,12 @@ async function stability(browser, origin) {
     '/chess/openings/#/t/london/main/learn',
     '/chess/endgames/#/t/square/judge/test',
     '/chess/tactics/#/o/fork',
+    '/chess/blunders/#/o/guard',
     '/chess/',
     '/chess/openings/',
     '/chess/endgames/',
     '/chess/tactics/',
+    '/chess/blunders/',
   ]) {
     await open(page, path)
     await page.waitForSelector('#open-settings:not([hidden])', { state: 'attached' })
@@ -915,6 +963,7 @@ async function offline(browser, origin) {
     'chess/openings',
     'chess/endgames',
     'chess/tactics',
+    'chess/blunders',
     'books',
     'hope',
     'pomodoro',
@@ -978,7 +1027,7 @@ async function offline(browser, origin) {
     }
     if (scope === 'books')
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('catalog').dataset.chapters)).ok))
-    if (scope === 'chess/openings' || scope === 'chess/tactics')
+    if (['chess/openings', 'chess/tactics', 'chess/blunders'].includes(scope))
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('answers').href)).ok))
     if (scope === 'chess/endgames')
       assert.ok(await page.evaluate(async () => (await fetch(document.getElementById('philidor').href)).ok))
@@ -1070,6 +1119,7 @@ try {
     await openings(await session(browser, origin))
     await endgames(await session(browser, origin))
     await tactics(await session(browser, origin))
+    await blunders(await session(browser, origin))
     await library(browser, origin)
     await launchers(page)
     await savedChoices(page)

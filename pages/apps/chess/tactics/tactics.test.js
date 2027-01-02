@@ -3,9 +3,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { Chess } from '../practice/chess.js'
-import { missed, missList, nextIn, reset, scoreOf, solved, upNext, update } from './progress.js'
+import { progress } from './progress.js'
 import { THEMES } from './puzzles.js'
 import { build, check, readCache } from './tools/build.js'
+
+const { missed, missList, nextIn, reset, scoreOf, solved, upNext, update } = progress
 
 test('every puzzle is legal, explained and ends on your own move', () => {
   assert.deepEqual(check().problems, [])

@@ -17,6 +17,7 @@ const pages = {
   'chess/openings': 'Chess openings',
   'chess/endgames': 'Chess endgames',
   'chess/tactics': 'Chess tactics',
+  'chess/blunders': 'Chess: is this move safe?',
   fit: 'Fit',
   pomodoro: 'Pomodoro',
   cloud: `Cloud · ${__TABS__.cloud} tabs`,
